@@ -41,7 +41,7 @@ async function check(browser, width, height) {
     }, key);
   };
   try {
-    await p.goto(base + "#register?mode=news&days=7");
+    await p.goto(base + "#register?days=7");
     await p.waitForSelector(".day");
     await p.evaluate(() => document.fonts.ready);
     if (release.version === "2026-12-14.13") {
@@ -65,18 +65,19 @@ async function check(browser, width, height) {
         .evaluateAll((els) => els.filter((e) => e.textContent).length >= 5),
     );
     if (await p.locator(".day:enabled").count()) {
-      await p.tap(".counts summary");
-      const row = p.locator(".counts tbody tr:has(button)").last();
-      const total = (await row.locator("td").allTextContents()).reduce(
-        (n, v) => n + Number(v),
-        0,
-      );
-      await row.locator("button").tap();
+      const bar = p.locator(".day:enabled").last();
+      const total = Number(await bar.locator("b").textContent());
+      await bar.tap();
       assert.equal(await p.locator("#rows .item").count(), total);
       await p.tap("#clear");
     }
-    await p.tap("#occurred");
-    await p.waitForSelector('#occurred[aria-pressed="true"]');
+    assert.equal(await p.locator(".counts, .date-basis").count(), 0);
+    if (!(await p.isVisible("#basis"))) await p.tap("#filters");
+    assert.equal(await p.inputValue("#basis"), "listed");
+    await p.selectOption("#basis", "occurred");
+    assert.equal(await p.inputValue("#basis"), "occurred");
+    assert.match(p.url(), /days=28/);
+    await fit();
     await p.tap(".history-coverage summary");
     await fit();
     const headings = p.locator(".history-grid thead th:not(:last-child)");
@@ -95,7 +96,9 @@ async function check(browser, width, height) {
     const target = p.locator('.history-grid [data-mode="pdpc"]').first();
     const expected = Number(await target.innerText());
     await target.tap();
-    await p.waitForSelector('#pdpc[aria-pressed="true"]');
+    await p.waitForFunction(
+      () => document.querySelector("#basis")?.value === "pdpc",
+    );
     assert.equal(await p.locator("#rows .item").count(), expected);
     await fit();
     await p.goto(base + "#patterns?days=90");

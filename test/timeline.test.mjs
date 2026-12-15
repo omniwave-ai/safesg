@@ -3,6 +3,47 @@ import assert from "node:assert/strict";
 import { records, release } from "../scripts/load.mjs";
 import { select, yearlyCoverage, dayOf, buckets } from "../src/model.js";
 
+test("All incidents uses disclosure first and counts each ID once", () => {
+  const filter = { mode: "listed" };
+  const list = select(records, release.through, filter);
+  assert.equal(list.length, records.length);
+  assert.equal(new Set(list.map((r) => r.id)).size, records.length);
+  for (const r of list)
+    assert.equal(
+      dayOf(r, "listed"),
+      r.disclosed?.slice(0, 10) || r.regulatory.published,
+    );
+  const bars = buckets(list, release.through, "listed", 0);
+  assert.equal(
+    bars.reduce((n, b) => n + b.primary, 0),
+    records.filter((r) => r.disclosed).length,
+  );
+  assert.equal(
+    bars.reduce((n, b) => n + b.n - b.primary, 0),
+    records.filter((r) => !r.disclosed).length,
+  );
+  const sample = [
+    {
+      ...records[0],
+      id: "a",
+      disclosed: "2020-01-01T20:45:00+08:00",
+      regulatory: { published: "2025-03-15" },
+    },
+    {
+      ...records[0],
+      id: "b",
+      disclosed: null,
+      regulatory: { published: "2025-03-15" },
+    },
+    { ...records[0], id: "c", disclosed: null, regulatory: null },
+  ];
+  const dated = (mode, period) =>
+    select(sample, "2025-03-15", { mode, period }).map((r) => r.id);
+  assert.deepEqual(dated("listed", 0), ["b", "a"]);
+  assert.deepEqual(dated("listed", 7), ["b"]);
+  assert.deepEqual(dated("pdpc", 7), ["a", "b"]);
+  assert.deepEqual(dated("news", 0), ["a"]);
+});
 test("Only explicitly dated occurrences enter the incident timeline", () => {
   const items = select(records, release.through, {
     mode: "occurred",

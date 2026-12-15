@@ -26,6 +26,7 @@ import {
   revisionsCSV,
   timingCSV,
   geographyCSV,
+  listingDate,
   impactCSV,
   select,
 } from "../src/model.js";
@@ -134,26 +135,10 @@ buildApi({ ...data, requests });
 for (const [name, bytes] of Object.entries(outputs)) write(name, bytes);
 write("manifest.json", manifest);
 write("style.css", css);
-const fallback = ["news", "pdpc"]
+const fallback = select(records, release.through, { mode: "listed" })
   .map(
-    (mode) =>
-      "<h2>" +
-      (mode === "news" ? "Public disclosures" : "PDPC publications") +
-      "</h2>" +
-      select(records, release.through, { mode })
-        .map(
-          (r) =>
-            "<p>" +
-            (mode === "news"
-              ? r.disclosed.slice(0, 10)
-              : r.regulatory.published) +
-            ' · <a href="incidents/' +
-            r.id +
-            '.html">' +
-            esc(r.title) +
-            "</a></p>",
-        )
-        .join(""),
+    (r) =>
+      `<p>${listingDate(r)} · ${r.disclosed ? "Disclosed" : "PDPC publication"} · <a href="incidents/${r.id}.html">${esc(r.title)}</a></p>`,
   )
   .join("");
 for (const r of records)

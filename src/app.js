@@ -76,11 +76,13 @@ const publications = (rows) =>
   new Set(rows.map((r) => r.regulatory?.publication_url).filter(Boolean)).size;
 const names = ["news", "occurred", "pdpc"];
 const dateViews = {
+  listed: "All incidents",
   news: "Disclosures",
+  pdpc: "PDPC dates",
   occurred: "Incident dates",
-  pdpc: "PDPC publications",
 };
 const dateLabels = {
+  listed: "listing",
   news: "disclosure",
   occurred: "incident",
   pdpc: "publication",
@@ -103,8 +105,13 @@ function coverageTable() {
 }
 const periods = [7, fourWeeks, 90, 365, 0],
   periodsText = ["7 days", "4 weeks", "90 days", "365 days", "All"];
-const label = (mode) =>
-  mode === "pdpc" ? ["Undertakings", "Decisions"] : ["Confirmed", "Reported"];
+const statuses = ["Confirmed", "Reported"];
+const outcomes = [
+  "Voluntary undertaking",
+  "Financial penalty",
+  "Warning",
+  "Directions",
+];
 const all = (mode) => select(records, through, { mode });
 const number = (n, unit) => n + " " + unit + (n === 1 ? "" : "s");
 const move = (el, frames, duration = 0.22) => {
@@ -375,7 +382,7 @@ function showDetail(r, p) {
               : p.from === "patterns"
                 ? "patterns"
                 : "register",
-            p.mode ? p : { mode: r.disclosed ? "news" : "pdpc", days: 0 },
+            p.mode ? p : { mode: "listed", days: 0 },
           );
   const others = records.filter(
     (x) =>
@@ -402,7 +409,7 @@ function showArchive(p) {
     ...new Set(archive.map((x) => x.published.slice(0, 4))),
   ].sort();
   let year = years.includes(p.year) ? p.year : "";
-  content.innerHTML = `<section class="intro"><div class=k><a href="#register?mode=pdpc">← PDPC timeline</a><span>Source index</span></div>
+  content.innerHTML = `<section class="intro"><div class=k><a href="#register?mode=pdpc">← Timeline by PDPC date</a><span>Source index</span></div>
   <h1>PDPC publication index</h1>
   <p>Browse ${archive.length} selected decisions and undertakings from Singapore’s Personal Data Protection Commission. Some address compliance issues without establishing a data breach.</p>
   <div class="byline">${linked.size} publications linked to incidents <a href="#data">Download data ↗</a></div></section>
@@ -583,14 +590,15 @@ function render() {
 }
 function directory(page, p) {
   const patterns = page === "patterns";
-  let mode = names.includes(p.mode) ? p.mode : "news";
-  const defaultPeriod = mode !== "news" ? 0 : patterns ? 90 : fourWeeks;
+  const initialMode = Object.hasOwn(dateViews, p.mode) ? p.mode : "listed";
+  const defaultPeriod = patterns ? 90 : fourWeeks;
   const requested =
     p.days === "1" ? 7 : p.days === "30" ? fourWeeks : Number(p.days);
-  let period = periods.includes(requested) ? requested : defaultPeriod;
-  const choices = label(mode),
-    pdpc = mode === "pdpc",
-    occurred = mode === "occurred";
+  let period = periods.includes(requested)
+    ? requested
+    : ["occurred", "pdpc"].includes(initialMode)
+      ? 0
+      : defaultPeriod;
   let sort = Object.hasOwn(orders, p.sort) ? p.sort : "newest";
   const bins = p.bin?.split("_");
   let bin =
@@ -603,21 +611,30 @@ function directory(page, p) {
   if (patterns) bin = null;
   let metric = intervals.some((_, i) => String(i) === p.interval)
     ? Number(p.interval)
-    : pdpc
+    : initialMode === "pdpc"
       ? 3
       : 0;
-  title(patterns ? "Disclosure patterns" : "Singapore’s breach timeline");
+  title(patterns ? "Patterns in the data" : "Singapore’s breach timeline");
   content.innerHTML = `<section class=intro><div class=k>Independent public register <span>Research edition</span></div>
  <h1>${patterns ? "Patterns in the data" : "Singapore’s breach timeline"}</h1>
  <p>${patterns ? "Explore what was affected and how long it took for incidents to become public. Open a bar to read the records behind it." : 'Check what was exposed. <a href="#notices">Advice &amp; notices →</a>'}</p>
  <div class=byline>Partial coverage · Through ${end} SGT <a href="#archive">PDPC index ↗</a></div>
  ${patterns ? '<div class="byline"><a href="#impact">Explore all ' + records.length + ' impact profiles →</a><a href="#notices">Compare notices →</a></div>' : ""}
- ${mode === "news" && !patterns && followups.length ? `<div class="followups" role="region" aria-label="Recent updates">${latest.map(({ record: r, text, date }) => `<a href="#${r.id}">${brand(r)}<span><b>${format(date, false)} update</b> · ${esc(text.split(/(?<=\.) /)[0])} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>
- <div class="split switch"><div class="views date-basis" role=group aria-label="Timeline date">${names.map((m) => `<button id="${m}" aria-label="${dateViews[m]}" aria-pressed="${mode === m}">${m === "pdpc" ? "PDPC<span> publications</span>" : dateViews[m]}</button>`).join("")}</div>
- <div class=seg>${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
- <div id=chart></div><div class="chart-options">${coverageTable()}</div><div class="tools filter-row">${searchBox()}
- <button id=filters aria-expanded="false" aria-label="More filters">ICON_FilterLines</button><select id=sector aria-label="Sector"><option value="">All sectors</option>${options(sectors, p.sector)}</select><select id=state aria-label="Status"><option value="">${pdpc ? "All outcomes" : "All statuses"}</option>${options(pdpc ? ["Voluntary undertaking", "Financial penalty", "Warning", "Directions"] : choices, p.status)}</select>
- <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select>${resetButton()}</div>
+ ${!patterns && followups.length ? `<div class="followups" role="region" aria-label="Recent updates">${latest.map(({ record: r, text, date }) => `<a href="#${r.id}">${brand(r)}<span><b>${format(date, false)} update</b> · ${esc(text.split(/(?<=\.) /)[0])} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>
+ <div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
+ <div id=chart></div><div class="chart-options"><div class=readout id=readout></div>${coverageTable()}</div>
+ <div class="tools filter-row">${searchBox()}
+ <button id=filters aria-expanded="false" aria-controls="timeline-filters" aria-label="More filters">ICON_FilterLines</button>
+ <div id=timeline-filters>
+ <select id=basis aria-label="Date basis">${Object.entries(dateViews)
+   .map(
+     ([key, name]) =>
+       `<option value="${key}" ${key === initialMode ? "selected" : ""}>${name}</option>`,
+   )
+   .join("")}</select>
+ <select id=sector aria-label="Sector"><option value="">All sectors</option>${options(sectors, p.sector)}</select>
+ <select id=state></select>
+ <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select></div>${resetButton()}</div>
  <div id=summary class=split><span id=count aria-live=polite></span><button id=clear hidden></button>${
    patterns
      ? ""
@@ -632,6 +649,7 @@ function directory(page, p) {
  }</div>
  <div id="earlier" aria-live="polite" hidden></div><div id=rows></div><div id=endnote></div>`;
   const q = $("q"),
+    basis = $("basis"),
     sector = $("sector"),
     state = $("state"),
     field = $("field"),
@@ -642,11 +660,19 @@ function directory(page, p) {
     $("filters").setAttribute("aria-expanded", open);
     $("filters").parentNode.classList.toggle("expanded", open);
   };
-  toggle(!!(sector.value || field.value || state.value));
+  function setStatuses(value) {
+    const pdpc = basis.value === "pdpc";
+    state.setAttribute("aria-label", pdpc ? "Outcome" : "Status");
+    state.innerHTML = `<option value="">${pdpc ? "All outcomes" : "All statuses"}</option>${options(pdpc ? outcomes : statuses, value)}`;
+  }
+  setStatuses(p.status);
+  toggle(
+    !!(initialMode !== "listed" || sector.value || field.value || state.value),
+  );
   $("filters").onclick = () =>
     toggle($("filters").getAttribute("aria-expanded") === "false");
   const filters = () => ({
-    mode,
+    mode: basis.value,
     period,
     sector: sector.value,
     status: state.value,
@@ -654,7 +680,7 @@ function directory(page, p) {
     field: field.value,
   });
   const params = () => ({
-    mode,
+    mode: basis.value,
     days: period,
     sort: sort === "newest" ? null : sort,
     sector: sector.value,
@@ -681,6 +707,16 @@ function directory(page, p) {
     });
   }
   function filter() {
+    const mode = basis.value,
+      listed = mode === "listed",
+      pdpc = mode === "pdpc",
+      occurred = mode === "occurred";
+    const splitCounts = (primary, n) =>
+      listed
+        ? [number(primary, "disclosure"), n - primary + " PDPC only"]
+        : pdpc
+          ? [number(primary, "undertaking"), number(n - primary, "decision")]
+          : [primary + " confirmed", n - primary + " reported"];
     sync();
     document
       .querySelectorAll(".period")
@@ -696,7 +732,7 @@ function directory(page, p) {
         : [];
     const alternatives = names.filter((m) => m !== mode);
     const more =
-      q.value.trim().length > 1
+      !listed && q.value.trim().length > 1
         ? alternatives
             .map((other) => ({
               other,
@@ -751,30 +787,23 @@ function directory(page, p) {
         : period === 90
           ? "Weekly"
           : "Daily";
+    const primaryCount = days.reduce((sum, day) => sum + day.primary, 0);
+    const legend = listed
+      ? splitCounts(primaryCount, list.length)
+      : pdpc
+        ? ["Undertakings", "Decisions"]
+        : statuses;
     const peak = Math.max(1, ...days.map((d) => d.n));
     const range = period
       ? dateLabel(shift(through, 1 - period), through)
       : "All recorded dates";
-    const optionsPanel = content.querySelector(".chart-options");
-    const counts = optionsPanel.querySelector(".counts");
-    const keepCounts = counts?.open;
-    counts?.remove();
     const step = Math.ceil(
       days.length / (period === fourWeeks || period === 90 ? 6 : 7),
     );
-    chart.innerHTML = `<div class="split caption"><b>${unit} ${pdpc ? "incidents by publication" : occurred ? "incident dates" : "disclosures"} · ${range}</b><div class=legend><span>${choices[0]}</span><span>${choices[1]}</span></div></div><div class="plot ${!period ? "annual" : ""}">
+    chart.innerHTML = `<div class="split caption"><b>${unit} ${listed ? "listings" : pdpc ? "incidents by PDPC date" : occurred ? "incident dates" : "disclosures"} · ${range}</b><div class=legend><span>${legend[0]}</span><span>${legend[1]}</span></div></div><div class="plot ${!period ? "annual" : ""}">
   ${days
     .map(({ from, to, n, primary }, i) => {
-      const text =
-        dateLabel(from, to) +
-        ", " +
-        primary +
-        " " +
-        choices[0].toLowerCase() +
-        ", " +
-        (n - primary) +
-        " " +
-        choices[1].toLowerCase();
+      const text = [dateLabel(from, to), ...splitCounts(primary, n)].join(", ");
       const axis = !period
         ? from.slice(0, 4)
         : period === 365
@@ -785,67 +814,40 @@ function directory(page, p) {
           : format(from, false);
       return `<button class=day data-i="${i}" aria-label="${text}" aria-pressed="${from === bin?.[0]}" ${n ? "" : "disabled"}><i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,#3167dc " + (primary / n) * 100 + "%,#afcaff " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span>${!period || i % step === 0 ? axis : ""}</span></button>`;
     })
-    .join("")}</div><div class=readout id=readout></div>`;
+    .join("")}</div>`;
     const hint = !list.length
       ? "No entries for the selected filters."
       : patterns
-        ? "Select a bar to open the corresponding timeline."
+        ? "Select a bar to open the timeline."
         : occurred
           ? "Only records with a known incident date are shown."
-          : "Select a bar to narrow the timeline.";
+          : "Select a bar to filter.";
     const say = (t) => ($("readout").textContent = t);
     say(hint);
-    // Give small bars a full-size alternative with the same filters and drill-down.
-    if (list.length) {
-      optionsPanel.insertAdjacentHTML(
-        "afterbegin",
-        `<details class="counts" ${keepCounts ? "open" : ""}>
-        <summary>Counts table</summary>
-        <table><thead><tr><th scope="col">Period</th>${choices.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead>
-        <tbody>${days
-          .map(({ from, to, primary, n }, i) => {
-            const label = dateLabel(from, to);
-            const row = n
-              ? `<button data-i="${i}" aria-pressed="${from === bin?.[0]}">${label}</button>`
-              : label;
-            return `<tr><th scope="row">${row}</th><td>${primary}</td><td>${n - primary}</td></tr>`;
-          })
-          .join("")}</tbody></table></details>`,
-      );
-    }
     chart.querySelectorAll(".day").forEach((b) => {
       b.onfocus = b.onmouseenter = () => say(b.getAttribute("aria-label"));
       b.onblur = b.onmouseleave = () => say(hint);
+      b.onclick = () => {
+        const { from, to } = days[b.dataset.i];
+        bin = bin?.[0] === from ? null : [from, to];
+        if (patterns) go("register", params());
+        else {
+          filter();
+          chart
+            .querySelector(`.plot [data-i="${b.dataset.i}"]`)
+            .focus({ preventScroll: true });
+        }
+      };
     });
-    content
-      .querySelectorAll("#chart [data-i], .counts [data-i]")
-      .forEach((b) => {
-        b.onclick = () => {
-          const { from, to } = days[b.dataset.i];
-          const table = b.closest(".counts");
-          bin = bin?.[0] === from ? null : [from, to];
-          if (patterns) go("register", params());
-          else {
-            if (table) table.open = false;
-            filter();
-            if (table && bin) {
-              $("clear").focus({ preventScroll: true });
-              $("summary").scrollIntoView({ block: "center" });
-            } else {
-              chart
-                .querySelector(`.plot [data-i="${b.dataset.i}"]`)
-                .focus({ preventScroll: true });
-            }
-          }
-        };
-      });
     if (!q.value && !bin) move(".bar", { scaleY: [0, 1] }, 0.32);
     rows.innerHTML = "";
-    $("endnote").textContent = pdpc
-      ? "One PDPC publication can cover several incidents."
-      : occurred
-        ? "Only incidents with a documented date are shown."
-        : "Disclosure dates may be later than the incident.";
+    $("endnote").textContent = listed
+      ? "Each incident appears once, by public disclosure date when known or by PDPC publication date otherwise."
+      : pdpc
+        ? "One PDPC publication can cover several incidents."
+        : occurred
+          ? "Only incidents with a documented date are shown."
+          : "Disclosure dates may be later than the incident.";
     if (!visible.length) {
       rows.innerHTML =
         outside.length || more.length
@@ -1006,7 +1008,7 @@ function directory(page, p) {
       const tag = pdpc ? r.regulatory.outcome : r.status;
       const hour = !byMonth
         ? d.slice(0, 4)
-        : mode === "news" && r.disclosed.includes("T")
+        : (listed || mode === "news") && r.disclosed?.includes("T")
           ? r.disclosed.slice(11, 16) + " SGT"
           : "";
       const changed = activity(r, mode);
@@ -1029,6 +1031,7 @@ function directory(page, p) {
             ? impact(r)
             : "";
       const meta = [
+        listed && !r.disclosed ? "PDPC publication" : "",
         r.sector,
         amount,
         hint || number(r.sources.length, "source"),
@@ -1036,7 +1039,7 @@ function directory(page, p) {
       link.innerHTML = `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>
       <span class=story>${brand(r)}
         <span class=story-head><strong>${esc(r.organisation)}</strong>
-        <span class="tag ${(pdpc ? tag !== "Voluntary undertaking" : tag === choices[1]) ? "pending" : ""}">${esc(tag)}</span></span>
+        <span class="tag ${(pdpc ? tag !== "Voluntary undertaking" : tag === "Reported") ? "pending" : ""}">${esc(tag)}</span></span>
         <span class=story-title>${esc(caption(r))}</span>
         <span class=meta>${meta.map((v) => `<span>${esc(v)}</span>`).join("")}</span>
       </span>ICON_ChevronRight`;
@@ -1062,28 +1065,21 @@ function directory(page, p) {
         filter();
       }),
   );
-  for (const m of names)
-    $(m).onclick = () => {
-      if (mode !== m) {
-        const link = pack(page, {
-          ...params(),
-          mode: m,
-          interval: null,
-          status: "",
-          days: m !== "news" ? 0 : 90,
-          bin: null,
-        });
-        history.pushState(null, "", link);
-        directory(page, parsed()[1]);
-        $(m).focus({ preventScroll: true });
-      }
-    };
+  basis.onchange = () => {
+    setStatuses(state.value);
+    bin = null;
+    metric = basis.value === "pdpc" ? 3 : 0;
+    filter();
+  };
   $("reset").onclick = () => {
+    basis.value = "listed";
+    setStatuses("");
+    toggle(false);
     sort = "newest";
     if ($("sort")) $("sort").value = sort;
     q.value = sector.value = state.value = field.value = "";
     period = defaultPeriod;
-    metric = pdpc ? 3 : 0;
+    metric = 0;
     bin = null;
     filter();
   };

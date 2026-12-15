@@ -54,7 +54,7 @@ test("Calendar days and weeks use Singapore boundaries", () => {
   );
 });
 test("Every chart selection returns the same timeline IDs", () => {
-  for (const mode of ["pdpc", "news"])
+  for (const mode of ["listed", "pdpc", "news", "occurred"])
     for (const period of [7, 28, 90, 365, 0]) {
       const r = list(mode, period);
       const bars = buckets(r, release.through, mode, period);

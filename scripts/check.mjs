@@ -7,7 +7,7 @@ import { records, release, archive, requests, health } from "./load.mjs";
 import { intervals } from "../src/claims.js";
 import { select, buckets } from "../src/model.js";
 const file = pathToFileURL("dist/index.html").href;
-const list = (period, mode = "news") =>
+const list = (period, mode = "listed") =>
   select(records, release.through, { period, mode });
 const b = await chromium.launch(
   process.env.BROWSER_CHANNEL === "chromium" ? {} : { channel: "chrome" },
@@ -20,6 +20,12 @@ try {
   p.on("request", (r) => {
     if (/^https?:/.test(r.url())) errors.push(r.url());
   });
+  const chooseBasis = async (mode) => {
+    if (!(await p.isVisible("#basis"))) await p.click("#filters");
+    await p.selectOption("#basis", mode);
+    assert.equal(await p.inputValue("#basis"), mode);
+    assert.match(p.url(), new RegExp("mode=" + mode));
+  };
   const searchMetrics = async () =>
     p.locator(".query input").evaluate((input) => {
       const box = input.getBoundingClientRect(),
@@ -365,10 +371,12 @@ try {
     await p.goto(file + "#register?days=28");
     await p.waitForSelector("#q");
     assert.equal(control[5], 0);
+    assert.equal(await p.inputValue("#basis"), "listed");
+    assert.equal(await p.locator(".counts,.date-basis").count(), 0);
     if (width <= 760) {
       assert.equal(await p.locator(".tools select:visible").count(), 0);
       await p.click("#filters");
-      assert.equal(await p.locator(".tools select:visible").count(), 3);
+      assert.equal(await p.locator(".tools select:visible").count(), 4);
       await p.click("#filters");
     }
     assert.equal(control[0], width <= 930 ? 44 : 40);
@@ -406,7 +414,16 @@ try {
     await count(list(7).length);
     await p.click('[data-h="365"]');
     await count(list(365).length);
-    const monthly = buckets(list(365), release.through, "news", 365);
+    const monthly = buckets(list(365), release.through, "listed", 365);
+    assert.deepEqual(
+      await p
+        .locator(".legend span")
+        .evaluateAll((xs) => xs.map((el) => parseInt(el.textContent, 10))),
+      [
+        list(365).filter((r) => r.disclosed).length,
+        list(365).filter((r) => !r.disclosed).length,
+      ],
+    );
     assert(
       await p
         .locator(".day span")
@@ -420,7 +437,7 @@ try {
     if (width === 390 && release.version === "2026-12-14.13")
       assert.equal(
         await p.locator(".story .brand img").count(),
-        list(365).length,
+        list(365).filter(brand).length,
       );
     assert.equal(await p.locator(".plot .day").count(), monthly.length);
     await fit();
@@ -468,7 +485,7 @@ try {
         const actual = await ids();
         assert.deepEqual(
           actual,
-          orderRows(list(28), "news", order).map((r) => r.id),
+          orderRows(list(28), "listed", order).map((r) => r.id),
         );
         await fit();
       }
@@ -480,6 +497,9 @@ try {
       assert.equal(await p.inputValue("#sort"), "largest");
       assert.equal(await p.locator(".item:focus").count(), 1);
       await p.fill("#q", "K Box Entertainment");
+      await chooseBasis("news");
+      assert.equal(await p.inputValue("#q"), "K Box Entertainment");
+      assert.equal(await p.inputValue("#sort"), "largest");
       await p.locator("#earlier .other").press("Enter");
       await p.waitForSelector('.item[href^="#SG-3081"]');
       assert.equal(await p.inputValue("#q"), "K Box Entertainment");
@@ -531,11 +551,14 @@ try {
     if (width <= 760) await p.click("#filters");
     await p.selectOption("#state", "Reported");
     await count(list(28).filter((r) => r.status === "Reported").length);
-    await p.click("#reset");
-    await p.click("#pdpc");
+    await chooseBasis("news");
+    assert.equal(await p.inputValue("#state"), "Reported");
+    await chooseBasis("pdpc");
+    assert.equal(await p.inputValue("#state"), "");
+    await count(list(28, "pdpc").length);
+    await p.click('[data-h="0"]');
     await count(list(0, "pdpc").length);
     await fit();
-    if (width <= 760) await p.click("#filters");
     for (const outcome of [
       "Warning",
       "Directions",
@@ -549,7 +572,9 @@ try {
       await fit();
     }
     await p.click("#reset");
-    await p.click("#news");
+    assert.equal(await p.inputValue("#basis"), "listed");
+    await count(list(28).length);
+    await p.click('[data-h="90"]');
     await count(list(90).length);
     await p.click('nav a[href^="#patterns"]');
     await p.waitForSelector(".weeks");
@@ -568,11 +593,11 @@ try {
     await p.click(".return");
     await p.waitForSelector("#interval");
     assert.equal(await p.inputValue("#interval"), "1");
-    await p.click("#pdpc");
+    await chooseBasis("pdpc");
     assert.equal(await p.inputValue("#interval"), "3");
     await p.locator(".effects summary").first().press("Enter");
     await fit();
-    await p.click("#news");
+    await chooseBasis("news");
     assert.equal(await p.inputValue("#interval"), "0");
     const sector = p.locator(".sectorbar").first();
     const expected = +(await sector.locator("b").innerText());
@@ -588,7 +613,7 @@ try {
     await p.click('[data-h="0"]');
     await count(list(0).length);
     await p.locator(".annual .day").first().press("Enter");
-    await count(list(0).filter((x) => x.disclosed.startsWith("2013")).length);
+    await count(buckets(list(0), release.through, "listed", 0)[0].n);
     await fit();
     await p.click('.byline a[href="#archive"]');
     await p.waitForSelector(".publication");
@@ -956,9 +981,11 @@ try {
   );
   const noJS = await b.newPage({ javaScriptEnabled: false });
   await noJS.goto(file);
-  assert.equal(
-    await noJS.locator("noscript #register a:not(.scan-warning)").count(),
-    list(0).length + list(0, "pdpc").length,
+  assert.deepEqual(
+    await noJS
+      .locator("noscript #register a:not(.scan-warning)")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
+    list(0).map((r) => `incidents/${r.id}.html`),
   );
   for (const name of ["notices", "sources", "method", "data", "contribute"]) {
     await noJS

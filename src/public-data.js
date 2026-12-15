@@ -1,8 +1,7 @@
-import { tableCSV } from "./model.js";
+import { listingDate, tableCSV } from "./model.js";
+export { listingDate };
 
 // Keep service relationships and similarly named businesses out of one another's histories.
-export const listingDate = (r) =>
-  r.disclosed?.slice(0, 10) || r.regulatory.published;
 export const byLatest = (a, b) =>
   listingDate(b).localeCompare(listingDate(a)) || a.id.localeCompare(b.id);
 

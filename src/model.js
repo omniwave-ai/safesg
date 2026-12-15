@@ -2,10 +2,14 @@ import { measures, scopeReason, overviewScope } from "./geography.js";
 import { claims, intervals, timings } from "./claims.js";
 // Local calendar keys are ISO days in Singapore. UTC arithmetic avoids the reader's time zone.
 export const fourWeeks = 4 * 7;
+export const listingDate = (r) =>
+  r.disclosed?.slice(0, 10) || r.regulatory?.published;
 export const dayOf = (r, mode) =>
-  mode === "pdpc"
-    ? r.regulatory?.published
-    : (mode === "occurred" ? r.occurred : r.disclosed)?.slice(0, 10);
+  mode === "listed"
+    ? listingDate(r)
+    : mode === "pdpc"
+      ? r.regulatory?.published
+      : (mode === "occurred" ? r.occurred : r.disclosed)?.slice(0, 10);
 
 // Each date belongs to its own year. Coverage is measured within the PDPC
 // publication cohort, even when a known disclosure fell in an earlier year.
@@ -127,9 +131,11 @@ export function buckets(records, through, mode, period) {
       (r) => dayOf(r, mode) >= from && dayOf(r, mode) <= to,
     );
     const primary = included.filter((r) =>
-      mode === "pdpc"
-        ? r.regulatory.outcome === "Voluntary undertaking"
-        : r.status === "Confirmed",
+      mode === "listed"
+        ? r.disclosed
+        : mode === "pdpc"
+          ? r.regulatory.outcome === "Voluntary undertaking"
+          : r.status === "Confirmed",
     ).length;
     result.push({ from, to, n: included.length, primary });
     from = shift(to, 1);
