@@ -21,6 +21,7 @@ import { intervals } from "./claims.js";
 import { animate } from "motion/mini";
 import {
   dayOf,
+  yearlyCoverage,
   fourWeeks,
   shift,
   format,
@@ -73,7 +74,33 @@ const fields = countBy(records, "information")
   .sort();
 const publications = (rows) =>
   new Set(rows.map((r) => r.regulatory?.publication_url).filter(Boolean)).size;
-const names = ["news", "pdpc"];
+const names = ["news", "occurred", "pdpc"];
+const dateViews = {
+  news: "Disclosures",
+  occurred: "Incident dates",
+  pdpc: "PDPC publications",
+};
+const dateLabels = {
+  news: "disclosure",
+  occurred: "incident",
+  pdpc: "publication",
+};
+const annual = yearlyCoverage(records, through);
+function coverageTable() {
+  const link = (row, mode) => {
+    const y = row.year,
+      n = row[mode];
+    if (!n) return "0";
+    const to = y === through.slice(0, 4) ? through : y + "-12-31";
+    const url = pack("register", { mode, days: 0, bin: y + "-01-01_" + to });
+    return `<a href="${esc(url)}" data-coverage="${y}" data-mode="${mode}" aria-label="${y}, ${n} by ${dateLabels[mode]} date">${n}</a>`;
+  };
+  return `<details class="history-coverage"><summary>Coverage by year</summary>
+  <p>Across the full register, ${all("occurred").length} of ${records.length} records have an incident date and ${all("news").length} have a public disclosure date. A record can appear in different years. Choose a count to see those records.</p>
+  <table class="history-grid"><thead><tr><th scope="col">Year</th><th scope="col">Disclosed</th><th scope="col">Occurred</th><th scope="col">PDPC</th><th scope="col">Disclosure known</th></tr></thead>
+  <tbody>${annual.map((r) => `<tr><th scope="row">${r.year}</th>${names.map((mode) => `<td>${link(r, mode)}</td>`).join("")}<td>${r.pdpc ? `<span class="known" style="--share:${(100 * r.dated) / r.pdpc}%">${r.dated} of ${r.pdpc}</span>` : "–"}</td></tr>`).join("")}</tbody></table>
+  <p>The last column counts records published by the PDPC that year with a known public disclosure date in any year. This measures gaps in SafeSG. The total number of incidents in Singapore is unknown.</p></details>`;
+}
 const periods = [7, fourWeeks, 90, 365, 0],
   periodsText = ["7 days", "4 weeks", "90 days", "365 days", "All"];
 const label = (mode) =>
@@ -557,12 +584,13 @@ function render() {
 function directory(page, p) {
   const patterns = page === "patterns";
   let mode = names.includes(p.mode) ? p.mode : "news";
-  const defaultPeriod = mode === "pdpc" ? 0 : patterns ? 90 : fourWeeks;
+  const defaultPeriod = mode !== "news" ? 0 : patterns ? 90 : fourWeeks;
   const requested =
     p.days === "1" ? 7 : p.days === "30" ? fourWeeks : Number(p.days);
   let period = periods.includes(requested) ? requested : defaultPeriod;
   const choices = label(mode),
-    pdpc = mode === "pdpc";
+    pdpc = mode === "pdpc",
+    occurred = mode === "occurred";
   let sort = Object.hasOwn(orders, p.sort) ? p.sort : "newest";
   const bins = p.bin?.split("_");
   let bin =
@@ -584,10 +612,10 @@ function directory(page, p) {
  <p>${patterns ? "Explore what was affected and how long it took for incidents to become public. Open a bar to read the records behind it." : 'Check what was exposed. <a href="#notices">Advice &amp; notices →</a>'}</p>
  <div class=byline>Partial coverage · Through ${end} SGT <a href="#archive">PDPC index ↗</a></div>
  ${patterns ? '<div class="byline"><a href="#impact">Explore all ' + records.length + ' impact profiles →</a><a href="#notices">Compare notices →</a></div>' : ""}
- ${!pdpc && !patterns && followups.length ? `<div class="followups" role="region" aria-label="Recent updates">${latest.map(({ record: r, text, date }) => `<a href="#${r.id}">${brand(r)}<span><b>${format(date, false)} update</b> · ${esc(text.split(/(?<=\.) /)[0])} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>
- <div class="split switch"><div class=views><button id=news aria-pressed="${!pdpc}">Disclosures</button><button id=pdpc aria-pressed="${pdpc}">PDPC publications</button></div>
+ ${mode === "news" && !patterns && followups.length ? `<div class="followups" role="region" aria-label="Recent updates">${latest.map(({ record: r, text, date }) => `<a href="#${r.id}">${brand(r)}<span><b>${format(date, false)} update</b> · ${esc(text.split(/(?<=\.) /)[0])} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>
+ <div class="split switch"><div class="views date-basis" role=group aria-label="Timeline date">${names.map((m) => `<button id="${m}" aria-label="${dateViews[m]}" aria-pressed="${mode === m}">${m === "pdpc" ? "PDPC<span> publications</span>" : dateViews[m]}</button>`).join("")}</div>
  <div class=seg>${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
- <div id=chart></div><div class="tools filter-row">${searchBox()}
+ <div id=chart></div><div class="chart-options">${coverageTable()}</div><div class="tools filter-row">${searchBox()}
  <button id=filters aria-expanded="false" aria-label="More filters">ICON_FilterLines</button><select id=sector aria-label="Sector"><option value="">All sectors</option>${options(sectors, p.sector)}</select><select id=state aria-label="Status"><option value="">${pdpc ? "All outcomes" : "All statuses"}</option>${options(pdpc ? ["Voluntary undertaking", "Financial penalty", "Warning", "Directions"] : choices, p.status)}</select>
  <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select>${resetButton()}</div>
  <div id=summary class=split><span id=count aria-live=polite></span><button id=clear hidden></button>${
@@ -666,21 +694,26 @@ function directory(page, p) {
             (r) => !visible.includes(r),
           )
         : [];
-    const other = pdpc ? "news" : "pdpc";
+    const alternatives = names.filter((m) => m !== mode);
     const more =
       q.value.trim().length > 1
-        ? select(records, through, {
-            ...filters(),
-            mode: other,
-            status: "",
-            period: 0,
-          }).filter((r) => !dayOf(r, mode))
+        ? alternatives
+            .map((other) => ({
+              other,
+              count: select(records, through, {
+                ...filters(),
+                mode: other,
+                status: "",
+                period: 0,
+              }).filter((r) => !dayOf(r, mode)).length,
+            }))
+            .filter((hit) => hit.count)
         : [];
     earlier.hidden = !outside.length && !more.length;
     earlier.innerHTML = outside.length
       ? `<a href="${esc(pack(page, { ...params(), days: 0, bin: null }))}">Show all dates · ${outside.length} more ${outside.length === 1 ? "match" : "matches"} outside this range →</a>`
       : "";
-    if (more.length) {
+    for (const { other, count } of more) {
       const moreURL = pack(page, {
         ...params(),
         mode: other,
@@ -691,17 +724,19 @@ function directory(page, p) {
       });
       earlier.insertAdjacentHTML(
         "beforeend",
-        `<a class="other" href="${esc(moreURL)}">${more.length} ${more.length === 1 ? "match" : "matches"} only in ${pdpc ? "disclosures" : "PDPC publications"} · Search there →</a>`,
+        `<a class="other" href="${esc(moreURL)}">${count} ${count === 1 ? "match" : "matches"} with no ${dateLabels[mode]} date · ${dateViews[other]} →</a>`,
       );
     }
     $("count").textContent =
-      number(visible.length, pdpc ? "incident" : "disclosure") +
+      number(visible.length, mode === "news" ? "disclosure" : "incident") +
       " · " +
       (pdpc
         ? number(publications(visible), "PDPC publication")
-        : visible.filter((r) => dayOf(r, mode) === through).length +
-          " on " +
-          format(through, false));
+        : occurred
+          ? "by incident date"
+          : visible.filter((r) => dayOf(r, mode) === through).length +
+            " on " +
+            format(through, false));
     $("clear").hidden = !bin;
     if (bin) $("clear").textContent = dateLabel(...bin) + " ×";
     $("clear").onclick = () => {
@@ -720,11 +755,14 @@ function directory(page, p) {
     const range = period
       ? dateLabel(shift(through, 1 - period), through)
       : "All recorded dates";
-    const keepCounts = chart.querySelector("details")?.open;
+    const optionsPanel = content.querySelector(".chart-options");
+    const counts = optionsPanel.querySelector(".counts");
+    const keepCounts = counts?.open;
+    counts?.remove();
     const step = Math.ceil(
       days.length / (period === fourWeeks || period === 90 ? 6 : 7),
     );
-    chart.innerHTML = `<div class="split caption"><b>${unit} ${pdpc ? "incidents by publication" : "disclosures"} · ${range}</b><div class=legend><span>${choices[0]}</span><span>${choices[1]}</span></div></div><div class="plot ${!period ? "annual" : ""}">
+    chart.innerHTML = `<div class="split caption"><b>${unit} ${pdpc ? "incidents by publication" : occurred ? "incident dates" : "disclosures"} · ${range}</b><div class=legend><span>${choices[0]}</span><span>${choices[1]}</span></div></div><div class="plot ${!period ? "annual" : ""}">
   ${days
     .map(({ from, to, n, primary }, i) => {
       const text =
@@ -752,15 +790,17 @@ function directory(page, p) {
       ? "No entries for the selected filters."
       : patterns
         ? "Select a bar to open the corresponding timeline."
-        : "Select a bar to narrow the timeline.";
+        : occurred
+          ? "Only records with a known incident date are shown."
+          : "Select a bar to narrow the timeline.";
     const say = (t) => ($("readout").textContent = t);
     say(hint);
     // Give small bars a full-size alternative with the same filters and drill-down.
     if (list.length) {
-      chart.insertAdjacentHTML(
-        "beforeend",
+      optionsPanel.insertAdjacentHTML(
+        "afterbegin",
         `<details class="counts" ${keepCounts ? "open" : ""}>
-        <summary>Show counts as a table</summary>
+        <summary>Counts table</summary>
         <table><thead><tr><th scope="col">Period</th>${choices.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead>
         <tbody>${days
           .map(({ from, to, primary, n }, i) => {
@@ -777,31 +817,35 @@ function directory(page, p) {
       b.onfocus = b.onmouseenter = () => say(b.getAttribute("aria-label"));
       b.onblur = b.onmouseleave = () => say(hint);
     });
-    chart.querySelectorAll("[data-i]").forEach((b) => {
-      b.onclick = () => {
-        const { from, to } = days[b.dataset.i];
-        const table = b.closest(".counts");
-        bin = bin?.[0] === from ? null : [from, to];
-        if (patterns) go("register", params());
-        else {
-          if (table) table.open = false;
-          filter();
-          if (table && bin) {
-            $("clear").focus({ preventScroll: true });
-            $("summary").scrollIntoView({ block: "center" });
-          } else {
-            chart
-              .querySelector(`.plot [data-i="${b.dataset.i}"]`)
-              .focus({ preventScroll: true });
+    content
+      .querySelectorAll("#chart [data-i], .counts [data-i]")
+      .forEach((b) => {
+        b.onclick = () => {
+          const { from, to } = days[b.dataset.i];
+          const table = b.closest(".counts");
+          bin = bin?.[0] === from ? null : [from, to];
+          if (patterns) go("register", params());
+          else {
+            if (table) table.open = false;
+            filter();
+            if (table && bin) {
+              $("clear").focus({ preventScroll: true });
+              $("summary").scrollIntoView({ block: "center" });
+            } else {
+              chart
+                .querySelector(`.plot [data-i="${b.dataset.i}"]`)
+                .focus({ preventScroll: true });
+            }
           }
-        }
-      };
-    });
+        };
+      });
     if (!q.value && !bin) move(".bar", { scaleY: [0, 1] }, 0.32);
     rows.innerHTML = "";
     $("endnote").textContent = pdpc
       ? "One PDPC publication can cover several incidents."
-      : "Disclosure dates may be later than the incident.";
+      : occurred
+        ? "Only incidents with a documented date are shown."
+        : "Disclosure dates may be later than the incident.";
     if (!visible.length) {
       rows.innerHTML =
         outside.length || more.length
@@ -921,7 +965,7 @@ function directory(page, p) {
         ? "Ranked by reported people across all locations. Other units and unknown counts appear last."
         : sort === "updated"
           ? "Ordered by the latest dated follow-up or original listing. Filters and chart use " +
-            (pdpc ? "publication" : "disclosure") +
+            dateLabels[mode] +
             " dates."
           : "";
     if (note) rows.innerHTML = '<p class="order-note">' + esc(note) + "</p>";
@@ -962,7 +1006,7 @@ function directory(page, p) {
       const tag = pdpc ? r.regulatory.outcome : r.status;
       const hour = !byMonth
         ? d.slice(0, 4)
-        : !pdpc && r.disclosed.includes("T")
+        : mode === "news" && r.disclosed.includes("T")
           ? r.disclosed.slice(11, 16) + " SGT"
           : "";
       const changed = activity(r, mode);
@@ -1026,7 +1070,7 @@ function directory(page, p) {
           mode: m,
           interval: null,
           status: "",
-          days: m === "pdpc" ? 0 : 90,
+          days: m !== "news" ? 0 : 90,
           bin: null,
         });
         history.pushState(null, "", link);

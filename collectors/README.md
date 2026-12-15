@@ -18,6 +18,14 @@ codex login status
 
 These commands run one cycle. Installing the project creates no scheduled tasks. The SafeSG operator uses a local Codex task every four hours with the second command. It needs the device available and the app running. Check the latest completed cycle after sleep or downtime. A local scheduler or OpenClaw can run the same command from the project root with the virtual environment and CLI on its path. A file lock rejects overlapping pipeline runs. A nonzero exit flags a discovery failure, failed retrieval attempted in this cycle, failed model batch or conflicting publication metadata. Inspect missing evidence and the last completed timestamp even on success. A missed poll cannot show that nothing happened.
 
+## Private historical follow-up
+
+Run `python -B collectors/history.py` after the main cycle. It checks the public CPIB, Ministry of Home Affairs and Ministry of Law sitemaps for possible incidents and parliamentary replies. It also checks recent Singapore Courts judgments, including the judgment text when the citation matches. Results are leads. A reference to a law or an allegation may be unrelated to any new incident. The latest judgments page can miss older decisions. Only links, check information and document fingerprints persist. Previously checked judgments are eligible again after seven days.
+
+Review `.local/historical-discovery.json` for individual source failures, links, receipts and up to three outstanding incident IDs. The rotation covers records with a 2019–2025 PDPC publication missing a public disclosure date. It skips pending disclosure proposals in the optional private `.local/historical-triangulation.json` file and registered leads. Remaining items rotate by oldest check, with the largest reported values first among ties. Those values may count different units. A search with no result can recur after 30 days.
+
+For each ID, compare the original decision to dated notices and reporting. Separately, use public search restricted to `site:links.sgx.com` for recent issuer notices and read the dated filings. This is a search of indexed filings with incomplete coverage. The SGX announcements listing was inaccessible to the collector. Record each search using `python -B collectors/history.py SUBJECT RESULT`. Use the real ID or `SGX` as SUBJECT. Use `no-new-evidence`, `unavailable` or `lead --url PUBLIC_HTTPS_URL --published YYYY-MM-DD` as RESULT. The publication date belongs to the linked source. An editor checks whether it establishes a public disclosure. These checks and receipts stay separate from the 18 public availability checks and have no publishing step.
+
 ## Sources
 
 The reviewed entry points live in [direct.py](direct.py) and [discover.py](discover.py). There are 18 checks, including multiple feeds for some publishers. No breach tracker or third-party incident database is consulted.

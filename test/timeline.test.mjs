@@ -1,0 +1,57 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { records, release } from "../scripts/load.mjs";
+import { select, yearlyCoverage, dayOf, buckets } from "../src/model.js";
+
+test("Only explicitly dated occurrences enter the incident timeline", () => {
+  const items = select(records, release.through, {
+    mode: "occurred",
+    period: 0,
+  });
+  const days = items.map((r) => dayOf(r, "occurred"));
+  assert.deepEqual(days, days.slice().sort().reverse());
+  assert(items.every((r) => r.occurred));
+  assert.equal(
+    items.length,
+    records.filter(
+      (r) => r.occurred && r.occurred.slice(0, 10) <= release.through,
+    ).length,
+  );
+  assert.equal(
+    buckets(items, release.through, "occurred", 0).reduce((n, x) => n + x.n, 0),
+    items.length,
+  );
+  assert.equal(
+    dayOf(
+      { disclosed: "2022-01-01", regulatory: { published: "2025-10-10" } },
+      "occurred",
+    ),
+    undefined,
+  );
+});
+test("Yearly disclosure coverage uses the PDPC cohort, even across years", () => {
+  const rows = [
+    {
+      occurred: "2019-03-01",
+      disclosed: "2020-01-10T09:00:00+08:00",
+      regulatory: { published: "2021-02-01" },
+    },
+    { regulatory: { published: "2021-02-01" } },
+    { disclosed: "2024-01-01", regulatory: { published: "2022-04-01" } },
+  ];
+  assert.deepEqual(yearlyCoverage(rows, "2021-12-31"), [
+    { year: "2021", occurred: 0, news: 0, pdpc: 2, dated: 1 },
+    { year: "2020", occurred: 0, news: 1, pdpc: 0, dated: 0 },
+    { year: "2019", occurred: 1, news: 0, pdpc: 0, dated: 0 },
+  ]);
+  if (release.version !== "2026-12-14.13") return;
+  const period = yearlyCoverage(records, release.through).filter(
+    (r) => r.year >= "2019" && r.year <= "2025",
+  );
+  assert.deepEqual(
+    ["occurred", "news", "pdpc", "dated"].map((k) =>
+      period.reduce((n, x) => n + x[k], 0),
+    ),
+    [29, 50, 258, 32],
+  );
+});

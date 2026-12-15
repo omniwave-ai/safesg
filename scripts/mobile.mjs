@@ -75,6 +75,29 @@ async function check(browser, width, height) {
       assert.equal(await p.locator("#rows .item").count(), total);
       await p.tap("#clear");
     }
+    await p.tap("#occurred");
+    await p.waitForSelector('#occurred[aria-pressed="true"]');
+    await p.tap(".history-coverage summary");
+    await fit();
+    const headings = p.locator(".history-grid thead th:not(:last-child)");
+    assert(
+      await headings.evaluateAll((nodes) =>
+        nodes.every((node) => {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          return (
+            range.getClientRects().length === 1 &&
+            node.scrollWidth <= node.clientWidth + 1
+          );
+        }),
+      ),
+    );
+    const target = p.locator('.history-grid [data-mode="pdpc"]').first();
+    const expected = Number(await target.innerText());
+    await target.tap();
+    await p.waitForSelector('#pdpc[aria-pressed="true"]');
+    assert.equal(await p.locator("#rows .item").count(), expected);
+    await fit();
     await p.goto(base + "#patterns?days=90");
     await p.waitForSelector("#chart");
     if (await p.locator(".weeks a").count()) {

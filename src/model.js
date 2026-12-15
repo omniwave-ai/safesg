@@ -3,7 +3,30 @@ import { claims, intervals, timings } from "./claims.js";
 // Local calendar keys are ISO days in Singapore. UTC arithmetic avoids the reader's time zone.
 export const fourWeeks = 4 * 7;
 export const dayOf = (r, mode) =>
-  mode === "pdpc" ? r.regulatory?.published : r.disclosed?.slice(0, 10);
+  mode === "pdpc"
+    ? r.regulatory?.published
+    : (mode === "occurred" ? r.occurred : r.disclosed)?.slice(0, 10);
+
+// Each date belongs to its own year. Coverage is measured within the PDPC
+// publication cohort, even when a known disclosure fell in an earlier year.
+export function yearlyCoverage(records, through) {
+  const years = new Map();
+  for (const r of records) {
+    for (const mode of ["news", "occurred", "pdpc"]) {
+      const day = dayOf(r, mode);
+      if (!day || day > through) continue;
+      const year = day.slice(0, 4);
+      if (!years.has(year))
+        years.set(year, { year, news: 0, occurred: 0, pdpc: 0, dated: 0 });
+      const row = years.get(year);
+      row[mode]++;
+      if (mode === "pdpc" && dayOf(r, "news") && dayOf(r, "news") <= through)
+        row.dated++;
+    }
+  }
+  return [...years.values()].sort((a, b) => b.year.localeCompare(a.year));
+}
+
 export function shift(day, n) {
   const d = new Date(day + "T00:00:00Z");
   d.setUTCDate(d.getUTCDate() + n);
