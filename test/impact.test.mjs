@@ -82,7 +82,7 @@ test("Each incident contributes to one cell and one principal exposure", () => {
       list.filter((r) => r.sector === list[0].sector),
     );
   }
-  if (release.version === "2026-12-14.12") {
+  if (release.version === "2026-12-14.13") {
     assert.deepEqual(
       levels.map((l) => rows.filter((r) => r.profile.severity === l).length),
       [2, 109, 134, 21, 136],
@@ -116,7 +116,7 @@ test("An altered classification, unlisted citation or silent profile change fail
 });
 
 test("Scope follows people, units and markets in the cited source", () => {
-  if (release.version !== "2026-12-14.12") return;
+  if (release.version !== "2026-12-14.13") return;
   assert.equal(get("5197").impact.scope, "Regional");
   assert.equal(get("5197").profile.scale.people, 2760000);
   assert.equal(get("5203").profile.scale.people, 6241);
@@ -132,7 +132,7 @@ test("Scope follows people, units and markets in the cited source", () => {
   assert.equal(get("0009").profile.scale.people, null);
 });
 test("The 2019 customer count stays with the earlier Love, Bonito incident", () => {
-  if (release.version !== "2026-12-14.12") return;
+  if (release.version !== "2026-12-14.13") return;
   const older = get("3225");
   assert.equal(older.profile.scale.people, 5561);
   assert.deepEqual(

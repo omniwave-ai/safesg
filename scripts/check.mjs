@@ -166,6 +166,23 @@ try {
     );
     await chosen.first().locator("a").click();
     await p.waitForSelector(".ip-card");
+    // Compare across wrappers, including their padding and margins.
+    const gaps = await p.evaluate(() =>
+      [".reader", ".notice-evidence", ".ip-card"].map((selector) => {
+        const box = document.querySelector(selector);
+        return Math.round(
+          box.querySelector("h2").getBoundingClientRect().top -
+            box.previousElementSibling.getBoundingClientRect().bottom,
+        );
+      }),
+    );
+    const expectedGap = width <= 760 ? 28 : 32;
+    assert.deepEqual(
+      gaps,
+      [expectedGap, expectedGap, expectedGap],
+      "incident section spacing at " + width,
+    );
+
     await fit();
     await p.locator("a.return").click();
     await p.waitForSelector(".ip-results");
@@ -358,7 +375,7 @@ try {
     assert.equal(await p.locator(".day").count(), 28);
     const ticks = await p.locator(".day span:visible").allTextContents();
     assert(ticks.filter(Boolean).length >= 5, "Four-week date labels");
-    if (release.version === "2026-12-14.12") {
+    if (release.version === "2026-12-14.13") {
       const updates = p.getByRole("region", { name: "Recent updates" });
       assert.match(await updates.innerText(), /April 2022/);
       assert.match(await updates.innerText(), /before 1 August 2026/);
@@ -400,7 +417,7 @@ try {
             ).length >= 6,
         ),
     );
-    if (width === 390 && release.version === "2026-12-14.12")
+    if (width === 390 && release.version === "2026-12-14.13")
       assert.equal(
         await p.locator(".story .brand img").count(),
         list(365).length,

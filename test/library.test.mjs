@@ -37,7 +37,7 @@ test("Organisation histories partition the register by exact name and date", () 
     const dates = rows.map(listingDate);
     assert.deepEqual(dates, [...dates].sort().reverse());
   }
-  if (release.version === "2026-12-14.12") {
+  if (release.version === "2026-12-14.13") {
     assert.equal(groups.size, 372);
     assert.equal([...groups.values()].filter((a) => a.length > 1).length, 24);
     assert.deepEqual(
@@ -65,7 +65,7 @@ test("Contributor questions and exports use only eligible records", () => {
       rows.length + 1,
     );
   }
-  if (release.version === "2026-12-14.12")
+  if (release.version === "2026-12-14.13")
     assert.deepEqual(
       Object.values(lists).map((a) => a.length),
       [16, 129, 164, 280, 311],

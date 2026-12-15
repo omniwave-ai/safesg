@@ -53,7 +53,7 @@ test("All incident-level, supplemental and dated claims can be traced through th
     revisionsCSV(records).split("\r\n").length,
     records.flatMap((r) => r.revisions || []).length + 2,
   );
-  if (release.version === "2026-12-14.12") {
+  if (release.version === "2026-12-14.13") {
     assert.equal(rows.length, 6016);
     const multi = records.filter((r) => r.sources.length > 1);
     assert.equal(multi.length, 122);
@@ -66,7 +66,7 @@ test("All incident-level, supplemental and dated claims can be traced through th
 });
 test("Follow-ups can postdate the frozen timeline without moving the disclosure", () => {
   const r = record("SG-0004");
-  if (release.version === "2026-12-14.12") {
+  if (release.version === "2026-12-14.13") {
     assert.equal(r.disclosed, "2026-12-10");
     assert.equal(r.updates[0].date, "2026-12-15");
     assert.equal(r.notified, null);
@@ -156,7 +156,7 @@ test("Calendar intervals handle same-day, missing, reversed and even-sized sampl
     records.filter((x) => x.disclosed),
     0,
   );
-  if (release.version === "2026-12-14.12")
+  if (release.version === "2026-12-14.13")
     assert.deepEqual(
       [all.measured.length, all.missing, all.median],
       [31, 60, 7],

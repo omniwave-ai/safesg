@@ -22,7 +22,7 @@ test("One incident per ID, one source URL per decision, no double penalty", () =
   assert(!news.some((r) => r.id === "SG-0032"));
 });
 test("14 December edition reconciles", () => {
-  if (release.version !== "2026-12-14.12") return;
+  if (release.version !== "2026-12-14.13") return;
   assert.equal(records.length, 402);
   assert.deepEqual(
     [7, 28, 90, 365, 0].map((d) => list("news", d).length),
@@ -96,17 +96,17 @@ test("Historical coverage and publication-only decisions", () => {
   const news = list("news"),
     pdpc = list("pdpc");
   assert.equal(new Set(archive.map((x) => x.url)).size, archive.length);
-  if (release.version === "2026-12-14.12") assert.equal(archive.length, 388);
-  if (release.version === "2026-12-14.12")
+  if (release.version === "2026-12-14.13") assert.equal(archive.length, 388);
+  if (release.version === "2026-12-14.13")
     assert.equal(news.at(-1).disclosed, "2013-12-05");
-  if (release.version === "2026-12-14.12")
+  if (release.version === "2026-12-14.13")
     assert.equal(news.filter((r) => r.regulatory).length, 37);
   const yearly = buckets(news, release.through, "news", 0);
-  if (release.version === "2026-12-14.12") assert.equal(yearly.length, 14);
+  if (release.version === "2026-12-14.13") assert.equal(yearly.length, 14);
   assert(yearly.every((b) => b.from.slice(0, 4) === b.to.slice(0, 4)));
-  if (release.version === "2026-12-14.12")
+  if (release.version === "2026-12-14.13")
     assert.equal(list("news", 0, { q: "Fullerton Health" }).length, 2);
-  if (release.version === "2026-12-14.12")
+  if (release.version === "2026-12-14.13")
     assert(!news.some((r) => r.id === "SG-2016"));
   assert(pdpc.some((r) => r.id === "SG-2016"));
   assert(archive.some((e) => e.type === "No breach found by PDPC"));
@@ -137,7 +137,7 @@ test("A decision can cover multiple events and outcomes stay filterable", () => 
     counts.reduce((a, b) => a + b),
     linked.length,
   );
-  if (release.version === "2026-12-14.12")
+  if (release.version === "2026-12-14.13")
     assert.deepEqual(counts, [117, 150, 50, 31]);
 });
 
@@ -172,7 +172,7 @@ test("Source roles, risk labels and evidence references stay auditable", () => {
     assert(r.discovered);
     assert.equal(r.occurred, null);
   }
-  if (release.version === "2026-12-14.12") {
+  if (release.version === "2026-12-14.13") {
     assert.equal(records.filter((r) => r.assessment).length, 402);
     assert.equal(
       new Set(records.flatMap((r) => r.sources.map((s) => s.url))).size,

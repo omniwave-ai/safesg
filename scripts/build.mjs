@@ -80,7 +80,7 @@ write(
   "/status.json\n  Cache-Control: no-store\n/*\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n",
 );
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>SafeSG · Public disclosures</title><link>https://01-digital.com/</link><description>${esc(release.coverage)}</description>
+<rss version="2.0"><channel><title>SafeSG · Public disclosures</title><link>https://breaches.01-digital.com/</link><description>${esc(release.coverage)}</description>
 ${select(records, release.through, { mode: "news" })
   .map(
     (r) =>
