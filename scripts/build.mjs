@@ -75,9 +75,20 @@ const clock = read("src/scan-clock.js");
 const footer = (id) =>
   scannerFooter(health, id) + "<script>" + clock + "</script>";
 write("status.json", json({ site: "SafeSG", edition: release.version }));
+// Site-specific rules prevent speculative requests for incident navigation.
+// The host rejects speculative reads on this route even when the page is online.
+write("navigation.json", json({ prefetch: [] }));
 write(
   "_headers",
-  "/status.json\n  Cache-Control: no-store\n/*\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n",
+  `/status.json
+  Cache-Control: no-store
+/navigation.json
+  Content-Type: application/speculationrules+json
+/*
+  Speculation-Rules: "/navigation.json"
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+`,
 );
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>SafeSG · Public disclosures</title><link>https://breaches.01-digital.com/</link><description>${esc(release.coverage)}</description>
