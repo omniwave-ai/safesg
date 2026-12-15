@@ -155,7 +155,7 @@ const pages = {
   method: methodology,
   sources: `<h1>Sources &amp; coverage</h1><p>${release.coverage} Compiled on ${format(release.compiled)}. Some pages require a subscription or JavaScript.</p>
  <div id=health></div><h2>Where the evidence comes from</h2><p>We link to ${urls.size} original documents, including company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting. Open a publisher to see its sources.</p>
- <details class="explain"><summary>How we check sources and outages</summary><p>The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>The website checks its own availability separately. Each bar in the footer represents one source check in this edition. A successful check cannot establish complete coverage.</p></details>
+ <details class="explain"><summary>How we check sources and outages</summary><p>The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Each footer bar represents one source check. Online means the latest scan completed successfully within eight hours. The archive and downloads keep the scan recorded with each edition.</p></details>
  <div class="sourceList">${sourceCounts
    .map(
      ([p, n]) =>
@@ -251,6 +251,29 @@ const files = {
     sha256: checksums,
   }),
 };
+function renderCoverage() {
+  const panel = $("health");
+  if (!panel) return;
+  const open = panel.querySelector("details")?.open;
+  const focused = panel.querySelector("summary") === document.activeElement;
+  panel.innerHTML = healthHTML(
+    window.safeSGScan ?? health,
+    Date.now(),
+    !!window.safeSGScan,
+  );
+  if (open && panel.querySelector("details"))
+    panel.querySelector("details").open = true;
+  if (focused) panel.querySelector("summary")?.focus({ preventScroll: true });
+}
+window.addEventListener("safesg-scan", () => {
+  renderCoverage();
+  content.querySelector(".scan-warning")?.replaceWith(...warningNodes());
+});
+function warningNodes() {
+  const tmpl = document.createElement("template");
+  tmpl.innerHTML = scanWarning(window.safeSGScan ?? health);
+  return tmpl.content.childNodes;
+}
 function article(page, p) {
   content.innerHTML =
     (page === "data"
@@ -260,7 +283,7 @@ function article(page, p) {
     "</article>";
   if (page === "data")
     mountExplorer($("explorer"), { records, release, p, pack, download });
-  if ($("health")) $("health").innerHTML = healthHTML(health);
+  renderCoverage();
   const target = records.find((r) => r.id === p.id);
   const task =
     target && Object.hasOwn(workTypes, p.task) ? workTypes[p.task] : null;
@@ -499,7 +522,7 @@ function render() {
   const lead = content.querySelector(
     ".intro .byline, .dataset-meta, .notice-page .lead, .archive-tools",
   );
-  if (lead) lead.insertAdjacentHTML("afterend", scanWarning(health));
+  if (lead) lead.after(...warningNodes());
   if (returnTo?.url === location.hash) {
     const previous = [...content.querySelectorAll(returnTo.selector)].find(
       (a) => a.hash === returnTo.id,

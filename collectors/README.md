@@ -112,9 +112,15 @@ Read `run.rechecks.changes` and `run.rechecks.unavailable` in the report. An una
 .local/venv/bin/python -B collectors/recheck.py "$URL" "$FINGERPRINT" --reason "$REVIEW_NOTE"
 ```
 
-For a release, inspect the private summary and run `.local/venv/bin/python -B collectors/health.py` as a separate editorial step. It requires a matching report and cycle log, regenerates the aggregate from the database and compares it with the private snapshot before writing `data/health.json`. Review that file and rebuild the website. The regular task cannot promote a health snapshot. The public copy shows the last successful time for each source and a stale warning after eight hours. A failed or missing check cannot refresh the last success time.
+## Automatic scan status
 
-A site correction also needs a separate curated change. The checker never replaces the cited baseline or publishes an update.
+The existing four-hour Codex job runs the collector on the operator machine. That machine must be available for a scan to finish. After saving the private queue, cycle log and health summary, the pipeline automatically sends the completion timestamp, overall success flag and each listed source’s attempt time, last success and pass flag. The Worker verifies an HMAC-SHA256 signature and checks every field against the roster in `data/health.json`. It stores only the newest result. A repeated delivery is safe. Failed source checks remain visible and keep their previous last success. A missed run cannot advance the clock.
+
+Fresh clones have delivery disabled. For a deployment, set the route in [wrangler.jsonc](../wrangler.jsonc) and the matching HTTPS endpoint in [status_sync.py](status_sync.py). Provision a dedicated random 32-byte key encoded as hex in the Worker secret `SCAN_SIGNING_KEY` and in the operator’s ignored `.local/status-secrets.json` under the same key, with file mode 0600. Use a secret manager or the Wrangler secret prompt. Keep this key outside the static build, repository, logs and contributor workflows. Deploy the Worker with the SQLite Durable Object migration once. No hosting credentials are needed by the scheduled job.
+
+Check `.local/status-receipt.json` against `.local/health.json`. The completion timestamps should match and the result should be `stored` or `duplicate`. Delivery errors produce a failed receipt and a nonzero pipeline exit. After resolving a delivery problem, `.local/venv/bin/python -B collectors/status_sync.py` can retry the latest verified summary without another collection. It holds the cycle lock and checks the database against the report, log and snapshot. Reconcile a conflict against the live timestamp before retrying.
+
+The frozen download is separate. For a new edition, `.local/venv/bin/python -B collectors/health.py` writes a verified snapshot into `data/health.json`. Review that file with the other exports and rebuild. Scheduled runs leave published records and downloads untouched.
 
 ## Editorial review
 

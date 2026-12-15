@@ -8,7 +8,7 @@ const b = await chromium.launch(
   process.env.BROWSER_CHANNEL === "chromium" ? {} : { channel: "chrome" },
 );
 const file = fs.readFileSync("dist/index.html", "utf8");
-const clock = fs.readFileSync("src/scan-clock.js", "utf8");
+const clock = file.match(/<script id="scan-clock">([\s\S]*?)<\/script>/)[1];
 const css = fs.readFileSync("dist/style.css", "utf8");
 const complete = {
   ...health,
@@ -30,6 +30,7 @@ try {
     const errors = [];
     p.on("pageerror", (err) => errors.push(err.message));
     let result = true,
+      scan = complete,
       requests = 0,
       body = file;
     await p.route("**/*", async (route) => {
@@ -42,7 +43,7 @@ try {
         requests++;
         return route.fulfill({
           status: result ? 200 : 503,
-          json: result ? { site: "SafeSG" } : {},
+          json: result ? { site: "SafeSG", scan } : {},
         });
       }
       if (u.pathname !== "/") errors.push(u.pathname);
@@ -55,10 +56,12 @@ try {
       const wait = (state) =>
         p.waitForSelector('.site-status[data-state="' + state + '"]');
       await wait("online");
+      assert.equal(await status.innerText(), "Online");
+      assert.match(await p.locator(".scan-info").innerText(), /Last scan/);
       result = false;
       await p.clock.fastForward(60001);
       await wait("offline");
-      assert.equal(await status.innerText(), "Site unreachable");
+      assert.equal(await status.innerText(), "Status unavailable");
       result = true;
       await p.context().setOffline(true);
       await p.waitForFunction(
@@ -68,9 +71,58 @@ try {
       await wait("online");
       assert(requests >= 3);
       await p.clock.fastForward(2 * health.interval_hours * 3600000);
-      assert(await p.locator("footer .scan-age").isVisible());
+      await wait("warning");
       assert(await p.locator(".intro .scan-warning").isVisible());
-      assert.equal(await status.innerText(), "Site online");
+      assert.equal(await status.innerText(), "Scan delayed");
+      const latest = new Date(start + 8 * 3600000).toISOString();
+      scan = {
+        ...complete,
+        completed: latest,
+        cycle_ok: false,
+        checks: complete.checks.map((c, i) => (i ? c : { ...c, ok: false })),
+      };
+      await p.clock.fastForward(60001);
+      await p.waitForFunction(
+        () =>
+          document.querySelector(".site-status").textContent ===
+          "Incomplete scan",
+      );
+      assert.equal(await p.locator(".check-bars .miss").count(), 1);
+      assert.equal(
+        await p.locator("footer time").getAttribute("datetime"),
+        latest,
+      );
+      assert(await p.locator(".intro .scan-warning.scan-issue").isVisible());
+      await p.locator(".scan-result").click();
+      await p.locator("#health summary").click();
+      assert.match(await p.locator("#health").innerText(), /Failed/);
+      scan = {
+        ...complete,
+        completed: new Date(Date.parse(latest) + 60000).toISOString(),
+      };
+      await p.clock.fastForward(60001);
+      await wait("online");
+      assert.equal(await p.locator(".check-bars .miss").count(), 0);
+      assert(await p.locator("#health details[open]").isVisible());
+      assert.doesNotMatch(
+        await p.locator("#health").innerText(),
+        /Failed|Older scan/,
+      );
+      assert.equal(
+        await p.locator("footer time").getAttribute("datetime"),
+        scan.completed,
+      );
+      for (const bad of [complete, null, {}]) {
+        scan = bad;
+        await p.clock.fastForward(60001);
+        await wait("offline");
+        assert.equal(await status.innerText(), "Status unavailable");
+        assert.equal(
+          await p.locator("footer time").getAttribute("datetime"),
+          new Date(Date.parse(latest) + 60000).toISOString(),
+        );
+      }
+      result = false;
     } else {
       assert.equal(requests, 0);
       assert.equal(await status.innerText(), "Status unavailable");

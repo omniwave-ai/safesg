@@ -71,9 +71,16 @@ for (const name of fs.readdirSync(dir + "incidents")) {
 }
 const write = (p, t) => fs.writeFileSync(dir + p, t);
 const json = (o) => JSON.stringify(o, null, 2) + "\n";
-const clock = read("src/scan-clock.js");
+const clock = (
+  await build({
+    entryPoints: ["src/scan-clock.js"],
+    bundle: true,
+    write: false,
+    minify: true,
+  })
+).outputFiles[0].text;
 const footer = (id) =>
-  scannerFooter(health, id) + "<script>" + clock + "</script>";
+  scannerFooter(health, id) + '<script id="scan-clock">' + clock + "</script>";
 write("status.json", json({ site: "SafeSG", edition: release.version }));
 // Site-specific rules prevent speculative requests for incident navigation.
 // The host rejects speculative reads on this route even when the page is online.

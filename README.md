@@ -117,7 +117,7 @@ Open [Patterns](https://breaches.01-digital.com/#patterns?days=0) to change the 
 | notices.json | One entry per ID with the date and source when established, optional editorial review and general precautions. Null denotes missing evidence. |
 | health.json | A dated summary of publisher and service checks. The build reads an approved snapshot and never loads the private database. |
 
-The [source index](https://breaches.01-digital.com/#sources) shows the last completed cycle included in the build and labels the snapshot when more than two expected intervals have passed. A dated snapshot cannot indicate whether newer private runs succeeded. Service status observations stay separate from personal data incidents.
+The [source index](https://breaches.01-digital.com/#sources) and footer use the [latest scan](https://breaches.01-digital.com/status.json). Online means the scanner completed successfully within eight hours. A partial run shows Incomplete scan. After two missed intervals the status changes to Scan delayed. Each bar represents a source check. Service disruptions and incident totals stay separate.
 
 ## Collect and screen evidence
 
@@ -125,8 +125,8 @@ The [collector guide](collectors/README.md) describes direct news and government
 
 ## Publication and reuse
 
-The website publishes only the generated directory. The source scanner works separately. Only reviewed, public facts and the included health snapshot belong in the site. When serving the website, keep the status file beside the index. The browser checks `status.json` once per minute while visible, with an immediate check on reconnection. This tests site reachability from the reader’s browser. No scanner activity, visitor history or uptime percentage is inferred. Local files make no network requests.
+The website serves the generated directory and a single dynamic path, `/status.json`. A Cloudflare Worker accepts signed scan summaries from the private collector. A Durable Object retains only the newest result. No article, incident, queue entry or free text can be submitted through that path. The browser refreshes status once a minute while visible and on reconnection. A failed status request leaves the last displayed time in place and flags status as unavailable. Static exports retain the dated edition scan. Local files make no network requests.
 
-For deployment, build from a clean checkout, run the tests, check the route in [wrangler.jsonc](wrangler.jsonc) and use `wrangler deploy` with the hosting account. The route applies only to the SafeSG subdomain. The contributor workflow has no publishing credentials.
+For deployment, build from a clean checkout, run the tests, check the route in [wrangler.jsonc](wrangler.jsonc) and use `wrangler deploy` with the hosting account. The route applies only to the SafeSG subdomain. The contributor workflow has no publishing credentials. See [automatic scan status](collectors/README.md#automatic-scan-status) for initial setup. Subsequent scans update status without a site deployment.
 
 Original software uses the [MIT licence](LICENSE). Original data and documentation use [CC BY 4.0](LICENSE-DATA.md). Third-party marks, source publications and dependencies retain their own terms. The build writes the attribution list to `dist/THIRD-PARTY.txt`. The project uses original publisher links and does not include scraped article archives or private intake files.

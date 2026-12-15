@@ -4,11 +4,31 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "breaches.01-digital.com/*", "zone_name": "01-digital.com" }
+    {
+      "pattern": "breaches.01-digital.com/*",
+      "zone_name": "01-digital.com",
+    },
   ],
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": ["/status.json"],
+  },
+  "main": "src/worker.js",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SCANNER",
+        "class_name": "Scanner",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "tag": "scanner-v1",
+      "new_sqlite_classes": ["Scanner"],
+    },
+  ],
 }

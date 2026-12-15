@@ -1,4 +1,4 @@
-// This is the public edition snapshot. A rebuild never advances its timestamp.
+// The live report and the frozen edition share one clock and display format.
 const stamp = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Singapore",
   day: "numeric",
@@ -44,7 +44,7 @@ export function scanWarning(health) {
   const label = issue(scanStatus(health, null));
   return `<a class="scan-warning${label ? " scan-issue" : ""}" href="#sources">${label}<span class="scan-age">${label ? " · " : ""}Older scan</span> · Coverage may have gaps ↗</a>`;
 }
-export function scannerFooter(health, id = "") {
+export function scannerFooter(health, id = "", live = false) {
   const state = scanStatus(health, null);
   const base = id ? "../index.html" : "";
   const label = issue(state);
@@ -59,8 +59,8 @@ export function scannerFooter(health, id = "") {
       : `${state.passed} of ${state.total} checks passed`;
   return `<footer class="wrap site-footer">
     <div class="scan-row${label ? " scan-issue" : ""}" aria-live="polite"${state.deadline === null ? "" : ` data-deadline="${state.deadline}"`}>
-    <div class="scan-info"><span class="site-status" role="status">Status unavailable</span><b>Source scanner${state.incomplete ? " · Incomplete scan" : ""}<span class="scan-age"> · Older scan</span></b>
-    <span>${state.stamp ? `Last scan in this edition · <time datetime="${new Date(health.completed).toISOString()}">${state.stamp}</time>` : "Scan time unavailable"}</span></div>
+    <div class="scan-info"><span class="site-status" role="status">Status unavailable</span>${live ? "" : `<b>Source scanner${state.incomplete ? " · Incomplete scan" : ""}<span class="scan-age"> · Older scan</span></b>`}
+    <span>${state.stamp ? `${live ? "Last scan" : "Edition scan"} · <time datetime="${new Date(health.completed).toISOString()}">${state.stamp}</time>` : "Scan time unavailable"}</span></div>
     <a class="scan-result" href="${base}#sources">${ticks}${result} ↗</a></div>
     ${state.deadline === null ? "" : `<noscript><p class="scan-limit">Older scan after ${shortStamp(state.deadline)} SGT.</p></noscript>`}
     <nav class="foot-links" aria-label="Footer">

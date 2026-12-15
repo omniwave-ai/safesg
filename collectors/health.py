@@ -1,5 +1,6 @@
 """Produce an allowlisted coverage snapshot. Never copy private report fields wholesale."""
 import json
+from contextlib import contextmanager, closing
 from pathlib import Path
 import discover
 import direct
@@ -70,8 +71,9 @@ def write(path, data):
     tmp.replace(path)
 
 
-if __name__ == "__main__":
-    # Explicit export for an editorial build. A scheduled run never makes this copy.
+@contextmanager
+def verified_snapshot():
+    """Hold the cycle lock through validation and delivery or edition export."""
     import fcntl, sqlite3
 
     root = discover.ROOT
@@ -85,7 +87,14 @@ if __name__ == "__main__":
         db = sqlite3.connect(
             (local / "discovery.sqlite").as_uri() + "?mode=ro", uri=True
         )
-        data = snapshot(db, run)
+        with closing(db):
+            data = snapshot(db, run)
         if data != json.loads((local / "health.json").read_text()):
             raise SystemExit("Health report mismatch")
-        write(root / "data/health.json", data)
+        yield local, data
+
+
+if __name__ == "__main__":
+    # The dated download is independent of automatic status updates.
+    with verified_snapshot() as (_, data):
+        write(discover.ROOT / "data/health.json", data)

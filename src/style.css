@@ -679,7 +679,7 @@ dialog {
   border-radius: 14px;
   padding: 24px;
 }
-/* The web check is live. Source checks always describe the included edition. */
+/* Live scanner status with a dated fallback for offline copies. */
 footer.site-footer {
   margin: var(--section-space) auto 0;
   padding: 18px 0 26px;
@@ -729,6 +729,7 @@ footer.site-footer {
 .site-status[data-state="online"]::before {
   box-shadow: 0 0 0 4px #109c6618;
 }
+.site-status[data-state="warning"],
 .site-status[data-state="offline"] {
   color: #aa4420;
 }

@@ -1,79 +1,122 @@
-// The same small clock runs on the offline register and standalone records.
-// The edition supplies the threshold. No polling or request for private data.
-(() => {
-  const row = document.querySelector(".scan-row[data-deadline]");
-  if (!row) return;
-  const deadline = Number(row.dataset.deadline);
-  let timer;
-  function refresh() {
-    clearTimeout(timer);
-    const until = deadline - Date.now();
-    document.documentElement.classList.toggle("scan-old", until < 0);
-    if (until >= 0)
-      timer = setTimeout(refresh, Math.min(until + 1, 2147483647));
-  }
-  refresh();
-  window.addEventListener("pageshow", refresh);
-  document.addEventListener("visibilitychange", refresh);
-})();
+import { scanStatus, scannerFooter } from "./scanner.js";
 
-// A successful same-origin response proves reachability from this browser only.
-// Local copies remain completely offline and never claim the hosted site is up.
-(() => {
-  const correction = document.querySelector("footer .correction");
-  if (correction.dataset.record)
-    correction.href += "?id=" + correction.dataset.record;
-  const status = document.querySelector(".site-status");
-  function show(word, state) {
-    if (status.textContent === word) return;
-    status.textContent = word;
-    status.dataset.state = state;
+// Start with the edition snapshot. Offline copies never contact the service.
+const row = document.querySelector(".scan-row");
+const status = row.querySelector(".site-status");
+const correction = document.querySelector("footer .correction");
+if (correction.dataset.record)
+  correction.href += "?id=" + correction.dataset.record;
+const editionTime = Date.parse(row.querySelector("time")?.dateTime);
+let ageTimer,
+  pollTimer,
+  pending,
+  reachable = false;
+
+function show(word, state) {
+  if (status.textContent === word) return;
+  status.textContent = word;
+  status.dataset.state = state;
+}
+function refresh() {
+  clearTimeout(ageTimer);
+  const until = Number(row.dataset.deadline) - Date.now();
+  document.documentElement.classList.toggle("scan-old", until < 0);
+  if (until >= 0)
+    ageTimer = setTimeout(refresh, Math.min(until + 1, 2147483647));
+  if (!reachable) return;
+  if (until < 0) show("Scan delayed", "warning");
+  else if (scanStatus(window.safeSGScan).incomplete)
+    show("Incomplete scan", "warning");
+  else show("Online", "online");
+}
+function apply({ site, scan }) {
+  const time = Date.parse(scan?.completed);
+  if (
+    site !== "SafeSG" ||
+    !Number.isFinite(time) ||
+    time > Date.now() + 60000 ||
+    time < editionTime ||
+    time < Date.parse(window.safeSGScan?.completed) ||
+    typeof scan.cycle_ok !== "boolean" ||
+    scan.interval_hours !== 4 ||
+    !Array.isArray(scan.checks) ||
+    !scan.checks.length ||
+    !scan.checks.every(
+      (c) => typeof c?.source === "string" && typeof c.ok === "boolean",
+    )
+  )
+    throw new Error("Invalid status");
+  const changed = scan.completed !== window.safeSGScan?.completed;
+  if (changed) {
+    const t = document.createElement("template");
+    t.innerHTML = scannerFooter(scan, "", true);
+    const next = t.content.querySelector(".scan-row");
+    row.dataset.deadline = next.dataset.deadline;
+    row.className = next.className;
+    // Keep the original link, including focus and the standalone record path.
+    row.querySelector(".scan-result").innerHTML =
+      next.querySelector(".scan-result").innerHTML;
+    row
+      .querySelector(".scan-info")
+      .replaceChildren(
+        status,
+        next.querySelector(".scan-info").lastElementChild,
+      );
+    window.safeSGScan = scan;
   }
-  if (!/^https?:$/.test(location.protocol)) {
-    show("Offline copy", "local");
+  reachable = true;
+  refresh();
+  if (changed) window.dispatchEvent(new Event("safesg-scan"));
+}
+async function check() {
+  clearTimeout(pollTimer);
+  pending?.abort();
+  pending = null;
+  refresh();
+  if (navigator.onLine === false) {
+    reachable = false;
+    show("Offline", "offline");
     return;
   }
-  const url = new URL(
-    correction.dataset.record ? "../status.json" : "status.json",
-    location.href,
-  );
-  let pending, timer;
-  async function check() {
-    clearTimeout(timer);
-    pending?.abort();
-    pending = null;
-    if (navigator.onLine === false) {
-      show("Offline", "offline");
-      return;
-    }
-    if (document.hidden) return;
-    if (!status.dataset.state) show("Checking site", "checking");
-    const request = new AbortController();
-    pending = request;
-    const timeout = setTimeout(() => request.abort(), 6000);
-    try {
-      const r = await fetch(url, {
+  if (document.hidden) return;
+  if (!status.dataset.state) show("Checking", "checking");
+  const request = new AbortController();
+  pending = request;
+  const timeout = setTimeout(() => request.abort(), 6000);
+  try {
+    const r = await fetch(
+      correction.dataset.record ? "../status.json" : "status.json",
+      {
         cache: "no-store",
         credentials: "omit",
         referrerPolicy: "no-referrer",
         redirect: "error",
         signal: request.signal,
-      });
-      if (!r.ok || (await r.json()).site !== "SafeSG")
-        throw new Error("Unavailable");
-      if (pending === request) show("Site online", "online");
-    } catch {
-      if (pending === request)
-        show(
-          navigator.onLine === false ? "Offline" : "Site unreachable",
-          "offline",
-        );
-    } finally {
-      clearTimeout(timeout);
-      if (pending === request && !document.hidden)
-        timer = setTimeout(check, 60000);
+      },
+    );
+    if (!r.ok) throw new Error("Unavailable");
+    const data = await r.json();
+    if (pending === request) apply(data);
+  } catch {
+    if (pending === request) {
+      reachable = false;
+      show(
+        navigator.onLine === false ? "Offline" : "Status unavailable",
+        "offline",
+      );
     }
+  } finally {
+    clearTimeout(timeout);
+    if (pending === request && !document.hidden)
+      pollTimer = setTimeout(check, 60000);
   }
+}
+if (!/^https?:$/.test(location.protocol)) {
+  show("Offline copy", "local");
+  refresh();
+  window.addEventListener("pageshow", refresh);
+  document.addEventListener("visibilitychange", refresh);
+} else {
   window.addEventListener("online", check);
   window.addEventListener("offline", check);
   document.addEventListener("visibilitychange", check);
@@ -81,4 +124,4 @@
     if (e.persisted) check();
   });
   check();
-})();
+}

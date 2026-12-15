@@ -16,6 +16,7 @@ import direct
 import recheck
 import notices
 import health
+import status_sync
 import impact
 import population
 
@@ -383,8 +384,11 @@ def main():
             }
             log.write(json.dumps(summary) + "\n")
         health.write(target / "health.json", coverage)
-        print(json.dumps(summary))
-        return int(bool(report["errors"]))
+        # Send only check outcomes, after the queue, run log and health file are safe.
+        # A delivery failure must never undo a scan or advance the public timestamp.
+        delivery = status_sync.sync(target, coverage)
+        print(json.dumps({**summary, "status_delivery": delivery}))
+        return int(bool(report["errors"]) or delivery == "failed")
 
 
 if __name__ == "__main__":

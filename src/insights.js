@@ -4,7 +4,7 @@ import { intervals, timings } from "./claims.js";
 
 const dayCount = (n) =>
   n === 0 ? "Same day" : n + " " + (n === 1 ? "day" : "days");
-export function healthHTML(h, now = Date.now()) {
+export function healthHTML(h, now = Date.now(), live = false) {
   const state = scanStatus(h, now);
   if (!h?.checks?.length)
     return '<section class="health"><h2>Collection history</h2><p>Scan details are unavailable for this edition.</p></section>';
@@ -22,10 +22,10 @@ export function healthHTML(h, now = Date.now()) {
     .join(" and ");
   const a = h.citations;
   return `<section class="health"><h2>Collection history</h2>
-  <p>${summary} passed.${state.incomplete ? " Some checks or verification steps were incomplete." : ""}${!state.stamp ? " Scan time unavailable." : ""} <strong class="${state.older ? "stale" : "scan-age stale"}">Older scan.</strong></p>
+  <p>${state.stamp ? `${live ? "Last scan" : "Edition scan"} · ${state.stamp}<br>` : ""}${summary} passed.${state.incomplete ? " Some checks or verification steps were incomplete." : ""}${!state.stamp ? " Scan time unavailable." : ""} <strong class="${state.older ? "stale" : "scan-age stale"}">Older scan.</strong></p>
   <details><summary>Check each source</summary>
   <table><thead><tr><th scope=col>Source</th><th scope=col>Result</th><th scope=col>Last success (SGT)</th></tr></thead><tbody>${h.checks.map((c) => `<tr><td>${esc(c.source)}${c.kind === "Availability" ? " · service" : ""}</td><td>${c.ok ? "Passed" : c.checked ? "Failed" : "Missed"}</td><td>${shortStamp(c.last_success)}</td></tr>`).join("")}</tbody></table>
-  <p>Checks run every ${h.interval_hours} hours when available. This edition includes the results above. A successful check can still miss a report.</p>
+  <p>Checks are scheduled every ${h.interval_hours} hours. A check can miss reports. Incident changes appear after editorial review.</p>
   ${a ? `<p>For citations outside the PDPC, ${a["date matches"]} dates matched, ${a.manual} need review, ${a.unavailable} pages were unreadable, ${a.pending} are pending and ${a["date conflict"]} dates conflict.</p>` : ""}
   </details></section>`;
 }
