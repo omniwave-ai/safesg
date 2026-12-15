@@ -1,0 +1,127 @@
+{
+  "id": "SG-5133",
+  "uuid": "efec0e72-7d2f-5d88-ae92-be74fd061eb6",
+  "organisation": "Executive Link Services",
+  "related": [],
+  "sector": "Recruitment",
+  "title": "Recruitment server exposed résumés and draft contracts",
+  "summary": "A security company found records on a publicly accessible server. The 367 people whose résumés were present included some of those named in draft contracts.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Employment",
+    "Names",
+    "Addresses",
+    "Contact details",
+    "Email addresses",
+    "Education",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 367,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": "2018-06-08",
+  "notified": null,
+  "regulatory": {
+    "published": "2019-09-06",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 5000,
+    "notified_pdpc": "2018-06-11",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services",
+      "published": "2019-09-06"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services"
+  },
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The decision counts 367 people whose résumés were on the server. The retrieved draft contracts relate to a subset.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services"
+      }
+    },
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 367,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The decision counts 367 people whose résumés were on the server. The retrieved draft contracts relate to a subset.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services",
+      "reason": "Applicants in the recruitment server files. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-executive-link-services",
+    "basis": "Applicants in the recruitment server files. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Applicants in the recruitment server files"
+  }
+}

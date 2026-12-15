@@ -1,0 +1,161 @@
+{
+  "id": "SG-5200",
+  "uuid": "c46aaf2c-15ee-5c9e-8ee1-a9cf0e973b09",
+  "organisation": "Ezynetic",
+  "related": [],
+  "sector": "Technology",
+  "title": "Credit report information taken in a ransomware incident",
+  "summary": "An intruder took information from credit reports and advertised it for sale. The PDPC counted 190,589 individuals.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Financial data",
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Contact details",
+    "Identity documents",
+    "Dates of birth"
+  ],
+  "impact": {
+    "value": 190589,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2024-07-25",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2025-07-03",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 17500,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic",
+      "published": "2025-07-03"
+    },
+    {
+      "url": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/",
+      "published": "2024-07-25",
+      "publisher": "Ministry of Law",
+      "role": "Authority statement",
+      "scope": "MinLaw initially estimated 128,000 clients across 12 licensed lenders. The later PDPC decision counted 190,589 people in the incident. Use the later count for the incident."
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/data-breach-licensed-moneylenders-minlaw-third-party-vendor-hack-4503606",
+      "published": "2024-07-25",
+      "publisher": "CNA"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic",
+    "disclosed": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 190589,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic",
+    "severity": "High",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic",
+      "reason": "The larger, later figure covers the credit reporting service used by Singapore’s licensed moneylenders. It includes no breakdown by nationality or residence."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic",
+      "reason": "The larger, later figure covers the credit reporting service used by Singapore’s licensed moneylenders. It includes no breakdown by nationality or residence."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "figures",
+      "source": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/",
+      "reason": "Kept affected groups, different measures and earlier estimates separate. 128,000 clients."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic",
+    "basis": "The larger, later figure covers the credit reporting service used by Singapore’s licensed moneylenders. It includes no breakdown by nationality or residence.",
+    "comparisons": [
+      {
+        "source": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/",
+        "relation": "Different estimate",
+        "note": "MinLaw initially estimated 128,000 clients across 12 licensed lenders. The later PDPC decision counted 190,589 people in the incident. Use the later count for the incident."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/data-breach-licensed-moneylenders-minlaw-third-party-vendor-hack-4503606",
+        "relation": "Context",
+        "note": "CNA attributed its early estimate to the Ministry of Law. It is the same initial report, not a separate survey."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "People in credit reports used by Singapore moneylenders"
+  },
+  "figures": [
+    {
+      "label": "Earlier Ministry of Law estimate across 12 licensed lenders",
+      "value": 128000,
+      "unit": "clients",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "source": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/"
+    }
+  ]
+}

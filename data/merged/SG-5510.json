@@ -1,0 +1,109 @@
+{
+  "id": "SG-5510",
+  "uuid": "d9ca2745-2c55-5e7e-aec6-fb536cb79cac",
+  "organisation": "MCST 4869",
+  "related": [
+    "Riverfront Residences",
+    "Asia Properties"
+  ],
+  "sector": "Housing",
+  "title": "Managing agent emailed two owners’ details to another owner",
+  "summary": "A 7 April 2025 email included contact and maintenance payment information. The separate circulation of a meeting requisition to owners is excluded from this count.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Names",
+    "Addresses",
+    "Contact details",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 2,
+    "qualifier": "exact",
+    "unit": "owners",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": "2025-04-07",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2026-05-07",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869",
+      "published": "2026-05-07"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Internal",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 2,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869",
+      "reason": "Property owners named in the managing agent’s email. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869",
+    "basis": "Property owners named in the managing agent’s email. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Property owners named in the managing agent’s email"
+  }
+}

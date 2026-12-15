@@ -1,0 +1,90 @@
+{
+  "id": "SG-3154",
+  "uuid": "a3610433-f5f5-5584-be8f-9cccafe16b06",
+  "organisation": "MCST 4375",
+  "related": [
+    "A Best Security Management",
+    "Alexandra Central Mall"
+  ],
+  "sector": "Housing",
+  "title": "Mall security recording circulated without authorisation",
+  "summary": "A recording from Alexandra Central Mall was shared through a messaging group. The regulator directed the management corporation and security provider to improve controls.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Images and video"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-03-19",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management",
+      "published": "2020-03-19"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management",
+    "severity": "Moderate",
+    "reason": "The reported fields include images and video. They may identify someone or reveal personal activity.",
+    "possible": "Loss of personal privacy"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

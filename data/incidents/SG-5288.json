@@ -1,0 +1,126 @@
+{
+  "id": "SG-5288",
+  "uuid": "a9bff45f-43a2-550a-ac17-7eaf396c4426",
+  "organisation": "Zero1",
+  "related": [
+    "XDel"
+  ],
+  "sector": "Telecommunications",
+  "title": "SIM card delivery process disclosed subscriber data",
+  "summary": "The incident involved delivery arrangements for subscribers. The PDPC imposed S$4,000 on Zero1 and S$7,000 on XDel.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Orders and bookings",
+    "Names",
+    "Identity documents",
+    "Addresses",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 292,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-10-10",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 11000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel",
+      "published": "2019-10-10"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/zero1-fined-4000-for-not-securing-personal-data-first-telco-to-breach-privacy-laws",
+      "published": "2019-10-11",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 292,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel",
+      "reason": "Subscribers in the Singapore SIM delivery service. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel",
+      "reason": "Subscribers in the Singapore SIM delivery service. The service is based in Singapore. Residence was not reported."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel",
+    "basis": "Subscribers in the Singapore SIM delivery service. The service is based in Singapore. Residence was not reported.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/zero1-fined-4000-for-not-securing-personal-data-first-telco-to-breach-privacy-laws",
+        "relation": "Context",
+        "note": "Reporting confirms that the incident concerned SIM delivery by XDel Singapore for Zero1. This distinguishes the delivery incident from other events at the operator."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Subscribers in the Singapore SIM delivery service"
+  }
+}

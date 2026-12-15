@@ -1,0 +1,131 @@
+{
+  "id": "SG-3249",
+  "uuid": "466b277e-8118-5a11-823a-c6cb960cb6fe",
+  "organisation": "SAP Asia",
+  "related": [],
+  "sector": "Technology",
+  "title": "Former staff information sent to unintended recipients",
+  "summary": "The regulator found that information about former employees went to people who should not have received it.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Employment",
+    "Names",
+    "Identity documents",
+    "Bank details",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 43,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2021-09-21",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 13500,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia",
+      "published": "2021-09-21"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The PDPC counts 43 former employees whose payroll information was disclosed. The number of people receiving a particular payslip is a different measure.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+      }
+    },
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 43,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, bank details and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC counts 43 former employees whose payroll information was disclosed. The number of people receiving a particular payslip is a different measure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC counts 43 former employees whose payroll information was disclosed. The number of people receiving a particular payslip is a different measure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia",
+      "reason": "Former employees named in the disclosure. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia",
+    "basis": "Former employees named in the disclosure. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Former employees named in the disclosure"
+  }
+}

@@ -1,0 +1,86 @@
+import fs from "node:fs";
+import path from "node:path";
+import {
+  organisations,
+  workTypes,
+  worklists,
+  byLatest,
+} from "../src/public-data.js";
+
+export function buildApi({ records, release, merges, requests }, dir = "dist") {
+  const root = path.join(dir, "api/v1");
+  fs.mkdirSync(path.join(root, "incidents"), { recursive: true });
+  function write(name, data) {
+    fs.writeFileSync(
+      path.join(root, name),
+      JSON.stringify(data, null, 2) + "\n",
+    );
+  }
+  const common = {
+    api_version: 1,
+    edition: release.version,
+    through: release.through,
+  };
+  const groups = organisations(records);
+  const lists = worklists(records, requests);
+  write("index.json", {
+    ...common,
+    release,
+    incidents: records.length,
+    organisations: groups.size,
+    resources: {
+      incidents: "incidents.json",
+      organisations: "organisations.json",
+      worklists: "worklists.json",
+      editions: "../../releases/index.json",
+      full_register: "../../incidents.json",
+      manifest: "../../manifest.json",
+      schema: "../../schema.json",
+    },
+    merges: merges.map(({ id, into }) => ({ id, into })),
+  });
+  write("incidents.json", {
+    ...common,
+    records: [...records].sort(byLatest).map((r) => ({
+      id: r.id,
+      organisation: r.organisation,
+      sector: r.sector,
+      title: r.title,
+      status: r.status,
+      disclosed: r.disclosed,
+      pdpc_published: r.regulatory?.published ?? null,
+      people: r.profile.scale.people,
+      qualifier: r.profile.scale.qualifier,
+      population_scope: r.geography.population_scope,
+      record: "incidents/" + r.id + ".json",
+    })),
+  });
+  write("organisations.json", {
+    ...common,
+    organisations: [...groups].map(([organisation, rows]) => ({
+      organisation,
+      incidents: rows.map((r) => r.id),
+    })),
+  });
+  write("worklists.json", {
+    ...common,
+    tasks: Object.entries(lists).map(([key, rows]) => ({
+      key,
+      ...workTypes[key],
+      incidents: rows.map((r) => r.id),
+    })),
+  });
+  const active = new Set();
+  for (const r of records) {
+    write("incidents/" + r.id + ".json", { ...common, record: r });
+    active.add(r.id);
+  }
+  for (const merge of merges) {
+    write("incidents/" + merge.id + ".json", { ...common, merged: merge });
+    active.add(merge.id);
+  }
+  for (const f of fs.readdirSync(path.join(root, "incidents"))) {
+    if (/^SG-[0-9]+\.json$/.test(f) && !active.has(path.basename(f, ".json")))
+      fs.unlinkSync(path.join(root, "incidents", f));
+  }
+}

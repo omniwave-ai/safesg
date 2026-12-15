@@ -1,0 +1,1045 @@
+import { mountLibrary, libraryPages } from "./library.js";
+import { workTypes } from "./public-data.js";
+import { mountExplorer } from "./explorer.js";
+import { noticesPage, noticeData, reviews } from "./notices.js";
+import {
+  brand,
+  searchBox,
+  resetButton,
+  caption,
+  orders,
+  highlights,
+  orderRows,
+  activity,
+  rankedCount,
+} from "./reading.js";
+import { populationText } from "./geography.js";
+import { impactPage, methodology } from "./impact-view.js";
+import { healthHTML, timingSection, effectSection } from "./insights.js";
+import { scanWarning } from "./scanner.js";
+import { intervals } from "./claims.js";
+import { animate } from "motion/mini";
+import {
+  dayOf,
+  fourWeeks,
+  shift,
+  format,
+  monday,
+  impact,
+  select,
+  buckets,
+  csv,
+  evidenceCSV,
+  revisionsCSV,
+  timingCSV,
+  geographyCSV,
+  impactCSV,
+  esc,
+} from "./model.js";
+import { detail } from "./detail.js";
+const $ = (id) => document.getElementById(id);
+const {
+  release,
+  records,
+  merges,
+  archive,
+  schema,
+  requests,
+  health,
+  rss,
+  checksums,
+  editions,
+} = JSON.parse($("payload").textContent);
+const { through } = release,
+  content = $("content"),
+  end = format(through);
+const urls = new Map(
+  records.flatMap((r) => r.sources.map((s) => [s.url, s.publisher])),
+);
+const followups = highlights(records, through);
+const latest = followups.filter((u) => u.date === followups[0].date);
+const countBy = (list, field) => {
+  const counts = new Map();
+  list.forEach((r) =>
+    [r[field]].flat().forEach((k) => counts.set(k, (counts.get(k) || 0) + 1)),
+  );
+  return [...counts].sort(([a, n], [b, m]) => m - n || a.localeCompare(b));
+};
+const sectors = countBy(records, "sector")
+  .map((x) => x[0])
+  .sort();
+const fields = countBy(records, "information")
+  .map((x) => x[0])
+  .sort();
+const publications = (rows) =>
+  new Set(rows.map((r) => r.regulatory?.publication_url).filter(Boolean)).size;
+const names = ["news", "pdpc"];
+const periods = [7, fourWeeks, 90, 365, 0],
+  periodsText = ["7 days", "4 weeks", "90 days", "365 days", "All"];
+const label = (mode) =>
+  mode === "pdpc" ? ["Undertakings", "Decisions"] : ["Confirmed", "Reported"];
+const all = (mode) => select(records, through, { mode });
+const number = (n, unit) => n + " " + unit + (n === 1 ? "" : "s");
+const move = (el, frames, duration = 0.22) => {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    animate(el, frames, { duration, ease: [0.22, 1, 0.36, 1] });
+};
+const pack = (page, obj = {}) => {
+  const params = new URLSearchParams(
+    Object.entries(obj).filter(
+      ([k, v]) => v !== null && v !== undefined && v !== "",
+    ),
+  );
+  return "#" + page + (params.size ? "?" + params : "");
+};
+const dateLabel = (a, b) =>
+  a === b
+    ? format(a)
+    : format(a, a.slice(0, 4) !== b.slice(0, 4)) + " – " + format(b);
+const options = (a, v) =>
+  a
+    .map(
+      (x) =>
+        "<option " + (v === x ? "selected" : "") + ">" + esc(x) + "</option>",
+    )
+    .join("");
+const parsed = () => {
+  const [page, qs] = location.hash.slice(1).split("?");
+  return [page || "register", Object.fromEntries(new URLSearchParams(qs))];
+};
+const go = (page, params) => {
+  location.hash = pack(page, params);
+};
+const title = (t) => {
+  document.title = t + " · SafeSG";
+};
+function download(name, text) {
+  const a = document.createElement("a");
+  a.download = name;
+  a.href = URL.createObjectURL(
+    new Blob([text], {
+      type: name.endsWith("csv")
+        ? "text/csv;charset=utf-8"
+        : name.endsWith("xml")
+          ? "application/rss+xml"
+          : "application/json",
+    }),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+const json = (v) => JSON.stringify(v, null, 2) + "\n";
+const sourceCounts = countBy(
+  [...urls.values()].map((publisher) => ({ publisher })),
+  "publisher",
+);
+// Derive a separate, publisher-specific order without changing citation numbers.
+function byPublisher(publisher) {
+  return records
+    .map((r) => ({
+      id: r.id,
+      organisation: r.organisation,
+      sources: r.sources
+        .filter((s) => s.publisher === publisher)
+        .sort((a, b) => b.published.localeCompare(a.published)),
+    }))
+    .filter((row) => row.sources.length)
+    .sort(
+      (a, b) =>
+        b.sources[0].published.localeCompare(a.sources[0].published) ||
+        a.id.localeCompare(b.id),
+    );
+}
+const pages = {
+  notices: noticesPage(records, through),
+  method: methodology,
+  sources: `<h1>Sources &amp; coverage</h1><p>${release.coverage} Compiled on ${format(release.compiled)}. Some pages require a subscription or JavaScript.</p>
+ <div id=health></div><h2>Where the evidence comes from</h2><p>We link to ${urls.size} original documents, including company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting. Open a publisher to see its sources.</p>
+ <details class="explain"><summary>How we check sources and outages</summary><p>The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>The website checks its own availability separately. Each bar in the footer represents one source check in this edition. A successful check cannot establish complete coverage.</p></details>
+ <div class="sourceList">${sourceCounts
+   .map(
+     ([p, n]) =>
+       `<details><summary>${esc(p)} <span>${n}</span></summary>${byPublisher(p)
+         .map(
+           (r) =>
+             `<p><a href="#${r.id}">${esc(r.organisation)}</a> · ${r.sources
+               .map(
+                 (s) =>
+                   '<a target="_blank" rel="noreferrer" href="' +
+                   esc(s.url) +
+                   '">' +
+                   (s.date_basis ? "Updated " : "") +
+                   '<time datetime="' +
+                   s.published +
+                   '">' +
+                   format(s.published) +
+                   "</time> ↗</a>",
+               )
+               .join(" · ")}</p>`,
+         )
+         .join("")}</details>`,
+   )
+   .join("")}</div>
+ <h2>What is missing?</h2><p>Public reporting can be delayed or incomplete. An empty day means we found no entries in this selection. Some <a href="#archive">PDPC publications</a> have no linked incident. <a href="#contribute">Help fill the gaps →</a></p>`,
+  data: `<h2>All files</h2><p>All ${number(records.length, "incident")} through ${end} · Edition ${release.version}. Filters above only affect the table download.</p>
+ <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
+ <details class="explain"><summary>How to use the files and CSVs</summary>
+ <p>The table CSV includes all matching rows, selected columns, stable IDs and relevant date and population details. Full downloads include one row per incident. A blank means unknown.</p>
+ <p>Use stable IDs to join versions. For merged records, follow the <code>into</code> ID under <code>merges</code>. The revision log tracks selected changes since edition 2026-12-14.4.</p>
+ <p>${all("news").length} incidents have public disclosure dates. The RSS feed covers these only. ${all("pdpc").length} incidents use ${publications(records)} principal PDPC publications. Join by publication URL to the <a href="#archive">index of ${archive.length} publications</a>. Group by principal URL to count shared decisions. Some later outcomes appear only in updates.</p>
+ <p>Times are in Singapore time. Dates alone imply no specific time. The intervals CSV links both dates to evidence. The evidence CSV links each claim to a publication, which may be later than the event. The notice file combines <a href="#notices">reviewed notices</a> and precautions.</p>
+ <p>The geography CSV keeps groups, units and estimates separate. A Singapore service may include overseas users. Never add subsets to totals or combine counts of people with accounts, bookings or records. <a href="#method">Read the assessment rules →</a></p></details>
+ <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details>`,
+  about: `<h1>About SafeSG</h1><p>SafeSG is an independent, open register of reported data breaches affecting Singapore. Look up a service, read what changed and find practical steps you can take.</p>
+ <h2>What belongs here?</h2><p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. We link to the <a href="#sources">original evidence</a> and welcome <a href="#contribute">corrections</a>.</p>
+ <h2>How SafeSG works</h2><p><a href="https://verisframework.org/veris-overview.html">VERIS</a> and its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired how we describe incidents and review contributions. SafeSG uses its own Singapore-focused format. <a href="#method">Read our methodology →</a></p>
+ <p>01 Digital supports SafeSG. We have no government affiliation. <a href="https://github.com/omniwave-ai/safesg">Explore the open-source project →</a></p>`,
+  contribute: `<h1>Help improve SafeSG</h1><p><a href="#worklists">Browse contributor tasks →</a></p><p>Start with a public link. An earlier announcement, a better estimate or a correction can improve an existing entry.</p><h2>Prepare a contribution</h2><p>Download a local template for a missing incident or correction. The file stays on your device. <a href="https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml">Suggest a correction on GitHub →</a> GitHub submissions are public.</p><button id=suggest>ICON_Download01 Download suggestion template</button><h2>What to include</h2><p>Give the organisation, when it was made public, its connection to Singapore, the source URL and the claim it supports. For corrections include the existing SG identifier. Do not submit leaked files, exposed details, login credentials or private correspondence.</p>
+ <h2>Who was affected in Singapore?</h2>
+ <p>Look for a notice that names the service, countries or people involved. A Singapore office alone tells us little about its customers. <a href="#impact?pick=gUnlocated&amp;sort=largest">See the largest groups without a location breakdown →</a></p>
+ <details id="second-source"><summary>Find a second source for the largest groups</summary>
+ <p>These incidents have a headcount and one cited source. Look for company notices, filings or reporting from the time. Check the date and the group being counted. An incident can involve lost access without evidence that data was stolen.</p>
+ <ol>${records
+   .filter((r) => r.sources.length === 1 && r.profile.scale.people)
+   .sort(
+     (a, b) =>
+       b.profile.scale.people - a.profile.scale.people ||
+       a.id.localeCompare(b.id),
+   )
+   .slice(0, 10)
+   .map(
+     (r) =>
+       `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${esc(populationText(r, true))} · ${esc(r.profile.exposure)}</li>`,
+   )
+   .join("")}</ol></details>
+ <h2>Find an original notice</h2><p>We have reporting on these ${requests.length} incidents. We are looking for a public statement from the organisation or an authority. Check the name, service and dates against the existing report. A private customer email should stay private.</p>
+ <ol id="notice-requests">${all("news")
+   .filter((r) => requests.includes(r.id))
+   .map(
+     (r) =>
+       `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${format(r.disclosed.slice(0, 10))}</li>`,
+   )
+   .join("")}</ol>
+ <h2>Trace an earlier disclosure</h2><p>For ${all("pdpc").filter((r) => !r.disclosed).length} incidents we have a regulatory publication but no verified public disclosure date. The PDPC may have published its decision years later. Look for a dated notice or original report from the time.</p>
+ <details><summary>Browse incidents by PDPC publication date</summary><ol>${all(
+   "pdpc",
+ )
+   .filter((r) => !r.disclosed)
+   .map(
+     (r) =>
+       `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${format(r.regulatory.published)} · ${r.id}</li>`,
+   )
+   .join("")}</ol></details>
+ <p>The <a href="#archive?state=unlinked">PDPC index</a> also lists publications with no linked incident. Some concern other obligations or contain too little evidence to establish exposure.</p>`,
+};
+const files = {
+  "notices.json": json(noticeData(records)),
+  "incidents.json": json({ release, records, merges }),
+  "incidents.csv": csv(records),
+  "evidence.csv": evidenceCSV(records),
+  "health.json": json(health),
+  "revisions.csv": revisionsCSV(records),
+  "intervals.csv": timingCSV(records),
+  "impact.csv": impactCSV(records),
+  "geography.csv": geographyCSV(records),
+  "publications.json": json(archive),
+  "disclosures.xml": rss,
+  "schema.json": json(schema),
+  "manifest.json": json({
+    ...release,
+    records: records.length,
+    sha256: checksums,
+  }),
+};
+function article(page, p) {
+  content.innerHTML =
+    (page === "data"
+      ? '<section id="explorer"></section><article class="resources">'
+      : "<article><div class=k>SafeSG · Research edition</div>") +
+    pages[page] +
+    "</article>";
+  if (page === "data")
+    mountExplorer($("explorer"), { records, release, p, pack, download });
+  if ($("health")) $("health").innerHTML = healthHTML(health);
+  const target = records.find((r) => r.id === p.id);
+  const task =
+    target && Object.hasOwn(workTypes, p.task) ? workTypes[p.task] : null;
+  if (task && $("suggest")) {
+    const back = pack("worklists", {
+      q: p.q,
+      task: p.task === "notice" ? null : p.task,
+      page: p.page,
+    });
+    $("suggest").insertAdjacentHTML(
+      "beforebegin",
+      `<p class=task-help><a href="${esc(back)}">← Back to tasks</a> · ${esc(task.title)}<br>${esc(task.guide)}</p>`,
+    );
+  }
+  if (target && $("suggest")) {
+    $("suggest").textContent = "Download correction for " + target.id;
+    $("suggest").insertAdjacentHTML(
+      "beforebegin",
+      `<p>Correcting <a href="#${target.id}">${esc(target.organisation)} · ${target.id}</a></p>`,
+    );
+  }
+  title(content.querySelector("h1").textContent);
+  content
+    .querySelectorAll("[data-file]")
+    .forEach(
+      (b) =>
+        (b.onclick = () => download(b.dataset.file, files[b.dataset.file])),
+    );
+  if ($("suggest"))
+    $("suggest").onclick = () =>
+      download(
+        target ? target.id + "-correction.json" : "suggestion.json",
+        json({
+          id: target?.id || "",
+          organisation: target?.organisation || "",
+          field: task?.field || "",
+          evidence_supports: "",
+          public_source_url: "",
+          date: "",
+          singapore_connection: "",
+          suggested_change: "",
+        }),
+      );
+}
+function showDetail(r, p) {
+  const fromList = ["worklists", "organisations"].includes(p.from);
+  const back = fromList
+    ? pack(p.from, {
+        q: p.q,
+        task: p.task,
+        group: p.group,
+        page: p.page,
+        id: p.org,
+      })
+    : p.from === "data"
+      ? pack("data", { ...p, from: null })
+      : p.from === "notices"
+        ? "#notices"
+        : pack(
+            p.from === "impact"
+              ? "impact"
+              : p.from === "patterns"
+                ? "patterns"
+                : "register",
+            p.mode ? p : { mode: r.disclosed ? "news" : "pdpc", days: 0 },
+          );
+  const others = records.filter(
+    (x) =>
+      r.regulatory &&
+      x !== r &&
+      x.regulatory?.publication_url === r.regulatory.publication_url,
+  );
+  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r)}${others.map((x) => `<p>Same PDPC decision · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
+ <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div><p class=note>Partial coverage · Through ${end} SGT</p></article>`;
+  $("single").onclick = () => download(r.id + ".json", json(r));
+  title(r.organisation);
+}
+function showArchive(p) {
+  title("PDPC publication index");
+  const linked = new Map();
+  for (const row of records) {
+    for (const { publisher, url } of row.sources) {
+      if (publisher !== "PDPC") continue;
+      if (!linked.has(url)) linked.set(url, []);
+      linked.get(url).push(row.id);
+    }
+  }
+  const years = [
+    ...new Set(archive.map((x) => x.published.slice(0, 4))),
+  ].sort();
+  let year = years.includes(p.year) ? p.year : "";
+  content.innerHTML = `<section class="intro"><div class=k><a href="#register?mode=pdpc">← PDPC timeline</a><span>Source index</span></div>
+  <h1>PDPC publication index</h1>
+  <p>Browse ${archive.length} selected decisions and undertakings from Singapore’s Personal Data Protection Commission. Some address compliance issues without establishing a data breach.</p>
+  <div class="byline">${linked.size} publications linked to incidents <a href="#data">Download data ↗</a></div></section>
+  <div class="archive-tools filter-row">${searchBox("q", "publications")}
+  <select id=state aria-label="Incident link"><option value="">All publications</option><option value="linked">Linked to incident</option><option value="unlinked">No incident linked</option></select>${resetButton()}</div>
+  <div id=chart><div class="split caption"><b>Publications by year</b><div class=legend><span>Linked</span><span>No link</span></div></div><div class="plot annual" id=bars></div></div>
+  <div class=split id=summary><span id=count aria-live=polite></span><button id=clear hidden></button></div><section id=reports></section>`;
+  const q = $("q"),
+    state = $("state");
+  q.value = p.q || "";
+  state.value = ["linked", "unlinked"].includes(p.state) ? p.state : "";
+  function update() {
+    const tokens = q.value.trim().toLowerCase().split(/\s+/);
+    const list = archive.filter((x) => {
+      const ids = linked.get(x.url) || [];
+      return (
+        (!state.value || (state.value === "linked") === !!ids.length) &&
+        tokens.every((t) =>
+          [x.subject, x.type, ...ids].join(" ").toLowerCase().includes(t),
+        )
+      );
+    });
+    const groups = years.map((key) =>
+      list.filter((x) => x.published.startsWith(key)),
+    );
+    const max = Math.max(1, ...groups.map((x) => x.length));
+    $("bars").innerHTML = groups
+      .map((items, i) => {
+        const n = items.length,
+          m = items.filter((x) => linked.has(x.url)).length;
+        const pct = n ? (100 * m) / n : 0;
+        return `<button class=day aria-label="${years[i]}, ${n} publications, ${m} linked" aria-pressed="${year === years[i]}" data-year="${years[i]}" ${!n && year !== years[i] ? "disabled" : ""}><i class=bar style="height:${(100 * n) / max}%;background:linear-gradient(to top,#3167dc ${pct}%,#afcaff ${pct}%)">${n ? "<b>" + n + "</b>" : ""}</i><span>${years[i]}</span></button>`;
+      })
+      .join("");
+    $("bars")
+      .querySelectorAll("button")
+      .forEach(
+        (b) =>
+          (b.onclick = () => {
+            year = year === b.dataset.year ? "" : b.dataset.year;
+            update();
+            $("bars")
+              .querySelector('[data-year="' + b.dataset.year + '"]')
+              .focus({ preventScroll: true });
+          }),
+      );
+    const visible = year ? groups[years.indexOf(year)] : list;
+    $("count").textContent =
+      number(visible.length, "publication") +
+      (year ? " in " + year : " across all years");
+    $("clear").hidden = !year;
+    $("clear").textContent = "Clear year ×";
+    $("reports").innerHTML =
+      visible
+        .map((x) => {
+          const ids = linked.get(x.url) || [];
+          return `<div class=publication><time datetime="${x.published}">${format(x.published)}</time><div><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.subject)} ↗</a><small>${x.type}</small></div><div>${ids.length ? ids.map((id) => '<a href="#' + id + '">' + id + " →</a>").join(" ") : "No incident linked"}</div></div>`;
+        })
+        .join("") || "<p>No publications match these filters.</p>";
+    history.replaceState(
+      null,
+      "",
+      pack("archive", { year, q: q.value, state: state.value }),
+    );
+  }
+  q.oninput = state.onchange = update;
+  $("clear").onclick = () => {
+    year = "";
+    update();
+  };
+  $("reset").onclick = () => {
+    q.value = state.value = year = "";
+    update();
+  };
+  update();
+}
+
+const returnLinks =
+  "a.item, a.notice-row, a.data-link, a.library-link, a.history-link, a.prepare";
+let returnTo;
+content.addEventListener("click", (event) => {
+  const row = event.target.closest(returnLinks + ", .followups a");
+  if (row && !event.metaKey && !event.ctrlKey && !event.shiftKey)
+    returnTo = {
+      url: location.hash,
+      id: row.hash,
+      selector: row.closest(".followups") ? ".followups a" : returnLinks,
+      offset: row.closest(".data-scroll")?.scrollLeft,
+    };
+});
+function render() {
+  let [page, p] = parsed();
+  const old = merges.find((m) => m.id === page);
+  if (old) {
+    page = old.into;
+    history.replaceState(null, "", pack(page, p));
+  }
+  const r = records.find((x) => x.id === page);
+  document
+    .querySelectorAll("header nav a")
+    .forEach((a) =>
+      a.hash.split("?")[0] ===
+      "#" +
+        (page === "worklists" || (r && p.from === "worklists")
+          ? "contribute"
+          : libraryPages.includes(page) ||
+              (r && ["data", "organisations"].includes(p.from))
+            ? "data"
+            : (r && p.from === "impact") || page === "method"
+              ? "impact"
+              : r
+                ? "register"
+                : page)
+        ? a.setAttribute("aria-current", "page")
+        : a.removeAttribute("aria-current"),
+    );
+  if (libraryPages.includes(page)) {
+    mountLibrary(content, page, {
+      records,
+      release,
+      p,
+      pack,
+      download,
+      editions,
+      merges,
+      requests,
+    });
+    title(content.querySelector("h1").textContent);
+  } else if (page === "impact") {
+    title("Scope and impact");
+    impactPage(content, records, p, pack, (file) =>
+      download(file, files[file]),
+    );
+  } else if (page === "archive") showArchive(p);
+  else if (r) showDetail(r, p);
+  else if (Object.hasOwn(pages, page)) article(page, p);
+  else if (["register", "patterns"].includes(page)) directory(page, p);
+  else
+    content.innerHTML =
+      '<article><h1>Page unavailable</h1><a href="#register">Return to the register</a></article>';
+  document.querySelector("footer .correction").href = r
+    ? pack("contribute", { id: r.id })
+    : "#contribute";
+  const lead = content.querySelector(
+    ".intro .byline, .dataset-meta, .notice-page .lead, .archive-tools",
+  );
+  if (lead) lead.insertAdjacentHTML("afterend", scanWarning(health));
+  if (returnTo?.url === location.hash) {
+    const previous = [...content.querySelectorAll(returnTo.selector)].find(
+      (a) => a.hash === returnTo.id,
+    );
+    const scroller = previous?.closest(".data-scroll");
+    const offset = returnTo.offset;
+    returnTo = null;
+    if (previous) {
+      previous.focus({ preventScroll: true });
+      previous.scrollIntoView({ block: "center" });
+      // Scroll snapping can move a field when bringing its sticky row link into view.
+      if (scroller) scroller.scrollLeft = offset ?? 0;
+      return;
+    }
+  } else if (
+    !r &&
+    !libraryPages.includes(page) &&
+    !(page === "contribute" && p.task)
+  )
+    returnTo = null;
+  if (page === "register" && p.bin && !$("clear").hidden)
+    $("summary").scrollIntoView({ block: "center" });
+  else if (
+    page === "impact" &&
+    p.section === "geography" &&
+    content.querySelector(".ip-geo")
+  )
+    content.querySelector(".ip-geo").scrollIntoView({ block: "start" });
+  else if (page !== "impact" || !content.querySelector(".ip-results"))
+    scrollTo(0, 0);
+}
+function directory(page, p) {
+  const patterns = page === "patterns";
+  let mode = names.includes(p.mode) ? p.mode : "news";
+  const defaultPeriod = mode === "pdpc" ? 0 : patterns ? 90 : fourWeeks;
+  const requested =
+    p.days === "1" ? 7 : p.days === "30" ? fourWeeks : Number(p.days);
+  let period = periods.includes(requested) ? requested : defaultPeriod;
+  const choices = label(mode),
+    pdpc = mode === "pdpc";
+  let sort = Object.hasOwn(orders, p.sort) ? p.sort : "newest";
+  const bins = p.bin?.split("_");
+  let bin =
+    bins?.length === 2 &&
+    bins.every(
+      (d) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d)),
+    )
+      ? bins
+      : null;
+  if (patterns) bin = null;
+  let metric = intervals.some((_, i) => String(i) === p.interval)
+    ? Number(p.interval)
+    : pdpc
+      ? 3
+      : 0;
+  title(patterns ? "Disclosure patterns" : "Singapore’s breach timeline");
+  content.innerHTML = `<section class=intro><div class=k>Independent public register <span>Research edition</span></div>
+ <h1>${patterns ? "Patterns in the data" : "Singapore’s breach timeline"}</h1>
+ <p>${patterns ? "Explore what was affected and how long it took for incidents to become public. Open a bar to read the records behind it." : 'Check what was exposed. <a href="#notices">Advice &amp; notices →</a>'}</p>
+ <div class=byline>Partial coverage · Through ${end} SGT <a href="#archive">PDPC index ↗</a></div>
+ ${patterns ? '<div class="byline"><a href="#impact">Explore all ' + records.length + ' impact profiles →</a><a href="#notices">Compare notices →</a></div>' : ""}
+ ${!pdpc && !patterns && followups.length ? `<div class="followups" role="region" aria-label="Recent updates">${latest.map(({ record: r, text, date }) => `<a href="#${r.id}">${brand(r)}<span><b>${format(date, false)} update</b> · ${esc(text.split(/(?<=\.) /)[0])} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>
+ <div class="split switch"><div class=views><button id=news aria-pressed="${!pdpc}">Disclosures</button><button id=pdpc aria-pressed="${pdpc}">PDPC publications</button></div>
+ <div class=seg>${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
+ <div id=chart></div><div class="tools filter-row">${searchBox()}
+ <button id=filters aria-expanded="false" aria-label="More filters">ICON_FilterLines</button><select id=sector aria-label="Sector"><option value="">All sectors</option>${options(sectors, p.sector)}</select><select id=state aria-label="Status"><option value="">${pdpc ? "All outcomes" : "All statuses"}</option>${options(pdpc ? ["Voluntary undertaking", "Financial penalty", "Warning", "Directions"] : choices, p.status)}</select>
+ <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select>${resetButton()}</div>
+ <div id=summary class=split><span id=count aria-live=polite></span><button id=clear hidden></button>${
+   patterns
+     ? ""
+     : `<label class=sorter>Sort by <select id=sort aria-label="Sort by">${Object.entries(
+         orders,
+       )
+         .map(
+           ([k, v]) =>
+             `<option value="${k}" ${sort === k ? "selected" : ""}>${v}</option>`,
+         )
+         .join("")}</select></label>`
+ }</div>
+ <div id="earlier" aria-live="polite" hidden></div><div id=rows></div><div id=endnote></div>`;
+  const q = $("q"),
+    sector = $("sector"),
+    state = $("state"),
+    field = $("field"),
+    rows = $("rows"),
+    chart = $("chart");
+  q.value = p.q || "";
+  const toggle = (open) => {
+    $("filters").setAttribute("aria-expanded", open);
+    $("filters").parentNode.classList.toggle("expanded", open);
+  };
+  toggle(!!(sector.value || field.value || state.value));
+  $("filters").onclick = () =>
+    toggle($("filters").getAttribute("aria-expanded") === "false");
+  const filters = () => ({
+    mode,
+    period,
+    sector: sector.value,
+    status: state.value,
+    q: q.value,
+    field: field.value,
+  });
+  const params = () => ({
+    mode,
+    days: period,
+    sort: sort === "newest" ? null : sort,
+    sector: sector.value,
+    status: state.value,
+    q: q.value,
+    field: field.value,
+    bin: bin?.join("_"),
+    interval: patterns ? String(metric) : null,
+  });
+  function sync() {
+    content.querySelectorAll(".followups a").forEach((link, i) => {
+      link.href = pack(latest[i].record.id, params());
+    });
+    const url = pack(page, params());
+    if (location.hash !== url) history.replaceState(null, "", url);
+    document.querySelector('nav a[href^="#register"]').href = pack(
+      "register",
+      params(),
+    );
+    document.querySelector('nav a[href^="#patterns"]').href = pack("patterns", {
+      ...params(),
+      days: period,
+      bin: null,
+    });
+  }
+  function filter() {
+    sync();
+    document
+      .querySelectorAll(".period")
+      .forEach((b) => b.setAttribute("aria-pressed", +b.dataset.h === period));
+    const list = select(records, through, filters()),
+      visible = bin ? select(records, through, { ...filters(), bin }) : list;
+    const earlier = $("earlier");
+    const outside =
+      q.value.trim().length > 1 && (period || bin)
+        ? select(records, through, { ...filters(), period: 0 }).filter(
+            (r) => !visible.includes(r),
+          )
+        : [];
+    const other = pdpc ? "news" : "pdpc";
+    const more =
+      q.value.trim().length > 1
+        ? select(records, through, {
+            ...filters(),
+            mode: other,
+            status: "",
+            period: 0,
+          }).filter((r) => !dayOf(r, mode))
+        : [];
+    earlier.hidden = !outside.length && !more.length;
+    earlier.innerHTML = outside.length
+      ? `<a href="${esc(pack(page, { ...params(), days: 0, bin: null }))}">Show all dates · ${outside.length} more ${outside.length === 1 ? "match" : "matches"} outside this range →</a>`
+      : "";
+    if (more.length) {
+      const moreURL = pack(page, {
+        ...params(),
+        mode: other,
+        status: null,
+        bin: null,
+        days: 0,
+        interval: null,
+      });
+      earlier.insertAdjacentHTML(
+        "beforeend",
+        `<a class="other" href="${esc(moreURL)}">${more.length} ${more.length === 1 ? "match" : "matches"} only in ${pdpc ? "disclosures" : "PDPC publications"} · Search there →</a>`,
+      );
+    }
+    $("count").textContent =
+      number(visible.length, pdpc ? "incident" : "disclosure") +
+      " · " +
+      (pdpc
+        ? number(publications(visible), "PDPC publication")
+        : visible.filter((r) => dayOf(r, mode) === through).length +
+          " on " +
+          format(through, false));
+    $("clear").hidden = !bin;
+    if (bin) $("clear").textContent = dateLabel(...bin) + " ×";
+    $("clear").onclick = () => {
+      bin = null;
+      filter();
+    };
+    const days = buckets(list, through, mode, period);
+    const unit = !period
+      ? "Annual"
+      : period === 365
+        ? "Monthly"
+        : period === 90
+          ? "Weekly"
+          : "Daily";
+    const peak = Math.max(1, ...days.map((d) => d.n));
+    const range = period
+      ? dateLabel(shift(through, 1 - period), through)
+      : "All recorded dates";
+    const keepCounts = chart.querySelector("details")?.open;
+    const step = Math.ceil(
+      days.length / (period === fourWeeks || period === 90 ? 6 : 7),
+    );
+    chart.innerHTML = `<div class="split caption"><b>${unit} ${pdpc ? "incidents by publication" : "disclosures"} · ${range}</b><div class=legend><span>${choices[0]}</span><span>${choices[1]}</span></div></div><div class="plot ${!period ? "annual" : ""}">
+  ${days
+    .map(({ from, to, n, primary }, i) => {
+      const text =
+        dateLabel(from, to) +
+        ", " +
+        primary +
+        " " +
+        choices[0].toLowerCase() +
+        ", " +
+        (n - primary) +
+        " " +
+        choices[1].toLowerCase();
+      const axis = !period
+        ? from.slice(0, 4)
+        : period === 365
+          ? new Date(from + "T00:00:00Z").toLocaleDateString("en-GB", {
+              month: "short",
+              timeZone: "UTC",
+            })
+          : format(from, false);
+      return `<button class=day data-i="${i}" aria-label="${text}" aria-pressed="${from === bin?.[0]}" ${n ? "" : "disabled"}><i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,#3167dc " + (primary / n) * 100 + "%,#afcaff " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span>${!period || i % step === 0 ? axis : ""}</span></button>`;
+    })
+    .join("")}</div><div class=readout id=readout></div>`;
+    const hint = !list.length
+      ? "No entries for the selected filters."
+      : patterns
+        ? "Select a bar to open the corresponding timeline."
+        : "Select a bar to narrow the timeline.";
+    const say = (t) => ($("readout").textContent = t);
+    say(hint);
+    // Give small bars a full-size alternative with the same filters and drill-down.
+    if (list.length) {
+      chart.insertAdjacentHTML(
+        "beforeend",
+        `<details class="counts" ${keepCounts ? "open" : ""}>
+        <summary>Show counts as a table</summary>
+        <table><thead><tr><th scope="col">Period</th>${choices.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead>
+        <tbody>${days
+          .map(({ from, to, primary, n }, i) => {
+            const label = dateLabel(from, to);
+            const row = n
+              ? `<button data-i="${i}" aria-pressed="${from === bin?.[0]}">${label}</button>`
+              : label;
+            return `<tr><th scope="row">${row}</th><td>${primary}</td><td>${n - primary}</td></tr>`;
+          })
+          .join("")}</tbody></table></details>`,
+      );
+    }
+    chart.querySelectorAll(".day").forEach((b) => {
+      b.onfocus = b.onmouseenter = () => say(b.getAttribute("aria-label"));
+      b.onblur = b.onmouseleave = () => say(hint);
+    });
+    chart.querySelectorAll("[data-i]").forEach((b) => {
+      b.onclick = () => {
+        const { from, to } = days[b.dataset.i];
+        const table = b.closest(".counts");
+        bin = bin?.[0] === from ? null : [from, to];
+        if (patterns) go("register", params());
+        else {
+          if (table) table.open = false;
+          filter();
+          if (table && bin) {
+            $("clear").focus({ preventScroll: true });
+            $("summary").scrollIntoView({ block: "center" });
+          } else {
+            chart
+              .querySelector(`.plot [data-i="${b.dataset.i}"]`)
+              .focus({ preventScroll: true });
+          }
+        }
+      };
+    });
+    if (!q.value && !bin) move(".bar", { scaleY: [0, 1] }, 0.32);
+    rows.innerHTML = "";
+    $("endnote").textContent = pdpc
+      ? "One PDPC publication can cover several incidents."
+      : "Disclosure dates may be later than the incident.";
+    if (!visible.length) {
+      rows.innerHTML =
+        outside.length || more.length
+          ? "<p>No matches in this view.</p>"
+          : "<p>No entries match these filters.</p>";
+      return;
+    }
+    if (patterns) {
+      if (period >= fourWeeks || !period) {
+        const calendar = document.createElement("section");
+        calendar.className = "calendar";
+        calendar.innerHTML =
+          "<h2>Recent calendar</h2><p>Up to 13 weeks in Singapore time. Choose a coloured day to see the incidents.</p>";
+        const weeks = document.createElement("div");
+        weeks.className = "weeks";
+        const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const first =
+          period === fourWeeks
+            ? monday(shift(through, 1 - fourWeeks))
+            : shift(monday(through), -84);
+        const numWeeks =
+          1 +
+          Math.round(
+            (Date.parse(monday(through)) - Date.parse(first)) / 604800000,
+          );
+        weeks.style.setProperty("--weeks", numWeeks);
+        for (let w = -1; w < numWeeks; w++) {
+          let col = document.createElement("div"),
+            start = shift(first, w * 7);
+          col.innerHTML =
+            "<small>" + (w < 0 ? "" : format(start, false)) + "</small>";
+          for (let i = 0; i < 7; i++) {
+            const d = shift(start, i),
+              matches = list.filter((r) => dayOf(r, mode) === d);
+            if (w < 0) {
+              col.insertAdjacentHTML(
+                "beforeend",
+                "<span>" + labels[i] + "</span>",
+              );
+              continue;
+            }
+            const cell = document.createElement(matches.length ? "a" : "span");
+            if (d <= through && (!period || d >= shift(through, 1 - period))) {
+              cell.className = "cell";
+              cell.title =
+                format(d) + " · " + number(matches.length, "incident");
+              cell.setAttribute("aria-label", cell.title);
+              if (matches.length) {
+                cell.href = pack("register", { ...params(), bin: d + "_" + d });
+                cell.textContent = matches.length;
+                cell.style.background = ["", "#dceaff", "#a5c7ff", "#3068d9"][
+                  Math.min(3, matches.length)
+                ];
+                if (matches.length >= 3) cell.style.color = "white";
+              }
+            }
+            col.append(cell);
+          }
+          weeks.append(col);
+        }
+        calendar.append(weeks);
+        rows.append(calendar);
+      }
+      const detailLink = (id) => pack(id, { ...params(), from: "patterns" });
+      rows.append(
+        timingSection(list, metric, detailLink, (value) => {
+          metric = value;
+          sync();
+        }),
+        effectSection(list, detailLink, mode),
+      );
+      for (const [key, heading, note] of [
+        [
+          "sector",
+          "By sector",
+          "One sector per incident. Counts reflect reporting coverage.",
+        ],
+        [
+          "information",
+          "Information mentioned",
+          "Data types can overlap and may include possible exposure.",
+        ],
+      ]) {
+        const groups = countBy(list, key);
+        const section = document.createElement("section");
+        section.innerHTML = "<h2>" + heading + "</h2><p>" + note + "</p>";
+        for (const [name, n] of groups) {
+          const b = document.createElement("a");
+          b.className = "sectorbar";
+          b.href = pack("register", {
+            ...params(),
+            [key === "sector" ? "sector" : "field"]: name,
+          });
+          b.innerHTML =
+            "<span>" +
+            esc(name) +
+            '</span><i style="width:' +
+            (n / groups[0][1]) * 100 +
+            '%"></i><b>' +
+            n +
+            "</b>ICON_ArrowUpRight";
+          section.append(b);
+        }
+        if (!groups.length)
+          section.insertAdjacentHTML(
+            "beforeend",
+            "<p>No data types identified.</p>",
+          );
+        rows.append(section);
+      }
+      return;
+    }
+    const ordered = orderRows(visible, mode, sort);
+    const byMonth = ["newest", "oldest"].includes(sort);
+    const note =
+      sort === "largest"
+        ? "Ranked by reported people across all locations. Other units and unknown counts appear last."
+        : sort === "updated"
+          ? "Ordered by the latest dated follow-up or original listing. Filters and chart use " +
+            (pdpc ? "publication" : "disclosure") +
+            " dates."
+          : "";
+    if (note) rows.innerHTML = '<p class="order-note">' + esc(note) + "</p>";
+    let last, section;
+    for (const r of ordered) {
+      const d = dayOf(r, mode),
+        month = d.slice(0, 7);
+      const group = byMonth
+        ? month
+        : sort === "largest"
+          ? r.profile.scale.people
+            ? "Reported people"
+            : "No headcount"
+          : orders[sort];
+      if (last !== group) {
+        section = document.createElement("section");
+        last = group;
+        const heading = byMonth
+          ? new Date(month + "-01T00:00:00Z").toLocaleDateString("en-GB", {
+              month: "long",
+              year: "numeric",
+              timeZone: "UTC",
+            })
+          : group;
+        const size = byMonth
+          ? visible.filter((x) => dayOf(x, mode).startsWith(month)).length
+          : sort === "largest"
+            ? visible.filter(
+                (x) => !!x.profile.scale.people === !!r.profile.scale.people,
+              ).length
+            : visible.length;
+        section.innerHTML = `<h2 class=week>${esc(heading)} <span>${number(size, "incident")}</span></h2>`;
+        rows.append(section);
+      }
+      const link = document.createElement("a");
+      link.className = "item";
+      link.href = pack(r.id, params());
+      const tag = pdpc ? r.regulatory.outcome : r.status;
+      const hour = !byMonth
+        ? d.slice(0, 4)
+        : !pdpc && r.disclosed.includes("T")
+          ? r.disclosed.slice(11, 16) + " SGT"
+          : "";
+      const changed = activity(r, mode);
+      const status = reviews[r.id]?.stage;
+      const hint =
+        changed > d
+          ? "Updated " +
+            format(changed, !period || changed.slice(0, 4) !== d.slice(0, 4))
+          : r.notified
+            ? "Notice " +
+              format(
+                r.notified,
+                !period || r.notified.slice(0, 4) !== d.slice(0, 4),
+              )
+            : status;
+      const amount =
+        sort === "largest" && r.profile.scale.people
+          ? rankedCount(r)
+          : r.impact
+            ? impact(r)
+            : "";
+      const meta = [
+        r.sector,
+        amount,
+        hint || number(r.sources.length, "source"),
+      ].filter(Boolean);
+      link.innerHTML = `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>
+      <span class=story>${brand(r)}
+        <span class=story-head><strong>${esc(r.organisation)}</strong>
+        <span class="tag ${(pdpc ? tag !== "Voluntary undertaking" : tag === choices[1]) ? "pending" : ""}">${esc(tag)}</span></span>
+        <span class=story-title>${esc(caption(r))}</span>
+        <span class=meta>${meta.map((v) => `<span>${esc(v)}</span>`).join("")}</span>
+      </span>ICON_ChevronRight`;
+      section.append(link);
+    }
+    move(rows, { opacity: [0.55, 1] }, 0.14);
+  }
+  if ($("sort"))
+    $("sort").onchange = () => {
+      sort = $("sort").value;
+      filter();
+    };
+  for (const el of [q, sector, field, state])
+    el.oninput = () => {
+      bin = null;
+      filter();
+    };
+  document.querySelectorAll(".period").forEach(
+    (b) =>
+      (b.onclick = () => {
+        period = +b.dataset.h;
+        bin = null;
+        filter();
+      }),
+  );
+  for (const m of names)
+    $(m).onclick = () => {
+      if (mode !== m) {
+        const link = pack(page, {
+          ...params(),
+          mode: m,
+          interval: null,
+          status: "",
+          days: m === "pdpc" ? 0 : 90,
+          bin: null,
+        });
+        history.pushState(null, "", link);
+        directory(page, parsed()[1]);
+        $(m).focus({ preventScroll: true });
+      }
+    };
+  $("reset").onclick = () => {
+    sort = "newest";
+    if ($("sort")) $("sort").value = sort;
+    q.value = sector.value = state.value = field.value = "";
+    period = defaultPeriod;
+    metric = pdpc ? 3 : 0;
+    bin = null;
+    filter();
+  };
+  filter();
+}
+// Hash navigation from the bottom of a long page should also move keyboard focus.
+document.querySelector("footer").addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+    return;
+  const enter = () => {
+    const target = link.classList.contains("scan-result")
+      ? document.querySelector("#health summary")
+      : content.querySelector("h1");
+    if (!target) return;
+    if (target.tagName === "H1") target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    if (target.tagName === "SUMMARY")
+      target.scrollIntoView({ block: "center" });
+    else scrollTo(0, 0);
+  };
+  if (link.hash === location.hash) enter();
+  else window.addEventListener("hashchange", enter, { once: true });
+});
+window.onhashchange = render;
+render();

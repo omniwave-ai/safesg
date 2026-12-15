@@ -1,0 +1,108 @@
+{
+  "id": "SG-3089",
+  "uuid": "949eee94-2e0b-5285-8234-ef59bfd0775d",
+  "organisation": "ComGateway",
+  "related": [],
+  "sector": "Professional services",
+  "title": "Shipping information visible to other website users",
+  "summary": "Customer shipping details could be viewed by people other than the intended recipient through the delivery company’s website.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Names",
+    "Contact details",
+    "Addresses",
+    "Orders and bookings"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2017-12-29",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 10000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway",
+      "published": "2017-12-29"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Shipment activity across the period does not establish how many customers’ personal details other visitors actually saw.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details, addresses and orders and bookings. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Shipment activity across the period does not establish how many customers’ personal details other visitors actually saw.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

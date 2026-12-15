@@ -1,0 +1,124 @@
+{
+  "id": "SG-3408",
+  "uuid": "645e3ef2-09e5-565e-a787-046769f4771b",
+  "organisation": "Widex Singapore",
+  "related": [],
+  "sector": "Healthcare",
+  "title": "Customer data taken from a group server",
+  "summary": "Information taken from the server included customer names, telephone numbers, email addresses and postal addresses.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 10281,
+    "qualifier": "exact",
+    "unit": "customers",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2025-05-21",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd",
+      "published": "2025-05-21"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 10281,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details, email addresses and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd",
+      "reason": "Customers of Widex Singapore in the group’s records. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd",
+      "reason": "The PDPC attributes all 10,281 customers to Widex Singapore’s own retail records. Its sister company ran the Australian system where those records were kept. Hosting in Australia tells us nothing about customer residence."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "profile",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd",
+      "reason": "Recorded evidence of copying in the cited finding. The affected group is unchanged."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd",
+      "reason": "The PDPC attributes all 10,281 customers to Widex Singapore’s own retail records. Its sister company ran the Australian system where those records were kept. Hosting in Australia tells us nothing about customer residence."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd",
+    "basis": "The PDPC attributes all 10,281 customers to Widex Singapore’s own retail records. Its sister company ran the Australian system where those records were kept. Hosting in Australia tells us nothing about customer residence.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Customers in Widex Singapore’s hearing care records"
+  }
+}

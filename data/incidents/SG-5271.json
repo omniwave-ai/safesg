@@ -1,0 +1,89 @@
+{
+  "id": "SG-5271",
+  "uuid": "0a101267-a815-5fdd-967e-ce492323bc17",
+  "organisation": "Tanah Merah Country Club",
+  "related": [],
+  "sector": "Community",
+  "title": "Club mailing system used to send unauthorised messages",
+  "summary": "Someone used the club’s mailing system in June 2019 to send spam. The decision does not establish that the mailing list was copied. The PDPC reduced the penalty from S$8,000 to S$4,000 on reconsideration.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Email addresses"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": "2019-06-09",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-10-16",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 4000,
+    "notified_pdpc": "2019-06-19",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tanah-merah-country-club"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tanah-merah-country-club",
+      "published": "2020-10-16"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tanah-merah-country-club"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tanah-merah-country-club"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tanah-merah-country-club",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tanah-merah-country-club",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tanah-merah-country-club"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tanah-merah-country-club",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

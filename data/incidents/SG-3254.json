@@ -1,0 +1,149 @@
+{
+  "id": "SG-3254",
+  "uuid": "aacf3dd3-c9a8-5d32-a296-ff276c6e7a18",
+  "organisation": "Sendtech",
+  "related": [],
+  "sector": "Technology",
+  "title": "Cloud account incident affected customers and delivery contractors",
+  "summary": "The regulator described data on 64,196 customers and a separate group of 3,401 contractors and their personnel. The groups have not been added together.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Contact details",
+    "Email addresses",
+    "Addresses"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2021-09-21",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 9000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
+      "published": "2021-09-21"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "people": {
+        "value": 64196,
+        "label": "Customers whose personal data was accessed",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
+        "scope": "Unknown"
+      },
+      "scope_note": {
+        "label": "The regulator found access to two groups and no evidence of extraction. The chart shows the customer group alone.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+      }
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Customers whose personal data was accessed",
+      "people": 64196,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
+    "severity": "Moderate",
+    "reason": "The reported fields include contact details, email addresses and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The regulator found access to two groups and no evidence of extraction. The chart shows the customer group alone.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "The regulator found access to two groups and no evidence of extraction. The chart shows the customer group alone.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
+      "reason": "Sendtech customers, counted separately from contractors. The source gives no country breakdown for this group."
+    }
+  ],
+  "figures": [
+    {
+      "value": 64196,
+      "unit": "customers",
+      "label": "Customers with data accessed",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "value": 3401,
+      "unit": "contractors and staff",
+      "label": "Contractors and their employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
+    "basis": "Sendtech customers, counted separately from contractors. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Sendtech customers, counted separately from contractors"
+  }
+}

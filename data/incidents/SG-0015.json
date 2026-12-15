@@ -1,0 +1,142 @@
+{
+  "id": "SG-0015",
+  "uuid": "565c6f64-659c-549b-940f-3d3d4f420339",
+  "organisation": "SATS",
+  "related": [
+    "Tappee"
+  ],
+  "sector": "Food services",
+  "title": "Tappee school meal app breach affects student and guardian information",
+  "summary": "SATS said information included concession card numbers and financial assistance status. A small subset of records included allergy profiles and other health information.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Education",
+    "Health context"
+  ],
+  "impact": null,
+  "disclosed": "2026-11-10",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/school-meal-ordering-app-tappee-sats-data-breach-cybersecurity-6539236",
+      "published": "2026-11-10"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/meal-ordering-app-tappee-suffers-cyber-breach-says-sats-four-schools-affected",
+      "published": "2026-11-10"
+    },
+    {
+      "publisher": "SATS",
+      "url": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf",
+      "published": "2026-11-10",
+      "scope": "Describes the third-party school meal app, the information involved and the separation from SATS infrastructure.",
+      "role": "Organisation notice"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf"
+  },
+  "citations": {
+    "disclosed": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "Tappee",
+          "service": "SATS school meals",
+          "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf"
+        }
+      ],
+      "scope_note": {
+        "label": "SATS identified four Singapore schools using Tappee. The number of students, parents and guardians affected remains unknown.",
+        "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Health",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf",
+    "information_source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf",
+    "severity": "High",
+    "reason": "The reported fields include health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "SATS identified four Singapore schools using Tappee. The number of students, parents and guardians affected remains unknown.",
+      "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "SATS identified four Singapore schools using Tappee. The number of students, parents and guardians affected remains unknown.",
+      "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source counts schools using the application in Singapore. It does not give the number of affected students.",
+      "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "value": 4,
+      "unit": "schools",
+      "label": "Schools using the application",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf"
+    }
+  ],
+  "geography": {
+    "source": "https://www.sats.com.sg/content/dam/sats/corporate/sat-press-releases/Media%20Statement%20on%20Tappee%20Data%20Breach%20Incident.pdf.downloadasset.pdf",
+    "basis": "The source counts schools using the application in Singapore. It does not give the number of affected students.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/school-meal-ordering-app-tappee-sats-data-breach-cybersecurity-6539236",
+        "note": "The coverage describes the school application. A school count cannot establish the affected student population.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

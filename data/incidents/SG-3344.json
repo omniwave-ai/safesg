@@ -1,0 +1,110 @@
+{
+  "id": "SG-3344",
+  "uuid": "2a9a65e7-1eda-5bc3-955f-11a75879333d",
+  "organisation": "JT Legal",
+  "related": [],
+  "sector": "Professional services",
+  "title": "Phishing led to unauthorised access to law firm files",
+  "summary": "The intruder could view shared files. About 1,006 people were at risk, including people whose identity and contact information appeared in the documents.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Identity documents"
+  ],
+  "impact": {
+    "value": 1006,
+    "unit": "people",
+    "qualifier": "possibly about",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-01-14",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2021-06-16",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc",
+      "published": "2022-01-14"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Social",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The attacker could view SharePoint files. About 1,006 people were at risk. The undertaking does not establish whose records were read.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The attacker could view SharePoint files. About 1,006 people were at risk. The undertaking does not establish whose records were read.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc",
+    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

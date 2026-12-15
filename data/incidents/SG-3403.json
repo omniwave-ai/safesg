@@ -1,0 +1,130 @@
+{
+  "id": "SG-3403",
+  "uuid": "1e4b6a3e-f755-5611-baa8-4bf363ce9094",
+  "organisation": "The Oddle Company",
+  "related": [
+    "Oddle"
+  ],
+  "sector": "Technology",
+  "title": "Customer data exposed on merchant checkout pages",
+  "summary": "The incident involved checkout pages for several merchants. The number covers users in Singapore and other markets.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Contact details",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 7358,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Regional"
+  },
+  "disclosed": null,
+  "occurred": "2024-03-25",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2025-07-31",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd",
+      "published": "2025-07-31"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The count spans Singapore, Taiwan, Malaysia and Hong Kong. The undertaking does not give a separate Singapore figure.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+      }
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 7358,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The count spans Singapore, Taiwan, Malaysia and Hong Kong. The undertaking does not give a separate Singapore figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The PDPC counts people across Singapore, Taiwan, Malaysia and Hong Kong together.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The PDPC counts people across Singapore, Taiwan, Malaysia and Hong Kong together.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd",
+    "basis": "The PDPC counts people across Singapore, Taiwan, Malaysia and Hong Kong together.",
+    "comparisons": [],
+    "scope": "Regional",
+    "population_scope": "Regional"
+  }
+}

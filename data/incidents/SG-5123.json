@@ -1,0 +1,106 @@
+{
+  "id": "SG-5123",
+  "uuid": "74fa0d28-2604-5442-9975-9c21060a69dd",
+  "organisation": "The Cellar Door",
+  "related": [
+    "Global Interactive Works"
+  ],
+  "sector": "Retail",
+  "title": "Customer information from a retail website appeared online",
+  "summary": "The PDPC located an unauthorised posting of customer information. It imposed S$5,000 on the retailer and S$3,000 on its website provider.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Names",
+    "Contact details",
+    "Addresses",
+    "Email addresses",
+    "Password data"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2016-12-23",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 8000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works",
+      "published": "2016-12-23"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The PDPC describes customer information posted online without establishing the number of distinct people in those postings.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works",
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
+    "possible": "Account misuse if credentials can be used"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC describes customer information posted online without establishing the number of distinct people in those postings.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

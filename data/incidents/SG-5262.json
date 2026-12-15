@@ -1,0 +1,105 @@
+{
+  "id": "SG-5262",
+  "uuid": "3b449bbd-fa79-5977-99ff-16498eb2379c",
+  "organisation": "Singtel",
+  "related": [
+    "My Singtel"
+  ],
+  "sector": "Telecommunications",
+  "title": "Mobile app exposed account information to an informant",
+  "summary": "An informant demonstrated access to other customers’ details. The PDPC assessed about 330,000 users as potentially exposed. The actual number accessed was unknown.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Account information",
+    "Names",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 330000,
+    "qualifier": "about",
+    "unit": "customers at risk",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-11-04",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 25000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11",
+      "published": "2019-11-04"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11"
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11",
+    "severity": "Moderate",
+    "reason": "The reported fields include account information, names and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers the Singapore telco’s My Singtel app. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the Singapore telco’s My Singtel app. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel-2019-11",
+    "basis": "The figure covers the Singapore telco’s My Singtel app. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

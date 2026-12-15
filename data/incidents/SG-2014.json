@@ -1,0 +1,87 @@
+{
+  "id": "SG-2014",
+  "uuid": "80657890-6572-5ecf-8580-ab149b60da7d",
+  "organisation": "Singtel",
+  "related": [
+    "Sudong"
+  ],
+  "sector": "Telecommunications",
+  "title": "Support employee sold customers’ billing information",
+  "summary": "A court report described a call-centre employee at a Malaysian subsidiary who obtained Singtel customers’ billing data and sold it to others.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Financial data"
+  ],
+  "impact": null,
+  "disclosed": "2020-08-27",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896",
+      "published": "2020-08-27"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Internal",
+    "action": "Misuse",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Finance"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896",
+    "information_source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896",
+    "severity": "Moderate",
+    "reason": "The reported fields include financial data. They may identify someone or reveal personal activity.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

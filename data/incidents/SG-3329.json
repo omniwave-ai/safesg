@@ -1,0 +1,99 @@
+{
+  "id": "SG-3329",
+  "uuid": "90a5f7db-0a62-5214-bf36-b51538797875",
+  "organisation": "Flex-Solver",
+  "related": [],
+  "sector": "Technology",
+  "title": "Ordering information accessed without permission",
+  "summary": "The incident involved contact and delivery information as well as order details. The published count is an upper bound.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Contact details",
+    "Orders and bookings"
+  ],
+  "impact": {
+    "value": 15812,
+    "unit": "people",
+    "qualifier": "up to",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-09-25",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2024-04-22",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd",
+      "published": "2024-09-25"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, addresses, email addresses, contact details and orders and bookings. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-flex-solver-pte-ltd",
+    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

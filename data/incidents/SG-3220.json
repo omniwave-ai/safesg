@@ -1,0 +1,142 @@
+{
+  "id": "SG-3220",
+  "uuid": "e16b6b3e-f86b-5087-a101-ffb591b96a3d",
+  "organisation": "Jean Yip Salon",
+  "related": [],
+  "sector": "Retail",
+  "title": "Staff information accessible online",
+  "summary": "The salon’s handling of employee records made personal information about 28 people publicly accessible.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Employment",
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 28,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-08-03",
+    "outcome": "Warning",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon",
+      "published": "2020-08-03"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
+      "published": "2020-08-06",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 28,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon",
+      "reason": "Staff whose information was accessible online. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
+      "reason": "The report distinguishes Jean Yip Salon’s warning from unrelated financial penalties. The PDPC gives the number of employees."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon",
+    "basis": "Staff whose information was accessible online. The source gives no country breakdown for this group.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
+        "relation": "Context",
+        "note": "The report distinguishes Jean Yip Salon’s warning from unrelated financial penalties. The PDPC gives the number of employees."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Staff whose information was accessible online"
+  }
+}

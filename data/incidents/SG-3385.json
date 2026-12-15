@@ -1,0 +1,122 @@
+{
+  "id": "SG-3385",
+  "uuid": "e9b129cc-aa56-5a5d-b283-a886492b22e0",
+  "organisation": "Seafront Support Company",
+  "related": [],
+  "sector": "Professional services",
+  "title": "Ransomware led to loss of employment records",
+  "summary": "The regulator estimated that 400 to 500 people were affected. The lost records included work permit information and salary or CPF details.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Identity documents",
+    "Addresses",
+    "Dates of birth",
+    "Financial data"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2021-06-10",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2020-07-17",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd",
+      "published": "2021-06-10"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 400 people, 500 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source gives a range of about 400 to 500 people. Its endpoints describe the same population and have no verified geographic split.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
+    }
+  ],
+  "figures": [
+    {
+      "value": 400,
+      "unit": "people",
+      "scope": "Unknown",
+      "label": "Lower end of the approximate range",
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
+    },
+    {
+      "value": 500,
+      "unit": "people",
+      "scope": "Unknown",
+      "label": "Upper end of the same range",
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd",
+    "basis": "The source gives a range of about 400 to 500 people. Its endpoints describe the same population and have no verified geographic split.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

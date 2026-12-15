@@ -1,0 +1,105 @@
+{
+  "id": "SG-5130",
+  "uuid": "e941d471-0fae-5149-a08d-7ffde71166e7",
+  "organisation": "Everlast Projects",
+  "related": [
+    "Everlast Industries",
+    "ELG Specialist"
+  ],
+  "sector": "Construction",
+  "title": "Ransomware affected staff files and a backup",
+  "summary": "The August 2019 incident encrypted files shared by three related companies and left the physical backup unusable.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Employment"
+  ],
+  "impact": {
+    "value": 384,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": "2019-08-10",
+  "notified": null,
+  "regulatory": {
+    "published": "2020-12-18",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": "2019-09-29",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects",
+      "published": "2020-12-18"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+  },
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 384,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+    },
+    "groups": [
+      "Work & education"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects",
+      "reason": "Employees of three related companies. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects",
+    "basis": "Employees of three related companies. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Employees of three related companies"
+  }
+}

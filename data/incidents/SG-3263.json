@@ -1,0 +1,129 @@
+{
+  "id": "SG-3263",
+  "uuid": "5f204970-be62-5dbd-930e-405374ca2491",
+  "organisation": "SME Motor",
+  "related": [],
+  "sector": "Automotive",
+  "title": "Customer details appeared on the back of an invoice",
+  "summary": "An invoice was issued on paper carrying other customers’ personal information on the reverse.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 2,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-07-04",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor",
+      "published": "2019-07-04"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Paper",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 2,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor",
+    "severity": "High",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "The source identifies 2 people. Preserved its unit, scope and precision.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor",
+      "reason": "Customers named on the back of another invoice. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor",
+    "basis": "Customers named on the back of another invoice. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Customers named on the back of another invoice"
+  }
+}

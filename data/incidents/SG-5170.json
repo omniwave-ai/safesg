@@ -1,0 +1,138 @@
+{
+  "id": "SG-5170",
+  "uuid": "5d287308-5c4d-53ea-a758-51bbc6bab7f7",
+  "organisation": "Audio House",
+  "related": [],
+  "sector": "Retail",
+  "title": "Ransomware affected a retailer’s customer database",
+  "summary": "The database held details of about 98,000 people. The count describes the affected database and does not establish how much information was taken.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 98000,
+    "qualifier": "about",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": "2021-06-01",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-07-14",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 10000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house",
+      "published": "2022-07-14"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/tech-news/audio-house-customer-data-possibly-stolen-by-hackers",
+      "published": "2021-06-01",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house",
+    "disclosed": "https://www.straitstimes.com/tech/tech-news/audio-house-customer-data-possibly-stolen-by-hackers"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 98000,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.straitstimes.com/tech/tech-news/audio-house-customer-data-possibly-stolen-by-hackers",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house",
+      "reason": "The PDPC count covers the affected customer database. A larger membership figure appeared in early reporting. The sources give no country split."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "figures",
+      "source": "https://www.straitstimes.com/tech/tech-news/audio-house-customer-data-possibly-stolen-by-hackers",
+      "reason": "Kept affected groups, different measures and earlier estimates separate. 180,000 customers."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house",
+    "basis": "The PDPC count covers the affected customer database. A larger membership figure appeared in early reporting. The sources give no country split.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/tech-news/audio-house-customer-data-possibly-stolen-by-hackers",
+        "relation": "Different measure",
+        "note": "Early reporting described about 180,000 customers in a membership database. The PDPC later identified about 98,000 people affected by this incident. The bases differ."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Customers in the Audio House database"
+  },
+  "figures": [
+    {
+      "label": "Early report of membership database size, not confirmed exposure",
+      "value": 180000,
+      "unit": "customers",
+      "qualifier": "about",
+      "scope": "Unknown",
+      "source": "https://www.straitstimes.com/tech/tech-news/audio-house-customer-data-possibly-stolen-by-hackers"
+    }
+  ]
+}

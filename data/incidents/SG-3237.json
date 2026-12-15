@@ -1,0 +1,173 @@
+{
+  "id": "SG-3237",
+  "uuid": "5a16a31f-7275-5d21-a4ca-b0eaf5317497",
+  "organisation": "NTUC Income",
+  "related": [],
+  "sector": "Finance",
+  "title": "Printing errors exposed personal data",
+  "summary": "A printing error exposed the details of just over 200 people. Some clients received someone else’s policy letter on the back of their own.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Addresses",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 214,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2018-05-02",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 10000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+      "published": "2018-05-02"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/privacy-watchdog-fines-three-insurers-highlights-serious-lapses-in-new-advisory",
+      "published": "2018-05-03",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Paper",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 214,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+      "reason": "Policyholders affected by a printing error. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "summary",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+      "reason": "A printing error exposed the details of just over 200 people. Some clients received someone else’s policy letter on the back of their own."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+      "reason": "Paragraph 1 of the full decision counts 214 clients. The PDPC web summary says 212. SafeSG uses the detailed finding. The 426 letters in the print run are a different measure."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "profile",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+      "reason": "Paragraph 1 of the full decision counts 214 clients. The PDPC web summary says 212. SafeSG uses the detailed finding. The 426 letters in the print run are a different measure."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+      "reason": "Paragraph 1 of the full decision counts 214 clients. The PDPC web summary says 212. SafeSG uses the detailed finding. The 426 letters in the print run are a different measure."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+      "reason": "Separated components or earlier measures from the full population. 426 letters."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+    "basis": "Paragraph 1 of the full decision counts 214 clients. The PDPC web summary says 212. SafeSG uses the detailed finding. The 426 letters in the print run are a different measure.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/privacy-watchdog-fines-three-insurers-highlights-serious-lapses-in-new-advisory",
+        "relation": "Different measure",
+        "note": "The press report counts 426 policy letters. The PDPC’s short summary says 212 clients and paragraph 1 of its decision says 214. The letter count cannot resolve the difference."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Policyholders affected by a printing error"
+  },
+  "figures": [
+    {
+      "label": "Full print run covering several types of insurance correspondence",
+      "value": 426,
+      "unit": "letters",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    }
+  ]
+}

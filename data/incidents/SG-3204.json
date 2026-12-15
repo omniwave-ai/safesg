@@ -1,0 +1,111 @@
+{
+  "id": "SG-3204",
+  "uuid": "f4137dc9-266e-5805-bc5f-89de0b7f02d2",
+  "organisation": "Friends Provident International",
+  "related": [],
+  "sector": "Finance",
+  "title": "Online mailbox exposed insurance reports",
+  "summary": "Policyholders or their advisers downloaded 42 reports containing information about other customers. The insurer estimated that 240 people were affected, including 11 whose policy numbers were disclosed.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Location data",
+    "Account information"
+  ],
+  "impact": {
+    "value": 240,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-09-06",
+    "outcome": "Warning",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international",
+      "published": "2019-09-06"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 240,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity",
+      "Travel & location"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, location data and account information. They may identify someone or reveal personal activity.",
+    "possible": "Inference of movements or routines"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international",
+      "reason": "Insurance customers covered by the Singapore service. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international",
+      "reason": "Insurance customers covered by the Singapore service. The service is based in Singapore. Residence was not reported."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international",
+    "basis": "Insurance customers covered by the Singapore service. The service is based in Singapore. Residence was not reported.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Insurance customers covered by the Singapore service"
+  }
+}

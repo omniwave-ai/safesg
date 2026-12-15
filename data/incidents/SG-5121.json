@@ -1,0 +1,92 @@
+{
+  "id": "SG-5121",
+  "uuid": "9df14863-2dd4-52c2-a285-86cf68c7eb2b",
+  "organisation": "Spear Security Force",
+  "related": [
+    "Prive"
+  ],
+  "sector": "Security services",
+  "title": "Residents reported an unattended visitor log",
+  "summary": "Guards at Prive left a logbook open at the entrance on several occasions. The PDPC documented exposure to passers-by. The number of entries viewed is unknown.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Contact details",
+    "Location data"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2016-07-25",
+    "outcome": "Warning",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force",
+      "published": "2016-07-25"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Internal",
+    "action": "Error",
+    "asset": "Paper",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity",
+      "Travel & location"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

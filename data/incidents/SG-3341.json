@@ -1,0 +1,119 @@
+{
+  "id": "SG-3341",
+  "uuid": "d8b9aa6b-8b68-5b57-a290-16349d8c3e28",
+  "organisation": "Japalang",
+  "related": [],
+  "sector": "Retail",
+  "title": "Customer and staff records encrypted",
+  "summary": "The affected files covered 70 customers and 30 employees. The records included names, addresses and contact information.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Addresses",
+    "Contact details"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-08-02",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2023-08-07",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd",
+      "published": "2024-08-02"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 70 customers, 30 employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    }
+  ],
+  "figures": [
+    {
+      "value": 70,
+      "unit": "customers",
+      "scope": "Unknown",
+      "label": "Customers in encrypted files",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    },
+    {
+      "value": 30,
+      "unit": "employees",
+      "scope": "Unknown",
+      "label": "Employees in encrypted files",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd",
+    "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

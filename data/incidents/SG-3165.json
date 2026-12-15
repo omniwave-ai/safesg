@@ -1,0 +1,144 @@
+{
+  "id": "SG-3165",
+  "uuid": "1224cd32-d7ac-5c00-b8f3-9633b0d3ab75",
+  "organisation": "Tanah Merah Country Club",
+  "related": [],
+  "sector": "Community",
+  "title": "Unauthorised access to personal information held by the club",
+  "summary": "The regulator confirmed access to data under the club’s control. Its summary did not specify how many people were affected.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 467,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-02-18",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 4000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club",
+      "published": "2022-02-18"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/tanah-merah-country-club-fined-4000-for-data-breach-0",
+      "published": "2022-02-20",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The decision covers 467 people. Some had only email addresses involved. A smaller group had other identifiers in the affected account.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+      }
+    },
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 467,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "The decision covers 467 people. Some had only email addresses involved. A smaller group had other identifiers in the affected account.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The decision covers 467 people. Some had only email addresses involved. A smaller group had other identifiers in the affected account.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club",
+      "reason": "The figure covers the club’s records. It does not mean that everyone in those records lived in Singapore."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club",
+      "reason": "The figure covers the club’s records. It does not mean that everyone in those records lived in Singapore."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club",
+    "basis": "The figure covers the club’s records. It does not mean that everyone in those records lived in Singapore.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/tanah-merah-country-club-fined-4000-for-data-breach-0",
+        "relation": "Same figure",
+        "note": "The report describes access to the accounts and personal information of 467 individuals in the club incident."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "People whose club records were accessed"
+  }
+}

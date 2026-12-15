@@ -1,0 +1,104 @@
+{
+  "id": "SG-0025",
+  "uuid": "7f49d47b-d3ae-5a0c-b54a-e4469f9097c9",
+  "organisation": "Avelogic",
+  "related": [
+    "MUIS",
+    "SmartHRMS"
+  ],
+  "sector": "Technology",
+  "title": "MUIS confirms Avelogic payroll incident affecting mosques and madrasahs",
+  "summary": "The system held employee records. Avelogic said it found no evidence of bulk data theft. The extent of personal information accessed remained unclear.",
+  "status": "Reported",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Employment",
+    "Contact details",
+    "Financial data"
+  ],
+  "impact": null,
+  "disclosed": "2026-09-15",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised",
+      "published": "2026-09-15"
+    },
+    {
+      "publisher": "MUIS",
+      "url": "https://www.muis.gov.sg/resources/media-releases/cybersecurity-incident-affecting-avelogic-s-hr-and-payroll-system-and-clients-across-different-sectors/",
+      "published": "2026-09-17",
+      "scope": "MUIS identifies 48 mosques and four madrasahs among affected clients. Those are organisations, not individual exposures.",
+      "role": "Authority statement"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised"
+  },
+  "citations": {
+    "disclosed": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised",
+    "information_source": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [
+      {
+        "source": "https://www.muis.gov.sg/resources/media-releases/cybersecurity-incident-affecting-avelogic-s-hr-and-payroll-system-and-clients-across-different-sectors/",
+        "note": "MUIS addresses affected institutions and the evidence of data removal. It supplies no combined staff count.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "SG-3313",
+  "uuid": "af239eb9-e0bb-512f-8623-3f60a044aced",
+  "organisation": "CMR (Far East)",
+  "related": [],
+  "sector": "Engineering",
+  "title": "Staff files encrypted after unauthorised access",
+  "summary": "The affected data included contact information, salaries and bank account details.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Contact details",
+    "Financial data",
+    "Bank details",
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Dates of birth",
+    "Identity documents"
+  ],
+  "impact": {
+    "value": 57,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-05-23",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2022-06-28",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
+      "published": "2024-05-23"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The notice identifies 57 people whose files were encrypted. It provides insufficient detail about which fields were read.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+      }
+    },
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 57,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The notice identifies 57 people whose files were encrypted. It provides insufficient detail about which fields were read.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
+      "reason": "Employees in the affected files. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
+    "basis": "Employees in the affected files. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Employees in the affected files"
+  }
+}

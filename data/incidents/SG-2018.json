@@ -1,0 +1,151 @@
+{
+  "id": "SG-2018",
+  "uuid": "be73a8c5-4e72-55ca-8f96-4c7c03674cf6",
+  "organisation": "Singapore Airlines",
+  "related": [
+    "SITA",
+    "KrisFlyer",
+    "PPS Club"
+  ],
+  "sector": "Travel",
+  "title": "Breach at SITA affected frequent flyer programme members",
+  "summary": "KrisFlyer and PPS Club membership numbers and tier information were compromised. Some names were also involved. The Singapore share of the affected group was not established.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Membership details",
+    "Names"
+  ],
+  "impact": {
+    "value": 580000,
+    "qualifier": "about",
+    "unit": "members",
+    "scope": "Unknown"
+  },
+  "disclosed": "2021-03-04",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach",
+      "published": "2021-03-05"
+    },
+    {
+      "publisher": "Singapore Airlines",
+      "url": "https://links.sgx.com/FileOpen/SINGAPORE%20AIRLINES%20LIMITED_Information%20Memorandum%20dated%204%20August%202023.ashx?App=Prospectus&FileID=59933",
+      "published": "2023-08-04",
+      "scope": "The issuer’s information memorandum describes the 2021 SITA exposure involving KrisFlyer and PPS members on page 32.",
+      "role": "Issuer filing"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/sia-data-breach-krisflyer-pps-members-sita-cyber-attack-256896",
+      "published": "2021-03-04",
+      "publisher": "CNA"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/sia-data-breach-krisflyer-pps-members-sita-cyber-attack-256896",
+    "impact": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "SITA",
+          "service": "Singapore Airlines",
+          "source": "https://links.sgx.com/FileOpen/SINGAPORE%20AIRLINES%20LIMITED_Information%20Memorandum%20dated%204%20August%202023.ashx?App=Prospectus&FileID=59933"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 580000,
+      "qualifier": "about",
+      "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach",
+    "information_source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach",
+    "severity": "Moderate",
+    "reason": "The reported fields include membership details and names. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "summary",
+      "reason": "KrisFlyer and PPS Club membership numbers and tier information were compromised. Some names were also involved. The Singapore share of the affected group was not established.",
+      "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The estimate covers frequent flyer members. A Singapore airline and an international supplier do not establish the geography of that membership count.",
+      "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The estimate covers frequent flyer members. A Singapore airline and an international supplier do not establish the geography of that membership count.",
+      "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.channelnewsasia.com/singapore/sia-data-breach-krisflyer-pps-members-sita-cyber-attack-256896",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach",
+      "reason": "The count covers airline loyalty members in a partner system. It gives no separate total for members based in Singapore."
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach",
+    "basis": "The count covers airline loyalty members in a partner system. It gives no separate total for members based in Singapore.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/FileOpen/SINGAPORE%20AIRLINES%20LIMITED_Information%20Memorandum%20dated%204%20August%202023.ashx?App=Prospectus&FileID=59933",
+        "relation": "Context",
+        "note": "The airline’s 2023 filing confirms the involvement of KrisFlyer and PPS members in the SITA incident. The estimate of 580,000 comes from the earlier report. The filing gives no Singapore breakdown for this group."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/sia-data-breach-krisflyer-pps-members-sita-cyber-attack-256896",
+        "relation": "Same figure",
+        "note": "Singapore Airlines announced the estimate on 4 March. The group covers KrisFlyer and PPS Club members, regardless of where they live."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "KrisFlyer and PPS Club members"
+  }
+}

@@ -1,0 +1,72 @@
+// This is the public edition snapshot. A rebuild never advances its timestamp.
+const stamp = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Singapore",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+export function shortStamp(value) {
+  const date = new Date(value);
+  return value && Number.isFinite(+date)
+    ? stamp.format(date)
+    : "No successful check";
+}
+export function scanStatus(health, now = Date.now()) {
+  const checks = health?.checks ?? [];
+  const passed = checks.filter((c) => c.ok === true && c.checked).length;
+  const time = Date.parse(health?.completed);
+  const hasTime = Number.isFinite(time);
+  const deadline = hasTime
+    ? time + 2 * (health.interval_hours || 4) * 3600000
+    : null;
+  const incomplete =
+    !!health &&
+    (!health.cycle_ok || !checks.length || passed !== checks.length);
+  return {
+    passed,
+    total: checks.length,
+    incomplete,
+    deadline,
+    older: deadline !== null && now !== null && now > deadline,
+    stamp: hasTime ? shortStamp(time) + " SGT" : null,
+  };
+}
+function issue({ incomplete, stamp }) {
+  return [incomplete && "Incomplete scan", !stamp && "Scan time unavailable"]
+    .filter(Boolean)
+    .join(" · ");
+}
+// This warning belongs beside the results. A complete, recent scan needs no banner.
+export function scanWarning(health) {
+  const label = issue(scanStatus(health, null));
+  return `<a class="scan-warning${label ? " scan-issue" : ""}" href="#sources">${label}<span class="scan-age">${label ? " · " : ""}Older scan</span> · Coverage may have gaps ↗</a>`;
+}
+export function scannerFooter(health, id = "") {
+  const state = scanStatus(health, null);
+  const base = id ? "../index.html" : "";
+  const label = issue(state);
+  const ticks =
+    state.stamp && state.total
+      ? `<span class="check-bars" aria-hidden="true">${health.checks.map((c) => `<i${c.ok && c.checked ? "" : ' class="miss"'}></i>`).join("")}</span>`
+      : "";
+  const result = state.incomplete
+    ? "Review incomplete scan"
+    : !state.stamp
+      ? "View source coverage"
+      : `${state.passed} of ${state.total} checks passed`;
+  return `<footer class="wrap site-footer">
+    <div class="scan-row${label ? " scan-issue" : ""}" aria-live="polite"${state.deadline === null ? "" : ` data-deadline="${state.deadline}"`}>
+    <div class="scan-info"><span class="site-status" role="status">Status unavailable</span><b>Source scanner${state.incomplete ? " · Incomplete scan" : ""}<span class="scan-age"> · Older scan</span></b>
+    <span>${state.stamp ? `Last scan in this edition · <time datetime="${new Date(health.completed).toISOString()}">${state.stamp}</time>` : "Scan time unavailable"}</span></div>
+    <a class="scan-result" href="${base}#sources">${ticks}${result} ↗</a></div>
+    ${state.deadline === null ? "" : `<noscript><p class="scan-limit">Older scan after ${shortStamp(state.deadline)} SGT.</p></noscript>`}
+    <nav class="foot-links" aria-label="Footer">
+    <a href="${base}#notices">Advice &amp; notices</a><a href="${base}#sources">Sources &amp; coverage</a>
+    <a href="${base}#method">Methodology</a><a href="${base}#data">Open data</a></nav>
+    <div class="credit"><span>SafeSG · Independent project supported by 01 Digital</span>
+    <a class="correction" href="${base}#contribute"${id ? ` data-record="${encodeURIComponent(id)}"` : ""}>Suggest a correction →</a></div>
+  </footer>`;
+}

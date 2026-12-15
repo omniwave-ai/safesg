@@ -1,0 +1,117 @@
+# Contributing to SafeSG
+
+## Contribute an organisation mark
+
+Run `node scripts/marks.mjs > marks-to-review.csv` after installing dependencies. It lists organisations still shown as text, with recent disclosures first. Keep the generated worklist local. Check the exact entity, service and period against the incident sources. Supply an official website or app listing, a link to the original artwork and any usage conditions. A new owner of a former domain may be unrelated.
+
+For approved artwork, add a local PNG, JPEG, WebP or ICO data URI to `src/brands.json` keyed by the exact organisation. Include the HTTPS asset URL in `source` and the publisher page in `page` if different. Use `dark` only for a white mark that needs contrast. Run the site checks and inspect its size on mobile. Keep uncertain names as plain text. Third-party marks are excluded from the open licences.
+
+## Suggest an incident or correction
+
+Use primary sources, original news reports and independent publications. Leave other breach databases out of discovery and citations. Start with the public notice URL, the affected service, the Singapore connection, the relevant dates and what the source establishes. For a correction, include the existing SG identifier. Do not send leaked files, credentials, identity numbers, private email or exposed personal data. The site can prepare a suggestion locally. Use the [public evidence form](https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml) or open a pull request. Everything submitted is public.
+
+## Review and edit
+
+1. Check the original disclosure or attributed reporting. Open the cited page and check its date and corrections. Trace syndicated stories to their common source. For a new publisher, add its reviewed host to data/publishers.json. Service monitors are leads only and cannot be used as incident evidence. Confirm the scope in Singapore. Exclude service outages alone, unsupported allegations, overseas incidents without a demonstrated link and regulator activity unrelated to data exposure. Do not use a regulator's finding that a disclosure was lawful as evidence of a breach.
+2. Search by service name, affiliates, vendor, date range and source. Merge multiple reports of one event. Preserve distinct events covered by a common decision. When the relationship is uncertain, hold for review. Do not add speculative records to the public files.
+3. Add or edit one file in data/incidents with a stable SG identifier and UUID. Copy the field structure from SG-0006.json. Assign a new unused ID and generate a fresh UUID once for a new case. Preserve existing IDs and links on correction. Keep evidence close to the claim, including publisher, date and original URL. Add dated material updates with a matching source. Use independent wording.
+4. Record public disclosure, incident start, detection, notification and PDPC publication separately. Enter an ISO date for day precision or a timestamp with Singapore offset when established. No assumed midnight. A date based on attributed reporting can predate that source's publication. If the only evidence is a retrospective regulatory release, leave disclosed null until a separate disclosure is located. Unknowns stay null.
+5. Use Confirmed when the organisation or an authority acknowledges exposure. Reported covers credible but unresolved personal data exposure. Describe uncertainty in the title and summary. In regulatory records Confirmed can describe a confirmed breach affecting availability without evidence of theft. Always preserve impact qualifiers and units. Never add people to records, assume groups are disjoint or sum affected people across services.
+6. Copy the official decision URL into regulatory.publication_url. Use the date the PDPC published the decision. Check data/publications.json for the URL and add its verified date, public organisation name and type if missing. Place an unlinked publication in the index only. Record any fine once per decision. For a combined penalty affecting multiple organisations, give the separate amounts in the summary. The same URL can appear on multiple records. Do not equate a voluntary undertaking with a financial penalty.
+7. Advance the release metadata only after checking the coverage cutoff. Run tests, build and browser checks. Review the evidence, date buckets, possible personal data, internal consistency and export diff. Automated checks are structural. They cannot verify a claim. Require human review before public release. For disputed corrections, request an independent second review.
+
+## Review the impact profile
+
+Check the source of every number. Identify the people whose information was affected, viewers, recipients, accounts, records, estimates, limits and separate populations. Preserve the source’s unit and geography. Avoid adding possibly overlapping groups. See [SG-3122](data/incidents/SG-3122.json) for an account count that differs from the number of people exposed, [SG-1297](data/incidents/SG-1297.json) for a published sample and [SG-2031](data/incidents/SG-2031.json) for separate providers’ customers.
+
+Start with the incident fields and the optional inputs inside `profile.facts`. Use an empty object for no additional facts. Set `uncertain` if access to the listed fields is ambiguous. Use `limited` only with evidence of restricted distribution of a single name or contact field. Supply `distribution` only with evidence of copying, sale listing or public release from the assessment source. Use `information_source` if a different source establishes the data categories. An explicit `people` entry needs an exact number, the group's description and a supporting URL. For a scope qualification use `profile.facts.scope_note` with a short `label` and a cited `source` URL. Tell readers who was counted, whether the geographic split is known and why figures may overlap. Keep counts from separate incidents at the same organisation independent. Document possible effects separately from sourced `consequences`. Check provider and service names against each `suppliers` citation. Keep all URLs in the incident's source list.
+
+Recompute one record after editing. Substitute the correct ID. Running the command without an ID and flag audits every record without changing files.
+
+```sh
+node scripts/profiles.mjs --refresh SG-3122
+node scripts/profiles.mjs
+```
+
+Read the resulting explanation against the source. Do not edit a derived rating by hand. Document a change to an existing profile with a sourced `profile` revision as well as any changes to other fields. Rule changes need a version, a method update, reviewed examples and a fresh comparison. Pending review marks the provisional nature of this edition. The contributor workflow and human reviewer decide release readiness.
+
+## Record evidence precisely
+
+Use [SG-0011](data/incidents/SG-0011.json) to see how a source role and a short scope statement work together. State exactly what that source establishes. Identify unresolved points such as whether records were read or how many affected people live in Singapore. A newsroom listing can support a title and a date only. The maintained list in [notice-requests.json](data/notice-requests.json) contains open public research tasks. Remove an ID when its original evidence is added and checked. It is safe to leave the incident in the register with attributed reporting if the notice cannot be found.
+
+Use [SG-5144](data/incidents/SG-5144.json) for a local assessment. The [VERIS incident description](https://verisframework.org/incident-desc.html) asks about actor, action, asset and attribute. Keep the source URL in the same record. Use only values in [the SafeSG schema](data/schema.json). Every record needs an assessment and a source for it. Use Unknown when an assessment has been made but the source leaves a particular question unanswered. Do not infer actor identity or motive from the type of incident.
+
+Following the [VERIS attributes guide](https://verisframework.org/attributes.html), distinguish documented access or disclosure (Confidentiality), loss of control with reading unconfirmed (Possession), unauthorised changes (Integrity) and loss of use (Availability). Encryption alone cannot substantiate theft. These are local editorial labels. A VERIS export would need an explicit mapping and validation against the [upstream schema](https://github.com/vz-risk/veris).
+
+When a notice shows only a last update date, put that date in the source date field and set `date_basis` to `Page updated`. Identify separate evidence for the first public disclosure. See [Parking.sg](data/incidents/SG-0001.json).
+
+For later coverage of an existing update, add the article to `sources` and its URL under the dated update’s `reporting` list. Keep the original notice under `source`. Articles after the timeline cutoff can support follow-ups through the separate update cutoff. See [Changi Airport Group](data/incidents/SG-0004.json).
+
+For a reissued decision retain the original citation, add the other URL to sources, and keep one principal outcome. The same approach preserves a related undertaking alongside an existing decision. See [SG-5132](data/incidents/SG-5132.json) and [SG-2024](data/incidents/SG-2024.json). Cite additional documents where they support separate claims.
+
+## Citations, figures and corrections
+
+For each non-null occurrence, discovery, public disclosure, individual notification and impact, put the exact supporting URL under the matching field in `citations`. The page must be in that incident’s sources. Keep the mapping empty when the only known facts are regulatory. Use the principal PDPC publication for the regulatory fields. Link dated updates and the assessment separately. See [Cycle & Carriage](data/incidents/SG-0031.json) for an example with four dates and several publishers.
+
+Choose a scope for every reported measure in `impact.scope`, `figures[].scope` and any `profile.facts.people.scope`. Use the geographic boundary of that exact group.
+
+| Scope | Evidence required |
+| --- | --- |
+| Singapore-specific | The source explicitly identifies a Singapore group. Preserve the exact wording about location, residency or nationality. |
+| Singapore service | The count belongs to a Singapore service, programme or operation. The location of each person may be unknown. |
+| Regional | A named region or a defined group of markets in that region. |
+| Global | Explicit worldwide coverage. A multinational company alone cannot establish this. |
+| Multiple markets | The figure spans markets and the evidence leaves their full extent open. |
+| Unknown | The measured population has no defensible geographic boundary. An office, server location or regulatory proceeding is insufficient. |
+
+When a people estimate is available, name the group in `geography.population_group` using a short noun phrase. Cite it via the population source. For example, use “KrisFlyer and PPS Club members” when a country breakdown is missing. A service can be local even when customers travel. Require a connection between the measured group and that specific operation. Keep the geography unknown if the evidence establishes only the company address or the country hosting its files.
+
+Round larger estimates only in the overview. Preserve the source numbers, qualifiers and units in the underlying record. Compare publications in date order. A later regulatory finding can refine an initial report, and an earlier public announcement can establish a disclosure date. Link both to the existing incident when the dates, organisation and affected system match. A report about a regulatory decision alone does not establish an earlier public disclosure.
+
+Give `geography.basis` a short explanation and put its eligible source in `geography.source`. Keep separate groups, units, earlier estimates and subsets in `figures` with their own qualification and citation. Leave `impact` null if there is no common total. Never add overlapping groups or derive residency from a local service. See [Love, Bonito](data/incidents/SG-3225.json) for a Singapore subset and [Carousell](data/incidents/SG-4179.json) for different units across reports.
+
+For each useful additional source, record `source`, `relation` and a short `note` in `geography.comparisons`. Use `Same figure`, `Different estimate`, `Different measure` or `Context`. Check for a common origin and distinguish updates from separate incidents. Leave the list empty if there is no second source. Use the refresh command above after editing the underlying measures. It computes `geography.scope` and `geography.population_scope`. Preserve earlier estimates and explain any change in the revision history.
+
+For corrections, append a revision with the affected field, the edition, a public source and a short explanation. Keep earlier revisions intact. A change to a citation alongside a factual correction can share that field’s explanation. Standalone source changes need their own reason. A missing ID or a changed UUID fails the normal review path. Handle a withdrawal separately with maintainers. Never reproduce sensitive content in a revision note.
+
+## Reviewing a pull request
+
+The source package includes a [public evidence form](.github/ISSUE_TEMPLATE/evidence.yml), [review checklist](.github/pull_request_template.md) and [pull request checks](.github/workflows/review.yml). The workflow has read-only repository permissions and no publishing step. Keep intake separate from approved records. A link in an issue cannot become a record automatically.
+
+From a standalone register checkout, run `node scripts/review.mjs BASE_SHA` with the full base commit hash to compare stable identities and change reasons. Then run `npm test`, the [offline collector tests](collectors/README.md), `npm run build` and `npm run check`. For new editions, update the release metadata and add the new edition’s accounting regression test.
+
+Maintainers should require a passing review job and independent approval before merge. A second editor should open each changed source and review the dates, unit, group, scope and classification. Record any exceptions in the review. The workflow does not configure branch protection or grant approval.
+
+## When two records describe one event
+
+Check the named parties, event date, group, data involved and the source’s own reference to the other proceeding. The same organisation or a similar count is insufficient. See [Riverfront Residences](data/incidents/SG-0038.json). Retain the earliest stable ID and both sources. Give the second outcome a dated update and cite it in a new revision. Keep the original file unchanged under `data/merged/` and append an entry to [the merge history](data/merges.json). Use the prior ID and UUID, the surviving ID, the edition, the source and a short reason. A retained file is historical evidence and is excluded from all counts. Verify both the standalone and interactive links.
+
+## Working from the source index
+
+Use the unlinked filter to find research leads. A ruling that found no breach of the law, a discontinued investigation or a review stays separate from incident outcomes. Read the linked material before proposing any record. See the [collector guide](collectors/README.md) for optional automated screening.
+
+## First improvements
+
+Find an earlier notice for an incident with a regulatory publication alone, verify the date of a customer notice, or improve accessibility with a regression test. A full fork should remain usable without paid services. Keep raw material, inboxes and local collector state outside the public history.
+
+## Check what a reader can act on
+
+When the incident has a notice, add a review under its stable ID in [data/notices.json](data/notices.json). Record the review date, stage and cited URLs from the incident. Summarise who, which information, what to do and where to get help. Use `null` for unanswered questions. A public statement or promise of contact is insufficient to fill `notified`. Use a dated report for a documented first group, naming that group explicitly. Use `Contact confirmed` for confirmed contact with no date. Keep regulator dates separate. If another authority establishes the PDPC date, use `citations.notified_pdpc` for that statement.
+
+Prefer original organisation or regulator statements and independent reporting. Link readers to official help channels. Never include private notices, identifiers or personal contact details. Check the generated incident page, compare notice counts and inspect the offline export. An editor must read the evidence again after a source changes.
+
+## Reviewing an edition
+
+On [Contributor tasks](https://breaches.01-digital.com/worklists.html), choose a question, open the cited evidence and use **Prepare correction** to save a template with the record ID and field. A search or CSV download uses released data alone. Never send private correspondence, customer files or leaked information.
+
+After a change to any released export, use the next edition number in `data/release.json` and follow the existing evidence review. Maintainers can save an approved edition after all checks pass.
+
+1. Run `npm test`, `npm run build` and `npm run check`. Check the public files in `dist/manifest.json`.
+2. Run `npm run freeze` against that build. Only approved public export names are accepted. The command validates the hashes and saves one compressed snapshot in `data/editions/`. A repeat with the same manifest is safe.
+3. Run `npm run build` again and verify the new release in `dist/releases.html`. Check API paths, current and retired record IDs, and the manifest. Keep the new snapshot in the source package. Publication is a separate step.
+
+Earlier archives are byte-preserved copies of their original exports. Correct factual errors through a later edition and a sourced revision. The review workflow checks that prior snapshots have been preserved.
+
+## Reuse
+
+Only contribute original work you can share under the [MIT licence for code](LICENSE) and [CC BY 4.0 for data and documentation](LICENSE-DATA.md). Cite third-party publications by link. Do not upload source articles or personal information.

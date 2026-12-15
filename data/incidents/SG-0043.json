@@ -1,0 +1,111 @@
+{
+  "id": "SG-0043",
+  "uuid": "a0057104-fa6e-5f3b-971a-0127a779ea02",
+  "organisation": "Singapore Data Hub",
+  "related": [],
+  "sector": "Technology",
+  "title": "April 2024 incident put customer information at risk",
+  "summary": "The first incident involved a database with about 689,000 people’s details at risk. One PDPC decision covered this incident and the June incident. The populations may overlap.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Addresses",
+    "Contact details",
+    "Dates of birth",
+    "Identity documents"
+  ],
+  "impact": {
+    "value": 689000,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": "2024-04-28",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2026-01-08",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 17500,
+    "notified_pdpc": "2024-06-10",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
+      "published": "2026-01-08"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The overall regulatory decision covers two events. The figure for the first database describes people at risk and must stay separate from the second event.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Extent unconfirmed",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The overall regulatory decision covers two events. The figure for the first database describes people at risk and must stay separate from the second event.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
+    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "SG-3317",
+  "uuid": "40de2837-5154-56ac-a808-71a577522bf6",
+  "organisation": "Coca-Cola Singapore Beverages",
+  "related": [],
+  "sector": "Food services",
+  "title": "Ransomware affected business systems and backups",
+  "summary": "Affected information included employee identifiers, bank account numbers, names and contact details. The regulator also described deletion of backup data.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Contact details",
+    "Addresses",
+    "Bank details",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 5937,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-08-02",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd",
+      "published": "2024-08-02"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Unknown"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The organisation confirmed extraction from a server holding personal data. The extent of copying of individual records remains uncertain.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Extent unconfirmed",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Unknown",
+    "confidence": "Undetermined",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The organisation confirmed extraction from a server holding personal data. The extent of copying of individual records remains uncertain.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd",
+    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

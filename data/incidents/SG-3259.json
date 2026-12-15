@@ -1,0 +1,118 @@
+{
+  "id": "SG-3259",
+  "uuid": "2585412c-3207-5efd-b273-f06282053f21",
+  "organisation": "Singapore Medical Association",
+  "related": [],
+  "sector": "Community",
+  "title": "Messages forwarded to an outside account without permission",
+  "summary": "The forwarding of email to an external address exposed personal information about 68 individuals.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Identity documents",
+    "Dates of birth",
+    "Financial data",
+    "Education"
+  ],
+  "impact": {
+    "value": 68,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-09-10",
+    "outcome": "Warning",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association",
+      "published": "2020-09-10"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 68,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association",
+    "severity": "High",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers the Singapore Medical Association. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the Singapore Medical Association. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association",
+    "basis": "The figure covers the Singapore Medical Association. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "id": "SG-2026",
+  "uuid": "004cfdfa-507a-50a6-96f5-06d81661517c",
+  "organisation": "Marina Bay Sands",
+  "related": [
+    "Sands LifeStyle"
+  ],
+  "sector": "Travel",
+  "title": "Rewards programme data taken from Marina Bay Sands",
+  "summary": "Public reporting in November 2023 gave a rounded estimate. The PDPC later counted 665,495 patrons whose information was taken in October 2023.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 665495,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2023-11-07",
+  "occurred": "2023-10-19",
+  "discovered": "2023-10-20",
+  "notified": null,
+  "regulatory": {
+    "published": "2025-10-28",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 315000,
+    "notified_pdpc": "2023-10-24",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-customers-personal-data-security-breach-3902491",
+      "published": "2023-11-07"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-fined-data-breach-customers-affected-dark-web-leak-pdpa-pdpc-5429346",
+      "published": "2025-10-28"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd",
+      "published": "2025-10-28"
+    },
+    {
+      "url": "https://www.mddi.gov.sg/newsroom/data-security-incident-involving-personal-data/",
+      "publisher": "MDDI",
+      "published": "2023-11-22",
+      "role": "Authority statement",
+      "scope": "The parliamentary reply dates notification to the PDPC and confirms that people had also been contacted. It gives no individual notice date."
+    }
+  ],
+  "updates": [
+    {
+      "date": "2023-11-22",
+      "source": "https://www.mddi.gov.sg/newsroom/data-security-incident-involving-personal-data/",
+      "text": "A parliamentary reply confirmed that Marina Bay Sands had contacted affected people. It gave no date for those individual notices."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd"
+  },
+  "citations": {
+    "occurred": "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-customers-personal-data-security-breach-3902491",
+    "discovered": "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-customers-personal-data-security-breach-3902491",
+    "disclosed": "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-customers-personal-data-security-breach-3902491",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd",
+    "notified_pdpc": "https://www.mddi.gov.sg/newsroom/data-security-incident-involving-personal-data/"
+  },
+  "revisions": [
+    {
+      "field": "occurred",
+      "edition": "2026-12-14.5",
+      "reason": "Recorded 2023-10-19 as the first known day of the incident.",
+      "source": "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-customers-personal-data-security-breach-3902491"
+    },
+    {
+      "field": "discovered",
+      "edition": "2026-12-14.5",
+      "reason": "Recorded 2023-10-20 as the detection date.",
+      "source": "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-customers-personal-data-security-breach-3902491"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the Sands LifeStyle programme at Marina Bay Sands. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.12",
+      "field": "regulatory",
+      "reason": "The parliamentary reply dates the report to the PDPC to 24 October 2023.",
+      "source": "https://www.mddi.gov.sg/newsroom/data-security-incident-involving-personal-data/"
+    },
+    {
+      "edition": "2026-12-14.12",
+      "field": "updates",
+      "reason": "The ministry confirmed individual contact, separately from the report to the regulator.",
+      "source": "https://www.mddi.gov.sg/newsroom/data-security-incident-involving-personal-data/"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 665495,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details and email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marina-bay-sands-pte-ltd",
+    "basis": "The figure covers the Sands LifeStyle programme at Marina Bay Sands. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-fined-data-breach-customers-affected-dark-web-leak-pdpa-pdpc-5429346",
+        "note": "The later report also gives 665,495 members. Early reporting rounded the count.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

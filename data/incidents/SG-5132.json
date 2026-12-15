@@ -1,0 +1,121 @@
+{
+  "id": "SG-5132",
+  "uuid": "e2eaa837-f51a-557d-93c6-fab80683e93f",
+  "organisation": "PPLingo",
+  "related": [],
+  "sector": "Education",
+  "title": "Unauthorised access affected language platform accounts",
+  "summary": "An intruder accessed user information through compromised accounts. The affected fields varied by user and the figure covers the platform’s users across markets.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Contact details",
+    "Account information"
+  ],
+  "impact": {
+    "value": 557144,
+    "qualifier": "exact",
+    "unit": "users",
+    "scope": "Global"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-03-21",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 74000,
+    "notified_pdpc": "2022-05-08",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo",
+      "published": "2024-03-21"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo-2024",
+      "published": "2024-05-23"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2024-05-23",
+      "text": "PDPC published another copy of case DP-2205-B9761. Both listings concern the same incident and penalty.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo-2024"
+    }
+  ],
+  "assessment": {
+    "actor": "External",
+    "action": "Hacking",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, email addresses, contact details and account information. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The decision uses the global figure. It records notifications in over 40 other affected locations, without a Singapore subtotal.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The decision uses the global figure. It records notifications in over 40 other affected locations, without a Singapore subtotal.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo",
+    "basis": "The decision uses the global figure. It records notifications in over 40 other affected locations, without a Singapore subtotal.",
+    "comparisons": [
+      {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo-2024",
+        "relation": "Same figure",
+        "note": "The May publication repeats case DP-2205-B9761 and its 557,144 users. Both publications describe one incident and represent one source."
+      }
+    ],
+    "scope": "Global",
+    "population_scope": "Other figures only"
+  }
+}

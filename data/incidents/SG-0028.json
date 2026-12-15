@@ -1,0 +1,81 @@
+{
+  "id": "SG-0028",
+  "uuid": "8262ee0a-841f-5f2a-9f20-7564460979cf",
+  "organisation": "Global Schools Foundation",
+  "related": [
+    "Global Schools Group"
+  ],
+  "sector": "Education",
+  "title": "Authorities investigate possible exposure of school data",
+  "summary": "The Singapore-based operator acknowledged an incident. Reports about student information had not been independently confirmed by the company. CNA dates the earliest reports to 11 June.",
+  "status": "Reported",
+  "category": "Under investigation",
+  "information": [],
+  "impact": null,
+  "disclosed": "2026-06-11",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391",
+      "published": "2026-06-17"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Unknown"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Unknown",
+    "confidence": "Undetermined",
+    "source": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

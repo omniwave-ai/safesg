@@ -1,0 +1,106 @@
+{
+  "id": "SG-1286",
+  "uuid": "2ec72bde-e67c-545a-9993-560f94a74f2b",
+  "organisation": "Grace Orchard School",
+  "related": [],
+  "sector": "Education",
+  "title": "Student and staff files accessed at Grace Orchard School",
+  "summary": "Files included NRIC numbers for current and former pupils and employees. Investigators found no evidence that data was taken out of the system.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Education",
+    "Employment",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 1011,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2026-09-21",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2025-11-12",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school",
+      "published": "2026-09-21"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 1011,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers current and former pupils and staff at Grace Orchard School. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers current and former pupils and staff at Grace Orchard School. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school",
+    "basis": "The figure covers current and former pupils and staff at Grace Orchard School. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "SG-5193",
+  "uuid": "58ec8749-b517-5222-a42d-d916d2335790",
+  "organisation": "CPR Vision Management",
+  "related": [
+    "L’Occitane",
+    "L’Oréal"
+  ],
+  "sector": "Technology",
+  "title": "Ransomware encrypted records held for two cosmetics brands",
+  "summary": "The provider held information on 83,640 L’Occitane customers and 35,079 L’Oréal customers. Some individuals could appear in both groups.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Contact details",
+    "Identity documents",
+    "Dates of birth",
+    "Membership details",
+    "Financial data"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2023-02-10",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd",
+      "published": "2023-02-10"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "CPR Vision Management",
+          "service": "L’Occitane",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+        },
+        {
+          "provider": "CPR Vision Management",
+          "service": "L’Oréal",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+        }
+      ],
+      "consequences": [
+        {
+          "label": "Systems held data for 83,640 L’Occitane customers and 35,079 L’Oréal customers. Possible overlap prevents a combined total.",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 83,640 customers, 35,079 customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+    }
+  ],
+  "figures": [
+    {
+      "value": 83640,
+      "unit": "customers",
+      "scope": "Unknown",
+      "label": "L’Occitane customer data",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+    },
+    {
+      "value": 35079,
+      "unit": "customers",
+      "scope": "Unknown",
+      "label": "L’Oréal customer data",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd",
+    "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

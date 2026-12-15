@@ -1,0 +1,173 @@
+{
+  "id": "SG-2031",
+  "uuid": "928a8979-c6da-53f9-a8f7-2fcbdbb5ab64",
+  "organisation": "Toppan Next Tech",
+  "related": [
+    "DBS",
+    "DBS Vickers",
+    "Bank of China Singapore",
+    "Traffic Police"
+  ],
+  "sector": "Professional services",
+  "title": "Printing provider breach affected bank correspondence and police mail",
+  "summary": "DBS said around 8,200 customers were potentially affected. Bank of China Singapore reported around 3,000 customers. The two figures describe different scopes and are kept separate.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Addresses",
+    "Bank details"
+  ],
+  "impact": null,
+  "disclosed": "2025-04-06",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "DBS",
+      "url": "https://www.dbs.com/newsroom/DBS_made_aware_of_ransomware_attack_at_printing_vendor_Toppans_systems_affecting_mainly_statements_related_to_DBS_Vickers_accounts",
+      "published": "2025-04-07"
+    },
+    {
+      "publisher": "Bank of China Singapore",
+      "url": "https://www.boc.cn/sg/bocinfo/bi1/202504/t20250407_25314577.html",
+      "published": "2025-04-07"
+    },
+    {
+      "publisher": "Singapore Police Force",
+      "url": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd",
+      "published": "2025-07-24"
+    },
+    {
+      "publisher": "CSA",
+      "url": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/",
+      "published": "2025-04-07"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2025-07-24",
+      "text": "Police reported that about 1,300 names and addresses believed to come from Traffic Police records had appeared online.",
+      "source": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd"
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/"
+  },
+  "citations": {
+    "disclosed": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd"
+  },
+  "figures": [
+    {
+      "label": "DBS statements and letters potentially affected",
+      "value": 8200,
+      "unit": "customers",
+      "qualifier": "possibly about",
+      "scope": "Singapore service",
+      "source": "https://www.dbs.com/newsroom/DBS_made_aware_of_ransomware_attack_at_printing_vendor_Toppans_systems_affecting_mainly_statements_related_to_DBS_Vickers_accounts"
+    },
+    {
+      "label": "Bank of China Singapore letters",
+      "value": 3000,
+      "unit": "customers",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "source": "https://www.boc.cn/sg/bocinfo/bi1/202504/t20250407_25314577.html"
+    },
+    {
+      "label": "Possible link to Traffic Police records",
+      "value": 1300,
+      "unit": "names and addresses",
+      "qualifier": "possibly about",
+      "scope": "Singapore service",
+      "source": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "Toppan Next Tech",
+          "service": "DBS",
+          "source": "https://www.dbs.com/newsroom/DBS_made_aware_of_ransomware_attack_at_printing_vendor_Toppans_systems_affecting_mainly_statements_related_to_DBS_Vickers_accounts"
+        },
+        {
+          "provider": "Toppan Next Tech",
+          "service": "Bank of China Singapore",
+          "source": "https://www.boc.cn/sg/bocinfo/bi1/202504/t20250407_25314577.html"
+        },
+        {
+          "provider": "Toppan Next Tech",
+          "service": "Traffic Police correspondence",
+          "source": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd"
+        }
+      ],
+      "consequences": [
+        {
+          "label": "Police later reported that a set of names and addresses found online appeared to come from Traffic Police records. The finding does not extend to all bank clients.",
+          "source": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/",
+    "information_source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The three groups relate to separate Singapore printing services for two banks and the Traffic Police. Their figures are not a combined total.",
+      "source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/"
+    }
+  ],
+  "geography": {
+    "source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/",
+    "basis": "The three groups relate to separate Singapore printing services for two banks and the Traffic Police. Their figures are not a combined total.",
+    "comparisons": [
+      {
+        "source": "https://www.boc.cn/sg/bocinfo/bi1/202504/t20250407_25314577.html",
+        "note": "The Bank of China notice covers its own mailings. Other organisations published separate figures for the same provider.",
+        "relation": "Different measure"
+      },
+      {
+        "source": "https://www.dbs.com/newsroom/DBS_made_aware_of_ransomware_attack_at_printing_vendor_Toppans_systems_affecting_mainly_statements_related_to_DBS_Vickers_accounts",
+        "note": "DBS gives a distinct customer estimate. The banks’ client groups may overlap.",
+        "relation": "Different measure"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

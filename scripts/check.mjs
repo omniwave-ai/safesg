@@ -1,0 +1,979 @@
+import { orderRows, brand } from "../src/reading.js";
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import fs from "node:fs";
+import { records, release, archive, requests, health } from "./load.mjs";
+import { intervals } from "../src/claims.js";
+import { select, buckets } from "../src/model.js";
+const file = pathToFileURL("dist/index.html").href;
+const list = (period, mode = "news") =>
+  select(records, release.through, { period, mode });
+const b = await chromium.launch(
+  process.env.BROWSER_CHANNEL === "chromium" ? {} : { channel: "chrome" },
+);
+const errors = [];
+try {
+  const p = await b.newPage();
+  p.setDefaultTimeout(3500);
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("request", (r) => {
+    if (/^https?:/.test(r.url())) errors.push(r.url());
+  });
+  const searchMetrics = async () =>
+    p.locator(".query input").evaluate((input) => {
+      const box = input.getBoundingClientRect(),
+        icon = input.parentElement.querySelector("svg").getBoundingClientRect(),
+        css = getComputedStyle(input);
+      return [
+        box.height,
+        css.fontSize,
+        css.fontWeight,
+        css.borderRadius,
+        input.placeholder,
+        Math.round(
+          Math.abs(icon.top + icon.height / 2 - box.top - box.height / 2),
+        ),
+      ];
+    });
+  const count = async (n) => assert.equal(await p.locator(".item").count(), n);
+  const fit = async () =>
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      "horizontal overflow at " + p.url(),
+    );
+  // Compare visible dates and names with the actual records for both timelines.
+  const orderedGroups = async (selector, field, mode) => {
+    const groups = await p.locator(selector + " details").evaluateAll((nodes) =>
+      nodes.map((node) =>
+        [...node.querySelectorAll("li")].map((li) => ({
+          day: li.querySelector("time:last-of-type").dateTime,
+          id: li.querySelector("a").hash.slice(1).split("?")[0],
+        })),
+      ),
+    );
+    const rows = new Map(list(0, mode).map((r) => [r.id, r]));
+    for (const group of groups) {
+      let prior = "9999-12-31";
+      for (const { day, id } of group) {
+        const r = rows.get(id);
+        assert.equal(day, (r[field] ?? r.regulatory?.[field]).slice(0, 10));
+        assert(day <= prior, selector + " out of order at " + id);
+        prior = day;
+      }
+    }
+    return groups.flat().length;
+  };
+  // Compare rendered text and gaps across page templates at the same width.
+  // Month labels and individual record headings are one level smaller.
+  const typography = () =>
+    p.evaluate(async () => {
+      await document.fonts.ready;
+      const style = (node) => {
+        const css = getComputedStyle(node);
+        return [
+          css.fontSize,
+          css.lineHeight,
+          css.fontWeight,
+          css.letterSpacing,
+        ];
+      };
+      const heading = (node) => [
+        ...style(node),
+        Math.round(
+          node.nextElementSibling.getBoundingClientRect().top -
+            node.getBoundingClientRect().bottom,
+        ),
+      ];
+      const title = document.querySelector("main h1");
+      const sections = [...document.querySelectorAll("main h2 + p")]
+        .filter((node) => node.offsetHeight)
+        .map((node) => heading(node.previousElementSibling));
+      return {
+        title: heading(title),
+        intro: style(title.nextElementSibling),
+        inset: Math.round(title.getBoundingClientRect().left),
+        sections,
+        spacing: [...document.querySelectorAll("main article > p + h2")].map(
+          (node) =>
+            Math.round(
+              node.getBoundingClientRect().top -
+                node.previousElementSibling.getBoundingClientRect().bottom,
+            ),
+        ),
+      };
+    });
+  let lastTitleSize = 0;
+  for (const width of [320, 390, 760, 761, 1024, 1440]) {
+    await p.setViewportSize({ width, height: 930 });
+    await p.emulateMedia({
+      reducedMotion: width === 320 ? "reduce" : "no-preference",
+    });
+    await p.goto(file + "#impact");
+    await p.waitForSelector(".ip-summary");
+    const reference = await typography();
+    assert(
+      parseFloat(reference.title[0]) >= lastTitleSize,
+      "title shrank at " + width,
+    );
+    lastTitleSize = parseFloat(reference.title[0]);
+    assert.equal(reference.title.at(-1), 10);
+    assert.equal(reference.sections[0].at(-1), 8);
+    const compareType = async (pageStyle) => {
+      const metrics = pageStyle ?? (await typography());
+      const where = p.url() + " at " + width;
+      assert.deepEqual(metrics.title, reference.title, where);
+      assert.deepEqual(metrics.intro, reference.intro, where);
+      if (width <= 760) assert.equal(metrics.inset, reference.inset, where);
+      for (const gap of metrics.spacing)
+        assert.equal(gap, width <= 760 ? 28 : 32, where);
+      for (const h of metrics.sections)
+        assert.deepEqual(h, reference.sections[0], where);
+    };
+    await compareType(reference);
+    const total = () =>
+      p
+        .locator(".ip-matrix table button")
+        .evaluateAll((items) =>
+          items.reduce((sum, el) => sum + (Number(el.textContent) || 0), 0),
+        );
+    assert.equal(await total(), records.length);
+    await fit();
+    const bucket = p.locator('[data-key="m3-2"]');
+    const n = Number(await bucket.textContent());
+    await bucket.press("Enter");
+    const chosen = p.locator(".ip-results li");
+    assert(n > 0);
+    assert.equal(await chosen.count(), n);
+    await fit();
+    const selected = await chosen.evaluateAll((elements) =>
+      elements.map((e) => [
+        e.querySelector("time").dateTime,
+        e.querySelector("a").hash.split("?")[0].slice(1),
+      ]),
+    );
+    assert.deepEqual(
+      selected,
+      records
+        .filter(
+          (r) =>
+            r.profile.scale.band === "Large" && r.profile.severity === "High",
+        )
+        .map((r) => [r.disclosed?.slice(0, 10) || r.regulatory.published, r.id])
+        .sort(([a, i], [b, j]) => b.localeCompare(a) || i.localeCompare(j)),
+    );
+    await chosen.first().locator("a").click();
+    await p.waitForSelector(".ip-card");
+    await fit();
+    await p.locator("a.return").click();
+    await p.waitForSelector(".ip-results");
+    assert.equal(await chosen.count(), n);
+    await p.locator(".ip-results button").click();
+    assert.equal(await chosen.count(), 0);
+    for (const mode of ["news", "pdpc"]) {
+      await p.locator('[data-mode="' + mode + '"]').click();
+      assert.equal(await total(), list(0, mode).length);
+    }
+    await p.locator('[data-mode="all"]').click();
+    await p.selectOption(".ip-controls select", records[0].sector);
+    assert.equal(
+      await total(),
+      records.filter((r) => r.sector === records[0].sector).length,
+    );
+    await fit();
+    await p.selectOption(".ip-controls select", "");
+    if (width === 390 || width === 1440) {
+      for (const measurement of ["reported", "people"]) {
+        await p.locator('[data-measure="' + measurement + '"]').press("Enter");
+        const total = await p
+          .locator(".geo-bars .ip-bar b")
+          .evaluateAll((xs) =>
+            xs.reduce((n, x) => n + Number(x.textContent), 0),
+          );
+        assert.equal(total, records.length);
+        await p.locator('[data-key="gLocal"]').press("Enter");
+        const sg = chosen.filter({ has: p.locator('a[href^="#SG-3225"]') });
+        assert.match(await sg.innerText(), /4,474/);
+        assert.equal(
+          await chosen
+            .filter({ has: p.locator('a[href^="#SG-0026"]') })
+            .count(),
+          0,
+        );
+        await sg.locator("a").click();
+        await p.waitForSelector(".geo-evidence");
+        await p.locator(".geo-evidence summary").click();
+        assert.match(await p.innerText(".geo-evidence"), /4,474/);
+        await fit();
+        await p.click(".return");
+        await p.waitForSelector(".ip-results");
+        assert.equal(
+          await p.getAttribute(
+            '[data-measure="' + measurement + '"]',
+            "aria-pressed",
+          ),
+          "true",
+        );
+        await p.locator(".ip-results button").click();
+      }
+      await p.locator(".geo-detail").press("Enter");
+      assert.equal(await p.locator(".geo-bars .ip-bar").count(), 8);
+      await p.locator(".geo-detail").press("Enter");
+      assert.equal(await p.locator(".geo-bars .ip-bar").count(), 5);
+      await p.locator('[data-key="gUnlocated"]').press("Enter");
+      await p.selectOption(".geo-order select", "largest");
+      const rank = new Map(records.map((r) => [r.id, r.profile.scale.people]));
+      const sequence = (
+        await chosen
+          .locator("a")
+          .evaluateAll((links) =>
+            links.map((a) => a.hash.slice(1).split("?")[0]),
+          )
+      ).map((id) => rank.get(id));
+      assert.deepEqual(
+        sequence,
+        records
+          .filter((r) => r.geography.population_scope === "Unknown")
+          .map((r) => r.profile.scale.people)
+          .sort((a, b) => b - a),
+      );
+      await fit();
+      await chosen.first().locator("a").click();
+      await p.waitForSelector(".geo-evidence");
+      await p.click(".return");
+      await p.waitForSelector(".geo-order select");
+      assert.equal(await p.inputValue(".geo-order select"), "largest");
+      await p.selectOption(".geo-order select", "date");
+      await p.locator(".ip-results button").click();
+      await p.click('[data-key="gAcross"]');
+      assert.match(await p.innerText(".ip-results"), /400,000 accounts/);
+      await fit();
+      await p.locator(".ip-results button").click();
+      for (const prefix of ["e", "s", "c", "g"]) {
+        const bar = p
+          .locator('button[data-key^="' + prefix + '"]:enabled')
+          .first();
+        const expected = Number(await bar.locator("b").innerText());
+        await bar.click();
+        assert.equal(await chosen.count(), expected);
+        const dates = await chosen
+          .locator("time")
+          .evaluateAll((times) => times.map((t) => t.dateTime));
+        assert.deepEqual(dates, [...dates].sort().reverse());
+        await fit();
+        await p.locator(".ip-results button").click();
+      }
+      await p.locator('[data-key="cg3"]').click();
+      assert.equal(
+        await chosen.count(),
+        records.filter((r) => !r.profile.scale.people).length,
+      );
+      await fit();
+      await p.locator(".ip-results button").click();
+      await p.locator(".ip-tree button").click();
+      assert.equal(
+        await p.locator(".ip-tree>div").count(),
+        records.filter((r) => r.profile.facts.suppliers?.length).length,
+      );
+      assert.equal(
+        await p.locator(".ip-tree li").count(),
+        records.flatMap((r) => r.profile.facts.suppliers || []).length,
+      );
+      await fit();
+      await p.locator(".geo-jump").click();
+      assert(
+        await p
+          .locator(".ip-geo [aria-pressed=true]")
+          .evaluate((el) => document.activeElement === el),
+      );
+      await p.locator('.ip-intro a[href="#method"]').click();
+      await p.waitForSelector("article h1");
+      await fit();
+    }
+    if ([320, 390, 1440].includes(width)) {
+      for (const mode of ["news", "pdpc"]) {
+        await p.goto(file + "#patterns?days=0&mode=" + mode);
+        await p.waitForSelector(".effects summary");
+        const daily = await orderedGroups(
+          ".effects",
+          mode === "news" ? "disclosed" : "published",
+          mode,
+        );
+        assert(daily >= list(0, mode).length);
+        for (const [i, [start, end]] of intervals.entries()) {
+          await p.selectOption("#interval", String(i));
+          const pairs = list(0, mode).filter((r) => {
+            const a = r[start] ?? r.regulatory?.[start],
+              b = r[end] ?? r.regulatory?.[end];
+            return a && b && a.slice(0, 10) <= b.slice(0, 10);
+          });
+          assert.equal(
+            await orderedGroups("#duration", end, mode),
+            pairs.length,
+          );
+        }
+        await fit();
+      }
+    }
+    await p.goto(file + "#register?days=30");
+    await p.waitForSelector('[data-h="28"][aria-pressed="true"]');
+    assert.match(p.url(), /days=28/);
+    await compareType();
+    const control = await searchMetrics();
+    assert.equal(await p.locator("footer").count(), 1);
+    assert.equal(
+      await p.locator("footer .site-status").innerText(),
+      "Offline copy",
+    );
+    assert.equal(
+      await p.locator("footer .check-bars i").count(),
+      health.checks.length,
+    );
+    assert.equal(await p.locator(".intro .checkline").count(), 0);
+    await p.locator("footer .foot-links a[href='#notices']").press("Enter");
+    await p.waitForSelector(".notice-page");
+    await p.locator(".notice-page .explain summary").press("Enter");
+    assert(await p.locator(".notice-page .explain p").isVisible());
+    await p.locator("footer .scan-result").press("Enter");
+    await p.waitForSelector("#health summary");
+    assert(
+      await p
+        .locator("#health summary")
+        .evaluate((el) => el === document.activeElement),
+    );
+    await p.keyboard.press("Enter");
+    assert(await p.locator("#health table").isVisible());
+    await p.goto(file + "#register?days=28");
+    await p.waitForSelector("#q");
+    assert.equal(control[5], 0);
+    if (width <= 760) {
+      assert.equal(await p.locator(".tools select:visible").count(), 0);
+      await p.click("#filters");
+      assert.equal(await p.locator(".tools select:visible").count(), 3);
+      await p.click("#filters");
+    }
+    assert.equal(control[0], width <= 930 ? 44 : 40);
+    assert.equal(await p.locator(".day").count(), 28);
+    const ticks = await p.locator(".day span:visible").allTextContents();
+    assert(ticks.filter(Boolean).length >= 5, "Four-week date labels");
+    if (release.version === "2026-12-14.12") {
+      const updates = p.getByRole("region", { name: "Recent updates" });
+      assert.match(await updates.innerText(), /April 2022/);
+      assert.match(await updates.innerText(), /before 1 August 2026/);
+      assert.equal(await updates.locator("a img").count(), 2);
+    }
+    await p.waitForSelector(".item");
+    await count(list(28).length);
+    await fit();
+    if (release.through === "2026-12-14") {
+      await p.click('.followups a[href^="#SG-0004"]');
+      await p.waitForSelector(".detail");
+      const text = await p.innerText(".detail");
+      for (const fact of ["1 August 2026", "15 Dec 2026", "10 Dec 2026"])
+        assert(text.includes(fact), fact);
+      await fit();
+      await p.click(".return");
+      await p.waitForSelector("#q");
+      await count(list(28).length);
+    }
+    assert.deepEqual(await p.locator(".period").allTextContents(), [
+      "7 days",
+      "4 weeks",
+      "90 days",
+      "365 days",
+      "All",
+    ]);
+    await p.click('[data-h="7"]');
+    await count(list(7).length);
+    await p.click('[data-h="365"]');
+    await count(list(365).length);
+    const monthly = buckets(list(365), release.through, "news", 365);
+    assert(
+      await p
+        .locator(".day span")
+        .evaluateAll(
+          (labels) =>
+            labels.filter(
+              (l) => l.textContent && getComputedStyle(l).display !== "none",
+            ).length >= 6,
+        ),
+    );
+    if (width === 390 && release.version === "2026-12-14.12")
+      assert.equal(
+        await p.locator(".story .brand img").count(),
+        list(365).length,
+      );
+    assert.equal(await p.locator(".plot .day").count(), monthly.length);
+    await fit();
+    if (list(365).length) {
+      await p.locator(".day:enabled").last().press("Enter");
+      await count(monthly.findLast((b) => b.n).n);
+      await p.click("#clear");
+      await count(list(365).length);
+    }
+    await p.click("#reset");
+    if ([390, 1440].includes(width) && release.through === "2026-12-14") {
+      for (const [term, expected] of [
+        ["Money Smart", ["SG-0021"]],
+        ["lovebonito", ["SG-0026", "SG-3225"]],
+      ]) {
+        await p.fill("#q", term);
+        await count(0);
+        await fit();
+        await p.click("#earlier a");
+        await p.waitForSelector(".item");
+        assert.equal(await p.inputValue("#q"), term);
+        assert.deepEqual(
+          await p
+            .locator(".item")
+            .evaluateAll((xs) => xs.map((x) => x.hash.slice(1).split("?")[0])),
+          expected,
+        );
+        if (term === "lovebonito") {
+          const labels = await p.locator(".item strong").allTextContents();
+          assert(labels.every((t) => t.includes("Love, Bonito")));
+        }
+        await fit();
+        await p.click("#reset");
+      }
+    }
+    if ([320, 390, 1440].includes(width)) {
+      const ids = () =>
+        p
+          .locator(".item")
+          .evaluateAll((rows) =>
+            rows.map((a) => a.hash.slice(1).split("?")[0]),
+          );
+      for (const order of ["updated", "largest", "name", "oldest", "newest"]) {
+        await p.selectOption("#sort", order);
+        const actual = await ids();
+        assert.deepEqual(
+          actual,
+          orderRows(list(28), "news", order).map((r) => r.id),
+        );
+        await fit();
+      }
+      await p.selectOption("#sort", "largest");
+      await p.locator(".item").first().press("Enter");
+      await p.waitForSelector(".reader");
+      await p.locator(".return").press("Enter");
+      await p.waitForSelector("#sort");
+      assert.equal(await p.inputValue("#sort"), "largest");
+      assert.equal(await p.locator(".item:focus").count(), 1);
+      await p.fill("#q", "K Box Entertainment");
+      await p.locator("#earlier .other").press("Enter");
+      await p.waitForSelector('.item[href^="#SG-3081"]');
+      assert.equal(await p.inputValue("#q"), "K Box Entertainment");
+      assert.equal(await p.inputValue("#sort"), "largest");
+      await fit();
+      await p.goto(file + "#notices");
+      await p.waitForSelector(".quality");
+      await p.locator(".quality summary").first().press("Enter");
+      assert((await p.locator(".quality[open] a").count()) > 0);
+      await fit();
+      await p.locator('.notice-row[href^="#SG-0001"]').press("Enter");
+      await p.waitForSelector(".notice-dates");
+      assert.match(await p.innerText(".reader"), /Yellow means affected/);
+      await p.locator(".notice-evidence summary").press("Enter");
+      await fit();
+      await p.locator(".return").press("Enter");
+      await p.waitForSelector(".quality");
+      assert.equal(await p.locator(".notice-row:focus").count(), 1);
+      await p.goto(file + "#register?days=0");
+      await p.waitForSelector(".item");
+      assert.equal(
+        await p.locator(".story .brand").count(),
+        list(0).filter(brand).length,
+      );
+      await p.evaluate(() =>
+        Promise.all(
+          [...document.querySelectorAll(".brand img")].map((img) =>
+            img.decode(),
+          ),
+        ),
+      );
+      await p.click("#reset");
+    }
+    await p.fill("#q", "mycarforum");
+    await count(1);
+    await p.locator(".item").first().press("Enter");
+    await p.waitForSelector(".detail");
+    await fit();
+    assert.equal(
+      await p.locator("ol li").count(),
+      records.find((r) => r.id === "SG-0002").sources.length,
+    );
+    await p.click(".return");
+    await p.waitForSelector("#q");
+    assert.equal(await p.inputValue("#q"), "mycarforum");
+    await p.fill("#q", "qzxqzx");
+    await count(0);
+    await p.click("#reset");
+    if (width <= 760) await p.click("#filters");
+    await p.selectOption("#state", "Reported");
+    await count(list(28).filter((r) => r.status === "Reported").length);
+    await p.click("#reset");
+    await p.click("#pdpc");
+    await count(list(0, "pdpc").length);
+    await fit();
+    if (width <= 760) await p.click("#filters");
+    for (const outcome of [
+      "Warning",
+      "Directions",
+      "Financial penalty",
+      "Voluntary undertaking",
+    ]) {
+      await p.selectOption("#state", outcome);
+      await count(
+        list(0, "pdpc").filter((r) => r.regulatory.outcome === outcome).length,
+      );
+      await fit();
+    }
+    await p.click("#reset");
+    await p.click("#news");
+    await count(list(90).length);
+    await p.click('nav a[href^="#patterns"]');
+    await p.waitForSelector(".weeks");
+    await compareType();
+    assert.deepEqual(await searchMetrics(), control);
+    await fit();
+    await p.selectOption("#interval", "1");
+    const measured = list(90).filter(
+      (r) => r.discovered && r.notified && r.notified >= r.discovered,
+    );
+    assert.equal(await p.locator("#duration li").count(), measured.length);
+    await p.locator("#duration summary").first().press("Enter");
+    await fit();
+    await p.locator("#duration details[open] a").first().click();
+    await p.waitForSelector(".milestone .cite");
+    await p.click(".return");
+    await p.waitForSelector("#interval");
+    assert.equal(await p.inputValue("#interval"), "1");
+    await p.click("#pdpc");
+    assert.equal(await p.inputValue("#interval"), "3");
+    await p.locator(".effects summary").first().press("Enter");
+    await fit();
+    await p.click("#news");
+    assert.equal(await p.inputValue("#interval"), "0");
+    const sector = p.locator(".sectorbar").first();
+    const expected = +(await sector.locator("b").innerText());
+    await sector.click();
+    await p.waitForSelector(".item");
+    await count(expected);
+    await p.click("#reset");
+    await p.click('nav a[href^="#patterns"]');
+    await p.waitForSelector(".sectorbar");
+    await p.locator(".day:not([disabled])").last().press("Enter");
+    await p.waitForSelector("#clear");
+    await count(list(1).length);
+    await p.click('[data-h="0"]');
+    await count(list(0).length);
+    await p.locator(".annual .day").first().press("Enter");
+    await count(list(0).filter((x) => x.disclosed.startsWith("2013")).length);
+    await fit();
+    await p.click('.byline a[href="#archive"]');
+    await p.waitForSelector(".publication");
+    assert.equal(await p.locator(".publication").count(), archive.length);
+    await fit();
+    await p.locator('[data-year="2019"]').press("Enter");
+    assert.equal(
+      await p.locator(".publication").count(),
+      archive.filter((e) => e.published.startsWith("2019")).length,
+    );
+    await p.click("#clear");
+    await p.selectOption("#state", "unlinked");
+    assert.equal(
+      await p.locator(".publication").count(),
+      archive.length -
+        new Set(
+          records.flatMap((r) =>
+            r.sources.filter((s) => s.publisher === "PDPC").map((s) => s.url),
+          ),
+        ).size,
+    );
+    await p.click("#reset");
+    assert.deepEqual(await searchMetrics(), control);
+    await p.fill("#q", "SG-5132");
+    assert.equal(await p.locator(".publication").count(), 2);
+    await p.fill("#q", "SG-2008");
+    assert.equal(await p.locator(".publication").count(), 1);
+    await p.click('.publication a[href="#SG-2008"]');
+    await p.waitForSelector(".detail");
+    assert(
+      (await p.locator(".detail h1").textContent()).includes("SingHealth"),
+    );
+    await fit();
+    await p.goto(file + "#SG-5144");
+    await p.getByText("What the evidence shows").waitFor();
+    assert((await p.locator(".detail").textContent()).includes("Availability"));
+    await fit();
+    await p.goto(file + "#SG-2031");
+    await p.getByText("Figures in the sources").waitFor();
+    const toppan = records.find((r) => r.id === "SG-2031");
+    assert.deepEqual(
+      await p
+        .locator("dl .cite")
+        .evaluateAll((links) => links.map((a) => a.href)),
+      toppan.figures.map((f) => f.source),
+    );
+    assert.deepEqual(
+      await p
+        .locator(".milestone .cite")
+        .evaluateAll((links) => links.map((a) => a.href)),
+      [toppan.citations.disclosed, toppan.updates[0].source],
+    );
+    await fit();
+    await p.goto(file + "#SG-0031");
+    await p.locator(".revisions summary").press("Enter");
+    assert.equal(
+      await p.locator(".revisions a").count(),
+      records.find((r) => r.id === "SG-0031").revisions.length,
+    );
+    await fit();
+    await p.goto(file + "#SG-0001");
+    await p
+      .locator(".detail ol")
+      .getByText(/Updated 14 Dec 2026/)
+      .waitFor();
+    await fit();
+    await p.goto(file + "#SG-0004");
+    await p
+      .locator(".detail ol")
+      .getByText(/No Singapore-only figure/)
+      .waitFor();
+    await fit();
+    assert.equal(
+      await p
+        .locator('.milestone a[aria-label^="Follow-up reporting"]')
+        .count(),
+      2,
+    );
+    await p.locator('.detail a[href^="#contribute"]').click();
+    await p.waitForSelector("#notice-requests");
+    assert.match(await p.innerText("#suggest"), /SG-0004/);
+    if (width === 390) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        p.click("#suggest"),
+      ]);
+      assert.equal(
+        JSON.parse(fs.readFileSync(await file.path(), "utf8")).id,
+        "SG-0004",
+      );
+    }
+    assert.deepEqual(
+      (
+        await p
+          .locator("#notice-requests a")
+          .evaluateAll((links) => links.map((a) => a.hash.slice(1)))
+      ).sort(),
+      [...requests].sort(),
+    );
+    await fit();
+    await p.click('nav a[href="#sources"]');
+    await p.waitForSelector(".sourceList");
+    await compareType();
+    if (width === 390 || width === 1440) {
+      const sources = await p
+        .locator(".sourceList details")
+        .evaluateAll((nodes) =>
+          nodes.map((n) =>
+            [...n.querySelectorAll("p")].map((row) =>
+              [...row.querySelectorAll("time")].map((el) => el.dateTime),
+            ),
+          ),
+        );
+      for (const publisher of sources) {
+        const dates = publisher.map((d) => d[0]);
+        assert.deepEqual(dates, [...dates].sort().reverse());
+        for (const row of publisher) {
+          assert(row.length);
+          assert.deepEqual(row, [...row].sort().reverse());
+        }
+      }
+      await p
+        .locator(".sourceList summary")
+        .filter({ hasText: "CNA" })
+        .first()
+        .press("Enter");
+      await fit();
+    }
+    await p.locator("#health summary").press("Enter");
+    assert.equal(
+      await p.locator("#health tbody tr").count(),
+      health.checks.length,
+    );
+    await fit();
+    await p.click('nav a[href="#about"]');
+    await p.waitForSelector('article a[href*="verisframework"]');
+    await compareType();
+    await fit();
+    await p.click('nav a[href="#data"]');
+    await p.waitForSelector("[data-file]");
+    await fit();
+    await p.waitForSelector(".data-scroll");
+    await compareType();
+    assert.equal(await p.locator(".data-link").count(), 10);
+    assert.deepEqual(await searchMetrics(), control);
+    const displayed = await p
+      .locator(".data-link")
+      .evaluateAll((links) =>
+        links.map((a) => [
+          a.hash.split("?")[0].slice(1),
+          !!a.querySelector(".brand img"),
+        ]),
+      );
+    for (const [id, marked] of displayed)
+      assert.equal(marked, !!brand(records.find((r) => r.id === id)));
+    await p
+      .locator(".data-link img")
+      .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
+    if ([320, 390, 1440].includes(width)) {
+      await p.locator("#dq").fill("lovebonito");
+      assert.equal(await p.locator(".data-link").count(), 2);
+      await p.locator('[data-view="fields"]').press("Enter");
+      assert.equal(await p.locator(".field-line").count(), 17);
+      await fit();
+      await p.click('[data-view="history"]');
+      await p.waitForSelector(".change-line");
+      await fit();
+      await p.click('[data-view="table"]');
+      await p.locator("#dq").fill('<img onerror="x">');
+      assert.equal(await p.locator("#explorer img").count(), 0);
+      assert(await p.locator("#export-view").isDisabled());
+      await p.click("#dreset");
+      for (const [key, match] of [
+        ["both", (r) => r.disclosed && r.regulatory],
+        ["disclosure", (r) => r.disclosed],
+        ["pdpc", (r) => !r.disclosed && r.regulatory],
+      ]) {
+        await p.selectOption("#dbasis", key);
+        assert(
+          (await p.innerText("#dcount")).startsWith(
+            records.filter(match).length + " of ",
+          ),
+        );
+      }
+      await p.selectOption("#dbasis", "");
+      await p.selectOption("#dscope", "Singapore service");
+      const local = records.filter(
+        (r) => r.geography.population_scope === "Singapore service",
+      );
+      assert((await p.innerText("#dcount")).startsWith(local.length + " of "));
+      await p.locator('[data-by="people"]').press("Enter");
+      await p.locator("#dcolumns").press("Enter");
+      await p.locator('#column-menu input[value="sector"]').uncheck();
+      await p.locator('#column-menu input[value="title"]').check();
+      await fit();
+      await p.locator("#ddone").press("Escape");
+      const [selection] = await Promise.all([
+        p.waitForEvent("download"),
+        p.click("#export-view"),
+      ]);
+      const selected = fs.readFileSync(await selection.path(), "utf8");
+      const lines = selected.trimEnd().split("\r\n");
+      assert.equal(lines.length, local.length + 1);
+      assert.match(lines[0], /"title"/);
+      assert.doesNotMatch(lines[0], /"sector"/);
+      assert.deepEqual(
+        lines.slice(1).map((l) => l.split('"')[1]),
+        [...local]
+          .sort(
+            (a, b) =>
+              b.profile.scale.people - a.profile.scale.people ||
+              a.id.localeCompare(b.id),
+          )
+          .map((r) => r.id),
+      );
+      await p.click("#dnext");
+      const before = p.url();
+      const id = await p.locator(".data-link").first().getAttribute("href");
+      await p.reload();
+      await p.waitForSelector(".data-link");
+      assert.equal(
+        await p.locator(".data-link").first().getAttribute("href"),
+        id,
+      );
+      await p.locator(".data-link").first().press("Enter");
+      await p.waitForSelector(".detail");
+      await p.locator(".return").press("Enter");
+      await p.waitForSelector(".data-link");
+      assert.equal(p.url(), before);
+      assert.equal(await p.locator(".data-link:focus").count(), 1);
+      await p.click("#dreset");
+      await p.selectOption("#dyear", "2026");
+      await p.selectOption("#dsector", "Travel");
+      assert.equal(
+        await p.locator(".data-link").count(),
+        Math.min(
+          10,
+          records.filter(
+            (r) =>
+              r.sector === "Travel" &&
+              (r.disclosed || r.regulatory.published).startsWith("2026"),
+          ).length,
+        ),
+      );
+      await p.click("#dreset");
+    }
+    console.log("Passed", width);
+  }
+  assert.equal(
+    await p.locator("[data-file]").count(),
+    Object.keys(
+      JSON.parse(fs.readFileSync("dist/manifest.json", "utf8")).sha256,
+    ).length + 1,
+  );
+  for (const button of await p.locator("[data-file]").all()) {
+    const name = await button.getAttribute("data-file");
+    // Space out the bulk QA pass. Chrome can drop a burst of automated downloads.
+    await p.waitForTimeout(200);
+    const [d] = await Promise.all([p.waitForEvent("download"), button.click()]);
+    assert.deepEqual(
+      fs.readFileSync(await d.path()),
+      fs.readFileSync("dist/" + name),
+    );
+  }
+  await p.goto(pathToFileURL("dist/data.html").href);
+  await p.waitForSelector(".data-scroll");
+  assert.match(p.url(), /#data$/);
+  await p.goto(pathToFileURL("dist/impact.html").href);
+  await p.waitForSelector(".ip-matrix");
+  const [impactFile] = await Promise.all([
+    p.waitForEvent("download"),
+    p.locator(".ip-save").click(),
+  ]);
+  assert.deepEqual(
+    fs.readFileSync(await impactFile.path()),
+    fs.readFileSync("dist/impact.csv"),
+  );
+  await p.goto(file + "#register?days=1");
+  await p.waitForSelector('[data-h="7"][aria-pressed=true]');
+  assert.match(p.url(), /days=7/);
+  await p.goto(file + "#register?mode=pdpc&days=0");
+  await p.waitForSelector(".story");
+  await p
+    .locator(".brand img")
+    .evaluateAll((imgs) => Promise.all(imgs.map((el) => el.decode())));
+  for (const width of [320, 390, 760, 761, 1024, 1360]) {
+    await p.setViewportSize({ width, height: 880 });
+    await p.goto(file + "#data");
+    await p.locator('.library-links a[href="#organisations"]').click();
+    await p.waitForSelector(".library-link");
+    await p.selectOption("#library-mode", "repeat");
+    await p.fill("#library-q", "lovebonito");
+    await fit();
+    await p.locator(".library-link").first().press("Enter");
+    await p.waitForSelector(".history-link");
+    assert.equal(await p.locator(".org-history").count(), 2);
+    await fit();
+    await p.locator(".history-link").last().press("Enter");
+    await p.waitForSelector(".org-link");
+    await p.click(".return");
+    await p.waitForSelector(".history-link");
+    assert.equal(await p.locator(".history-link:focus").count(), 1);
+    await p.click(".library .return");
+    await p.waitForSelector("#library-q");
+    assert.equal(await p.inputValue("#library-q"), "lovebonito");
+    await p.locator('.library-links a[href="#releases"]').click();
+    await p.waitForSelector(".edition");
+    await p.click(".merge-notes summary");
+    await fit();
+    await p.locator('.library-links a[href="#api"]').click();
+    await p.waitForSelector(".api-code");
+    await fit();
+    await p.locator('.library-links a[href="#worklists"]').click();
+    await p.waitForSelector(".library-entry");
+    for (const key of [
+      "geography",
+      "corroborate",
+      "population",
+      "disclosure",
+      "notice",
+    ]) {
+      await p.selectOption("#library-mode", key);
+      await fit();
+    }
+    await p.selectOption("#library-mode", "geography");
+    await p.click("#lib-right");
+    const before = p.url();
+    const id = new URL(
+      await p
+        .locator(".prepare")
+        .first()
+        .evaluate((a) => a.href),
+    ).hash.split("id=")[1];
+    await p.locator(".prepare").first().press("Enter");
+    await p.waitForSelector(".task-help");
+    if (width === 390) {
+      const [download] = await Promise.all([
+        p.waitForEvent("download"),
+        p.click("#suggest"),
+      ]);
+      const body = JSON.parse(fs.readFileSync(await download.path()));
+      assert.equal(body.id, id);
+      assert.equal(body.field, "geography");
+    }
+    await p.click(".task-help a");
+    await p.waitForSelector("#library-mode");
+    assert.equal(p.url(), before);
+    if (width === 390) {
+      const [download] = await Promise.all([
+        p.waitForEvent("download"),
+        p.click("#library-export"),
+      ]);
+      assert.equal(
+        fs
+          .readFileSync(await download.path(), "utf8")
+          .trimEnd()
+          .split("\r\n").length,
+        records.filter((r) => r.geography.population_scope === "Unknown")
+          .length + 1,
+      );
+    }
+  }
+  console.log(
+    "Library routes, histories, contributor tasks and download selection passed.",
+  );
+  const noJS = await b.newPage({ javaScriptEnabled: false });
+  await noJS.goto(file);
+  assert.equal(
+    await noJS.locator("noscript #register a:not(.scan-warning)").count(),
+    list(0).length + list(0, "pdpc").length,
+  );
+  for (const name of ["notices", "sources", "method", "data", "contribute"]) {
+    await noJS
+      .locator('footer a[href="#' + name + '"]')
+      .last()
+      .click();
+    await noJS.waitForSelector("noscript #" + name + ":target");
+  }
+  for (const r of records) {
+    const f = pathToFileURL("dist/incidents/" + r.id + ".html");
+    assert(fs.existsSync(f));
+    const html = fs.readFileSync(f, "utf8");
+    assert(html.includes(r.uuid) || html.includes(r.id));
+    assert(!html.includes("Fictional"));
+    assert(
+      html.includes('class="wrap site-footer"') &&
+        html.includes('href="../index.html#notices"') &&
+        html.includes('data-record="' + r.id + '"'),
+    );
+    assert(
+      html.includes('class="ip-card"') &&
+        html.includes('href="../index.html#method"'),
+    );
+    if (r.assessment) assert(html.includes("What the evidence shows"));
+    for (const s of r.sources) if (s.role) assert(html.includes(s.role));
+  }
+  await noJS.locator("noscript #register a:not(.scan-warning)").first().click();
+  assert((await noJS.locator("article li").count()) > 0);
+  assert.deepEqual(errors, []);
+  console.log(
+    "Downloads match. Static evidence pages and offline navigation passed.",
+  );
+} finally {
+  await b.close();
+}

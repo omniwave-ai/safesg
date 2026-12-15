@@ -1,0 +1,110 @@
+{
+  "id": "SG-5196",
+  "uuid": "2e3ac41a-4c6b-577e-ac2c-3a34ef23aa00",
+  "organisation": "Credit Counselling Singapore",
+  "related": [],
+  "sector": "Community",
+  "title": "Debt programme email exposed recipients to one another",
+  "summary": "The group email revealed names, email addresses and participation in the debt management programme.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 96,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2017-12-29",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 10000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
+      "published": "2017-12-29"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Internal",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 96,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
+      "reason": "Participants in the Singapore debt programme. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
+      "reason": "Participants in the Singapore debt programme. The service is based in Singapore. Residence was not reported."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
+    "basis": "Participants in the Singapore debt programme. The service is based in Singapore. Residence was not reported.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Participants in the Singapore debt programme"
+  }
+}

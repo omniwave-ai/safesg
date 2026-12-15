@@ -1,0 +1,131 @@
+{
+  "id": "SG-5155",
+  "uuid": "306f2e63-2081-5166-9d50-ebaf6c01506b",
+  "organisation": "Nature Society (Singapore)",
+  "related": [],
+  "sector": "Community",
+  "title": "Membership website data appeared on external forums",
+  "summary": "The affected website accounts belonged to members and non-members. They included contact information and encrypted passwords.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Account information",
+    "Email addresses",
+    "Contact details",
+    "Password data",
+    "Membership details"
+  ],
+  "impact": {
+    "value": 5131,
+    "qualifier": "exact",
+    "unit": "users",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-01-14",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 14000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society",
+      "published": "2022-01-14"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed",
+      "people": {
+        "value": 5131,
+        "label": "Members and non-members identified in paragraph 2",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society",
+        "scope": "Singapore service"
+      },
+      "scope_note": {
+        "label": "Paragraph 2 counts 5,131 people who had created accounts, including both members and non-members.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+      }
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Members and non-members identified in paragraph 2",
+      "people": 5131,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society",
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
+    "possible": "Account misuse if credentials can be used"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 2 counts 5,131 people who had created accounts, including both members and non-members.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers the Nature Society (Singapore) website. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the Nature Society (Singapore) website. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society",
+    "basis": "The figure covers the Nature Society (Singapore) website. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

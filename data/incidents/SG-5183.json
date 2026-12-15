@@ -1,0 +1,122 @@
+{
+  "id": "SG-5183",
+  "uuid": "28b698ad-3477-5b8f-bda3-47fa1a5bd83f",
+  "organisation": "CH Offshore",
+  "related": [],
+  "sector": "Engineering",
+  "title": "Ransomware encrypted offshore company records",
+  "summary": "Ransomware encrypted records covering 5,906 people. Investigators saw a sample of appraisal forms and considered theft likely, but could not confirm it.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Employment",
+    "Names",
+    "Addresses",
+    "Dates of birth",
+    "Email addresses",
+    "Identity documents",
+    "Contact details",
+    "Images and video",
+    "Health context",
+    "Bank details",
+    "Financial data",
+    "Education"
+  ],
+  "impact": {
+    "value": 5906,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-07-04",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 18000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore",
+      "published": "2024-07-04"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Availability",
+      "Possession"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The investigation considered extraction likely. The wider set of encrypted data does not establish what was taken.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Extent unconfirmed",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Health",
+      "Contact & identity",
+      "Work & education",
+      "Personal activity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The investigation considered extraction likely. The wider set of encrypted data does not establish what was taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore",
+    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

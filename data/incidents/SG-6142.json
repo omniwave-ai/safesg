@@ -1,0 +1,95 @@
+{
+  "id": "SG-6142",
+  "uuid": "fa2192cf-5a60-5b84-aef7-2e62d6314a3c",
+  "organisation": "Matthew Chiong Partnership",
+  "related": [],
+  "sector": "Professional services",
+  "title": "An attachment identified two unrelated clients",
+  "summary": "An email from the managing partner included a document naming two other clients. This disclosure shared a regulatory decision with the earlier addressing errors.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Names"
+  ],
+  "impact": {
+    "value": 2,
+    "qualifier": "exact",
+    "unit": "clients",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": "2017-09-29",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-06-03",
+    "outcome": "Financial penalty",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
+      "published": "2019-06-03"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Internal",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
+    "severity": "Moderate",
+    "reason": "The reported fields include names. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted identification"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
+    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

@@ -1,0 +1,391 @@
+"""Run one private discovery and verification cycle, safe for a local scheduler."""
+import argparse
+import csv
+import fcntl
+import json
+import os
+import sqlite3
+import sys
+import discover
+import verify
+import audit
+from collections import Counter
+from urllib.parse import urlsplit
+import crosscheck
+import direct
+import recheck
+import notices
+import health
+import impact
+import population
+
+
+def export(db):
+    entries = []
+    hints = crosscheck.hints(db)
+    for row in db.execute(
+        """SELECT c.url, c.source, c.first_seen, c.disposition, e.checked,
+                            e.published, e.title, e.digest, e.excerpt, e.error
+                            FROM candidates c LEFT JOIN evidence e USING(url)
+                            WHERE c.disposition IN ('review','hold','indexed','retry')
+                            ORDER BY c.first_seen DESC, c.url"""
+    ):
+        result = dict(row)
+        # The review report never exports full article text or model excerpts.
+        result.pop("excerpt")
+        result["source"] = urlsplit(row["url"]).hostname
+        pub = direct.publisher(row["url"])
+        pdpc = result["source"] == verify.HOST
+        result["source_class"] = "regulator" if pdpc else pub[1] if pub else "manual"
+        result["possible_ids"] = " ".join(hints.get(row["url"], []))
+        result["triage"] = None
+        result["impact_review"] = None
+        if row["digest"] and not row["error"]:
+            label = db.execute(
+                """SELECT classification FROM screenings
+                                   WHERE url=? AND fingerprint=?""",
+                (row["url"], verify.fingerprint(row)),
+            ).fetchone()
+            if label:
+                result["triage"] = label[0]
+                if label[0] != "other":
+                    result["impact_review"] = impact.suggestion(
+                        db, row, verify.impact_key(row)
+                    )
+        kind = audit.kind(row["title"]) if pdpc and row["title"] else None
+        result["publication_type"] = kind
+        if row["error"] or row["disposition"] == "retry":
+            task = "Recover source"
+        elif row["disposition"] == "hold":
+            task = "Resolve uncertainty"
+        elif kind in (
+            "Review",
+            "Investigation discontinued",
+            "No breach found by PDPC",
+        ):
+            task = "Check regulatory context"
+        elif result["possible_ids"]:
+            task = "Check existing incident"
+        elif not pdpc and result["triage"] == "other":
+            task = "Check context"
+        elif not pdpc and result["triage"] == "exposure":
+            task = "Check possible incident"
+        elif row["disposition"] == "review":
+            task = "Review new source"
+        elif result["triage"] == "exposure":
+            task = "Check possible incident"
+        else:
+            task = "Read full decision"
+        result["next_step"] = task
+        entries.append(result)
+    order = [
+        "Review new source",
+        "Check possible incident",
+        "Check existing incident",
+        "Resolve uncertainty",
+        "Recover source",
+        "Read full decision",
+        "Check regulatory context",
+        "Check context",
+    ]
+    entries.sort(key=lambda r: r["published"] or r["first_seen"], reverse=True)
+    entries.sort(key=lambda r: order.index(r["next_step"]))
+    notices.prioritise(entries, verify.now())
+    return entries
+
+
+def spreadsheet_text(value):
+    text = "" if value is None else str(value)
+    return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) else text
+
+
+def write_queue(path, rows, fields=None):
+    fields = fields or (
+        "next_step",
+        "first_seen",
+        "new_24h",
+        "notice_check",
+        "published",
+        "title",
+        "url",
+        "source",
+        "source_class",
+        "possible_ids",
+        "disposition",
+        "publication_type",
+        "triage",
+        "error",
+    )
+    tmp = path.with_suffix(".tmp")
+    with tmp.open("w", newline="", encoding="utf-8") as out:
+        writer = csv.writer(out)
+        writer.writerow(fields)
+        for row in rows:
+            writer.writerow([spreadsheet_text(row.get(k)) for k in fields])
+    tmp.replace(path)
+
+
+def latest_checks(db, started):
+    checks = {}
+    for key in discover.SOURCES:
+        row = db.execute(
+            """select checked_at,count,error from checks where source=? and checked_at>=?
+                          order by rowid desc limit 1""",
+            (key, started),
+        ).fetchone()
+        checks[key] = dict(row) if row else {"error": "not checked"}
+    return checks
+
+
+def latest_signals(db, checks):
+    # Filter out observations retained from earlier cycles, including a failed poll.
+    rows = []
+    for key in direct.MONITORS:
+        check = checks[key]
+        if check["error"] or not check["count"]:
+            continue
+        rows.extend(
+            dict(row)
+            for row in db.execute(
+                "select monitor,service,started,last_seen from signals where monitor=? and last_seen=?",
+                (key, check["checked_at"]),
+            )
+        )
+    return rows
+
+
+def cycle(db, limit, batch, citations=0, refresh=0):
+    report = {"started": verify.now(), "errors": []}
+    grouped = crosscheck.sources()
+    try:
+        report["discovery_ok"] = discover.main() == 0
+        if not report["discovery_ok"]:
+            report["errors"].append("discovery incomplete, inspect checks table")
+        report.update(verify.collect(db, limit))
+        if report["fetch_errors"]:
+            report["errors"].append("fetch incomplete, inspect review queue")
+        if citations:
+            crosscheck.register(db, grouped)
+            report["citation_fetch"] = verify.collect(
+                db, citations, True, citations_only=True
+            )
+            if report["citation_fetch"]["fetch_errors"]:
+                report["errors"].append("citation retrieval incomplete")
+        report["rechecks"] = recheck.run(
+            db, grouped, refresh, news_limit=2 if refresh else 0
+        )
+        if report["rechecks"]["failed"]:
+            report["errors"].append("source recheck incomplete")
+        report["screened"] = verify.screen(db, batch, include_impact=True)
+    except Exception as e:
+        report["errors"].append(type(e).__name__ + " " + str(e)[:120])
+    report["candidates_by_status"] = dict(
+        db.execute("SELECT disposition,COUNT(*) FROM candidates GROUP BY disposition")
+    )
+    report["awaiting_codex"] = sum(
+        1 for _ in verify.pending_review(db, include_impact=True)
+    )
+    report["publication_audit"] = audit.run(db)
+    if report["publication_audit"]["conflicts"]:
+        report["errors"].append("publication metadata mismatch")
+    checks = latest_checks(db, report["started"])
+    report["checks"] = checks
+    report["outage_signals"] = latest_signals(db, checks)
+    report["headline_leads"] = [
+        dict(r)
+        for r in db.execute(
+            "select url,title,first_seen from rolling where first_seen>=? order by first_seen,url",
+            (report["started"],),
+        )
+    ]
+    articles = crosscheck.report(db, grouped)
+    report["article_audit"] = dict(Counter(i["status"] for i in articles))
+    report["articles"] = articles
+    report["coverage"] = crosscheck.coverage(grouped, articles)
+    if any(i["conflicts"] for i in articles):
+        report["errors"].append("article dates disagree")
+    try:
+        report["impact_audit"], report["impact_reviews"] = impact.audit(report)
+        if report["impact_audit"]["failed"]:
+            report["errors"].append(
+                "Impact profile mismatch, inspect impact-review.csv"
+            )
+    except Exception as e:
+        report["errors"].append("Impact audit incomplete: " + type(e).__name__)
+    try:
+        (
+            report["population_audit"],
+            report["population_reviews"],
+            report["population_leads"],
+        ) = population.report_for(db, population.records(), report)
+        if report["population_audit"]["checked"] != report.get("impact_audit", {}).get(
+            "checked"
+        ):
+            report["errors"].append("Incomplete population coverage")
+    except Exception as e:
+        report["errors"].append("Population audit incomplete: " + type(e).__name__)
+    try:
+        tasks = notices.followups(grouped, report)
+        report["notice_audit"] = {"followups": len(tasks), "next": [r["id"] for r in tasks[:3]]}
+        report["notice_reviews"] = tasks
+    except Exception as e:
+        report["errors"].append("Notice checks incomplete: " + type(e).__name__)
+    report["finished"] = verify.now()
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--fetch", type=int, default=10, choices=range(0, 51), metavar="0..50"
+    )
+    parser.add_argument(
+        "--codex", type=int, default=0, choices=range(0, 13), metavar="0..12"
+    )
+    parser.add_argument(
+        "--citations",
+        type=int,
+        default=0,
+        choices=range(51),
+        metavar="0..50",
+        help="Also check missing article citations, including prior failures",
+    )
+    parser.add_argument(
+        "--refresh",
+        type=int,
+        default=4,
+        choices=range(13),
+        metavar="0..12",
+        help="Recheck cached notices daily, plus recent changes and weekly news. Zero disables all rechecks.",
+    )
+    args = parser.parse_args()
+    os.umask(0o077)
+    target = discover.ROOT / ".local"
+    target.mkdir(exist_ok=True)
+    with (target / "cycle.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            sys.exit("Cycle already in progress")
+        db = sqlite3.connect(target / "discovery.sqlite")
+        db.row_factory = sqlite3.Row
+        verify.prepare(db)
+        report = cycle(db, args.fetch, args.codex, args.citations, args.refresh)
+        review = export(db)
+        coverage = health.snapshot(db, report)
+        db.close()
+        write_queue(target / "worklist.csv", review)
+        write_queue(target / "notice-review.csv", report.pop("notice_reviews", []), notices.FIELDS)
+        if "population_reviews" in report:
+            write_queue(
+                target / "population-review.csv",
+                report.pop("population_reviews"),
+                population.REVIEW_FIELDS,
+            )
+            write_queue(
+                target / "population-leads.csv",
+                report.pop("population_leads"),
+                population.LEAD_FIELDS,
+            )
+        report["impact_candidates"] = sum(
+            r["impact_review"] is not None for r in review
+        )
+        if "impact_reviews" in report:
+            write_queue(
+                target / "impact-review.csv",
+                report.pop("impact_reviews"),
+                (
+                    "id",
+                    "organisation",
+                    "priority",
+                    "band",
+                    "scale_basis",
+                    "severity",
+                    "exposure",
+                    "source",
+                    "review",
+                ),
+            )
+        write_queue(
+            target / "impact-leads.csv",
+            [
+                dict(
+                    url=row["url"],
+                    possible_ids=row["possible_ids"],
+                    fields=" | ".join(row["impact_review"]["fields"]),
+                    checks=" | ".join(row["impact_review"]["checks"]),
+                    count_candidates=" | ".join(
+                        row["impact_review"]["count_candidates"]
+                    ),
+                    missing=" | ".join(row["impact_review"]["missing"]),
+                    review="Human review required",
+                )
+                for row in review
+                if row["impact_review"] is not None
+            ],
+            (
+                "url",
+                "possible_ids",
+                "fields",
+                "count_candidates",
+                "checks",
+                "missing",
+                "review",
+            ),
+        )
+        write_queue(
+            target / "coverage.csv",
+            report["coverage"],
+            (
+                "id",
+                "organisation",
+                "next_step",
+                "urls",
+                "dates_matched",
+                "publisher_hosts",
+                "reviewed_hosts",
+                "primary_hosts",
+                "figure_hits",
+                "regulatory_url",
+            ),
+        )
+        tmp = target / "review.tmp"
+        tmp.write_text(
+            json.dumps(dict(run=report, items=review), indent=2, ensure_ascii=False)
+            + "\n"
+        )
+        tmp.replace(target / "review.json")
+        with (target / "cycles.jsonl").open("a") as log:
+            summary = {
+                **{
+                    k: v
+                    for k, v in report.items()
+                    if k
+                    not in (
+                        "articles",
+                        "checks",
+                        "outage_signals",
+                        "coverage",
+                        "headline_leads",
+                    )
+                },
+                "rechecks": {
+                    k: len(v) if isinstance(v, list) else v
+                    for k, v in report.get("rechecks", {}).items()
+                },
+                "outage_signals": len(report["outage_signals"]),
+                "headline_leads": len(report["headline_leads"]),
+                "checks_ok": sum(not x["error"] for x in report["checks"].values()),
+                "publication_audit": {
+                    k: len(v) if isinstance(v, list) else v
+                    for k, v in report["publication_audit"].items()
+                },
+            }
+            log.write(json.dumps(summary) + "\n")
+        health.write(target / "health.json", coverage)
+        print(json.dumps(summary))
+        return int(bool(report["errors"]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

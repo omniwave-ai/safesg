@@ -1,0 +1,137 @@
+{
+  "id": "SG-5190",
+  "uuid": "775a478e-9ce6-5e1c-af76-42f45e651509",
+  "organisation": "Cortina Watch",
+  "related": [],
+  "sector": "Retail",
+  "title": "Watch retailer confirmed theft of personal data",
+  "summary": "The PDPC found that an intruder took data on 3,953 people and encrypted other files on the retailer’s servers. The types of information varied across the records.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Addresses",
+    "Contact details",
+    "Email addresses",
+    "Identity documents"
+  ],
+  "impact": {
+    "value": 3953,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": "2023-06-06",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-05-23",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": "2023-06-05",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch",
+      "published": "2024-05-23"
+    },
+    {
+      "url": "https://links.sgx.com/FileOpen/20230606_CHL_Ann_Cybersecurity%20Incident_Att.ashx?App=Announcement&FileID=761738",
+      "published": "2023-06-06",
+      "publisher": "Cortina Holdings",
+      "role": "Issuer filing",
+      "scope": "Cortina Holdings disclosed the incident at its watch subsidiary in June 2023. The later PDPC decision established the number of affected people."
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/cortina-watch-asked-to-undergo-cyber-security-audit-in-lieu-of-fine-after-2023-data-breach",
+      "published": "2024-05-25",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality",
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch",
+    "disclosed": "https://links.sgx.com/FileOpen/20230606_CHL_Ann_Cybersecurity%20Incident_Att.ashx?App=Announcement&FileID=761738"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 3953,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://links.sgx.com/FileOpen/20230606_CHL_Ann_Cybersecurity%20Incident_Att.ashx?App=Announcement&FileID=761738",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch",
+      "reason": "People whose data was taken from the watch retailer. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cortina-watch",
+    "basis": "People whose data was taken from the watch retailer. The source gives no country breakdown for this group.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/FileOpen/20230606_CHL_Ann_Cybersecurity%20Incident_Att.ashx?App=Announcement&FileID=761738",
+        "relation": "Context",
+        "note": "Cortina Holdings disclosed the incident at its watch subsidiary in June 2023. The later PDPC decision established the number of affected people."
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/cortina-watch-asked-to-undergo-cyber-security-audit-in-lieu-of-fine-after-2023-data-breach",
+        "relation": "Same figure",
+        "note": "The Straits Times also reports 3,953 affected people, citing the PDPC."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "People whose data was taken from the watch retailer"
+  }
+}

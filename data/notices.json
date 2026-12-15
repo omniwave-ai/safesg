@@ -1,0 +1,182 @@
+{
+  "SG-0001": {
+    "reviewed": "2026-12-15",
+    "stage": "In-app check",
+    "who": "Check sessions on 12 December between midnight and 7.59 pm. Earlier parking history for one vehicle was also exposed.",
+    "what": "Vehicle plates and parking details. The operator excluded personal identifiers and payment credentials.",
+    "action": "Open Parking.sg yourself. Yellow means affected, blue means unaffected. Update the app if there is no banner. The operator said it would not notify you by SMS, email or phone.",
+    "help": "Use the contact link on the official Parking.sg site.",
+    "sources": [
+      "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
+      "https://www.businesstimes.com.sg/singapore/over-47800-parking-sg-session-records-accessed-data-breach-personal-payment-details-safe",
+      "https://www.parking.sg/"
+    ]
+  },
+  "SG-0002": {
+    "reviewed": "2026-12-15",
+    "stage": "Direct notice",
+    "who": "Sgcarmart and MyCarForum members share a login.",
+    "what": "Member details could include addresses, birth dates and vehicle numbers.",
+    "action": "The service reset passwords. Create a new one on the official site before you sign in again.",
+    "help": null,
+    "sources": [
+      "https://www.straitstimes.com/singapore/shared-membership-database-of-sgcarmart-mycarforum-compromised-in-cyberbreach",
+      "https://www.channelnewsasia.com/singapore/sgcarmart-mycarforum-cyber-breach-data-cybersecurity-6713281"
+    ]
+  },
+  "SG-0003": {
+    "reviewed": "2026-12-15",
+    "stage": "Direct notice",
+    "who": "Former Koufu Eat app users with records up to April 2022.",
+    "what": "Names, email addresses, mobile numbers and encrypted passwords. Card details were excluded.",
+    "action": "Change any password you reused from Koufu Eat on other sites. Ignore unexpected links asking you to sign in to the retired app.",
+    "help": null,
+    "sources": [
+      "https://www.zaobao.com.sg/news/singapore/story20261214-10153850",
+      "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
+      "https://www.straitstimes.com/singapore/koufu-confirms-may-data-breach-exposing-customer-records-says-incident-fully-contained"
+    ]
+  },
+  "SG-0004": {
+    "reviewed": "2026-12-15",
+    "stage": "Airline coordination",
+    "who": "Some flights completed before 1 August 2026. Changi excluded flights completed on or after that date.",
+    "what": "Flight bookings and passport details. Changi excluded image files, banking and card details.",
+    "action": "Be wary of unsolicited messages claiming to be from an airline, an airport or a government agency.",
+    "help": null,
+    "sources": [
+      "https://www.channelnewsasia.com/singapore/changi-airport-group-data-breach-stolen-data-aug-1-6716391",
+      "https://www.straitstimes.com/singapore/changi-airport-group-data-breach-stolen-data-tied-to-flights-completed-before-aug-1-2026",
+      "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+    ]
+  },
+  "SG-0005": {
+    "reviewed": "2026-12-15",
+    "stage": "Direct notice",
+    "who": "Mainly current and former students identified by JCU Singapore.",
+    "what": "Identification numbers, addresses and contact details could be involved.",
+    "action": "Check your individual notice. Be cautious if someone claiming to represent JCU or a government agency requests identification details.",
+    "help": "The university lists a contact for individual questions under “Further information and assistance”.",
+    "sources": [
+      "https://www.jcu.edu.sg/personal-data-breach-notice"
+    ]
+  },
+  "SG-0006": {
+    "reviewed": "2026-12-15",
+    "stage": "Direct notice",
+    "who": "Diners at a subset of merchants using Atlas Kitchen.",
+    "what": "Contact details, order notes and payment method labels such as the card brand.",
+    "action": "Watch for scam messages that refer to real orders. Contact your bank immediately if you shared banking details with a scammer.",
+    "help": null,
+    "sources": [
+      "https://www.straitstimes.com/singapore/atlas-kitchens-november-cyberattack-exposed-data-of-340000-diners",
+      "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301"
+    ]
+  },
+  "SG-0007": {
+    "reviewed": "2026-12-15",
+    "stage": "Public statement",
+    "who": null,
+    "what": null,
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://theassemblyplace.listedcompany.com/newsroom/20261204_121925_TAP_ERQ0APZ62XJDY3HS.1.pdf",
+      "https://www.straitstimes.com/singapore/the-assembly-place-suffers-data-breach-to-campus-student-hostel-website"
+    ]
+  },
+  "SG-0008": {
+    "reviewed": "2026-12-15",
+    "stage": "Direct notice",
+    "who": "Zero1 customers identified by the operator.",
+    "what": "NRIC numbers, addresses, dates of birth and contact information. Zero1 excluded banking details and passwords.",
+    "action": "Be wary of requests to transfer your number, replace a SIM or activate an eSIM. Never give a caller a one-time code. Zero1 advised customers to update their passwords.",
+    "help": null,
+    "sources": [
+      "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected",
+      "https://www.straitstimes.com/tech/zero1-restores-website-app-after-more-than-a-week-of-disruption-reports-data-incident"
+    ]
+  },
+  "SG-0009": {
+    "reviewed": "2026-12-15",
+    "stage": "Contact planned",
+    "who": "Clients whose account opening or trading information was affected. The firm said it would contact them.",
+    "what": "The details differ by client and could include identification, employment, holdings and transactions.",
+    "action": "If you suspect account misuse, contact the firm immediately via a trusted route or use the official UTRADE SG app to change your login details.",
+    "help": "The firm lists its client hotline and email in the notice.",
+    "sources": [
+      "https://uobkh.com.sg/en/3dec-cybersecurity"
+    ]
+  },
+  "SG-0010": {
+    "reviewed": "2026-12-15",
+    "stage": "Contact in stages",
+    "who": "Azalea began contacting affected retail bondholders by email or post. It planned to reach other affected investors by the end of December.",
+    "what": "The personal details involved vary. The retail bondholder notice explains which information was affected.",
+    "action": "Read the 7 December notice for the precautions and optional monitoring service offered to affected retail bondholders.",
+    "help": "Check unfamiliar messages with your usual Azalea contact. The official update also lists a support address.",
+    "sources": [
+      "https://www.azalea.com.sg/incidentupdate"
+    ]
+  },
+  "SG-0011": {
+    "reviewed": "2026-12-15",
+    "stage": "Direct notice",
+    "who": "Youth For Causes participants, mentors and others whose information was held in the portal or database.",
+    "what": "Fields vary by role. Investigators could not establish whether personal data was copied.",
+    "action": "YMCA followed up by SMS on 10 December for people it could not reach by email. Avoid replying with personal details.",
+    "help": "Check unexpected messages with the incident response team listed in YMCA’s notice.",
+    "sources": [
+      "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+      "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441"
+    ]
+  },
+  "SG-0021": {
+    "reviewed": "2026-12-15",
+    "stage": "Direct notice",
+    "who": "People using MoneySmart in Singapore and Hong Kong.",
+    "what": "The fields vary by customer and could include financial or identification information.",
+    "action": "Check what your individual notice lists. Verify requests independently and keep one-time passwords private.",
+    "help": null,
+    "sources": [
+      "https://www.straitstimes.com/singapore/moneysmart-data-breach-hits-spore-hk-users-ic-numbers-financial-info-potentially-exposed",
+      "https://www.channelnewsasia.com/singapore/moneysmart-data-breach-security-incident-6515356",
+      "https://www.asiaone.com/singapore/moneysmart-data-breach-singapore-hong-kong"
+    ]
+  },
+  "SG-0026": {
+    "reviewed": "2026-12-15",
+    "stage": "Direct notice",
+    "who": "Some Love, Bonito customers. The card-related risk concerns orders paid by card.",
+    "what": "Order and contact details, card expiry dates and the last four digits could be involved. Full card details were excluded.",
+    "action": "Review your card activity and keep verification codes private, even if a caller knows your order history.",
+    "help": null,
+    "sources": [
+      "https://www.straitstimes.com/singapore/love-bonito-customers-personal-information-possibly-exposed-in-data-breach"
+    ]
+  },
+  "SG-5198": {
+    "reviewed": "2026-12-15",
+    "stage": "Direct notice",
+    "who": "ShopBack customers. The notice preceded the full assessment of which groups were involved.",
+    "what": "Email addresses were exposed. Some users also had identity or banking details exposed.",
+    "action": "ShopBack recommended changing passwords as a precaution and using a different password on each service.",
+    "help": "The September 2020 report lists a support address. Check current contact details before using it.",
+    "sources": [
+      "https://www.straitstimes.com/singapore/singapores-data-privacy-watchdog-investigating-customer-data-breach-at-shopback",
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+    ]
+  },
+  "SG-2026": {
+    "reviewed": "2026-12-15",
+    "stage": "Contact confirmed",
+    "who": "Marina Bay Sands loyalty programme members. A ministry reply confirmed contact without giving an individual notice date.",
+    "what": "Names and contact details were involved.",
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://www.mddi.gov.sg/newsroom/data-security-incident-involving-personal-data/",
+      "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-customers-personal-data-security-breach-3902491"
+    ]
+  }
+}

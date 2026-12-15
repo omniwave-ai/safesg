@@ -1,0 +1,116 @@
+{
+  "id": "SG-0040",
+  "uuid": "051f6927-e91d-5286-a2e6-337f868c26f1",
+  "organisation": "Air Sino-Euro Associates Travel",
+  "related": [
+    "ASA Holidays"
+  ],
+  "sector": "Travel",
+  "title": "Booking system exposed personal and travel document data",
+  "summary": "The PDPC established that records for 336,759 people were subject to unauthorised access. Information included passport and identity document images. The case dates back to December 2023.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Addresses",
+    "Identity documents",
+    "Contact details",
+    "Dates of birth",
+    "Travel"
+  ],
+  "impact": {
+    "value": 336759,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2026-01-08",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 47000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
+      "published": "2026-01-08"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 336759,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Travel & location"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
+      "reason": "These were records in a Singapore travel agency’s outbound booking system. The worldwide destinations do not identify where customers lived."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
+      "reason": "These were records in a Singapore travel agency’s outbound booking system. The worldwide destinations do not identify where customers lived."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
+    "basis": "These were records in a Singapore travel agency’s outbound booking system. The worldwide destinations do not identify where customers lived.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "People in the Singapore agency’s outbound booking system"
+  }
+}

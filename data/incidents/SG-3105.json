@@ -1,0 +1,117 @@
+{
+  "id": "SG-3105",
+  "uuid": "9ec69894-a63b-5199-b83e-e103dae7e69c",
+  "organisation": "Institute of Singapore Chartered Accountants",
+  "related": [
+    "ISCA"
+  ],
+  "sector": "Community",
+  "title": "Spreadsheet containing member details sent in error",
+  "summary": "A spreadsheet containing information about 1,906 people was attached to an email that disclosed member information.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth"
+  ],
+  "impact": {
+    "value": 1906,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2018-12-13",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 6000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants",
+      "published": "2018-12-13"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 1906,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers the Institute of Singapore Chartered Accountants. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the Institute of Singapore Chartered Accountants. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants",
+    "basis": "The figure covers the Institute of Singapore Chartered Accountants. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "SG-3236",
+  "uuid": "3da1b247-337a-581d-aae2-72c837c4c73e",
+  "organisation": "NTUC Income",
+  "related": [],
+  "sector": "Finance",
+  "title": "Website replies included files about other people",
+  "summary": "Automated acknowledgements sent to 123 users contained attachments with personal information belonging to 17 individuals.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Financial data",
+    "Email addresses",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 17,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-02-11",
+    "outcome": "Warning",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income",
+      "published": "2020-02-11"
+    },
+    {
+      "url": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
+      "published": "2020-02-12",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 17,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income",
+      "reason": "People named in attachments sent to others. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
+      "reason": "The report distinguishes 17 people in the files from the 123 users who received automated replies."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income",
+    "basis": "People named in attachments sent to others. The source gives no country breakdown for this group.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
+        "relation": "Same figure",
+        "note": "The report distinguishes 17 people in the files from the 123 users who received automated replies."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "People named in attachments sent to others"
+  }
+}

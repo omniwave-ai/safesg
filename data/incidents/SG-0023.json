@@ -1,0 +1,112 @@
+{
+  "id": "SG-0023",
+  "uuid": "88b65b7e-f72d-5ec3-b367-6cb1bd014aac",
+  "organisation": "SIMBA",
+  "related": [],
+  "sector": "Telecommunications",
+  "title": "SIMBA reports identity data breach affecting 23,549 customers",
+  "summary": "The telco said names, identity numbers, contact details and dates of birth were involved. Its notice excluded credit card and bank account information.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 23549,
+    "unit": "customers",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2026-09-25",
+  "occurred": null,
+  "discovered": "2026-09-24",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "SIMBA",
+      "url": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf",
+      "published": "2026-09-25",
+      "scope": "The provider dates discovery to 24 September and identifies the affected subscriber information.",
+      "role": "Organisation notice"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/more-23500-simba-customers-affected-in-data-breach-involving-ic-numbers-birth-dates-6413636",
+      "published": "2026-09-27"
+    },
+    {
+      "publisher": "MS News",
+      "url": "https://mustsharenews.com/simba-data-breach/",
+      "published": "2026-09-28"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf"
+  },
+  "citations": {
+    "discovered": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf",
+    "disclosed": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf",
+    "impact": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 23549,
+      "qualifier": "exact",
+      "source": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf",
+    "information_source": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers SIMBA’s local subscriber service. It does not establish where each person lives.",
+      "source": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf"
+    }
+  ],
+  "geography": {
+    "source": "https://simba.sg/files/newsroom/notice-from-simba-2026-09-25.pdf",
+    "basis": "The figure covers SIMBA’s local subscriber service. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/more-23500-simba-customers-affected-in-data-breach-involving-ic-numbers-birth-dates-6413636",
+        "note": "CNA repeats the operator’s subscriber count. It gives no separate residence breakdown.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

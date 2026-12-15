@@ -1,0 +1,140 @@
+{
+  "id": "SG-3098",
+  "uuid": "b98e55eb-eef8-5653-8e3a-a2b1a5ceedeb",
+  "organisation": "GMM Technoworld",
+  "related": [],
+  "sector": "Retail",
+  "title": "Online shop exposed customer information",
+  "summary": "The PDPC found that about 190 customers had personal information publicly disclosed through the retailer’s website.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 190,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2016-10-05",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 3000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld",
+      "published": "2016-10-05"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/fined-for-leaking-8000-peoples-personal-data",
+      "published": "2016-10-26",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed"
+    },
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 190,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, email addresses and contact details. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld",
+      "reason": "Customers of the online shop. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/singapore/fined-for-leaking-8000-peoples-personal-data",
+      "reason": "The article identifies GMM’s online shop and corrective action. Its headline figure of 8,000 belongs to another case in the story."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld",
+    "basis": "Customers of the online shop. The source gives no country breakdown for this group.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/fined-for-leaking-8000-peoples-personal-data",
+        "relation": "Context",
+        "note": "The article identifies GMM’s online shop and corrective action. Its headline figure of 8,000 belongs to another case in the story."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Customers of the online shop"
+  }
+}

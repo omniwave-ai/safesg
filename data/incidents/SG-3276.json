@@ -1,0 +1,159 @@
+{
+  "id": "SG-3276",
+  "uuid": "23b922f5-73d4-563a-b347-180d16b1fed1",
+  "organisation": "Thomson Medical",
+  "related": [],
+  "sector": "Healthcare",
+  "title": "Visitor health declaration portal exposed personal data",
+  "summary": "The regulator directed the provider to check for further publication of visitor information and review how the application was deployed.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Health context",
+    "Names",
+    "Identity documents",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 44679,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-12-19",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical",
+      "published": "2022-12-19"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/redmart-fined-72000-after-address-partial-credit-card-info-of-nearly-900000-people-leaked",
+      "published": "2022-12-21",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The decision counts 44,679 visitors in a publicly accessible file. Fields varied depending on the nature of the visit.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+      }
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 44679,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    },
+    "groups": [
+      "Identity documents",
+      "Health",
+      "Contact & identity"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents and health context, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Disclosure of private health information"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "The decision counts 44,679 visitors in a publicly accessible file. Fields varied depending on the nature of the visit.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The decision counts 44,679 visitors in a publicly accessible file. Fields varied depending on the nature of the visit.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical",
+      "reason": "The medical centre’s visitor health declarations give a local service count. A visitor may live elsewhere."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical",
+      "reason": "The medical centre’s visitor health declarations give a local service count. A visitor may live elsewhere."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/tech/redmart-fined-72000-after-address-partial-credit-card-info-of-nearly-900000-people-leaked",
+      "reason": "The article separately reports 44,679 visitors to Thomson Medical. The much larger figure in the headline belongs to a different incident."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical",
+    "basis": "The medical centre’s visitor health declarations give a local service count. A visitor may live elsewhere.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/redmart-fined-72000-after-address-partial-credit-card-info-of-nearly-900000-people-leaked",
+        "relation": "Same figure",
+        "note": "The article separately reports 44,679 visitors to Thomson Medical. The much larger figure in the headline belongs to a different incident."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Visitors who submitted the medical centre’s health declaration"
+  }
+}

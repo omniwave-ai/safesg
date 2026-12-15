@@ -1,0 +1,126 @@
+{
+  "id": "SG-1297",
+  "uuid": "d2d64dd6-d439-5433-a7e5-66632be34695",
+  "organisation": "Meinhardt Singapore",
+  "related": [],
+  "sector": "Engineering",
+  "title": "Meinhardt incident puts about 3,000 employees’ records at risk",
+  "summary": "The PDPC distinguished the wider population at risk from the 73 employees whose names and job titles appeared in a published sample.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Employment",
+    "Names",
+    "Identity documents"
+  ],
+  "impact": {
+    "value": 3000,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2026-04-09",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2025-10-23",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd",
+      "published": "2026-04-09"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed",
+      "uncertain": true,
+      "people": {
+        "value": 73,
+        "label": "Employees named in the published sample",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd",
+        "scope": "Unknown"
+      },
+      "consequences": [
+        {
+          "label": "The published sample showed names and jobs for 73 employees. About 3,000 employees were at risk. The extent of exposure beyond the sample remains uncertain.",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Small",
+      "basis": "Employees named in the published sample",
+      "people": 73,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd",
+      "reason": "Employees whose names and job titles appeared online. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd",
+    "basis": "Employees whose names and job titles appeared online. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Employees whose names and job titles appeared online"
+  }
+}

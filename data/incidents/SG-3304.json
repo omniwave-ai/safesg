@@ -1,0 +1,124 @@
+{
+  "id": "SG-3304",
+  "uuid": "ca1d27f9-ce40-54c8-998f-813d30d781d3",
+  "organisation": "Asia Petworld",
+  "related": [],
+  "sector": "Retail",
+  "title": "Server deletion affected customer and staff information",
+  "summary": "The PDPC reported that about 21,000 customers faced possible exposure. Data concerning 60 employees was also affected. The incident included the loss of backups.",
+  "status": "Confirmed",
+  "category": "Data loss",
+  "information": [
+    "Names",
+    "Dates of birth",
+    "Identity documents",
+    "Bank details",
+    "Financial data"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-07-14",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd",
+      "published": "2022-07-14"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Server",
+    "attributes": [
+      "Availability",
+      "Possession"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 21,000 customers at risk, 60 employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+    }
+  ],
+  "figures": [
+    {
+      "value": 21000,
+      "unit": "customers at risk",
+      "scope": "Unknown",
+      "label": "Customer data potentially disclosed",
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+    },
+    {
+      "value": 60,
+      "unit": "employees",
+      "scope": "Unknown",
+      "label": "Employee information affected",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd",
+    "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "id": "SG-3184",
+  "uuid": "31709291-cd74-5ef5-bc41-f113ec5075ed",
+  "organisation": "ChampionTutor",
+  "related": [],
+  "sector": "Education",
+  "title": "Tuition website incident affected student records",
+  "summary": "Names and contact details were among the affected data in a breach involving 4,625 students.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Contact details",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 4625,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2021-10-14",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 10000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor",
+      "published": "2021-10-14"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/tech-news/tuition-agency-owner-of-home-services-website-fined-over-leaks-of-personal-data",
+      "published": "2021-10-18",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Offered for sale"
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 4625,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Offered for sale",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, email addresses, contact details and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor",
+      "reason": "The tuition matching service operated in Singapore. The 4,625 students are a separate group from the tutors affected earlier."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor",
+      "reason": "The tuition matching service operated in Singapore. The 4,625 students are a separate group from the tutors affected earlier."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-championtutor",
+    "basis": "The tuition matching service operated in Singapore. The 4,625 students are a separate group from the tutors affected earlier.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/tech-news/tuition-agency-owner-of-home-services-website-fined-over-leaks-of-personal-data",
+        "relation": "Same figure",
+        "note": "The report describes a service matching students with tutors in Singapore and the separate exposure of 4,625 students’ data."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Students in the Singapore tuition matching service"
+  }
+}

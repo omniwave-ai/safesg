@@ -1,0 +1,152 @@
+{
+  "id": "SG-0021",
+  "uuid": "83cbc5aa-6882-5a9d-8d03-5af9284838dc",
+  "organisation": "MoneySmart",
+  "related": [],
+  "sector": "Finance",
+  "title": "MoneySmart reports exposure affecting Singapore and Hong Kong users",
+  "summary": "MoneySmart confirmed that someone copied customer information from its systems in Singapore and Hong Kong. The specific fields involved varied by customer.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Dates of birth",
+    "Identity documents",
+    "Financial data",
+    "Addresses",
+    "Contact details"
+  ],
+  "impact": null,
+  "disclosed": "2026-11-03",
+  "occurred": null,
+  "discovered": "2026-10-29",
+  "notified": "2026-11-03",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/moneysmart-data-breach-hits-spore-hk-users-ic-numbers-financial-info-potentially-exposed",
+      "published": "2026-11-03"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/moneysmart-data-breach-security-incident-6515356",
+      "published": "2026-11-03"
+    },
+    {
+      "publisher": "AsiaOne",
+      "url": "https://www.asiaone.com/singapore/moneysmart-data-breach-singapore-hong-kong",
+      "published": "2026-11-03"
+    },
+    {
+      "publisher": "MS News",
+      "url": "https://mustsharenews.com/moneysmart-ceo-apologises/",
+      "published": "2026-11-03"
+    },
+    {
+      "publisher": "MoneySmart",
+      "url": "https://www.moneysmart.sg/security-check",
+      "published": "2026-11-03",
+      "scope": "The notice confirms copying of some customer data across Singapore and Hong Kong. Its update is dated 3 November.",
+      "role": "Organisation notice"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.moneysmart.sg/security-check"
+  },
+  "citations": {
+    "discovered": "https://www.moneysmart.sg/security-check",
+    "notified": "https://www.straitstimes.com/singapore/moneysmart-data-breach-hits-spore-hk-users-ic-numbers-financial-info-potentially-exposed",
+    "disclosed": "https://www.moneysmart.sg/security-check"
+  },
+  "revisions": [
+    {
+      "field": "occurred",
+      "edition": "2026-12-14.4",
+      "reason": "The source establishes when the incident was detected. The start date is unknown.",
+      "source": "https://www.moneysmart.sg/security-check"
+    },
+    {
+      "field": "discovered",
+      "edition": "2026-12-14.4",
+      "reason": "Recorded 2026-10-29 as the detection date.",
+      "source": "https://www.moneysmart.sg/security-check"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.moneysmart.sg/security-check"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-14.8",
+      "reason": "MoneySmart confirmed copying in both markets. It did not break out the number affected in Singapore or give a combined total.",
+      "source": "https://www.moneysmart.sg/security-check"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "MoneySmart confirmed copying in both markets. It did not break out the number affected in Singapore or give a combined total.",
+      "source": "https://www.moneysmart.sg/security-check"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "MoneySmart confirmed affected customers in Singapore and Hong Kong. Neither the local nor the combined count was disclosed.",
+      "source": "https://www.moneysmart.sg/security-check"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "MoneySmart confirmed copying in both markets. It did not break out the number affected in Singapore or give a combined total.",
+        "source": "https://www.moneysmart.sg/security-check"
+      },
+      "information_source": "https://www.channelnewsasia.com/singapore/moneysmart-data-breach-security-incident-6515356"
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.moneysmart.sg/security-check",
+    "information_source": "https://www.channelnewsasia.com/singapore/moneysmart-data-breach-security-incident-6515356",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "geography": {
+    "source": "https://www.moneysmart.sg/security-check",
+    "basis": "MoneySmart confirmed affected customers in Singapore and Hong Kong. Neither the local nor the combined count was disclosed.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/moneysmart-data-breach-security-incident-6515356",
+        "note": "CNA also names Singapore and Hong Kong, citing MoneySmart. This repeats the notice and supplies no independent headcount.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

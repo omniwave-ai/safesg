@@ -1,0 +1,101 @@
+{
+  "id": "SG-3072",
+  "uuid": "fcfecc8c-2e30-54ac-946e-19af9bca24e5",
+  "organisation": "Executive Coach International",
+  "related": [],
+  "sector": "Education",
+  "title": "Former employee’s details shared in a group chat",
+  "summary": "A former employee complained after personal employment information was shared with trainees through WhatsApp without permission.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Employment"
+  ],
+  "impact": {
+    "value": 1,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2017-03-21",
+    "outcome": "Warning",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international",
+      "published": "2017-03-21"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Individual",
+      "basis": "Reported population",
+      "people": 1,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+    },
+    "groups": [
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international",
+    "severity": "Unassessed",
+    "reason": "The evidence does not establish how easily the information identifies someone.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international",
+      "reason": "A former employee identified in a group chat. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international",
+    "basis": "A former employee identified in a group chat. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "A former employee identified in a group chat"
+  }
+}

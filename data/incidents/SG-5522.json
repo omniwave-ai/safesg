@@ -1,0 +1,134 @@
+{
+  "id": "SG-5522",
+  "uuid": "dae1fe32-8f13-5c10-891e-f86ccd731db8",
+  "organisation": "ChampionTutor",
+  "related": [],
+  "sector": "Education",
+  "title": "A tutor list exposed names and contact details",
+  "summary": "A former tutor found an online link to the agency’s list. This was a separate event from the later student records decision.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 4899,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-08-02",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 5000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor",
+      "published": "2019-08-02"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/tech-news/two-firms-including-home-tuition-agency-fined-over-data-leaks",
+      "published": "2021-10-19",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed"
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 4899,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details and email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor",
+      "reason": "The list came from a Singapore tuition agency. This is the tutor incident. The later student incident has its own record."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor",
+      "reason": "The list came from a Singapore tuition agency. This is the tutor incident. The later student incident has its own record."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-championtutor",
+    "basis": "The list came from a Singapore tuition agency. This is the tutor incident. The later student incident has its own record.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/tech-news/two-firms-including-home-tuition-agency-fined-over-data-leaks",
+        "relation": "Same figure",
+        "note": "The report distinguishes the 4,899 people on the earlier list from the later exposure of student records at the same agency."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Tutors in the Singapore tuition matching service"
+  }
+}

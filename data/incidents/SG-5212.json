@@ -1,0 +1,126 @@
+{
+  "id": "SG-5212",
+  "uuid": "0ddc9c7e-09d6-5569-9867-dababa4ea2fc",
+  "organisation": "HMI Institute of Health Sciences",
+  "related": [],
+  "sector": "Education",
+  "title": "Training participant and staff files became inaccessible",
+  "summary": "Ransomware affected files concerning about 110,080 programme participants and 253 employees. This event was separate from the public spreadsheet.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Education",
+    "Employment",
+    "Names",
+    "Identity documents",
+    "Addresses",
+    "Dates of birth",
+    "Email addresses",
+    "Contact details"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2021-06-10",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 35000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences",
+      "published": "2021-06-10"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 110,080 participants, 253 employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
+    }
+  ],
+  "figures": [
+    {
+      "value": 110080,
+      "unit": "participants",
+      "scope": "Unknown",
+      "label": "Programme participant data",
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
+    },
+    {
+      "value": 253,
+      "unit": "employees",
+      "scope": "Unknown",
+      "label": "Employee data",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences",
+    "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

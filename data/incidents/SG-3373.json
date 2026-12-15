@@ -1,0 +1,127 @@
+{
+  "id": "SG-3373",
+  "uuid": "8bb0fc7a-1674-52ca-a49e-9e85cb5ec762",
+  "organisation": "Poh Heng Jewellery",
+  "related": [],
+  "sector": "Retail",
+  "title": "Customer membership and transaction data downloaded",
+  "summary": "An intruder copied contact information, birth dates, membership identifiers and transaction information from the jeweller.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Contact details",
+    "Addresses",
+    "Dates of birth",
+    "Email addresses",
+    "Membership details"
+  ],
+  "impact": {
+    "value": 81465,
+    "qualifier": "exact",
+    "unit": "customers",
+    "scope": "Unknown"
+  },
+  "disclosed": "2024-03-30",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2025-03-27",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd",
+      "published": "2025-03-27"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/personal-information-of-poh-heng-jewellery-customers-accessed-in-data-breach",
+      "published": "2024-03-30",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd",
+    "disclosed": "https://www.straitstimes.com/singapore/personal-information-of-poh-heng-jewellery-customers-accessed-in-data-breach"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 81465,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details, addresses, dates of birth, email addresses and membership details. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.straitstimes.com/singapore/personal-information-of-poh-heng-jewellery-customers-accessed-in-data-breach",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd",
+      "reason": "The figure covers the jewellery website’s customers. The business held country information but the public account gives no customer split."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd",
+    "basis": "The figure covers the jewellery website’s customers. The business held country information but the public account gives no customer split.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/personal-information-of-poh-heng-jewellery-customers-accessed-in-data-breach",
+        "relation": "Context",
+        "note": "The initial report said the jeweller had not yet disclosed a count. The subsequent undertaking gives the figure of 81,465 customers."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Customers in the jewellery website database"
+  }
+}

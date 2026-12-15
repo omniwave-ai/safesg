@@ -1,0 +1,146 @@
+{
+  "id": "SG-0003",
+  "uuid": "3cb5e901-dcf7-549b-a82a-7fc263712175",
+  "organisation": "Koufu Eat",
+  "related": [
+    "Koufu",
+    "口福EAT"
+  ],
+  "sector": "Food services",
+  "title": "Koufu traces exposure to an old app backup held by a former vendor",
+  "summary": "A former service provider retained a backup containing names, email addresses, phone numbers and encrypted passwords. Koufu confirmed the exposure and said card data was unaffected.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Password data"
+  ],
+  "impact": null,
+  "disclosed": "2026-12-14",
+  "occurred": null,
+  "discovered": null,
+  "notified": "2026-12-13",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850",
+      "published": "2026-12-14"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
+      "published": "2026-12-14"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/koufu-confirms-may-data-breach-exposing-customer-records-says-incident-fully-contained",
+      "publisher": "The Straits Times",
+      "published": "2026-12-15"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-05-26",
+      "text": "Koufu received a claim that someone had obtained historical app data.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+    },
+    {
+      "date": "2026-09-30",
+      "text": "Koufu retired the app and confirmed deletion of the backup.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "https://www.straitstimes.com/singapore/koufu-confirms-may-data-breach-exposing-customer-records-says-incident-fully-contained",
+      "text": "Koufu said the backup contained records only up to April 2022. It excluded data created after that month."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+  },
+  "citations": {
+    "notified": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
+    "disclosed": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "Former service provider (unnamed)",
+          "service": "Koufu Eat",
+          "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+        }
+      ],
+      "scope_note": {
+        "label": "Koufu confirmed the incident to Lianhe Zaobao without specifying the number of affected app users.",
+        "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850",
+    "information_source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850",
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
+    "possible": "Account misuse if credentials can be used"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Koufu confirmed the incident to Lianhe Zaobao without specifying the number of affected app users.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+    },
+    {
+      "edition": "2026-12-14.12",
+      "field": "updates",
+      "reason": "Koufu clarified the cutoff for records on the old server in a response reported on 15 December.",
+      "source": "https://www.straitstimes.com/singapore/koufu-confirms-may-data-breach-exposing-customer-records-says-incident-fully-contained"
+    }
+  ],
+  "geography": {
+    "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
+        "relation": "Context",
+        "note": "The Straits Times cites Lianhe Zaobao on Koufu. The 47,800 figure in the same article concerns Parking.sg sessions and cannot be used for Koufu."
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

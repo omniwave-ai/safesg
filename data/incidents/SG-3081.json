@@ -1,0 +1,138 @@
+{
+  "id": "SG-3081",
+  "uuid": "b48f9d9b-c070-5060-8430-30be27d31844",
+  "organisation": "K Box Entertainment Group",
+  "related": [
+    "Finantech Holdings"
+  ],
+  "sector": "Community",
+  "title": "Membership information disclosed without permission",
+  "summary": "The PDPC reported the disclosure of membership data. Penalties for this event totalled S$50,000 for K Box and S$10,000 for Finantech Holdings.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Addresses",
+    "Membership details",
+    "Contact details",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 317000,
+    "qualifier": "exact",
+    "unit": "members",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2016-04-21",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 60000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings",
+      "published": "2016-04-21"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/slack-security-measures-led-leak-k-box-customers-data-5777526",
+      "publisher": "CNA",
+      "published": "2016-10-24"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 317000,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers the membership system for K Box karaoke outlets in Singapore. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the membership system for K Box karaoke outlets in Singapore. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+    },
+    {
+      "edition": "2026-12-14.12",
+      "field": "geography",
+      "reason": "Secondary reporting confirms the unit. It repeats the regulatory count and does not independently establish where members lived.",
+      "source": "https://www.channelnewsasia.com/singapore/slack-security-measures-led-leak-k-box-customers-data-5777526"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings",
+    "basis": "The figure covers the membership system for K Box karaoke outlets in Singapore. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/slack-security-measures-led-leak-k-box-customers-data-5777526",
+        "relation": "Same figure",
+        "note": "The report also counts 317,000 members and attributes the number to the same regulatory findings. It gives no residency split."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

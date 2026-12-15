@@ -1,0 +1,157 @@
+{
+  "id": "SG-3368",
+  "uuid": "a5ceaa2f-285e-55f0-ae36-1047c230bc73",
+  "organisation": "OG",
+  "related": [
+    "OG department store"
+  ],
+  "sector": "Retail",
+  "title": "Customer database copied from retailer",
+  "summary": "One of three downloaded databases contained personal information. The other two held test data. Contact details and birth dates were among the affected fields.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Addresses",
+    "Dates of birth",
+    "Contact details",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 276677,
+    "qualifier": "about",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2022-01-07",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2023-08-16",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
+      "published": "2023-08-16"
+    },
+    {
+      "url": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361",
+      "published": "2022-01-07",
+      "publisher": "Lianhe Zaobao"
+    },
+    {
+      "url": "https://www.csa.gov.sg/news-events/speeches/speech-by-mos-tan-kiat-how-at-the-launch-of-csa-cyber-essentials-and-cyber-trust-marks-on-29-march-2022/",
+      "published": "2022-03-29",
+      "publisher": "CSA",
+      "role": "Authority statement",
+      "scope": "The Cyber Security Agency referred to the department store incident and cited contemporary reporting. This adds local context only."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
+    "disclosed": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 276677,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, addresses, dates of birth, contact details and email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
+      "reason": "Only one of the three copied databases held personal information. The other two held test data. The customer locations were not specified."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "related",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361",
+      "reason": "Added a name used in a source so people can find the same event by either name."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361",
+      "reason": "OG identified its membership service in a public letter reported by Lianhe Zaobao. The PDPC counted about 276,677 people in one live database. Two test databases held no customer data. Membership does not establish residence."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "disclosed",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361",
+      "reason": "Linked the earliest public account found to the existing incident. A later regulatory decision has its own date."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361",
+      "reason": "OG identified its membership service in a public letter reported by Lianhe Zaobao. The PDPC counted about 276,677 people in one live database. Two test databases held no customer data. Membership does not establish residence."
+    }
+  ],
+  "geography": {
+    "source": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361",
+    "basis": "OG identified its membership service in a public letter reported by Lianhe Zaobao. The PDPC counted about 276,677 people in one live database. Two test databases held no customer data. Membership does not establish residence.",
+    "comparisons": [
+      {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
+        "relation": "Context",
+        "note": "The PDPC subsequently counted about 276,677 individuals in the live database. The two test databases contained dummy data."
+      },
+      {
+        "source": "https://www.csa.gov.sg/news-events/speeches/speech-by-mos-tan-kiat-how-at-the-launch-of-csa-cyber-essentials-and-cyber-trust-marks-on-29-march-2022/",
+        "relation": "Context",
+        "note": "The Cyber Security Agency referred to the department store incident and cited contemporary reporting. This adds local context only."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Members of OG’s Singapore department store programme"
+  }
+}

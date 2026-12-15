@@ -1,0 +1,110 @@
+{
+  "id": "SG-3389",
+  "uuid": "a9cd9719-05c6-5023-b03b-6a7ae103f1d1",
+  "organisation": "Singapore Teachers’ Co-operative Society",
+  "related": [],
+  "sector": "Community",
+  "title": "Member data used to send phishing messages",
+  "summary": "At least 153 members were sent messages using personal information. The larger estimate covers members whose data may have been copied.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Dates of birth",
+    "Employment"
+  ],
+  "impact": {
+    "value": 3253,
+    "unit": "people",
+    "qualifier": "possibly about",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2025-07-03",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2024-11-11",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited",
+      "published": "2025-07-03"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Social",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "consequences": [
+        {
+          "label": "At least 153 members received messages that used personal information.",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+    },
+    "groups": [
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers the Singapore Teachers’ Co-operative. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the Singapore Teachers’ Co-operative. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited",
+    "basis": "The figure covers the Singapore Teachers’ Co-operative. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

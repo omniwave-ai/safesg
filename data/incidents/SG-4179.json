@@ -1,0 +1,146 @@
+{
+  "id": "SG-4179",
+  "uuid": "d8368c6f-d64c-5b86-aaee-2e8577e80470",
+  "organisation": "Carousell",
+  "related": [],
+  "sector": "Technology",
+  "title": "Marketplace account data offered for sale",
+  "summary": "Carousell initially disclosed about 1.95 million Singapore accounts. The PDPC later counted at least 2.6 million people for this incident. The figures use different units.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Contact details",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 2600000,
+    "unit": "people",
+    "qualifier": "at least",
+    "scope": "Multiple markets"
+  },
+  "disclosed": "2022-10-21",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-02-22",
+    "outcome": "Financial penalty",
+    "penalty_sgd": null,
+    "notified_pdpc": "2022-10-17",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+  },
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/carousell-date-breach-phone-email-7-days-later-5599866",
+      "published": "2022-10-21"
+    },
+    {
+      "publisher": "MS News",
+      "url": "https://mustsharenews.com/carousell-data-breach/",
+      "published": "2022-10-22"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+      "published": "2024-02-22"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/carousell-fined-data-breach-customers-sale-online-forum-4143911",
+      "published": "2024-02-23"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/carousell-date-breach-phone-email-7-days-later-5599866",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+  },
+  "figures": [
+    {
+      "label": "Singapore user accounts in the earlier company disclosure",
+      "value": 1950000,
+      "unit": "accounts",
+      "qualifier": "about",
+      "scope": "Singapore-specific",
+      "source": "https://www.channelnewsasia.com/singapore/carousell-date-breach-phone-email-7-days-later-5599866"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Offered for sale"
+    },
+    "scale": {
+      "band": "Mass",
+      "basis": "Reported population",
+      "people": 2600000,
+      "qualifier": "at least",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Offered for sale",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "severity": "Moderate",
+    "reason": "The reported fields include contact details and email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "summary",
+      "reason": "Carousell initially disclosed about 1.95 million Singapore accounts. The PDPC later counted at least 2.6 million people for this incident. The figures use different units.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 1,950,000 accounts.",
+      "source": "https://www.channelnewsasia.com/singapore/carousell-date-breach-phone-email-7-days-later-5599866"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The wider platform figure and the earlier Singapore account figure cannot be subtracted. One counts people and the other counts accounts. The five-market list concerns the other Carousell incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "basis": "The wider platform figure and the earlier Singapore account figure cannot be subtracted. One counts people and the other counts accounts. The five-market list concerns the other Carousell incident.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/carousell-date-breach-phone-email-7-days-later-5599866",
+        "note": "The earlier company disclosure reported about 1.95 million accounts in Singapore. It did not count distinct individuals.",
+        "relation": "Different measure"
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/carousell-fined-data-breach-customers-sale-online-forum-4143911",
+        "note": "CNA also reports the subsequent 2.6 million figure and separately describes the chat incident.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Multiple markets",
+    "population_scope": "Multiple markets"
+  }
+}

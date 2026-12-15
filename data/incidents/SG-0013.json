@@ -1,0 +1,111 @@
+{
+  "id": "SG-0013",
+  "uuid": "f9c3164b-9550-5e29-a42f-8b053f192316",
+  "organisation": "Agency for Integrated Care",
+  "related": [
+    "Advance Care Planning",
+    "AIC"
+  ],
+  "sector": "Healthcare",
+  "title": "AIC flags possible access to care planning staff details",
+  "summary": "The agency said staff names, NRIC numbers and contact information may have been accessed. It found no indication that patient data or medical records were affected.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Identity documents",
+    "Employment"
+  ],
+  "impact": {
+    "value": 4064,
+    "unit": "staff",
+    "qualifier": "up to",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2026-11-12",
+  "occurred": null,
+  "discovered": "2026-11-10",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671",
+      "published": "2026-11-12"
+    },
+    {
+      "publisher": "Ministry of Health",
+      "url": "https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+      "published": "2026-11-12",
+      "scope": "MOH identifies AIC’s Advance Care Planning system among the affected systems. It does not substantiate a separate individual count.",
+      "role": "Authority statement"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671"
+  },
+  "citations": {
+    "discovered": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671",
+    "disclosed": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671",
+    "impact": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671",
+    "information_source": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers staff of participating public healthcare and community care providers. It does not establish where each person lives.",
+      "source": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/aic-cybersecurity-cyber-attack-healthcare-6545671",
+    "basis": "The figure covers staff of participating public healthcare and community care providers. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+        "note": "The ministry discusses multiple healthcare organisations. Its sector-wide response cannot supply an agency count.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

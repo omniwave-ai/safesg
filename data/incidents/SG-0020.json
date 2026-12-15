@@ -1,0 +1,147 @@
+{
+  "id": "SG-0020",
+  "uuid": "80f9e823-2784-514d-a213-61e0c77153c1",
+  "organisation": "Singapore Airlines",
+  "related": [
+    "SIA",
+    "Amadeus"
+  ],
+  "sector": "Travel",
+  "title": "Amadeus incident affects about 46,000 Singapore Airlines bookings",
+  "summary": "Names, itineraries and booking references were accessed. For about 620 bookings, additional details such as travel documents and frequent flyer numbers may also have been accessed.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Orders and bookings",
+    "Travel",
+    "Identity documents",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 46000,
+    "unit": "bookings",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
+  "disclosed": "2026-11-03",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151",
+      "published": "2026-11-03"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/airline-booking-data-leak-hackers-phishing-fraud-6534076",
+      "published": "2026-11-11"
+    },
+    {
+      "publisher": "MS News",
+      "url": "https://mustsharenews.com/sia-data-breach/",
+      "published": "2026-11-30"
+    },
+    {
+      "publisher": "Singapore Airlines",
+      "url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/transcript_1HFY2627.pdf",
+      "published": "2026-11-12",
+      "scope": "On page 4 the airline discusses the Amadeus incident. The booking estimate appears in a question. Management distinguishes the provider’s environment from SIA’s own systems.",
+      "role": "Issuer filing"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151",
+    "impact": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "suppliers": [
+        {
+          "provider": "Amadeus",
+          "service": "Singapore Airlines",
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/transcript_1HFY2627.pdf"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Travel & location",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151",
+    "information_source": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The airline counts bookings handled through Amadeus. Neither the routes nor the airline’s home country establish passenger residency.",
+      "source": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 620 bookings.",
+      "source": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151",
+    "basis": "The airline counts bookings handled through Amadeus. Neither the routes nor the airline’s home country establish passenger residency.",
+    "comparisons": [
+      {
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/transcript_1HFY2627.pdf",
+        "note": "The airline attributes the incident to Amadeus. The booking count concerns the airline’s records within that incident.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  },
+  "figures": [
+    {
+      "value": 620,
+      "unit": "bookings",
+      "scope": "Unknown",
+      "label": "Bookings with possible exposure of additional details",
+      "qualifier": "about",
+      "source": "https://www.channelnewsasia.com/singapore/sia-singapore-airlines-amadeus-data-breach-booking-records-6517151"
+    }
+  ]
+}

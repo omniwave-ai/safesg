@@ -1,0 +1,152 @@
+{
+  "id": "SG-3252",
+  "uuid": "4102557e-4385-55a6-98b9-087ef249b39c",
+  "organisation": "Health Sciences Authority",
+  "related": [
+    "HSA",
+    "Secur Solutions Group"
+  ],
+  "sector": "Healthcare",
+  "title": "Blood donor database left publicly accessible on a vendor server",
+  "summary": "HSA counted 808,201 donors in the database exposed on a vendor’s server. The PDPC rounded the figure to about 800,000 and imposed the penalty on Secur Solutions Group. The separate Singapore Red Cross incident involved potential donors.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Health context",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 808201,
+    "unit": "blood donors",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2019-03-15",
+  "occurred": null,
+  "discovered": "2019-03-13",
+  "notified": null,
+  "regulatory": {
+    "published": "2020-11-24",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 120000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group"
+  },
+  "sources": [
+    {
+      "publisher": "Health Sciences Authority",
+      "url": "https://www.hsa.gov.sg/announcements/improper-handling-of-personal-information-of-blood-donors/",
+      "published": "2019-03-15"
+    },
+    {
+      "publisher": "MDDI",
+      "url": "https://www.mddi.gov.sg/newsroom/pqs-on-hsa-data-leak-and-public-sector-data-breaches/",
+      "published": "2019-04-01"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group",
+      "published": "2020-11-24"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group"
+  },
+  "citations": {
+    "discovered": "https://www.hsa.gov.sg/announcements/improper-handling-of-personal-information-of-blood-donors/",
+    "disclosed": "https://www.hsa.gov.sg/announcements/improper-handling-of-personal-information-of-blood-donors/",
+    "impact": "https://www.hsa.gov.sg/announcements/improper-handling-of-personal-information-of-blood-donors/"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "Secur Solutions Group",
+          "service": "Health Sciences Authority",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group"
+        }
+      ],
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "HSA counts 808,201 donors in the exposed database. The PDPC reports an estimate of 236,023 to 328,546 records taken. That range cannot establish the number of distinct donors whose data was copied.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group"
+      },
+      "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group"
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 808201,
+      "qualifier": "exact",
+      "source": "https://www.hsa.gov.sg/announcements/improper-handling-of-personal-information-of-blood-donors/"
+    },
+    "groups": [
+      "Identity documents",
+      "Health",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents and health context, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Disclosure of private health information"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "HSA counts 808,201 donors in the exposed database. The PDPC reports an estimate of 236,023 to 328,546 records taken. That range cannot establish the number of distinct donors whose data was copied.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-secur-solutions-group"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the national blood donor database. It does not establish where each person lives.",
+      "source": "https://www.hsa.gov.sg/announcements/improper-handling-of-personal-information-of-blood-donors/"
+    }
+  ],
+  "geography": {
+    "source": "https://www.hsa.gov.sg/announcements/improper-handling-of-personal-information-of-blood-donors/",
+    "basis": "The figure covers the national blood donor database. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.mddi.gov.sg/newsroom/pqs-on-hsa-data-leak-and-public-sector-data-breaches/",
+        "note": "The ministry refers to more than 800,000 donors. HSA gives the precise donor figure.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "id": "SG-0022",
+  "uuid": "66e8f54f-5e67-5b09-bd1a-500606cecb8a",
+  "organisation": "Alliance Medinet",
+  "related": [
+    "Alliance Healthcare Group"
+  ],
+  "sector": "Healthcare",
+  "title": "Alliance Medinet breach affects about 110,000 members",
+  "summary": "Affected fields could include ID numbers, policy and employment details. The company also identified possible exposure of bank information for seven members and a diagnosis for one.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Contact details",
+    "Employment",
+    "Health context",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 110000,
+    "unit": "members",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
+  "disclosed": "2026-10-24",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/personal-data-of-110000-members-of-healthcare-services-provider-alliance-medinet-compromised",
+      "published": "2026-10-24"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/alliance-medinet-alliance-healthcare-group-unauthorised-access-route-secured-data-breach-6496186",
+      "published": "2026-10-27"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076",
+      "published": "2026-10-24"
+    },
+    {
+      "publisher": "Alliance Healthcare Group",
+      "url": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072",
+      "published": "2026-10-24",
+      "scope": "The issuer identifies the membership database held by its subsidiary Alliance Medinet.",
+      "role": "Issuer filing"
+    },
+    {
+      "publisher": "Alliance Healthcare Group",
+      "url": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_Update_2026.10.26_Final%20SGX.ashx?App=Announcement&FileID=909237",
+      "published": "2026-10-26",
+      "scope": "The follow-up reports the investigation and interim containment. It does not establish the final affected population.",
+      "role": "Issuer filing"
+    },
+    {
+      "publisher": "Ministry of Health",
+      "url": "https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+      "published": "2026-11-12",
+      "scope": "MOH identifies Alliance Medinet among the recent healthcare incidents.",
+      "role": "Authority statement"
+    },
+    {
+      "url": "https://www.income.com.sg/about-us/corporate-information/advisory/alliance-medinet-cyber-incident",
+      "published": "2026-10-24",
+      "publisher": "Income Insurance",
+      "role": "Organisation notice",
+      "scope": "Income Insurance reported about 70 people on one corporate account. That is one customer group within the wider provider incident."
+    },
+    {
+      "url": "https://singlife.com/en/about-us/newsroom/2026/alliance-medinet-cyber-incident",
+      "published": "2026-10-24",
+      "publisher": "Singlife",
+      "role": "Organisation notice",
+      "scope": "Singlife identified 323 group health customers who may have been affected. This is a possible exposure for a specific insurance plan."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072"
+  },
+  "citations": {
+    "disclosed": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072",
+    "impact": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076"
+  },
+  "figures": [
+    {
+      "label": "Possible exposure of bank account details",
+      "value": 7,
+      "unit": "members",
+      "qualifier": "up to",
+      "scope": "Unknown",
+      "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076"
+    },
+    {
+      "label": "Possible exposure of diagnosis",
+      "value": 1,
+      "unit": "member",
+      "qualifier": "up to",
+      "scope": "Unknown",
+      "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076"
+    },
+    {
+      "label": "Income Insurance corporate account",
+      "value": 70,
+      "unit": "people",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "source": "https://www.income.com.sg/about-us/corporate-information/advisory/alliance-medinet-cyber-incident"
+    },
+    {
+      "label": "Singlife group health customers potentially affected",
+      "value": 323,
+      "unit": "customers",
+      "qualifier": "up to",
+      "scope": "Singapore service",
+      "source": "https://singlife.com/en/about-us/newsroom/2026/alliance-medinet-cyber-incident"
+    },
+    {
+      "label": "HSBC Life individual policyholders reported by CNA",
+      "value": 2614,
+      "unit": "policyholders",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076"
+    },
+    {
+      "label": "HSBC Life group policy members reported by CNA",
+      "value": 1381,
+      "unit": "members",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "information_source": "https://www.straitstimes.com/singapore/personal-data-of-110000-members-of-healthcare-services-provider-alliance-medinet-compromised"
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 110000,
+      "qualifier": "about",
+      "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Health",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072",
+    "information_source": "https://www.straitstimes.com/singapore/personal-data-of-110000-members-of-healthcare-services-provider-alliance-medinet-compromised",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "figures",
+      "source": "https://www.income.com.sg/about-us/corporate-information/advisory/alliance-medinet-cyber-incident",
+      "reason": "Kept affected groups, different measures and earlier estimates separate. 70 people, 323 customers, 2,614 policyholders, 1,381 members."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076",
+      "reason": "The provider counted around 110,000 members. Three Singapore insurers reported narrower groups. These figures cannot establish a Singapore total or be added to the provider estimate."
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076",
+    "basis": "The provider counted around 110,000 members. Three Singapore insurers reported narrower groups. These figures cannot establish a Singapore total or be added to the provider estimate.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072",
+        "note": "The provider also describes about 110,000 members. Smaller groups concern specific types of data.",
+        "relation": "Same figure"
+      },
+      {
+        "source": "https://www.income.com.sg/about-us/corporate-information/advisory/alliance-medinet-cyber-incident",
+        "relation": "Different measure",
+        "note": "Income Insurance reported about 70 people on one corporate account. That is one customer group within the wider provider incident."
+      },
+      {
+        "source": "https://singlife.com/en/about-us/newsroom/2026/alliance-medinet-cyber-incident",
+        "relation": "Different measure",
+        "note": "Singlife identified 323 group health customers who may have been affected. This is a possible exposure for a specific insurance plan."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Alliance Medinet members in the affected database"
+  }
+}

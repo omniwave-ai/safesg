@@ -1,0 +1,120 @@
+{
+  "id": "SG-2020",
+  "uuid": "73918c0e-ac88-5ff7-b826-a9d2ef561d36",
+  "organisation": "StarHub",
+  "related": [],
+  "sector": "Telecommunications",
+  "title": "StarHub identifies customer information posted online",
+  "summary": "A file found online contained identity numbers, mobile numbers and email addresses of 57,191 customers.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Identity documents",
+    "Contact details",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 57191,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2021-08-06",
+  "occurred": null,
+  "discovered": "2021-07-06",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/more-than-57000-starhub-customers-personal-data-leaked",
+      "published": "2021-08-06"
+    },
+    {
+      "publisher": "StarHub",
+      "url": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html",
+      "published": "2021-08-06",
+      "scope": "StarHub reports the 6 July discovery of an older file covering 57,191 customers who subscribed before 2007.",
+      "role": "Organisation notice"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html"
+  },
+  "citations": {
+    "discovered": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html",
+    "disclosed": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html",
+    "impact": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html"
+  },
+  "revisions": [
+    {
+      "field": "discovered",
+      "edition": "2026-12-14.4",
+      "reason": "Recorded 2021-07-06 as the detection date.",
+      "source": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers customers of StarHub’s local subscription service. It does not establish where each person lives.",
+      "source": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers customers of StarHub’s local subscription service. It does not establish where each person lives.",
+      "source": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed"
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 57191,
+      "qualifier": "exact",
+      "source": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
+    "source": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html",
+    "information_source": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "geography": {
+    "source": "https://corporate.starhub.com/about-us/newsroom/2021/august/starhub-mitigating-data-breach-incident-starts-reaching-out-to-affected-customers.html",
+    "basis": "The figure covers customers of StarHub’s local subscription service. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/more-than-57000-starhub-customers-personal-data-leaked",
+        "note": "The report gives the same customer figure for subscriptions before 2007.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

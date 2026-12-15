@@ -1,0 +1,103 @@
+{
+  "id": "SG-5147",
+  "uuid": "9009ec24-c16d-50d1-8bb3-70aa63394441",
+  "organisation": "Consumers’ Association of Singapore",
+  "related": [
+    "CASE"
+  ],
+  "sector": "Community",
+  "title": "Intruder accessed consumer association email accounts",
+  "summary": "Compromised accounts sent 5,205 phishing emails to 4,945 recipients. Up to 22,542 email addresses were exposed to collection.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 22542,
+    "qualifier": "up to",
+    "unit": "email addresses",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": "2022-10-08",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-08-28",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 20000,
+    "notified_pdpc": "2022-10-11",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
+      "published": "2024-08-28"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Hacking",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
+    "severity": "Moderate",
+    "reason": "The reported fields include email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers the Singapore consumer association’s email systems. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the Singapore consumer association’s email systems. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
+    "basis": "The figure covers the Singapore consumer association’s email systems. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

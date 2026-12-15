@@ -1,0 +1,155 @@
+{
+  "id": "SG-3180",
+  "uuid": "4a15ba6b-b00b-5102-91a9-1dbcaa3eb5f8",
+  "organisation": "Central Depository",
+  "related": [
+    "CDP"
+  ],
+  "sector": "Finance",
+  "title": "Correspondence addressed to the wrong recipients",
+  "summary": "Mail prepared for account holders was addressed incorrectly, disclosing personal information to others.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Financial data",
+    "Account information"
+  ],
+  "impact": {
+    "value": 211,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-08-03",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 32000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp",
+      "published": "2020-08-03"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
+      "published": "2020-08-06",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Paragraph 9 gives 211 holders whose mailers went to outdated addresses, after excluding 331 from the initial 542 at risk.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+      }
+    },
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 211,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp",
+    "severity": "High",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 9 gives 211 holders whose mailers went to outdated addresses, after excluding 331 from the initial 542 at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 9 gives 211 holders whose mailers went to outdated addresses, after excluding 331 from the initial 542 at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp",
+      "reason": "The PDPC counted Singapore depository account holders whose dividend cheques went to old addresses. The decision does not establish who read those letters."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp",
+      "reason": "The PDPC counted Singapore depository account holders whose dividend cheques went to old addresses. The decision does not establish who read those letters."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp",
+    "basis": "The PDPC counted Singapore depository account holders whose dividend cheques went to old addresses. The decision does not establish who read those letters.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
+        "relation": "Same figure",
+        "note": "The regulator and The Straits Times describe the 211 mailers sent to outdated addresses. This count was deduced from the mailers returned."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Depository account holders whose mail went to old addresses"
+  }
+}

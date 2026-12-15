@@ -1,0 +1,147 @@
+{
+  "id": "SG-5278",
+  "uuid": "af8808f2-9d25-5daf-8c4a-3a7d60ee9e41",
+  "organisation": "Toppan Forms",
+  "related": [
+    "AIG"
+  ],
+  "sector": "Professional services",
+  "title": "Policy renewal mailings contained incorrect reply envelopes",
+  "summary": "Toppan mailed 87 renewal letters for AIG with the wrong return envelopes. One customer used the incorrect envelope. A separate AIG event involved a fax number.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Addresses",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 87,
+    "qualifier": "exact",
+    "unit": "letters",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-01-03",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 5000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+      "published": "2019-01-03"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Internal",
+    "action": "Error",
+    "asset": "Paper",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "people": {
+        "value": 1,
+        "label": "Policyholder who used the incorrect reply envelope",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+        "scope": "Singapore service"
+      },
+      "scope_note": {
+        "label": "The PDPC distinguishes 87 letters with incorrect reply envelopes from the one policyholder who used such an envelope. That count alone does not prove that the unintended recipient read the details.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+      }
+    },
+    "scale": {
+      "band": "Individual",
+      "basis": "Policyholder who used the incorrect reply envelope",
+      "people": 1,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC distinguishes 87 letters with incorrect reply envelopes from the one policyholder who used such an envelope. That count alone does not prove that the unintended recipient read the details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+      "reason": "The policyholder who used the wrong return envelope. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+      "reason": "The letters were for AIG’s Singapore insurance service. Of 87 renewal letters sent with incorrect reply envelopes, only one policyholder was found to have used one."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "profile",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+      "reason": "The letters were for AIG’s Singapore insurance service. Of 87 renewal letters sent with incorrect reply envelopes, only one policyholder was found to have used one."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+      "reason": "The letters were for AIG’s Singapore insurance service. Of 87 renewal letters sent with incorrect reply envelopes, only one policyholder was found to have used one."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+    "basis": "The letters were for AIG’s Singapore insurance service. Of 87 renewal letters sent with incorrect reply envelopes, only one policyholder was found to have used one.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "The AIG policyholder who returned the incorrect envelope"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "SG-0029",
+  "uuid": "46202a0c-5dbd-516b-b993-12f3600ed71d",
+  "organisation": "PCF Sparkletots",
+  "related": [
+    "LittleLives"
+  ],
+  "sector": "Education",
+  "title": "PCF Sparkletots reports access to part of its pupil management system",
+  "summary": "PCF said at first that it could not confirm anyone viewed pupil data. It later excluded banking, photos and development records. Potentially involved fields included pupil IDs and parent contact details.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Education"
+  ],
+  "impact": null,
+  "disclosed": "2026-06-02",
+  "occurred": null,
+  "discovered": null,
+  "notified": "2026-06-01",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information",
+      "published": "2026-06-02"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/no-banking-details-leaked-in-pcf-sparkletots-pre-school-data-security-incident",
+      "published": "2026-06-07"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-06-07",
+      "text": "PCF reported that the incident involved a vendor account.",
+      "source": "https://www.straitstimes.com/singapore/no-banking-details-leaked-in-pcf-sparkletots-pre-school-data-security-incident"
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information"
+  },
+  "citations": {
+    "notified": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information",
+    "disclosed": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information",
+    "information_source": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/no-banking-details-leaked-in-pcf-sparkletots-pre-school-data-security-incident",
+        "note": "Later reporting addresses which fields were exposed. It does not resolve the number of pupils affected.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

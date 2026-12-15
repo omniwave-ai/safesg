@@ -1,0 +1,162 @@
+{
+  "id": "SG-5182",
+  "uuid": "c341e7de-c6eb-54bc-86fb-2d25bd460685",
+  "organisation": "Century Evergreen",
+  "related": [],
+  "sector": "Recruitment",
+  "title": "Job application records could be downloaded publicly",
+  "summary": "Files that jobseekers submitted to a manpower company were publicly available on its website.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Employment",
+    "Identity documents",
+    "Images and video"
+  ],
+  "impact": {
+    "value": 23940,
+    "qualifier": "exact",
+    "unit": "jobseekers",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2023-09-15",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 9000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen",
+      "published": "2023-09-15"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/manpower-services-firm-fined-9000-for-data-leak-affecting-23940-people",
+      "published": "2023-09-16",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The decision distinguishes 96,889 downloaded images from the 23,940 people whose identity documents were involved.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+      }
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 23940,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+    },
+    "groups": [
+      "Identity documents",
+      "Work & education",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The decision distinguishes 96,889 downloaded images from the 23,940 people whose identity documents were involved.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "The decision distinguishes 96,889 downloaded images from the 23,940 people whose identity documents were involved.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen",
+      "reason": "These were applicants for local jobs through a Singapore staffing service. The count covers people rather than images of identity documents."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen",
+      "reason": "These were applicants for local jobs through a Singapore staffing service. The count covers people rather than images of identity documents."
+    }
+  ],
+  "figures": [
+    {
+      "value": 96889,
+      "unit": "images",
+      "label": "Identity document images downloaded",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-century-evergreen",
+    "basis": "These were applicants for local jobs through a Singapore staffing service. The count covers people rather than images of identity documents.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/manpower-services-firm-fined-9000-for-data-leak-affecting-23940-people",
+        "relation": "Same figure",
+        "note": "The Straits Times describes jobseekers for local part-time work. Their identification documents produced many more images than people."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Job applicants for work in Singapore"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "SG-2011",
+  "uuid": "a91e1e14-2791-55d4-9bc4-15ebcd5c8009",
+  "organisation": "Singapore Red Cross",
+  "related": [],
+  "sector": "Community",
+  "title": "Website breach affected potential blood donors",
+  "summary": "People who expressed interest in donating blood had provided contact details and blood types through the website. The regulator put the number affected at around 4,297.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Health context"
+  ],
+  "impact": {
+    "value": 4297,
+    "qualifier": "about",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2019-05-16",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-09-10",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 5000,
+    "notified_pdpc": "2019-05-09",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross"
+  },
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/singapore-red-cross-website-hacked-details-of-4297-potential-blood-donors-compromised",
+      "published": "2019-05-16"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross",
+      "published": "2020-09-10"
+    },
+    {
+      "publisher": "MDDI",
+      "url": "https://www.mddi.gov.sg/newsroom/pq-on-singapore-red-cross-data-breach-incident/",
+      "published": "2019-07-08"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross"
+  },
+  "citations": {
+    "disclosed": "https://www.straitstimes.com/singapore/singapore-red-cross-website-hacked-details-of-4297-potential-blood-donors-compromised",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 4297,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross"
+    },
+    "groups": [
+      "Health",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross",
+    "severity": "High",
+    "reason": "The reported fields include health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers people registering interest in the Singapore Red Cross blood donation programme. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-singapore-red-cross",
+    "basis": "The figure covers people registering interest in the Singapore Red Cross blood donation programme. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/singapore-red-cross-website-hacked-details-of-4297-potential-blood-donors-compromised",
+        "note": "The report gives the same 4,297 people who registered interest in blood donation.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

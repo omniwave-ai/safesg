@@ -1,0 +1,108 @@
+{
+  "id": "SG-3275",
+  "uuid": "5f895e1a-01ef-5780-869c-7708e02a5b90",
+  "organisation": "National Kidney Foundation",
+  "related": [
+    "NKF"
+  ],
+  "sector": "Healthcare",
+  "title": "Unauthorised access to a National Kidney Foundation mailbox",
+  "summary": "The account contained information about patients, employees and other people. Investigators believed the intruder had downloaded its contents. The estimate covers the people mentioned in the mailbox.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Financial data",
+    "Bank details",
+    "Dates of birth",
+    "Employment"
+  ],
+  "impact": {
+    "value": 500,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": "2020-05-17",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2021-10-14",
+    "outcome": "Warning",
+    "penalty_sgd": null,
+    "notified_pdpc": "2020-05-22",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation",
+      "published": "2021-10-14"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Email",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Extent unconfirmed",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers the National Kidney Foundation’s Singapore service. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the National Kidney Foundation’s Singapore service. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation",
+    "basis": "The figure covers the National Kidney Foundation’s Singapore service. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

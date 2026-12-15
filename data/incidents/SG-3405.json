@@ -1,0 +1,160 @@
+{
+  "id": "SG-3405",
+  "uuid": "2753f492-a8ca-5cf8-94b2-427dfe99e15e",
+  "organisation": "Ticketmaster Singapore",
+  "related": [
+    "Yoasobi"
+  ],
+  "sector": "Technology",
+  "title": "Ticket buyers could see another user’s account",
+  "summary": "Customers trying to purchase event tickets could see details belonging to another person, including contact and order information.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Orders and bookings"
+  ],
+  "impact": {
+    "value": 400,
+    "qualifier": "about",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2023-12-01",
+  "occurred": "2023-12-01",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-05-23",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd",
+      "published": "2024-05-23"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/j-pop-duo-yoasobi-fans-phone-numbers-e-mail-addresses-leaked-online-during-ticketmaster-sale",
+      "published": "2023-12-01",
+      "publisher": "The Straits Times"
+    },
+    {
+      "url": "https://mothership.sg/2023/12/yoasobi-concert-tickets-recovered-balloting/",
+      "published": "2023-12-06",
+      "publisher": "Mothership"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd",
+    "disclosed": "https://www.straitstimes.com/singapore/j-pop-duo-yoasobi-fans-phone-numbers-e-mail-addresses-leaked-online-during-ticketmaster-sale",
+    "occurred": "https://mothership.sg/2023/12/yoasobi-concert-tickets-recovered-balloting/"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 400,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details, email addresses and orders and bookings. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd",
+      "reason": "Ticket buyers affected by the account mix-up. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "related",
+      "source": "https://www.straitstimes.com/singapore/j-pop-duo-yoasobi-fans-phone-numbers-e-mail-addresses-leaked-online-during-ticketmaster-sale",
+      "reason": "Added a name used in a source so people can find the same event by either name."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.straitstimes.com/singapore/j-pop-duo-yoasobi-fans-phone-numbers-e-mail-addresses-leaked-online-during-ticketmaster-sale",
+      "reason": "The reporting identifies the Singapore concert sale. The PDPC counted about 400 people whose details were shown to other users. The location of each buyer was not reported."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "disclosed",
+      "source": "https://www.straitstimes.com/singapore/j-pop-duo-yoasobi-fans-phone-numbers-e-mail-addresses-leaked-online-during-ticketmaster-sale",
+      "reason": "Linked the earliest public account found to the existing incident. A later regulatory decision has its own date."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "occurred",
+      "source": "https://mothership.sg/2023/12/yoasobi-concert-tickets-recovered-balloting/",
+      "reason": "Recorded the date of the incident from the cited account, separately from discovery and publication."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/singapore/j-pop-duo-yoasobi-fans-phone-numbers-e-mail-addresses-leaked-online-during-ticketmaster-sale",
+      "reason": "The reporting identifies the Singapore concert sale. The PDPC counted about 400 people whose details were shown to other users. The location of each buyer was not reported."
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/j-pop-duo-yoasobi-fans-phone-numbers-e-mail-addresses-leaked-online-during-ticketmaster-sale",
+    "basis": "The reporting identifies the Singapore concert sale. The PDPC counted about 400 people whose details were shown to other users. The location of each buyer was not reported.",
+    "comparisons": [
+      {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ticketmaster-singapore-pte-ltd",
+        "relation": "Context",
+        "note": "The regulator later reported about 400 people affected. Names, phone numbers, email addresses and order information were visible. Ticket barcodes were excluded."
+      },
+      {
+        "source": "https://mothership.sg/2023/12/yoasobi-concert-tickets-recovered-balloting/",
+        "relation": "Context",
+        "note": "Mothership received accounts from ticket buyers and a response from Ticketmaster. The incident concerned the Singapore Yoasobi sale, separate from subsequent resale disputes."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Buyers in the Singapore Yoasobi concert sale"
+  }
+}

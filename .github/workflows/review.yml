@@ -1,0 +1,37 @@
+name: Review SafeSG contributions
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install build and offline test dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python -m pip install -r collectors/requirements.txt
+      - name: Validate records and compare stable IDs with the base
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node scripts/review.mjs "$BASE_COMMIT"
+          npm test
+          python -B -m unittest discover -s test -p '*_test.py'
+      - name: Build and exercise the offline site
+        run: |
+          npm run build
+          node_modules/.bin/playwright install --with-deps chromium
+          BROWSER_CHANNEL=chromium npm run check

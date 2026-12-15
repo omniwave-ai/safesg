@@ -1,0 +1,107 @@
+{
+  "id": "SG-0005",
+  "uuid": "5411e126-330f-5465-9ded-306524a11281",
+  "organisation": "James Cook University Singapore",
+  "related": [
+    "JCU Singapore",
+    "James Cook University"
+  ],
+  "sector": "Education",
+  "title": "James Cook University confirms access to current and former students’ data",
+  "summary": "JCU said its Singapore systems were among those affected. The information could include passport or identity numbers, addresses and other contact details. The university sent individual notices on 10 December.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Addresses",
+    "Identity documents"
+  ],
+  "impact": null,
+  "disclosed": "2026-12-10",
+  "occurred": null,
+  "discovered": "2026-11-24",
+  "notified": "2026-12-10",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/personal-data-exposed-in-cyberattack-on-james-cook-universitys-singapore-australia-systems",
+      "published": "2026-12-10"
+    },
+    {
+      "publisher": "JCU Singapore",
+      "url": "https://www.jcu.edu.sg/personal-data-breach-notice",
+      "published": "2026-12-11",
+      "scope": "Confirms access to Singapore systems and distinguishes unauthorised access from an unproven bulk download.",
+      "role": "Organisation notice"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.jcu.edu.sg/personal-data-breach-notice"
+  },
+  "citations": {
+    "discovered": "https://www.jcu.edu.sg/personal-data-breach-notice",
+    "notified": "https://www.jcu.edu.sg/personal-data-breach-notice",
+    "disclosed": "https://www.straitstimes.com/singapore/personal-data-exposed-in-cyberattack-on-james-cook-universitys-singapore-australia-systems"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.jcu.edu.sg/personal-data-breach-notice",
+    "information_source": "https://www.jcu.edu.sg/personal-data-breach-notice",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.jcu.edu.sg/personal-data-breach-notice"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The university confirmed access to its Singapore systems. The reporting also mentions Australia. There is no verified local count.",
+      "source": "https://www.jcu.edu.sg/personal-data-breach-notice"
+    }
+  ],
+  "geography": {
+    "source": "https://www.jcu.edu.sg/personal-data-breach-notice",
+    "basis": "The university confirmed access to its Singapore systems. The reporting also mentions Australia. There is no verified local count.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/personal-data-exposed-in-cyberattack-on-james-cook-universitys-singapore-australia-systems",
+        "note": "The report covers both Australia and Singapore. The local notice concerns the Singapore systems.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

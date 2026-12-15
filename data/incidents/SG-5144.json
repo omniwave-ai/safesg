@@ -1,0 +1,137 @@
+{
+  "id": "SG-5144",
+  "uuid": "0bac355a-a81a-5ef9-920e-87249a5366d5",
+  "organisation": "Webcada",
+  "related": [],
+  "sector": "Technology",
+  "title": "Ransomware affected customer data on hosted servers",
+  "summary": "Ransomware made records of 522,722 people inaccessible. Webcada restored the records from backups. Investigators found no evidence that data had been taken.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Contact details",
+    "Dates of birth",
+    "Addresses",
+    "Orders and bookings"
+  ],
+  "impact": {
+    "value": 522722,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": "2020-08-29",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2021-06-10",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 25000,
+    "notified_pdpc": "2020-09-04",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada",
+      "published": "2021-06-10"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/tech-news/firms-fined-75k-for-personal-data-lapses-affecting-630000-people",
+      "published": "2021-06-15",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "consequences": [
+        {
+          "label": "Webcada restored access from backups. Investigators found no evidence of data theft.",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 522722,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada",
+      "reason": "The count covers people in files affected by ransomware. Webcada restored the files. Investigators found no evidence of copying or a breakdown by location."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "summary",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada",
+      "reason": "Ransomware made records of 522,722 people inaccessible. Webcada restored the records from backups. Investigators found no evidence that data had been taken."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/tech/tech-news/firms-fined-75k-for-personal-data-lapses-affecting-630000-people",
+      "reason": "Customers of online shops built by Webcada were affected. The PDPC counted 522,722 people whose records became inaccessible. It found no evidence that those records were taken."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada",
+    "basis": "Customers of online shops built by Webcada were affected. The PDPC counted 522,722 people whose records became inaccessible. It found no evidence that those records were taken.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/tech-news/firms-fined-75k-for-personal-data-lapses-affecting-630000-people",
+        "relation": "Same figure",
+        "note": "The Straits Times rounded the PDPC count to 520,000 customers of online shops. Both sources describe restored order records and no evidence of theft."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "People with order histories on Webcada’s servers"
+  }
+}

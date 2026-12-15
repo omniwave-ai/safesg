@@ -1,0 +1,139 @@
+{
+  "id": "SG-5272",
+  "uuid": "c4e0ba38-d26d-5045-a3f2-33cb51056710",
+  "organisation": "Terra Systems",
+  "related": [],
+  "sector": "Technology",
+  "title": "Stay-home notice records were accessed and changed",
+  "summary": "Investigators confirmed changes to four records. The person could have accessed information on 125 people assigned to the former team. The PDPC set the penalty at S$12,000 on reconsideration.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Location data",
+    "Identity documents"
+  ],
+  "impact": {
+    "value": 4,
+    "qualifier": "exact",
+    "unit": "records",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-07-14",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 12000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+      "published": "2022-07-14"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Integrity",
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "people": {
+        "value": 4,
+        "label": "People whose stay-home notice data was accessed and altered",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+        "scope": "Singapore service"
+      },
+      "scope_note": {
+        "label": "The decision identifies four people whose records were accessed and modified. The 125 people assigned to the former team describe the wider potential scope.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+      }
+    },
+    "scale": {
+      "band": "Small",
+      "basis": "People whose stay-home notice data was accessed and altered",
+      "people": 4,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    "groups": [
+      "Identity documents",
+      "Travel & location"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The decision identifies four people whose records were accessed and modified. The 125 people assigned to the former team describe the wider potential scope.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+      "reason": "The confirmed group covers four altered records in Singapore’s Stay-Home Notice programme. A larger group of 125 people was potentially at risk."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "profile",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+      "reason": "Updated the population scope or estimate qualifier while preserving the reported number and harm assessment."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+      "reason": "The confirmed group covers four altered records in Singapore’s Stay-Home Notice programme. A larger group of 125 people was potentially at risk."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+    "basis": "The confirmed group covers four altered records in Singapore’s Stay-Home Notice programme. A larger group of 125 people was potentially at risk.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "People whose Singapore Stay-Home Notice records were changed"
+  }
+}

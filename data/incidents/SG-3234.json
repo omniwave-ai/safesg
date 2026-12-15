@@ -1,0 +1,151 @@
+{
+  "id": "SG-3234",
+  "uuid": "bbae4f14-7a3f-5d09-8fc0-0eee1472c33b",
+  "organisation": "North London Collegiate School Singapore",
+  "related": [],
+  "sector": "Education",
+  "title": "Student application documents exposed on school website",
+  "summary": "Files submitted by parents of prospective students included identity documents and photographs. Counts for individual document types may overlap.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Identity documents",
+    "Images and video"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-02-18",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 10000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school",
+      "published": "2022-02-18"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Personal activity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 1,742 people, 1,714 people, 720 people, 709 people, 676 people, 670 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figures identify applicants to the Singapore school by document type. The same applicant can appear in several groups.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    }
+  ],
+  "figures": [
+    {
+      "value": 1742,
+      "unit": "people",
+      "scope": "Singapore service",
+      "label": "Passports",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "value": 1714,
+      "unit": "people",
+      "scope": "Singapore service",
+      "label": "Identity cards",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "value": 720,
+      "unit": "people",
+      "scope": "Singapore service",
+      "label": "Applicant photographs",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "value": 709,
+      "unit": "people",
+      "scope": "Singapore service",
+      "label": "Birth certificates",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "value": 676,
+      "unit": "people",
+      "scope": "Singapore service",
+      "label": "Academic reports",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "value": 670,
+      "unit": "people",
+      "scope": "Singapore service",
+      "label": "Immunisation records",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school",
+    "basis": "The figures identify applicants to the Singapore school by document type. The same applicant can appear in several groups.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

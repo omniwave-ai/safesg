@@ -1,0 +1,107 @@
+{
+  "id": "SG-2021",
+  "uuid": "43cb0c79-fbd4-536f-9a40-ab020fb339e4",
+  "organisation": "Eye & Retina Surgeons",
+  "related": [],
+  "sector": "Healthcare",
+  "title": "Ransomware attack affected a clinic’s patient information",
+  "summary": "The affected systems at the Camden clinic held personal details and clinical information for nearly 73,500 patients. The count describes affected data and does not establish copying.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Addresses",
+    "Identity documents",
+    "Contact details",
+    "Health context"
+  ],
+  "impact": {
+    "value": 73500,
+    "qualifier": "about",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2021-08-25",
+  "occurred": "2021-08-06",
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/tech-news/nearly-73500-patients-data-affected-in-ransomware-attack-on-eye-clinic-in-spore",
+      "published": "2021-08-25"
+    },
+    {
+      "publisher": "Ministry of Health",
+      "url": "https://www.moh.gov.sg/newsroom/statement-on-cybersecurity-incident-at-eye-retina-surgeons/",
+      "published": "2021-08-25"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.moh.gov.sg/newsroom/statement-on-cybersecurity-incident-at-eye-retina-surgeons/"
+  },
+  "citations": {
+    "occurred": "https://www.moh.gov.sg/newsroom/statement-on-cybersecurity-incident-at-eye-retina-surgeons/",
+    "disclosed": "https://www.straitstimes.com/tech/tech-news/nearly-73500-patients-data-affected-in-ransomware-attack-on-eye-clinic-in-spore",
+    "impact": "https://www.straitstimes.com/tech/tech-news/nearly-73500-patients-data-affected-in-ransomware-attack-on-eye-clinic-in-spore"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Extent unconfirmed",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.straitstimes.com/tech/tech-news/nearly-73500-patients-data-affected-in-ransomware-attack-on-eye-clinic-in-spore"
+    },
+    "groups": [
+      "Identity documents",
+      "Health",
+      "Contact & identity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.moh.gov.sg/newsroom/statement-on-cybersecurity-incident-at-eye-retina-surgeons/",
+    "information_source": "https://www.moh.gov.sg/newsroom/statement-on-cybersecurity-incident-at-eye-retina-surgeons/",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.moh.gov.sg/newsroom/statement-on-cybersecurity-incident-at-eye-retina-surgeons/"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers patients of the Camden clinic. It does not establish where each person lives.",
+      "source": "https://www.straitstimes.com/tech/tech-news/nearly-73500-patients-data-affected-in-ransomware-attack-on-eye-clinic-in-spore"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/tech/tech-news/nearly-73500-patients-data-affected-in-ransomware-attack-on-eye-clinic-in-spore",
+    "basis": "The figure covers patients of the Camden clinic. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.moh.gov.sg/newsroom/statement-on-cybersecurity-incident-at-eye-retina-surgeons/",
+        "note": "The ministry reports more than 73,000 patients. The press estimate of nearly 73,500 is consistent with that lower bound.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

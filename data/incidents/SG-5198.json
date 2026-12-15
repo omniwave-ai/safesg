@@ -1,0 +1,274 @@
+{
+  "id": "SG-5198",
+  "uuid": "eb05ed31-aee5-5f2d-89d3-d5b17e36e870",
+  "organisation": "E-Commerce Enablers",
+  "related": [
+    "ShopBack"
+  ],
+  "sector": "Retail",
+  "title": "Customer database of a cashback service offered for sale",
+  "summary": "The breach exposed email addresses for about 1.46 million ShopBack users. Smaller, potentially overlapping groups also had identity and bank details exposed.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Addresses",
+    "Contact details",
+    "Identity documents",
+    "Bank details",
+    "Dates of birth"
+  ],
+  "impact": {
+    "value": 1457637,
+    "qualifier": "exact",
+    "unit": "email addresses",
+    "scope": "Unknown"
+  },
+  "disclosed": "2020-09-26",
+  "occurred": "2020-09-09",
+  "discovered": "2020-09-17",
+  "notified": "2020-09-25",
+  "regulatory": {
+    "published": "2023-08-16",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 74400,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+      "published": "2023-08-16"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/shopback-fined-s74400-over-leak-more-14-million-customers-personal-data-5614006",
+      "published": "2023-08-17"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/singapores-data-privacy-watchdog-investigating-customer-data-breach-at-shopback",
+      "published": "2020-09-26",
+      "publisher": "The Straits Times"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/shopback-fined-74400-over-data-leak-that-affected-more-than-14-million-users",
+      "published": "2023-08-17",
+      "publisher": "The Straits Times"
+    },
+    {
+      "url": "https://support.shopback.my/hc/ms-my/articles/360055930233-Pertanyaan-Lazim-Pemberitahuan-Pelanggan",
+      "published": "2023-12-20",
+      "publisher": "ShopBack Malaysia",
+      "role": "Organisation notice",
+      "scope": "The Malaysian notice dates discovery to 17 September 2020. The company was still establishing which data had been compromised when it notified customers.",
+      "date_basis": "Page updated"
+    },
+    {
+      "url": "https://support.shopback.co.id/hc/id/articles/360057283814-Pemberitahuan-Pelanggan",
+      "published": "2023-06-27",
+      "publisher": "ShopBack Indonesia",
+      "role": "Organisation notice",
+      "scope": "The Indonesian notice records customer data appearing online in November 2020 and a password reset in December. Neither notice apportions the PDPC total by market.",
+      "date_basis": "Page updated"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2020-12-07",
+      "source": "https://support.shopback.co.id/hc/id/articles/360057283814-Pemberitahuan-Pelanggan",
+      "text": "ShopBack’s Indonesian notice confirmed it had signed users out and required a password change after customer information surfaced online in November."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+    "disclosed": "https://www.straitstimes.com/singapore/singapores-data-privacy-watchdog-investigating-customer-data-breach-at-shopback",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Offered for sale",
+      "people": {
+        "value": 1457637,
+        "label": "Individuals whose email addresses were affected",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+        "scope": "Unknown"
+      },
+      "scope_note": {
+        "label": "Paragraph 9 gives affected individuals by field. The email group is the largest. People whose identity or bank details were exposed may also be in that group.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+      }
+    },
+    "scale": {
+      "band": "Mass",
+      "basis": "Individuals whose email addresses were affected",
+      "people": 1457637,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Offered for sale",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents and bank details, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 9 gives affected individuals by field. The email group is the largest. People whose identity or bank details were exposed may also be in that group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 9 gives affected individuals by field. The email group is the largest. People whose identity or bank details were exposed may also be in that group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The decision breaks down affected users by field. A national identity number is not proof of where a user lived.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "related",
+      "source": "https://www.channelnewsasia.com/singapore/shopback-fined-s74400-over-leak-more-14-million-customers-personal-data-5614006",
+      "reason": "Added the brand used in the company’s public reporting for search and source matching."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "summary",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+      "reason": "The breach exposed email addresses for about 1.46 million ShopBack users. Smaller, potentially overlapping groups also had identity and bank details exposed."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.straitstimes.com/singapore/singapores-data-privacy-watchdog-investigating-customer-data-breach-at-shopback",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+      "reason": "The count covers ShopBack users whose email addresses were exposed. Even the group with NRIC details cannot establish how many lived in Singapore."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "occurred",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+      "reason": "Recorded the date of the incident from the cited account, separately from discovery and publication."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "discovered",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+      "reason": "Recorded the date the issue came to the organisation’s attention."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "notified",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+      "reason": "Used the date of notification to customers recorded in the PDPC decision."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "updates",
+      "source": "https://support.shopback.co.id/hc/id/articles/360057283814-Pemberitahuan-Pelanggan",
+      "reason": "ShopBack’s Indonesian notice confirmed it had signed users out and required a password change after customer information surfaced online in November."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+      "reason": "ShopBack notified customers in several markets, including Malaysia and Indonesia. The PDPC counted users whose email addresses were exposed. The notices give no country split for the 1,457,637 users."
+    }
+  ],
+  "figures": [
+    {
+      "value": 9961,
+      "unit": "people",
+      "label": "Individuals with affected NRIC numbers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+    },
+    {
+      "value": 299381,
+      "unit": "people",
+      "label": "Individuals with affected bank account numbers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
+    "basis": "ShopBack notified customers in several markets, including Malaysia and Indonesia. The PDPC counted users whose email addresses were exposed. The notices give no country split for the 1,457,637 users.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/shopback-fined-s74400-over-leak-more-14-million-customers-personal-data-5614006",
+        "note": "CNA rounds the regulator’s field-by-field numbers. The same user can have several data fields affected.",
+        "relation": "Context"
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/singapores-data-privacy-watchdog-investigating-customer-data-breach-at-shopback",
+        "relation": "Context",
+        "note": "The Straits Times saw the email ShopBack sent to customers on 25 September 2020. The later PDPC decision provides the count for each data field."
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/shopback-fined-74400-over-data-leak-that-affected-more-than-14-million-users",
+        "relation": "Same figure",
+        "note": "The report rounds the PDPC’s email count to 1.4 million users. The smaller bank and identity groups may overlap."
+      },
+      {
+        "source": "https://support.shopback.my/hc/ms-my/articles/360055930233-Pertanyaan-Lazim-Pemberitahuan-Pelanggan",
+        "relation": "Context",
+        "note": "The Malaysian notice dates discovery to 17 September 2020. The company was still establishing which data had been compromised when it notified customers."
+      },
+      {
+        "source": "https://support.shopback.co.id/hc/id/articles/360057283814-Pemberitahuan-Pelanggan",
+        "relation": "Context",
+        "note": "The Indonesian notice records customer data appearing online in November 2020 and a password reset in December. Neither notice apportions the PDPC total by market."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "ShopBack users whose email addresses were exposed"
+  }
+}

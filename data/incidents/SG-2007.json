@@ -1,0 +1,108 @@
+{
+  "id": "SG-2007",
+  "uuid": "f357b14b-5360-54af-bb6a-1a0b6d85ac25",
+  "organisation": "HardwareZone",
+  "related": [
+    "SPH Magazines"
+  ],
+  "sector": "Media",
+  "title": "A compromised forum account exposed member profiles",
+  "summary": "SPH Magazines said someone used a moderator account to view roughly 685,000 profiles from September 2017 onwards.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Account information"
+  ],
+  "impact": {
+    "value": 685000,
+    "qualifier": "about",
+    "unit": "profiles",
+    "scope": "Unknown"
+  },
+  "disclosed": "2018-02-20",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-02-11",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 26000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sph-magazines"
+  },
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/685000-users-affected-after-hardwarezone-hit-security-breach-5739056",
+      "published": "2018-02-20"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sph-magazines",
+      "published": "2020-02-11"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sph-magazines"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/685000-users-affected-after-hardwarezone-hit-security-breach-5739056",
+    "impact": "https://www.channelnewsasia.com/singapore/685000-users-affected-after-hardwarezone-hit-security-breach-5739056"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.channelnewsasia.com/singapore/685000-users-affected-after-hardwarezone-hit-security-breach-5739056"
+    },
+    "groups": [
+      "Account access"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sph-magazines",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sph-magazines",
+    "severity": "Moderate",
+    "reason": "The reported fields include account information. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sph-magazines"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.channelnewsasia.com/singapore/685000-users-affected-after-hardwarezone-hit-security-breach-5739056"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/685000-users-affected-after-hardwarezone-hit-security-breach-5739056",
+    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "comparisons": [
+      {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sph-magazines",
+        "note": "The decision distinguishes 685,393 stored profiles from attempted profile views. Neither establishes unique people.",
+        "relation": "Different measure"
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

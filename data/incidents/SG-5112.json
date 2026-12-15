@@ -1,0 +1,128 @@
+{
+  "id": "SG-5112",
+  "uuid": "37aa627b-a26d-55c5-8e69-7d73e727cb42",
+  "organisation": "Orchard Turn Developments",
+  "related": [
+    "ION+ Rewards"
+  ],
+  "sector": "Retail",
+  "title": "Unauthorised emails reached ION+ Rewards subscribers",
+  "summary": "An intruder accessed a server holding member information and sent promotional messages to 24,913 subscribers. The figure counts recipients.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Email addresses",
+    "Membership details"
+  ],
+  "impact": {
+    "value": 24913,
+    "qualifier": "exact",
+    "unit": "subscribers",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2017-07-06",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 15000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments",
+      "published": "2017-07-06"
+    },
+    {
+      "url": "https://news.bloomberglaw.com/privacy-and-data-security/singapore-privacy-office-issues-lax-password-management-fine",
+      "published": "2017-07-06",
+      "publisher": "Bloomberg Law"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Hacking",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 24913,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments",
+    "severity": "Moderate",
+    "reason": "The reported fields include email addresses and membership details. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments",
+      "reason": "ION Orchard loyalty programme subscribers. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments",
+      "reason": "ION Orchard loyalty programme subscribers. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://news.bloomberglaw.com/privacy-and-data-security/singapore-privacy-office-issues-lax-password-management-fine",
+      "reason": "Bloomberg Law reports the same 24,913 subscribers to ION Orchard’s loyalty programme."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments",
+    "basis": "ION Orchard loyalty programme subscribers. The service is based in Singapore. Residence was not reported.",
+    "comparisons": [
+      {
+        "source": "https://news.bloomberglaw.com/privacy-and-data-security/singapore-privacy-office-issues-lax-password-management-fine",
+        "relation": "Same figure",
+        "note": "Bloomberg Law reports the same 24,913 subscribers to ION Orchard’s loyalty programme."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "ION Orchard loyalty programme subscribers"
+  }
+}

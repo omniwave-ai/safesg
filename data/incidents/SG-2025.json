@@ -1,0 +1,145 @@
+{
+  "id": "SG-2025",
+  "uuid": "340c0fd7-b148-5568-9c66-6e2dfc1bacbd",
+  "organisation": "Shangri-La Hotel",
+  "related": [
+    "Shangri-La Group"
+  ],
+  "sector": "Travel",
+  "title": "Hotel guest information accessed in a regional breach",
+  "summary": "The Singapore hotel was among the affected properties. The PDPC described access to the property management system and likely copying of guest information. The published figure should not be read as a count of residents.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 1076899,
+    "qualifier": "about",
+    "unit": "guests",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2022-10-01",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-09-25",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2022-07-16",
+    "publication_url": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/shangri-la-hotels-asia-data-breach-hackers-guests-information-2979256",
+      "published": "2022-10-01"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd",
+      "published": "2024-09-25"
+    },
+    {
+      "publisher": "MDDI",
+      "url": "https://www.mddi.gov.sg/newsroom/recent-data-breach-at-eight-shangrila-hotels-in-asia/",
+      "published": "2022-11-07"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/data-breach-at-shangri-la-hotels-occurred-during-asias-top-security-summit-guests-data-potentially-leaked",
+      "published": "2022-10-01",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/shangri-la-hotels-asia-data-breach-hackers-guests-information-2979256",
+    "impact": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Mass",
+      "basis": "Reported population",
+      "people": 1076899,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd",
+    "information_source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details, email addresses and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The PDPC describes guests in a property management system. Reporting covers eight Asian hotels, but the decision does not attribute this precise figure to all eight or give guest locations.",
+      "source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The PDPC describes guests in a property management system. Reporting covers eight Asian hotels, but the decision does not attribute this precise figure to all eight or give guest locations.",
+      "source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd",
+      "reason": "The PDPC ties the guest count to Shangri-La Hotel Limited’s property system. The wider incident involved eight Asian hotels. The count does not identify where guests lived."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd",
+      "reason": "The PDPC ties the guest count to Shangri-La Hotel Limited’s property system. The wider incident involved eight Asian hotels. The count does not identify where guests lived."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/undertakings/undertaking-by-shangrila-hotel-ltd",
+    "basis": "The PDPC ties the guest count to Shangri-La Hotel Limited’s property system. The wider incident involved eight Asian hotels. The count does not identify where guests lived.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/shangri-la-hotels-asia-data-breach-hackers-guests-information-2979256",
+        "note": "Reporting locates eight affected hotels in Asia. It does not assign this precise guest figure to those eight hotels.",
+        "relation": "Context"
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/data-breach-at-shangri-la-hotels-occurred-during-asias-top-security-summit-guests-data-potentially-leaked",
+        "relation": "Context",
+        "note": "The hotel group named eight hotels in five Asian cities. That wider incident gives no basis for assigning the PDPC figure to all eight hotels or to Singapore residents."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Guests in the Singapore subsidiary’s property system"
+  }
+}

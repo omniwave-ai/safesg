@@ -1,0 +1,118 @@
+{
+  "id": "SG-5297",
+  "uuid": "fb8de3e8-7574-5096-bcb2-82df725acb8b",
+  "organisation": "Top Mobile Gallery (BR)",
+  "related": [],
+  "sector": "Telecommunications",
+  "title": "Customer identities used for additional prepaid registrations",
+  "summary": "Investigators found extra registrations against the identities of workers who had purchased prepaid cards from the business.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Employment"
+  ],
+  "impact": {
+    "value": 33,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-07-04",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 7000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
+      "published": "2024-07-04"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Integrity"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 33,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Alteration",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
+    "severity": "Unassessed",
+    "reason": "The record describes changes to data. Disclosure is unresolved.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
+      "reason": "Customers whose identities were reused for prepaid registrations. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
+      "reason": "The PDPC traced the 44 M1 prepaid registrations to a retailer at a Singapore dormitory. They involved 33 people. The shop location does not establish where those people lived."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
+      "reason": "The PDPC traced the 44 M1 prepaid registrations to a retailer at a Singapore dormitory. They involved 33 people. The shop location does not establish where those people lived."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
+    "basis": "The PDPC traced the 44 M1 prepaid registrations to a retailer at a Singapore dormitory. They involved 33 people. The shop location does not establish where those people lived.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Customers whose identities were reused for prepaid SIM registrations"
+  }
+}

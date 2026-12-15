@@ -1,0 +1,160 @@
+{
+  "id": "SG-0017",
+  "uuid": "7978e619-589b-50e7-b4e9-12a46944256d",
+  "organisation": "Fullerton Health",
+  "related": [
+    "Migrant Worker Primary Care Plan"
+  ],
+  "sector": "Healthcare",
+  "title": "Migrant worker care portal breach affects about 140,000 records",
+  "summary": "The incident involved the Primary Care Plan portal. Names, FINs, birth dates and phone numbers were among the affected fields. The provider excluded health and financial details.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 140000,
+    "unit": "records",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2026-11-09",
+  "occurred": null,
+  "discovered": "2026-10-31",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Fullerton Health",
+      "url": "https://www.fullertonhealth.com/sg/data-security-incident-affecting-the-migrant-workers-primary-care-plan-pcp-portal/",
+      "published": "2026-11-09"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586",
+      "published": "2026-11-14"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/fullerton-health-data-breach-migrant-workers-6565521",
+      "published": "2026-11-22"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/records-of-140000-migrant-workers-hit-by-fullerton-health-portal-breach-new-server-planned",
+      "published": "2026-11-14"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/fullerton-health-migrant-worker-care-plan-cybersecurity-incident-6541451",
+      "published": "2026-11-11"
+    },
+    {
+      "publisher": "Ministry of Health",
+      "url": "https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+      "published": "2026-11-12"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-11-14",
+      "text": "Fullerton told CNA that about 43,000 records related to expired or otherwise invalid work passes.",
+      "source": "https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586"
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.fullertonhealth.com/sg/data-security-incident-affecting-the-migrant-workers-primary-care-plan-pcp-portal/"
+  },
+  "citations": {
+    "discovered": "https://www.fullertonhealth.com/sg/data-security-incident-affecting-the-migrant-workers-primary-care-plan-pcp-portal/",
+    "disclosed": "https://www.fullertonhealth.com/sg/data-security-incident-affecting-the-migrant-workers-primary-care-plan-pcp-portal/",
+    "impact": "https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Of about 140,000 affected records, roughly 43,000 related to work passes that were no longer valid. Neither figure establishes how many distinct workers were affected.",
+        "source": "https://www.channelnewsasia.com/singapore/fullerton-health-data-breach-migrant-workers-6565521"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.fullertonhealth.com/sg/data-security-incident-affecting-the-migrant-workers-primary-care-plan-pcp-portal/",
+    "information_source": "https://www.fullertonhealth.com/sg/data-security-incident-affecting-the-migrant-workers-primary-care-plan-pcp-portal/",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.fullertonhealth.com/sg/data-security-incident-affecting-the-migrant-workers-primary-care-plan-pcp-portal/"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Of about 140,000 affected records, roughly 43,000 related to work passes that were no longer valid. Neither figure establishes how many distinct workers were affected.",
+      "source": "https://www.channelnewsasia.com/singapore/fullerton-health-data-breach-migrant-workers-6565521"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "Of about 140,000 affected records, roughly 43,000 related to work passes that were no longer valid. Neither figure establishes how many distinct workers were affected.",
+      "source": "https://www.channelnewsasia.com/singapore/fullerton-health-data-breach-migrant-workers-6565521"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers work pass records in Singapore’s Primary Care Plan portal. It does not establish where each person lives.",
+      "source": "https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586"
+    }
+  ],
+  "figures": [
+    {
+      "value": 43000,
+      "unit": "records",
+      "label": "Records for work passes no longer valid",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "source": "https://www.channelnewsasia.com/singapore/fullerton-health-data-breach-migrant-workers-6565521"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586",
+    "basis": "The figure covers work pass records in Singapore’s Primary Care Plan portal. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/records-of-140000-migrant-workers-hit-by-fullerton-health-portal-breach-new-server-planned",
+        "note": "Reporting also cites 140,000 records for the work pass service. Some passes had expired.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

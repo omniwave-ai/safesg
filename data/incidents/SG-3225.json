@@ -1,0 +1,203 @@
+{
+  "id": "SG-3225",
+  "uuid": "c508257f-2949-59ce-a78f-f524211878bc",
+  "organisation": "Love, Bonito",
+  "related": [
+    "Lovebonito Singapore"
+  ],
+  "sector": "Retail",
+  "title": "Online store breach exposed customer order information in 2019",
+  "summary": "The regulator found that 4,817 customers had order data alone taken, 188 had card data alone taken and 556 had both types taken.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Orders and bookings",
+    "Financial data",
+    "Names",
+    "Addresses",
+    "Contact details",
+    "Email addresses",
+    "Dates of birth"
+  ],
+  "impact": {
+    "value": 5561,
+    "unit": "customers",
+    "qualifier": "exact",
+    "scope": "Multiple markets"
+  },
+  "disclosed": "2019-12-14",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-05-19",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 24000,
+    "notified_pdpc": "2019-12-12",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+  },
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/love-bonito-apologises-customers-after-personal-data-breach-5691666",
+      "published": "2019-12-14"
+    },
+    {
+      "publisher": "MS News",
+      "url": "https://mustsharenews.com/love-bonito-data-breach-fine/",
+      "published": "2022-05-24"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito",
+      "published": "2022-05-19"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/love-bonito-apologises-customers-after-personal-data-breach-5691666",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The three data categories in paragraph 9 are mutually exclusive. The Singapore figure cuts across them. Paragraphs 38–39 record the company’s submission and the PDPC’s decision to retain the full count.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+      }
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 5561,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC counted 5,561 customers in the 2019 incident. The three groups below are mutually exclusive. This total has no bearing on the separate July 2026 incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC counted 5,561 customers in the 2019 incident. The three groups below are mutually exclusive. This total has no bearing on the separate July 2026 incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC counted 5,561 customers in the 2019 incident. The three groups below are mutually exclusive. This total has no bearing on the separate July 2026 incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "Love, Bonito reported 4,474 people in Singapore within 5,561 customers overall. The PDPC retained the wider count. The other markets are unspecified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Love, Bonito reported 4,474 people in Singapore within 5,561 customers overall. The PDPC retained the wider count. The other markets are unspecified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 4,474 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "Love, Bonito reported 4,474 people in Singapore within 5,561 customers overall. The PDPC retained the wider count. The other markets are unspecified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    }
+  ],
+  "figures": [
+    {
+      "value": 4817,
+      "unit": "customers",
+      "label": "Order data only",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "value": 188,
+      "unit": "customers",
+      "label": "Card data only",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "value": 556,
+      "unit": "customers",
+      "label": "Both order and card data",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    },
+    {
+      "value": 4474,
+      "unit": "people",
+      "scope": "Singapore-specific",
+      "label": "In Singapore, according to Love, Bonito (paragraph 38)",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-lovebonito",
+    "basis": "Love, Bonito reported 4,474 people in Singapore within 5,561 customers overall. The PDPC retained the wider count. The other markets are unspecified.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/love-bonito-apologises-customers-after-personal-data-breach-5691666",
+        "note": "The initial public report dates the incident. The Singapore subset comes from the later regulatory proceedings.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Multiple markets",
+    "population_scope": "Multiple markets"
+  }
+}

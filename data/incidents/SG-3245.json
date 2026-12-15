@@ -1,0 +1,165 @@
+{
+  "id": "SG-3245",
+  "uuid": "7421248b-beb5-51bc-b694-867e179f48db",
+  "organisation": "RedMart",
+  "related": [
+    "Lazada"
+  ],
+  "sector": "Retail",
+  "title": "Former grocery platform database copied",
+  "summary": "Early reporting counted about 1.1 million accounts. The regulator later identified approximately 898,791 individuals in the affected database. This concerned a system predating integration with Lazada.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 898791,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2020-10-30",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-12-19",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 72000,
+    "notified_pdpc": "2020-10-29",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart"
+  },
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/lazada-redmart-data-breach-personal-information-millions-account-1305061",
+      "published": "2020-10-30"
+    },
+    {
+      "publisher": "MS News",
+      "url": "https://mustsharenews.com/redmart-data-breach/",
+      "published": "2020-10-30"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart",
+      "published": "2022-12-19"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/incoming-lazada-app-redmart-shoppers-group-targets-expand-presence-in-singapore-and-region-5714971",
+      "published": "2019-01-31",
+      "publisher": "CNA"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/redmart-fined-72000-after-address-partial-credit-card-info-of-nearly-900000-people-leaked",
+      "published": "2022-12-21",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/lazada-redmart-data-breach-personal-information-millions-account-1305061",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 898791,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart",
+    "severity": "Moderate",
+    "reason": "The reported fields include names and email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 1,100,000 accounts.",
+      "source": "https://www.channelnewsasia.com/singapore/lazada-redmart-data-breach-personal-information-millions-account-1305061"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The earlier account estimate and the regulator’s later people count have different units. Neither establishes how many people lived in Singapore.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart",
+      "reason": "The earlier total referred to accounts in RedMart’s Singapore grocery service. The PDPC later counted individuals. The account total and the people estimate cannot be added."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart",
+      "reason": "The earlier total referred to accounts in RedMart’s Singapore grocery service. The PDPC later counted individuals. The account total and the people estimate cannot be added."
+    }
+  ],
+  "figures": [
+    {
+      "value": 1100000,
+      "unit": "accounts",
+      "scope": "Unknown",
+      "label": "Earlier report of accounts offered for sale",
+      "qualifier": "about",
+      "source": "https://www.channelnewsasia.com/singapore/lazada-redmart-data-breach-personal-information-millions-account-1305061"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart",
+    "basis": "The earlier total referred to accounts in RedMart’s Singapore grocery service. The PDPC later counted individuals. The account total and the people estimate cannot be added.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/lazada-redmart-data-breach-personal-information-millions-account-1305061",
+        "note": "CNA reported about 1.1 million accounts. The PDPC counted 898,791 affected individuals.",
+        "relation": "Different measure"
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/incoming-lazada-app-redmart-shoppers-group-targets-expand-presence-in-singapore-and-region-5714971",
+        "relation": "Context",
+        "note": "In January 2019, Lazada described the grocery service in Singapore and plans to expand to another city. The exposed database predated the March 2019 migration."
+      },
+      {
+        "source": "https://www.straitstimes.com/tech/redmart-fined-72000-after-address-partial-credit-card-info-of-nearly-900000-people-leaked",
+        "relation": "Same figure",
+        "note": "The Straits Times rounds the regulator’s later count to nearly 900,000 people. The earlier 1.1 million figure counts accounts."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "RedMart customers and sellers before the move to Lazada"
+  }
+}

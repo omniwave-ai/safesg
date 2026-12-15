@@ -1,0 +1,122 @@
+{
+  "id": "SG-5216",
+  "uuid": "405c77aa-7286-58a9-8f47-b1a0e934b4fe",
+  "organisation": "Horizon Fast Ferry",
+  "related": [],
+  "sector": "Travel",
+  "title": "Passenger information taken from a ferry booking service",
+  "summary": "The PDPC found unauthorised access to and extraction of data on passengers who booked tickets online.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Orders and bookings",
+    "Travel"
+  ],
+  "impact": {
+    "value": 108488,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-05-23",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 28000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05",
+      "published": "2024-05-23"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/poor-password-causes-software-firm-to-be-fined-74000-for-data-breach-affecting-half-a-million-users",
+      "published": "2024-05-24",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Hacking",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 108488,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
+    },
+    "groups": [
+      "Travel & location",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05",
+    "severity": "Moderate",
+    "reason": "The reported fields include orders and bookings and travel. They may identify someone or reveal personal activity.",
+    "possible": "Inference of movements or routines"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05",
+      "reason": "These passengers booked through a Singapore operator serving Singapore and Batam. The route tells us where the service operates, not where passengers live."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05",
+      "reason": "These passengers booked through a Singapore operator serving Singapore and Batam. The route tells us where the service operates, not where passengers live."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05",
+    "basis": "These passengers booked through a Singapore operator serving Singapore and Batam. The route tells us where the service operates, not where passengers live.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/poor-password-causes-software-firm-to-be-fined-74000-for-data-breach-affecting-half-a-million-users",
+        "relation": "Same figure",
+        "note": "The Straits Times rounded the same booking group to nearly 108,500 people. The route is international, but the passenger country breakdown is unknown."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Passengers who booked Singapore–Batam ferry tickets online"
+  }
+}

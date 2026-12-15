@@ -1,0 +1,181 @@
+{
+  "id": "SG-1295",
+  "uuid": "21173ad0-c8cc-5ba5-a02b-206e8df9789e",
+  "organisation": "Kingsmen Creatives",
+  "related": [],
+  "sector": "Professional services",
+  "title": "Ransomware encrypts files containing employee information",
+  "summary": "The encrypted records related to 342 current and 103 former employees. The affected fields included NRIC numbers and contact details.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Employment",
+    "Names",
+    "Contact details",
+    "Identity documents",
+    "Dates of birth"
+  ],
+  "impact": {
+    "value": 445,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": "2025-05-02",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2026-05-07",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2025-04-29",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd",
+      "published": "2026-05-07"
+    },
+    {
+      "url": "https://links.sgx.com/FileOpen/KingsmenCybersecurityIncident.ashx?App=Announcement&FileID=844285",
+      "published": "2025-05-02",
+      "publisher": "Kingsmen Creatives",
+      "role": "Issuer filing",
+      "scope": "The announcement disclosed the ransomware incident. The PDPC later identified the affected groups as current and former employees."
+    },
+    {
+      "url": "https://links.sgx.com/FileOpen/KingsmenCybersecurityIncidentUpdate.ashx?App=Announcement&FileID=900838",
+      "published": "2026-08-13",
+      "publisher": "Kingsmen Creatives",
+      "role": "Issuer filing",
+      "scope": "Kingsmen said the regulator had completed its review of the undertaking and closed the matter. This did not change the affected employee count."
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-08-13",
+      "source": "https://links.sgx.com/FileOpen/KingsmenCybersecurityIncidentUpdate.ashx?App=Announcement&FileID=900838",
+      "text": "Kingsmen reported that the PDPC had completed its review of compliance with the undertaking and closed the matter."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd",
+    "disclosed": "https://links.sgx.com/FileOpen/KingsmenCybersecurityIncident.ashx?App=Announcement&FileID=844285"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 445,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd",
+      "reason": "Employees in the affected company files. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "disclosed",
+      "source": "https://links.sgx.com/FileOpen/KingsmenCybersecurityIncident.ashx?App=Announcement&FileID=844285",
+      "reason": "Linked the earliest public account found to the existing incident. A later regulatory decision has its own date."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "updates",
+      "source": "https://links.sgx.com/FileOpen/KingsmenCybersecurityIncidentUpdate.ashx?App=Announcement&FileID=900838",
+      "reason": "Kingsmen reported that the PDPC had completed its review of compliance with the undertaking and closed the matter."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd",
+      "reason": "The PDPC identified 342 current employees and 103 former employees. The filings describe the group incident without allocating these people by work location."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd",
+      "reason": "Separated components or earlier measures from the full population. 342 current employees, 103 former employees."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd",
+    "basis": "The PDPC identified 342 current employees and 103 former employees. The filings describe the group incident without allocating these people by work location.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/FileOpen/KingsmenCybersecurityIncident.ashx?App=Announcement&FileID=844285",
+        "relation": "Context",
+        "note": "The announcement disclosed the ransomware incident. The PDPC later identified the affected groups as current and former employees."
+      },
+      {
+        "source": "https://links.sgx.com/FileOpen/KingsmenCybersecurityIncidentUpdate.ashx?App=Announcement&FileID=900838",
+        "relation": "Context",
+        "note": "Kingsmen said the regulator had completed its review of the undertaking and closed the matter. This did not change the affected employee count."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Employees in the affected company files"
+  },
+  "figures": [
+    {
+      "label": "Current employees within the 445 people in the encrypted files",
+      "value": 342,
+      "unit": "current employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd"
+    },
+    {
+      "label": "Former employees within the 445 people in the encrypted files",
+      "value": 103,
+      "unit": "former employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd"
+    }
+  ]
+}

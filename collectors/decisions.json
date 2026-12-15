@@ -1,0 +1,92 @@
+{
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-iclick-media": {
+    "result": "context",
+    "reason": "The ruling concerns the vendor’s policies. The customer exposure is assessed under EU Holidays.",
+    "digest": "41bb094617c4e73656a309aa375862e03825a4fb1f4e57b74fd4a93035fed63f"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2020-10": {
+    "result": "context",
+    "reason": "Malware sent phishing emails. The decision says no other customer information was disclosed in those emails.",
+    "digest": "34e7d1037d2168b211d9bbe89d5dfe4f64bd354408528ed21493367441e72e86"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd": {
+    "result": "hold",
+    "reason": "The hosting incident disrupted customers. The undertaking describes likely client data on affected servers and excludes the provider’s staff records. Confirm which personal records lost availability.",
+    "digest": "6ebc277f7854993c10703cf8a566d515fad24556a92633a5c298c4fd38333f71"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited": {
+    "result": "hold",
+    "reason": "The charity reported a website compromise and 550 volunteers at risk. Investigators found no evidence of data loss or third-party access to those records.",
+    "digest": "6ad19385ef12c0eb5985db6ff6d7c01fb842f1a42d16b1c7c67a7e1ab08e996b"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-accountability-obligation-by-acl-construction": {
+    "result": "context",
+    "reason": "The PDPC found only business contact information affected and no personal data involved in the construction incident.",
+    "digest": "5078f1835f4884d98da2f896f14da7153d8a1021203d3eccda2d39c3e34e7d17"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-actxa": {
+    "result": "context",
+    "reason": "The case concerns purposes and consent for collecting health measurements. No distinct exposure to an unintended party established.",
+    "digest": "1ecf54cf51a49ca80b522cdcb14175a0c67e09ad37bf5409112672ee506b632b"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-notification-and-consent-obligations-by-aventis": {
+    "result": "context",
+    "reason": "Continued marketing after consent withdrawal. No separate disclosure established.",
+    "digest": "3b73d66fd41ee0f1cb4459fb84666b36e4cc86771419d5521d7252ad57913495"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-obligation-by-4-hair-salons": {
+    "result": "hold",
+    "reason": "The alleged customer list misuse was settled separately. The decision addressed the salons’ internal policies only.",
+    "digest": "d1d16c29eda634694a7bcb3243c3ced96e3a19c87b178ba2fee51a65c0b355ee"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-mcst-4599": {
+    "result": "context",
+    "reason": "An access request and routine CCTV overwrite concerned handling and retention. No distinct exposure established.",
+    "digest": "bb42f91cd4ed6867bd57e80b416d34c85f196cdcf461025f6b3d87626592b7ec"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-obligation-by-saturday-club": {
+    "result": "hold",
+    "reason": "A suspected incident prompted the investigation. The decision establishes a policy gap without confirming an exposure.",
+    "digest": "d57d66cdbc079df6d8b0ff6816aaf413aae52689cf7da67546650133e412e707"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-notification-and-purpose-limitation-obligations-by-redmart": {
+    "result": "context",
+    "reason": "The case concerns collecting supplier identification documents and the reason for doing so.",
+    "digest": "0f9773245c372f811a147e5fb7d8725784e1a375c5f410368ef693f490354431"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-agcdesign": {
+    "result": "context",
+    "reason": "Unsolicited marketing mailers and data governance. No independently established data exposure.",
+    "digest": "c1bfce086e04388d266595e3a3ca15a948b3dd1a2a441683072c56d51797ab23"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-obligation-by-xbot": {
+    "result": "context",
+    "reason": "Public property data. The PDPC found no consent violation and addressed policy requirements.",
+    "digest": "1cf082248ba9d3427045c1e172730c089f939480b8697c814b08a6fb1488eb23"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hsbc-bank-singapore-limited": {
+    "result": "context",
+    "reason": "A test marketing message reached unintended subscribers. No disclosure between customers established.",
+    "digest": "133cf9ea14f447e93ce4032437431d7f89af5ec9c468a7ecbc2432c60336944d"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jade-e-services-singapore-pte-ltd": {
+    "result": "context",
+    "reason": "Marketing to withdrawn addresses and retention. No disclosure between recipients established.",
+    "digest": "2aaa784955fa80a3025e8effb2ca91f8c2adb07668171740465c50ef1b7ba1b0"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jwen-marketing-pte-ltd": {
+    "result": "context",
+    "reason": "Job referrals and policy obligations. The undertaking did not establish unauthorised disclosure.",
+    "digest": "43bf59772371842b3001cc9f2e137fe1836b4d321078383f3da2318480a7e213"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nya-tuition-pte-ltd": {
+    "result": "context",
+    "reason": "Marketing messages after withdrawal of consent and sender identification.",
+    "digest": "94047a05e59c485a05bf5dbf6a4f705775f811408f598cf310c96592aa8d151b"
+  },
+  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-management-corporation-strata-title-plan-no-3615": {
+    "result": "context",
+    "reason": "CCTV access request. The footage did not identify the complainant.",
+    "digest": "ddca7f494e147ee3e7d2f58e1dffea049549f86f3ebdacbce478604606094a5b"
+  }
+}

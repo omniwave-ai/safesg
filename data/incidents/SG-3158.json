@@ -1,0 +1,139 @@
+{
+  "id": "SG-3158",
+  "uuid": "e636dba7-9c50-5e85-829f-7f8e267b6af1",
+  "organisation": "Larsen & Toubro Infotech",
+  "related": [
+    "LTI"
+  ],
+  "sector": "Technology",
+  "title": "Past applicants’ information used in sample forms",
+  "summary": "Recruitment staff used completed forms from 13 past applicants as examples for 74 others. An internal review traced the practice back to 2016.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Identity documents",
+    "Dates of birth",
+    "Addresses",
+    "Contact details",
+    "Health context",
+    "Employment",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 13,
+    "unit": "applicants",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": "2020-11-25",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2021-06-10",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 7000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
+      "published": "2021-06-10"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/tech-news/firms-fined-75k-for-personal-data-lapses-affecting-630000-people",
+      "published": "2021-06-15",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 13,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Health",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, financial data and health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
+      "reason": "Former applicants in the Singapore branch’s sample forms. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
+      "reason": "Former applicants in the Singapore branch’s sample forms. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/tech/tech-news/firms-fined-75k-for-personal-data-lapses-affecting-630000-people",
+      "reason": "The report also identifies 13 past applicants whose forms went to 74 applicants. It does not establish the size of the separate reminder mailing."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
+    "basis": "Former applicants in the Singapore branch’s sample forms. The service is based in Singapore. Residence was not reported.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/tech-news/firms-fined-75k-for-personal-data-lapses-affecting-630000-people",
+        "relation": "Same figure",
+        "note": "The report also identifies 13 past applicants whose forms went to 74 applicants. It does not establish the size of the separate reminder mailing."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Former applicants in the Singapore branch’s sample forms"
+  }
+}

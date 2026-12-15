@@ -1,0 +1,192 @@
+{
+  "id": "SG-3261",
+  "uuid": "206c119d-068e-5545-95f2-d9e855cd98a4",
+  "organisation": "Singtel",
+  "related": [
+    "My Singtel"
+  ],
+  "sector": "Telecommunications",
+  "title": "Mobile app exposed customer information",
+  "summary": "The My Singtel app put information for 750 subscribers at risk. Other subscribers actually accessed the information of 39 of them.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Contact details",
+    "Account information"
+  ],
+  "impact": {
+    "value": 39,
+    "unit": "subscribers",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": "2018-02-20",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-02-11",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 9000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
+      "published": "2020-02-11"
+    },
+    {
+      "url": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
+      "published": "2020-02-12",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The regulator distinguished 39 subscribers whose data others accessed from the wider group of 750 at risk.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+      }
+    },
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 39,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
+    "severity": "Moderate",
+    "reason": "The reported fields include contact details and account information. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-14.8",
+      "reason": "The regulator distinguished 39 subscribers whose data others accessed from the wider group of 750 at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "The regulator distinguished 39 subscribers whose data others accessed from the wider group of 750 at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The regulator distinguished 39 subscribers whose data others accessed from the wider group of 750 at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "The regulator distinguished 39 subscribers whose data others accessed from the wider group of 750 at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
+      "reason": "Subscribers affected by the mobile app incident. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
+      "reason": "The 39 subscribers were part of a wider group of 750 at risk during a My Singtel billing change. This identifies the affected service. It does not establish subscriber residence."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "occurred",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
+      "reason": "Recorded the date of the incident from the cited account, separately from discovery and publication."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
+      "reason": "Separated components or earlier measures from the full population. 750 subscribers."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
+      "reason": "The 39 subscribers were part of a wider group of 750 at risk during a My Singtel billing change. This identifies the affected service. It does not establish subscriber residence."
+    }
+  ],
+  "figures": [
+    {
+      "value": 750,
+      "unit": "subscribers",
+      "label": "Subscribers at risk of access by others",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
+    "basis": "The 39 subscribers were part of a wider group of 750 at risk during a My Singtel billing change. This identifies the affected service. It does not establish subscriber residence.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
+        "relation": "Same figure",
+        "note": "Reporting on the billing change distinguishes 750 subscribers at risk from 39 whose details other users actually saw."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Subscribers using Singtel’s Singapore mobile billing service"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "SG-0018",
+  "uuid": "8e6a96b0-419d-53e2-8851-cd0fe2ee7603",
+  "organisation": "M1",
+  "related": [],
+  "sector": "Telecommunications",
+  "title": "M1 confirms breach involving subscriber identity and address details",
+  "summary": "The telco described exposure of NRIC or FIN numbers and customer contact details. It said account access, card information and banking details were unaffected.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Contact details",
+    "Addresses"
+  ],
+  "impact": null,
+  "disclosed": "2026-11-06",
+  "occurred": null,
+  "discovered": "2026-10-30",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/doctor-anywhere-data-breach-6530871",
+      "published": "2026-11-06"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/m1-hit-by-data-breach",
+      "published": "2026-11-06"
+    },
+    {
+      "publisher": "MS News",
+      "url": "https://mustsharenews.com/m1-data-breach/",
+      "published": "2026-11-07"
+    },
+    {
+      "publisher": "M1",
+      "url": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach",
+      "published": "2026-11-06",
+      "scope": "The operator gives 30 October as the date of identification and describes which subscriber details were exposed.",
+      "role": "Organisation notice"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach"
+  },
+  "citations": {
+    "discovered": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach",
+    "disclosed": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach"
+  },
+  "revisions": [
+    {
+      "field": "occurred",
+      "edition": "2026-12-14.4",
+      "reason": "The source establishes when the incident was detected. The start date is unknown.",
+      "source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach"
+    },
+    {
+      "field": "discovered",
+      "edition": "2026-12-14.4",
+      "reason": "Recorded 2026-10-30 as the detection date.",
+      "source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "M1 describes affected customers and the information involved without giving a population figure.",
+      "source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "M1 confirmed an incident and began notifying customers. The announcement gives no affected customer count.",
+      "source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "M1 describes affected customers and the information involved without giving a population figure.",
+        "source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach",
+    "information_source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "geography": {
+    "source": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach",
+    "basis": "M1 confirmed an incident and began notifying customers. The announcement gives no affected customer count.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/m1-hit-by-data-breach",
+        "note": "The report records that the number of affected customers was not supplied.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "SG-2015",
+  "uuid": "19edab69-32fe-5010-9058-b09049bb100b",
+  "organisation": "Razer",
+  "related": [],
+  "sector": "Technology",
+  "title": "Customer order information left accessible online",
+  "summary": "A High Court judgment documents the public exposure of customer records and dates the first public article to 10 September 2020. Media estimates covered the entire dataset. The Singapore share is unknown.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Names",
+    "Contact details",
+    "Orders and bookings",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 100000,
+    "qualifier": "possibly about",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": "2020-09-10",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/data-leak-gaming-firm-razer-may-have-exposed-100000-gamers-personal-information-5667146",
+      "published": "2020-09-15"
+    },
+    {
+      "publisher": "High Court of Singapore",
+      "url": "https://www.elitigation.sg/gd/s/2022_SGHC_310",
+      "published": "2022-12-09",
+      "scope": "Paragraphs 27 and 28 date public reporting to 10 September 2020. The judgment documents the exposure. The reported count remains an estimate.",
+      "role": "Official finding"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.elitigation.sg/gd/s/2022_SGHC_310"
+  },
+  "citations": {
+    "disclosed": "https://www.elitigation.sg/gd/s/2022_SGHC_310",
+    "impact": "https://www.channelnewsasia.com/singapore/data-leak-gaming-firm-razer-may-have-exposed-100000-gamers-personal-information-5667146"
+  },
+  "revisions": [
+    {
+      "field": "disclosed",
+      "edition": "2026-12-14.4",
+      "reason": "An earlier public report moved the date from 2020-09-15 to 2020-09-10.",
+      "source": "https://www.elitigation.sg/gd/s/2022_SGHC_310"
+    },
+    {
+      "field": "status",
+      "edition": "2026-12-14.4",
+      "reason": "Changed from Reported to Confirmed following the High Court finding.",
+      "source": "https://www.elitigation.sg/gd/s/2022_SGHC_310"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.elitigation.sg/gd/s/2022_SGHC_310"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The published estimate concerns gaming customers. No breakdown by customer location was established.",
+      "source": "https://www.channelnewsasia.com/singapore/data-leak-gaming-firm-razer-may-have-exposed-100000-gamers-personal-information-5667146"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.channelnewsasia.com/singapore/data-leak-gaming-firm-razer-may-have-exposed-100000-gamers-personal-information-5667146"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.elitigation.sg/gd/s/2022_SGHC_310",
+    "information_source": "https://www.elitigation.sg/gd/s/2022_SGHC_310",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details, orders and bookings and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/data-leak-gaming-firm-razer-may-have-exposed-100000-gamers-personal-information-5667146",
+    "basis": "The published estimate concerns gaming customers. No breakdown by customer location was established.",
+    "comparisons": [
+      {
+        "source": "https://www.elitigation.sg/gd/s/2022_SGHC_310",
+        "relation": "Different measure",
+        "note": "The High Court discussed 246 customer queries in paragraphs 131–132 when assessing losses. Queries do not measure the number of people exposed. The reported 100,000 remains an estimate."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

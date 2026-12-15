@@ -1,0 +1,117 @@
+{
+  "id": "SG-0008",
+  "uuid": "c9e2ad77-7f18-57d7-b512-be2152b0bc06",
+  "organisation": "Zero1",
+  "related": [],
+  "sector": "Telecommunications",
+  "title": "Zero1 tells subscribers that identity and contact details were exposed",
+  "summary": "The telco listed NRIC numbers, addresses and birth dates among the affected information. It said card and banking details were outside the breach.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Addresses",
+    "Dates of birth"
+  ],
+  "impact": null,
+  "disclosed": "2026-12-03T23:40:00+08:00",
+  "occurred": null,
+  "discovered": "2026-11-25",
+  "notified": "2026-12-03",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected",
+      "published": "2026-12-03"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/zero1-cybersecurity-incident-customer-data-affected-6604231",
+      "published": "2026-12-04"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/zero1-restores-website-app-after-more-than-a-week-of-disruption-reports-data-incident",
+      "published": "2026-12-04"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected"
+  },
+  "citations": {
+    "discovered": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected",
+    "notified": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected",
+    "disclosed": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The report describes affected customers without a Zero1 headcount. Figures for other providers in the same coverage concern separate incidents.",
+        "source": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected",
+    "information_source": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The report describes affected customers without a Zero1 headcount. Figures for other providers in the same coverage concern separate incidents.",
+      "source": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The reports give no Zero1 headcount. Nearby numbers concern other companies.",
+      "source": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected",
+    "basis": "The reports give no Zero1 headcount. Nearby numbers concern other companies.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/zero1-cybersecurity-incident-customer-data-affected-6604231",
+        "note": "CNA explicitly reports that the operator gave no affected customer count.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

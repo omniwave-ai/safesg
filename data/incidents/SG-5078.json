@@ -1,0 +1,101 @@
+{
+  "id": "SG-5078",
+  "uuid": "86b456ac-870d-5454-be3c-1744feadf9ea",
+  "organisation": "Fu Kwee Kitchen Catering Services",
+  "related": [
+    "Pixart"
+  ],
+  "sector": "Food services",
+  "title": "Catering order previews exposed other customers’ details",
+  "summary": "Customers could see orders placed by other people. The PDPC imposed S$3,000 on Fu Kwee and S$1,000 on Pixart, its website provider.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Orders and bookings",
+    "Names",
+    "Addresses",
+    "Contact details"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2016-09-21",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 4000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-data-protection-and-other-obligations-by-fu-kwee-kitchen-catering-services-and-pixart"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-data-protection-and-other-obligations-by-fu-kwee-kitchen-catering-services-and-pixart",
+      "published": "2016-09-21"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-data-protection-and-other-obligations-by-fu-kwee-kitchen-catering-services-and-pixart"
+  },
+  "citations": {},
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "Pixart",
+          "service": "Fu Kwee Kitchen Catering Services",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-data-protection-and-other-obligations-by-fu-kwee-kitchen-catering-services-and-pixart"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-data-protection-and-other-obligations-by-fu-kwee-kitchen-catering-services-and-pixart",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-data-protection-and-other-obligations-by-fu-kwee-kitchen-catering-services-and-pixart",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-data-protection-and-other-obligations-by-fu-kwee-kitchen-catering-services-and-pixart"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-data-protection-and-other-obligations-by-fu-kwee-kitchen-catering-services-and-pixart"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-data-protection-and-other-obligations-by-fu-kwee-kitchen-catering-services-and-pixart",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

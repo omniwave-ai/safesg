@@ -1,0 +1,108 @@
+{
+  "id": "SG-2012",
+  "uuid": "9dc9f2e7-f7bf-597e-b39c-7edd867cdb48",
+  "organisation": "Sephora",
+  "related": [],
+  "sector": "Retail",
+  "title": "Sephora alerts online shoppers in Singapore and other markets",
+  "summary": "The retailer told customers that a third party had accessed information from online accounts. Singapore was among several markets covered by the notice.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Password data"
+  ],
+  "impact": null,
+  "disclosed": "2019-07-29",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096",
+      "published": "2019-07-29"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/sephora-customers-data-breached-names-email-addresses-and-passwords-exposed",
+      "published": "2019-07-29"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The incident spanned multiple markets. The reviewed reporting gives no combined or Singapore customer count.",
+        "source": "https://www.straitstimes.com/tech/sephora-customers-data-breached-names-email-addresses-and-passwords-exposed"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096",
+    "information_source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096",
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
+    "possible": "Account misuse if credentials can be used"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The incident spanned multiple markets. The reviewed reporting gives no combined or Singapore customer count.",
+      "source": "https://www.straitstimes.com/tech/sephora-customers-data-breached-names-email-addresses-and-passwords-exposed"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The retailer notified customers in several markets including Singapore. No verified total or Singapore figure was found.",
+      "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096",
+    "basis": "The retailer notified customers in several markets including Singapore. No verified total or Singapore figure was found.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/sephora-customers-data-breached-names-email-addresses-and-passwords-exposed",
+        "note": "Reporting also identifies a multi-country customer notification. A Singapore breakdown remains unavailable.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

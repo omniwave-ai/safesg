@@ -1,0 +1,163 @@
+{
+  "id": "SG-0004",
+  "uuid": "6d15b3fc-50fa-5816-9ed9-2d4dfe917db5",
+  "organisation": "Changi Airport Group",
+  "related": [],
+  "sector": "Travel",
+  "title": "Changi Airport Group says booking data for about 1.7 million passengers was taken",
+  "summary": "The affected support environment held flight bookings including passport details. The group said critical airport systems and card and banking details were unaffected. The number of Singapore residents affected was not established in these sources.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Identity documents",
+    "Travel",
+    "Orders and bookings"
+  ],
+  "impact": {
+    "value": 1700000,
+    "unit": "passengers",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
+  "disclosed": "2026-12-10",
+  "occurred": null,
+  "discovered": "2026-12-06",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Changi Airport Group",
+      "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+      "published": "2026-12-10",
+      "scope": "Confirms detection on 6 December, the theft of booking data covering about 1.7 million passengers and the exclusion of payment details. No Singapore-only figure is given.",
+      "role": "Organisation notice"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/changi-airport-cybersecurity-data-passport-6688226",
+      "published": "2026-12-10"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/changi-airport-group-data-breach-how-do-i-check-if-my-passport-details-are-exposed",
+      "published": "2026-12-11"
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/singapore/passport-data-1-7-million-passengers-exposed-cyberattack-changi-airport-group",
+      "published": "2026-12-10"
+    },
+    {
+      "publisher": "Mothership",
+      "url": "https://mothership.sg/2026/12/changi-airport-group-cybersecurity/",
+      "published": "2026-12-10"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/changi-airport-group-data-breach-stolen-data-aug-1-6716391",
+      "published": "2026-12-15"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/changi-airport-group-data-breach-stolen-data-tied-to-flights-completed-before-aug-1-2026",
+      "published": "2026-12-15"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-15",
+      "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+      "text": "Changi Airport Group says the stolen data related to some flights completed before 1 August 2026. Flights completed on or after that date were unaffected. The group found no image files in the stolen data and is working with airlines to inform affected passengers.",
+      "reporting": [
+        "https://www.channelnewsasia.com/singapore/changi-airport-group-data-breach-stolen-data-aug-1-6716391",
+        "https://www.straitstimes.com/singapore/changi-airport-group-data-breach-stolen-data-tied-to-flights-completed-before-aug-1-2026"
+      ]
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+  },
+  "citations": {
+    "discovered": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+    "disclosed": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+    "impact": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+  },
+  "revisions": [
+    {
+      "field": "updates",
+      "edition": "2026-12-14.5",
+      "reason": "Added the airport’s 15 December clarification on affected flights and image files. The original disclosure date and passenger estimate are unchanged.",
+      "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+    },
+    {
+      "edition": "2026-12-14.6",
+      "field": "updates",
+      "reason": "Linked the two follow-up reports to the airport’s clarification. Both describe the existing incident.",
+      "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "Changi reported passengers with affected bookings. The release gives no Singapore headcount or breakdown by market.",
+      "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+      "reason": "The estimate covers passengers whose flight booking data was taken. Changi did not publish a separate count for passengers living in Singapore."
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Mass",
+      "basis": "Reported population",
+      "people": 1700000,
+      "qualifier": "about",
+      "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+    },
+    "groups": [
+      "Identity documents",
+      "Travel & location",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+    "information_source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "geography": {
+    "source": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+    "basis": "The estimate covers passengers whose flight booking data was taken. Changi did not publish a separate count for passengers living in Singapore.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/changi-airport-cybersecurity-data-passport-6688226",
+        "note": "CNA also reports the operator’s estimate of 1.7 million passengers. It provides no separate Singapore figure.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Passengers with affected flight bookings"
+  }
+}

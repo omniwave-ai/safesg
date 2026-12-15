@@ -1,0 +1,132 @@
+{
+  "id": "SG-2019",
+  "uuid": "00c9efa6-e699-5d50-bee1-d6b878e1fa08",
+  "organisation": "United Overseas Bank",
+  "related": [
+    "UOB"
+  ],
+  "sector": "Finance",
+  "title": "Customer information disclosed in suspected impersonation scam",
+  "summary": "UOB said a disclosure involving an employee affected 1,166 customers. Information included account balances, names and identification numbers.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 1166,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2021-05-07",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/information-1166-uob-customers-leaked-after-employee-allegedly-falls-impersonation-scam-5647616",
+      "published": "2021-05-07"
+    },
+    {
+      "publisher": "UOB",
+      "url": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
+      "published": "2021-05-07",
+      "scope": "The bank identifies 1,166 affected customers and describes the impersonation incident.",
+      "role": "Organisation notice"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/uob-employee-discloses-personal-information-of-more-than-1100-customers-to-scammers",
+      "published": "2021-05-07",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Internal",
+    "action": "Social",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf"
+  },
+  "citations": {
+    "disclosed": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
+    "impact": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 1166,
+      "qualifier": "exact",
+      "source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
+    "information_source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
+    "severity": "High",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The bank describes 1,166 Chinese nationals. Nationality alone cannot establish where the customers were based.",
+      "source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
+      "reason": "The bank said these customers were Chinese nationals with Singapore-based accounts. This identifies the accounts’ market and the customers’ nationality. Their residence was not given."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
+      "reason": "The bank said these customers were Chinese nationals with Singapore-based accounts. This identifies the accounts’ market and the customers’ nationality. Their residence was not given."
+    }
+  ],
+  "geography": {
+    "source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
+    "basis": "The bank said these customers were Chinese nationals with Singapore-based accounts. This identifies the accounts’ market and the customers’ nationality. Their residence was not given.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/information-1166-uob-customers-leaked-after-employee-allegedly-falls-impersonation-scam-5647616",
+        "note": "CNA also reports 1,166 customers. The nationality reported by the bank does not identify residence.",
+        "relation": "Same figure"
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/uob-employee-discloses-personal-information-of-more-than-1100-customers-to-scammers",
+        "relation": "Same figure",
+        "note": "The bank and The Straits Times both describe 1,166 customers with Singapore-based accounts. The bank identified them as Chinese nationals."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "UOB customers with Singapore-based accounts"
+  }
+}

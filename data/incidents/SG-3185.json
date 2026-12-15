@@ -1,0 +1,195 @@
+{
+  "id": "SG-3185",
+  "uuid": "61f6e0a0-e15b-5977-82a7-a70d55c11746",
+  "organisation": "Chan Brothers Travel",
+  "related": [],
+  "sector": "Travel",
+  "title": "Travel customer information appeared in search results",
+  "summary": "An initial review found close to 450 clients’ details online. The PDPC later estimated that search engines had indexed the personal data of 5,593 people across three forms.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 5593,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2019-05-24",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-10-16",
+    "outcome": "Warning",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel",
+      "published": "2020-10-16"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/pdpc-investigating-security-vulnerability-chan-brothers-website-5706991",
+      "published": "2019-05-24",
+      "publisher": "CNA"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/chan-brothers-travel-under-probe-for-website-data-leak",
+      "published": "2019-05-25",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel",
+    "disclosed": "https://www.channelnewsasia.com/singapore/pdpc-investigating-security-vulnerability-chan-brothers-website-5706991"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The PDPC gives an estimate of 5,593 people whose data appeared in search results.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+      }
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 5593,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, email addresses and contact details. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC gives an estimate of 5,593 people whose data appeared in search results.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC gives an estimate of 5,593 people whose data appeared in search results.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel",
+      "reason": "Travel customers whose details appeared in search results. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "summary",
+      "source": "https://www.straitstimes.com/singapore/chan-brothers-travel-under-probe-for-website-data-leak",
+      "reason": "An initial review found close to 450 clients’ details online. The PDPC later estimated that search engines had indexed the personal data of 5,593 people across three forms."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.channelnewsasia.com/singapore/pdpc-investigating-security-vulnerability-chan-brothers-website-5706991",
+      "reason": "CNA traced the disclosures to the Singapore agency’s Travel Club website. The PDPC found a wider exposure across three forms. People making enquiries need not have travelled or lived in Singapore."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "disclosed",
+      "source": "https://www.channelnewsasia.com/singapore/pdpc-investigating-security-vulnerability-chan-brothers-website-5706991",
+      "reason": "Linked the earliest public account found to the existing incident. A later regulatory decision has its own date."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.channelnewsasia.com/singapore/pdpc-investigating-security-vulnerability-chan-brothers-website-5706991",
+      "reason": "CNA traced the disclosures to the Singapore agency’s Travel Club website. The PDPC found a wider exposure across three forms. People making enquiries need not have travelled or lived in Singapore."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "figures",
+      "source": "https://www.straitstimes.com/singapore/chan-brothers-travel-under-probe-for-website-data-leak",
+      "reason": "Separated components or earlier measures from the full population. 450 clients."
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/pdpc-investigating-security-vulnerability-chan-brothers-website-5706991",
+    "basis": "CNA traced the disclosures to the Singapore agency’s Travel Club website. The PDPC found a wider exposure across three forms. People making enquiries need not have travelled or lived in Singapore.",
+    "comparisons": [
+      {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel",
+        "relation": "Context",
+        "note": "The regulator later estimated that three forms exposed information on about 5,593 people, including those posting feedback."
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/chan-brothers-travel-under-probe-for-website-data-leak",
+        "relation": "Different estimate",
+        "note": "The first report in The Straits Times described close to 450 distinct clients seen in an initial review. The PDPC later estimated 5,593 across three forms. These estimates overlap."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "People using the Singapore travel agency’s enquiry and feedback forms"
+  },
+  "figures": [
+    {
+      "label": "Early estimate of clients found in a sample of accessible records",
+      "value": 450,
+      "unit": "clients",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "source": "https://www.straitstimes.com/singapore/chan-brothers-travel-under-probe-for-website-data-leak"
+    }
+  ]
+}

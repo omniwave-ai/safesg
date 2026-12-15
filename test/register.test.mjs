@@ -1,0 +1,232 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { select, buckets, dayOf, monday, csv } from "../src/model.js";
+import { records, release, validate, archive } from "../scripts/load.mjs";
+const list = (mode, period = 0, extra = {}) =>
+  select(records, release.through, { mode, period, ...extra });
+test("One incident per ID, one source URL per decision, no double penalty", () => {
+  const pd = list("pdpc"),
+    news = list("news");
+  assert.equal(new Set(records.map((r) => r.id)).size, records.length);
+  assert.equal(new Set([...news, ...pd]).size, records.length);
+  const pair = pd.filter((r) => r.organisation === "Singapore Data Hub");
+  assert.equal(pair.length, 2);
+  assert.equal(new Set(pair.map((r) => r.regulatory.publication_url)).size, 1);
+  assert.equal(
+    pair.reduce((n, r) => n + r.regulatory.penalty_sgd, 0),
+    17500,
+  );
+  const old = records.find((r) => r.id === "SG-0031");
+  assert.equal(dayOf(old, "news"), "2025-08-01");
+  assert.equal(dayOf(old, "pdpc"), "2026-02-26");
+  assert(!news.some((r) => r.id === "SG-0032"));
+});
+test("14 December edition reconciles", () => {
+  if (release.version !== "2026-12-14.12") return;
+  assert.equal(records.length, 402);
+  assert.deepEqual(
+    [7, 28, 90, 365, 0].map((d) => list("news", d).length),
+    [6, 11, 24, 30, 91],
+  );
+  assert.equal(list("pdpc").length, 348);
+  assert.equal(
+    new Set(list("pdpc").map((r) => r.regulatory.publication_url)).size,
+    342,
+  );
+  assert.equal(list("news", 1)[0].organisation, "Parking.sg");
+  assert.equal(list("news", 28, { status: "Reported" }).length, 2);
+  assert.equal(list("news", 0, { q: "mycarforum" }).length, 1);
+  assert.equal(list("news", 0, { q: "amadeus" })[0].impact.unit, "bookings");
+  assert.equal(list("news", 0, { q: "Atlas Kitchen" })[0].impact.value, 340000);
+});
+test("Calendar days and weeks use Singapore boundaries", () => {
+  assert.equal(monday("2026-12-13"), "2026-12-07");
+  assert.equal(monday("2026-12-14"), "2026-12-14");
+  const sample = [
+    "2026-12-13T23:59:59+08:00",
+    "2026-12-14",
+    "2026-12-14T23:59:59+08:00",
+    "2026-12-15",
+  ].map((d, i) => ({ ...records[0], id: "" + i, disclosed: d }));
+  assert.deepEqual(
+    select(sample, "2026-12-14", { mode: "news", period: 1 }).map((r) => r.id),
+    ["1", "2"],
+  );
+});
+test("Every chart selection returns the same timeline IDs", () => {
+  for (const mode of ["pdpc", "news"])
+    for (const period of [7, 28, 90, 365, 0]) {
+      const r = list(mode, period);
+      const bars = buckets(r, release.through, mode, period);
+      assert.equal(
+        bars.reduce((sum, x) => sum + x.n, 0),
+        r.length,
+      );
+      for (const b of bars)
+        assert.equal(b.n, list(mode, period, { bin: [b.from, b.to] }).length);
+    }
+});
+test("Guardrails catch invalid dates, links, quantities and duplicate records", () => {
+  const first = records[0];
+  for (const patch of [
+    { disclosed: "2026-02-31" },
+    { disclosed: "2099-01-01" },
+    { sources: [] },
+    {
+      sources: [
+        { ...first.sources[0], url: "https://radar.honkwatch.com/country/sg" },
+      ],
+    },
+    {
+      sources: [
+        { ...first.sources[0], url: "https://unreviewed.example/breach-list" },
+      ],
+    },
+    { impact: { value: -1, unit: "people", qualifier: "exact" } },
+    { title: "<b>x</b>" },
+    { sources: [{ ...first.sources[0], url: "javascript:alert(0)" }] },
+  ]) {
+    assert.throws(() => validate([{ ...first, ...patch }]));
+  }
+  assert.throws(() => validate([first, first]));
+  assert(csv([{ ...first, organisation: "=X" }]).includes("'=X"));
+});
+
+test("Historical coverage and publication-only decisions", () => {
+  const news = list("news"),
+    pdpc = list("pdpc");
+  assert.equal(new Set(archive.map((x) => x.url)).size, archive.length);
+  if (release.version === "2026-12-14.12") assert.equal(archive.length, 388);
+  if (release.version === "2026-12-14.12")
+    assert.equal(news.at(-1).disclosed, "2013-12-05");
+  if (release.version === "2026-12-14.12")
+    assert.equal(news.filter((r) => r.regulatory).length, 37);
+  const yearly = buckets(news, release.through, "news", 0);
+  if (release.version === "2026-12-14.12") assert.equal(yearly.length, 14);
+  assert(yearly.every((b) => b.from.slice(0, 4) === b.to.slice(0, 4)));
+  if (release.version === "2026-12-14.12")
+    assert.equal(list("news", 0, { q: "Fullerton Health" }).length, 2);
+  if (release.version === "2026-12-14.12")
+    assert(!news.some((r) => r.id === "SG-2016"));
+  assert(pdpc.some((r) => r.id === "SG-2016"));
+  assert(archive.some((e) => e.type === "No breach found by PDPC"));
+  for (const x of archive.filter((e) => e.type === "No breach found by PDPC")) {
+    assert(!pdpc.some((r) => r.regulatory.publication_url === x.url));
+  }
+});
+
+test("A decision can cover multiple events and outcomes stay filterable", () => {
+  const linked = list("pdpc");
+  const names = ["Carousell", "Inmagine Lab", "Larsen & Toubro Infotech"];
+  for (const name of names) {
+    const rows = linked.filter((r) => r.organisation === name);
+    assert.equal(rows.length, 2);
+    assert.equal(
+      new Set(rows.map((r) => r.regulatory.publication_url)).size,
+      1,
+    );
+    assert.notEqual(rows[0].title, rows[1].title);
+  }
+  const counts = [
+    "Voluntary undertaking",
+    "Financial penalty",
+    "Warning",
+    "Directions",
+  ].map((status) => list("pdpc", 0, { status }).length);
+  assert.equal(
+    counts.reduce((a, b) => a + b),
+    linked.length,
+  );
+  if (release.version === "2026-12-14.12")
+    assert.deepEqual(counts, [117, 150, 50, 31]);
+});
+
+test("Source roles, risk labels and evidence references stay auditable", () => {
+  const row = records.find((r) => r.id === "SG-5144");
+  assert.deepEqual(row.assessment.attributes, ["Availability"]);
+  for (const patch of [
+    { source: "https://example.invalid/" },
+    { attributes: ["Unknown", "Integrity"] },
+    { attributes: ["Possession", "Confidentiality"] },
+    { actor: "guessed" },
+  ]) {
+    assert.throws(() =>
+      validate([{ ...row, assessment: { ...row.assessment, ...patch } }]),
+    );
+  }
+  const scoped = records.find((r) => r.id === "SG-0011");
+  assert(scoped.sources.some((s) => s.role === "Organisation notice"));
+  assert.throws(() =>
+    validate([
+      { ...scoped, sources: scoped.sources.map(({ scope, ...s }) => s) },
+    ]),
+  );
+  const copy = records.find((r) => r.id === "SG-5132");
+  assert.equal(copy.sources.filter((s) => s.publisher === "PDPC").length, 2);
+  assert.equal(copy.regulatory.penalty_sgd, 74000);
+  assert.equal(records.filter((r) => r.organisation === "PPLingo").length, 1);
+  assert.equal(records.find((r) => r.id === "SG-2006").disclosed, "2017-11-30");
+  assert.equal(records.find((r) => r.id === "SG-2015").disclosed, "2020-09-10");
+  for (const id of ["SG-0018", "SG-0021", "SG-0030"]) {
+    const r = records.find((x) => x.id === id);
+    assert(r.discovered);
+    assert.equal(r.occurred, null);
+  }
+  if (release.version === "2026-12-14.12") {
+    assert.equal(records.filter((r) => r.assessment).length, 402);
+    assert.equal(
+      new Set(records.flatMap((r) => r.sources.map((s) => s.url))).size,
+      590,
+    );
+    assert.equal(
+      new Set(
+        records.flatMap((r) =>
+          r.sources.filter((s) => s.publisher === "PDPC").map((s) => s.url),
+        ),
+      ).size,
+      345,
+    );
+  }
+});
+
+test("Check documented access, loss of availability and exposure risk individually", () => {
+  const lookup = (id) => records.find((r) => r.id === id);
+  assert.deepEqual(lookup("SG-5166").assessment.attributes, [
+    "Confidentiality",
+    "Availability",
+  ]);
+  assert.deepEqual(lookup("SG-5294").assessment.attributes, [
+    "Confidentiality",
+  ]);
+  assert.deepEqual(lookup("SG-5214").assessment.attributes, ["Possession"]);
+  assert.equal(lookup("SG-5144").regulatory.notified_pdpc, "2020-09-04");
+  assert(lookup("SG-5144").information.includes("Orders and bookings"));
+  assert(
+    lookup("SG-0004").sources.some((s) => s.role === "Organisation notice"),
+  );
+  assert.equal(lookup("SG-5201").assessment.actor, "Unknown");
+});
+
+test("A later regulatory decision can refer to an existing incident without creating another", async () => {
+  const { merges, mergedRecords } = await import("../scripts/load.mjs");
+  const link = merges.find((m) => m.id === "SG-5510");
+  assert.equal(link.into, "SG-0038");
+  const prior = mergedRecords.find((r) => r.id === link.id);
+  assert.equal(link.uuid, prior.uuid);
+  assert(!records.some((r) => r.id === link.id));
+  const live = records.find((r) => r.id === link.into);
+  assert.equal(live.occurred, prior.occurred);
+  assert.equal(live.profile.scale.people, 2);
+  assert(
+    live.updates.some((x) => x.source === prior.regulatory.publication_url),
+  );
+  assert.equal(list("pdpc", 0, { q: "Riverfront Residences" }).length, 1);
+});
+
+test("365 days clip both calendar edges and include leap day", () => {
+  const bars = buckets([], "2024-07-09", "news", 365);
+  assert.equal(bars[0].from, "2023-07-11");
+  assert.equal(bars[0].to, "2023-07-31");
+  assert.equal(bars[7].to, "2024-02-29");
+  assert.equal(bars.at(-1).to, "2024-07-09");
+});

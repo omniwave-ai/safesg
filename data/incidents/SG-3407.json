@@ -1,0 +1,115 @@
+{
+  "id": "SG-3407",
+  "uuid": "bc514534-9bd6-5ec8-9d64-57ccd7309d1b",
+  "organisation": "TSA Recruitment Consultants",
+  "related": [
+    "CLA Global TS Advisory",
+    "AccessGlobal"
+  ],
+  "sector": "Recruitment",
+  "title": "Client emails taken from three related businesses",
+  "summary": "The intruder took 69 messages and may have been able to view 576 more. The counts refer to emails, with no reliable total for people.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Identity documents",
+    "Dates of birth",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 69,
+    "unit": "emails",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-11-29",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2024-07-25",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd",
+      "published": "2024-11-29"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The PDPC counted 69 emails taken from three mailboxes. The number of people represented in the emails remains unknown.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC counted 69 emails taken from three mailboxes. The number of people represented in the emails remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tsa-recruitment-consultants-pte-ltd-cla-global-ts-advisory-pte-ltd-and-accessglobal-pte-ltd",
+    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

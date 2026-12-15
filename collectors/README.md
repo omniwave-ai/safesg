@@ -1,0 +1,133 @@
+# SafeSG collection and verification
+
+From the project root on macOS or Linux, use Python 3.10 or newer and Node 22 on PATH. The read-only impact audit uses only the Node standard library. The website can be built separately without a database, network collector or model.
+
+```sh
+python3 -m venv .local/venv
+.local/venv/bin/python -m pip install -r collectors/requirements.txt
+.local/venv/bin/python -B -m unittest discover -s test -p '*_test.py'
+.local/venv/bin/python -B collectors/pipeline.py --fetch 10
+```
+
+For assisted review, use a signed-in Codex CLI on the operator machine. The model receives limited public excerpts. It uses the operator’s existing allowance. Skip the Codex option for a model-free run.
+
+```sh
+codex login status
+.local/venv/bin/python -B collectors/pipeline.py --fetch 12 --codex 10
+```
+
+These commands run one cycle. Installing the project creates no scheduled tasks. The SafeSG operator uses a local Codex task every four hours with the second command. It needs the device available and the app running. Check the latest completed cycle after sleep or downtime. A local scheduler or OpenClaw can run the same command from the project root with the virtual environment and CLI on its path. A file lock rejects overlapping pipeline runs. A nonzero exit flags a discovery failure, failed retrieval attempted in this cycle, failed model batch or conflicting publication metadata. Inspect missing evidence and the last completed timestamp even on success. A missed poll cannot show that nothing happened.
+
+## Sources
+
+The reviewed entry points live in [direct.py](direct.py) and [discover.py](discover.py). There are 18 checks, including multiple feeds for some publishers. No breach tracker or third-party incident database is consulted.
+
+| Channel | Collection | Editorial use |
+| --- | --- | --- |
+| News | CNA Singapore RSS and data breach topic, The Straits Times and The Business Times Singapore feeds | Locate reports, attribution and earlier notices. |
+| Independent publications | Mothership, MS News general and topic feeds, The Independent Singapore | Look for local reporting and different perspectives. Check for republication of the same statement. |
+| Public authorities | HSA, MDDI, MOE, MOH and CSA sitemaps, Singapore Police Force newsroom, [PDPC decisions](https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions) | Read official notices, parliamentary responses and original decisions. A question in Parliament can contain an allegation that the reply disputes. |
+| Direct citations | Reviewed article paths including YMCA of Singapore, SPH Media, M1, Instructure, StarHub, GovTech, MINDEF, Income Insurance, Singlife, Lianhe Zaobao and Computer Weekly | Check original article metadata when already cited. These extra sites do not all have discovery feeds. |
+| Availability | [Honk Radar Singapore](https://radar.honkwatch.com/country/sg), [Cloudflare status](https://www.cloudflarestatus.com/api), [Google Cloud status](https://status.cloud.google.com/) | Service observations only. The local monitor reads the Singapore status panel and ignores the news stream. Provider histories use Singapore region labels and can include past or resolved incidents. |
+
+Outage observations live in a separate table. They cannot enter the incident queue, model input, timeline, counts or downloads. Check a provider explanation and find evidence of an actual personal data incident before considering a separate entry. An outage signal need not reflect a provider-confirmed failure. An empty regional result covers only the history the provider returned.
+
+## What the checks establish
+
+1. Poll the fixed entry points, retain successful observations and record errors separately. Retry a failed feed once. Empty or unrecognisable markup is a failed check. A valid news feed with no matching stories is a successful check. Keyword filters and rolling feed windows can miss material.
+2. Normalise references and retain the publisher URL for fetching. Only approved HTTPS paths are eligible. Feed links must belong to the expected publisher. Redirects, oversized responses, unsupported formats and access barriers require review. URLs observed in several feeds share a candidate. A new citation in an incident reconciles on the next run.
+3. Fetch up to 50 new pages per run. Parse the article or decision summary, record its fingerprint and convert timestamped articles to Singapore dates. An article date does not establish when an event happened or when customers were contacted. The default `--refresh 4` rotates through up to four previously fetched, approved primary notices per run. The range is 0 to 12. Outside the recent rotation, check each eligible primary source at most once in 24 hours, oldest checks first. The seven Singapore calendar days ending today have up to four additional slots for recent primary or news citations. Each URL waits at least four hours between rechecks in that rotation. The historical slots are kept separate. A separate rotation checks up to two eligible news citations on incidents with no figure and waits at least seven days per article. Setting `--refresh 0` disables all rotations. They exclude manual citations, regulator PDFs and unsupported pages. The two insurer notices use the visible, incident-specific dateline because general site metadata can change. The exact Love, Bonito help article can be read through its official public help centre API. Verify the article identity and distinguish creation from later edits. Compare the title, source date and text digest to the baseline. Differences are prompts to read the original, since publisher layout changes can also affect extraction.
+4. Optionally screen one batch of up to 12 previously unscreened excerpts, separating news and notices from PDPC summaries. The ephemeral CLI runs with shell, agent and web tools disabled. It receives a row number and up to 1,600 characters of filtered public text. Filtering is imperfect. Never supply leaked records or private material. Missing, repeated or unsupported classifications and passages invalidate the whole batch. The accepted labels are exposure, unclear and other. A verbatim match establishes where the suggestion came from. It cannot determine if a claim is true.
+5. Compare the index date and publication type with cached PDPC metadata. Only the aliases in [aliases.json](aliases.json) count as equivalent regulator links. [holds.json](holds.json) records earlier unresolved regulator cases. [decisions.json](decisions.json) ties newer context and hold decisions to the reviewed summary digest. Discovery applies those decisions only to matching cached summaries and reopens the item if the stored digest changes. A summary check cannot detect a PDF replaced in place. Reopen and compare the actual document when reviewing a ruling. Check date agreement for news and notices separately. Potential duplicate IDs come from organisation or alias mentions. Preserve all possible matches until an editor determines the event.
+6. For incidents with non-PDPC evidence, list publisher hosts with matching dates and names, primary-source matches and literal hits for the stored figure. A missing name may reflect a translation or short excerpt. A matching number can refer to a different unit or region. Multiple publishers can repeat a single account. Read the full evidence and record the scope, date, qualifiers and source for each material claim.
+
+## Recent sources and notices
+
+The private worklist marks sources first observed within 24 hours using a timezone-aware local collection timestamp, even for an old article newly discovered today. The separate publication date identifies the article. A failed or undated check cannot be counted as a timely disclosure. Newly observed review candidates come first, excluding regulator decisions and items screened as unrelated. Treat every suggested match as unverified.
+
+Review `run.notice_audit.next` and `.local/notice-review.csv` alongside the historical search queue. An unresolved change takes priority at any age. The remaining follow-ups look back 30 Singapore days at cited publications, disclosures and dated updates. Check whether an announcement was a plan, an in-app check or actual individual contact. Read the organisation’s latest statement and compare it with original reporting before editing `data/notices.json`. Automated checks validate source membership, dates and stages. A person still has to confirm the meaning and approve publication.
+
+## Impact checks in each cycle
+
+The same bounded Codex request can select one exact passage each for scale, sensitivity, exposure, observed consequences, suppliers, geography and uncertainty. The collector checks each against the filtered source text, rejects unsupported or repeated selections and stores character offsets with a fingerprint in the private database. An open review item with changed evidence or a changed impact prompt is eligible for another pass. Parked items retain their disposition. Reuse never substitutes for reading the original source.
+
+The queue suggests count phrases with their units and qualifiers and highlights possible negation, bounds, overlapping groups and provider links. The pattern list is intentionally limited. Verify the full passage and context. Neither lexical matches nor a model response can establish a rating, update a public record or release data.
+
+The cycle independently invokes `node scripts/profiles.mjs` for every existing incident, even with Codex disabled or no new leads. The command recomputes the profile, checks cited URLs against the record and tests internal consistency. A mismatch or failed audit makes the run incomplete. Check the run timestamp and audit result before using an earlier CSV. Review unavailable or changed pages first, then the higher provisional ratings. Successful recalculation does not imply that all articles have been fetched again or that an editor has verified the interpretation.
+
+## Private outputs
+
+| File | Contents |
+| --- | --- |
+| `.local/impact-review.csv` | Profile review priorities and source flags for each incident. |
+| `.local/impact-leads.csv` | Candidate count phrases, supporting fields, questions and gaps for screened leads. |
+| `.local/worklist.csv` | Pending items, suggested next step, publisher, possible incident IDs, classification and errors. |
+| `.local/coverage.csv` | Per-incident gaps. `reviewed_hosts` records substantive original evidence coded in the incident. It is separate from automated date, name and number matches. A blank figure count means the record has no impact estimate. Zero means no literal match in the checked excerpts with matching names. |
+| `.local/health.json` | Allowlisted summary of checks and last successes. Contains no articles, leads or error messages. |
+| `.local/notice-review.csv` | One follow-up per incident with a changed source or recent evidence gap. Confirm recipients, data fields, notification channel and timing, protective steps and help routes. |
+| `.local/population-review.csv` | One line per incident with the people estimate, geography, comparison count and status, follow-up and most recent search outcome. |
+| `.local/population-leads.csv` | Possible updates from other reporting, changes to cited pages, rolling headlines and targeted searches. |
+| `.local/review.json` | Run details, checks, outage observations, citation metadata, unresolved changes and the review list without article excerpts. |
+| `.local/cycles.jsonl` | Completed batch summaries in UTC. |
+| `.local/discovery.sqlite` | Candidates, source observations, status history, filtered extracts, model evidence, latest primary checks in `revisions` and outstanding changes in `change_queue`. |
+
+Keep all operator state out of the site, commits and contributions. A fresh installation has no private review history. Populate the index cache in bounded batches and check direct citations separately. Run the main command again to regenerate reports after standalone commands.
+
+```sh
+.local/venv/bin/python -B collectors/verify.py --fetch 50 --backfill
+.local/venv/bin/python -B collectors/pipeline.py --fetch 10 --citations 20
+```
+
+The citation option checks missing entries, then revisits failed retrievals within the limit. Stop when the remaining entries require manual access. The standalone command `collectors/crosscheck.py --fetch 0` summarises existing article evidence. Do not run standalone writers concurrently with the pipeline. An unavailable page stays unverified. Do not work around access controls.
+
+## Revisiting population figures
+
+The scheduled collector checks every record against the same measure and geography rules as the public build. Check `run.population_audit` alongside the impact audit. Filter the private review CSV for `Compare linked sources` whenever new citations appear. Listing metadata alone cannot support a comparison. Separate `Context only` from `Figures compared`. Neither status implies independent confirmation. Read the shortlisted sources, compare publication dates and check the event, group, unit, qualifier and geographic boundary. A report reusing the same company statement can corroborate wording but cannot provide an independent count. Keep different estimates with their dates. Distinguish new events at the same organisation. The [contribution guide](../CONTRIBUTING.md) defines the six scope labels.
+
+The operator’s four-hour Codex task uses `run.population_audit.search_next` after a successful cycle. The Python command alone creates a worklist. When available, the first slot selects the largest unresolved population among cases with the oldest search day, starting with cases never checked by the scheduled task. The second slot covers an incident without a figure. The third rotates through the least recently searched cases. Within that day it favours the largest single-source headcount. It fills any unused slots up to three. The CSV lists all unresolved populations by decreasing headcount in `geography_rank`, ranks single-source headcounts separately in `single_source_rank` and names the measured group in `population_group`. The rank uses only the population estimate. Accounts, sessions and other units cannot determine priority by people affected. Search approved publishers for later statements, original reporting, public filings or regulator findings using the public organisation, event and date. Avoid personal information. A completed search with no new evidence or a new lead waits at least seven days before the next targeted search. An inconclusive search waits at least one day. These intervals are minimums. Feed matching and notice checks continue between searches.
+
+The `reviewed` receipt records a completed editorial update and starts the seven-day interval without creating another lead. Reserve it for evidence already incorporated in a reviewed file. Record an inconclusive check as `unavailable`. Never interpret a failed retrieval as an unchanged page.
+
+Use one command per outcome, substituting a real ID and, for a lead, a dated source from the approved publisher list. Use a clean HTTPS article URL without a query or fragment. Record an inaccessible or inconclusive check as unavailable.
+
+```sh
+.local/venv/bin/python -B collectors/population.py SG-XXXX no-new-evidence
+.local/venv/bin/python -B collectors/population.py SG-XXXX unavailable
+.local/venv/bin/python -B collectors/population.py SG-XXXX lead --url "$URL" --published "$PUBLICATION_DATE"
+```
+
+The next cycle reads the private results. A candidate is a prompt for editorial review. Automation never changes the public count. Keep the previous evidence, add a citation and a sourced revision, then rerun validation before proposing an update.
+
+A single new article can cover several incidents. Check which organisation each number belongs to. Where reporting repeats the regulator, describe the shared origin. Keep counts of different people, documents and recipients distinct. The [NTUC Income case](../data/incidents/SG-3237.json) records an unresolved difference between the PDPC summary and paragraph 1. The automated date check cannot settle such a difference.
+
+## Checking a scheduled run
+
+Check `run.headline_leads` for newly observed Straits Times rolling headlines. The feed reuses these URLs and can retain a previous publication date. Distinct titles are stored once per URL in the private `rolling` table. Find a dated original notice or a standalone report before using a lead. The Changi newsroom parser keeps the earliest dated release as the publication date, checks the newest dateline against the page date and compares all dated sections for changes.
+
+Compare the latest completed UTC timestamp in `.local/cycles.jsonl` with `.local/review.json`. Check exit status, source failures, unverified pages, pending screening and unresolved changes before reporting a quiet cycle. A successful run can still have manual citations or previously inaccessible pages. A zero screening count means there was no new model result. There is no second scheduler in this repository.
+
+Read `run.rechecks.changes` and `run.rechecks.unavailable` in the report. An unavailable page cannot clear a prior change. Each URL and version combination enters the private queue once. After reading an article, record a decision for the exact URL and observed fingerprint using the command below. It acquires the cycle lock and writes a dated reason for one pending version. A different version remains open. Repeated writes fail. The next cycle updates the report. For older MOE pages the checker keeps the stored document title if it still matches the HTML metadata. Changes to the extracted body and publication day are checked independently.
+
+```sh
+.local/venv/bin/python -B collectors/recheck.py "$URL" "$FINGERPRINT" --reason "$REVIEW_NOTE"
+```
+
+For a release, inspect the private summary and run `.local/venv/bin/python -B collectors/health.py` as a separate editorial step. It requires a matching report and cycle log, regenerates the aggregate from the database and compares it with the private snapshot before writing `data/health.json`. Review that file and rebuild the website. The regular task cannot promote a health snapshot. The public copy shows the last successful time for each source and a stale warning after eight hours. A failed or missing check cannot refresh the last success time.
+
+A site correction also needs a separate curated change. The checker never replaces the cited baseline or publishes an update.
+
+## Editorial review
+
+Read the evidence, check Singapore relevance and distinguish incident, notice, article and regulatory dates. Look for an original notice and corrections. Established sources can disagree. Hold unresolved claims and record a reason. Only an editor changes the curated JSON files. Adding a publisher requires review of its host in [publishers.json](../data/publishers.json), with separate path and parser tests if automated. See the [contribution guide](../CONTRIBUTING.md). No collection command can publish a record.
+
+## Review a historical batch with Codex
+
+The optional [historical review](enrich.py) runs separately from scheduled collection. Prepare only public evidence from a listed source for that incident. Store a JSON array of documents in `.local/enrichment/input/SG-1234.json`, using the corresponding incident ID as the filename. Each document has a listed `url`, the original `asset` URL, a `kind` such as `PDPC decision` or `Reporting excerpt`, a `text` field with whitespace normalised to single spaces and a `text_hash` containing the lowercase SHA-256 hex digest of that UTF-8 text. Keep private material, personal identifiers, breach samples and credentials out of the inputs. Use the publisher’s own document where available. Label excerpts from original reporting separately.
+
+```sh
+.local/venv/bin/python -B collectors/enrich.py --limit 10
+```
+
+Each invocation checks up to 12 changed records with the configured CLI. It selects up to 4,500 characters per incident and filters common identifiers before screening. It does not retrieve new documents. Repeat until the command reports zero reviewed. The fingerprint includes the prompt, schema, record context and document references. Results under `.local/enrichment/results` retain source pointers and character offsets. No public record is written. The checks catch missing references and invalid passage numbers. They cannot establish that a passage supports a model interpretation.
+
+Check the original text, including surrounding paragraphs, before editing any record. Distinguish a loss of service from evidence of disclosure, a reported number at risk from confirmed access and a specific subgroup from the whole population. Preserve other units and uncertain estimates. Record each accepted change with its cited reason. Review differences against the previous release and run the register checks before building. The scheduled audit recomputes the resulting profiles. Neither model screening nor the audit provides independent editorial approval.

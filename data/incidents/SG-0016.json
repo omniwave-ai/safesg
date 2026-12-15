@@ -1,0 +1,104 @@
+{
+  "id": "SG-0016",
+  "uuid": "18a089f2-e3c0-57c6-a246-28c57d2208a5",
+  "organisation": "SPH Media",
+  "related": [],
+  "sector": "Media",
+  "title": "SPH Media says personal information was exposed in a series of attacks",
+  "summary": "The publisher reported incidents across five systems. Names, email, phone and mailing details were involved. It excluded payment and account access information.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Addresses"
+  ],
+  "impact": null,
+  "disclosed": "2026-11-10",
+  "occurred": null,
+  "discovered": "2026-11-04",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/singapore/sph-media-hit-data-breach-affecting-9-its-database",
+      "published": "2026-11-10"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/sph-media-cyberattack-data-breach-6538681",
+      "published": "2026-11-10"
+    },
+    {
+      "publisher": "SPH Media",
+      "url": "https://www.sph.com.sg/media-centre/media-releases/media-statement-sph-cybersecurity-incident/",
+      "published": "2026-11-10",
+      "scope": "The publisher distinguishes the affected systems that held personal information from those that did not.",
+      "role": "Organisation notice"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.sph.com.sg/media-centre/media-releases/media-statement-sph-cybersecurity-incident/"
+  },
+  "citations": {
+    "discovered": "https://www.sph.com.sg/media-centre/media-releases/media-statement-sph-cybersecurity-incident/",
+    "disclosed": "https://www.sph.com.sg/media-centre/media-releases/media-statement-sph-cybersecurity-incident/"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.sph.com.sg/media-centre/media-releases/media-statement-sph-cybersecurity-incident/",
+    "information_source": "https://www.sph.com.sg/media-centre/media-releases/media-statement-sph-cybersecurity-incident/",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.sph.com.sg/media-centre/media-releases/media-statement-sph-cybersecurity-incident/"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "SPH Media reported nine per cent of its database. No distinct people count or geographic breakdown was established.",
+      "source": "https://www.sph.com.sg/media-centre/media-releases/media-statement-sph-cybersecurity-incident/"
+    }
+  ],
+  "geography": {
+    "source": "https://www.sph.com.sg/media-centre/media-releases/media-statement-sph-cybersecurity-incident/",
+    "basis": "SPH Media reported nine per cent of its database. No distinct people count or geographic breakdown was established.",
+    "comparisons": [
+      {
+        "source": "https://www.businesstimes.com.sg/singapore/sph-media-hit-data-breach-affecting-9-its-database",
+        "note": "Business Times reporting also describes a share of a database. A headcount cannot be derived without a denominator.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

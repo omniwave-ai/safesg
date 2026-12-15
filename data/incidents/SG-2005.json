@@ -1,0 +1,121 @@
+{
+  "id": "SG-2005",
+  "uuid": "c6549f05-0766-51b1-af8e-adfd09e5c7d8",
+  "organisation": "AXA Singapore",
+  "related": [],
+  "sector": "Finance",
+  "title": "AXA reports theft of customer data from its health portal",
+  "summary": "AXA said the incident affected current and former customers. The insurer said health and claims information was outside the affected data.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Email addresses",
+    "Contact details",
+    "Dates of birth"
+  ],
+  "impact": {
+    "value": 5400,
+    "qualifier": "about",
+    "unit": "people",
+    "scope": "Singapore-specific"
+  },
+  "disclosed": "2017-09-07",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
+      "published": "2017-09-07"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+  },
+  "citations": {
+    "disclosed": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
+    "impact": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "AXA described email addresses, mobile numbers and birth dates. Its notice excluded health status and bank details despite the portal’s healthcare context.",
+        "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+      }
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 5400,
+      "qualifier": "about",
+      "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Attributed report",
+    "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
+    "information_source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
+    "severity": "Moderate",
+    "reason": "The reported fields include email addresses, contact details and dates of birth. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "AXA described email addresses, mobile numbers and birth dates. Its notice excluded health status and bank details despite the portal’s healthcare context.",
+      "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "AXA described email addresses, mobile numbers and birth dates. Its notice excluded health status and bank details despite the portal’s healthcare context.",
+      "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The report places the affected current and former insurance customers in Singapore.",
+      "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The report places the affected current and former insurance customers in Singapore.",
+      "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
+    "basis": "The report places the affected current and former insurance customers in Singapore.",
+    "comparisons": [],
+    "scope": "Singapore-specific",
+    "population_scope": "Singapore-specific"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "SG-3312",
+  "uuid": "7289987f-0950-55a6-ab56-7dbec8a3cf32",
+  "organisation": "Bukit Sembawang Estates",
+  "related": [],
+  "sector": "Housing",
+  "title": "Ransomware affected files across related companies",
+  "summary": "The affected documents held different combinations of identity, contact and bank information. The attack also deleted files.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Dates of birth",
+    "Bank details"
+  ],
+  "impact": {
+    "value": 1327,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": "2024-08-13",
+  "occurred": null,
+  "discovered": "2024-08-09",
+  "notified": null,
+  "regulatory": {
+    "published": "2025-02-27",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors",
+      "published": "2025-02-27"
+    },
+    {
+      "url": "https://links.sgx.com/FileOpen/BSELCybersecurity_Incident.ashx?App=Announcement&FileID=815505",
+      "published": "2024-08-13",
+      "publisher": "Bukit Sembawang Estates",
+      "role": "Issuer filing",
+      "scope": "The group disclosed a loss of access on 13 August. The later undertaking identifies the companies and the 1,327 people whose data was affected."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors",
+    "disclosed": "https://links.sgx.com/FileOpen/BSELCybersecurity_Incident.ashx?App=Announcement&FileID=815505",
+    "discovered": "https://links.sgx.com/FileOpen/BSELCybersecurity_Incident.ashx?App=Announcement&FileID=815505"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 1327,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors",
+      "reason": "People in files held by the affected companies. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "disclosed",
+      "source": "https://links.sgx.com/FileOpen/BSELCybersecurity_Incident.ashx?App=Announcement&FileID=815505",
+      "reason": "Linked the earliest public account found to the existing incident. A later regulatory decision has its own date."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "discovered",
+      "source": "https://links.sgx.com/FileOpen/BSELCybersecurity_Incident.ashx?App=Announcement&FileID=815505",
+      "reason": "Recorded the date the issue came to the organisation’s attention."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors",
+      "reason": "The filing reports the group incident. The PDPC gives a combined figure across several companies. No source separates the people by country."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors",
+    "basis": "The filing reports the group incident. The PDPC gives a combined figure across several companies. No source separates the people by country.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/FileOpen/BSELCybersecurity_Incident.ashx?App=Announcement&FileID=815505",
+        "relation": "Context",
+        "note": "The group disclosed a loss of access on 13 August. The later undertaking identifies the companies and the 1,327 people whose data was affected."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "People in files held by the affected companies"
+  }
+}

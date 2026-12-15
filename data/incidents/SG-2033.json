@@ -1,0 +1,141 @@
+{
+  "id": "SG-2033",
+  "uuid": "cfa723cf-2ef1-5c6a-af13-67264eef7fbe",
+  "organisation": "Mobile Guardian",
+  "related": [
+    "Ministry of Education",
+    "MOE"
+  ],
+  "sector": "Education",
+  "title": "Student devices remotely wiped in a separate August incident",
+  "summary": "MOE reported that about 13,000 students at 26 secondary schools were affected. A later update said about one in six lost some data. This figure counts affected users, regardless of recovery.",
+  "status": "Confirmed",
+  "category": "Data loss",
+  "information": [],
+  "impact": {
+    "value": 13000,
+    "qualifier": "about",
+    "unit": "students",
+    "scope": "Singapore-specific"
+  },
+  "disclosed": "2024-08-05",
+  "occurred": "2024-08-04",
+  "discovered": "2024-08-04",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/mobile-guardian-application-remove-cybersecurity-incident-moe-4526676",
+      "published": "2024-08-05"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/mobile-guardian-cybersecurity-breach-attack-legal-action-contractors-chan-chun-sing-4597791",
+      "published": "2024-09-10"
+    },
+    {
+      "publisher": "Ministry of Education",
+      "url": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices",
+      "published": "2024-08-05"
+    },
+    {
+      "publisher": "Ministry of Education",
+      "url": "https://www.moe.gov.sg/news/parliamentary-replies/20240910-mobile-guardian-device-management-application",
+      "published": "2024-09-10"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "User device",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices"
+  },
+  "citations": {
+    "occurred": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices",
+    "discovered": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices",
+    "disclosed": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices",
+    "impact": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices"
+  },
+  "revisions": [
+    {
+      "field": "discovered",
+      "edition": "2026-12-14.5",
+      "reason": "Recorded 2024-08-04 as the detection date.",
+      "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "MOE counted students in Singapore at 26 secondary schools. The worldwide incident extended beyond that group.",
+      "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "MOE counted students in Singapore at 26 secondary schools. The worldwide incident extended beyond that group.",
+      "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "consequences": [
+        {
+          "label": "Devices at 26 secondary schools were wiped. MOE initially found no evidence of access to student files.",
+          "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices"
+        },
+        {
+          "label": "About one in six affected devices lost some data. MOE reported that all devices were back in use.",
+          "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240910-mobile-guardian-device-management-application"
+        }
+      ],
+      "suppliers": [
+        {
+          "provider": "Mobile Guardian",
+          "service": "26 Singapore secondary schools",
+          "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 13000,
+      "qualifier": "about",
+      "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices"
+    },
+    "groups": [],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "geography": {
+    "source": "https://www.moe.gov.sg/news/press-releases/20240805-mobile-guardian-device-management-application-to-be-removed-from-personal-learning-devices",
+    "basis": "MOE counted students in Singapore at 26 secondary schools. The worldwide incident extended beyond that group.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/mobile-guardian-application-remove-cybersecurity-incident-moe-4526676",
+        "note": "CNA reports the same 13,000 students at 26 Singapore schools, citing the ministry.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Singapore-specific",
+    "population_scope": "Singapore-specific"
+  }
+}

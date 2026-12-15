@@ -1,0 +1,174 @@
+{
+  "id": "SG-0031",
+  "uuid": "6bd5ee99-0ff3-550d-bee9-a5324d066593",
+  "organisation": "Cycle & Carriage Industries",
+  "related": [
+    "Cycle & Carriage Singapore",
+    "Salesforce"
+  ],
+  "sector": "Automotive",
+  "title": "Cycle & Carriage reports access to its customer database",
+  "summary": "The PDPC subsequently counted 147,110 people affected, including about 1,935 NRIC numbers. Early reporting used a rounded count of customer records.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Identity documents"
+  ],
+  "impact": {
+    "value": 147110,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2025-08-01",
+  "occurred": "2025-07-12",
+  "discovered": "2025-07-14",
+  "notified": "2025-07-31",
+  "regulatory": {
+    "published": "2026-02-26",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2025-07-17",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/data-breach-involving-cycle-carriage-customer-details-under-probe",
+      "published": "2025-08-01"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
+      "published": "2026-02-26"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/cycle-carriage-data-breach-cybersecurity-incident-customer-records-affected-5271746",
+      "published": "2025-08-01"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Hacking",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
+    "discovered": "https://www.channelnewsasia.com/singapore/cycle-carriage-data-breach-cybersecurity-incident-customer-records-affected-5271746",
+    "notified": "https://www.straitstimes.com/singapore/data-breach-involving-cycle-carriage-customer-details-under-probe",
+    "disclosed": "https://www.straitstimes.com/singapore/data-breach-involving-cycle-carriage-customer-details-under-probe",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+  },
+  "figures": [
+    {
+      "label": "Identity numbers in the affected records",
+      "value": 1935,
+      "unit": "NRIC numbers",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+    }
+  ],
+  "revisions": [
+    {
+      "field": "occurred",
+      "edition": "2026-12-14.5",
+      "reason": "Recorded 2025-07-12 as the first known day of the incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+    },
+    {
+      "field": "discovered",
+      "edition": "2026-12-14.5",
+      "reason": "Recorded 2025-07-14 as the detection date.",
+      "source": "https://www.channelnewsasia.com/singapore/cycle-carriage-data-breach-cybersecurity-incident-customer-records-affected-5271746"
+    },
+    {
+      "field": "notified",
+      "edition": "2026-12-14.5",
+      "reason": "A customer notice dated 2025-07-31 preceded public reporting.",
+      "source": "https://www.straitstimes.com/singapore/data-breach-involving-cycle-carriage-customer-details-under-probe"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The decision counts people across customer records without allocating those people by location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
+      "reason": "The records belonged to Cycle & Carriage Singapore. The early announcement counted customer records and the later PDPC undertaking counted people."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
+      "reason": "Kept affected groups, different measures and earlier estimates separate. 1,935 NRIC numbers."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
+      "reason": "The records belonged to Cycle & Carriage Singapore. The early announcement counted customer records and the later PDPC undertaking counted people."
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 147110,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
+    "basis": "The records belonged to Cycle & Carriage Singapore. The early announcement counted customer records and the later PDPC undertaking counted people.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/cycle-carriage-data-breach-cybersecurity-incident-customer-records-affected-5271746",
+        "note": "Early reports counted about 147,000 records. The regulator later counted 147,110 individuals.",
+        "relation": "Different measure"
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/data-breach-involving-cycle-carriage-customer-details-under-probe",
+        "relation": "Different measure",
+        "note": "The Straits Times identifies the customer records as Cycle & Carriage Singapore’s. The later decision counts people."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "People in Cycle & Carriage Singapore customer records"
+  }
+}

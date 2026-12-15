@@ -1,0 +1,115 @@
+{
+  "id": "SG-2003",
+  "uuid": "83b4edea-599c-523e-b37d-da5517e496f5",
+  "organisation": "Nanyang Polytechnic",
+  "related": [],
+  "sector": "Education",
+  "title": "Personal and banking data of 240 alumni leaked",
+  "summary": "The Straits Times reported that information from a polytechnic system had been taken and posted online.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Bank details",
+    "Names"
+  ],
+  "impact": {
+    "value": 240,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2015-02-10",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
+      "published": "2015-02-10"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+  },
+  "citations": {
+    "disclosed": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
+    "impact": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "Reporting quotes a school notification confirming that names and bank account numbers were copied. The count covers alumni.",
+        "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+      }
+    },
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 240,
+      "qualifier": "exact",
+      "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Attributed report",
+    "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
+    "information_source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
+    "severity": "High",
+    "reason": "The reported fields include bank details, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+    },
+    {
+      "field": "status",
+      "edition": "2026-12-14.8",
+      "reason": "The cited publisher reports explicit confirmation of the incident.",
+      "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Reporting quotes a school notification confirming that names and bank account numbers were copied. The count covers alumni.",
+      "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers Nanyang Polytechnic alumni. It does not establish where each person lives.",
+      "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
+    "basis": "The figure covers Nanyang Polytechnic alumni. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

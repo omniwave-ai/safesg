@@ -1,0 +1,196 @@
+{
+  "id": "SG-5239",
+  "uuid": "842aeecb-47c2-5a7a-bd77-78d26e8c0afa",
+  "organisation": "OrangeTee & Tie",
+  "related": [],
+  "sector": "Housing",
+  "title": "Property agency databases taken in an extortion incident",
+  "summary": "The PDPC identified 245,752 customers, 10,526 agents and 305 employees in the records. These groups may overlap.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Bank details",
+    "Financial data"
+  ],
+  "impact": null,
+  "disclosed": "2021-08-06",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2023-04-17",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 37000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie",
+      "published": "2023-04-17"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/business/orangetee-data-security-breach-real-estate-2096391",
+      "published": "2021-08-06",
+      "publisher": "CNA"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/orangetee-real-estate-personal-data-breach-pdpa-customers-employees-3425291",
+      "published": "2023-04-18",
+      "publisher": "CNA"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Unknown",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/business/orangetee-data-security-breach-real-estate-2096391"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "people": {
+        "value": 245752,
+        "label": "Customers in the affected databases",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie",
+        "scope": "Singapore service"
+      },
+      "scope_note": {
+        "label": "The chart uses the customer group. Agents and employees are counted separately because the three groups can overlap.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+      }
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Customers in the affected databases",
+      "people": 245752,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents, bank details and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The chart uses the customer group. Agents and employees are counted separately because the three groups can overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "The chart uses the customer group. Agents and employees are counted separately because the three groups can overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.channelnewsasia.com/business/orangetee-data-security-breach-real-estate-2096391",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "profile",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie",
+      "reason": "Updated the population scope or estimate qualifier while preserving the reported number and harm assessment."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie",
+      "reason": "Kept affected groups, different measures and earlier estimates separate. 245,752 customers, 10,526 agents, 305 employees."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie",
+      "reason": "The chart uses the customer group from the Singapore property agency’s transaction records. Its agents and employees appear separately below."
+    }
+  ],
+  "figures": [
+    {
+      "value": 245752,
+      "unit": "customers",
+      "label": "Affected customers",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    },
+    {
+      "value": 10526,
+      "unit": "agents",
+      "label": "Affected agents",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    },
+    {
+      "value": 305,
+      "unit": "employees",
+      "label": "Affected employees",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie",
+    "basis": "The chart uses the customer group from the Singapore property agency’s transaction records. Its agents and employees appear separately below.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/business/orangetee-data-security-breach-real-estate-2096391",
+        "relation": "Context",
+        "note": "The real estate group announced the incident on 6 August 2021. The later PDPC decision separated customers, agents and staff."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/orangetee-real-estate-personal-data-breach-pdpa-customers-employees-3425291",
+        "relation": "Different measure",
+        "note": "CNA reported 256,583 across the listed groups. The chart uses the PDPC customer count and keeps staff and agents separate because the same person could appear in more than one group."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Customers in OrangeTee’s property transaction records"
+  }
+}

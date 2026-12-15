@@ -1,0 +1,216 @@
+{
+  "id": "SG-5197",
+  "uuid": "b3b92032-affa-51ac-bbfe-530e25377e22",
+  "organisation": "Eatigo International",
+  "related": [],
+  "sector": "Food services",
+  "title": "Restaurant booking database surfaced online",
+  "summary": "The reservation database covered about 2.76 million users. Early reporting identified about 400,000 accounts belonging to users in Singapore. Eatigo cautioned that some might no longer be active.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Contact details",
+    "Password data",
+    "Account information"
+  ],
+  "impact": {
+    "value": 2760000,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Regional"
+  },
+  "disclosed": "2020-10-31",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2023-03-10",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 62400,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international",
+      "published": "2023-03-10"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/personal-data-from-28-million-eatigo-accounts-stolen-put-up-for-sale-online",
+      "published": "2020-10-31",
+      "publisher": "The Straits Times"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/eatigo-data-breach-personal-information-millions-account-1307916",
+      "published": "2020-10-31",
+      "publisher": "CNA"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/eatigo-fined-data-breach-users-personal-data-sold-pdpc-3342326",
+      "published": "2023-03-13",
+      "publisher": "CNA"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international",
+    "disclosed": "https://www.straitstimes.com/tech/personal-data-from-28-million-eatigo-accounts-stolen-put-up-for-sale-online"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Offered for sale",
+      "scope_note": {
+        "label": "Paragraph 14 describes about 2.76 million individuals in the affected database. Only 154 datasets appeared in the public sample. The overall estimate includes other markets.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+      }
+    },
+    "scale": {
+      "band": "Mass",
+      "basis": "Reported population",
+      "people": 2760000,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Offered for sale",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international",
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
+    "possible": "Account misuse if credentials can be used"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 14 describes about 2.76 million individuals in the affected database. Only 154 datasets appeared in the public sample. The overall estimate includes other markets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 14 describes about 2.76 million individuals in the affected database. Only 154 datasets appeared in the public sample. The overall estimate includes other markets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 14 describes about 2.76 million individuals in the affected database. Only 154 datasets appeared in the public sample. The overall estimate includes other markets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "summary",
+      "reason": "The affected database covered about 2.76 million users. The available sample of 154 datasets was a different measure. The Singapore share of the database is unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The source counts the affected database. Its storage in Singapore does not establish the markets represented in that total.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source counts the affected database. Its storage in Singapore does not establish the markets represented in that total.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "summary",
+      "source": "https://www.straitstimes.com/tech/personal-data-from-28-million-eatigo-accounts-stolen-put-up-for-sale-online",
+      "reason": "The reservation database covered about 2.76 million users. Early reporting identified about 400,000 accounts belonging to users in Singapore. Eatigo cautioned that some might no longer be active."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international",
+      "reason": "CNA reported that the listing named Singapore, Hong Kong and Thailand. The PDPC counted about 2.76 million users overall. The Singapore estimate counts accounts, including older ones."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.straitstimes.com/tech/personal-data-from-28-million-eatigo-accounts-stolen-put-up-for-sale-online",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "figures",
+      "source": "https://www.straitstimes.com/tech/personal-data-from-28-million-eatigo-accounts-stolen-put-up-for-sale-online",
+      "reason": "Kept affected groups, different measures and earlier estimates separate. 400,000 accounts."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international",
+      "reason": "CNA reported that the listing named Singapore, Hong Kong and Thailand. The PDPC counted about 2.76 million users overall. The Singapore estimate counts accounts, including older ones."
+    }
+  ],
+  "figures": [
+    {
+      "value": 154,
+      "unit": "datasets",
+      "label": "Sample posted online",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
+    },
+    {
+      "label": "Accounts belonging to users in Singapore, reported in 2020",
+      "value": 400000,
+      "unit": "accounts",
+      "qualifier": "about",
+      "scope": "Singapore-specific",
+      "source": "https://www.straitstimes.com/tech/personal-data-from-28-million-eatigo-accounts-stolen-put-up-for-sale-online"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international",
+    "basis": "CNA reported that the listing named Singapore, Hong Kong and Thailand. The PDPC counted about 2.76 million users overall. The Singapore estimate counts accounts, including older ones.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/personal-data-from-28-million-eatigo-accounts-stolen-put-up-for-sale-online",
+        "relation": "Different measure",
+        "note": "The Straits Times reported 400,000 Singapore accounts within 2.8 million accounts. Eatigo cautioned that some were old accounts."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/eatigo-data-breach-personal-information-millions-account-1307916",
+        "relation": "Context",
+        "note": "CNA identified Singapore, Hong Kong and Thailand in the original account listing. These markets describe the reported reach. The reports give no Singapore count of unique people."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/eatigo-fined-data-breach-users-personal-data-sold-pdpc-3342326",
+        "relation": "Same figure",
+        "note": "CNA rounded the regulator’s estimate to 2.8 million users. Both accounts refer to the same database."
+      }
+    ],
+    "scope": "Regional",
+    "population_scope": "Regional",
+    "population_group": "Eatigo users in the older reservation database"
+  }
+}

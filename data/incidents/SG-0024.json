@@ -1,0 +1,99 @@
+{
+  "id": "SG-0024",
+  "uuid": "b79116e3-ab4c-5afd-9611-b350359bcc73",
+  "organisation": "National Cancer Centre Singapore",
+  "related": [
+    "NCCS"
+  ],
+  "sector": "Healthcare",
+  "title": "Email invitation exposed recipients on a cancer support mailing list",
+  "summary": "Visible addresses linked recipients to a sensitive health context and could identify workplaces. The centre apologised and reported the incident to MOH and the PDPC.",
+  "status": "Confirmed",
+  "category": "Email disclosure",
+  "information": [
+    "Contact details",
+    "Health context"
+  ],
+  "impact": null,
+  "disclosed": "2026-09-19",
+  "occurred": "2026-09-18",
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
+      "published": "2026-09-19"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces"
+  },
+  "citations": {
+    "occurred": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
+    "disclosed": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Recipients of a National Cancer Centre invitation could see other addresses. The report gives no recipient total.",
+        "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Health",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
+    "information_source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
+    "severity": "High",
+    "reason": "The reported fields include health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recipients of a National Cancer Centre invitation could see other addresses. The report gives no recipient total.",
+      "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The report describes recipients on a support mailing list. The size of that group remains unclear.",
+      "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
+    "basis": "The report describes recipients on a support mailing list. The size of that group remains unclear.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

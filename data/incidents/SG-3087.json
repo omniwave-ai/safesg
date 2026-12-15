@@ -1,0 +1,164 @@
+{
+  "id": "SG-3087",
+  "uuid": "5df98866-b53e-51a5-aedc-ce7a5f816a0a",
+  "organisation": "Challenger Technologies",
+  "related": [
+    "Xirlynx Innovations",
+    "ValueClub"
+  ],
+  "sector": "Retail",
+  "title": "ValueClub mailing disclosed member information",
+  "summary": "Challenger and Xirlynx received warnings over a membership mailing. The decision describes over 165,000 recipients, which does not establish the number of people whose information was exposed.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Names",
+    "Membership details"
+  ],
+  "impact": {
+    "value": 165306,
+    "unit": "members",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2016-04-21",
+    "outcome": "Warning",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations",
+      "published": "2016-04-21"
+    },
+    {
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/K3TXK1195GZYZ4RF/400163_Challenger%20Reaffirms%20Commitment%20to%20Data%20Privacy.pdf",
+      "published": "2016-04-21",
+      "publisher": "Challenger Technologies",
+      "role": "Issuer filing",
+      "scope": "Challenger discussed its entire ValueClub membership and corrective action. Only the 165,306 members identified by the regulator are counted in this incident."
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/karaoke-chain-fined-s50000-breaching-data-protection-law-5795346",
+      "published": "2016-04-21",
+      "publisher": "CNA"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The Commission counted 165,306 members whose information was sent to other members, including statements that had yet to be opened.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+      }
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 165306,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations",
+    "severity": "Moderate",
+    "reason": "The reported fields include names and membership details. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-14.8",
+      "reason": "The Commission counted 165,306 members whose information was sent to other members, including statements that had yet to be opened.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The Commission counted 165,306 members whose information was sent to other members, including statements that had yet to be opened.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations",
+      "reason": "The statement mailing was for customers in Challenger’s Singapore retail programme. The count includes people whose statements may never have been opened."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations",
+      "reason": "The statement mailing was for customers in Challenger’s Singapore retail programme. The count includes people whose statements may never have been opened."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/K3TXK1195GZYZ4RF/400163_Challenger%20Reaffirms%20Commitment%20to%20Data%20Privacy.pdf",
+      "reason": "Challenger discussed its entire ValueClub membership and corrective action. Only the 165,306 members identified by the regulator are counted in this incident."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-challenger-technologies-and-xirlynx-innovations",
+    "basis": "The statement mailing was for customers in Challenger’s Singapore retail programme. The count includes people whose statements may never have been opened.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/K3TXK1195GZYZ4RF/400163_Challenger%20Reaffirms%20Commitment%20to%20Data%20Privacy.pdf",
+        "relation": "Different measure",
+        "note": "Challenger discussed its entire ValueClub membership and corrective action. Only the 165,306 members identified by the regulator are counted in this incident."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/karaoke-chain-fined-s50000-breaching-data-protection-law-5795346",
+        "relation": "Context",
+        "note": "CNA reported the misdirected emails and the warnings. The headline financial penalty belongs to a different organisation."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Challenger ValueClub members in the statement mailing"
+  }
+}

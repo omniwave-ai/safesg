@@ -1,0 +1,130 @@
+{
+  "id": "SG-5208",
+  "uuid": "b8a89317-9c6f-5ce3-87ba-128948713506",
+  "organisation": "Genki Sushi",
+  "related": [],
+  "sector": "Food services",
+  "title": "Ransomware affected a restaurant operator’s personnel records",
+  "summary": "The affected server held data on current and former employees. The estimate describes the staff database.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Employment",
+    "Names",
+    "Identity documents",
+    "Bank details"
+  ],
+  "impact": {
+    "value": 360,
+    "qualifier": "about",
+    "unit": "employees",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-08-02",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 16000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
+      "published": "2019-08-02"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/five-companies-fined-a-total-of-117000-for-failing-to-secure-personal-data",
+      "published": "2019-08-07",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 360,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
+      "reason": "Current and former restaurant employees. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
+      "reason": "The payroll and attendance system belonged to the Singapore restaurant operation. The decision describes separate local and foreign employee identifiers. The incident prevented access to data. Investigators found no evidence of theft."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
+      "reason": "The payroll and attendance system belonged to the Singapore restaurant operation. The decision describes separate local and foreign employee identifiers. The incident prevented access to data. Investigators found no evidence of theft."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
+    "basis": "The payroll and attendance system belonged to the Singapore restaurant operation. The decision describes separate local and foreign employee identifiers. The incident prevented access to data. Investigators found no evidence of theft.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/five-companies-fined-a-total-of-117000-for-failing-to-secure-personal-data",
+        "relation": "Same figure",
+        "note": "The report describes the same group of about 360 current and former employees. It gives no separate breakdown by residence."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Current and former staff of Genki Sushi’s Singapore restaurants"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "SG-0041",
+  "uuid": "997115ff-3d23-5874-8865-d0e4fa62257b",
+  "organisation": "Goldheart Jewelry",
+  "related": [],
+  "sector": "Retail",
+  "title": "Jewellery retailer’s customer database was published online",
+  "summary": "The retailer became aware of the incident in May 2023. The database included names, email addresses and dates of birth, with shipping or billing addresses for a subset.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Dates of birth",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 41379,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": "2023-06-05",
+  "occurred": null,
+  "discovered": "2023-05-24",
+  "notified": null,
+  "regulatory": {
+    "published": "2026-01-08",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 58000,
+    "notified_pdpc": "2023-05-26",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd",
+      "published": "2026-01-08"
+    },
+    {
+      "url": "https://links.sgx.com/FileOpen/ALL%20-%20GH%20Medial%20Statement.ashx?App=Announcement&FileID=761629",
+      "published": "2023-06-05",
+      "publisher": "Goldheart",
+      "role": "Issuer filing",
+      "scope": "Goldheart announced close to 42,000 e-commerce customers. The later PDPC decision records 41,379 people. These describe the same incident."
+    },
+    {
+      "url": "https://www.businesstimes.com.sg/companies-markets/goldheart-discovers-data-breach-affecting-almost-42000-customers",
+      "published": "2023-06-06",
+      "publisher": "The Business Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd"
+  },
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd",
+    "disclosed": "https://links.sgx.com/FileOpen/ALL%20-%20GH%20Medial%20Statement.ashx?App=Announcement&FileID=761629"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 41379,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details, dates of birth and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://links.sgx.com/FileOpen/ALL%20-%20GH%20Medial%20Statement.ashx?App=Announcement&FileID=761629",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd",
+      "reason": "People who used Goldheart’s online store. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd",
+    "basis": "People who used Goldheart’s online store. The source gives no country breakdown for this group.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/FileOpen/ALL%20-%20GH%20Medial%20Statement.ashx?App=Announcement&FileID=761629",
+        "relation": "Different estimate",
+        "note": "Goldheart announced close to 42,000 e-commerce customers. The later PDPC decision records 41,379 people. These describe the same incident."
+      },
+      {
+        "source": "https://www.businesstimes.com.sg/companies-markets/goldheart-discovers-data-breach-affecting-almost-42000-customers",
+        "relation": "Context",
+        "note": "The Business Times dates Goldheart’s announcement to 5 June 2023 and repeats the early estimate. The incident concerned the online store."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "People who used Goldheart’s online store"
+  }
+}

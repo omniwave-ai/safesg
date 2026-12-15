@@ -1,0 +1,97 @@
+{
+  "id": "SG-2013",
+  "uuid": "7615a17d-2fd7-50c2-91dc-9f9cb9336f30",
+  "organisation": "IKEA Singapore",
+  "related": [],
+  "sector": "Retail",
+  "title": "Promotional email revealed 410 customer email addresses",
+  "summary": "A mailing error made recipients’ addresses visible to other people on the distribution list.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 410,
+    "qualifier": "exact",
+    "unit": "email addresses",
+    "scope": "Singapore-specific"
+  },
+  "disclosed": "2019-08-05",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach",
+      "published": "2019-08-05"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach"
+  },
+  "citations": {
+    "disclosed": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach",
+    "impact": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "limited": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach",
+    "information_source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach",
+    "severity": "Low",
+    "reason": "The recorded disclosure was limited to email addresses within a defined audience.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The mailing was sent to customers in Singapore. The measure counts addresses.",
+      "source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The mailing was sent to customers in Singapore. The measure counts addresses.",
+      "source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach",
+    "basis": "The mailing was sent to customers in Singapore. The measure counts addresses.",
+    "comparisons": [],
+    "scope": "Singapore-specific",
+    "population_scope": "Other figures only"
+  }
+}

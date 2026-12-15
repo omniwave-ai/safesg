@@ -1,0 +1,132 @@
+# SafeSG
+
+A public-interest register of data breaches affecting Singapore. The project makes reports traceable, separates public disclosure from regulatory publication and records corrections against stable IDs. The website reads from the same files as its exports.
+
+**Research edition through 14 December 2026 SGT.** [Open SafeSG](https://breaches.01-digital.com/) · [Contribute evidence](CONTRIBUTING.md) · [View the data](https://breaches.01-digital.com/#data). Public reports and regulatory decisions are real. The collection is selective and has not had independent editorial sign-off. It is not a live feed or a whole-of-Singapore total. This edition has no analytics, paid AI dependency, registration or embedded submission form.
+
+## Run locally
+
+Use Node 22 and npm. No credentials are needed.
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+Open `dist/index.html` directly or serve only the generated directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. The interactive index is self-contained. Static evidence pages and a no-script list accompany it. The output includes JSON, flattened CSV, an RSS snapshot, a schema and SHA-256 checksums. RSS items use original source links for this edition. An item without a known publication time has no RSS pubDate.
+
+For browser checks run `npm run check` with Chrome, or install Playwright Chromium and run `BROWSER_CHANNEL=chromium npm run check`. The tests cover six viewport widths, keyboard and pointer selections, search, date windows, links to sources, hash-based navigation, offline use and file equality. The frontend uses vanilla JavaScript, Motion mini, local Inter and JetBrains Mono, and build-time SVGs. See dist/THIRD-PARTY.txt after building.
+
+For touch checks, install Playwright WebKit with `node_modules/.bin/playwright install webkit` alongside Chrome, then run `npm run check:mobile` after building. Set `BROWSER_CHANNEL=chromium` to use Playwright Chromium instead of Chrome. The tests emulate small phones and landscape orientation. They exercise recent updates, date selection, the calendar, and the Open Data column picker, including returning to a field after inspecting an incident.
+
+## Find an incident or check a message
+
+Use the [timeline](https://breaches.01-digital.com/index.html) to search public disclosures by company, product or related name. A search can lead to earlier dates or matches recorded only in the other timeline. The default order is newest first. Latest activity compares the listing date with any later dated update, while the chart keeps its original date axis. Most people compares reported headcounts across locations and leaves incidents with only sessions, accounts or other units unranked.
+
+The [notice comparison](https://breaches.01-digital.com/notices.html) covers the last four weeks (28 Singapore calendar days) of public disclosures. Open each question for the evidence. The denominator is the number reviewed, shown beside total coverage. A missing answer can reflect limited reporting. The calendar gap uses the earliest documented individual notification, including a documented first group. An undated confirmation, planned contact, app check or regulator report cannot establish that date.
+
+Each incident has a short reader section, including loss-of-access cases. The linked incident advice and general precautions are labelled separately. See [CSA’s breach guidance](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2020-009/), [ScamShield’s helpline](https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/) and [bank contacts](https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/). The site collects no personal details. No alert is sent.
+
+Website and app icons in `src/brands.json` have exact organisation matches, embedded image bytes and source URLs. They remain third-party marks outside the open licences. The site shows names alone for all other organisations and performs no external icon lookups. Review permission and attribution before publication.
+
+## Explore or cite a selection
+
+Open [Open data](https://breaches.01-digital.com/data.html). The table lists each incident once using the public disclosure date where available and the principal regulatory publication date otherwise. The year filter uses that same listed date. “Has disclosure” includes cases with both dates. “PDPC only” excludes them. To count every regulatory publication by publication year use the PDPC timeline.
+
+Search and filter the table, choose columns, and sort by a header. The CSV includes every matching row in that order. It keeps stable IDs as well as date basis, people-count qualifiers and population scope where relevant. Full files below the table are unchanged by filters. The field guide describes 17 fields and recalculates coverage. History lists selected evidence-backed revisions. Use the citation with its edition number. The local copy action shares only a hash fragment to append to the same file. A hosted copy shares its URL.
+
+## Releases and the read-only API
+
+[Saved editions](https://breaches.01-digital.com/releases.html) lists the original exports from each archived build. Each directory under `dist/releases/<edition>/` preserves that edition’s public files, manifest and relative URLs. Early editions contain a record later merged into SG-0038. Use `releases/index.json` to compare versions. Verify each downloaded file against its own manifest before analysis. These are editorial snapshots. A deployment still needs to keep the versioned paths available.
+
+[Organisation histories](https://breaches.01-digital.com/organisations.html) group exact names, newest listing first. Each incident links to its sources. A shared service, brand or address alone cannot establish common ownership. Do not sum affected populations. [Contributor tasks](https://breaches.01-digital.com/worklists.html) shows the public evidence gaps. Select a question and download a CSV of all matches or prepare a correction for one record. Different questions may apply to one incident.
+
+The [API guide](https://breaches.01-digital.com/api.html) includes a working browser example. Serve `dist` as described above for HTTP access. Keep `api/` and `releases/` beside the HTML pages when copying the site. Each web page embeds the current register and local artwork. Earlier editions and API responses are separate files. Use the complete site ZIP for those links.
+
+| Relative path | Content |
+|---|---|
+| `api/v1/index.json` | Edition, resource paths, coverage and retired IDs |
+| `api/v1/incidents.json` | Latest summaries and links to full records |
+| `api/v1/incidents/SG-0001.json` | Full record under `record`, or a redirect description under `merged` for retired IDs |
+| `api/v1/organisations.json` | Exact organisation names and their incident IDs |
+| `api/v1/worklists.json` | Public tasks, eligibility guidance and IDs |
+| `releases/index.json` | Versioned data paths relative to the site root, record counts, changes and manifest hashes |
+
+These endpoints are static GET resources. Filter locally and follow the paths in each index. There is no submission service, authentication layer or live collector connection. The archive is versioned independently of the API format.
+
+
+## Explore scope and impact
+
+Open [Impact](https://breaches.01-digital.com/impact.html) after building. The combined view counts each stable ID once. The matrix cross-tabulates the reported population and potential harm to one person. It includes unknowns. Select a cell or bar to read the incidents in reverse date order. The two separate timelines use their own dates. In the combined view a disclosure date takes precedence, then the PDPC publication date. Select a gap in the coverage chart to find records that would benefit from a new public source.
+
+SafeSG 1.0 uses a [local set of rules](src/impact.js), [published method](https://breaches.01-digital.com/#method) and [worked examples](test/impact.test.mjs). We distinguish information types, the principal exposure or disruption, confidence, potential privacy harm and separately evidenced consequences. An operational impact can be serious even if the privacy rating is unassessed. Provider links capture only relationships that have been coded. Multiple services can share an incident.
+
+Of 402 records in edition 2026-12-14.12, 238 have a defensible population band, 266 have a provisional privacy rating and 191 have both. Some population estimates describe a specified subgroup. The remaining units and bounds are preserved for inspection. The rules draw on [VERIS attributes](https://verisframework.org/attributes.html) and [ENISA’s severity methodology](https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf). All 402 profiles await independent review. SafeSG assigns no regulatory status and makes no finding of actual harm from a rating.
+
+### Which people does the figure cover?
+
+The [geography chart](https://breaches.01-digital.com/impact.html#impact?section=geography) has two views. Each counts incidents once. The people view uses an affected population estimate, which can describe a subgroup. The reported figures view uses the headline measure where possible and can include records or accounts. A Singapore service can have users abroad. A Singapore group must have explicit geographic evidence. Neither category by itself establishes citizenship.
+
+| Coverage in the cited source | People view | Reported figures view |
+| --- | ---: | ---: |
+| Explicit Singapore group | 6 | 9 |
+| Singapore service or programme | 97 | 123 |
+| Regional | 3 | 4 |
+| Global | 1 | 2 |
+| Multiple markets with unclear extent | 2 | 3 |
+| Location unspecified | 129 | 209 |
+| Only other measures or bounds | 112 | — |
+| No usable figure found | 52 | 52 |
+| All incidents | 402 | 402 |
+
+The summary groups regional, global and other cross-border counts under **Across markets**. Use **Show full breakdown** to see them separately. Select a bar and choose **Most people affected** to rank the named groups by headcount. The list rounds larger numbers to three significant figures. Open a record for its source amount and any local subsets. [Largest counts with location unspecified](https://breaches.01-digital.com/impact.html#impact?pick=gUnlocated&sort=largest)
+
+A second review covered 149 populations with an unspecified location and 151 records with a single source. The lists shared 129 records. Across the 171 IDs, we added 32 public source URLs and established eight more disclosure dates. We linked 19 more groups to a Singapore service. The evidence does not establish their residence. For example, [Fullerton Health](data/incidents/SG-2023.json) explicitly limited the affected service to Singapore. [ShopBack](data/incidents/SG-5198.json) issued notices in several countries without reporting how many users came from each. The ranked view distinguishes records lost to disruption from confirmed copying.
+
+We identified one duplicate. The [Riverfront Residences email](data/incidents/SG-0038.json) appears in two decisions about different parties. The public JSON lists the old ID, UUID and replacement under `merges`. The [original file](data/merged/SG-5510.json) remains available for audit. Open an old incident link to reach the surviving record. The [contribution page](https://breaches.01-digital.com/#contribute) lists the largest single-source populations across the register.
+
+A wider figure can include a Singapore subset. For [Love, Bonito in 2019](data/incidents/SG-3225.json), the company reported 4,474 people in Singapore within 5,561 customers overall. The wider population determines the chart category. Use the local figures list to find the subset. Never add the two. Compare the scope, date, unit and qualifier on each source before reusing an estimate. A repeated statement may have only one origin. The collector revisits gaps and flags possible updates privately.
+
+## Read the numbers
+
+The 91 public disclosures and 348 incidents with a PDPC publication overlap on 37 records. This gives 402 distinct incidents supported by 590 distinct public URLs. The regulatory timeline groups events by 342 principal publication URLs. Six of those publications each cover two separate events. Three more PDPC URLs are citations on existing incidents. The index therefore links 345 of 388 selected publications. The other 43 include decisions about unrelated obligations and unresolved cases. Only count a combined penalty once. These figures cannot establish a national penalty total.
+
+The [contribution page](https://breaches.01-digital.com/#contribute) lists 16 investigations still missing an original public notice. These are a separate group from the unlinked PDPC publications. All 402 records include a first-pass, source-linked assessment. Unknown means the evidence available for that assessment was insufficient. These local classifications still require independent review.
+
+An incident qualifies when a source establishes a connection to Singapore. A multi-market disclosure can qualify even if the publisher gives no Singapore breakdown. Use the geographic scope on each figure. In either timeline, search for an organisation and follow **Show all dates** to find earlier matches while retaining other filters.
+
+The disclosure and PDPC timelines close on `release.through`. Dated follow-ups to existing records may be included up to `release.updates_through`, no later than compilation. The register links to those extra updates separately. For example, Changi Airport Group updated its 10 December notice on 15 December. The incident remains on 10 December and contributes a single disclosure.
+
+The 7-day, 4-week, 90-day and 365-day ranges end on the last complete Singapore calendar day of the edition. All covers the full register. Periods include both end dates. The data is intentionally frozen so a reader opening the same release later can reproduce the counts. The compact chart uses daily, weekly, monthly and annual buckets depending on range. Pattern totals use only matching incidents. Overlapping data types can add up to more than the incident count. Sectors are editorial classifications of the principal service or operator, with no denominator for measuring risk. Coverage is concentrated in late 2026. Select All to explore the historical years. Counts reflect coverage in this snapshot and cannot establish a national trend.
+
+The accounting rules and contribution workflow are in [CONTRIBUTING.md](CONTRIBUTING.md). SafeSG draws on [VERIS](https://verisframework.org/veris-overview.html) and the [VERIS Community Database](https://github.com/vz-risk/VCDB). The local schema is not a VERIS export.
+
+## Trace a figure or reproduce a chart
+
+Open [Patterns](https://breaches.01-digital.com/#patterns?days=0) to change the date pair and expand a bar. Each group lists organisations by the later date in the pair, newest first. Ties use the more recent start date, then the stable ID. The effects chart uses the selected timeline date. Under Sources, each publisher lists its most recently dated reports first. In this edition, 31 of 91 disclosures have both a detection date and a public date. The median is seven Singapore calendar days. Collection is selective and delays are unknown for the other 60. The sample cannot establish a national average or regulatory compliance.
+
+| File in dist | Interpretation |
+| --- | --- |
+| incidents.json and incidents.csv | One row or object per incident. Full JSON preserves groups, changes and source scope. |
+| impact.csv | One row per incident with a population basis, original count and unit, scope, groups, principal effect, confidence, rationale, possible and documented consequences, provider links, source URLs and review status. Use JSON for separate subgroups. |
+| geography.csv | Each measure, its role and scope, citation, comparison notes and research priority. Both impact and geography exports also include the summary category, named population where available and the people source. An empty measure preserves incidents with no usable figure. Count distinct IDs. The rows can overlap. |
+| evidence.csv | One field reference per line. Where only a page update is dated, the CSV fills `source_updated` and leaves `source_published` blank. The same cited page may support several facts. Assessment fields reflect editorial interpretation. A citation is a path to check a claim. |
+| intervals.csv | Each measured pair with both sources and the difference between calendar dates. Missing or reversed dates are excluded. Filter by interval and the relevant register IDs to reproduce a chart. |
+| revisions.csv | Selected editorial changes since edition 2026-12-14.4. The initial assessment backfill and citation migration are release-wide changes. |
+| notices.json | One entry per ID with the date and source when established, optional editorial review and general precautions. Null denotes missing evidence. |
+| health.json | A dated summary of publisher and service checks. The build reads an approved snapshot and never loads the private database. |
+
+The [source index](https://breaches.01-digital.com/#sources) shows the last completed cycle included in the build and labels the snapshot when more than two expected intervals have passed. A dated snapshot cannot indicate whether newer private runs succeeded. Service status observations stay separate from personal data incidents.
+
+## Collect and screen evidence
+
+The [collector guide](collectors/README.md) describes direct news and government feeds, separate outage monitoring, optional Codex screening and source checks. The maintainer has scheduled private Codex runs every four hours. Installing this package does not schedule anything. Changes to the review queue have no effect on the public snapshot. A contributor can edit the curated records and build the site without running the pipeline.
+
+## Publication and reuse
+
+The website publishes only the generated directory. The source scanner works separately. Only reviewed, public facts and the included health snapshot belong in the site. When serving the website, keep the status file beside the index. The browser checks `status.json` once per minute while visible, with an immediate check on reconnection. This tests site reachability from the reader’s browser. No scanner activity, visitor history or uptime percentage is inferred. Local files make no network requests.
+
+For deployment, build from a clean checkout, run the tests, check the route in [wrangler.jsonc](wrangler.jsonc) and use `wrangler deploy` with the hosting account. The route applies only to the SafeSG subdomain. The contributor workflow has no publishing credentials.
+
+Original software uses the [MIT licence](LICENSE). Original data and documentation use [CC BY 4.0](LICENSE-DATA.md). Third-party marks, source publications and dependencies retain their own terms. The build writes the attribution list to `dist/THIRD-PARTY.txt`. The project uses original publisher links and does not include scraped article archives or private intake files.

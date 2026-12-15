@@ -1,0 +1,148 @@
+{
+  "id": "SG-0026",
+  "uuid": "d72cab78-b412-5f87-afdd-99ff17adf7f2",
+  "organisation": "Love, Bonito",
+  "related": [],
+  "sector": "Retail",
+  "title": "Love, Bonito confirms customer account data incident",
+  "summary": "Love, Bonito confirmed that some customers’ account information was affected. It identified possible exposure of order history, contact information and partial card details. Full card numbers and security codes were excluded.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Dates of birth",
+    "Contact details",
+    "Addresses",
+    "Financial data",
+    "Email addresses",
+    "Orders and bookings"
+  ],
+  "impact": null,
+  "disclosed": "2026-07-30",
+  "occurred": null,
+  "discovered": "2026-07-26",
+  "notified": "2026-07-30",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/love-bonito-customers-personal-information-possibly-exposed-in-data-breach",
+      "published": "2026-07-30"
+    },
+    {
+      "url": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know",
+      "publisher": "Love, Bonito",
+      "published": "2026-07-30",
+      "role": "Organisation notice",
+      "scope": "The Singapore help centre confirms the 26 July incident and lists categories that may have been affected. The article was created on 30 July and edited on 5 August."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
+  },
+  "citations": {
+    "discovered": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know",
+    "notified": "https://www.straitstimes.com/singapore/love-bonito-customers-personal-information-possibly-exposed-in-data-breach",
+    "disclosed": "https://www.straitstimes.com/singapore/love-bonito-customers-personal-information-possibly-exposed-in-data-breach"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "scope_note": {
+        "label": "The retailer said affected customers received an email. It gave no total and did not identify which fields applied to each customer.",
+        "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know",
+    "information_source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/love-bonito-customers-personal-information-possibly-exposed-in-data-breach"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-14.8",
+      "reason": "Use the organisation’s own confirmation of the incident.",
+      "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-14.8",
+      "reason": "The retailer said affected customers received an email. It gave no total and did not identify which fields applied to each customer.",
+      "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
+    },
+    {
+      "field": "status",
+      "edition": "2026-12-14.8",
+      "reason": "The cited publisher reports explicit confirmation of the incident.",
+      "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The retailer said affected customers received an email. It gave no total and did not identify which fields applied to each customer.",
+      "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The July 2026 notice gives no number of affected customers. The 2019 customer count belongs to a different incident.",
+      "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
+    }
+  ],
+  "geography": {
+    "source": "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know",
+    "basis": "The July 2026 notice gives no number of affected customers. The 2019 customer count belongs to a different incident.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/love-bonito-customers-personal-information-possibly-exposed-in-data-breach",
+        "note": "The Straits Times reports that customers in Singapore were notified and the email gave no headcount.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

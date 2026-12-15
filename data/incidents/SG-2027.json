@@ -1,0 +1,111 @@
+{
+  "id": "SG-2027",
+  "uuid": "1f26b647-39bc-58fa-b55d-5a192f43a708",
+  "organisation": "Mobile Guardian",
+  "related": [
+    "Ministry of Education",
+    "MOE"
+  ],
+  "sector": "Education",
+  "title": "School device portal exposed parent and staff information",
+  "summary": "The Ministry of Education said names and email addresses were accessed at five primary and 122 secondary schools. This was the April incident.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Email addresses"
+  ],
+  "impact": null,
+  "disclosed": "2024-04-19",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Ministry of Education",
+      "url": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems",
+      "published": "2024-04-19"
+    },
+    {
+      "publisher": "MDDI",
+      "url": "https://www.mddi.gov.sg/newsroom/pq-on-potential-violations-in-recent-mobile-guardian-data-breach-incident/",
+      "published": "2024-05-07"
+    },
+    {
+      "publisher": "Ministry of Education",
+      "url": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps",
+      "published": "2024-05-07"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems"
+  },
+  "citations": {
+    "disclosed": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "Mobile Guardian",
+          "service": "Singapore schools",
+          "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems",
+    "information_source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems",
+    "severity": "Moderate",
+    "reason": "The reported fields include names and email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The earlier Mobile Guardian incident involved contact details. The later device-wipe count belongs to a different event.",
+      "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems"
+    }
+  ],
+  "geography": {
+    "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems",
+    "basis": "The earlier Mobile Guardian incident involved contact details. The later device-wipe count belongs to a different event.",
+    "comparisons": [
+      {
+        "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps",
+        "note": "The later reply describes the first incident. Student device losses in August concern a separate event.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

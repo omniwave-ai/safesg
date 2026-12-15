@@ -1,0 +1,172 @@
+{
+  "id": "SG-3401",
+  "uuid": "eb601a0c-c1c6-58a0-8f9b-36551da84efe",
+  "organisation": "Koh Brothers group companies",
+  "related": [
+    "KB Group Entities",
+    "Koh Brothers Development"
+  ],
+  "sector": "Construction",
+  "title": "Files deleted and encrypted across related companies",
+  "summary": "The incident affected multiple companies in the group. The information belonged mainly to current and former employees.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Contact details",
+    "Addresses",
+    "Identity documents",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 11718,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": "2023-12-04",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-09-25",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities",
+      "published": "2024-09-25"
+    },
+    {
+      "url": "https://links.sgx.com/FileOpen/KBGL-Cybersecurity_Incident.ashx?App=Announcement&FileID=779870",
+      "published": "2023-12-04",
+      "publisher": "Koh Brothers Group",
+      "role": "Issuer filing",
+      "scope": "The issuer reported unauthorised access and encryption at subsidiaries in December 2023. The PDPC subsequently described the employees and other people affected."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality",
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities",
+    "disclosed": "https://links.sgx.com/FileOpen/KBGL-Cybersecurity_Incident.ashx?App=Announcement&FileID=779870"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The overall figure covers files encrypted or deleted. The regulator distinguishes a group of 5,748 people whose information was confirmed taken.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+      }
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 11718,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The overall figure covers files encrypted or deleted. The regulator distinguishes a group of 5,748 people whose information was confirmed taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "The overall figure covers files encrypted or deleted. The regulator distinguishes a group of 5,748 people whose information was confirmed taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://links.sgx.com/FileOpen/KBGL-Cybersecurity_Incident.ashx?App=Announcement&FileID=779870",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities",
+      "reason": "Mainly current and former staff of the affected subsidiaries. The source gives no country breakdown for this group."
+    }
+  ],
+  "figures": [
+    {
+      "value": 5748,
+      "unit": "people",
+      "label": "Individuals confirmed to have had data taken",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities",
+    "basis": "Mainly current and former staff of the affected subsidiaries. The source gives no country breakdown for this group.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/FileOpen/KBGL-Cybersecurity_Incident.ashx?App=Announcement&FileID=779870",
+        "relation": "Context",
+        "note": "The issuer reported unauthorised access and encryption at subsidiaries in December 2023. The PDPC subsequently described the employees and other people affected."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Mainly current and former staff of the affected subsidiaries"
+  }
+}

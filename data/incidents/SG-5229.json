@@ -1,0 +1,130 @@
+{
+  "id": "SG-5229",
+  "uuid": "19053b7d-ffb4-5460-a7dd-bc5cb43cb0e7",
+  "organisation": "MDIS Corporation",
+  "related": [],
+  "sector": "Education",
+  "title": "Course registration spreadsheet accessible through a link",
+  "summary": "The spreadsheet contained personal information about people who had registered for courses.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Education",
+    "Names",
+    "Employment",
+    "Identity documents",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 304,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2020-08-03",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 10000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
+      "published": "2020-08-03"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
+      "published": "2020-08-06",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 304,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
+      "reason": "People who registered for courses. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
+      "reason": "The registration data supported course administration and verification for Singapore’s SkillsFuture credits. The source gives no residential breakdown or count of credit claimants."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
+      "reason": "The registration data supported course administration and verification for Singapore’s SkillsFuture credits. The source gives no residential breakdown or count of credit claimants."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
+    "basis": "The registration data supported course administration and verification for Singapore’s SkillsFuture credits. The source gives no residential breakdown or count of credit claimants.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
+        "relation": "Same figure",
+        "note": "The Straits Times described more than 300 people in the course registration file. The PDPC specified 304."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Course applicants in MDIS’s Singapore training system"
+  }
+}

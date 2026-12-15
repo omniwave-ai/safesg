@@ -1,0 +1,104 @@
+{
+  "id": "SG-2006",
+  "uuid": "233ca01f-d64c-587b-924c-e8d20448da59",
+  "organisation": "oBike",
+  "related": [],
+  "sector": "Technology",
+  "title": "Bike-sharing app exposed names and ride locations",
+  "summary": "The original investigation identified exposed information about users in Singapore and other countries. The operator later acknowledged the leak. No Singapore count was established.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Names",
+    "Location data"
+  ],
+  "impact": null,
+  "disclosed": "2017-11-30",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/transport/obike-reviewing-app-security-after-international-user-data-leak",
+      "published": "2017-12-07"
+    },
+    {
+      "publisher": "BR Data and BR Recherche",
+      "url": "https://www.br.de/nachricht/datenleck-obike-104.html",
+      "published": "2017-11-30",
+      "scope": "The original investigation specifically includes Singapore among the countries where user records were observed.",
+      "role": "Original investigation"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.br.de/nachricht/datenleck-obike-104.html"
+  },
+  "citations": {
+    "disclosed": "https://www.br.de/nachricht/datenleck-obike-104.html"
+  },
+  "revisions": [
+    {
+      "field": "disclosed",
+      "edition": "2026-12-14.4",
+      "reason": "An earlier public report moved the date from 2017-12-07 to 2017-11-30.",
+      "source": "https://www.br.de/nachricht/datenleck-obike-104.html"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.br.de/nachricht/datenleck-obike-104.html"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "Reporting describes affected users in multiple countries. A count of countries cannot establish the number of people.",
+      "source": "https://www.br.de/nachricht/datenleck-obike-104.html"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity",
+      "Travel & location"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.br.de/nachricht/datenleck-obike-104.html",
+    "information_source": "https://www.br.de/nachricht/datenleck-obike-104.html",
+    "severity": "Moderate",
+    "reason": "The reported fields include names and location data. They may identify someone or reveal personal activity.",
+    "possible": "Inference of movements or routines"
+  },
+  "geography": {
+    "source": "https://www.br.de/nachricht/datenleck-obike-104.html",
+    "basis": "Reporting describes affected users in multiple countries. A count of countries cannot establish the number of people.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/transport/obike-reviewing-app-security-after-international-user-data-leak",
+        "note": "The report describes a multi-country incident. A count of countries is a different measure from riders affected.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

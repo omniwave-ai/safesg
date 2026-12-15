@@ -1,0 +1,117 @@
+{
+  "id": "SG-5289",
+  "uuid": "e5211ab6-bb23-52b8-b4bd-917b3bc3dbf9",
+  "organisation": "Spize Concepts",
+  "related": [],
+  "sector": "Food services",
+  "title": "Customer information exposed through a public link",
+  "summary": "The restaurant operator’s ordering service exposed information on about 148 customers through a publicly accessible link.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Orders and bookings",
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 148,
+    "qualifier": "about",
+    "unit": "customers",
+    "scope": "Singapore-specific"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-07-04",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 20000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts",
+      "published": "2019-07-04"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 148,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts",
+    "severity": "Moderate",
+    "reason": "The reported fields include orders and bookings, names, contact details, email addresses and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Recomputed the provisional assessment using the data types and circumstances documented in the source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The decision ties the orders to Singapore customers of the food outlets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The decision ties the orders to Singapore customers of the food outlets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts",
+    "basis": "The decision ties the orders to Singapore customers of the food outlets.",
+    "comparisons": [],
+    "scope": "Singapore-specific",
+    "population_scope": "Singapore-specific"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "SG-0011",
+  "uuid": "9ecddd80-5acc-552d-86b3-5f8138088579",
+  "organisation": "YMCA of Singapore",
+  "related": [
+    "Youth For Causes"
+  ],
+  "sector": "Community",
+  "title": "YMCA investigates possible exposure through Youth For Causes portal",
+  "summary": "Investigators confirmed access to the portal but could not determine whether personal data was retrieved. The linked database contained some full or partial NRIC numbers.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Dates of birth",
+    "Education"
+  ],
+  "impact": {
+    "value": 13000,
+    "unit": "people",
+    "qualifier": "possibly over",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2026-11-21",
+  "occurred": null,
+  "discovered": "2026-10-19",
+  "notified": "2026-11-21",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441",
+      "published": "2026-11-21"
+    },
+    {
+      "publisher": "YMCA of Singapore",
+      "url": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+      "published": "2026-11-21",
+      "scope": "The investigation confirmed access to the portal. It could not determine whether anyone copied the personal data.",
+      "role": "Organisation notice"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-10",
+      "text": "YMCA said it was sending SMS notices to people it could not reach by email. It advised recipients to avoid replying with personal details and to check messages with its incident response team.",
+      "source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/"
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/"
+  },
+  "citations": {
+    "discovered": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+    "notified": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+    "disclosed": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+    "impact": "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+    "information_source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers the YMCA Youth For Causes portal in Singapore. It does not establish where each person lives.",
+      "source": "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the YMCA Youth For Causes portal in Singapore. It does not establish where each person lives.",
+      "source": "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441"
+    },
+    {
+      "edition": "2026-12-14.12",
+      "field": "updates",
+      "source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+      "reason": "The organisation added a dated follow-up for people it could not reach by email."
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441",
+    "basis": "The figure covers the YMCA Youth For Causes portal in Singapore. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+        "note": "The portal notice describes the investigation. The reported figure remains a potentially affected group.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

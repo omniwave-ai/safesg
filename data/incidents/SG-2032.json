@@ -1,0 +1,112 @@
+{
+  "id": "SG-2032",
+  "uuid": "a7d8076c-4554-5bd5-b564-7885a731cec4",
+  "organisation": "Singpass",
+  "related": [],
+  "sector": "Public services",
+  "title": "Possible access to sign-in details of 1,560 Singpass users",
+  "summary": "The government reported possible unauthorised access to account details. Password resets affected 419 users in this group.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Account information",
+    "Password data"
+  ],
+  "impact": {
+    "value": 1560,
+    "qualifier": "up to",
+    "unit": "users",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2014-06-04",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "GovTech Singapore",
+      "url": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
+      "published": "2014-06-04"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/"
+  },
+  "citations": {
+    "disclosed": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
+    "impact": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/"
+  },
+  "figures": [
+    {
+      "label": "Passwords reset in the affected group",
+      "value": 419,
+      "unit": "passwords",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/"
+    }
+  ],
+  "revisions": [
+    {
+      "field": "title",
+      "reason": "The government notice counts affected users. The number of password resets is recorded separately.",
+      "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
+      "edition": "2026-12-14.5"
+    },
+    {
+      "field": "impact",
+      "reason": "The government notice counts affected users. The number of password resets is recorded separately.",
+      "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
+      "edition": "2026-12-14.5"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers Singpass accounts in the national digital identity system. It does not establish where each person lives.",
+      "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/"
+    },
+    "groups": [
+      "Account access"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
+    "information_source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "geography": {
+    "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
+    "basis": "The figure covers Singpass accounts in the national digital identity system. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

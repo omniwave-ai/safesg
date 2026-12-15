@@ -1,0 +1,39 @@
+name: Public evidence or correction
+description: Link a public source about a Singapore incident or correct a specific field.
+title: "[Evidence] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use a published article, issuer notice or regulator link.
+        Do not paste exposed details, private correspondence, screenshots, leaked files, credentials or personal identifiers.
+        Do not report an unpatched vulnerability here. Contact the service through its security channel.
+  - type: input
+    id: record
+    attributes:
+      label: Organisation and existing SG ID if known
+      placeholder: "Organisation · SG-0000 or new report"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Original public source URL
+      description: Use the publisher's page. Leave breach databases and uptime monitors out of submissions.
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What does the source establish?
+      description: Give the Singapore connection, source date and specific correction. For a number, include its unit, region and whether it is an estimate. Refer to a page or paragraph where possible.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I used public sources and left out private material and affected individuals’ details.
+          required: true

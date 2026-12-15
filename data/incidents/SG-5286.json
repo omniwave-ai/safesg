@@ -1,0 +1,127 @@
+{
+  "id": "SG-5286",
+  "uuid": "5b55e965-eced-5c53-844e-1d57e40f6bab",
+  "organisation": "Whiz Communications",
+  "related": [],
+  "sector": "Telecommunications",
+  "title": "Customer data was extracted over five days",
+  "summary": "The provider confirmed the incident in April 2023. Investigators counted 24,323 successful extractions from the customer management system.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Identity documents"
+  ],
+  "impact": {
+    "value": 24323,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2023-05-11",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-03-21",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 9000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications",
+      "published": "2024-03-21"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/whizcomms-data-breach-50-of-customers-affected-notified-on-may-10",
+      "published": "2023-05-11",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Hacking",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications",
+    "disclosed": "https://www.straitstimes.com/singapore/whizcomms-data-breach-50-of-customers-affected-notified-on-may-10"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 24323,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications"
+    },
+    "groups": [
+      "Identity documents"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications",
+      "reason": "Subscribers to WhizComms’ Singapore telecom services. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.straitstimes.com/singapore/whizcomms-data-breach-50-of-customers-affected-notified-on-may-10",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications",
+      "reason": "Subscribers to WhizComms’ Singapore telecom services. The service is based in Singapore. Residence was not reported."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-whiz-communications",
+    "basis": "Subscribers to WhizComms’ Singapore telecom services. The service is based in Singapore. Residence was not reported.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/whizcomms-data-breach-50-of-customers-affected-notified-on-may-10",
+        "relation": "Same figure",
+        "note": "WhizComms initially reported about 24,000 customers. The regulator recorded 24,323 successful extractions linked to that many people."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Subscribers to WhizComms’ Singapore telecom services"
+  }
+}

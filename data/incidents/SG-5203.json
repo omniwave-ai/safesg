@@ -1,0 +1,156 @@
+{
+  "id": "SG-5203",
+  "uuid": "65afdd6e-9c6d-5a71-ba55-6d975c38435e",
+  "organisation": "FortyTwo",
+  "related": [],
+  "sector": "Retail",
+  "title": "Retail site captured customer login and payment information",
+  "summary": "Login details for 6,241 people were captured. The PDPC also identified 98 people whose payment card details were affected.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Email addresses",
+    "Password data",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 6241,
+    "qualifier": "exact",
+    "unit": "login records",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2023-05-11",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 8000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo",
+      "published": "2023-05-11"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches",
+      "published": "2023-05-12",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "people": {
+        "value": 6241,
+        "label": "People whose login information was captured",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo",
+        "scope": "Unknown"
+      },
+      "scope_note": {
+        "label": "The PDPC identifies 6,241 individuals whose login details were captured. It also identifies 98 people with payment card data affected. The groups are shown separately.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+      }
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "People whose login information was captured",
+      "people": 6241,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+    },
+    "groups": [
+      "Finance",
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo",
+    "severity": "Very high",
+    "reason": "The reported fields include financial data and password data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Account misuse if credentials can be used"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC identifies 6,241 individuals whose login details were captured. It also identifies 98 people with payment card data affected. The groups are shown separately.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC identifies 6,241 individuals whose login details were captured. It also identifies 98 people with payment card data affected. The groups are shown separately.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo",
+      "reason": "This chart uses the login group. The regulator describes a further 98 card exposures, listed separately so readers can distinguish the risks."
+    }
+  ],
+  "figures": [
+    {
+      "value": 98,
+      "unit": "people",
+      "label": "People whose card details were affected",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo",
+    "basis": "This chart uses the login group. The regulator describes a further 98 card exposures, listed separately so readers can distinguish the risks.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches",
+        "relation": "Different measure",
+        "note": "The Straits Times reported 6,339 customers across the two groups. The PDPC separately describes 6,241 logins and 98 payment card exposures."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Shoppers whose login details were captured"
+  }
+}

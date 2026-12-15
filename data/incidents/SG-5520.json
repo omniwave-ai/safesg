@@ -1,0 +1,169 @@
+{
+  "id": "SG-5520",
+  "uuid": "8f6280b1-5337-5ba8-99d8-0b0860751cae",
+  "organisation": "Singapore Kindness Movement",
+  "related": [],
+  "sector": "Community",
+  "title": "Complainant’s name and email address disclosed without consent",
+  "summary": "The organisation shared the details with another person in August and September 2022 during its handling of a complaint.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 1,
+    "qualifier": "exact",
+    "unit": "complainant",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2024-11-25",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2026-11-25",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
+      "published": "2026-11-25"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/martin-piper-singapore-kindness-movement-carol-loi-sg-families-4769161",
+      "published": "2024-11-25",
+      "publisher": "CNA"
+    },
+    {
+      "url": "https://www.elitigation.sg/gd/s/2025_SGHC_173",
+      "published": "2025-08-29",
+      "publisher": "Singapore High Court",
+      "role": "Official finding",
+      "scope": "The High Court identified one complainant whose name and email were shared. It distinguished its finding on consent from the separate question of loss."
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/personal-data-protection-pdpa-breach-singapore-kindness-movement-5322331",
+      "published": "2025-08-29",
+      "publisher": "CNA"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2025-08-29",
+      "source": "https://www.elitigation.sg/gd/s/2025_SGHC_173",
+      "text": "The High Court found that the disclosure breached consent and purpose requirements. The claimant did not establish compensable loss.",
+      "reporting": [
+        "https://www.channelnewsasia.com/singapore/personal-data-protection-pdpa-breach-singapore-kindness-movement-5322331"
+      ]
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
+    "disclosed": "https://www.channelnewsasia.com/singapore/martin-piper-singapore-kindness-movement-carol-loi-sg-families-4769161"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Individual",
+      "basis": "Reported population",
+      "people": 1,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
+    "severity": "Moderate",
+    "reason": "The reported fields include names and email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
+      "reason": "The complainant identified in the disclosure. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
+      "reason": "The complaint concerned the charity’s local programme. The court and the PDPC describe a disclosure to another person. The complainant’s residence was not part of the finding."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "disclosed",
+      "source": "https://www.channelnewsasia.com/singapore/martin-piper-singapore-kindness-movement-carol-loi-sg-families-4769161",
+      "reason": "Linked the earliest public account found to the existing incident. A later regulatory decision has its own date."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "updates",
+      "source": "https://www.elitigation.sg/gd/s/2025_SGHC_173",
+      "reason": "The High Court found that the disclosure breached consent and purpose requirements. The claimant did not establish compensable loss."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
+      "reason": "The complaint concerned the charity’s local programme. The court and the PDPC describe a disclosure to another person. The complainant’s residence was not part of the finding."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
+    "basis": "The complaint concerned the charity’s local programme. The court and the PDPC describe a disclosure to another person. The complainant’s residence was not part of the finding.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/martin-piper-singapore-kindness-movement-carol-loi-sg-families-4769161",
+        "relation": "Context",
+        "note": "CNA reported on the initial proceedings in November 2024. The appeal and regulatory decision concern the same disclosure."
+      },
+      {
+        "source": "https://www.elitigation.sg/gd/s/2025_SGHC_173",
+        "relation": "Same figure",
+        "note": "The High Court identified one complainant whose name and email were shared. It distinguished its finding on consent from the separate question of loss."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/personal-data-protection-pdpa-breach-singapore-kindness-movement-5322331",
+        "relation": "Context",
+        "note": "CNA reported the appeal ruling. It is a later development in the same complaint."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "One complainant to the Singapore Kindness Movement"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "SG-1018",
+  "uuid": "e5c8b705-c533-5f57-bb86-64d73553cc79",
+  "organisation": "Bee Cheng Hiang",
+  "related": [],
+  "sector": "Food services",
+  "title": "Marketing email exposed addresses within batches of recipients",
+  "summary": "A bulk mailing made other recipients’ addresses visible within each batch. Only email addresses were affected. The PDPC counted 95,364 people across the mailing.",
+  "status": "Confirmed",
+  "category": "Email disclosure",
+  "information": [
+    "Contact details"
+  ],
+  "impact": {
+    "value": 95364,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2026-09-21",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2026-04-27",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd",
+      "published": "2026-09-21"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/bee-cheng-hiang-data-breach-ai-pdpc-emails-6421711",
+      "published": "2026-09-30"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/bad-ai-prompt-exposes-bee-cheng-hiang-customers-e-mail-addresses-in-first-case-of-ai-related-data",
+      "published": "2026-09-30"
+    },
+    {
+      "url": "https://www.businesstimes.com.sg/singapore/bee-cheng-hiang-customers-e-mail-addresses-exposed-singapores-first-case-ai-related-data-breach",
+      "published": "2026-09-30",
+      "publisher": "The Business Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "limited": true
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 95364,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd",
+    "severity": "Low",
+    "reason": "The recorded disclosure was limited to contact details within a defined audience.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd",
+      "reason": "Bee Cheng Hiang members in the group mailing. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd",
+    "basis": "Bee Cheng Hiang members in the group mailing. The source gives no country breakdown for this group.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/bee-cheng-hiang-data-breach-ai-pdpc-emails-6421711",
+        "note": "CNA repeats the regulator’s count of 95,364 customers.",
+        "relation": "Same figure"
+      },
+      {
+        "source": "https://www.businesstimes.com.sg/singapore/bee-cheng-hiang-customers-e-mail-addresses-exposed-singapores-first-case-ai-related-data-breach",
+        "relation": "Same figure",
+        "note": "The Business Times reported more than 95,000 email addresses from the same mailing. The regulator identified 95,364 members. A local mailing list does not establish their location."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Bee Cheng Hiang members in the group mailing"
+  }
+}

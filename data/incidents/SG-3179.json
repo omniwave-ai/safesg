@@ -1,0 +1,111 @@
+{
+  "id": "SG-3179",
+  "uuid": "4790fd2a-4085-5bed-8988-2cd3521c7e87",
+  "organisation": "Carousell",
+  "related": [],
+  "sector": "Technology",
+  "title": "Marketplace chat disclosed user information to listing owners",
+  "summary": "Information including email addresses was disclosed across five markets. This was the first of two separate 2022 incidents covered by one decision.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 44477,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Regional"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-02-22",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 58000,
+    "notified_pdpc": "2022-09-05",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+      "published": "2024-02-22"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/carousell-fined-data-breach-customers-sale-online-forum-4143911",
+      "published": "2024-02-23"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 44477,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "severity": "Moderate",
+    "reason": "The reported fields include email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The first Carousell incident affected people in Singapore, Malaysia, Indonesia, Taiwan and the Philippines. The PDPC gives one total for all five markets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The first Carousell incident affected people in Singapore, Malaysia, Indonesia, Taiwan and the Philippines. The PDPC gives one total for all five markets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "basis": "The first Carousell incident affected people in Singapore, Malaysia, Indonesia, Taiwan and the Philippines. The PDPC gives one total for all five markets.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/carousell-fined-data-breach-customers-sale-online-forum-4143911",
+        "note": "CNA reports the same 44,477 users in the chat incident and distinguishes the separate platform data theft.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Regional",
+    "population_scope": "Regional"
+  }
+}

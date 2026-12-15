@@ -1,0 +1,139 @@
+{
+  "id": "SG-2001",
+  "uuid": "a8211b25-253a-579f-867b-2bbc0e0c71be",
+  "organisation": "Standard Chartered Singapore",
+  "related": [],
+  "sector": "Finance",
+  "title": "Private bank statements found on a third party’s computer",
+  "summary": "The Business Times reported that monthly statements for 647 clients of the Singapore private bank were found outside the bank’s control.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Bank details",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 647,
+    "qualifier": "exact",
+    "unit": "clients",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2013-12-05",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen",
+      "published": "2013-12-05"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+  },
+  "citations": {
+    "disclosed": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen",
+    "impact": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "people": {
+        "value": 647,
+        "label": "Private banking clients whose statements were found",
+        "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen",
+        "scope": "Singapore service"
+      },
+      "scope_note": {
+        "label": "The Business Times attributes the theft to a printing supplier’s server and reports a statement from MAS. The 647 clients belong to the Singapore private bank.",
+        "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+      },
+      "suppliers": [
+        {
+          "provider": "Fuji Xerox Singapore",
+          "service": "Standard Chartered private banking statements",
+          "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Private banking clients whose statements were found",
+      "people": 647,
+      "qualifier": "exact",
+      "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+    },
+    "groups": [
+      "Finance"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Attributed report",
+    "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen",
+    "information_source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen",
+    "severity": "Moderate",
+    "reason": "The reported fields include bank details and financial data. They may identify someone or reveal personal activity.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+    },
+    {
+      "field": "status",
+      "edition": "2026-12-14.8",
+      "reason": "The cited publisher reports explicit confirmation of the incident.",
+      "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The Business Times attributes the theft to a printing supplier’s server and reports a statement from MAS. The 647 clients belong to the Singapore private bank.",
+      "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers the private bank’s Singapore statement service. It does not establish where each person lives.",
+      "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+    }
+  ],
+  "geography": {
+    "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen",
+    "basis": "The figure covers the private bank’s Singapore statement service. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

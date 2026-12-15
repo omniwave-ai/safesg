@@ -1,0 +1,131 @@
+{
+  "id": "SG-5166",
+  "uuid": "4d7cfb65-7367-5932-8b55-b44db9f584dc",
+  "organisation": "Academy of Medicine Singapore",
+  "related": [],
+  "sector": "Healthcare",
+  "title": "Ransomware attack exposed academy members’ records",
+  "summary": "The PDPC found that data on 6,574 people was taken and posted online. Files on the academy’s servers were also encrypted. The fields varied by member.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Membership details",
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Contact details",
+    "Identity documents",
+    "Images and video",
+    "Dates of birth",
+    "Financial data",
+    "Bank details"
+  ],
+  "impact": {
+    "value": 6574,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2024-08-02",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 9000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore",
+      "published": "2024-08-02"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-academy-of-medicine-s-pore-fined-for-data-leaks",
+      "published": "2024-08-07",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality",
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 6574,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, bank details and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore",
+      "reason": "The count includes former members and participants in activities and examinations organised by the Singapore academy."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore",
+      "reason": "The count includes former members and participants in activities and examinations organised by the Singapore academy."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore",
+    "basis": "The count includes former members and participants in activities and examinations organised by the Singapore academy.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-academy-of-medicine-s-pore-fined-for-data-leaks",
+        "relation": "Same figure",
+        "note": "The report also describes the 6,574 people as a mix of members and participants, rather than members alone."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Medical academy members, participants and examination candidates"
+  }
+}

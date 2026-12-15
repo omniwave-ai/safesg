@@ -1,0 +1,94 @@
+{
+  "id": "SG-0007",
+  "uuid": "6f94d0a3-a3c4-53bd-817c-c93d7b616618",
+  "organisation": "The Assembly Place",
+  "related": [
+    "Campus"
+  ],
+  "sector": "Housing",
+  "title": "Student accommodation operator reports access to its Campus website database",
+  "summary": "The operator confirmed database access. The filing did not establish which personal details were viewed. It excluded identity and passport numbers, birth dates and financial information.",
+  "status": "Reported",
+  "category": "Database access",
+  "information": [],
+  "impact": null,
+  "disclosed": "2026-12-04",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Assembly Place",
+      "url": "https://theassemblyplace.listedcompany.com/newsroom/20261204_121925_TAP_ERQ0APZ62XJDY3HS.1.pdf",
+      "published": "2026-12-04",
+      "scope": "The issuer identifies the Campus website database and distinguishes it from its other business systems.",
+      "role": "Issuer filing"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/the-assembly-place-suffers-data-breach-to-campus-student-hostel-website",
+      "published": "2026-12-04"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://theassemblyplace.listedcompany.com/newsroom/20261204_121925_TAP_ERQ0APZ62XJDY3HS.1.pdf"
+  },
+  "citations": {
+    "disclosed": "https://theassemblyplace.listedcompany.com/newsroom/20261204_121925_TAP_ERQ0APZ62XJDY3HS.1.pdf"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://theassemblyplace.listedcompany.com/newsroom/20261204_121925_TAP_ERQ0APZ62XJDY3HS.1.pdf",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://theassemblyplace.listedcompany.com/newsroom/20261204_121925_TAP_ERQ0APZ62XJDY3HS.1.pdf"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://theassemblyplace.listedcompany.com/newsroom/20261204_121925_TAP_ERQ0APZ62XJDY3HS.1.pdf"
+    }
+  ],
+  "geography": {
+    "source": "https://theassemblyplace.listedcompany.com/newsroom/20261204_121925_TAP_ERQ0APZ62XJDY3HS.1.pdf",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/the-assembly-place-suffers-data-breach-to-campus-student-hostel-website",
+        "note": "Reporting ties the breach to the student hostel website. It gives no verified resident count.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

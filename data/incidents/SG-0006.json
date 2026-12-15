@@ -1,0 +1,167 @@
+{
+  "id": "SG-0006",
+  "uuid": "222fffa4-2295-5851-9801-65c069aec031",
+  "organisation": "Atlas Kitchen",
+  "related": [
+    "Khao",
+    "Jett Barbecue",
+    "Epikebabs",
+    "Dame Museum Cafe"
+  ],
+  "sector": "Food services",
+  "title": "Atlas Kitchen reports order data accessed across 74 merchant accounts",
+  "summary": "The restaurant platform said about 340,000 diners were affected. Information included contact details and card brands. The company reported scam messages using the data.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Orders and bookings"
+  ],
+  "impact": {
+    "value": 340000,
+    "unit": "diners",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2026-12-09T09:10:00+08:00",
+  "occurred": "2026-11-27",
+  "discovered": null,
+  "notified": "2026-12-09",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
+      "published": "2026-12-09"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886",
+      "published": "2026-12-10"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/atlas-kitchens-november-cyberattack-exposed-data-of-340000-diners",
+      "published": "2026-12-10"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/diner-data-exposed-in-cyber-attack-on-restaurant-platform-atlas-kitchen",
+      "published": "2026-12-09"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-11-28",
+      "text": "Order records were accessed on both 27 and 28 November.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Atlas gave CNA the estimate of diners and merchant accounts affected.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301"
+  },
+  "citations": {
+    "occurred": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
+    "notified": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
+    "disclosed": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
+    "impact": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+  },
+  "figures": [
+    {
+      "label": "Merchant accounts holding order records",
+      "value": 74,
+      "unit": "accounts",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "consequences": [
+        {
+          "label": "The operator reported scam messages using order details. Financial losses have not been quantified here.",
+          "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301"
+        }
+      ],
+      "suppliers": [
+        {
+          "provider": "Atlas Kitchen",
+          "service": "74 merchant accounts",
+          "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 340000,
+      "qualifier": "about",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
+    "information_source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details and orders and bookings. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers diners across 74 merchant accounts whose businesses operate in Singapore. It does not establish where each person lives.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 74 accounts.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers diners across 74 merchant accounts whose businesses operate in Singapore. It does not establish where each person lives.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886",
+    "basis": "The figure covers diners across 74 merchant accounts whose businesses operate in Singapore. It does not establish where each person lives.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/atlas-kitchens-november-cyberattack-exposed-data-of-340000-diners",
+        "note": "The Straits Times also reports about 340,000 diners. The merchant count uses a different unit.",
+        "relation": "Same figure"
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

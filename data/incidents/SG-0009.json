@@ -1,0 +1,136 @@
+{
+  "id": "SG-0009",
+  "uuid": "853f10c9-eda3-5fea-974c-ac3bda4975f9",
+  "organisation": "UOB Kay Hian",
+  "related": [
+    "UOBKH"
+  ],
+  "sector": "Finance",
+  "title": "UOB Kay Hian reports client data taken from two services",
+  "summary": "Account opening and electronic statement services were affected. The information varied by client and could include identification and trading details. MAS said customers’ assets were safe.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Identity documents",
+    "Dates of birth",
+    "Financial data",
+    "Employment"
+  ],
+  "impact": {
+    "value": 85000,
+    "unit": "people",
+    "qualifier": "possibly about",
+    "scope": "Unknown"
+  },
+  "disclosed": "2026-12-03T20:50:13+08:00",
+  "occurred": null,
+  "discovered": "2026-11-30",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "SGX",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/f2620f6d23d59e77ad32854add9d95982bb80aadc5efbcefd43e78dbdce6acf9",
+      "published": "2026-12-03"
+    },
+    {
+      "publisher": "UOB Kay Hian filing (PDF)",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf",
+      "published": "2026-12-03"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616",
+      "published": "2026-12-03"
+    },
+    {
+      "publisher": "UOB Kay Hian",
+      "url": "https://uobkh.com.sg/en/3dec-cybersecurity",
+      "published": "2026-12-03",
+      "scope": "Confirms data was taken and gives a preliminary estimate of about 85,000 potentially affected people.",
+      "role": "Organisation notice"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+  },
+  "citations": {
+    "discovered": "https://uobkh.com.sg/en/3dec-cybersecurity",
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/f2620f6d23d59e77ad32854add9d95982bb80aadc5efbcefd43e78dbdce6acf9",
+    "impact": "https://uobkh.com.sg/en/3dec-cybersecurity"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "UOB Kay Hian found evidence that personal data was taken. About 85,000 people may have been affected. The estimate is preliminary and the information varies by client.",
+        "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://uobkh.com.sg/en/3dec-cybersecurity",
+    "information_source": "https://uobkh.com.sg/en/3dec-cybersecurity",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "UOB Kay Hian found evidence that personal data was taken. About 85,000 people may have been affected. The estimate is preliminary and the information varies by client.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The preliminary estimate is for two services. It does not identify the Singapore share.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    }
+  ],
+  "geography": {
+    "source": "https://uobkh.com.sg/en/3dec-cybersecurity",
+    "basis": "The preliminary estimate is for two services. It does not identify the Singapore share.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616",
+        "note": "CNA covers two separate financial firms. The other firm’s investors are outside this estimate.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

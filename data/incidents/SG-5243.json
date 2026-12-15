@@ -1,0 +1,168 @@
+{
+  "id": "SG-5243",
+  "uuid": "9634b60d-788b-5de3-a28d-c3bc2914737a",
+  "organisation": "Quoine",
+  "related": [
+    "Liquid"
+  ],
+  "sector": "Finance",
+  "title": "Customer data taken from financial platform",
+  "summary": "The regulator distinguished the 652,564 customers whose data was taken from the larger number of people in the company’s databases.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Identity documents",
+    "Addresses",
+    "Images and video",
+    "Financial data",
+    "Bank details"
+  ],
+  "impact": {
+    "value": 652564,
+    "qualifier": "exact",
+    "unit": "customers",
+    "scope": "Unknown"
+  },
+  "disclosed": "2020-11-18",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-07-14",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 67000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
+      "published": "2022-07-14"
+    },
+    {
+      "url": "https://www.coindesk.com/markets/2020/11/18/crypto-exchange-liquid-says-user-data-possibly-exposed-in-security-breach",
+      "published": "2020-11-18",
+      "publisher": "CoinDesk"
+    },
+    {
+      "url": "https://scan.netsecurity.ne.jp/article/2021/01/22/45082.html",
+      "published": "2021-01-22",
+      "publisher": "ScanNetSecurity"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Unknown",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
+    "disclosed": "https://www.coindesk.com/markets/2020/11/18/crypto-exchange-liquid-says-user-data-possibly-exposed-in-security-breach"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 652564,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents, bank details and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The exchange operates globally. The decision gives no verified geographic split for this customer figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "related",
+      "source": "https://www.coindesk.com/markets/2020/11/18/crypto-exchange-liquid-says-user-data-possibly-exposed-in-security-breach",
+      "reason": "Added the brand used in the company’s public reporting for search and source matching."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.coindesk.com/markets/2020/11/18/crypto-exchange-liquid-says-user-data-possibly-exposed-in-security-breach",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
+      "reason": "The decision identifies Japanese customer information among the affected data. The exchange serves customers worldwide, but the countries covered by the 652,564 figure are unspecified."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
+      "reason": "The affected files included financial information about Japanese customers. The regulator gives no breakdown by market for the 652,564 people. The 362,035 who supplied identity images are a subset."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
+      "reason": "Separated components or earlier measures from the full population. 362,035 customers."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
+    "basis": "The affected files included financial information about Japanese customers. The regulator gives no breakdown by market for the 652,564 people. The 362,035 who supplied identity images are a subset.",
+    "comparisons": [
+      {
+        "source": "https://www.coindesk.com/markets/2020/11/18/crypto-exchange-liquid-says-user-data-possibly-exposed-in-security-breach",
+        "relation": "Context",
+        "note": "CoinDesk reported Liquid’s initial notice about the November 2020 incident. The PDPC later confirmed data was taken and gave the customer count."
+      },
+      {
+        "source": "https://scan.netsecurity.ne.jp/article/2021/01/22/45082.html",
+        "relation": "Different measure",
+        "note": "Japanese reporting on Quoine Corporation’s final update counted 169,782 records. That measure cannot be added to the 652,564 customers counted by the Singapore regulator."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Liquid exchange customers whose data was taken"
+  },
+  "figures": [
+    {
+      "label": "Customers who provided verification images before 13 October 2018, within the wider count",
+      "value": 362035,
+      "unit": "customers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+    }
+  ]
+}

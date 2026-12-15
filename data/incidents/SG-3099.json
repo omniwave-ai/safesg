@@ -1,0 +1,126 @@
+{
+  "id": "SG-3099",
+  "uuid": "166ebf7c-f34e-5ab5-9b78-9d54741580de",
+  "organisation": "GrabCar",
+  "related": [
+    "GrabHitch"
+  ],
+  "sector": "Technology",
+  "title": "GrabHitch drivers could read one another’s suspension appeals",
+  "summary": "An online appeal form let drivers who had responded see other drivers’ submissions. The information included names, identity numbers, phone numbers and vehicle plates.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Vehicle data"
+  ],
+  "impact": {
+    "value": 20,
+    "unit": "drivers",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": "2017-06-16",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2018-10-03",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 6000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar",
+      "published": "2018-10-03"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/grab-fined-10000-for-fourth-data-privacy-breach-in-two-years",
+      "published": "2020-09-14",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 20,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Travel & location"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar",
+      "reason": "GrabHitch drivers named in suspension notices. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/tech/grab-fined-10000-for-fourth-data-privacy-breach-in-two-years",
+      "reason": "The report links the October 2018 penalty to GrabHitch drivers. The 2020 incident in its headline involved different people and is counted separately."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar",
+    "basis": "GrabHitch drivers named in suspension notices. The source gives no country breakdown for this group.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/grab-fined-10000-for-fourth-data-privacy-breach-in-two-years",
+        "relation": "Context",
+        "note": "The report links the October 2018 penalty to GrabHitch drivers. The 2020 incident in its headline involved different people and is counted separately."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "GrabHitch drivers named in suspension notices"
+  }
+}

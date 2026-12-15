@@ -1,0 +1,102 @@
+{
+  "id": "SG-2009",
+  "uuid": "5497d06a-cf98-57d0-bf37-6a6f2b858faa",
+  "organisation": "Securities Investors Association (Singapore)",
+  "related": [
+    "SIAS"
+  ],
+  "sector": "Community",
+  "title": "SIAS discovers a copy of member data was taken in 2013",
+  "summary": "The association notified members about the theft five years later. The copied details included identity numbers, names and phone numbers.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 70000,
+    "qualifier": "about",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2018-07-25",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
+      "published": "2018-07-25"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
+    "impact": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 70000,
+      "qualifier": "about",
+      "source": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
+    "information_source": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers members of Singapore’s securities investors association. It does not establish where each person lives.",
+      "source": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers members of Singapore’s securities investors association. It does not establish where each person lives.",
+      "source": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
+    "basis": "The figure covers members of Singapore’s securities investors association. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

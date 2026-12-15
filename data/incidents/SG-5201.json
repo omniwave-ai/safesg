@@ -1,0 +1,142 @@
+{
+  "id": "SG-5201",
+  "uuid": "da8447b7-9e61-5343-87b1-a98f479afa89",
+  "organisation": "Farrer Park Hospital",
+  "related": [],
+  "sector": "Healthcare",
+  "title": "Work emails were automatically forwarded outside the hospital",
+  "summary": "Two hospital mailboxes were set to forward incoming mail to an outside address. Between March 2018 and October 2019, 9,271 emails disclosed information about 3,539 people.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Health context",
+    "Dates of birth",
+    "Identity documents",
+    "Contact details",
+    "Images and video"
+  ],
+  "impact": {
+    "value": 3539,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": "2018-03-08",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-11-18",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 58000,
+    "notified_pdpc": "2020-07-23",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
+      "published": "2022-11-18"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/farrer-park-hospital-data-breach-pdpc-medical-information-3089466",
+      "published": "2022-11-21",
+      "publisher": "CNA"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 3539,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+    },
+    "groups": [
+      "Identity documents",
+      "Health",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
+    "severity": "High",
+    "reason": "The reported fields include identity documents and health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
+      "reason": "The count covers the hospital’s patients, including prospective patients. The smaller medical information figure is part of this count."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
+      "reason": "The count covers the hospital’s patients, including prospective patients. The smaller medical information figure is part of this count."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
+      "reason": "Kept affected groups, different measures and earlier estimates separate. 1,923 people."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
+    "basis": "The count covers the hospital’s patients, including prospective patients. The smaller medical information figure is part of this count.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/farrer-park-hospital-data-breach-pdpc-medical-information-3089466",
+        "relation": "Same figure",
+        "note": "CNA reports 3,539 people in the hospital email incident. The 1,923 with medical information exposed are included in that group."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Past, current and prospective patients of Farrer Park Hospital"
+  },
+  "figures": [
+    {
+      "label": "Patients whose medical information was also disclosed",
+      "value": 1923,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+    }
+  ]
+}

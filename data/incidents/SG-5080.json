@@ -1,0 +1,105 @@
+{
+  "id": "SG-5080",
+  "uuid": "a720fcca-e02b-5413-99e7-6fab270046be",
+  "organisation": "Habitat for Humanity Singapore",
+  "related": [],
+  "sector": "Community",
+  "title": "Volunteer letters went to the whole group",
+  "summary": "The organisation sent a combined file to 32 volunteers. Each recipient could see other volunteers’ participation letters and identity numbers.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 32,
+    "qualifier": "exact",
+    "unit": "volunteers",
+    "scope": "Unknown"
+  },
+  "disclosed": null,
+  "occurred": "2017-07-20",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2018-05-02",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore",
+      "published": "2018-05-02"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Internal",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 32,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore",
+      "reason": "Volunteers in the letter mailing. The source gives no country breakdown for this group."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore",
+    "basis": "Volunteers in the letter mailing. The source gives no country breakdown for this group.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Volunteers in the letter mailing"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "SG-3326",
+  "uuid": "c241d686-3b85-509d-a7d0-826178a5b3f7",
+  "organisation": "Employment and Employability Institute",
+  "related": [
+    "e2i",
+    "i-vic International"
+  ],
+  "sector": "Recruitment",
+  "title": "Contact centre email accounts exposed personal information",
+  "summary": "Data was downloaded from two mailboxes used by an employee of service provider i-vic. The affected information included identity numbers, birth dates and phone numbers.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Identity documents",
+    "Dates of birth",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 31002,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2021-04-05",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2023-07-20",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd",
+      "published": "2023-07-20"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/tech-news/personal-data-of-30000-people-who-use-ntucs-e2i-services-may-have-been-breached",
+      "published": "2021-04-05",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd",
+    "disclosed": "https://www.straitstimes.com/tech/tech-news/personal-data-of-30000-people-who-use-ntucs-e2i-services-may-have-been-breached"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "suppliers": [
+        {
+          "provider": "i-vic International",
+          "service": "Employment and Employability Institute",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 31002,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd",
+      "reason": "This is the Singapore job and training programme’s affected group. The larger group whose data might have been reachable is excluded."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "disclosed",
+      "source": "https://www.straitstimes.com/tech/tech-news/personal-data-of-30000-people-who-use-ntucs-e2i-services-may-have-been-breached",
+      "reason": "Linked the earliest public disclosure found in this review to the existing incident. The regulatory publication date is separate."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd",
+      "reason": "This is the Singapore job and training programme’s affected group. The larger group whose data might have been reachable is excluded."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd",
+    "basis": "This is the Singapore job and training programme’s affected group. The larger group whose data might have been reachable is excluded.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/tech-news/personal-data-of-30000-people-who-use-ntucs-e2i-services-may-have-been-breached",
+        "relation": "Different estimate",
+        "note": "The first account estimated about 30,000 people who used e2i’s job services and events. The PDPC later counted 31,002 affected individuals."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "People who used e2i services or attended events"
+  }
+}

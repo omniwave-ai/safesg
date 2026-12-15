@@ -1,0 +1,144 @@
+{
+  "id": "SG-3279",
+  "uuid": "e77dd304-b4ee-5ce8-ad7d-22b580094702",
+  "organisation": "Trinity Christian Centre",
+  "related": [],
+  "sector": "Community",
+  "title": "Ransomware made church databases inaccessible",
+  "summary": "The affected servers contained information on 72,285 people, including contact details and birth dates. This count describes the databases affected by the attack.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Dates of birth"
+  ],
+  "impact": {
+    "value": 72285,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": "2021-02-17",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2022-04-21",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 20000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+      "published": "2022-04-21"
+    },
+    {
+      "url": "https://www.straitstimes.com/tech/tech-news/edu-tech-firm-fined-35k-for-data-leak-affecting-126m-users",
+      "published": "2022-04-23",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Database",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 72285,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+      "reason": "The records came from the church in Singapore. People on its database need not be current members or Singapore residents."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+      "reason": "The records came from the church in Singapore. People on its database need not be current members or Singapore residents."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.straitstimes.com/tech/tech-news/edu-tech-firm-fined-35k-for-data-leak-affecting-126m-users",
+      "reason": "The Straits Times reports the same 72,285 people. The roughly 8,300 minors are included in that count."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+      "reason": "Separated components or earlier measures from the full population. 8,300 minors."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+    "basis": "The records came from the church in Singapore. People on its database need not be current members or Singapore residents.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/tech-news/edu-tech-firm-fined-35k-for-data-leak-affecting-126m-users",
+        "relation": "Same figure",
+        "note": "The Straits Times reports the same 72,285 people. The roughly 8,300 minors are included in that count."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "People in the Singapore church’s database"
+  },
+  "figures": [
+    {
+      "label": "Included in the church database total",
+      "value": 8300,
+      "unit": "minors",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
+    }
+  ]
+}

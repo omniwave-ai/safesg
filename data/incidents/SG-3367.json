@@ -1,0 +1,136 @@
+{
+  "id": "SG-3367",
+  "uuid": "3406a4d4-0226-527a-a50a-35f4c68c6aaf",
+  "organisation": "Noel Gifts International",
+  "related": [],
+  "sector": "Retail",
+  "title": "Order confirmation email addresses taken",
+  "summary": "Files held email addresses used to confirm purchases by present and former customers of the company and its subsidiary.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Email addresses"
+  ],
+  "impact": {
+    "value": 200000,
+    "qualifier": "about",
+    "unit": "people",
+    "scope": "Unknown"
+  },
+  "disclosed": "2025-02-12",
+  "occurred": "2025-02-06",
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2025-12-04",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
+      "published": "2025-12-04"
+    },
+    {
+      "url": "https://links.sgx.com/FileOpen/Noel%20-%20Breach.ashx?App=Announcement&FileID=832906",
+      "published": "2025-02-12",
+      "publisher": "Noel Gifts International",
+      "role": "Issuer filing",
+      "scope": "Noel Gifts dated the incident to 6 February and said it informed online customers. The PDPC later identified order confirmation email addresses as the only affected field."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
+    "disclosed": "https://links.sgx.com/FileOpen/Noel%20-%20Breach.ashx?App=Announcement&FileID=832906",
+    "occurred": "https://links.sgx.com/FileOpen/Noel%20-%20Breach.ashx?App=Announcement&FileID=832906"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 200000,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
+      "reason": "The figure covers earlier and current customers of two related businesses. The files contained order confirmation email addresses, without a country breakdown."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "disclosed",
+      "source": "https://links.sgx.com/FileOpen/Noel%20-%20Breach.ashx?App=Announcement&FileID=832906",
+      "reason": "Linked the earliest public account found to the existing incident. A later regulatory decision has its own date."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "occurred",
+      "source": "https://links.sgx.com/FileOpen/Noel%20-%20Breach.ashx?App=Announcement&FileID=832906",
+      "reason": "Recorded the date of the incident from the cited account, separately from discovery and publication."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
+      "reason": "The company reported notifying online customers. The later count covers order email addresses linked to about 200,000 past and current customers of two businesses. Neither source gives the Singapore share."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
+    "basis": "The company reported notifying online customers. The later count covers order email addresses linked to about 200,000 past and current customers of two businesses. Neither source gives the Singapore share.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/FileOpen/Noel%20-%20Breach.ashx?App=Announcement&FileID=832906",
+        "relation": "Context",
+        "note": "Noel Gifts dated the incident to 6 February and said it informed online customers. The PDPC later identified order confirmation email addresses as the only affected field."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Online customers of Noel Gifts and its subsidiary"
+  }
+}

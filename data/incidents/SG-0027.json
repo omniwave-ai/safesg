@@ -1,0 +1,123 @@
+{
+  "id": "SG-0027",
+  "uuid": "29431072-044b-51ae-b548-75d4b540bbb1",
+  "organisation": "Singapore Land Authority",
+  "related": [
+    "IBM",
+    "STARS",
+    "SLA",
+    "ELS"
+  ],
+  "sector": "Public services",
+  "title": "Land registration vendor incident affects about 70,000 people",
+  "summary": "SLA said identity numbers and addresses were compromised in an incident involving IBM, which supported its land registration and lodgement systems.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Identity documents",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 70000,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Singapore-specific"
+  },
+  "disclosed": "2026-07-03",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/data-of-70000-people-compromised-after-cybersecurity-incident-involving-sla-vendor-and-its-cloud",
+      "published": "2026-07-03"
+    },
+    {
+      "publisher": "Singapore Land Authority",
+      "url": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/",
+      "published": "2026-07-03",
+      "scope": "SLA reports real identifying details in a vendor test dataset covering an estimated 70,000 individuals.",
+      "role": "Organisation notice"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/"
+  },
+  "citations": {
+    "disclosed": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/",
+    "impact": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "IBM",
+          "service": "Singapore Land Authority",
+          "source": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 70000,
+      "qualifier": "about",
+      "source": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/",
+    "information_source": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The report identifies about 70,000 people in Singapore. No citizenship split is given.",
+      "source": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The report identifies about 70,000 people in Singapore. No citizenship split is given.",
+      "source": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/"
+    }
+  ],
+  "geography": {
+    "source": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/",
+    "basis": "The report identifies about 70,000 people in Singapore. No citizenship split is given.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/data-of-70000-people-compromised-after-cybersecurity-incident-involving-sla-vendor-and-its-cloud",
+        "note": "The report places the affected people in Singapore. The source does not identify how many are citizens.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Singapore-specific",
+    "population_scope": "Singapore-specific"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "id": "SG-2023",
+  "uuid": "4b463d64-75ae-5a98-9d79-b854bdfb01e2",
+  "organisation": "Fullerton Health",
+  "related": [
+    "Agape CP Holdings",
+    "Fullerton Healthcare"
+  ],
+  "sector": "Healthcare",
+  "title": "Appointment provider breach affected Fullerton customers",
+  "summary": "Fullerton said the incident was confined to its Singapore operation. The appointment provider held records for 133,866 patients and 23,034 employees of corporate clients.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Email addresses",
+    "Contact details",
+    "Bank details",
+    "Health context"
+  ],
+  "impact": {
+    "value": 156900,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2021-10-21",
+  "occurred": null,
+  "discovered": "2021-10-15",
+  "notified": null,
+  "regulatory": {
+    "published": "2023-06-22",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 68000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+  },
+  "sources": [
+    {
+      "publisher": "Fullerton Health",
+      "url": "https://www.fullertonhealth.com/sg/third-party-information-breach-incident/",
+      "published": "2021-10-21"
+    },
+    {
+      "publisher": "Fullerton Health",
+      "url": "https://www.fullertonhealth.com/sg/statement-by-fullerton-health-in-response-to-the-straits-timess-article-fullerton-health-and-vendor-fined-68k-in-total-over-data-leak-in-2021/",
+      "published": "2023-06-23"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings",
+      "published": "2023-06-22"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/fullerton-health-agape-personal-data-breach-fined-3580236",
+      "published": "2023-06-22",
+      "publisher": "CNA"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/fullerton-health-vendor-hit-hackers-exposing-customer-data-police-report-lodged-5632081",
+      "published": "2021-10-25",
+      "publisher": "CNA"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+  },
+  "citations": {
+    "discovered": "https://www.fullertonhealth.com/sg/third-party-information-breach-incident/",
+    "disclosed": "https://www.fullertonhealth.com/sg/third-party-information-breach-incident/",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "suppliers": [
+        {
+          "provider": "Agape CP Holdings",
+          "service": "Fullerton Health",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+        }
+      ],
+      "scope_note": {
+        "label": "The PDPC distinguishes unauthorised access involving 156,900 customers from the unknown volume of data copied.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+      }
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 156900,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Health",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, bank details and health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC distinguishes unauthorised access involving 156,900 customers from the unknown volume of data copied.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "The PDPC distinguishes unauthorised access involving 156,900 customers from the unknown volume of data copied.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings",
+      "reason": "The figures cover the appointment provider’s patient and workplace booking records. The sources do not break down the group by country."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "summary",
+      "source": "https://www.channelnewsasia.com/singapore/fullerton-health-vendor-hit-hackers-exposing-customer-data-police-report-lodged-5632081",
+      "reason": "Fullerton said the incident was confined to its Singapore operation. The appointment provider held records for 133,866 patients and 23,034 employees of corporate clients."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.channelnewsasia.com/singapore/fullerton-health-vendor-hit-hackers-exposing-customer-data-police-report-lodged-5632081",
+      "reason": "Fullerton told CNA the incident was confined to its Singapore operations. The PDPC later counted 133,866 direct patients and 23,034 employees of corporate clients. Where they lived was not reported."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings",
+      "reason": "Separated components or earlier measures from the full population. 133,866 patients, 23,034 employees."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.channelnewsasia.com/singapore/fullerton-health-vendor-hit-hackers-exposing-customer-data-police-report-lodged-5632081",
+      "reason": "Fullerton told CNA the incident was confined to its Singapore operations. The PDPC later counted 133,866 direct patients and 23,034 employees of corporate clients. Where they lived was not reported."
+    }
+  ],
+  "figures": [
+    {
+      "value": 133866,
+      "unit": "patients",
+      "label": "Direct patients within the affected customer group",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+    },
+    {
+      "value": 23034,
+      "unit": "employees",
+      "label": "Employees of corporate clients within the affected customer group",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
+    }
+  ],
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/fullerton-health-vendor-hit-hackers-exposing-customer-data-police-report-lodged-5632081",
+    "basis": "Fullerton told CNA the incident was confined to its Singapore operations. The PDPC later counted 133,866 direct patients and 23,034 employees of corporate clients. Where they lived was not reported.",
+    "comparisons": [
+      {
+        "source": "https://www.fullertonhealth.com/sg/third-party-information-breach-incident/",
+        "note": "The earlier notice identifies a third-party incident. The later PDPC decision separates direct patients from corporate client employees.",
+        "relation": "Context"
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/fullerton-health-agape-personal-data-breach-fined-3580236",
+        "relation": "Same figure",
+        "note": "CNA reports the PDPC figures of 133,866 patients and 23,034 people covered through employers. These are the components of the 156,900 total."
+      },
+      {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings",
+        "relation": "Context",
+        "note": "The PDPC subsequently counted 133,866 direct patients and 23,034 employees of corporate clients. Together these make up the 156,900 figure."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Patients and employees using Fullerton’s Singapore appointment service"
+  }
+}

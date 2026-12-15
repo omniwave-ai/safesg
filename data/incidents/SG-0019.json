@@ -1,0 +1,119 @@
+{
+  "id": "SG-0019",
+  "uuid": "225bb3a4-be3a-5250-9bb2-e425cd6186ea",
+  "organisation": "Doctor Anywhere",
+  "related": [],
+  "sector": "Healthcare",
+  "title": "Doctor Anywhere confirms user information was exposed",
+  "summary": "The provider reported unauthorised access involving names, passport or identity numbers and emergency contact details. The cited statement gave no affected user count.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Identity documents",
+    "Dates of birth",
+    "Financial data"
+  ],
+  "impact": null,
+  "disclosed": "2026-11-06",
+  "occurred": null,
+  "discovered": "2026-10-29",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
+      "published": "2026-11-06"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/doctor-anywhere-data-breach-6530871",
+      "published": "2026-11-06"
+    },
+    {
+      "publisher": "Ministry of Health",
+      "url": "https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+      "published": "2026-11-12",
+      "scope": "MOH identifies Doctor Anywhere’s systems among the affected systems. It does not substantiate a separate individual count.",
+      "role": "Authority statement"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach"
+  },
+  "citations": {
+    "discovered": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
+    "disclosed": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The report covers a subset of customers. The number of people affected remains undisclosed.",
+        "source": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
+    "information_source": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
+    "severity": "High",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The report covers a subset of customers. The number of people affected remains undisclosed.",
+      "source": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/doctor-anywhere-data-breach-6530871",
+        "note": "CNA discusses the healthcare provider alongside a separate telco breach. It supplies no distinct patient count.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "SG-3122",
+  "uuid": "9068bbbd-db43-5f58-bea2-4bc91bb58248",
+  "organisation": "Tech Mahindra Singapore",
+  "related": [
+    "Singtel",
+    "MyBill",
+    "MyAccount"
+  ],
+  "sector": "Technology",
+  "title": "A Singtel customer’s details appeared in other users’ accounts",
+  "summary": "A database update by Tech Mahindra changed profiles across 2.78 million accounts. Singtel found that 2,518 users viewed one customer’s identity number. The account count describes the scale of the change.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Account information",
+    "Identity documents"
+  ],
+  "impact": {
+    "value": 2780000,
+    "unit": "accounts",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2016-03-01",
+  "occurred": null,
+  "discovered": "2016-02-29",
+  "notified": null,
+  "regulatory": {
+    "published": "2017-04-06",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 10000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+      "published": "2017-04-06"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/no-other-user-data-compromised-after-app-glitch-singtel-clarifies-5799716",
+      "published": "2016-03-01",
+      "publisher": "CNA"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore"
+  },
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+    "disclosed": "https://www.channelnewsasia.com/singapore/no-other-user-data-compromised-after-app-glitch-singtel-clarifies-5799716"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "people": {
+        "value": 1,
+        "label": "Customer whose NRIC was shown",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+        "scope": "Singapore service"
+      },
+      "consequences": [
+        {
+          "label": "2,518 users viewed one customer’s NRIC number. The 2.78 million accounts measure the wider system change.",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore"
+        }
+      ],
+      "suppliers": [
+        {
+          "provider": "Tech Mahindra Singapore",
+          "service": "Singtel ONEPASS",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Individual",
+      "basis": "Customer whose NRIC was shown",
+      "people": 1,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore"
+    },
+    "groups": [
+      "Identity documents",
+      "Account access"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+      "reason": "The Singtel customer with a confirmed disclosure. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+      "reason": "The PDPC and Singtel distinguish one person’s information from the wider number of Singapore subscriber profiles changed. The accounts and the person are different measures."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "disclosed",
+      "source": "https://www.channelnewsasia.com/singapore/no-other-user-data-compromised-after-app-glitch-singtel-clarifies-5799716",
+      "reason": "Linked the earliest public account found to the existing incident. A later regulatory decision has its own date."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "profile",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+      "reason": "The PDPC and Singtel distinguish one person’s information from the wider number of Singapore subscriber profiles changed. The accounts and the person are different measures."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.channelnewsasia.com/singapore/no-other-user-data-compromised-after-app-glitch-singtel-clarifies-5799716",
+      "reason": "The PDPC and Singtel distinguish one person’s information from the wider number of Singapore subscriber profiles changed. The accounts and the person are different measures."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-tech-mahindra-singapore",
+    "basis": "The PDPC and Singtel distinguish one person’s information from the wider number of Singapore subscriber profiles changed. The accounts and the person are different measures.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/no-other-user-data-compromised-after-app-glitch-singtel-clarifies-5799716",
+        "relation": "Same figure",
+        "note": "Singtel told CNA about one person whose details were visible. The millions of accounts mentioned in the decision refer to profiles changed during a database update."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "The customer whose data appeared in other Singtel accounts"
+  }
+}

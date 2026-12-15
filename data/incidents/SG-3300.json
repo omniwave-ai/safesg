@@ -1,0 +1,124 @@
+{
+  "id": "SG-3300",
+  "uuid": "b293eac5-0bee-5b55-b97f-d7d21a0cf439",
+  "organisation": "Aerospec Supplies",
+  "related": [
+    "Jobsite.com"
+  ],
+  "sector": "Recruitment",
+  "title": "Employee and applicant files taken and deleted",
+  "summary": "The incident affected a shared system. The regulator described data for 3,885 people held by Aerospec and a further dataset covering 200 people held by Jobsite. Overlap is unknown.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Addresses",
+    "Contact details"
+  ],
+  "impact": null,
+  "disclosed": null,
+  "occurred": null,
+  "discovered": "2025-02-06",
+  "notified": null,
+  "regulatory": {
+    "published": "2025-09-03",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2025-02-07",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd",
+      "published": "2025-09-03"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality",
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+  },
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, addresses and contact details. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "figures",
+      "reason": "Separated reported groups, scope and units. 3,885 people, 200 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+    }
+  ],
+  "figures": [
+    {
+      "value": 3885,
+      "unit": "people",
+      "scope": "Unknown",
+      "label": "People whose data Aerospec held",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+    },
+    {
+      "value": 200,
+      "unit": "people",
+      "scope": "Unknown",
+      "label": "People whose data Jobsite held",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd",
+    "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

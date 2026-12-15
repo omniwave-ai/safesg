@@ -1,0 +1,169 @@
+{
+  "id": "SG-5290",
+  "uuid": "c4813fd0-c6ba-53df-82cb-16bd4965e8da",
+  "organisation": "O2 Advertising",
+  "related": [],
+  "sector": "Media",
+  "title": "Public database exposed personal records",
+  "summary": "One database contained information on 403 people. Another 1,165 people’s records were at risk in a separate database.",
+  "status": "Confirmed",
+  "category": "Public exposure",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Email addresses",
+    "Addresses",
+    "Dates of birth",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 403,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2019-09-06",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 10000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
+      "published": "2019-09-06"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/advertising-firm-fined-10k-for-not-securing-personal-data",
+      "published": "2019-09-06",
+      "publisher": "The Straits Times"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The profile concerns the first database. The 1,165 people at risk in another database are kept separate.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+      }
+    },
+    "scale": {
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 403,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-14.8",
+      "reason": "Reconciled evidence of access, public disclosure or service disruption with the original source.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The profile concerns the first database. The 1,165 people at risk in another database are kept separate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
+      "reason": "People in the publicly accessible advertising database. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
+      "reason": "Kept affected groups, different measures and earlier estimates separate. 1,165 people at risk."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
+      "reason": "The PDPC traces the records to a campaign run through the company’s Singapore advertising service. The 403 people in the exposed database are distinct from the separate estimate of records at risk."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
+      "reason": "The PDPC traces the records to a campaign run through the company’s Singapore advertising service. The 403 people in the exposed database are distinct from the separate estimate of records at risk."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
+      "reason": "Separated components or earlier measures from the full population. 1,165 people at risk."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
+    "basis": "The PDPC traces the records to a campaign run through the company’s Singapore advertising service. The 403 people in the exposed database are distinct from the separate estimate of records at risk.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/advertising-firm-fined-10k-for-not-securing-personal-data",
+        "relation": "Different measure",
+        "note": "The first database held data on 403 people. A separate database covering 1,165 people was at risk."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "People in a Singapore advertising campaign database"
+  },
+  "figures": [
+    {
+      "label": "Second database, possible exposure only",
+      "value": 1165,
+      "unit": "people at risk",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+    }
+  ]
+}

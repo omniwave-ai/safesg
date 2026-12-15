@@ -1,0 +1,47 @@
+import { records, release } from "./load.mjs";
+import icons from "../src/brands.json" with { type: "json" };
+import { tableCSV, shift } from "../src/model.js";
+
+// A local, reproducible worklist. Never look up site visitors' searches remotely.
+const remaining = new Map();
+for (const r of records) {
+  if (Object.hasOwn(icons, r.organisation)) continue;
+  const date = r.disclosed?.slice(0, 10);
+  const priority =
+    date && date >= shift(release.through, -364) ? 0 : date ? 1 : 2;
+  const entry = remaining.get(r.organisation) || {
+    priority,
+    ids: [],
+    related: new Set(),
+    date: "",
+  };
+  entry.priority = Math.min(priority, entry.priority);
+  entry.ids.push(r.id);
+  for (const name of r.related) entry.related.add(name);
+  if (date && date > entry.date) entry.date = date;
+  remaining.set(r.organisation, entry);
+}
+const entries = [...remaining].sort(
+  ([an, a], [bn, b]) =>
+    a.priority - b.priority ||
+    b.date.localeCompare(a.date) ||
+    an.localeCompare(bn),
+);
+process.stdout.write(
+  tableCSV([
+    [
+      "organisation",
+      "incident_ids",
+      "related_names",
+      "latest_disclosure",
+      "review_group",
+    ],
+    ...entries.map(([name, r]) => [
+      name,
+      r.ids.join(" | "),
+      [...r.related].join(" | "),
+      r.date,
+      ["Last 365 days", "Earlier disclosures", "PDPC only"][r.priority],
+    ]),
+  ]),
+);

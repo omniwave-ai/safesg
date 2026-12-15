@@ -1,0 +1,139 @@
+{
+  "id": "SG-0030",
+  "uuid": "1ea27d02-aafc-543e-8545-98f272a7fb27",
+  "organisation": "Instructure",
+  "related": [
+    "Canvas",
+    "Singapore Institute of Management"
+  ],
+  "sector": "Education",
+  "title": "Canvas incident affects Singapore education providers",
+  "summary": "The Singapore Institute of Management confirmed it was affected. Instructure said the wider breach involved student identifiers, contact details and messages. The Singapore share was not established.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Education"
+  ],
+  "impact": null,
+  "disclosed": "2026-05-08",
+  "occurred": null,
+  "discovered": "2026-04-29",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/nus-among-3-singapore-institutions-hit-by-global-data-breach",
+      "published": "2026-05-08"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/canvas-cyberattack-data-breach-leak-sim-cybersecurity-csa-6110151",
+      "published": "2026-05-09"
+    },
+    {
+      "publisher": "Instructure",
+      "url": "https://www.instructure.com/incident_update",
+      "published": "2026-09-29",
+      "scope": "The provider dates detection to 29 April. This is the September update to its incident page and covers the platform globally.",
+      "role": "Provider update"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.instructure.com/incident_update"
+  },
+  "citations": {
+    "discovered": "https://www.instructure.com/incident_update",
+    "disclosed": "https://www.straitstimes.com/singapore/nus-among-3-singapore-institutions-hit-by-global-data-breach"
+  },
+  "revisions": [
+    {
+      "field": "occurred",
+      "edition": "2026-12-14.4",
+      "reason": "The source establishes when the incident was detected. The start date is unknown.",
+      "source": "https://www.instructure.com/incident_update"
+    },
+    {
+      "field": "discovered",
+      "edition": "2026-12-14.4",
+      "reason": "Recorded 2026-04-29 as the detection date.",
+      "source": "https://www.instructure.com/incident_update"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.instructure.com/incident_update"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The provider confirmed an incident across institutions. A worldwide figure does not establish the size of the Singapore group.",
+      "source": "https://www.instructure.com/incident_update"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "This was an international platform incident with local institutions affected. No confirmed Singapore or worldwide population was found in the reviewed notices.",
+      "source": "https://www.instructure.com/incident_update"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "suppliers": [
+        {
+          "provider": "Instructure",
+          "service": "Singapore Institute of Management",
+          "source": "https://www.channelnewsasia.com/singapore/canvas-cyberattack-data-breach-leak-sim-cybersecurity-csa-6110151"
+        }
+      ],
+      "scope_note": {
+        "label": "The provider confirmed an incident across institutions. A worldwide figure does not establish the size of the Singapore group.",
+        "source": "https://www.instructure.com/incident_update"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.instructure.com/incident_update",
+    "information_source": "https://www.instructure.com/incident_update",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "geography": {
+    "source": "https://www.instructure.com/incident_update",
+    "basis": "This was an international platform incident with local institutions affected. No confirmed Singapore or worldwide population was found in the reviewed notices.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/canvas-cyberattack-data-breach-leak-sim-cybersecurity-csa-6110151",
+        "note": "CNA confirms local education providers were involved. A list of institutions cannot be converted to a student count.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

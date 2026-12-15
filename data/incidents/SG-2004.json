@@ -1,0 +1,97 @@
+{
+  "id": "SG-2004",
+  "uuid": "6f150525-a136-5d44-b06e-a567ea4644a5",
+  "organisation": "Ministry of Defence",
+  "related": [
+    "MINDEF",
+    "Singapore Armed Forces"
+  ],
+  "sector": "Public services",
+  "title": "MINDEF reports theft of personal data from its internet system",
+  "summary": "The ministry said personal details of about 850 service personnel and employees were taken. These included identity numbers, dates of birth and telephone numbers.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Identity documents",
+    "Contact details",
+    "Dates of birth"
+  ],
+  "impact": {
+    "value": 850,
+    "qualifier": "about",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2017-02-28",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "MINDEF",
+      "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
+      "published": "2017-02-28"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/"
+  },
+  "citations": {
+    "disclosed": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
+    "impact": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 850,
+      "qualifier": "about",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Attributed report",
+    "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
+    "information_source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers Singapore defence service personnel. It does not establish where each person lives.",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/"
+    }
+  ],
+  "geography": {
+    "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
+    "basis": "The figure covers Singapore defence service personnel. It does not establish where each person lives.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  }
+}

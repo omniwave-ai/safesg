@@ -1,0 +1,170 @@
+{
+  "id": "SG-5277",
+  "uuid": "a281287e-4e6d-568a-a483-4dc026a41720",
+  "organisation": "Tokyo Century Leasing Singapore",
+  "related": [],
+  "sector": "Finance",
+  "title": "Ransomware encrypted a leasing company’s records",
+  "summary": "The incident affected 111,156 customers, 30,220 guarantors and 36 employees. Investigators found no evidence that the encrypted files were taken.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Addresses",
+    "Contact details",
+    "Financial data",
+    "Email addresses",
+    "Employment",
+    "Bank details"
+  ],
+  "impact": {
+    "value": 141412,
+    "qualifier": "exact",
+    "unit": "people",
+    "scope": "Singapore service"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": "2022-06-12",
+  "notified": null,
+  "regulatory": {
+    "published": "2023-11-10",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 82000,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+      "published": "2023-11-10"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "External",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality",
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 141412,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, bank details and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+      "reason": "Customers and staff in the leasing company’s files. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "summary",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+      "reason": "The incident affected 111,156 customers, 30,220 guarantors and 36 employees. Investigators found no evidence that the encrypted files were taken."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+      "reason": "The lender’s hire-purchase and leasing files covered customers, guarantors and employees. The PDPC describes NRIC and employment pass details for the Singapore operation. Customers included foreign nationals. No residential breakdown was given."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "discovered",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+      "reason": "Recorded the date the issue came to the organisation’s attention."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+      "reason": "The lender’s hire-purchase and leasing files covered customers, guarantors and employees. The PDPC describes NRIC and employment pass details for the Singapore operation. Customers included foreign nationals. No residential breakdown was given."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "figures",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+      "reason": "Separated components or earlier measures from the full population. 111,156 customers, 30,220 guarantors, 36 employees."
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+    "basis": "The lender’s hire-purchase and leasing files covered customers, guarantors and employees. The PDPC describes NRIC and employment pass details for the Singapore operation. Customers included foreign nationals. No residential breakdown was given.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Customers, guarantors and employees of the Singapore leasing operation"
+  },
+  "figures": [
+    {
+      "label": "Leasing and hire-purchase customers",
+      "value": 111156,
+      "unit": "customers",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+    },
+    {
+      "label": "Guarantors in the same files",
+      "value": 30220,
+      "unit": "guarantors",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+    },
+    {
+      "label": "Employees in the same files",
+      "value": 36,
+      "unit": "employees",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+    }
+  ]
+}

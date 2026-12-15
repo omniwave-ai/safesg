@@ -1,0 +1,159 @@
+{
+  "id": "SG-5164",
+  "uuid": "aec2b0d4-02c4-5ede-b88a-29800f6193dd",
+  "organisation": "J & R Bossini Fashion",
+  "related": [
+    "Bossini"
+  ],
+  "sector": "Retail",
+  "title": "Group ransomware incident exposed Singapore customer information",
+  "summary": "Data on at least 14,082 local customers was taken and circulated. Records of 120 employees were also encrypted. The decision examined the group’s cross-border handling of information.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Employment",
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Email addresses",
+    "Addresses",
+    "Dates of birth"
+  ],
+  "impact": {
+    "value": 14082,
+    "qualifier": "at least",
+    "unit": "Singapore customers",
+    "scope": "Singapore-specific"
+  },
+  "disclosed": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": {
+    "published": "2021-10-14",
+    "outcome": "Directions",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion",
+      "published": "2021-10-14"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality",
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Publicly disclosed",
+      "people": {
+        "value": 154213,
+        "label": "Singapore customer records affected by encryption, counted by customer",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion",
+        "scope": "Singapore service"
+      },
+      "scope_note": {
+        "label": "Paragraph 10 covers 154,213 customers whose data was collected in Singapore and encrypted. Data from at least 14,082 Singapore customers was also taken. The two groups overlap.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+      }
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Singapore customer records affected by encryption, counted by customer",
+      "people": 154213,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 10 counts 154,213 Singapore customers affected by encryption. Data from at least 14,082 of them was also taken. The larger figure measures disruption and does not establish theft for all customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-14.8",
+      "reason": "Paragraph 10 counts 154,213 Singapore customers affected by encryption. Data from at least 14,082 of them was also taken. The larger figure measures disruption and does not establish theft for all customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The decision identifies Singapore customers. The smaller number covers data taken. The larger customer group experienced encryption.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "profile",
+      "reason": "Recalculated the provisional profile using the documented groups and scope of the affected data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The decision identifies Singapore customers. The smaller number covers data taken. The larger customer group experienced encryption.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    }
+  ],
+  "figures": [
+    {
+      "value": 154213,
+      "unit": "customers",
+      "label": "Singapore customers whose data was encrypted",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    },
+    {
+      "value": 120,
+      "unit": "employees",
+      "label": "Employees whose data was also encrypted",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion",
+    "basis": "The decision identifies Singapore customers. The smaller number covers data taken. The larger customer group experienced encryption.",
+    "comparisons": [],
+    "scope": "Singapore-specific",
+    "population_scope": "Singapore service"
+  }
+}

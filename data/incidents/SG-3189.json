@@ -1,0 +1,138 @@
+{
+  "id": "SG-3189",
+  "uuid": "234c2717-5735-5db4-a270-d05ec0f98423",
+  "organisation": "Commeasure",
+  "related": [
+    "RedDoorz"
+  ],
+  "sector": "Travel",
+  "title": "RedDoorz booking database copied",
+  "summary": "The regulator counted nearly 5.9 million customer records in the cloud database. The count spans the booking platform and does not establish a Singapore resident total.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Dates of birth",
+    "Password data"
+  ],
+  "impact": {
+    "value": 5892843,
+    "unit": "customer records",
+    "qualifier": "exact",
+    "scope": "Regional"
+  },
+  "disclosed": "2020-09-26",
+  "occurred": null,
+  "discovered": "2020-09-19",
+  "notified": null,
+  "regulatory": {
+    "published": "2021-11-11",
+    "outcome": "Financial penalty",
+    "penalty_sgd": 74000,
+    "notified_pdpc": "2020-09-25",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+  },
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/it-database-breach-at-reddoorz-but-no-sensitive-information-compromised-says-firm",
+      "published": "2020-09-26"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure",
+      "published": "2021-11-11"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Database",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+  },
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure",
+    "disclosed": "https://www.straitstimes.com/singapore/it-database-breach-at-reddoorz-but-no-sensitive-information-compromised-says-firm",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The decision identifies hashed passwords among the fields in 5,892,843 customer records. The number of distinct people is unresolved.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure",
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
+    "possible": "Account misuse if credentials can be used"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-14.8",
+      "reason": "Coded the data types described in the original evidence, preserving any uncertainty over which fields were affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.8",
+      "reason": "The decision identifies hashed passwords among the fields in 5,892,843 customer records. The number of distinct people is unresolved.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "impact",
+      "reason": "The figure covers records in the Southeast Asian RedDoorz booking platform database. It counts customer records across that service, without a country split.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The figure covers records in the Southeast Asian RedDoorz booking platform database. It counts customer records across that service, without a country split.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+    }
+  ],
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure",
+    "basis": "The figure covers records in the Southeast Asian RedDoorz booking platform database. It counts customer records across that service, without a country split.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/it-database-breach-at-reddoorz-but-no-sensitive-information-compromised-says-firm",
+        "note": "Early reporting concerns the same booking service. The later decision gives the database record count.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Regional",
+    "population_scope": "Other figures only"
+  }
+}

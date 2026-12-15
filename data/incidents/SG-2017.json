@@ -1,0 +1,186 @@
+{
+  "id": "SG-2017",
+  "uuid": "b2891980-a993-5577-a901-614b64edf7d8",
+  "organisation": "Singtel",
+  "related": [
+    "Accellion"
+  ],
+  "sector": "Telecommunications",
+  "title": "File transfer provider breach exposed Singtel customer data",
+  "summary": "Singtel disclosed the breach on 11 February. Its later update put the impact at about 129,000 customers and also described other affected groups.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 129000,
+    "qualifier": "about",
+    "unit": "customers",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2021-02-11",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/singtel-apologises-data-breach-its-third-party-vendor-affected-129000-customers-5655476",
+      "published": "2021-02-17"
+    },
+    {
+      "publisher": "Singtel",
+      "url": "https://www.singtel.com/about-us/media-centre/news-releases/singtel-addresses-data-breach-moves-to-support-affected-stakeholders",
+      "published": "2021-02-17"
+    },
+    {
+      "publisher": "Singtel",
+      "url": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+      "published": "2021-02-17",
+      "scope": "The company’s dated release supports its estimate of 129,000 customers and describes other affected groups.",
+      "role": "Organisation notice"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/singtel-data-breach-customer-information-stolen-nric-356131",
+      "published": "2021-02-17",
+      "publisher": "CNA"
+    },
+    {
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/T203DA9QK29BE63A/674340_2021%20Sustainability%20Report_updated_12Jul21.pdf",
+      "published": "2021-07-12",
+      "publisher": "Singtel",
+      "role": "Issuer filing",
+      "scope": "Singtel’s FY2021 report discusses the incident under Singapore and gives a rounded 130,000 across customers, enterprises and former employees. The 129,000 figure is for customers alone."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/singtel-apologises-data-breach-its-third-party-vendor-affected-129000-customers-5655476",
+    "impact": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "suppliers": [
+        {
+          "provider": "Accellion",
+          "service": "Singtel",
+          "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 129000,
+      "qualifier": "about",
+      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+    "information_source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+      "reason": "Singtel counted customers separately from former staff and staff of a corporate customer. The release did not give a country breakdown for customers."
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "figures",
+      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+      "reason": "Kept affected groups, different measures and earlier estimates separate. 28 former employees, 45 people."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "impact",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/T203DA9QK29BE63A/674340_2021%20Sustainability%20Report_updated_12Jul21.pdf",
+      "reason": "Singtel discusses the incident under Singapore in its FY2021 report, before reporting separately on Australia. Its customer estimate excludes former employees and corporate groups. It does not count Singapore residents."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/T203DA9QK29BE63A/674340_2021%20Sustainability%20Report_updated_12Jul21.pdf",
+      "reason": "Singtel discusses the incident under Singapore in its FY2021 report, before reporting separately on Australia. Its customer estimate excludes former employees and corporate groups. It does not count Singapore residents."
+    }
+  ],
+  "geography": {
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/T203DA9QK29BE63A/674340_2021%20Sustainability%20Report_updated_12Jul21.pdf",
+    "basis": "Singtel discusses the incident under Singapore in its FY2021 report, before reporting separately on Australia. Its customer estimate excludes former employees and corporate groups. It does not count Singapore residents.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/singtel-apologises-data-breach-its-third-party-vendor-affected-129000-customers-5655476",
+        "note": "CNA reports the same rounded customer figure. Other groups in the incident are outside this count.",
+        "relation": "Same figure"
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/singtel-data-breach-customer-information-stolen-nric-356131",
+        "relation": "Same figure",
+        "note": "The February update identifies about 129,000 customers. Its smaller staff figures are separate from that customer estimate."
+      },
+      {
+        "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+        "relation": "Different measure",
+        "note": "The original release separates 129,000 customers from other groups. The later sustainability report rounds the broader impact to about 130,000 across customers, companies and former employees."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Singtel customers in the Singapore file transfer incident"
+  },
+  "figures": [
+    {
+      "label": "Former Singtel staff with bank details affected",
+      "value": 28,
+      "unit": "former employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+    },
+    {
+      "label": "Staff of a corporate customer with card details affected",
+      "value": 45,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+    }
+  ]
+}

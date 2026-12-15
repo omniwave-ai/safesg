@@ -1,0 +1,124 @@
+{
+  "id": "SG-2030",
+  "uuid": "fe1ae3c0-fbcd-5fe3-86e1-8db11cbfac09",
+  "organisation": "HomeTeamNS",
+  "related": [],
+  "sector": "Community",
+  "title": "Ransomware affected servers holding staff and vehicle information",
+  "summary": "The organisation said the servers held current and former employee information and some members’ vehicle details. It reported no evidence of extraction at the time.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Employment",
+    "Vehicle data"
+  ],
+  "impact": null,
+  "disclosed": "2025-03-03",
+  "occurred": null,
+  "discovered": "2025-02-25",
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "HomeTeamNS",
+      "url": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf",
+      "published": "2025-03-03",
+      "role": "Organisation notice",
+      "scope": "HomeTeamNS reported disrupted access on 25 February and identified employee information and members’ vehicle details on affected servers. It had found no evidence of extraction. The date of individual notification was unspecified."
+    },
+    {
+      "publisher": "Computer Weekly",
+      "url": "https://www.computerweekly.com/news/366619629/Singapores-HomeTeamNS-hit-by-ransomware-attack",
+      "published": "2025-03-03"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
+  },
+  "citations": {
+    "discovered": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf",
+    "disclosed": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
+  },
+  "revisions": [
+    {
+      "edition": "2026-12-14.6",
+      "field": "discovered",
+      "reason": "The original statement dates detection to 25 February 2025, six days before the 3 March release.",
+      "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
+    },
+    {
+      "edition": "2026-12-14.6",
+      "field": "assessment",
+      "reason": "The statement confirms loss of server access. It does not establish that anyone copied or read the records.",
+      "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
+    },
+    {
+      "edition": "2026-12-14.6",
+      "field": "information",
+      "reason": "Added the vehicle details of members and affiliate members identified by HomeTeamNS.",
+      "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
+    }
+  ],
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "consequences": [
+        {
+          "label": "Server access was interrupted. HomeTeamNS reported no evidence of extraction at the time.",
+          "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Work & education",
+      "Travel & location"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf",
+    "information_source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  },
+  "geography": {
+    "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [
+      {
+        "source": "https://www.computerweekly.com/news/366619629/Singapores-HomeTeamNS-hit-by-ransomware-attack",
+        "note": "Reporting covers the loss of access. The size of the whole membership base is not an affected population.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

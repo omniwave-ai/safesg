@@ -1,0 +1,90 @@
+{
+  "id": "SG-0012",
+  "uuid": "79df66e9-8f95-5170-bff2-52e315531b09",
+  "organisation": "Our Second Nature",
+  "related": [],
+  "sector": "Retail",
+  "title": "Fashion retailer warns customers about possible access to sales records",
+  "summary": "The retailer notified customers on 8 November. The public report followed on 13 November. Potentially affected details included delivery addresses and purchase information.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Addresses",
+    "Dates of birth",
+    "Orders and bookings"
+  ],
+  "impact": null,
+  "disclosed": "2026-11-13",
+  "occurred": null,
+  "discovered": "2026-11-06",
+  "notified": "2026-11-08",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed",
+      "published": "2026-11-13"
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed"
+  },
+  "citations": {
+    "discovered": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed",
+    "notified": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed",
+    "disclosed": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed",
+    "information_source": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed"
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/local-clothing-brand-our-second-nature-hit-by-data-breach-customer-details-exposed",
+    "basis": "No affected population figure was established from the reviewed evidence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

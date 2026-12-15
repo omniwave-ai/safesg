@@ -1,0 +1,204 @@
+{
+  "id": "SG-0010",
+  "uuid": "d5eacf51-d3a5-5e0e-bea1-a64116ec13c9",
+  "organisation": "Azalea Investment Management",
+  "related": [],
+  "sector": "Finance",
+  "title": "Azalea reports access to investor and bondholder data",
+  "summary": "Azalea estimated around 87,000 investors and bondholders were affected. MAS confirmed that customer information was taken. Azalea said this could include identity numbers, addresses and phone numbers.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 87000,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
+  "disclosed": "2026-12-01",
+  "occurred": null,
+  "discovered": "2026-11-26",
+  "notified": "2026-12-07",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Azalea",
+      "url": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf",
+      "published": "2026-12-01",
+      "scope": "The manager dates its discovery to 26 November and describes the systems and data involved.",
+      "role": "Organisation notice"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616",
+      "published": "2026-12-03"
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/azalea-investment-management-hit-by-cybersecurity-incident-about-87000-users-data-affected",
+      "published": "2026-12-03",
+      "publisher": "The Straits Times"
+    },
+    {
+      "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+      "published": "2026-12-03",
+      "publisher": "Monetary Authority of Singapore",
+      "role": "Authority statement",
+      "scope": "MAS confirmed that customer information was taken. The firms reported safeguarded assets and no unauthorised transactions identified by 3 December. MAS gave no country split."
+    },
+    {
+      "url": "https://www.azalea.com.sg/incidentupdate",
+      "published": "2026-12-07",
+      "publisher": "Azalea",
+      "role": "Organisation notice",
+      "scope": "The 7 December update describes the first group notified and plans for the remaining investors."
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-03",
+      "text": "MAS confirmed that customer information had been taken. Azalea said customer assets were safe and had identified no unauthorised transactions as of 3 December.",
+      "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+      "reporting": [
+        "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "text": "Azalea began sending email and postal notices to affected retail bondholders. It expects to contact other affected investors by the end of December.",
+      "source": "https://www.azalea.com.sg/incidentupdate"
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis"
+  },
+  "citations": {
+    "discovered": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf",
+    "disclosed": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf",
+    "impact": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf",
+    "notified": "https://www.azalea.com.sg/incidentupdate"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "information_source": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf",
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 87000,
+      "qualifier": "about",
+      "source": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+    "information_source": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf",
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
+  },
+  "revisions": [
+    {
+      "field": "profile",
+      "edition": "2026-12-14.7",
+      "reason": "Added a provisional impact profile using the cited record and SafeSG 1.0. Independent review is pending.",
+      "source": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf"
+    },
+    {
+      "edition": "2026-12-14.9",
+      "field": "geography",
+      "reason": "The investor and bondholder figure is not broken down by location.",
+      "source": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf"
+    },
+    {
+      "edition": "2026-12-14.10",
+      "field": "geography",
+      "source": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf",
+      "reason": "Azalea investors and bondholders. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "summary",
+      "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+      "reason": "Azalea estimated around 87,000 investors and bondholders were affected. MAS confirmed that customer information was taken. Azalea said this could include identity numbers, addresses and phone numbers."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "updates",
+      "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+      "reason": "MAS confirmed that customer information had been taken. Azalea said customer assets were safe and had identified no unauthorised transactions as of 3 December."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "assessment",
+      "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+      "reason": "Cited the authority confirming that customer data was taken. The initial notice remains the source for information types."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "profile",
+      "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+      "reason": "Recorded evidence of copying in the cited finding. The affected group is unchanged."
+    },
+    {
+      "edition": "2026-12-14.11",
+      "field": "geography",
+      "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+      "reason": "Azalea reported around 87,000 investors and bondholders. MAS confirmed that data was taken but gave no breakdown by country."
+    },
+    {
+      "edition": "2026-12-14.12",
+      "field": "notified",
+      "source": "https://www.azalea.com.sg/incidentupdate",
+      "reason": "The 7 December notice establishes the start of retail bondholder notifications only."
+    },
+    {
+      "edition": "2026-12-14.12",
+      "field": "updates",
+      "source": "https://www.azalea.com.sg/incidentupdate",
+      "reason": "The 7 December notice establishes the start of retail bondholder notifications only."
+    }
+  ],
+  "geography": {
+    "source": "https://assets.azalea.com.sg/prd/s3fs-public/2026-12/notice_azalea-cybersecurity-incident.pdf",
+    "basis": "Azalea reported around 87,000 investors and bondholders. MAS confirmed that data was taken but gave no breakdown by country.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616",
+        "note": "The same news report covers UOB Kay Hian. Its possible client count belongs to a separate incident.",
+        "relation": "Context"
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/azalea-investment-management-hit-by-cybersecurity-incident-about-87000-users-data-affected",
+        "relation": "Same figure",
+        "note": "Azalea reported about 87,000 investors and bondholders. The larger headline in the updated article combines two incidents and is excluded."
+      },
+      {
+        "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+        "relation": "Context",
+        "note": "MAS confirmed that customer information was taken. The firms reported safeguarded assets and no unauthorised transactions identified by 3 December. MAS gave no country split."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "Azalea investors and bondholders"
+  }
+}
