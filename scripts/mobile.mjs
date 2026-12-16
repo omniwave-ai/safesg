@@ -63,12 +63,10 @@ async function check(browser, width, height) {
       assert.equal(await p.locator("#trend").count(), 0);
       assert(await p.isVisible("#chart"));
       await p.waitForSelector("#chart");
-      const first = await p
-        .locator("#choose-date option")
-        .nth(1)
-        .getAttribute("value");
-      await p.selectOption("#choose-date", first);
-      await p.tap("#clear");
+      assert.equal(
+        await p.locator("#choose-date,.history-coverage,.jump-list").count(),
+        0,
+      );
     }
     assert(
       await p
@@ -97,35 +95,25 @@ async function check(browser, width, height) {
       await p.tap("#filters");
       await p.selectOption("#basis", "occurred");
     }
-    await p.tap(".history-coverage summary");
-    await fit();
-    const headings = p.locator(".history-grid thead th:not(:last-child)");
-    assert(
-      await headings.evaluateAll((nodes) =>
-        nodes.every((node) => {
-          const range = document.createRange();
-          range.selectNodeContents(node);
-          return (
-            range.getClientRects().length === 1 &&
-            node.scrollWidth <= node.clientWidth + 1
-          );
-        }),
-      ),
-    );
-    const target = p.locator('.history-grid [data-mode="pdpc"]').first();
-    const expected = Number(await target.innerText());
+    await p.selectOption("#basis", "pdpc");
+    await p.tap('[data-h="0"]');
+    const target = p.locator(".annual .day:enabled").first();
+    const expected = Number(await target.locator("b").innerText());
     await target.tap();
-    await p.waitForFunction(
-      () => document.querySelector("#basis")?.value === "pdpc",
+    await p.waitForSelector("#clear:visible");
+    assert.equal(await p.inputValue("#basis"), "pdpc");
+    assert.equal(
+      await p.locator("#rows").getAttribute("data-total"),
+      String(expected),
     );
     assert.equal(
       await p.locator("#rows .item").count(),
       Math.min(expected, 25),
     );
-    assert.equal(
-      await p.locator("#rows").getAttribute("data-total"),
-      String(expected),
-    );
+    assert.equal(await target.getAttribute("aria-pressed"), "true");
+    await target.tap();
+    assert(await p.isHidden("#clear"));
+    assert.equal(await target.getAttribute("aria-pressed"), "false");
     await fit();
     await p.goto(base + "#patterns?days=90");
     await p.waitForSelector("#chart");
@@ -147,7 +135,7 @@ async function check(browser, width, height) {
     await fit();
     await p.tap("#impact-grid td button:enabled >> nth=0");
     await p.waitForSelector(".ip-results");
-    await p.goto(base + "#notices");
+    await p.tap('header nav a[href="#notices"]');
     await p.fill("#notice-finder", "lovebonito");
     await p.waitForSelector("#notice-matches a");
     await fit();

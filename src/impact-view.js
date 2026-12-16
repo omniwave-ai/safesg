@@ -122,14 +122,14 @@ export function impactPage(root, records, params, pack, download) {
   let largest = params.sort === "largest";
   let choice = params.pick || "",
     more = params.more === "1";
-  root.innerHTML = `<section class="intro ip-intro"><div class=k>Independent public register <span>Provisional assessments</span></div>
- <h1>Scope and impact</h1><p>How many people were affected, and what could the exposure mean for one person?</p>
- <div class=byline><a href="#method">How we assess harm ↗</a><a href="#impact?section=geography" class="geo-jump">Geographic scope ↓</a><button class="ip-save">Download all impact data (CSV) ↓</button></div></section>
+  root.innerHTML = `<section class="intro ip-intro">
+ <h1>Scope and impact</h1><p>How many people were affected, and what risks did they face?</p></section>
  <div class="ip-controls"><div class=views>${Object.entries(modes)
    .map(([k, label]) => `<button data-mode="${k}">${label}</button>`)
    .join("")}</div>
  <select aria-label="Impact sector"><option value="">All sectors</option>${sectors.map((x) => `<option>${esc(x)}</option>`).join("")}</select></div>
- <div id="impact-body"></div>`;
+ <div id="impact-body"></div>
+ <button class="ip-save">Download all impact data (CSV) ↓</button>`;
   const $ = (sel) => root.querySelector(sel);
   const body = $("#impact-body");
   const state = () => ({
@@ -156,13 +156,11 @@ export function impactPage(root, records, params, pack, download) {
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
     if (!N) {
       choice = "";
-      $(".geo-jump").hidden = true;
       sync();
       body.innerHTML =
         "<p>No incidents in this selection. Choose another sector or timeline.</p>";
       return;
     }
-    $(".geo-jump").hidden = false;
     const cell = (i, j) => "m" + i + "-" + j;
     const grid = bands.map(([k], i) =>
       levels.map((l, j) =>
@@ -446,16 +444,6 @@ export function impactPage(root, records, params, pack, download) {
     choice = "";
     more = false;
     draw();
-  };
-  $(".geo-jump").onclick = (e) => {
-    e.preventDefault();
-    const target = $(".ip-geo");
-    if (target) {
-      target.scrollIntoView({ block: "start" });
-      target
-        .querySelector("[aria-pressed=true]")
-        ?.focus({ preventScroll: true });
-    }
   };
   $(".ip-save").onclick = () => download("impact.csv");
   draw();

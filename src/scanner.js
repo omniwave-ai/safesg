@@ -64,8 +64,23 @@ export function scannerFooter(health, id = "", live = false) {
     <a class="scan-result" href="${base}#sources">${ticks}${result} ↗</a></div>
     ${state.deadline === null ? "" : `<noscript><p class="scan-limit">This snapshot does not refresh without JavaScript.</p></noscript>`}
     <nav class="foot-links" aria-label="Footer">
-    <a href="${base}#notices">Advice &amp; notices</a><a href="${base}#sources">Sources &amp; coverage</a>
-    <a href="${base}#method">Methodology</a><a href="${base}#data">Open data</a></nav>
+    <div><strong>Explore</strong>
+      <a href="${base}#notices">Advice &amp; notices</a>
+      <a href="${base}#guide">Breach guide</a>
+      <a href="${base}#organisations">Organisations</a></div>
+    <div><strong>Evidence</strong>
+      <a href="${base}#sources">Sources &amp; coverage</a>
+      <a href="${base}#archive">PDPC index</a>
+      <a href="${base}#method">Methodology</a></div>
+    <div><strong>Data</strong>
+      <a href="${base}#data">Open data</a>
+      <a href="${base}#releases">Dataset releases</a>
+      <a href="${base}#api">API</a></div>
+    <div><strong>Project</strong>
+      <a href="${base}#worklists">Contributor tasks</a>
+      <a href="https://github.com/omniwave-ai/safesg">GitHub ↗</a>
+      <a href="${id ? "../" : ""}disclosures.xml">RSS feed</a></div>
+    </nav>
     <div class="credit"><span>SafeSG · Independent project supported by 01 Digital</span>
     <a class="correction" href="${base}#contribute"${id ? ` data-record="${encodeURIComponent(id)}"` : ""}>Suggest a correction →</a></div>
   </footer>`;

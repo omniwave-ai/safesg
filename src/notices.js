@@ -156,8 +156,8 @@ export function noticesPage(records, through) {
         (b.disclosed || dateOf(b)).localeCompare(a.disclosed || dateOf(a)) ||
         a.id.localeCompare(b.id),
     );
-  return `<div class="notice-page"><h1>Who was told?</h1>
- <p class=lead>Look up a company to see what it disclosed and how to protect yourself. <a href="#guide">What to do after a data breach →</a></p>
+  return `<div class="notice-page"><h1>Advice &amp; notices</h1>
+ <p class=lead>Find out what a company reported and what you can do.</p>
  <div class="filter-row notice-search">${searchBox("notice-finder", "all incidents by company or ID")}</div><div id="notice-matches" aria-live="polite"></div>${help}
  ${guidanceList()}
  <h2>What did the notices explain?</h2>

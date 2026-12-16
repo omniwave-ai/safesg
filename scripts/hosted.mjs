@@ -102,6 +102,29 @@ try {
       );
     }
     assert.equal(await p.locator("#endnote,.order-note").count(), 0);
+    assert.equal(
+      await p.locator(".chart-options,.history-coverage,.jump-list").count(),
+      0,
+    );
+    assert.equal(await p.locator("header nav a[href='#notices']").count(), 1);
+    for (const path of [
+      "sources",
+      "data",
+      "organisations",
+      "guide",
+      "#releases",
+      "#api",
+      "#worklists",
+      "notices",
+      "#method",
+      "#archive",
+    ]) {
+      assert.equal(
+        await p.locator('footer .foot-links a[href="' + path + '"]').count(),
+        1,
+        path,
+      );
+    }
     const grow = async (id) =>
       p.locator(id).evaluate((root) => {
         while (root.querySelector(".show-more:not([hidden])")) {

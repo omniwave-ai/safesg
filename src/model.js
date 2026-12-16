@@ -1,5 +1,6 @@
 import { measures, scopeReason, overviewScope } from "./geography.js";
 import { claims, intervals, timings } from "./claims.js";
+export const countLabel = (n, unit) => n + " " + unit + (n === 1 ? "" : "s");
 // Local calendar keys are ISO days in Singapore. UTC arithmetic avoids the reader's time zone.
 export const fourWeeks = 4 * 7;
 export const listingDate = (r) =>

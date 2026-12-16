@@ -17,23 +17,6 @@ import {
 
 export const libraryPages = ["organisations", "worklists", "releases", "api"];
 
-const menu = {
-  data: "Open data",
-  organisations: "Organisations",
-  releases: "Releases",
-  api: "API",
-  worklists: "Contributor tasks",
-};
-export const libraryLinks = (page) =>
-  `<div class=library-links>${page === "data" ? "" : '<span class="crumb">SafeSG /</span>'}${Object.entries(
-    menu,
-  )
-    .filter(([key]) => key !== page)
-    .map(
-      ([key, title]) =>
-        `<a href="#${key}">${title}${page === "data" ? " →" : ""}</a>`,
-    )
-    .join("")}</div>`;
 const entryCount = (n) => n + " incident" + (n === 1 ? "" : "s");
 const stamp = (r) =>
   (r.disclosed ? "Disclosed " : "PDPC publication ") + format(listingDate(r));
@@ -87,7 +70,7 @@ function apiPage(records, release) {
     ["organisations.json", "Organisation names and incident IDs"],
     ["worklists.json", "Contributor tasks and incident IDs"],
   ];
-  return `<h1>Read-only API</h1><p>SafeSG includes a set of static JSON files. Each uses the same reviewed data as the site. Edition ${esc(release.version)} contains ${entryCount(records.length)}.</p>
+  return `<h1>Read-only API</h1><p>Download the register and its supporting evidence as JSON. Edition ${esc(release.version)} contains ${entryCount(records.length)}.</p>
  <p class=note>${location.protocol === "file:" ? "You’re viewing a local copy. Open the files below or serve the site locally to try the example." : "Use GET requests from this site’s origin. No key is required."}</p>
  ${links.map(([path, label]) => `<div class=resource-row><a href="api/v1/${path}"><code>api/v1/${path}</code></a><span>${label}</span></div>`).join("")}
  <h2>Read an incident</h2><p>With the site served over HTTP, run this JavaScript on the site. Each summary has a record path relative to the API directory.</p>
@@ -150,7 +133,7 @@ export function mountLibrary(
   else if (target) html = historyPage(groups.get(target.organisation), p, pack);
   else
     html = `<h1>${work ? "Contributor tasks" : "Organisation histories"}</h1>
-  <p>${work ? "Choose a question and look for a public source. An incident can need more than one check. Preparing a correction saves a file locally." : "Explore " + groups.size + " organisation names across " + records.length + " incidents."}</p>
+  <p>${work ? "Find a public source to help fill a gap in the register." : "Search " + groups.size + " organisations across " + records.length + " incidents."}</p>
   <div class="library-filter filter-row">${searchBox("library-q", work ? "incidents" : "organisations")}
   <select id=library-mode aria-label="${work ? "Task" : "Incidents per organisation"}">${
     work
@@ -162,7 +145,7 @@ export function mountLibrary(
   ${work ? "<p class=note id=library-guide></p>" : ""}
   <div class="split library-count"><span role=status id=library-count></span>${work ? "<button id=library-export>ICON_Download01 Task CSV</button>" : ""}</div>
   <div id=library-results></div><div class=data-pager id=library-pager><button id=lib-left>← Previous</button><span id=lib-page></span><button id=lib-right>Next →</button></div>`;
-  root.innerHTML = `<article class=library>${libraryLinks(page)}${html}</article>`;
+  root.innerHTML = `<article class=library>${html}</article>`;
   const $ = (id) => root.querySelector("#" + id);
   if (!$("library-mode")) return;
   const choices = $("library-mode"),

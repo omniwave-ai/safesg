@@ -1,4 +1,3 @@
-import { libraryLinks } from "./library.js";
 import { listingDate } from "./public-data.js";
 import { esc, format, searchRecords, tableCSV } from "./model.js";
 import { brand, searchBox, resetButton } from "./reading.js";
@@ -217,11 +216,8 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
   const years = unique(records.map((r) => listed(r).slice(0, 4))).reverse();
   const citation = `SafeSG. Singapore breach register. Research edition ${release.version}, compiled ${format(release.compiled)}. Coverage through ${format(release.through)} (SGT).`;
   root.innerHTML = `<header class=dataset>
- <div class=k>SafeSG / Open data <span>Research edition</span></div>
  <h1>Singapore breach register</h1>
- <p>One row per incident affecting Singapore. Open an organisation to check the evidence.</p>
- <div class=dataset-meta>${records.length} incidents <span>${years.at(-1)} – ${format(release.through)}</span><span><a href="#sources">Coverage &amp; updates ↗</a></span></div>
- ${libraryLinks("data")}</header>
+ <p class="overview">${records.length} incidents · ${years.at(-1)} to ${format(release.through)}</p></header>
  <div class="data-nav split"><div class=views>${[
    ["table", "Data table"],
    ["fields", "Field guide"],

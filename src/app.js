@@ -2,6 +2,7 @@ import { pagesMeta, guide, incidentTitle } from "./pages.js";
 import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
 import { batches, cancelPreload } from "./batches.js";
+import { dateLabel, statuses, timelineChart } from "./timeline-chart.js";
 import { heading, story } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
 import { workTypes } from "./public-data.js";
@@ -23,9 +24,9 @@ import { scanWarning } from "./scanner.js";
 import { intervals } from "./claims.js";
 import { animate } from "motion/mini";
 import {
+  countLabel,
   searchRecords,
   dayOf,
-  yearlyCoverage,
   fourWeeks,
   shift,
   format,
@@ -82,24 +83,8 @@ const dateLabels = {
   occurred: "incident",
   pdpc: "publication",
 };
-const annual = yearlyCoverage(records, through);
-function coverageTable() {
-  const link = (row, mode) => {
-    const y = row.year,
-      n = row[mode];
-    if (!n) return "0";
-    const to = y === through.slice(0, 4) ? through : y + "-12-31";
-    const url = pack("register", { mode, days: 0, bin: y + "-01-01_" + to });
-    return `<a href="${esc(url)}" data-coverage="${y}" data-mode="${mode}" aria-label="${y}, ${n} by ${dateLabels[mode]} date">${n}</a>`;
-  };
-  return `<details class="history-coverage"><summary>Coverage by year</summary>
-    <table class="history-grid"><thead><tr><th scope="col">Year</th><th scope="col">Disclosed</th><th scope="col">Occurred</th><th scope="col">PDPC</th><th scope="col">Disclosure known</th></tr></thead>
-  <tbody>${annual.map((r) => `<tr><th scope="row">${r.year}</th>${names.map((mode) => `<td>${link(r, mode)}</td>`).join("")}<td>${r.pdpc ? `<span class="known" style="--share:${(100 * r.dated) / r.pdpc}%">${r.dated} of ${r.pdpc}</span>` : "–"}</td></tr>`).join("")}</tbody></table>
-  <p>“Disclosure known” shows how many incidents in each PDPC year have a verified public disclosure date.</p></details>`;
-}
 const periods = [7, fourWeeks, 90, 365, 0],
   periodsText = ["7 days", "4 weeks", "90 days", "365 days", "All"];
-const statuses = ["Confirmed", "Reported"];
 const outcomes = [
   "Voluntary undertaking",
   "Financial penalty",
@@ -107,7 +92,6 @@ const outcomes = [
   "Directions",
 ];
 const all = (mode) => select(records, through, { mode });
-const number = (n, unit) => n + " " + unit + (n === 1 ? "" : "s");
 const move = (el, frames, duration = 0.22) => {
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
     animate(el, frames, { duration, ease: [0.22, 1, 0.36, 1] });
@@ -120,10 +104,6 @@ const pack = (page, obj = {}) => {
   );
   return "#" + page + (params.size ? "?" + params : "");
 };
-const dateLabel = (a, b) =>
-  a === b
-    ? format(a)
-    : format(a, a.slice(0, 4) !== b.slice(0, 4)) + " – " + format(b);
 const options = (a, v) =>
   a
     .map(
@@ -192,9 +172,9 @@ const pages = {
     );
 
     return `<h1>Sources &amp; coverage</h1>
- <p>Reports through ${end}${release.updates_through && release.updates_through > through ? ", with follow-ups through " + format(release.updates_through) : ""}.</p>
+ <p>${urls.size} sources covering ${records.length} incidents through ${end}${release.updates_through && release.updates_through > through ? ", with follow-ups through " + format(release.updates_through) : ""}.</p>
  <h2>How we count</h2><p>The timeline shows ${all("news").length} incidents by public disclosure date and ${records.length - all("news").length} by PDPC publication date. We know when ${all("occurred").length} incidents happened.</p>
- <div id=health></div><h2>Where the evidence comes from</h2><p>We link to ${urls.size} original documents, including company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting.</p>
+ <div id=health></div><h2>Where the evidence comes from</h2><p>We use company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting.</p>
  <details class="explain"><summary>How we check sources and outages</summary><p>The scanner checks news feeds every 15 minutes. The four-hour review gathers evidence for possible additions. The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Each footer bar represents one source check. Scanner online means the latest scan completed successfully within eight hours. The archive and downloads keep the scan recorded with each edition.</p></details>
  <div class="sourceList">${sourceCounts
    .map(
@@ -205,7 +185,7 @@ const pages = {
  <h2>What is missing?</h2><p>Some breaches surface years later or stay private. Some <a href="#archive">PDPC publications</a> have no linked incident. <a href="#contribute">Help fill the gaps →</a></p>`;
   },
   get data() {
-    return `<h2>All files</h2><p>All ${number(records.length, "incident")} through ${end} · Edition ${release.version}</p>
+    return `<h2>All files</h2><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
  <p>The filtered CSV respects your selection. Full downloads cover the whole edition. Dashes and blank values mean unknown.</p>
@@ -215,13 +195,13 @@ const pages = {
  <p>People can appear in more than one incident. A Singapore service may include overseas users. Never add subsets to totals or combine counts of people with accounts, bookings or records. <a href="#method">Read the assessment rules →</a></p></details>
  <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details>`;
   },
-  about: `<h1>About SafeSG</h1><p>SafeSG is an independent, open register of reported data breaches affecting Singapore. Look up a service, read what changed and find practical steps you can take.</p>
+  about: `<h1>About SafeSG</h1><p>SafeSG is an independent, open-source register of data breaches affecting Singapore.</p>
  <h2>What belongs here?</h2><p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. We link to the <a href="#sources">original evidence</a> and welcome <a href="#contribute">corrections</a>.</p>
  <h2>How SafeSG works</h2><p><a href="https://verisframework.org/veris-overview.html">VERIS</a> and its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired how we describe incidents and review contributions. SafeSG uses its own Singapore-focused format. <a href="#method">Read our methodology →</a></p>
  <p>01 Digital supports SafeSG. We have no government affiliation. <a href="https://github.com/omniwave-ai/safesg">Explore the open-source project →</a></p>
  <p>${payload.compact ? '<a href="offline.html" download>Download the offline edition</a> · <a href="THIRD-PARTY.txt">Credits</a>' : ""}</p>`,
   get contribute() {
-    return `<h1>Help improve SafeSG</h1><p><a href="#worklists">Browse contributor tasks →</a></p><p>Start with a public link. An earlier announcement, a better estimate or a correction can improve an existing entry.</p><h2>Prepare a contribution</h2><p>Download a local template for a missing incident or correction. The file stays on your device. <a href="https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml">Suggest a correction on GitHub →</a> GitHub submissions are public.</p><button id=suggest>ICON_Download01 Download suggestion template</button><h2>What to include</h2><p>Give the organisation, when it was made public, its connection to Singapore, the source URL and the claim it supports. For corrections include the existing SG identifier. Do not submit leaked files, exposed details, login credentials or private correspondence.</p>
+    return `<h1>Help improve SafeSG</h1><p>Share a public source for a missing incident, an earlier announcement or a correction. You can also <a href="#worklists">browse open tasks</a>.</p><h2>Prepare a contribution</h2><p>Download a local template for a missing incident or correction. The file stays on your device. <a href="https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml">Suggest a correction on GitHub →</a> GitHub submissions are public.</p><button id=suggest>ICON_Download01 Download suggestion template</button><h2>What to include</h2><p>Give the organisation, when it was made public, its connection to Singapore, the source URL and the claim it supports. For corrections include the existing SG identifier. Do not submit leaked files, exposed details, login credentials or private correspondence.</p>
  <h2>Who was affected in Singapore?</h2>
  <p>Look for a notice that names the service, countries or people involved. A Singapore office alone tells us little about its customers. <a href="#impact?pick=gUnlocated&amp;sort=largest">See the largest groups without a location breakdown →</a></p>
  <details id="second-source"><summary>Find a second source for the largest groups</summary>
@@ -314,7 +294,7 @@ function article(page, p) {
   content.innerHTML =
     (page === "data"
       ? '<section id="explorer"></section><article class="resources">'
-      : "<article><div class=k>SafeSG · Research edition</div>") +
+      : "<article>") +
     pages[page] +
     "</article>";
   if (page === "notices") {
@@ -462,10 +442,9 @@ function showArchive(p, resume) {
     ...new Set(archive.map((x) => x.published.slice(0, 4))),
   ].sort();
   let year = years.includes(p.year) ? p.year : "";
-  content.innerHTML = `<section class="intro"><div class=k><a href="#register?mode=pdpc">← Timeline by PDPC date</a><span>Source index</span></div>
+  content.innerHTML = `<section class="intro">
   <h1>PDPC publication index</h1>
-  <p>Browse ${archive.length} selected decisions and undertakings from Singapore’s Personal Data Protection Commission. Some address compliance issues without establishing a data breach.</p>
-  <div class="byline">${linked.size} publications linked to incidents <a href="#data">Download data ↗</a></div></section>
+  <p>${linked.size} of ${archive.length} decisions and undertakings link to incidents in SafeSG. Some cover other privacy issues.</p></section>
   <div class="archive-tools filter-row">${searchBox("q", "publications")}
   <select id=state aria-label="Incident link"><option value="">All publications</option><option value="linked">Linked to incident</option><option value="unlinked">No incident linked</option></select>${resetButton()}</div>
   <div id=chart><div class="split caption"><b>Publications by year</b><div class=legend><span>Linked</span><span>No link</span></div></div><div class="plot annual" id=bars></div></div>
@@ -512,7 +491,7 @@ function showArchive(p, resume) {
       );
     const visible = year ? groups[years.indexOf(year)] : list;
     $("count").textContent =
-      number(visible.length, "publication") +
+      countLabel(visible.length, "publication") +
       (year ? " in " + year : " across all years");
     $("clear").hidden = !year;
     $("clear").textContent = "Clear year ×";
@@ -578,16 +557,18 @@ function present(page, p, r) {
     .forEach((a) =>
       a.hash.split("?")[0] ===
       "#" +
-        (page === "worklists" || (r && p.from === "worklists")
-          ? "contribute"
-          : libraryPages.includes(page) ||
-              (r && ["data", "organisations"].includes(p.from))
-            ? "data"
-            : (r && p.from === "impact") || page === "method"
-              ? "impact"
-              : r
-                ? "register"
-                : page)
+        (page === "guide" || (r && p.from === "notices")
+          ? "notices"
+          : page === "worklists" || (r && p.from === "worklists")
+            ? "contribute"
+            : libraryPages.includes(page) ||
+                (r && ["data", "organisations"].includes(p.from))
+              ? "data"
+              : (r && p.from === "impact") || page === "method"
+                ? "impact"
+                : r
+                  ? "register"
+                  : page)
         ? a.setAttribute("aria-current", "page")
         : a.removeAttribute("aria-current"),
     );
@@ -625,7 +606,7 @@ function present(page, p, r) {
     ? pack("contribute", { id: r.id })
     : "#contribute";
   const lead = content.querySelector(
-    ".intro .byline, .dataset-meta, .notice-page .lead, .archive-tools",
+    ".intro .overview, .dataset .overview, .notice-page .lead, .archive-tools",
   );
   if (lead) lead.after(...warningNodes());
   if (returnTo?.url === location.hash) {
@@ -703,7 +684,7 @@ function directory(page, p, resume) {
  <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select></div>${resetButton()}</div>
  <div id="active-filters"></div>
  <div id="earlier" aria-live="polite" hidden></div>
- <div id="chart"></div><div class="chart-options" id="chart-options"><div class=readout id=readout></div><select id="choose-date" aria-label="Choose a date or period"></select>${coverageTable()}</div>
+ <div id="chart"></div>
  <div id=summary class=split><span id=count aria-live=polite></span><button id=clear hidden></button>${
    patterns
      ? ""
@@ -727,24 +708,12 @@ function directory(page, p, resume) {
   const intro = content.querySelector(".intro");
   const tools = content.querySelector(".tools");
   const updates = content.querySelector(".followups");
-  const chips = $("active-filters"),
-    chooser = $("choose-date");
+  const chips = $("active-filters");
   (updates || intro).insertAdjacentElement(
     updates ? "beforebegin" : "beforeend",
     tools,
   );
   tools.after(chips, $("earlier"));
-  if (!patterns) {
-    const jump = document.createElement("button");
-    jump.className = "jump-list";
-    jump.textContent = "Jump to incidents ↓";
-    jump.onclick = () => {
-      const target = rows.querySelector(".item") || rows;
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ block: "start" });
-    };
-    intro.querySelector(".byline").append(jump);
-  }
   q.value = p.q || "";
   const toggle = (open) => {
     $("filters").setAttribute("aria-expanded", open);
@@ -786,15 +755,18 @@ function directory(page, p, resume) {
     });
     const url = pack(page, params());
     if (location.hash !== url) history.replaceState(null, "", url);
-    document.querySelector('nav a[href^="#register"]').href = pack(
+    document.querySelector('header nav a[href^="#register"]').href = pack(
       "register",
       params(),
     );
-    document.querySelector('nav a[href^="#patterns"]').href = pack("patterns", {
-      ...params(),
-      days: period,
-      bin: null,
-    });
+    document.querySelector('header nav a[href^="#patterns"]').href = pack(
+      "patterns",
+      {
+        ...params(),
+        days: period,
+        bin: null,
+      },
+    );
   }
   function filter() {
     cancelPreload();
@@ -804,12 +776,6 @@ function directory(page, p, resume) {
       listed = mode === "listed",
       pdpc = mode === "pdpc",
       occurred = mode === "occurred";
-    const splitCounts = (primary, n) =>
-      listed
-        ? [primary + " by disclosure date", n - primary + " by PDPC date"]
-        : pdpc
-          ? [number(primary, "undertaking"), number(n - primary, "decision")]
-          : [primary + " confirmed", n - primary + " reported"];
     const searching = !!q.value.trim();
     if (updates) updates.hidden = searching;
     chips.replaceChildren();
@@ -881,10 +847,10 @@ function directory(page, p, resume) {
       );
     }
     $("count").textContent =
-      number(visible.length, mode === "news" ? "disclosure" : "incident") +
+      countLabel(visible.length, mode === "news" ? "disclosure" : "incident") +
       " · " +
       (pdpc
-        ? number(publications(visible), "PDPC publication")
+        ? countLabel(publications(visible), "PDPC publication")
         : occurred
           ? "by incident date"
           : bin
@@ -895,73 +861,17 @@ function directory(page, p, resume) {
     $("clear").hidden = !bin;
     if (bin) $("clear").textContent = dateLabel(...bin) + " ×";
     $("clear").onclick = () => {
+      const selected = chart.querySelector('.day[aria-pressed="true"]')?.dataset
+        .i;
       bin = null;
       filter();
+      chart
+        .querySelector('.day[data-i="' + selected + '"]')
+        ?.focus({ preventScroll: true });
     };
     const days = buckets(list, through, mode, period);
-    const unit = !period
-      ? "Annual"
-      : period === 365
-        ? "Monthly"
-        : period === 90
-          ? "Weekly"
-          : "Daily";
-    const primaryCount = days.reduce((sum, day) => sum + day.primary, 0);
-    const legend = listed
-      ? splitCounts(primaryCount, list.length)
-      : pdpc
-        ? ["Undertakings", "Decisions"]
-        : statuses;
-    const peak = Math.max(1, ...days.map((d) => d.n));
-    const range = period
-      ? dateLabel(shift(through, 1 - period), through)
-      : "All recorded dates";
-    const step = Math.ceil(
-      days.length / (period === fourWeeks || period === 90 ? 6 : 7),
-    );
-    chart.innerHTML = `<div class="split caption"><b>${unit} ${listed ? "listings" : pdpc ? "incidents by PDPC date" : occurred ? "incident dates" : "disclosures"} · ${range}</b><div class=legend><span>${legend[0]}</span><span>${legend[1]}</span></div></div><div class="plot ${!period ? "annual" : ""}">
-  ${days
-    .map(({ from, to, n, primary }, i) => {
-      const text = [dateLabel(from, to), ...splitCounts(primary, n)].join(", ");
-      const axis = !period
-        ? from.slice(0, 4)
-        : period === 365
-          ? new Date(from + "T00:00:00Z").toLocaleDateString("en-GB", {
-              month: "short",
-              timeZone: "UTC",
-            })
-          : format(from, false);
-      return `<button class=day data-i="${i}" aria-label="${text}" aria-pressed="${from === bin?.[0]}" ${n ? "" : "disabled"}><i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,#3167dc " + (primary / n) * 100 + "%,#afcaff " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span>${!period || i % step === 0 ? axis : ""}</span></button>`;
-    })
-    .join("")}</div>`;
-    chooser.innerHTML =
-      '<option value="">Choose date</option>' +
-      days
-        .map(({ from, to, n }, i) =>
-          n
-            ? `<option value="${i}" ${bin?.[0] === from ? "selected" : ""}>${dateLabel(from, to)} · ${n}</option>`
-            : "",
-        )
-        .join("");
-    chooser.disabled = !list.length;
-    chooser.onchange = () => {
-      const d = days[chooser.value];
-      bin = d ? [d.from, d.to] : null;
-      if (patterns) go("register", params());
-      else filter();
-    };
-    const hint = !list.length
-      ? "No entries for the selected filters."
-      : patterns
-        ? "Select a bar to open the timeline."
-        : occurred
-          ? "Only records with a known incident date are shown."
-          : "Select a bar to filter.";
-    const say = (t) => ($("readout").textContent = t);
-    say(hint);
+    chart.innerHTML = timelineChart(days, { through, mode, period, bin });
     chart.querySelectorAll(".day").forEach((b) => {
-      b.onfocus = b.onmouseenter = () => say(b.getAttribute("aria-label"));
-      b.onblur = b.onmouseleave = () => say(hint);
       b.onclick = () => {
         const { from, to } = days[b.dataset.i];
         bin = bin?.[0] === from ? null : [from, to];
@@ -997,7 +907,7 @@ function directory(page, p, resume) {
         const calendar = document.createElement("section");
         calendar.className = "calendar";
         calendar.innerHTML =
-          "<h2>Recent calendar</h2><p>Up to 13 weeks in Singapore time. Choose a coloured day to see the incidents.</p>";
+          "<h2>Recent calendar</h2><p>Select a day to see its incidents.</p>";
         const weeks = document.createElement("div");
         weeks.className = "weeks";
         const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -1030,7 +940,7 @@ function directory(page, p, resume) {
             if (d <= through && (!period || d >= shift(through, 1 - period))) {
               cell.className = "cell";
               cell.title =
-                format(d) + " · " + number(matches.length, "incident");
+                format(d) + " · " + countLabel(matches.length, "incident");
               cell.setAttribute("aria-label", cell.title);
               if (matches.length) {
                 cell.href = pack("register", { ...params(), bin: d + "_" + d });
@@ -1122,7 +1032,7 @@ function directory(page, p, resume) {
                   (x) => !!x.profile.scale.people === !!r.profile.scale.people,
                 ).length
               : visible.length;
-          section.innerHTML = `<h2 class=week>${esc(heading)} <span>${number(size, "incident")}</span></h2>`;
+          section.innerHTML = `<h2 class=week>${esc(heading)} <span>${countLabel(size, "incident")}</span></h2>`;
         }
         const link = document.createElement("a");
         link.className = "item";
@@ -1185,7 +1095,10 @@ document.querySelector("footer").addEventListener("click", (event) => {
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
     return;
   focusChecks = link.classList.contains("scan-result");
-  if (link.hash === location.hash) focusPage();
+  if (link.hash && link.hash === location.hash) {
+    if (!focusChecks) window.scrollTo(0, 0);
+    focusPage();
+  }
 });
 function focusPage() {
   const el =

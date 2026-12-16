@@ -40,10 +40,10 @@ import {
   format,
   fourWeeks,
   buckets,
-  shift,
 } from "../src/model.js";
 import { singaporeDay } from "../src/advisories.js";
 import { highlights } from "../src/reading.js";
+import { timelineChart } from "../src/timeline-chart.js";
 import { heading, story } from "../src/heading.js";
 import { detail } from "../src/detail.js";
 const read = (f) => fs.readFileSync(f, "utf8");
@@ -125,8 +125,27 @@ const clock = (
     minify: true,
   })
 ).outputFiles[0].text;
-const footer = (id) =>
-  scannerFooter(health, id) + '<script id="scan-clock">' + clock + "</script>";
+const footer = (id, view = "offline") => {
+  let html = scannerFooter(health, id);
+  // The offline app uses fragments. Static reader links to interactive tools
+  // need to leave the reader, while the website has standalone page routes.
+  if (view === "web")
+    html = html.replace(
+      /<a href="#(guide|notices|sources|data|organisations)">/g,
+      '<a href="$1">',
+    );
+  if (view === "reader")
+    html = html.replace(
+      /href="#(worklists|releases|organisations|archive|api|guide)"/g,
+      'href="index.html#$1"',
+    );
+  if (!id && view === "offline")
+    html = html.replace(
+      'href="disclosures.xml"',
+      'href="https://breaches.01-digital.com/disclosures.xml"',
+    );
+  return html + '<script id="scan-clock">' + clock + "</script>";
+};
 write("status.json", json({ site: "SafeSG", edition: release.version }));
 // Site-specific rules prevent speculative requests for incident navigation.
 // The host rejects speculative reads on this route even when the page is online.
@@ -204,7 +223,7 @@ const fallback = select(records, release.through, { mode: "listed" })
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG · Research edition</a>${detail(r).replaceAll('href="#guide"', 'href="../guide"').replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG</a>${detail(r).replaceAll('href="#guide"', 'href="../guide"').replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
   write(
@@ -275,14 +294,12 @@ const first = heading(records, format(release.through), news, false, marks)
   );
 // The date summary and counts reserve the same space as the enhanced controls.
 const daily = buckets(recent, release.through, "listed", fourWeeks);
-const peak = Math.max(1, ...daily.map((d) => d.n));
-const direct = recent.filter((r) => r.disclosed).length;
 const groups = Map.groupBy(recent.slice(0, 25), (r) =>
   listingDate(r).slice(0, 7),
 );
 const starter = `<div id="starter">${first}
-<div class="switch"><div class="static-period">4 weeks · ${format(shift(release.through, 1 - fourWeeks), false)} – ${format(release.through)}</div></div>
-<div class="static-trend"><span>Daily listings</span><div class="preview-bars" aria-hidden=true>${daily.map((d) => `<i style="height:${Math.max(4, (100 * d.n) / peak)}%;opacity:${d.n ? 1 : 0.18}"></i>`).join("")}</div><span class="preview-key">${direct} by disclosure date · ${recent.length - direct} by PDPC date</span></div>
+<div class="switch"><div class="static-period">4 weeks</div></div>
+<div id="chart">${timelineChart(daily, { through: release.through, mode: "listed", period: fourWeeks, interactive: false })}</div>
 <div class="static-summary">${recent.length} incidents in 4 weeks</div>
 <div class="initial-list">${
   [...groups]
@@ -308,12 +325,18 @@ const complete = {
   rss,
   checksums,
 };
-const shell = read("src/shell.html")
-  .replace("STYLE", () => css)
-  .replace("SITE_FOOTER", () => footer());
+const shell = (view) =>
+  read("src/shell.html")
+    .replace("STYLE", () => css)
+    .replace("SITE_FOOTER", () => footer("", view));
 const iconsIn = (s) => s.replace(/ICON_(\w+)/g, (_, n) => markup(n));
 const pageHTML = (fallback, payload, js) =>
-  iconsIn(shell.replace("FALLBACK", () => fallback))
+  iconsIn(
+    shell(payload.compact ? "web" : "offline").replace(
+      "FALLBACK",
+      () => fallback,
+    ),
+  )
     .replace("PAYLOAD", () =>
       JSON.stringify(payload).replaceAll("<", "\\u003c"),
     )
@@ -333,7 +356,7 @@ write(
 write(
   "read.html",
   iconsIn(
-    shell
+    shell("reader")
       .split("<script id=payload")[0]
       .replace(/<title>.*?<\/title>/, () => metadata("read"))
       .replace("FALLBACK", () =>
@@ -387,7 +410,7 @@ for (const page of [
       (header) =>
         init +
         header.replace(
-          /href="#(register|about|patterns|impact|sources|data)"/g,
+          /href="#(register|about|patterns|impact|notices|data)"/g,
           (_, route) =>
             'href="' +
             (route === "register" ? "./" : route) +
@@ -396,22 +419,6 @@ for (const page of [
             '"',
         ) +
         '<script>for(const a of document.querySelectorAll("header [data-route]"))a.href="#"+a.dataset.route</script>',
-    )
-    .replace(
-      '<nav class="foot-links" aria-label="Footer">',
-      '<nav class="foot-links" aria-label="Footer"><a href="guide">Breach guide</a><a href="disclosures.xml">RSS</a>',
-    )
-    .replace(
-      'href="#notices">Advice &amp; notices</a>',
-      'href="notices">Advice &amp; notices</a>',
-    )
-    .replace(
-      'href="#sources">Sources &amp; coverage</a>',
-      'href="sources">Sources &amp; coverage</a>',
-    )
-    .replace(
-      'href="#data">Open data</a></nav>',
-      'href="data">Open data</a></nav>',
     );
   write(page + ".html", site);
 }

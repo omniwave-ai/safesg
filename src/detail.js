@@ -30,12 +30,14 @@ export function detail(r) {
   ]
     .filter((x) => x[0])
     .sort(([a], [b]) => a.localeCompare(b));
-  return `<div class="k identity">${brand(r)}${r.id} · ${esc(r.sector)} <span>${g ? "PDPC record" : r.status}</span></div>
- <h1>${esc(r.title)}</h1><a class=org-link href="#organisations?id=${r.id}">${esc(r.organisation)} · View organisation history →</a><p class=lead>${esc(readerSummary(r))}</p>
+  return `<div class="identity"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}">${brand(r)}${esc(r.organisation)} →</a><span>${g ? "PDPC record" : r.status}</span></div>
+ <h1>${esc(r.title)}</h1><p class=lead>${esc(readerSummary(r))}</p>
  ${noticeDetail(r, cite)}
  ${profileDetail(r, cite)}
  <dl>${[
+   ["Incident ID", r.id],
    ["Organisation", r.organisation],
+   ["Sector", r.sector],
    ["Related services and names", r.related.join(", ")],
    [
      "Original reported count",

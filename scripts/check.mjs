@@ -321,13 +321,15 @@ try {
         records.flatMap((r) => r.profile.facts.suppliers || []).length,
       );
       await fit();
-      await p.locator(".geo-jump").click();
+      assert.equal(await p.locator(".ip-intro a,.ip-intro button").count(), 0);
+      await p.goto(file + "#impact?section=geography");
+      await p.waitForSelector(".ip-geo");
       assert(
         await p
-          .locator(".ip-geo [aria-pressed=true]")
-          .evaluate((el) => document.activeElement === el),
+          .locator(".ip-geo")
+          .evaluate((n) => n.getBoundingClientRect().top < innerHeight),
       );
-      await p.locator('.ip-intro a[href="#method"]').click();
+      await p.locator('footer .foot-links a[href="#method"]').click();
       await p.waitForSelector("article h1");
       await fit();
     }
@@ -371,6 +373,18 @@ try {
       health.checks.length,
     );
     assert.equal(await p.locator(".intro .checkline").count(), 0);
+    assert.equal(await p.locator("header nav a").count(), 6);
+    assert.equal(await p.locator("footer .foot-links a").count(), 12);
+    assert.equal(
+      await p
+        .locator(".jump-list,#choose-date,.history-coverage,.chart-options")
+        .count(),
+      0,
+    );
+    assert.doesNotMatch(
+      await p.innerText("main"),
+      /Choose date|Coverage by year|Jump to incidents/,
+    );
     assert.doesNotMatch(
       await p.locator("body").innerText(),
       /Older scan|Scan delayed/,
@@ -664,16 +678,27 @@ try {
     await p.click("#reset");
     await p.click('nav a[href^="#patterns"]');
     await p.waitForSelector(".sectorbar");
+    assert.equal(
+      await p
+        .locator(".jump-list,#choose-date,.history-coverage,.chart-options")
+        .count(),
+      0,
+    );
     await p.locator(".day:not([disabled])").last().press("Enter");
     await p.waitForSelector("#clear");
     await count(list(1).length);
     await p.click('[data-h="0"]');
     await count(list(0).length);
     assert(await p.isVisible("#chart"));
-    await p.locator(".annual .day").first().press("Enter");
+    const firstAnnual = p.locator(".annual .day").first();
+    await firstAnnual.press("Enter");
     await count(buckets(list(0), release.through, "listed", 0)[0].n);
+    assert.equal(await firstAnnual.getAttribute("aria-pressed"), "true");
+    await p.locator("#clear").press("Enter");
+    await count(list(0).length);
+    assert(await firstAnnual.evaluate((el) => document.activeElement === el));
     await fit();
-    await p.click('.byline a[href="#archive"]');
+    await p.click('footer .foot-links a[href="#archive"]');
     await p.waitForSelector(".publication");
     assert.equal(
       await p.locator(".publication").count(),
@@ -976,7 +1001,7 @@ try {
   for (const width of [320, 390, 760, 761, 1024, 1360]) {
     await p.setViewportSize({ width, height: 880 });
     await p.goto(file + "#data");
-    await p.locator('.library-links a[href="#organisations"]').click();
+    await p.locator('footer .foot-links a[href="#organisations"]').click();
     await p.waitForSelector(".library-link");
     await p.selectOption("#library-mode", "repeat");
     await p.fill("#library-q", "lovebonito");
@@ -993,14 +1018,14 @@ try {
     await p.click(".library .return");
     await p.waitForSelector("#library-q");
     assert.equal(await p.inputValue("#library-q"), "lovebonito");
-    await p.locator('.library-links a[href="#releases"]').click();
+    await p.locator('footer .foot-links a[href="#releases"]').click();
     await p.waitForSelector(".edition");
     await p.click(".merge-notes summary");
     await fit();
-    await p.locator('.library-links a[href="#api"]').click();
+    await p.locator('footer .foot-links a[href="#api"]').click();
     await p.waitForSelector(".api-code");
     await fit();
-    await p.locator('.library-links a[href="#worklists"]').click();
+    await p.locator('footer .foot-links a[href="#worklists"]').click();
     await p.waitForSelector(".library-entry");
     for (const key of [
       "geography",
