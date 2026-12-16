@@ -1,6 +1,7 @@
 """Discovery run. Store public link candidates locally. Never publish from here."""
 from datetime import datetime, timezone
 import direct
+import advisories
 from pathlib import Path
 import hashlib, json, sqlite3, sys, time, ssl, re
 
@@ -201,7 +202,15 @@ def main():
         stamp = datetime.now(timezone.utc).isoformat()
         for i in range(2):
             try:
-                print(json.dumps(run(db, key, fetch(key), known, stamp, indexed)))
+                body = fetch(key)
+                print(json.dumps(run(db, key, body, known, stamp, indexed)))
+                if key == "csa":
+                    # An optional guidance review must never alter incident coverage.
+                    try:
+                        guidance = advisories.update(target / "csa-review.json", body, stamp)
+                        print(json.dumps({"csa_guidance": guidance}))
+                    except Exception as exc:
+                        print("CSA guidance unavailable", type(exc).__name__, file=sys.stderr)
                 break
             except Exception as e:
                 if i == 0:

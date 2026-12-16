@@ -223,8 +223,12 @@ def feed(key, body, *, headlines=None):
         approved += 1
         # A rolling blog can republish a new headline under yesterday's URL.
         # Keep these hints separate from stable articles and their publication dates.
-        if key == "straits_times" and re.fullmatch(
-            r"/singapore/st-live-news-as-it-happens[0-9]*", u.path
+        if (
+            key == "straits_times"
+            and re.fullmatch(r"/singapore/st-live-news-as-it-happens[0-9]*", u.path)
+        ) or (
+            key in ("cna", "cna_topic")
+            and re.fullmatch(r"/singapore/cna-now-[a-z0-9-]+-live-blog-[0-9]+/?", u.path)
         ):
             if headlines is not None and TERMS.search(title):
                 headlines.add((link, " ".join(title.split())[:280]))

@@ -116,6 +116,9 @@ def open_db(path):
         """
     CREATE TABLE IF NOT EXISTS leads(url TEXT PRIMARY KEY, source TEXT, seen TEXT);
     CREATE TABLE IF NOT EXISTS decisions(url TEXT PRIMARY KEY, checked TEXT, digest TEXT);
+    CREATE TABLE IF NOT EXISTS proposals(subject TEXT, url TEXT, published TEXT,
+        disclosed TEXT, basis TEXT, pdpc TEXT, checked TEXT,
+        PRIMARY KEY(subject,url,published,disclosed,basis));
     CREATE TABLE IF NOT EXISTS searches(subject TEXT, checked TEXT, result TEXT,
         url TEXT, published TEXT, UNIQUE(subject,checked,result,url));
     """
@@ -195,81 +198,229 @@ def pending_dates(local):
         path = local / name
         if path.exists():
             for item in json.loads(path.read_text())["date_review"]:
-                if item["field"] == "disclosed" and item.get("review") != "Group match":
+                if item["field"] == "disclosed" and item.get("review") == "Proposed":
                     pending.add(item["id"])
     return pending
 
 
-def next_searches(db, records, now, pending=()):
-    checked = dict(
+def context_for(local, records):
+    """Only use private research hints that still match the same PDPC case."""
+    path = local / "historical-context.json"
+    hints = json.loads(path.read_text())["cases"] if path.exists() else {}
+    context = {}
+    for r in records:
+        hint = hints.get(r["id"])
+        if (
+            hint
+            and r.get("uuid")
+            and hint.get("uuid") == r["uuid"]
+            and hint.get("pdpc") == r["regulatory"]["publication_url"]
+        ):
+            context[r["id"]] = hint
+    return context
+
+
+def new_matches(local, records, checked, now):
+    """Revisit new first-party and reporting matches, never fetch suggested URLs."""
+    path = local / "review.json"
+    if not path.exists():
+        return {}
+    known = {r["id"]: {s["url"] for s in r["sources"]} for r in records}
+    matches = {}
+    for item in json.loads(path.read_text())["items"]:
+        if item.get("source_class") not in {"primary", "news", "independent"}:
+            continue
+        if item.get("error") or not item.get("published"):
+            continue
+        try:
+            seen = datetime.fromisoformat(item["first_seen"])
+            url = item["url"]
+            validate_link("match", url)
+            if (
+                seen.tzinfo is None
+                or seen > now
+                or date.fromisoformat(item["published"]) > now.date()
+            ):
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        for key in (item.get("possible_ids") or "").split():
+            if key not in known or url in known[key]:
+                continue
+            if key in checked and seen <= datetime.fromisoformat(checked[key]):
+                continue
+            if key not in checked and seen < now - timedelta(days=1):
+                continue
+            matches.setdefault(key, set()).add(url)
+    return {key: sorted(urls) for key, urls in matches.items()}
+
+
+def latest(db):
+    return dict(
         db.execute("select subject,max(checked) from searches group by subject")
     )
-    # An article reporting a penalty must not retire an earlier-date search.
+
+
+def proposals(db, records):
+    """Keep conflicting evidence side by side until editorial review."""
+    active = {r["id"]: r for r in records}
+    rows = db.execute(
+        "select subject, url, published, disclosed, basis, pdpc, checked from proposals p "
+        "where not exists (select 1 from searches s where s.subject=p.subject "
+        "and s.result='reopen' and s.checked>=p.checked) order by disclosed,subject,url"
+    )
+    return [
+        dict(id=i, url=u, published=p, disclosed=d, basis=b, pdpc=a, checked=c)
+        for i, u, p, d, b, a, c in rows
+        if i in active
+        and d < publication(active[i])
+        and active[i]["regulatory"].get("publication_url") == a
+    ]
+
+
+def next_searches(db, records, now, pending=(), context=None, matches=None):
+    context, matches = context or {}, matches or {}
+    checked = latest(db)
+    pending = set(pending) | {p["id"] for p in proposals(db, records)}
     leads = dict(
         db.execute(
             "select subject,min(published) from searches "
             "where result='lead' and published!='' group by subject"
         )
     )
-    available = [
-        r
-        for r in records
-        if not (
-            r["id"] in leads
-            and (not publication(r) or leads[r["id"]] < publication(r))
+    outcome = {
+        i: result
+        for i, c, result in db.execute("select subject,checked,result from searches")
+        if c == checked.get(i)
+    }
+    followups, rest = [], []
+    for r in records:
+        i = r["id"]
+        if i in pending:
+            continue
+        lead = context.get(i, {}).get("lead") or (
+            i in leads and (not publication(r) or leads[i] < publication(r))
         )
-        and r["id"] not in pending
-        and checked.get(r["id"], "") < (now - timedelta(days=30)).isoformat()
-    ]
-    available.sort(
-        key=lambda r: (
-            priority(r),
-            checked.get(r["id"], ""),
-            -research_size(r),
-            r["id"],
+        days = 2 if outcome.get(i) == "unavailable" else 7 if lead else 30
+        if i in checked and i not in matches and outcome.get(i) != "reopen":
+            if datetime.fromisoformat(checked[i]) + timedelta(days=days) > now:
+                continue
+        # Reserve capacity for both returning leads and fresh research.
+        lane = followups if lead or i in matches or outcome.get(i) == "reopen" else rest
+        lane.append(
+            (
+                i not in matches and outcome.get(i) != "reopen",
+                i in checked,
+                -research_size(r),
+                priority(r),
+                checked.get(i, ""),
+                i,
+            )
         )
+    followups.sort()
+    rest.sort()
+    batch = followups[:1] + rest[:2]
+    batch += (rest[2:] + followups[1:])[: 3 - len(batch)]
+    return [row[-1] for row in sorted(batch, key=lambda x: (x[2], x[-1]))]
+
+
+def brief(r, hint, matches):
+    aliases = list(dict.fromkeys([*r.get("related", []), *hint.get("aliases", [])]))
+    return dict(
+        id=r["id"],
+        organisation=r["organisation"],
+        aliases=aliases,
+        incident=r["title"],
+        largest_figure=research_size(r),
+        pdpc=r["regulatory"]["publication_url"],
+        pdpc_published=publication(r),
+        event_hint=hint.get("event_hint")
+        or r.get("occurred")
+        or r.get("discovered")
+        or r["regulatory"].get("notified_pdpc"),
+        prior_lead=bool(hint.get("lead")),
+        question=hint.get(
+            "question", "Find the earliest public account of this specific incident."
+        ),
+        prior_sources=hint.get("sources", []),
+        new_matches=matches,
     )
-    return [r["id"] for r in available[:3]]
 
 
-def record(db, now, subject, result, link, day, ids):
+def validate_link(subject, link, pinned=()):
+    if not link or len(link) > 1800:
+        raise ValueError("Need a verified link")
+    hosts = set(json.loads((ROOT / "data/publishers.json").read_text()))
+    hosts |= {urlsplit(u).hostname for u, _ in LISTS.values()}
+    u = urlsplit(link)
+    if (
+        canonical(link) is None
+        or (u.netloc not in hosts and link not in pinned)
+        or u.fragment
+        or re.search(r"[\x00-\x20\\]", link)
+        or ".." in link
+        or "%" in u.netloc
+        or not u.path.strip("/")
+    ):
+        raise ValueError("Invalid publisher link")
+    if subject == "SGX" or u.netloc == "links.sgx.com":
+        if not re.fullmatch(
+            r"https://links\.sgx\.com/(?:FileOpen/[\w.%()-]+\.ashx\?App=Announcement&FileID=\d+|1\.0\.0/corporate-announcements/[\w]+(?:/[\w.%()-]+)?)",
+            link,
+            re.ASCII,
+        ):
+            raise ValueError("Original SGX filing required")
+    elif u.query:
+        raise ValueError("Remove query parameters")
+
+
+BASES = ("public-notice", "original-report", "attributed-statement")
+
+
+def record(
+    db, now, subject, result, link, day, ids, *, disclosed=None, basis=None, pinned=()
+):
     if subject != "SGX" and subject not in ids:
         raise ValueError("Unknown or already dated incident")
-    if result not in ("lead", "unavailable", "no-new-evidence"):
+    if result not in ("lead", "unavailable", "no-new-evidence", "propose", "reopen"):
         raise ValueError("Unrecognised result")
-    if result == "lead":
+    if result in ("propose", "lead"):
         if (
             not day
-            or date.fromisoformat(day) > now.date()
-            or not link
-            or len(link) > 1800
+            or date.fromisoformat(day).isoformat() != day
+            or day > now.date().isoformat()
         ):
-            raise ValueError("Need a verified source date and link")
-        hosts = set(json.loads((ROOT / "data/publishers.json").read_text()))
-        hosts |= {urlsplit(u).hostname for u, _ in LISTS.values()}
-        u = urlsplit(link)
-        if (
-            canonical(link) is None
-            or u.netloc not in hosts
-            or u.fragment
-            or re.search(r"[\x00-\x20\\]", link)
-            or ".." in link
-            or "%" in u.netloc
-            or not u.path.strip("/")
-        ):
-            raise ValueError("Invalid publisher link")
-        if subject == "SGX" or u.netloc == "links.sgx.com":
-            if not re.fullmatch(
-                r"https://links\.sgx\.com/(?:FileOpen/[\w.%()-]+\.ashx\?App=Announcement&FileID=\d+|1\.0\.0/corporate-announcements/[\w]+(?:/[\w.%()-]+)?)",
-                link,
-                re.ASCII,
-            ):
-                raise ValueError("Original SGX filing required")
-        elif u.query:
-            raise ValueError("Remove query parameters")
+            raise ValueError("Need a verified source date")
+        validate_link(subject, link, pinned)
     elif link or day:
-        raise ValueError("Only a lead may include evidence")
+        raise ValueError("Unexpected source")
+    if result != "propose" and (disclosed or basis):
+        raise ValueError("Only a proposal may include a disclosure date")
+    if subject == "SGX" and result in ("propose", "reopen"):
+        raise ValueError("A proposal needs an incident")
+    if result == "propose":
+        r = ids[subject]
+        pdpc = r["regulatory"]["publication_url"]
+        if (
+            basis not in BASES
+            or not disclosed
+            or date.fromisoformat(disclosed).isoformat() != disclosed
+            or (r.get("occurred") and disclosed < r["occurred"][:10])
+            or disclosed >= publication(r)
+            or disclosed > day
+            or (disclosed != day and basis != "attributed-statement")
+            or urlsplit(link).hostname == "www.pdpc.gov.sg"
+            or link == pdpc
+        ):
+            raise ValueError(
+                "Need distinct dated public evidence before PDPC publication"
+            )
     with db:
+        if result == "propose":
+            db.execute(
+                "insert or replace into proposals values(?,?,?,?,?,?,?)",
+                (subject, link, day, disclosed, basis, pdpc, now.isoformat()),
+            )
         db.execute(
             "insert or ignore into searches values(?,?,?,?,?)",
             (subject, now.isoformat(), result, link or "", day or ""),
@@ -281,12 +432,25 @@ def record(db, now, subject, result, link, day, ids):
             )
 
 
-def report(db, checks, records, now, pending):
+def report(db, checks, records, now, pending, context=None, matches=None):
+    context, matches = context or {}, matches or {}
+    batch = next_searches(db, records, now, pending, context, matches)
+    by_id = {r["id"]: r for r in records}
+    review = proposals(db, records)
+    dates = {}
+    for p in review:
+        dates.setdefault(p["id"], set()).add(p["disclosed"])
     return dict(
         private=True,
         publication_authorised=False,
         checks=checks,
-        search_next=next_searches(db, records, now, pending),
+        search_next=batch,
+        research_next=[
+            brief(by_id[i], context.get(i, {}), matches.get(i, [])) for i in batch
+        ],
+        date_review=review,
+        conflicts=sorted(i for i, days in dates.items() if len(days) > 1),
+        review_matches={i: matches[i] for i in matches if i in dates or i in pending},
         leads=[
             dict(source=k, url=u, first_seen=t)
             for u, k, t in db.execute("select * from leads order by seen desc,url")
@@ -306,7 +470,16 @@ def main():
     arg.add_argument("result", nargs="?")
     arg.add_argument("--url")
     arg.add_argument("--published")
+    arg.add_argument("--disclosed")
+    arg.add_argument("--basis", choices=BASES)
+    arg.add_argument(
+        "--queue-only",
+        action="store_true",
+        help="Refresh private worklist without scanning",
+    )
     args = arg.parse_args()
+    if args.queue_only and args.subject:
+        arg.error("Queue refresh takes no subject")
     local = ROOT / ".local"
     local.mkdir(exist_ok=True)
     now = datetime.now(direct.SGT)
@@ -314,6 +487,7 @@ def main():
     records = targets()
     pending = pending_dates(local)
     target = local / "historical-discovery.json"
+    context = context_for(local, records)
     if args.subject:
         record(
             db,
@@ -322,14 +496,19 @@ def main():
             args.result,
             args.url,
             args.published,
-            {r["id"] for r in records},
+            {r["id"]: r for r in records},
+            disclosed=args.disclosed,
+            basis=args.basis,
+            pinned=context.get(args.subject, {}).get("pinned", []),
         )
+    elif args.url or args.published or args.disclosed or args.basis:
+        arg.error("Provide subject and result")
+    if args.subject or args.queue_only:
         checks = json.loads(target.read_text())["checks"] if target.exists() else {}
     else:
-        if args.url or args.published:
-            arg.error("Provide subject and result")
         checks = {"started": now.isoformat(), "sources": scan(db, now)}
-    result = report(db, checks, records, now, pending)
+    matches = new_matches(local, records, latest(db), now)
+    result = report(db, checks, records, now, pending, context, matches)
     tmp = target.with_suffix(".tmp")
     tmp.write_text(json.dumps(result, indent=2) + "\n")
     tmp.replace(target)
@@ -339,12 +518,16 @@ def main():
             {
                 "search_next": result["search_next"],
                 "checks": checks,
+                "proposals": len(result["date_review"]),
+                "conflicts": result["conflicts"],
                 "leads": len(result["leads"]),
             }
         )
     )
     return int(
-        not args.subject and not all(c["ok"] for c in checks["sources"].values())
+        not args.subject
+        and not args.queue_only
+        and not all(c["ok"] for c in checks["sources"].values())
     )
 
 

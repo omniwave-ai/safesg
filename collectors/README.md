@@ -22,9 +22,30 @@ These commands run one cycle. Installing the project creates no scheduled tasks.
 
 Run `python -B collectors/history.py` after the main cycle. It checks the public CPIB, Ministry of Home Affairs and Ministry of Law sitemaps for possible incidents and parliamentary replies. It also checks recent Singapore Courts judgments, including the judgment text when the citation matches. Results are leads. A reference to a law or an allegation may be unrelated to any new incident. The latest judgments page can miss older decisions. Only links, check information and document fingerprints persist. Previously checked judgments are eligible again after seven days.
 
-Review `.local/historical-discovery.json` for individual source failures, links, receipts and up to three outstanding incident IDs. Search records with a missing public disclosure date, prioritising PDPC publications from 2019–2025. Within each group, search unchecked records first, then the oldest checks. Break ties by the largest reported figure, including separate source figures. This ordering is for research only. The figures may have different units and are never added. Skip proposed dates in the optional private files `.local/historical-triangulation.json` and `.local/disclosure-review.json`. Group matches remain eligible. A lead dated before the PDPC publication waits for review. Same-day and later articles stay on file and allow another search after 30 days.
+Use the initial `research_next` list in `.local/historical-discovery.json` for the entire cycle. Recording a result refreshes the list. The legacy `search_next` field contains the same IDs. Use `python -B collectors/history.py --queue-only` to rebuild the private list without polling the publishers.
 
-For each ID, compare the original decision to dated notices and reporting. Separately, use public search restricted to `site:links.sgx.com` for recent issuer notices and read the dated filings. This is a search of indexed filings with incomplete coverage. The SGX announcements listing was inaccessible to the collector. Record each search using `python -B collectors/history.py SUBJECT RESULT`. Use the real ID or `SGX` as SUBJECT. Use `no-new-evidence`, `unavailable` or `lead --url PUBLIC_HTTPS_URL --published YYYY-MM-DD` as RESULT. The publication date belongs to the linked source. An editor checks whether it establishes a public disclosure. These checks and receipts stay separate from the 18 public availability checks and have no publishing step.
+Each batch reserves one of three places for leads or new evidence and two for the wider backlog. Empty places pass to the other group. Within a group, new matches or reopened cases come first, then unchecked cases, then the largest reported figure. PDPC publications from 2019–2025 take priority at equal size. The returned batch is sorted largest first. Figures may use different units and are never added. An unavailable search is eligible again after two days, an unresolved earlier lead after seven and a routine search after thirty. A later news report on a penalty does not close the case.
+
+Recent original reporting or first-party notices in `.local/review.json` can trigger an earlier review when the main collector finds a possible incident ID. Check the entity, event, affected population and timing against the original PDPC material. A matching name alone is weak evidence. Check related services, company filings and archived public notices. A capture only establishes what was visible by that time. Use the actual publication date printed on the notice. Distinguish an incident, private contact and a regulatory filing from public disclosure.
+
+Record each outcome with `python -B collectors/history.py SUBJECT RESULT`. Use a current undated incident ID or `SGX` for the separate search of indexed filings at `site:links.sgx.com`. Verify the original filing and its broadcast date. The public search can miss filings.
+
+| Result | Use |
+| --- | --- |
+| `unavailable` or `no-new-evidence` | Distinguish incomplete access from a completed search. |
+| `lead --url URL --published YYYY-MM-DD` | A relevant dated source still needs corroboration. |
+| `propose --url URL --published YYYY-MM-DD --disclosed YYYY-MM-DD --basis original-report` | A reviewer matched the incident with dated public evidence earlier than the PDPC publication. Also accepts `public-notice` or `attributed-statement`. Only the latter permits a later source expressly dating an earlier public statement. |
+| `reopen` | Return a previously proposed case to research. The receipt history remains intact. |
+
+Check `date_review`, `conflicts` and `review_matches` before editorial review. Proposals pause further routine searches. New evidence for pending cases remains visible. Separate private proposals in `.local/historical-triangulation.json` and `.local/disclosure-review.json` also pause routine searches. Group matches remain open. No command changes the register or the public scan status.
+
+Optional `.local/historical-context.json` holds a `cases` map keyed by incident ID. Each entry must match the record's `uuid` and `pdpc` publication URL. It can provide `aliases`, an approximate `event_hint`, a research `question`, prior `sources`, a `lead` flag and an editor-curated `pinned` list of exact public URLs such as archived company notices. A pin only permits recording that specific URL on that case. It grants no automatic fetch or publishing rights. Keep personal data out of notes and search terms.
+
+## CSA public guidance
+
+The existing CSA sitemap check also updates `.local/csa-review.json`, independent of the incident queue. Verify its `checked` timestamp against the current cycle. On the first pass the collector selects pages modified within seven days. Later passes flag new URLs and changes to modification times. Flags remain available for fourteen days. A missing section, a large unexplained drop or a malformed response leaves the last good file in place. Treat stale results as unverified.
+
+Read each original alert or advisory. Confirm its visible dateline and current applicability. For a potential public warning, identify who needs to act, what they should do, the official link and when to review it again. Separate advice to service operators from action consumers need to take. The page modification time is only a reason to recheck. These links never create incidents or trigger public warnings.
 
 ## Sources
 
@@ -33,7 +54,7 @@ The reviewed entry points live in [direct.py](direct.py) and [discover.py](disco
 | Channel | Collection | Editorial use |
 | --- | --- | --- |
 | News | CNA Singapore RSS and data breach topic, The Straits Times and The Business Times Singapore feeds | Locate reports, attribution and earlier notices. |
-| Independent publications | Mothership, MS News general and topic feeds, The Independent Singapore | Look for local reporting and different perspectives. Check for republication of the same statement. |
+| Independent publications | Mothership XML listing, MS News general and topic feeds, The Independent Singapore | Look for local reporting and different perspectives. Check for republication of the same statement. |
 | Public authorities | HSA, MDDI, MOE, MOH and CSA sitemaps, Singapore Police Force newsroom, [PDPC decisions](https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions) | Read official notices, parliamentary responses and original decisions. A question in Parliament can contain an allegation that the reply disputes. |
 | Direct citations | Reviewed article paths including YMCA of Singapore, SPH Media, M1, Instructure, StarHub, GovTech, MINDEF, Income Insurance, Singlife, Lianhe Zaobao and Computer Weekly | Check original article metadata when already cited. These extra sites do not all have discovery feeds. |
 | Availability | [Honk Radar Singapore](https://radar.honkwatch.com/country/sg), [Cloudflare status](https://www.cloudflarestatus.com/api), [Google Cloud status](https://status.cloud.google.com/) | Service observations only. The local monitor reads the Singapore status panel and ignores the news stream. Provider histories use Singapore region labels and can include past or resolved incidents. |
@@ -110,7 +131,7 @@ A single new article can cover several incidents. Check which organisation each 
 
 ## Checking a scheduled run
 
-Check `run.headline_leads` for newly observed Straits Times rolling headlines. The feed reuses these URLs and can retain a previous publication date. Distinct titles are stored once per URL in the private `rolling` table. Find a dated original notice or a standalone report before using a lead. The Changi newsroom parser keeps the earliest dated release as the publication date, checks the newest dateline against the page date and compares all dated sections for changes.
+Check `run.headline_leads` for newly observed CNA and Straits Times rolling headlines. Each feed can reuse these URLs and can retain a previous publication date. Distinct titles are stored once per URL in the private `rolling` table. Find a dated original notice or a standalone report before using a lead. The Changi newsroom parser keeps the earliest dated release as the publication date, checks the newest dateline against the page date and compares all dated sections for changes.
 
 Compare the latest completed UTC timestamp in `.local/cycles.jsonl` with `.local/review.json`. Check exit status, source failures, unverified pages, pending screening and unresolved changes before reporting a quiet cycle. A successful run can still have manual citations or previously inaccessible pages. A zero screening count means there was no new model result. There is no second scheduler in this repository.
 

@@ -58,6 +58,25 @@ class RegularChecks(unittest.TestCase):
             self.db.execute("select 1 from candidates where url=?", (link,)).fetchone()
         )
 
+    def test_cna_rolling_report_is_distinct_from_standalone_story(self):
+        host = "https://www.channelnewsasia.com/singapore/"
+        rolling = host + "cna-now-dec-16-live-blog-12345"
+        article = host + "service-provider-data-breach-12346"
+        xml = "<rss><channel>" + "".join(
+            f"<item><link>{url}</link><title>Data breach</title></item>"
+            for url in (rolling, article)
+        ) + "</channel></rss>"
+        for count in (1, 0):
+            info = discover.run(self.db, "cna", xml, set(), verify.now())
+            self.assertEqual((info["new_links"], info["new_headlines"]), (count, count))
+        self.assertIsNone(
+            self.db.execute("select 1 from candidates where url=?", (rolling,)).fetchone()
+        )
+        self.assertEqual(
+            self.db.execute("select title from rolling where url=?", (rolling,)).fetchone()[0],
+            "Data breach",
+        )
+
     def test_dated_newsroom_updates_preserve_first_publication(self):
         import html, json
 
