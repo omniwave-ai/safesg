@@ -98,6 +98,22 @@ class TestTriage(unittest.TestCase):
                 self.db.execute("SELECT COUNT(*) FROM screenings").fetchone()[0], 0
             )
 
+    def test_quote_retry_bounded_and_validated(self):
+        row = dict(id=1, classification="exposure", claims=[])
+        bad = {"items": [dict(row, evidence="Unsupported sample quote")]}
+        valid = {"items": [dict(row, evidence="An acknowledged disclosure")]}
+        with patch.object(verify, "classify", side_effect=[bad, bad]) as model:
+            with self.assertRaises(verify.UngroundedQuote):
+                verify.screen(self.db, 1, include_impact=True)
+            self.assertEqual(model.call_count, 2)
+            for table in ("screenings", "impact_screenings"):
+                self.assertEqual(self.db.execute(f"select count(*) from {table}").fetchone()[0], 0)
+        with patch.object(verify, "classify", side_effect=[bad, valid]) as model:
+            self.assertEqual(verify.screen(self.db, 1, include_impact=True), 1)
+            self.assertEqual(model.call_count, 2)
+            self.assertNotIn("Unsupported sample quote", model.call_args.args[1])
+            self.assertEqual(verify.screen(self.db, 1, include_impact=True), 0)
+
     def test_triage_cannot_override_no_breach(self):
         verify.save(
             self.db, URL, DATE, "No Breach of Protection Obligation by Test", SUMMARY

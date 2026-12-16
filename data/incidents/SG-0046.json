@@ -10,8 +10,8 @@
     "Chan Brothers Group"
   ],
   "sector": "Travel",
-  "title": "Chan Brothers booking incident may affect about 80,000 customers",
-  "summary": "Chan Brothers and Chan’s World Holidays share the affected booking system. Passport details, email addresses and phone numbers may have been exposed. The group said card and bank details were unaffected. The PDPC is investigating.",
+  "title": "Booking system breach affects about 80,000 Chan Brothers customers",
+  "summary": "Data was extracted from a service provider’s booking system used by Chan Brothers Travel and Chan’s World Holidays. The details vary by customer and may include passport details, email addresses and phone numbers. The group said bank and card details were unaffected. The PDPC is investigating.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -21,7 +21,7 @@
   "impact": {
     "value": 80000,
     "unit": "customers",
-    "qualifier": "possibly about",
+    "qualifier": "about",
     "scope": "Unknown"
   },
   "disclosed": "2026-12-16T11:41:10+08:00",
@@ -32,6 +32,11 @@
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
       "published": "2026-12-16"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566",
+      "published": "2026-12-16"
     }
   ],
   "assessment": {
@@ -39,12 +44,12 @@
     "action": "Unknown",
     "asset": "Application",
     "attributes": [
-      "Possession"
+      "Confidentiality"
     ],
-    "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
+    "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
   },
   "citations": {
-    "impact": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+    "impact": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566",
     "disclosed": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
     "discovered": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
     "notified": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
@@ -53,36 +58,87 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "uncertain": true,
+      "distribution": "Copied or taken",
+      "suppliers": [
+        {
+          "provider": "Service provider (unnamed)",
+          "service": "Travel booking system",
+          "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
+        }
+      ],
       "scope_note": {
-        "label": "The two brands share one estimate of about 80,000 customers. Individual exposure varies.",
-        "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
+        "label": "The estimate covers both brands together. The information involved varies by customer.",
+        "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
       }
     },
     "scale": {
-      "band": "Unknown",
-      "basis": "Possible number or upper bound",
-      "people": null,
-      "qualifier": null,
-      "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 80000,
+      "qualifier": "about",
+      "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
     },
     "groups": [
       "Identity documents",
       "Contact & identity"
     ],
-    "exposure": "Possible exposure",
-    "confidence": "Possible",
-    "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
-    "information_source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
-    "severity": "Unassessed",
-    "reason": "The record does not establish access to the personal data with enough certainty.",
-    "possible": null
+    "exposure": "Copied or taken",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566",
+    "information_source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
   },
   "geography": {
     "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
     "basis": "The group said about 95% held local passports. Passport nationality does not establish residence. The estimate covers both brands.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566",
+        "note": "CNA reports the same estimate across both brands. Passport nationality does not establish residence.",
+        "relation": "Same figure"
+      }
+    ],
     "scope": "Unknown",
-    "population_scope": "Other figures only"
-  }
+    "population_scope": "Unknown"
+  },
+  "revisions": [
+    {
+      "edition": "2026-12-16.2",
+      "field": "title",
+      "reason": "CNA reports that data was extracted from the booking service.",
+      "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
+    },
+    {
+      "edition": "2026-12-16.2",
+      "field": "summary",
+      "reason": "The provider hosted the affected system. The fields exposed depend on the customer.",
+      "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
+    },
+    {
+      "edition": "2026-12-16.2",
+      "field": "impact",
+      "reason": "The estimate covers about 80,000 customers across both brands.",
+      "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
+    },
+    {
+      "edition": "2026-12-16.2",
+      "field": "assessment",
+      "reason": "The report establishes copying of customer data.",
+      "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
+    },
+    {
+      "edition": "2026-12-16.2",
+      "field": "profile",
+      "reason": "The report supports a population estimate and confirms extraction. Passport details are among the possible fields.",
+      "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
+    },
+    {
+      "edition": "2026-12-16.2",
+      "field": "geography",
+      "reason": "The passport breakdown does not identify the number of residents in Singapore.",
+      "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
+    }
+  ]
 }

@@ -19,7 +19,33 @@ test("One incident per ID, one source URL per decision, no double penalty", () =
   const old = records.find((r) => r.id === "SG-0031");
   assert.equal(dayOf(old, "news"), "2025-08-01");
   assert.equal(dayOf(old, "pdpc"), "2026-02-26");
-  assert(!news.some((r) => r.id === "SG-0032"));
+  assert(news.every((r) => r.disclosed && r.citations.disclosed));
+  for (const row of pd.filter((r) => !r.disclosed)) assert(!news.includes(row));
+});
+test("A company statement can coincide with a decision without duplicating a listing", () => {
+  const courts = list("news").find((r) => r.id === "SG-0032");
+  assert.equal(courts.occurred, "2022-09-26");
+  assert.equal(courts.disclosed, "2026-10-26");
+  assert.equal(courts.regulatory.published, courts.disclosed);
+  assert.notEqual(
+    courts.citations.disclosed,
+    courts.regulatory.publication_url,
+  );
+  assert.equal(courts.profile.exposure, "Loss of access");
+  assert.equal(list("listed").filter((r) => r.id === courts.id).length, 1);
+});
+test("December reports distinguish the two brands from earlier incidents", () => {
+  const record = records.find((r) => r.id === "SG-0046");
+  assert.equal(record.profile.exposure, "Copied or taken");
+  assert.equal(record.profile.scale.people, 80000);
+  assert.equal(record.profile.scale.qualifier, "about");
+  assert.equal(record.geography.population_scope, "Unknown");
+  assert.equal(record.sources.length >= 2, true);
+  assert.equal(
+    records.find((r) => r.id === "SG-0045").profile.scale.people,
+    null,
+  );
+  assert.equal(records.filter((r) => r.id === "SG-3185").length, 1);
 });
 test("14 December edition reconciles", () => {
   if (release.version !== "2026-12-14.15") return;

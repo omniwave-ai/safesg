@@ -327,13 +327,31 @@ def screen(db, limit, reviewer=None, *, include_impact=False):
     batch = [r for r in batch if prompt(r) == instruction]
     inputs = [{"id": row["id"], "text": row["excerpt"]} for row in batch]
     if reviewer:
-        result = reviewer(inputs)
-    elif include_impact:
-        result = classify(
-            inputs, impact.INSTRUCTION + "\n" + instruction, impact.schema(SCHEMA)
+        return validate_and_save(db, batch, reviewer(inputs), include_impact)
+
+    if include_impact:
+        instruction = impact.INSTRUCTION + "\n" + instruction
+    schema_def = impact.schema(SCHEMA) if include_impact else SCHEMA
+    result = classify(inputs, instruction, schema_def)
+    try:
+        return validate_and_save(db, batch, result, include_impact)
+    except UngroundedQuote:
+        # Retry once, before any write. Never substitute a fuzzy match or
+        # copy a rejected response into the next prompt.
+        reminder = (
+            "For evidence, copy a short exact span of 30 to 90 characters "
+            "from each excerpt, including for other. Keep punctuation and "
+            "spacing unchanged. Do not paraphrase or use ellipses.\n"
         )
-    else:
-        result = classify(inputs, instruction)
+        result = classify(inputs, reminder + instruction, schema_def)
+        return validate_and_save(db, batch, result, include_impact)
+
+
+class UngroundedQuote(ValueError):
+    pass
+
+
+def validate_and_save(db, batch, result, include_impact):
     impact_writes = []
     expected = {row["id"]: row for row in batch}
     if set(result) != {"items"} or not isinstance(result["items"], list):
@@ -365,7 +383,7 @@ def screen(db, limit, reviewer=None, *, include_impact=False):
             or not 12 <= len(quote) <= 150
             or quote not in row["excerpt"]
         ):
-            raise ValueError(f"unsupported evidence on link {row['id']}")
+            raise UngroundedQuote(f"unsupported evidence on link {row['id']}")
         writes.append(
             (row["url"], fingerprint(row), now(), item["classification"], quote)
         )

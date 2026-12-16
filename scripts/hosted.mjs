@@ -131,7 +131,11 @@ try {
       true,
     );
     await p.fill("#q", "lovebonito");
-    if (["2026-12-14.15", "2026-12-16.1"].includes(release.version))
+    if (
+      ["2026-12-14.15", "2026-12-16.1", "2026-12-16.2"].includes(
+        release.version,
+      )
+    )
       assert.deepEqual(await ids(), ["SG-0026", "SG-3225"]);
     await p.click("#reset");
     mode = "delay";

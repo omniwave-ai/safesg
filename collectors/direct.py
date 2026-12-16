@@ -35,6 +35,10 @@ MONITORS = {
     "google_cloud": "https://status.cloud.google.com/incidents.json",
 }
 PUBLISHERS = {
+    "www.courts.com.sg": (
+        "COURTS Singapore", "primary",
+        r"/newsroom/2026/pdpc-official-holding-statement\.html",
+    ),
     "www.mas.gov.sg": (
         "Monetary Authority of Singapore", "primary",
         r"/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",

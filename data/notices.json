@@ -195,11 +195,23 @@
     "reviewed": "2026-12-16",
     "stage": "Direct notice",
     "who": "Chan Brothers and Chan’s World Holidays customers. A customer email was dated 15 December.",
-    "what": "Passport details, email addresses and contact numbers may be involved. The agency said bank and card details were unaffected.",
+    "what": "Customer information was extracted. The details vary and may include passport information, email addresses and contact numbers. Bank and card details were unaffected.",
     "action": "Verify booking changes and requests for passport details with your agency using the number on your original booking. Do not rely on a number in an unexpected message.",
     "help": "Ask your travel agency which information was involved in your booking.",
     "sources": [
-      "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
+      "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+      "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
+    ]
+  },
+  "SG-0032": {
+    "reviewed": "2026-12-16",
+    "stage": "Public statement",
+    "who": "COURTS customers and current and former staff.",
+    "what": "Ransomware disrupted COURTS’ systems. The company found no evidence that information was downloaded or made public.",
+    "action": "Check financial statements for unfamiliar transactions and stay alert for impersonation.",
+    "help": null,
+    "sources": [
+      "https://www.courts.com.sg/newsroom/2026/pdpc-official-holding-statement.html"
     ]
   }
 }
