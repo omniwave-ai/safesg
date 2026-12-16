@@ -1,3 +1,4 @@
+import { timelineRow } from "../src/catalogue.js";
 import { buildEditions } from "./editions.mjs";
 import { buildApi } from "./api.mjs";
 import { scannerFooter, scanWarning } from "../src/scanner.js";
@@ -260,7 +261,7 @@ const starter = `<div id="starter">${first}
     .slice(0, 25)
     .map(
       (r, i) =>
-        `<a class="item" href="incidents/${r.id}.html"><time datetime="${listingDate(r)}">${format(listingDate(r), false)}</time><span class=story>${brand(r, {eager:i<2, library:marks})}<span class=story-head><strong>${esc(r.organisation)}</strong><span class="tag ${r.status === "Reported" ? "pending" : ""}">${esc(r.status)}</span></span><span class=story-title>${esc(caption(r))}</span><span class=meta>${r.disclosed ? "Disclosure" : "PDPC publication"} · ${esc(r.sector)}</span></span>ICON_ChevronRight</a>`,
+        `<a class="item" href="incidents/${r.id}.html"><time datetime="${listingDate(r)}">${format(listingDate(r), false)}</time><span class=story>${brand(r, { eager: i < 2, library: marks })}<span class=story-head><strong>${esc(r.organisation)}</strong><span class="tag ${r.status === "Reported" ? "pending" : ""}">${esc(r.status)}</span></span><span class=story-title>${esc(caption(r))}</span><span class=meta>${r.disclosed ? "Disclosure" : "PDPC publication"} · ${esc(r.sector)}</span></span>ICON_ChevronRight</a>`,
     )
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div></div>`;
@@ -306,7 +307,18 @@ write(
       .replaceAll('href="#impact"', 'href="#method"'),
   ),
 );
-const site = pageHTML(starter, complete, await script(marks));
+const web = {
+  release,
+  merges,
+  records: records.map(timelineRow),
+  editions,
+  requests,
+  health,
+  checksums,
+  compact: true,
+  base: editions.find((e) => e.version === release.version)?.path || "",
+};
+const site = pageHTML(starter, web, await script(marks));
 for (const page of [
   "index",
   "impact",

@@ -3801,3 +3801,6 @@ article.library {
   #starter .first-load:after {background:linear-gradient(90deg,#eef3fe,#95b7f7,#eef3fe);background-size:200% 100%;animation:loading-line 1.2s linear 6}
   @keyframes loading-line {to {background-position:-200% 0}}
 }
+.batch-control {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 22px;margin-top:var(--section-space);font-size:var(--meta-size);color:var(--muted)}
+.show-more,.load-message button{min-height:44px;color:var(--blue)}
+.load-message:not([hidden]){position:fixed;z-index:10;inset-inline:0;bottom:20px;margin-inline:auto;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:center;background:#fff;max-width:92%;width:max-content;box-shadow:0 6px 28px #13254426;border:1px solid var(--line);border-radius:12px;padding:12px 18px}

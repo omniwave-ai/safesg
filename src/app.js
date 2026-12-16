@@ -1,3 +1,5 @@
+import { catalogue } from "./catalogue.js";
+import { batches, cancelPreload } from "./batches.js";
 import { heading } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
 import { workTypes } from "./public-data.js";
@@ -40,24 +42,14 @@ import {
 } from "./model.js";
 import { detail } from "./detail.js";
 const $ = (id) => document.getElementById(id);
-const {
-  release,
-  records,
-  merges,
-  archive,
-  schema,
-  requests,
-  health,
-  rss,
-  checksums,
-  editions,
-} = JSON.parse($("payload").textContent);
+const payload = JSON.parse($("payload").textContent);
+const { release, merges, schema, requests, health, rss, checksums, editions } =
+  payload;
+let { records, archive } = payload;
+const store = catalogue(payload);
 const { through } = release,
   content = $("content"),
   end = format(through);
-const urls = new Map(
-  records.flatMap((r) => r.sources.map((s) => [s.url, s.publisher])),
-);
 const followups = highlights(records, through);
 const latest = followups.filter((u) => u.date === followups[0].date);
 const countBy = (list, field) => {
@@ -164,10 +156,6 @@ function download(name, text) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 const json = (v) => JSON.stringify(v, null, 2) + "\n";
-const sourceCounts = countBy(
-  [...urls.values()].map((publisher) => ({ publisher })),
-  "publisher",
-);
 // Derive a separate, publisher-specific order without changing citation numbers.
 function byPublisher(publisher) {
   return records
@@ -191,6 +179,14 @@ const pages = {
   },
   method: methodology,
   get sources() {
+    const urls = new Map(
+      records.flatMap((r) => r.sources.map((s) => [s.url, s.publisher])),
+    );
+    const sourceCounts = countBy(
+      [...urls.values()].map((publisher) => ({ publisher })),
+      "publisher",
+    );
+
     return `<h1>Sources &amp; coverage</h1><p>Each incident appears once, by public disclosure date when known or by PDPC publication date otherwise. Either date can be much later than the breach.</p>
  <h2>How we count</h2><p>Of ${records.length} incidents, ${all("news").length} have a verified public disclosure date. The other ${records.length - all("news").length} use the date the PDPC published its findings. Only ${all("occurred").length} have a documented incident date.</p>
  <p>This register covers selected public reports through ${end}${release.updates_through && release.updates_through > through ? ", with follow-ups through " + format(release.updates_through) : ""}. Some incidents never become public. The total number in Singapore is unknown.</p>
@@ -199,25 +195,7 @@ const pages = {
  <div class="sourceList">${sourceCounts
    .map(
      ([p, n]) =>
-       `<details><summary>${esc(p)} <span>${n}</span></summary>${byPublisher(p)
-         .map(
-           (r) =>
-             `<p><a href="#${r.id}">${esc(r.organisation)}</a> · ${r.sources
-               .map(
-                 (s) =>
-                   '<a target="_blank" rel="noreferrer" href="' +
-                   esc(s.url) +
-                   '">' +
-                   (s.date_basis ? "Updated " : "") +
-                   '<time datetime="' +
-                   s.published +
-                   '">' +
-                   format(s.published) +
-                   "</time> ↗</a>",
-               )
-               .join(" · ")}</p>`,
-         )
-         .join("")}</details>`,
+       `<details data-publisher="${esc(p)}"><summary>${esc(p)} <span>${n}</span></summary></details>`,
    )
    .join("")}</div>
  <h2>What is missing?</h2><p>Public reporting can be delayed or incomplete. An empty day means we found no entries in this selection. Some <a href="#archive">PDPC publications</a> have no linked incident. <a href="#contribute">Help fill the gaps →</a></p>`;
@@ -228,7 +206,7 @@ const pages = {
  <details class="explain"><summary>How to use the files and CSVs</summary>
  <p>The table CSV includes all matching rows, selected columns, stable IDs and relevant date and population details. Full downloads include one row per incident. A blank means unknown.</p>
  <p>Use stable IDs to join versions. For merged records, follow the <code>into</code> ID under <code>merges</code>. The revision log tracks selected changes since edition 2026-12-14.4.</p>
- <p>${all("news").length} incidents have public disclosure dates. The RSS feed covers these only. ${all("pdpc").length} incidents use ${publications(records)} principal PDPC publications. Join by publication URL to the <a href="#archive">index of ${archive.length} publications</a>. Group by principal URL to count shared decisions. Some later outcomes appear only in updates.</p>
+ <p>${all("news").length} incidents have public disclosure dates. The RSS feed covers these only. ${all("pdpc").length} incidents use ${publications(records)} principal PDPC publications. Join by publication URL to the <a href="#archive">PDPC publication index</a>. Group by principal URL to count shared decisions. Some later outcomes appear only in updates.</p>
  <p>Times are in Singapore time. Dates alone imply no specific time. The intervals CSV links both dates to evidence. The evidence CSV links each claim to a publication, which may be later than the event. The notice file combines <a href="#notices">reviewed notices</a> and precautions.</p>
  <p>The geography CSV keeps groups, units and estimates separate. A Singapore service may include overseas users. Never add subsets to totals or combine counts of people with accounts, bookings or records. <a href="#method">Read the assessment rules →</a></p></details>
  <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details>`;
@@ -298,9 +276,9 @@ const files = {
     }),
 };
 function saveFile(name) {
-  if (location.protocol === "file:") return download(name, files[name]());
+  if (!payload.compact) return download(name, files[name]());
   const link = document.createElement("a");
-  link.href = "releases/" + release.version + "/" + name;
+  link.href = store.base + name;
   link.download = name;
   link.click();
 }
@@ -311,7 +289,7 @@ function renderCoverage() {
   const focused = panel.querySelector("summary") === document.activeElement;
   panel.innerHTML = healthHTML(
     window.safeSGScan ?? health,
-    Date.now(),
+    window.safeSGScan || !payload.compact ? Date.now() : null,
     !!window.safeSGScan,
   );
   if (open && panel.querySelector("details"))
@@ -336,6 +314,34 @@ function article(page, p) {
     "</article>";
   if (page === "data")
     mountExplorer($("explorer"), { records, release, p, pack, download });
+  for (const item of content.querySelectorAll("[data-publisher]")) {
+    item.ontoggle = () => {
+      if (!item.open || item.querySelector("p")) return;
+      const p = item.dataset.publisher;
+      item.insertAdjacentHTML(
+        "beforeend",
+        byPublisher(p)
+          .map(
+            (r) =>
+              `<p><a href="#${r.id}">${esc(r.organisation)}</a> · ${r.sources
+                .map(
+                  (s) =>
+                    '<a target="_blank" rel="noreferrer" href="' +
+                    esc(s.url) +
+                    '">' +
+                    (s.date_basis ? "Updated " : "") +
+                    '<time datetime="' +
+                    s.published +
+                    '">' +
+                    format(s.published) +
+                    "</time> ↗</a>",
+                )
+                .join(" · ")}</p>`,
+          )
+          .join(""),
+      );
+    };
+  }
   renderCoverage();
   const target = records.find((r) => r.id === p.id);
   const task =
@@ -403,7 +409,7 @@ function showDetail(r, p) {
   const others = records.filter(
     (x) =>
       r.regulatory &&
-      x !== r &&
+      x.id !== r.id &&
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
   content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r)}${others.map((x) => `<p>Same PDPC decision · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
@@ -411,7 +417,7 @@ function showDetail(r, p) {
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(r.organisation);
 }
-function showArchive(p) {
+function showArchive(p, resume) {
   title("PDPC publication index");
   const linked = new Map();
   for (const row of records) {
@@ -438,6 +444,7 @@ function showArchive(p) {
   q.value = p.q || "";
   state.value = ["linked", "unlinked"].includes(p.state) ? p.state : "";
   function update() {
+    cancelPreload();
     const tokens = q.value.trim().toLowerCase().split(/\s+/);
     const list = archive.filter((x) => {
       const ids = linked.get(x.url) || [];
@@ -478,13 +485,23 @@ function showArchive(p) {
       (year ? " in " + year : " across all years");
     $("clear").hidden = !year;
     $("clear").textContent = "Clear year ×";
-    $("reports").innerHTML =
-      visible
-        .map((x) => {
-          const ids = linked.get(x.url) || [];
-          return `<div class=publication><time datetime="${x.published}">${format(x.published)}</time><div><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.subject)} ↗</a><small>${x.type}</small></div><div>${ids.length ? ids.map((id) => '<a href="#' + id + '">' + id + " →</a>").join(" ") : "No incident linked"}</div></div>`;
-        })
-        .join("") || "<p>No publications match these filters.</p>";
+    const root = $("reports");
+    root.replaceChildren();
+    if (!visible.length)
+      root.textContent = "No publications match these filters.";
+    batches(
+      root,
+      visible,
+      (x) => {
+        const ids = linked.get(x.url) || [];
+        const node = document.createElement("div");
+        node.className = "publication";
+        node.innerHTML = `<time datetime="${x.published}">${format(x.published)}</time><div><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.subject)} ↗</a><small>${x.type}</small></div><div>${ids.length ? ids.map((id) => '<a href="#' + id + '">' + id + " →</a>").join(" ") : "No incident linked"}</div>`;
+        return { node, target: node.querySelector("a") };
+      },
+      resume,
+    );
+    resume = 0;
     history.replaceState(
       null,
       "",
@@ -504,26 +521,27 @@ function showArchive(p) {
 }
 
 const returnLinks =
-  "a.item, a.notice-row, a.data-link, a.library-link, a.history-link, a.prepare";
+  ".publication a[href^='#SG-'], a.item, a.notice-row, a.data-link, a.library-link, a.history-link, a.prepare";
 let returnTo;
 content.addEventListener("click", (event) => {
   const row = event.target.closest(returnLinks + ", .followups a");
-  if (row && !event.metaKey && !event.ctrlKey && !event.shiftKey)
+  if (row && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
     returnTo = {
       url: location.hash,
       id: row.hash,
       selector: row.closest(".followups") ? ".followups a" : returnLinks,
       offset: row.closest(".data-scroll")?.scrollLeft,
+      shown: Number(row.closest("[data-shown]")?.dataset.shown) || 0,
     };
-});
-function render() {
-  let [page, p] = parsed();
-  const old = merges.find((m) => m.id === page);
-  if (old) {
-    page = old.into;
-    history.replaceState(null, "", pack(page, p));
+    history.replaceState({ reader: returnTo }, "", location.href);
   }
-  const r = records.find((x) => x.id === page);
+});
+function present(page, p, r) {
+  cancelPreload();
+  if (history.state?.reader?.url === location.hash)
+    returnTo = history.state.reader;
+  const resume = returnTo?.url === location.hash ? returnTo.shown : 0;
+
   document
     .querySelectorAll("header nav a")
     .forEach((a) =>
@@ -557,10 +575,10 @@ function render() {
   } else if (page === "impact") {
     title("Scope and impact");
     impactPage(content, records, p, pack, saveFile);
-  } else if (page === "archive") showArchive(p);
+  } else if (page === "archive") showArchive(p, resume);
   else if (r) showDetail(r, p);
   else if (Object.hasOwn(pages, page)) article(page, p);
-  else if (["register", "patterns"].includes(page)) directory(page, p);
+  else if (["register", "patterns"].includes(page)) directory(page, p, resume);
   else
     content.innerHTML =
       '<article><h1>Page unavailable</h1><a href="#register">Return to the register</a></article>';
@@ -602,7 +620,7 @@ function render() {
   else if (page !== "impact" || !content.querySelector(".ip-results"))
     scrollTo(0, 0);
 }
-function directory(page, p) {
+function directory(page, p, resume) {
   const patterns = page === "patterns";
   const initialMode = Object.hasOwn(dateViews, p.mode) ? p.mode : "listed";
   const defaultPeriod = patterns ? 90 : fourWeeks;
@@ -716,6 +734,9 @@ function directory(page, p) {
     });
   }
   function filter() {
+    cancelPreload();
+    const initial = resume;
+    resume = 0;
     const mode = basis.value,
       listed = mode === "listed",
       pdpc = mode === "pdpc",
@@ -850,6 +871,8 @@ function directory(page, p) {
     });
     if (!q.value && !bin) move(".bar", { scaleY: [0, 1] }, 0.32);
     rows.innerHTML = "";
+    rows.dataset.total = visible.length;
+    rows.dataset.shown = "0";
     $("endnote").textContent = listed
       ? "Each incident appears once, by public disclosure date when known or by PDPC publication date otherwise."
       : pdpc
@@ -981,79 +1004,83 @@ function directory(page, p) {
           : "";
     if (note) rows.innerHTML = '<p class="order-note">' + esc(note) + "</p>";
     let last, section;
-    for (const r of ordered) {
-      const d = dayOf(r, mode),
-        month = d.slice(0, 7);
-      const group = byMonth
-        ? month
-        : sort === "largest"
-          ? r.profile.scale.people
-            ? "Reported people"
-            : "No headcount"
-          : orders[sort];
-      if (last !== group) {
-        section = document.createElement("section");
-        last = group;
-        const heading = byMonth
-          ? new Date(month + "-01T00:00:00Z").toLocaleDateString("en-GB", {
-              month: "long",
-              year: "numeric",
-              timeZone: "UTC",
-            })
-          : group;
-        const size = byMonth
-          ? visible.filter((x) => dayOf(x, mode).startsWith(month)).length
+    batches(
+      rows,
+      ordered,
+      (r) => {
+        const d = dayOf(r, mode),
+          month = d.slice(0, 7);
+        const group = byMonth
+          ? month
           : sort === "largest"
-            ? visible.filter(
-                (x) => !!x.profile.scale.people === !!r.profile.scale.people,
-              ).length
-            : visible.length;
-        section.innerHTML = `<h2 class=week>${esc(heading)} <span>${number(size, "incident")}</span></h2>`;
-        rows.append(section);
-      }
-      const link = document.createElement("a");
-      link.className = "item";
-      link.href = pack(r.id, params());
-      const tag = pdpc ? r.regulatory.outcome : r.status;
-      const hour = !byMonth
-        ? d.slice(0, 4)
-        : (listed || mode === "news") && r.disclosed?.includes("T")
-          ? r.disclosed.slice(11, 16) + " SGT"
-          : "";
-      const changed = activity(r, mode);
-      const status = reviews[r.id]?.stage;
-      const hint =
-        changed > d
-          ? "Updated " +
-            format(changed, !period || changed.slice(0, 4) !== d.slice(0, 4))
-          : r.notified
-            ? "Notice " +
-              format(
-                r.notified,
-                !period || r.notified.slice(0, 4) !== d.slice(0, 4),
-              )
-            : status;
-      const amount =
-        sort === "largest" && r.profile.scale.people
-          ? rankedCount(r)
-          : r.impact
-            ? impact(r)
+            ? r.profile.scale.people
+              ? "Reported people"
+              : "No headcount"
+            : orders[sort];
+        if (last !== group) {
+          section = document.createElement("section");
+          last = group;
+          const heading = byMonth
+            ? new Date(month + "-01T00:00:00Z").toLocaleDateString("en-GB", {
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              })
+            : group;
+          const size = byMonth
+            ? visible.filter((x) => dayOf(x, mode).startsWith(month)).length
+            : sort === "largest"
+              ? visible.filter(
+                  (x) => !!x.profile.scale.people === !!r.profile.scale.people,
+                ).length
+              : visible.length;
+          section.innerHTML = `<h2 class=week>${esc(heading)} <span>${number(size, "incident")}</span></h2>`;
+        }
+        const link = document.createElement("a");
+        link.className = "item";
+        link.href = pack(r.id, params());
+        const tag = pdpc ? r.regulatory.outcome : r.status;
+        const hour = !byMonth
+          ? d.slice(0, 4)
+          : (listed || mode === "news") && r.disclosed?.includes("T")
+            ? r.disclosed.slice(11, 16) + " SGT"
             : "";
-      const meta = [
-        listed && !r.disclosed ? "PDPC publication" : "",
-        r.sector,
-        amount,
-        hint || number(r.sources.length, "source"),
-      ].filter(Boolean);
-      link.innerHTML = `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>
+        const changed = activity(r, mode);
+        const status = reviews[r.id]?.stage;
+        const hint =
+          changed > d
+            ? "Updated " +
+              format(changed, !period || changed.slice(0, 4) !== d.slice(0, 4))
+            : r.notified
+              ? "Notice " +
+                format(
+                  r.notified,
+                  !period || r.notified.slice(0, 4) !== d.slice(0, 4),
+                )
+              : status;
+        const amount =
+          sort === "largest" && r.profile.scale.people
+            ? rankedCount(r)
+            : r.impact
+              ? impact(r)
+              : "";
+        const meta = [
+          listed && !r.disclosed ? "PDPC publication" : "",
+          r.sector,
+          amount,
+          hint || number(r.sourceCount ?? r.sources.length, "source"),
+        ].filter(Boolean);
+        link.innerHTML = `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>
       <span class=story>${brand(r)}
         <span class=story-head><strong>${esc(r.organisation)}</strong>
         <span class="tag ${(pdpc ? tag !== "Voluntary undertaking" : tag === "Reported") ? "pending" : ""}">${esc(tag)}</span></span>
         <span class=story-title>${esc(caption(r))}</span>
         <span class=meta>${meta.map((v) => `<span>${esc(v)}</span>`).join("")}</span>
       </span>ICON_ChevronRight`;
-      section.append(link);
-    }
+        return { parent: section, node: link, target: link };
+      },
+      initial,
+    );
     move(rows, { opacity: [0.55, 1] }, 0.14);
   }
   if ($("sort"))
@@ -1094,24 +1121,108 @@ function directory(page, p) {
   };
   filter();
 }
-// Hash navigation from the bottom of a long page should also move keyboard focus.
+// Keep the previous view usable during navigation, including a failed request.
+const notice = document.createElement("div");
+notice.className = "load-message";
+notice.setAttribute("role", "status");
+notice.hidden = true;
+document.body.append(notice);
+let task,
+  focusChecks = false;
 document.querySelector("footer").addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
     return;
-  const enter = () => {
-    const target = link.classList.contains("scan-result")
-      ? document.querySelector("#health summary")
-      : content.querySelector("h1");
-    if (!target) return;
-    if (target.tagName === "H1") target.tabIndex = -1;
-    target.focus({ preventScroll: true });
-    if (target.tagName === "SUMMARY")
-      target.scrollIntoView({ block: "center" });
-    else scrollTo(0, 0);
-  };
-  if (link.hash === location.hash) enter();
-  else window.addEventListener("hashchange", enter, { once: true });
+  focusChecks = link.classList.contains("scan-result");
+  if (link.hash === location.hash) focusPage();
 });
+function focusPage() {
+  const el =
+    (focusChecks && $("health")?.querySelector("summary")) ||
+    content.querySelector("h1");
+  focusChecks = false;
+  if (!el) return;
+  if (el.tagName === "H1") el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+  if (el.tagName === "SUMMARY") el.scrollIntoView({ block: "center" });
+}
+const fullPages = new Set([
+  "data",
+  "notices",
+  "impact",
+  "sources",
+  "archive",
+  "worklists",
+  "organisations",
+  "contribute",
+]);
+function resetLoad() {
+  task?.abort();
+  task = null;
+  notice.hidden = true;
+  content.removeAttribute("aria-busy");
+}
+async function render(event) {
+  resetLoad();
+  let [page, p] = parsed();
+  const merged = merges.find((m) => m.id === page);
+  if (merged) {
+    page = merged.into;
+    history.replaceState(null, "", pack(page, p));
+  }
+  const expected = location.hash;
+  let row = store.byId.get(page);
+  if (payload.compact && (row || fullPages.has(page))) {
+    const controller = new AbortController();
+    task = controller;
+    const delay = setTimeout(() => {
+      notice.textContent = row ? "Loading incident…" : "Loading the archive…";
+      notice.hidden = false;
+    }, 180);
+    const timeout = setTimeout(() => controller.abort(), 9000);
+    content.setAttribute("aria-busy", "true");
+    try {
+      if (row) row = await store.record(page, controller.signal);
+      else {
+        const [all, publications] = await Promise.all([
+          store.complete(controller.signal),
+          page === "archive" ? store.archive(controller.signal) : null,
+        ]);
+        if (task !== controller || location.hash !== expected) return;
+        records = all;
+        if (publications) archive = publications;
+      }
+      if (controller.signal.aborted) throw Error("Request timed out");
+    } catch {
+      if (task !== controller || location.hash !== expected) return;
+      resetLoad();
+      notice.innerHTML = `<span>${row ? "Incident details" : "Archive"} unavailable.</span> <button type="button">Retry</button> <a href="${row ? "incidents/" + row.id + ".html" : "read.html"}">Open static copy</a> <button type="button" aria-label="Dismiss">×</button>`;
+      notice.querySelector("button").onclick = () => render(true);
+      notice.lastElementChild.onclick = () => {
+        location.hash = "#register";
+        resetLoad();
+      };
+      notice.hidden = false;
+      return;
+    } finally {
+      clearTimeout(delay);
+      clearTimeout(timeout);
+    }
+    if (task !== controller || location.hash !== expected) return;
+    resetLoad();
+  }
+  const starter = $("starter");
+  try {
+    present(page, p, row);
+    if (event && !content.contains(document.activeElement)) focusPage();
+  } catch (error) {
+    if (starter) content.replaceChildren(starter);
+    notice.innerHTML =
+      '<span>View unavailable.</span> <a href="read.html">Browse the static register</a>';
+    notice.hidden = false;
+    throw error;
+  }
+}
+content.addEventListener("input", resetLoad, true);
 window.onhashchange = render;
 render();

@@ -1,0 +1,157 @@
+// Exercise the hosted build in a closed browser context. No live requests.
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { gzipSync } from "node:zlib";
+import { records, archive, release, health } from "./load.mjs";
+import { select } from "../src/model.js";
+import { orderRows } from "../src/reading.js";
+
+const html = fs.readFileSync("dist/index.html", "utf8");
+const bytes = gzipSync(html).length;
+assert(bytes < 300000, "Hosted HTML exceeds 300 KB compressed");
+assert(!html.includes("data:image/png;base64,"));
+assert.match(html, /id="starter"/);
+const origin = "https://safesg.test/";
+const b = await chromium.launch({
+  channel: process.env.BROWSER_CHANNEL || "chrome",
+});
+const errors = [];
+const status = {
+  site: "SafeSG",
+  scan: { ...health, completed: new Date().toISOString() },
+};
+try {
+  for (const width of [390, 1360]) {
+    const p = await b.newPage({
+      viewport: { width, height: width === 390 ? 844 : 900 },
+      reducedMotion: "reduce",
+    });
+    p.setDefaultTimeout(5000);
+    p.on("pageerror", (e) => errors.push(e.message));
+    let mode = "",
+      count = 0,
+      unblock;
+    const gate = new Promise((r) => (unblock = r));
+    await p.route("**/*", async (route) => {
+      const url = route.request().url();
+      assert(url.startsWith(origin));
+      const f = url.slice(origin.length) || "index.html";
+      if (f === "status.json") {
+        await gate;
+        return route.fulfill({ json: status });
+      }
+      if (f.endsWith(".json")) {
+        count++;
+        if (mode === "fail") return route.fulfill({ status: 503, body: "" });
+        if (mode === "delay") await new Promise((r) => setTimeout(r, 480));
+        if (mode === "mixed" && f.startsWith("api/"))
+          return route.fulfill({
+            json: { edition: "other", record: { id: "unexpected" } },
+          });
+      }
+      return route.fulfill({ path: "dist/" + f });
+    });
+    const go = async (hash, selector) => {
+      await p.goto(origin + "#" + hash);
+      await p.waitForSelector(selector);
+    };
+    await go("register?days=0", "#rows .item");
+    assert.equal(await p.locator(".scan-warning").isVisible(), false);
+    assert.match(await p.innerText(".site-status"), /Checking/);
+    unblock();
+    await p.waitForSelector(".site-status[data-state=online]");
+    assert.equal(count, 0);
+    const all = select(records, release.through, { mode: "listed", period: 0 });
+    const rows = p.locator("#rows .item");
+    const ids = () =>
+      rows.evaluateAll((xs) => xs.map((a) => a.hash.slice(1).split("?")[0]));
+    for (const sort of ["name", "largest", "oldest", "updated", "newest"]) {
+      await p.selectOption("#sort", sort);
+      assert.deepEqual(
+        await ids(),
+        orderRows(all, "listed", sort)
+          .slice(0, 25)
+          .map((r) => r.id),
+      );
+    }
+    const grow = async (id) =>
+      p.locator(id).evaluate((root) => {
+        while (root.querySelector(".show-more:not([hidden])")) {
+          const prev = +root.dataset.shown;
+          root.querySelector(".show-more").click();
+          if (prev >= +root.dataset.shown) throw Error("No progress");
+        }
+      });
+    await grow("#rows");
+    assert.deepEqual(
+      await ids(),
+      all.map((r) => r.id),
+    );
+    assert.equal(count, 0);
+    const deep = Math.min(records.length - 1, 337);
+    mode = "fail";
+    await rows.nth(deep).click();
+    await p.waitForSelector(".load-message button");
+    assert.equal(await rows.count(), all.length);
+    mode = "";
+    await p.getByRole("button", { name: "Retry" }).click();
+    await p.waitForSelector(".detail");
+    await p.goBack();
+    await p.waitForSelector("#rows .item:focus");
+    assert.equal(
+      await rows.nth(deep).evaluate((x) => x === document.activeElement),
+      true,
+    );
+    await p.fill("#q", "lovebonito");
+    if (release.version === "2026-12-14.13")
+      assert.deepEqual(await ids(), ["SG-0026", "SG-3225"]);
+    await p.click("#reset");
+    mode = "delay";
+    await rows.first().click();
+    await p.waitForSelector(".load-message:visible");
+    await p.click('header a[href="#about"]');
+    await p.waitForTimeout(560);
+    assert.match(await p.innerText("main h1"), /About/);
+    mode = "mixed";
+    await go(all[0].id, ".detail");
+    assert.match(await p.innerText(".detail"), new RegExp(all[0].id));
+    mode = "";
+    await go("data", ".data-scroll");
+    const [saved] = await Promise.all([
+      p.waitForEvent("download"),
+      p.click('[data-file="incidents.csv"]'),
+    ]);
+    assert.equal(
+      saved.url(),
+      origin + "releases/" + release.version + "/incidents.csv",
+    );
+    assert.deepEqual(
+      fs.readFileSync("dist/" + saved.url().slice(origin.length)),
+      fs.readFileSync("dist/incidents.csv"),
+    );
+    mode = "";
+    await go("archive", "#reports .publication");
+    await grow("#reports");
+    assert.equal(await p.locator(".publication").count(), archive.length);
+    await p.close();
+    console.log("Hosted", width, "passed. Compressed HTML", bytes);
+  }
+  const p = await b.newPage({ javaScriptEnabled: false });
+  await p.route("**/*", (r) =>
+    r.fulfill({
+      path: "dist/" + (r.request().url().slice(origin.length) || "index.html"),
+    }),
+  );
+  await p.goto(origin);
+  assert((await p.locator("#starter .item").count()) > 0);
+  await p.click('[href="read.html#register"]');
+  assert.equal(
+    await p.locator('#register a[href^="incidents/"]').count(),
+    records.length,
+  );
+  await p.close();
+  assert.deepEqual(errors, []);
+} finally {
+  await b.close();
+}

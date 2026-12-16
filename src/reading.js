@@ -10,7 +10,7 @@ export function resetButton(id = "reset") {
 }
 
 // Only reviewed organisation matches use local website icons. No requests to logo services.
-export function brand(r, {eager = false, library = icons} = {}) {
+export function brand(r, { eager = false, library = icons } = {}) {
   const name = r.organisation;
   const mark = Object.hasOwn(library, name) && library[name];
   return mark

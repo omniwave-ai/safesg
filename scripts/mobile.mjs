@@ -99,7 +99,14 @@ async function check(browser, width, height) {
     await p.waitForFunction(
       () => document.querySelector("#basis")?.value === "pdpc",
     );
-    assert.equal(await p.locator("#rows .item").count(), expected);
+    assert.equal(
+      await p.locator("#rows .item").count(),
+      Math.min(expected, 25),
+    );
+    assert.equal(
+      await p.locator("#rows").getAttribute("data-total"),
+      String(expected),
+    );
     await fit();
     await p.goto(base + "#patterns?days=90");
     await p.waitForSelector("#chart");

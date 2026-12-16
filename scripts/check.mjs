@@ -42,7 +42,23 @@ try {
         ),
       ];
     });
-  const count = async (n) => assert.equal(await p.locator(".item").count(), n);
+  const count = async (n) => {
+    assert.equal(await p.locator(".item").count(), Math.min(25, n));
+    assert.equal(
+      await p.locator("#rows").getAttribute("data-total"),
+      String(n),
+    );
+    assert.equal(await p.isVisible("#rows .show-more"), n > 25);
+  };
+  const expand = async (selector) =>
+    p.locator(selector).evaluate((root) => {
+      let batches = 0;
+      while (root.querySelector(".show-more:not([hidden])")) {
+        if (++batches > Math.ceil(Number(root.dataset.total) / 25))
+          throw Error("Unbounded list");
+        root.querySelector(".show-more").click();
+      }
+    });
   const fit = async () =>
     assert(
       await p.evaluate(
@@ -437,7 +453,7 @@ try {
     if (width === 390 && release.version === "2026-12-14.13")
       assert.equal(
         await p.locator(".story .brand img").count(),
-        list(365).filter(brand).length,
+        list(365).slice(0, 25).filter(brand).length,
       );
     assert.equal(await p.locator(".plot .day").count(), monthly.length);
     await fit();
@@ -520,6 +536,12 @@ try {
       assert.equal(await p.locator(".notice-row:focus").count(), 1);
       await p.goto(file + "#register?days=0");
       await p.waitForSelector(".item");
+      await count(list(0).length);
+      await expand("#rows");
+      assert.deepEqual(
+        await ids(),
+        list(0).map((r) => r.id),
+      );
       assert.equal(
         await p.locator(".story .brand").count(),
         list(0).filter(brand).length,
@@ -617,15 +639,22 @@ try {
     await fit();
     await p.click('.byline a[href="#archive"]');
     await p.waitForSelector(".publication");
+    assert.equal(
+      await p.locator(".publication").count(),
+      Math.min(25, archive.length),
+    );
+    await expand("#reports");
     assert.equal(await p.locator(".publication").count(), archive.length);
     await fit();
     await p.locator('[data-year="2019"]').press("Enter");
+    await expand("#reports");
     assert.equal(
       await p.locator(".publication").count(),
       archive.filter((e) => e.published.startsWith("2019")).length,
     );
     await p.click("#clear");
     await p.selectOption("#state", "unlinked");
+    await expand("#reports");
     assert.equal(
       await p.locator(".publication").count(),
       archive.length -
@@ -718,6 +747,15 @@ try {
     await p.waitForSelector(".sourceList");
     await compareType();
     if (width === 390 || width === 1440) {
+      assert.equal(await p.locator(".sourceList p").count(), 0);
+      await p.locator(".sourceList details").evaluateAll((nodes) =>
+        nodes.forEach((n) => {
+          n.open = true;
+          n.dispatchEvent(new Event("toggle"));
+          n.open = false;
+        }),
+      );
+      assert((await p.locator(".sourceList p").count()) > 0);
       const sources = await p
         .locator(".sourceList details")
         .evaluateAll((nodes) =>
