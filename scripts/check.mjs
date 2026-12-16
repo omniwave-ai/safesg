@@ -401,25 +401,29 @@ try {
     }
     assert.equal(control[0], 44);
     assert.equal(control[1], "16px");
-    const expandPlot = async () => {
-      if (width > 760) return;
-      if (await p.isVisible("#trend[aria-expanded=false]"))
-        await p.click("#trend");
-    };
-    if (width <= 760) assert(!(await p.isVisible("#chart")));
-    await expandPlot();
+    assert.equal(await p.locator("#trend").count(), 0);
+    assert(await p.isVisible("#chart"));
     assert.equal(await p.locator(".day").count(), 28);
     const ticks = await p.locator(".day span:visible").allTextContents();
     assert(ticks.filter(Boolean).length >= 5, "Four-week date labels");
-    if (
-      ["2026-12-14.15", "2026-12-16.1", "2026-12-16.2"].includes(
-        release.version,
-      )
-    ) {
+    if (release.through === "2026-12-16") {
       const updates = p.getByRole("region", { name: "Recent updates" });
       assert.match(await updates.innerText(), /April 2022/);
       assert.match(await updates.innerText(), /before 1 August 2026/);
-      assert.equal(await updates.locator("a img").count(), 2);
+      assert.deepEqual(
+        await updates
+          .locator("a")
+          .evaluateAll((as) => as.map((a) => a.hash.split("?")[0])),
+        [
+          "#SG-0046",
+          "#SG-0045",
+          "#SG-0001",
+          "#SG-0003",
+          "#SG-0004",
+          "#SG-0002",
+        ],
+      );
+      assert.equal(await updates.locator("a img").count(), 6);
     }
     await p.waitForSelector(".item");
     await count(list(28).length);
@@ -444,7 +448,7 @@ try {
     ]);
     await p.click('[data-h="7"]');
     await count(list(7).length);
-    await expandPlot();
+    assert(await p.isVisible("#chart"));
     await p.click('[data-h="365"]');
     await count(list(365).length);
     const monthly = buckets(list(365), release.through, "listed", 365);
@@ -665,7 +669,7 @@ try {
     await count(list(1).length);
     await p.click('[data-h="0"]');
     await count(list(0).length);
-    await expandPlot();
+    assert(await p.isVisible("#chart"));
     await p.locator(".annual .day").first().press("Enter");
     await count(buckets(list(0), release.through, "listed", 0)[0].n);
     await fit();

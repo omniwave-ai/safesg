@@ -1,4 +1,5 @@
 import { pagesMeta, guide, incidentTitle } from "./pages.js";
+import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
 import { batches, cancelPreload } from "./batches.js";
 import { heading, story } from "./heading.js";
@@ -49,8 +50,10 @@ const store = catalogue(payload);
 const { through } = release,
   content = $("content"),
   end = format(through);
-const followups = highlights(records, through);
-const latest = followups.filter((u) => u.date === followups[0].date);
+const recentDay = () =>
+  location.protocol === "file:"
+    ? release.updates_through || through
+    : singaporeDay();
 const countBy = (list, field) => {
   const counts = new Map();
   list.forEach((r) =>
@@ -682,6 +685,7 @@ function directory(page, p, resume) {
     : initialMode === "pdpc"
       ? 3
       : 0;
+  const latest = patterns ? [] : highlights(records, recentDay());
   title(patterns ? "Patterns in the data" : "Singapore’s breach timeline");
   content.innerHTML = `${heading(records, end, latest, patterns)}
  <div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
@@ -699,7 +703,6 @@ function directory(page, p, resume) {
  <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select></div>${resetButton()}</div>
  <div id="active-filters"></div>
  <div id="earlier" aria-live="polite" hidden></div>
- ${patterns ? "" : '<button id="trend" aria-controls="chart chart-options" aria-expanded="false"><span></span><span class="mini-plot" aria-hidden="true"></span></button>'}
  <div id="chart"></div><div class="chart-options" id="chart-options"><div class=readout id=readout></div><select id="choose-date" aria-label="Choose a date or period"></select>${coverageTable()}</div>
  <div id=summary class=split><span id=count aria-live=polite></span><button id=clear hidden></button>${
    patterns
@@ -731,14 +734,6 @@ function directory(page, p, resume) {
     tools,
   );
   tools.after(chips, $("earlier"));
-  const trend = $("trend");
-  if (trend)
-    trend.onclick = () => {
-      trend.setAttribute(
-        "aria-expanded",
-        String(trend.getAttribute("aria-expanded") !== "true"),
-      );
-    };
   if (!patterns) {
     const jump = document.createElement("button");
     jump.className = "jump-list";
@@ -786,8 +781,8 @@ function directory(page, p, resume) {
     interval: patterns ? String(metric) : null,
   });
   function sync() {
-    content.querySelectorAll(".followups a").forEach((link, i) => {
-      link.href = pack(latest[i].record.id, params());
+    content.querySelectorAll(".followups a").forEach((link) => {
+      link.href = pack(link.hash.slice(1).split("?")[0], params());
     });
     const url = pack(page, params());
     if (location.hash !== url) history.replaceState(null, "", url);
@@ -816,9 +811,7 @@ function directory(page, p, resume) {
           ? [number(primary, "undertaking"), number(n - primary, "decision")]
           : [primary + " confirmed", n - primary + " reported"];
     const searching = !!q.value.trim();
-    if (updates) updates.hidden = searching || !!bin;
-    if (trend) trend.hidden = searching;
-    chart.hidden = chart.nextElementSibling.hidden = searching && !patterns;
+    if (updates) updates.hidden = searching;
     chips.replaceChildren();
     for (const select of [basis, sector, state, field]) {
       if (!select.selectedIndex) continue;
@@ -920,22 +913,6 @@ function directory(page, p, resume) {
         ? ["Undertakings", "Decisions"]
         : statuses;
     const peak = Math.max(1, ...days.map((d) => d.n));
-    if (trend) {
-      const noun = listed
-        ? "listings"
-        : pdpc
-          ? "PDPC dates"
-          : occurred
-            ? "incident dates"
-            : "disclosures";
-      trend.firstElementChild.textContent = unit + " " + noun;
-      trend.lastElementChild.innerHTML = days
-        .map(
-          ({ n }) =>
-            `<i style="height:${n ? Math.max(12, (n / peak) * 100) : 5}%;opacity:${n ? 1 : 0.2}"></i>`,
-        )
-        .join("");
-    }
     const range = period
       ? dateLabel(shift(through, 1 - period), through)
       : "All recorded dates";

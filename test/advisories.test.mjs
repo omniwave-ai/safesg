@@ -10,6 +10,7 @@ test("Advice expires on Singapore calendar boundaries and has an approved audien
   assert.equal(singaporeDay(Date.parse("2026-12-23T16:00:00Z")), "2026-12-24");
   for (const card of cards) {
     assert.ok(activeGuidance(card.reviewed).includes(card));
+    assert.doesNotMatch(featuredGuidance(card.reviewed), /Review by/i);
     assert.ok(activeGuidance(card.until).includes(card));
     const next = new Date(Date.parse(card.until) + 86400000)
       .toISOString()

@@ -1,15 +1,16 @@
 {
   "SG-0001": {
-    "reviewed": "2026-12-15",
+    "reviewed": "2026-12-16",
     "stage": "In-app check",
     "who": "Check sessions on 12 December between midnight and 7.59 pm. Earlier parking history for one vehicle was also exposed.",
-    "what": "Vehicle plates and parking details. The operator excluded personal identifiers and payment credentials.",
+    "what": "The records include vehicle numbers, locations, times and amounts paid. The operator excluded payment credentials, names and contact details.",
     "action": "Open Parking.sg yourself. Yellow means affected, blue means unaffected. Update the app if there is no banner. The operator said it would not notify you by SMS, email or phone.",
     "help": "Use the contact link on the official Parking.sg site.",
     "sources": [
       "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
       "https://www.businesstimes.com.sg/singapore/over-47800-parking-sg-session-records-accessed-data-breach-personal-payment-details-safe",
-      "https://www.parking.sg/"
+      "https://www.parking.sg/",
+      "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
     ]
   },
   "SG-0002": {
@@ -212,6 +213,17 @@
     "help": null,
     "sources": [
       "https://www.courts.com.sg/newsroom/2026/pdpc-official-holding-statement.html"
+    ]
+  },
+  "SG-0047": {
+    "reviewed": "2026-12-16",
+    "stage": "Contact planned",
+    "who": "Shareholders listed on Secura’s depository register on 27 April 2023. Reliance Advisory Services said it would contact affected shareholders.",
+    "what": "Names, ID numbers, home addresses, contact details and shareholdings may have been exposed.",
+    "action": "Be cautious with unexpected messages about your shares. Verify the sender independently before sharing personal or financial details.",
+    "help": null,
+    "sources": [
+      "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf"
     ]
   }
 }

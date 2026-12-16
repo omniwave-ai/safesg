@@ -31,8 +31,6 @@ function advice(c, compact) {
     source +
     " · " +
     format(c.published) +
-    " · Review by " +
-    format(c.until, false) +
     "</small>" +
     record +
     "</div></details>"

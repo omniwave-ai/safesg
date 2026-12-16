@@ -12,7 +12,7 @@ export function heading(records, end, latest, patterns = false, library) {
  ${patterns ? '<div class="byline"><a href="#impact">Explore all ' + records.length + ' impact profiles →</a><a href="#notices">Compare notices →</a></div>' : ""}
  ${library ? '<div class="first-load"><a href="read.html#register">Browse the full register →</a><a href="read.html#data">Open data</a></div>' : ""}
  ${patterns ? "" : featuredGuidance()}
- ${!patterns && latest.length ? `<div class="followups" role="region" aria-label="Recent updates">${latest.map(({ record: r, text, date }) => `<a href="#${r.id}">${brand(r, { eager: true, library })}<span><b>${format(date, false)} update</b> · ${esc(text.split(/(?<=\.) /)[0])} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>`;
+ ${!patterns && latest.length ? `<div class="followups" role="region" aria-label="Recent updates">${latest.map(({ record: r, text, date, label }) => `<a href="#${r.id}" data-day="${date}">${brand(r, { eager: true, library })}<span><b>${format(date, false)}${label ? " " + label : ""}</b> · ${esc(text)} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>`;
 }
 
 export function story(

@@ -44,11 +44,7 @@ async function check(browser, width, height) {
     await p.goto(base + "#register?days=7");
     await p.waitForSelector(".day", { state: "attached" });
     await p.evaluate(() => document.fonts.ready);
-    if (
-      ["2026-12-14.15", "2026-12-16.1", "2026-12-16.2"].includes(
-        release.version,
-      )
-    ) {
+    if (release.through === "2026-12-16") {
       for (const [id, copy] of [
         ["SG-0003", "April 2022"],
         ["SG-0004", "before 1 August 2026"],
@@ -64,8 +60,8 @@ async function check(browser, width, height) {
     }
     await p.tap('[data-h="28"]');
     if (width <= 760) {
-      assert(await p.isHidden("#chart"));
-      await p.tap("#trend");
+      assert.equal(await p.locator("#trend").count(), 0);
+      assert(await p.isVisible("#chart"));
       await p.waitForSelector("#chart");
       const first = await p
         .locator("#choose-date option")

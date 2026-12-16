@@ -88,7 +88,8 @@ test("Frozen exports reject unexpected paths, byte changes and version collision
       freeze({ ...files, "manifest.json": files["manifest.json"] + " " }, dir),
     /frozen/,
   );
-  const all = buildEditions(files, dir);
+  const { editions: all, modified } = buildEditions(files, dir);
+  assert(!modified.has("SG-0047"));
   assert.equal(
     all.find((e) => e.version === "2026-12-14.11").changes.removed,
     1,

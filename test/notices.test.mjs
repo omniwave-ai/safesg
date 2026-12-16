@@ -6,6 +6,7 @@ import { validateNotices } from "../scripts/notices.mjs";
 import { guidance, noticesPage, noticeData, reviews } from "../src/notices.js";
 import { orderRows, activity, highlights, brand } from "../src/reading.js";
 import { select, timingCSV } from "../src/model.js";
+import { singaporeDay } from "../src/advisories.js";
 import { claims } from "../src/claims.js";
 import icons from "../src/brands.json" with { type: "json" };
 const row = (id) => records.find((r) => r.id === "SG-" + id);
@@ -26,14 +27,14 @@ test("Home ordering keeps the disclosure axis intact and respects people counts"
   assert.equal(activity(row("0004"), "news"), "2026-12-15");
   assert.equal(row("0004").disclosed, "2026-12-10");
   const pairs = orderRows([row("0001"), row("0004")], "news", "updated");
-  assert.equal(pairs[0].id, "SG-0004");
+  assert.equal(pairs[0].id, "SG-0001");
   assert.equal(orderRows(pairs, "news", "largest")[0].id, "SG-0004");
   assert.equal(orderRows(pairs, "news", "oldest")[0].id, "SG-0004");
   assert.equal(orderRows(pairs, "news", "newest")[0].id, "SG-0001");
   assert.deepEqual(
-    highlights(records, "2026-12-14")
-      .slice(0, 2)
-      .map((x) => x.record.id),
+    highlights([row("0003"), row("0004")], "2026-12-15").map(
+      (x) => x.record.id,
+    ),
     ["SG-0003", "SG-0004"],
   );
 });
@@ -137,4 +138,45 @@ test("An absent scan time never implies success", () => {
     );
     assert.match(scanWarning(snapshot), /Scan time unavailable/);
   }
+});
+
+test("Recent activity follows five Singapore dates across midnight and year-end", () => {
+  const rec = (id, disclosed, changes = [], published) => ({
+    id,
+    organisation: "Company",
+    title: "Company disclosure",
+    disclosed,
+    updates: changes.map((date) => ({
+      date,
+      text: "Company issued a correction. More details.",
+    })),
+    regulatory: published ? { published } : null,
+  });
+  const records = [
+    rec("old", "2026-12-27"),
+    rec("first", "2026-12-28"),
+    rec("filing", null, [], "2026-12-29"),
+    rec(
+      "both",
+      "2026-12-28",
+      ["2026-12-31", "2026-12-30", "2027-01-02"],
+      "2026-12-30",
+    ),
+    rec("early", "2027-01-01T08:31:00+08:00"),
+    rec("late", "2027-01-01T11:21:00+08:00"),
+    rec("future", "2027-01-02"),
+  ];
+  const at = Date.parse("2027-01-01T16:00:00Z");
+  const list = highlights(records, singaporeDay(at - 1));
+  assert.deepEqual(
+    list.map((x) => x.record.id),
+    ["late", "early", "both", "filing", "first"],
+  );
+  assert.equal(list[2].text, "Company issued a correction.");
+  assert.equal(list[3].label, "PDPC");
+  assert.deepEqual(
+    highlights(records, singaporeDay(at)).map((x) => x.record.id),
+    ["future", "both", "late", "early", "filing"],
+  );
+  assert.deepEqual(highlights(records, "2027-01-07"), []);
 });

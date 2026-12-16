@@ -18,7 +18,7 @@
     "qualifier": "possibly about",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2024-11-21",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -34,6 +34,20 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited",
       "published": "2025-07-03"
+    },
+    {
+      "publisher": "Singapore Teachers’ Co-operative Society",
+      "url": "https://www.teachersco-op.org.sg/faq-phishing/",
+      "published": "2024-11-21",
+      "role": "Organisation notice",
+      "scope": "The co-operative confirmed unauthorised access to member data and the 11 November report to the PDPC. Its public page record gives the publication date."
+    },
+    {
+      "publisher": "Singapore Teachers’ Co-operative Society",
+      "url": "https://www.teachersco-op.org.sg/wp-json/wp/v2/pages/3787",
+      "published": "2024-11-21",
+      "role": "Listing metadata",
+      "scope": "The publisher identifies the FAQ by its link and records publication on 21 November 2024 and an edit on 26 November."
     }
   ],
   "updates": [],
@@ -47,7 +61,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited",
+    "disclosed": "https://www.teachersco-op.org.sg/faq-phishing/"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -98,12 +113,30 @@
       "field": "geography",
       "reason": "The figure covers the Singapore Teachers’ Co-operative. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "disclosed",
+      "source": "https://www.teachersco-op.org.sg/wp-json/wp/v2/pages/3787",
+      "reason": "The co-operative’s public FAQ confirms the breach. The publisher dates it to 21 November 2024, five days before the recorded edit."
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "geography",
+      "source": "https://www.teachersco-op.org.sg/faq-phishing/",
+      "reason": "The co-operative’s FAQ confirms the member group."
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-teachers-co-operative-society-limited",
     "basis": "The figure covers the Singapore Teachers’ Co-operative. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.teachersco-op.org.sg/faq-phishing/",
+        "note": "The co-operative identifies affected members and gives no breakdown by residence.",
+        "relation": "Context"
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Other figures only"
   }

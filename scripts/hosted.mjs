@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { gzipSync } from "node:zlib";
 import { records, archive, release, health } from "./load.mjs";
-import { select, fourWeeks } from "../src/model.js";
-import { orderRows } from "../src/reading.js";
+import { select, fourWeeks, shift } from "../src/model.js";
+import { orderRows, highlights, recentDays } from "../src/reading.js";
 
 const html = fs.readFileSync("dist/index.html", "utf8");
 const bytes = gzipSync(html).length;
@@ -179,6 +179,26 @@ try {
     await go("archive", "#reports .publication");
     await grow("#reports");
     assert.equal(await p.locator(".publication").count(), archive.length);
+    await p.clock.setFixedTime(new Date(release.through + "T23:59:00+08:00"));
+    await p.goto(origin);
+    await p.waitForSelector("#rows .item");
+    const links = p.locator(".followups a");
+    for (let offset = 0; offset <= recentDays; offset++) {
+      const date = shift(release.through, offset);
+      if (offset) {
+        await p.clock.setFixedTime(new Date(date + "T00:00:01+08:00"));
+        await p.evaluate(() =>
+          document.dispatchEvent(new Event("visibilitychange")),
+        );
+      }
+      assert.deepEqual(
+        await links.evaluateAll((as) => as.map((a) => a.hash.split("?")[0])),
+        highlights(records, date).map((x) => "#" + x.record.id),
+      );
+      assert(await p.isVisible("#chart"));
+      assert.equal(await p.locator("#trend").count(), 0);
+    }
+    assert.equal(await p.locator(".followups").count(), 0);
     await p.close();
     console.log("Hosted", width, "passed. Compressed HTML", bytes);
   }

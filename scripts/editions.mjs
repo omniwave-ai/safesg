@@ -99,6 +99,7 @@ export function buildEditions(
 ) {
   const currentEdition = inspectEdition(current);
   const list = [];
+  const modified = new Map();
   let previous;
   for (const name of fs
     .readdirSync(directory)
@@ -126,6 +127,12 @@ export function buildEditions(
           removed: [...previous.keys()].filter((id) => !rows.has(id)).length,
         }
       : null;
+    // Keep the last observed record change across releases. The first
+    // snapshot alone cannot tell us when a page was changed.
+    if (previous) {
+      for (const [id, content] of rows)
+        if (previous.get(id) !== content) modified.set(id, summary.compiled);
+    }
     previous = rows;
     const target = path.join(output, summary.path);
     fs.mkdirSync(target, { recursive: true });
@@ -138,5 +145,14 @@ export function buildEditions(
     path.join(output, "releases/index.json"),
     JSON.stringify(list, null, 2) + "\n",
   );
-  return list;
+  // A local preview may not yet have been frozen. Do not backdate its edits.
+  const live = new Map(
+    JSON.parse(current["incidents.json"]).records.map((r) => [
+      r.id,
+      JSON.stringify(r),
+    ]),
+  );
+  for (const id of modified.keys())
+    if (!live.has(id) || live.get(id) !== previous.get(id)) modified.delete(id);
+  return { editions: list, modified };
 }

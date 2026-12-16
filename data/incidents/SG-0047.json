@@ -1,0 +1,111 @@
+{
+  "id": "SG-0047",
+  "uuid": "8d8468a0-9a78-401e-ae59-b836ee4003cc",
+  "organisation": "Secura Group",
+  "related": [
+    "Reliance Advisory Services"
+  ],
+  "sector": "Security services",
+  "title": "Secura Group supplier breach affects 1,506 shareholders",
+  "summary": "Secura said documents were taken from Reliance Advisory Services, which checked votes at its general meetings. The affected files included Secura’s 27 April 2023 shareholder register. Names, identification numbers, addresses, contact details and shareholdings may have been exposed. Secura said its own systems were unaffected.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Addresses",
+    "Contact details",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 1506,
+    "unit": "shareholders",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "disclosed": "2026-12-04T17:51:43+08:00",
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "regulatory": null,
+  "updates": [],
+  "sources": [
+    {
+      "publisher": "Secura Group",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/42a49cc0f9be7b7712acd718a83cbd73df6f1cafc522813a0d9974c0e382117d",
+      "published": "2026-12-04",
+      "role": "Issuer filing",
+      "scope": "SGX records the time Secura released its announcement to the public."
+    },
+    {
+      "publisher": "Secura Group",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf",
+      "published": "2026-12-04",
+      "role": "Issuer filing",
+      "scope": "The attached statement names the service provider and describes the register, the fields at risk and plans to notify shareholders."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf"
+  },
+  "citations": {
+    "impact": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf",
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/42a49cc0f9be7b7712acd718a83cbd73df6f1cafc522813a0d9974c0e382117d"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "suppliers": [
+        {
+          "provider": "Reliance Advisory Services",
+          "service": "Vote counting checks at general meetings",
+          "source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf"
+        }
+      ],
+      "scope_note": {
+        "label": "The count covers shareholders on the April 2023 register. The filing lists fields that may have been exposed.",
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf",
+    "information_source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
+  },
+  "geography": {
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf",
+    "basis": "The register covers Secura shareholders. The filing gives no breakdown by residence.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/42a49cc0f9be7b7712acd718a83cbd73df6f1cafc522813a0d9974c0e382117d",
+        "relation": "Context",
+        "note": "The exchange announcement links to the same issuer statement."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

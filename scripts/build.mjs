@@ -42,6 +42,7 @@ import {
   buckets,
   shift,
 } from "../src/model.js";
+import { singaporeDay } from "../src/advisories.js";
 import { highlights } from "../src/reading.js";
 import { heading, story } from "../src/heading.js";
 import { detail } from "../src/detail.js";
@@ -186,7 +187,10 @@ const manifest = json({
   records: records.length,
   sha256: checksums,
 });
-const editions = buildEditions({ ...outputs, "manifest.json": manifest });
+const { editions, modified } = buildEditions({
+  ...outputs,
+  "manifest.json": manifest,
+});
 buildApi({ ...data, requests });
 for (const [name, bytes] of Object.entries(outputs)) write(name, bytes);
 write("manifest.json", manifest);
@@ -200,7 +204,7 @@ const fallback = select(records, release.through, { mode: "listed" })
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r)}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG · Research edition</a>${detail(r).replaceAll('href="#guide"', 'href="../guide"').replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG · Research edition</a>${detail(r).replaceAll('href="#guide"', 'href="../guide"').replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
   write(
@@ -261,14 +265,8 @@ const recent = select(records, release.through, {
   mode: "listed",
   period: fourWeeks,
 });
-const news = highlights(records, release.through);
-const first = heading(
-  records,
-  format(release.through),
-  news.filter((u) => u.date === news[0].date),
-  false,
-  marks,
-)
+const news = highlights(records, singaporeDay());
+const first = heading(records, format(release.through), news, false, marks)
   .replace(/href="#(SG-\d+)"/g, 'href="incidents/$1.html"')
   .replace(
     /href="#(notices|sources|archive)"/g,
@@ -358,7 +356,7 @@ const web = {
   base: editions.find((e) => e.version === release.version)?.path || "",
 };
 const hostedJS = await script(marks);
-searchFiles(write, records, release);
+searchFiles(write, records, release, modified);
 for (const page of [
   "index",
   "guide",

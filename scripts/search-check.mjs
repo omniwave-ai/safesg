@@ -39,7 +39,15 @@ for (const url of urls) {
   assert(data.description && data.name, name);
   assert(!names.has(data.name), name);
   names.add(data.name);
-  if (name.startsWith("incidents/")) assert(data.citation.length > 0, name);
+  if (name.startsWith("incidents/")) {
+    assert(data.citation.length > 0, name);
+    const stamp = sitemap.split("<loc>" + url + "</loc>")[1].split("</url>")[0];
+    assert.equal(
+      stamp,
+      data.dateModified ? "<lastmod>" + data.dateModified + "</lastmod>" : "",
+      name,
+    );
+  }
 }
 const rss = read("disclosures.xml");
 const links = Array.from(

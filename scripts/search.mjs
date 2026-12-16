@@ -17,7 +17,7 @@ const indexPages = [
 ];
 const address = (key) => origin + (key === "register" ? "" : key);
 export const canonicalIncident = (r) => origin + "incidents/" + r.id;
-export function metadata(key, r) {
+export function metadata(key, r, modified) {
   const url = r ? canonicalIncident(r) : address(key);
   const [title, description] = r
     ? [
@@ -37,6 +37,7 @@ export function metadata(key, r) {
     isPartOf: { "@type": "WebSite", name: "SafeSG", url: origin },
   };
   if (r) {
+    if (modified) page.dateModified = modified;
     page.citation = r.sources.map((s) => s.url);
     page.about = { "@type": "Thing", name: r.title };
   }
@@ -47,7 +48,7 @@ export function metadata(key, r) {
 <script type="application/ld+json">${JSON.stringify(page).replaceAll("<", "\\u003c")}</script>`;
 }
 
-export function searchFiles(write, records, release) {
+export function searchFiles(write, records, release, modified) {
   const links = indexPages.map((key) => [
     address(key),
     key === "guide"
@@ -64,8 +65,9 @@ export function searchFiles(write, records, release) {
         ? release.compiled
         : null,
   ]);
-  // Disclosure dates can predate the register by years. Omit unknown page modification times.
-  for (const r of records) links.push([canonicalIncident(r), null]);
+  // Incident dates can predate the register by years. Use verified changes only.
+  for (const r of records)
+    links.push([canonicalIncident(r), modified.get(r.id)]);
   write(
     "sitemap.xml",
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

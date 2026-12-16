@@ -2,7 +2,20 @@
   "id": "SG-5200",
   "uuid": "c46aaf2c-15ee-5c9e-8ee1-a9cf0e973b09",
   "organisation": "Ezynetic",
-  "related": [],
+  "related": [
+    "Ban King Credit (S)",
+    "Credit 21",
+    "Lending Bee",
+    "Katong Credit",
+    "Credit Thirty3",
+    "GS Credit",
+    "1AP Capital",
+    "Creditmaster",
+    "BST Credit",
+    "U Credit",
+    "Horison Credit",
+    "Credit Matters"
+  ],
   "sector": "Technology",
   "title": "Credit report information taken in a ransomware incident",
   "summary": "An intruder took information from credit reports and advertised it for sale. The PDPC counted 190,589 individuals.",
@@ -51,9 +64,22 @@
       "url": "https://www.channelnewsasia.com/singapore/data-breach-licensed-moneylenders-minlaw-third-party-vendor-hack-4503606",
       "published": "2024-07-25",
       "publisher": "CNA"
+    },
+    {
+      "url": "https://www.mlaw.gov.sg/newsroom/news/conclusion-of-investigation-on-data-breach-incident-involving-12-licensed-moneylenders/",
+      "publisher": "Ministry of Law",
+      "published": "2025-07-03",
+      "role": "Authority statement",
+      "scope": "The Ministry of Law said all 12 licensed lenders had paid composition sums of S$2,000 to S$5,000 each after its investigation."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2025-07-03",
+      "text": "The Ministry of Law said all 12 licensed lenders had paid composition sums of S$2,000 to S$5,000 each after its investigation.",
+      "source": "https://www.mlaw.gov.sg/newsroom/news/conclusion-of-investigation-on-data-breach-incident-involving-12-licensed-moneylenders/"
+    }
+  ],
   "assessment": {
     "actor": "External",
     "action": "Malware",
@@ -127,6 +153,18 @@
       "field": "figures",
       "source": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/",
       "reason": "Kept affected groups, different measures and earlier estimates separate. 128,000 clients."
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "updates",
+      "reason": "The Ministry of Law said all 12 licensed lenders had paid composition sums of S$2,000 to S$5,000 each after its investigation.",
+      "source": "https://www.mlaw.gov.sg/newsroom/news/conclusion-of-investigation-on-data-breach-incident-involving-12-licensed-moneylenders/"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "related",
+      "reason": "The ministry’s initial statement names the 12 lenders that used the affected vendor.",
+      "source": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/"
     }
   ],
   "geography": {

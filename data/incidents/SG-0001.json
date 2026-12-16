@@ -6,22 +6,22 @@
     "Open Government Products"
   ],
   "sector": "Public services",
-  "title": "Parking.sg reports access to more than 47,800 parking sessions",
-  "summary": "Open Government Products said the records included vehicle plates, locations, times and amounts paid. It excluded names, contact details and ID numbers. Users could check the notice in the app.",
+  "title": "Parking.sg reports access to 47,820 parking sessions",
+  "summary": "Open Government Products said the sessions involved 38,679 vehicle numbers. The records showed where and when vehicles were parked and how much was paid. Payment credentials, names and contact details were unaffected. Drivers could check their status in the app.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Vehicle data"
   ],
   "impact": {
-    "value": 47800,
+    "value": 47820,
     "unit": "sessions",
-    "qualifier": "over",
+    "qualifier": "exact",
     "scope": "Singapore service"
   },
-  "disclosed": "2026-12-14",
+  "disclosed": "2026-12-14T20:30:00+08:00",
   "occurred": "2026-12-12",
-  "discovered": null,
+  "discovered": "2026-12-12",
   "notified": null,
   "regulatory": null,
   "sources": [
@@ -47,9 +47,27 @@
       "date_basis": "Page updated",
       "role": "Organisation notice",
       "scope": "The homepage notice confirms unauthorised access on 12 December and excludes personal identifiers and payment details. The page shows its last update date. It gives no session count."
+    },
+    {
+      "publisher": "Open Government Products",
+      "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+      "published": "2026-12-15",
+      "role": "Organisation notice",
+      "scope": "The operator gives the exact counts, the day of detection and the time of the 14 December public statement and in-app notice."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121",
+      "published": "2026-12-15"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-12-15",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+      "text": "Parking.sg confirmed that 47,820 sessions involved 38,679 vehicle numbers. A vehicle can appear in more than one session."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -57,12 +75,13 @@
     "attributes": [
       "Confidentiality"
     ],
-    "source": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe"
+    "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
   },
   "citations": {
     "occurred": "https://www.parking.sg/",
-    "disclosed": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
-    "impact": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe"
+    "disclosed": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+    "impact": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+    "discovered": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
   },
   "revisions": [
     {
@@ -88,6 +107,66 @@
       "field": "geography",
       "reason": "The figure covers Parking.sg sessions, including repeat sessions by the same driver. It does not establish where each person lives.",
       "source": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "title",
+      "reason": "The operator has published an exact session count.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "summary",
+      "reason": "The operator distinguishes vehicle numbers from parking sessions and lists the fields involved.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "impact",
+      "reason": "The operator counted 47,820 sessions, refining the earlier estimate.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "discovered",
+      "reason": "The incident report confirms that the team detected the incident on 12 December.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "disclosed",
+      "reason": "The public statement and in-app check went live at 8.30 pm Singapore time on 14 December.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "figures",
+      "reason": "The operator also counted 38,679 vehicle numbers. Drivers were not counted individually.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "geography",
+      "reason": "The breakdown covers use of the parking service and gives no residential breakdown.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "assessment",
+      "reason": "The operator confirms which records were accessed.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "profile",
+      "reason": "The operator confirms exposure of vehicle and parking data.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-16.3",
+      "field": "updates",
+      "reason": "The 15 December report separates the session count from vehicle numbers.",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
     }
   ],
   "profile": {
@@ -99,30 +178,45 @@
       "basis": "No distinct people count",
       "people": null,
       "qualifier": null,
-      "source": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe"
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
     },
     "groups": [
       "Travel & location"
     ],
     "exposure": "Access or sharing",
-    "confidence": "Attributed report",
-    "source": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
-    "information_source": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
+    "confidence": "Direct source",
+    "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+    "information_source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
     "severity": "Moderate",
     "reason": "The reported fields include vehicle data. They may identify someone or reveal personal activity.",
     "possible": "Inference of movements or routines"
   },
   "geography": {
-    "source": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
-    "basis": "The figure covers Parking.sg sessions, including repeat sessions by the same driver. It does not establish where each person lives.",
+    "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+    "basis": "The totals cover Singapore parking sessions and vehicle numbers. Drivers can share vehicles and make multiple trips.",
     "comparisons": [
       {
-        "source": "https://www.channelnewsasia.com/singapore/cna-now-dec-14-live-blog-parking-sg-data-breach-6710916",
-        "note": "CNA also reports the parking session figure. Repeat sessions need not involve distinct drivers.",
+        "source": "https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121",
+        "note": "CNA reports the same two totals from the operator. Neither figure counts distinct drivers.",
         "relation": "Same figure"
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
+        "note": "The initial report gave a rounded figure of over 47,800 sessions.",
+        "relation": "Context"
       }
     ],
     "scope": "Singapore service",
     "population_scope": "Other figures only"
-  }
+  },
+  "figures": [
+    {
+      "value": 38679,
+      "unit": "vehicle numbers",
+      "label": "Distinct vehicle numbers across the sessions",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    }
+  ]
 }

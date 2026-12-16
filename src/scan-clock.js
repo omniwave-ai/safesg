@@ -1,3 +1,6 @@
+import { recentDays } from "./reading.js";
+import { shift } from "./model.js";
+import { singaporeDay } from "./advisories.js";
 import { scanStatus, scannerFooter } from "./scanner.js";
 
 // Start with the edition snapshot. Offline copies never contact the service.
@@ -131,7 +134,15 @@ if (!hosted) {
 
 // Also retire cards when an already-open tab crosses the review deadline.
 function retireAdvice() {
-  const day = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  const day = singaporeDay();
+  if (hosted) {
+    const first = shift(day, 1 - recentDays);
+    for (const block of document.querySelectorAll(".followups")) {
+      for (const link of block.querySelectorAll("a[data-day]"))
+        if (link.dataset.day < first) link.remove();
+      if (!block.childElementCount) block.remove();
+    }
+  }
   for (const card of document.querySelectorAll(".safety-note[data-until]")) {
     if (card.dataset.until < day) card.remove();
   }

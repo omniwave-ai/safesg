@@ -6,7 +6,7 @@ A public-interest register of data breaches affecting Singapore. The project mak
 
 [Latest public disclosures (RSS)](https://breaches.01-digital.com/disclosures.xml) · [Notices and advice](https://breaches.01-digital.com/notices) · [Breach guide](https://breaches.01-digital.com/guide) · [Sitemap](https://breaches.01-digital.com/sitemap.xml)
 
-The 16 December edition adds [Swee Lee](data/incidents/SG-0045.json) and [Chan Brothers](data/incidents/SG-0046.json). CNA reported that data was extracted from a booking service used by both travel brands. The estimate of 80,000 covers both brands together. The number of Singapore residents remains unknown. [COURTS](data/incidents/SG-0032.json) published its own statement on the PDPC publication date, 26 October 2026. It confirmed disruption and reported no evidence of data extraction. Earlier sources moved [SAFRA](data/incidents/SG-5248.json) and [Alexandra Central Mall](data/incidents/SG-3154.json) to their public disclosure dates. Both retain their PDPC dates.
+The 16 December edition includes a [Secura Group supplier filing](data/incidents/SG-0047.json), separate [Parking.sg session and vehicle counts](data/incidents/SG-0001.json) and a November 2024 public notice for the [Singapore Teachers’ Co-operative](data/incidents/SG-3389.json). It also adds [Swee Lee](data/incidents/SG-0045.json) and [Chan Brothers](data/incidents/SG-0046.json). CNA reported that data was extracted from a booking service used by both travel brands. The estimate of 80,000 covers both brands together. The number of Singapore residents remains unknown. [COURTS](data/incidents/SG-0032.json) published its own statement on the PDPC publication date, 26 October 2026. It confirmed disruption and reported no evidence of data extraction. Earlier sources moved [SAFRA](data/incidents/SG-5248.json) and [Alexandra Central Mall](data/incidents/SG-3154.json) to their public disclosure dates. Both retain their PDPC dates.
 
 ## Run locally
 
@@ -29,6 +29,8 @@ Run `npm run check:hosted` after building to exercise a simulated web origin, th
 After deployment, `npm run check:live` checks the public register, static evidence, API, scanner freshness and export checksums. Set `SAFESG_PREVIEW` to a trusted preview base URL ending in a slash for a local test. Operators can run `npm run check:live -- --monitor` to keep the latest result in ignored `.local/site-check.json` and distinguish repeated failures across scans. The command returns a nonzero exit on a failed check and never sends notifications.
 
 ## Find an incident or check a message
+
+Recent updates shows each incident once, using its newest public disclosure, follow-up or PDPC publication from today and the previous four days in Singapore. The online window rolls forward even between releases. Offline copies use the edition date. The chart stays open and its range is independent of these updates.
 
 Search the [timeline](https://breaches.01-digital.com/index.html) by company, product or related name. **All incidents** shows each incident once, using its public disclosure date when known and its principal PDPC publication date otherwise. The chart shows how many records use each date. A search can lead to earlier dates or matches under another date. The default order is newest first. Latest activity compares the listing date with any later dated update, while the chart keeps its original date axis. Most people compares reported headcounts across locations and leaves incidents with only sessions, accounts or other units unranked.
 
@@ -72,7 +74,7 @@ Open [Impact](https://breaches.01-digital.com/impact.html) after building. The c
 
 SafeSG 1.0 uses a [local set of rules](src/impact.js), [published method](https://breaches.01-digital.com/#method) and [worked examples](test/impact.test.mjs). We distinguish information types, the principal exposure or disruption, confidence, potential privacy harm and separately evidenced consequences. An operational impact can be serious even if the privacy rating is unassessed. Provider links capture only relationships that have been coded. Multiple services can share an incident.
 
-Of 404 records in edition 2026-12-16.2, 240 have a defensible population band, 268 have a provisional privacy rating and 192 have both. Some population estimates describe a specified subgroup. The remaining units and bounds are preserved for inspection. The rules draw on [VERIS attributes](https://verisframework.org/attributes.html) and [ENISA’s severity methodology](https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf). All 402 profiles await independent review. SafeSG assigns no regulatory status and makes no finding of actual harm from a rating.
+Of 405 records in edition 2026-12-16.3, 240 have a defensible population band, 269 have a provisional privacy rating and 192 have both. Some population estimates describe a specified subgroup. The remaining units and bounds are preserved for inspection. The rules draw on [VERIS attributes](https://verisframework.org/attributes.html) and [ENISA’s severity methodology](https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf). All 405 profiles await independent review. SafeSG assigns no regulatory status and makes no finding of actual harm from a rating.
 
 ### Which people does the figure cover?
 
@@ -85,10 +87,10 @@ The [geography chart](https://breaches.01-digital.com/impact.html#impact?section
 | Regional | 3 | 4 |
 | Global | 1 | 2 |
 | Multiple markets with unclear extent | 2 | 3 |
-| Location unspecified | 131 | 210 |
-| Only other measures or bounds | 111 | — |
+| Location unspecified | 131 | 211 |
+| Only other measures or bounds | 112 | — |
 | No usable figure found | 53 | 53 |
-| All incidents | 404 | 404 |
+| All incidents | 405 | 405 |
 
 The summary groups regional, global and other cross-border counts under **Across markets**. Use **Show full breakdown** to see them separately. Select a bar and choose **Most people affected** to rank the named groups by headcount. The list rounds larger numbers to three significant figures. Open a record for its source amount and any local subsets. [Largest counts with location unspecified](https://breaches.01-digital.com/impact.html#impact?pick=gUnlocated&sort=largest)
 
@@ -102,7 +104,7 @@ A wider figure can include a Singapore subset. For [Love, Bonito in 2019](data/i
 
 Editions 2026-12-14.14 and 2026-12-14.15 add earlier public dates to 25 existing incidents, including the [Sentinel Chain registration incident](data/incidents/SG-3104.json). The PDPC publication date remains available for each. For example, [CASE’s June release](data/incidents/SG-6147.json) appeared on 23 June 2023 and dates its public warning to 22 June. For [ASA Holidays](data/incidents/SG-0040.json), the first public report described an allegation. The PDPC established the extent of the breach later. A further 283 incidents still use the PDPC publication date in the combined timeline.
 
-The 121 public disclosures and 348 incidents with a PDPC publication overlap on 65 records. This gives 404 distinct incidents supported by 620 distinct public URLs. The regulatory timeline groups events by 342 principal publication URLs. Six of those publications each cover two separate events. Three more PDPC URLs are citations on existing incidents. The index therefore links 345 of 388 selected publications. The other 43 include decisions about unrelated obligations and unresolved cases. Only count a combined penalty once. These figures cannot establish a national penalty total.
+The 123 public disclosures and 348 incidents with a PDPC publication overlap on 66 records. This gives 405 distinct incidents supported by 628 distinct public URLs. The regulatory timeline groups events by 342 principal publication URLs. Six of those publications each cover two separate events. Three more PDPC URLs are citations on existing incidents. The index therefore links 345 of 388 selected publications. The other 43 include decisions about unrelated obligations and unresolved cases. Only count a combined penalty once. These figures cannot establish a national penalty total.
 
 The [contribution page](https://breaches.01-digital.com/#contribute) lists 16 investigations still missing an original public notice. These are a separate group from the unlinked PDPC publications. All 404 records include a first-pass, source-linked assessment. Unknown means the evidence available for that assessment was insufficient. These local classifications still require independent review.
 
