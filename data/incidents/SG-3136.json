@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "Personal information sold to a financial consultant",
-  "summary": "The company sold data without notifying the people involved or getting their permission. The combined penalty includes S$48,000 for the company and S$10,000 for the consultant.",
+  "summary": "Amicus sold two lists of personal data to a financial consultant and a third to another buyer. It lacked consent. The penalty comprised S$48,000 for Amicus and S$10,000 for the consultant.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -49,7 +49,7 @@
     "facts": {},
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "Separate groups only",
       "people": null,
       "qualifier": null,
       "source": null
@@ -89,13 +89,63 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "summary",
+      "reason": "Paragraphs 7 to 9 and 43 to 44 distinguish the buyers and list sizes. These are records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "profile",
+      "reason": "Updated the population assessment using the documented units and limits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "geography",
+      "reason": "Clarified which groups the figures cover and what is known about their location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "figures",
+      "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "A person could appear in several lists. The decision gives no count of distinct people or breakdown by country.",
     "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
-  }
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  },
+  "figures": [
+    {
+      "value": 11384,
+      "unit": "records",
+      "label": "First list sold to the consultant",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    },
+    {
+      "value": 10074,
+      "unit": "records",
+      "label": "Second list sold to the consultant",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    },
+    {
+      "value": 1200,
+      "unit": "records",
+      "label": "List sold to a different buyer",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    }
+  ]
 }

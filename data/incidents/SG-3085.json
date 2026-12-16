@@ -22,7 +22,7 @@
   },
   "disclosed": null,
   "occurred": "2017-02-01",
-  "discovered": null,
+  "discovered": "2017-06-08",
   "notified": null,
   "regulatory": {
     "published": "2018-04-18",
@@ -55,7 +55,8 @@
   },
   "citations": {
     "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-apr",
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-apr"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-apr",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-apr"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -139,6 +140,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 3 dates Aviva’s PDPC notification to 15 June, after the Monetary Authority of Singapore alerted Aviva on 8 June.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-apr"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "discovered",
+      "reason": "Paragraph 3 says the Monetary Authority of Singapore informed Aviva. Aviva reported to the PDPC a week later.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-apr"
     }
   ],

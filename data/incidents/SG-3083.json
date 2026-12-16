@@ -16,7 +16,7 @@
   "impact": null,
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2017-05-29",
   "notified": null,
   "regulatory": {
     "published": "2018-05-02",
@@ -30,6 +30,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig",
       "published": "2018-05-02"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/privacy-watchdog-fines-three-insurers-highlights-serious-lapses-in-new-advisory",
+      "published": "2018-05-03"
     }
   ],
   "updates": [],
@@ -42,7 +47,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
   },
-  "citations": {},
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -95,6 +102,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 records AIG’s report about the fax number on renewal notices. This is separate from the reply envelope incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "discovered",
+      "reason": "Paragraph 9 dates AIG’s awareness to the notice from Tokyu Hands.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
     }
   ],

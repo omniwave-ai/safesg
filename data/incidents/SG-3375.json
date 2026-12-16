@@ -23,8 +23,8 @@
     "qualifier": "about",
     "scope": "Unknown"
   },
-  "disclosed": "2021-10-27",
-  "occurred": null,
+  "disclosed": "2021-10-21",
+  "occurred": "2021-10-04",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -44,6 +44,16 @@
       "url": "https://www.straitstimes.com/singapore/courts-crime/employment-agency-that-suffered-data-breach-said-most-stolen-data-was-from",
       "published": "2021-10-27",
       "publisher": "The Straits Times"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/spore-employment-agency-hacked-ic-scans-and-salaries-of-40000-job-seekers",
+      "published": "2021-10-21"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/realtime/singapore/story20211021-1205639",
+      "published": "2021-10-21"
     }
   ],
   "updates": [],
@@ -58,7 +68,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-protemps-employment-services-pte-ltd",
-    "disclosed": "https://www.straitstimes.com/singapore/courts-crime/employment-agency-that-suffered-data-breach-said-most-stolen-data-was-from"
+    "disclosed": "https://www.straitstimes.com/singapore/courts-crime/spore-employment-agency-hacked-ic-scans-and-salaries-of-40000-job-seekers",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-protemps-employment-services-pte-ltd"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -115,6 +126,18 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Protemps lodged its breach notification on 18 October.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-protemps-employment-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "disclosed",
+      "reason": "The Straits Times and Lianhe Zaobao both reported the incident on 21 October. The 27 October article was a follow-up. The later regulatory count is retained.",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/spore-employment-agency-hacked-ic-scans-and-salaries-of-40000-job-seekers"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "occurred",
+      "reason": "The undertaking’s background dates the ransomware incident on the website to 4 October.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-protemps-employment-services-pte-ltd"
     }
   ],

@@ -6,6 +6,10 @@ A public-interest register of data breaches affecting Singapore. The project mak
 
 [Latest public disclosures (RSS)](https://breaches.01-digital.com/disclosures.xml) · [Updates and corrections (RSS)](https://breaches.01-digital.com/updates.xml) · [Notices and advice](https://breaches.01-digital.com/notices) · [Breach guide](https://breaches.01-digital.com/guide) · [Sitemap](https://breaches.01-digital.com/sitemap.xml)
 
+Edition 2026-12-16.8 retains the 16 December coverage cutoff. It adds or corrects 25 dates and clarifies eight population figures. The [GlobalSign.in decision](data/incidents/SG-5163.json) gives conflicting totals for email addresses. The [Funding Societies record](data/incidents/SG-3096.json) distinguishes confirmed access from the larger population at risk. [Compare editions](https://breaches.01-digital.com/releases) to check a change.
+
+Edition 2026-12-16.7 corrected the GrabCar customer count and 101 dates. The [July–September 2026 brief](https://breaches.01-digital.com/reports/2026-q3) remains pinned to this edition. The latest register dates the Bee Cheng Hiang incident to April, before the quarter in which its undertaking was published.
+
 Edition 2026-12-16.6 adds 30 dates from PDPC documents and contemporary reporting across 22 records. These establish four incident starts, seven detections, four notifications to affected people and 15 notifications to the PDPC. No listing dates changed. [Alliance Medinet](data/incidents/SG-0022.json) includes the 11 December filing as a follow-up to the October incident.
 
 Edition 2026-12-16.5 adds the Ministry of Health’s [clarification about the Academy of Medicine Singapore incident](data/incidents/SG-5166.json) and the PDPC’s dates for detection and regulatory notification.

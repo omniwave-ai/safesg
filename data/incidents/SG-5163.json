@@ -7,16 +7,16 @@
   ],
   "sector": "Technology",
   "title": "Unauthorised use of a mass mailing platform",
-  "summary": "An intruder accessed the platform and sent spam to 149,172 email addresses. This counts recipients of the messages.",
+  "summary": "The PDPC reports spam sent to 359,364 email addresses across the platform. The client counts in the same decision add up to 350,364. The difference of 9,000 remains unexplained.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Email addresses"
   ],
   "impact": {
-    "value": 149172,
+    "value": 359364,
+    "unit": "email addresses",
     "qualifier": "exact",
-    "unit": "spam recipients",
     "scope": "Unknown"
   },
   "disclosed": null,
@@ -35,6 +35,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd",
       "published": "2020-01-09"
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/creative-tech-msigs-service-provider-peoplesearch-4-other-entities-penalised",
+      "published": "2020-01-10"
     }
   ],
   "updates": [],
@@ -58,7 +63,7 @@
     "facts": {
       "consequences": [
         {
-          "label": "The incident resulted in messages to 149,172 email addresses. The recipient count cannot establish how many people had data exposed.",
+          "label": "The mailing reached addresses supplied by four clients. The PDPC could not establish how many addresses contained personal data.",
           "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
         }
       ]
@@ -111,13 +116,67 @@
       "field": "notified",
       "reason": "Paragraph 10(d) dates the apology email to affected MSIG customers. The earlier website alert was public.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "summary",
+      "reason": "Paragraphs 7 and 31 report the platform figure. The two client groups in paragraph 7 fall short of that figure by 9,000 addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "impact",
+      "reason": "Paragraphs 7 and 31 report the platform figure. The two client groups in paragraph 7 fall short of that figure by 9,000 addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "profile",
+      "reason": "Updated the population assessment using the documented units and limits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "geography",
+      "reason": "Clarified which groups the figures cover and what is known about their location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "figures",
+      "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd",
-    "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "basis": "These are email addresses. The number of distinct people and their locations are unknown.",
+    "comparisons": [
+      {
+        "source": "https://www.businesstimes.com.sg/companies-markets/creative-tech-msigs-service-provider-peoplesearch-4-other-entities-penalised",
+        "relation": "Different measure",
+        "note": "The Business Times gives 149,172 for MSIG alone. This does not resolve the difference in the platform figures."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
-  }
+  },
+  "figures": [
+    {
+      "value": 149172,
+      "unit": "email addresses",
+      "label": "MSIG customers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    },
+    {
+      "value": 201192,
+      "unit": "email addresses",
+      "label": "Customers of three other clients",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    }
+  ]
 }

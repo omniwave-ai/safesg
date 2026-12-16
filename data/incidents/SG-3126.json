@@ -7,7 +7,7 @@
   ],
   "sector": "Professional services",
   "title": "Printing process exposed information held for Aviva",
-  "summary": "This decision covered work for insurer Aviva. Inadequate checks led to disclosure of information about more than 8,000 people.",
+  "summary": "Incorrect statements went to 7,794 Aviva policyholders. The disclosure affected 8,022 people including dependants.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -15,15 +15,15 @@
     "Financial data"
   ],
   "impact": {
-    "value": 8000,
-    "qualifier": "over",
+    "value": 8022,
     "unit": "people",
+    "qualifier": "exact",
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2016-03-08",
   "discovered": null,
-  "notified": null,
+  "notified": "2016-03-11",
   "regulatory": {
     "published": "2016-09-21",
     "outcome": "Financial penalty",
@@ -36,6 +36,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep",
       "published": "2016-09-21"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/fined-for-leaking-8000-peoples-personal-data",
+      "published": "2016-10-26"
     }
   ],
   "updates": [],
@@ -49,17 +54,19 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {},
     "scale": {
-      "band": "Unknown",
-      "basis": "Lower bound only",
-      "people": null,
-      "qualifier": null,
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 8022,
+      "qualifier": "exact",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
     },
     "groups": [
@@ -110,13 +117,72 @@
       "field": "regulatory",
       "reason": "Paragraph 1 records Aviva’s report to the PDPC about the printing incident.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "summary",
+      "reason": "Paragraphs 2 and 38(a) give the exact count including dependants. Statement recipients are a separate group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "impact",
+      "reason": "Paragraphs 2 and 38(a) give the exact count including dependants. Statement recipients are a separate group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "occurred",
+      "reason": "Paragraph 8 dates the mailing of incorrect statements to 7,794 policyholders.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "notified",
+      "reason": "Paragraph 11 dates the mailing of corrected statements with Aviva’s apology. The date of receipt is unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "profile",
+      "reason": "Updated the population assessment using the documented units and limits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "geography",
+      "reason": "Clarified which groups the figures cover and what is known about their location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "figures",
+      "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep",
-    "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "basis": "The count includes dependants as well as policyholders. The decision gives no country breakdown.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/fined-for-leaking-8000-peoples-personal-data",
+        "relation": "Same figure",
+        "note": "The Straits Times also distinguishes 8,022 affected people from the 7,794 policyholders who received the statements."
+      }
+    ],
     "scope": "Unknown",
-    "population_scope": "Other figures only"
-  }
+    "population_scope": "Unknown",
+    "population_group": "People whose details appeared in the incorrect statements"
+  },
+  "figures": [
+    {
+      "value": 7794,
+      "unit": "policyholders",
+      "label": "Recipients of incorrect statements",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    }
+  ]
 }

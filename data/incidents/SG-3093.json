@@ -23,7 +23,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2014-10-01",
   "notified": null,
   "regulatory": {
     "published": "2016-04-21",
@@ -50,7 +50,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -100,6 +101,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "discovered",
+      "reason": "Paragraph 33(b) dates the organisation’s discovery to 1 October 2014. The regulator had received an earlier complaint.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
     }
   ],

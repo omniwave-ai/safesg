@@ -20,8 +20,8 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
-  "notified": null,
+  "discovered": "2014-10-01",
+  "notified": "2014-10-02",
   "regulatory": {
     "published": "2016-04-21",
     "outcome": "Financial penalty",
@@ -47,7 +47,9 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -99,6 +101,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "discovered",
+      "reason": "Paragraphs 10 and 39(b) date the institution’s discovery to 1 October 2014.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "notified",
+      "reason": "Paragraph 39(b)(iii) confirms the institution emailed its members on 2 October.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
     }
   ],

@@ -23,7 +23,7 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2024-12-18",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -51,7 +51,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -95,6 +96,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers applicants to St Francis Methodist School. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "occurred",
+      "reason": "The undertaking dates initial system access to 18 December 2024.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
     }
   ],

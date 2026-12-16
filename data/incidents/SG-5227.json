@@ -5,14 +5,19 @@
   "related": [],
   "sector": "Education",
   "title": "Ransomware disrupted access to learning platform data",
-  "summary": "The affected infrastructure held copies of a database with 206,240 active and 44,688 inactive users. These are account counts across the platform.",
+  "summary": "Ransomware disrupted access to data for more than 250,000 people. The company found no evidence that anyone took the data. Two devices held copies of the same user database.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Account information",
     "Education"
   ],
-  "impact": null,
+  "impact": {
+    "value": 250000,
+    "unit": "people",
+    "qualifier": "over",
+    "scope": "Unknown"
+  },
   "disclosed": null,
   "occurred": "2017-02-01",
   "discovered": null,
@@ -42,7 +47,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
   },
   "citations": {
-    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -50,10 +56,10 @@
     "facts": {},
     "scale": {
       "band": "Unknown",
-      "basis": "Separate groups only",
+      "basis": "Lower bound only",
       "people": null,
       "qualifier": null,
-      "source": null
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
     },
     "groups": [
       "Account access",
@@ -97,6 +103,30 @@
       "field": "occurred",
       "reason": "Paragraphs 3 and 12 date the ransomware attack on Marshall Cavendish Education’s network. The ministry was informed two days later.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "summary",
+      "reason": "Paragraphs 44 and 45 give a lower bound for people. The user counts in paragraph 4 remain separate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "impact",
+      "reason": "Paragraphs 44 and 45 give a lower bound for people. The user counts in paragraph 4 remain separate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "profile",
+      "reason": "Updated the population assessment using the documented units and limits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "geography",
+      "reason": "Clarified which groups the figures cover and what is known about their location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
     }
   ],
   "figures": [
@@ -119,7 +149,7 @@
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education",
-    "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+    "basis": "The PDPC gives a lower bound for people, without a country breakdown. The active and inactive account counts describe the same database.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Other figures only"

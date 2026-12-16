@@ -7,7 +7,7 @@
   ],
   "sector": "Healthcare",
   "title": "List of partner doctors and members of the public visible online",
-  "summary": "A list containing information on both groups was accessible through a website. The published decision concerns the group’s handling of the list.",
+  "summary": "The exposed list contained personal information about 134 people. The PDPC identified 129 general practitioners and five other people who were not GPs.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -17,11 +17,16 @@
     "Email addresses",
     "Images and video"
   ],
-  "impact": null,
+  "impact": {
+    "value": 134,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
   "disclosed": null,
   "occurred": null,
   "discovered": null,
-  "notified": null,
+  "notified": "2018-02-19",
   "regulatory": {
     "published": "2020-01-09",
     "outcome": "Financial penalty",
@@ -34,6 +39,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group",
       "published": "2020-01-09"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/public-healthcare-cluster-nhg-fined-6000-for-not-securing-personal-data",
+      "published": "2020-01-10"
     }
   ],
   "updates": [],
@@ -46,26 +56,23 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
   },
-  "citations": {},
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "people": {
-        "value": 129,
-        "label": "Partner doctors on the list",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group",
-        "scope": "Singapore service"
-      },
       "scope_note": {
-        "label": "The list included 129 partner doctors and a separate group of members of the public. The chart uses the doctor group only.",
+        "label": "SafeSG calculated 134 from two distinct groups in paragraphs 4 and 5. The dated notification covers the GPs only.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
       }
     },
     "scale": {
       "band": "Moderate",
-      "basis": "Partner doctors on the list",
-      "people": 129,
+      "basis": "Reported population",
+      "people": 134,
       "qualifier": "exact",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
     },
@@ -124,13 +131,74 @@
       "field": "regulatory",
       "reason": "Paragraph 1 records National Healthcare Group’s report. The PDPC received a separate complaint later that month.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "summary",
+      "reason": "Paragraphs 4 and 5 explicitly distinguish 129 GPs from five non-GPs. Their combined count is 134.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "impact",
+      "reason": "Paragraphs 4 and 5 explicitly distinguish 129 GPs from five non-GPs. Their combined count is 134.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "notified",
+      "reason": "Paragraph 6(c) dates the outreach to affected GPs from 19 February through 6 March. This is the first day.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "profile",
+      "reason": "Updated the population assessment using the documented units and limits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "geography",
+      "reason": "Clarified which groups the figures cover and what is known about their location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "figures",
+      "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group",
-    "basis": "The figure covers the National Healthcare Group partner doctor list. It does not establish where each person lives.",
-    "comparisons": [],
+    "basis": "The list relates to a Singapore service. The decision gives no breakdown by residence.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/public-healthcare-cluster-nhg-fined-6000-for-not-securing-personal-data",
+        "relation": "Same figure",
+        "note": "The Straits Times also reports 129 GPs and five other people."
+      }
+    ],
     "scope": "Singapore service",
-    "population_scope": "Singapore service"
-  }
+    "population_scope": "Singapore service",
+    "population_group": "All people on the list"
+  },
+  "figures": [
+    {
+      "value": 129,
+      "unit": "people",
+      "label": "Partner doctors",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "value": 5,
+      "unit": "people",
+      "label": "Other individuals on the list",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    }
+  ]
 }

@@ -2,7 +2,9 @@
   "id": "SG-4339",
   "uuid": "7742ea00-d65c-565e-b80a-5e7264bcb852",
   "organisation": "Inmagine Lab",
-  "related": [],
+  "related": [
+    "Pixlr"
+  ],
   "sector": "Technology",
   "title": "Data taken from a second website in October 2020",
   "summary": "A separate incident occurred around 7 October 2020. The company made a second breach notification in January 2021. The publication covers both events.",
@@ -15,7 +17,7 @@
     "Contact details"
   ],
   "impact": null,
-  "disclosed": null,
+  "disclosed": "2021-01-20",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -31,6 +33,16 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd",
       "published": "2022-08-11"
+    },
+    {
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/",
+      "published": "2021-01-20"
+    },
+    {
+      "publisher": "Regional School District 13",
+      "url": "https://www.rsd13ct.org/documents/Student%20Data%20Privacy%20Breach%20Info/2021-01-22%20-%20Pixlr%20Breach%20Notification%20from%20RSD13%20to%20public.pdf",
+      "published": "2021-01-22"
     }
   ],
   "updates": [],
@@ -43,7 +55,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
   },
-  "citations": {},
+  "citations": {
+    "disclosed": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -80,6 +94,18 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "disclosed",
+      "reason": "BleepingComputer reported the Pixlr incident on 20 January. The school district confirmed the incident on 22 January. It corresponds to the second event in the PDPC undertaking.",
+      "source": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/"
+    },
+    {
+      "field": "related",
+      "edition": "2026-12-16.8",
+      "source": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/",
+      "reason": "The public report identifies Pixlr as the service involved in the second incident."
     }
   ],
   "geography": {

@@ -23,7 +23,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2016-11-02",
   "notified": null,
   "regulatory": {
     "published": "2019-01-03",
@@ -50,7 +50,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -139,6 +140,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 3 dates AIG’s notification to the PDPC about its print vendor. This case concerns reply envelopes.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "discovered",
+      "reason": "Paragraph 6 dates AIG’s discovery. The date of the original error is approximate.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
     }
   ],

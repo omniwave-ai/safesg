@@ -44,7 +44,9 @@ export function profileDetail(r, cite) {
   const s = p.scale;
   const people = s.people
     ? `${s.band} · ${s.qualifier === "exact" ? "" : s.qualifier + " "}${number(s.people)} ${s.people === 1 ? "person" : "people"}`
-    : "Unclassified";
+    : s.basis === "Lower bound only"
+      ? impact(r)
+      : "Unclassified";
   const secondary = g.population_group
     ? `<small>${esc(g.population_group)}</small>`
     : s.basis === "Reported population"

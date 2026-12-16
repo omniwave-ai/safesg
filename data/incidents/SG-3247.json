@@ -23,7 +23,7 @@
   "disclosed": null,
   "occurred": null,
   "discovered": "2019-04-12",
-  "notified": null,
+  "notified": "2019-05-01",
   "regulatory": {
     "published": "2020-02-11",
     "outcome": "Financial penalty",
@@ -36,6 +36,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia",
       "published": "2020-02-11"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-fined-over-data-breaches",
+      "published": "2020-02-13"
     }
   ],
   "updates": [],
@@ -51,7 +56,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia",
-    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -149,6 +155,12 @@
       "edition": "2026-12-16.7",
       "field": "discovered",
       "reason": "Paragraph 3 dates the vendor’s confirmation of an attack. The cruise operator had reported service trouble a day earlier.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "notified",
+      "reason": "Paragraph 7(d) dates contact with the subset of 440 customers whose additional data may have been exposed.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
     }
   ],

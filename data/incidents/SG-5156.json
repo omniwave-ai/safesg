@@ -22,7 +22,7 @@
     "unit": "members",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2019-03-11",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -38,6 +38,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-society-of-tourist-guides",
       "published": "2020-01-09"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/watchdog-probes-society-of-tourist-guides-over-data-access",
+      "published": "2019-03-11"
     }
   ],
   "updates": [],
@@ -51,7 +56,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-society-of-tourist-guides"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-society-of-tourist-guides"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-society-of-tourist-guides",
+    "disclosed": "https://www.straitstimes.com/singapore/watchdog-probes-society-of-tourist-guides-over-data-access"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -115,6 +121,12 @@
       "field": "geography",
       "reason": "The figure covers the Society of Tourist Guides (Singapore). It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-society-of-tourist-guides"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "disclosed",
+      "reason": "The Straits Times reported the investigation into the society’s membership pages on 11 March 2019. Paragraph 7 of the decision establishes the affected group.",
+      "source": "https://www.straitstimes.com/singapore/watchdog-probes-society-of-tourist-guides-over-data-access"
     }
   ],
   "geography": {

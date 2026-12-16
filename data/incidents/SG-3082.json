@@ -17,7 +17,7 @@
   "impact": null,
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2016-04-27",
   "notified": null,
   "regulatory": {
     "published": "2017-11-27",
@@ -43,7 +43,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-retention-obligations-by-social-metric"
   },
-  "citations": {},
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-retention-obligations-by-social-metric"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -110,6 +112,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-retention-obligations-by-social-metric"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "discovered",
+      "reason": "Paragraph 7 says the organisation first learned of the exposure from the complainant on 27 April 2016. The later PDPC contact was in May.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-retention-obligations-by-social-metric"
     }
   ],

@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Automotive",
   "title": "Vehicle repair customer records found through a web search",
-  "summary": "A search for an address revealed a customer database. The information included contact details and vehicle registration numbers.",
+  "summary": "The exposed databases contained details of 2,472 Kaki Bukit customers and 2,223 Gul Circle customers. A separate database contained 3,764 vehicle records.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -58,7 +58,7 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "The decision identifies 2,472 Kaki Bukit customers in the database found via an online search.",
+        "label": "The Kaki Bukit figure is one documented group. The decision gives no combined count of distinct customers.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
       }
     },
@@ -124,13 +124,56 @@
       "field": "geography",
       "reason": "The figure covers workshops at Kaki Bukit and Gul Circle. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "summary",
+      "reason": "Paragraphs 2, 4 and 5 identify two workshop customer groups and a separate vehicle database. Possible overlap prevents a combined count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "profile",
+      "reason": "Updated the population assessment using the documented units and limits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "geography",
+      "reason": "Clarified which groups the figures cover and what is known about their location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "figures",
+      "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services",
-    "basis": "The figure covers workshops at Kaki Bukit and Gul Circle. It does not establish where each person lives.",
+    "basis": "The two workshops served customers in Singapore. The same person could appear in both databases or have multiple vehicles. Their places of residence are unknown.",
     "comparisons": [],
     "scope": "Singapore service",
-    "population_scope": "Singapore service"
-  }
+    "population_scope": "Singapore service",
+    "population_group": "Kaki Bukit workshop customers only"
+  },
+  "figures": [
+    {
+      "value": 2223,
+      "unit": "customers",
+      "label": "Gul Circle workshop",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
+    },
+    {
+      "value": 3764,
+      "unit": "vehicle records",
+      "label": "Master vehicle database",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
+    }
+  ]
 }

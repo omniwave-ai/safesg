@@ -24,7 +24,7 @@
   "disclosed": null,
   "occurred": "2020-03-31",
   "discovered": null,
-  "notified": null,
+  "notified": "2020-04-01",
   "regulatory": {
     "published": "2021-09-21",
     "outcome": "Financial penalty",
@@ -51,7 +51,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia",
-    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -124,6 +125,12 @@
       "edition": "2026-12-16.7",
       "field": "occurred",
       "reason": "The decision records a single run of the programme sending payslips to former employees on 31 March.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "notified",
+      "reason": "Paragraph 7(a) says SAP emailed all 43 former employees about the error. The complaint on that day was separate.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
     }
   ],

@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "Shipping information visible to other website users",
-  "summary": "Customer shipping details could be viewed by people other than the intended recipient through the delivery company’s website.",
+  "summary": "The PDPC found that shipping details for about 108,085 customers were at risk of unauthorised access. It did not establish how many of those pages other people viewed.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -14,7 +14,12 @@
     "Addresses",
     "Orders and bookings"
   ],
-  "impact": null,
+  "impact": {
+    "value": 108085,
+    "unit": "customers at risk",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
   "disclosed": null,
   "occurred": null,
   "discovered": null,
@@ -43,22 +48,24 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
   },
-  "citations": {},
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "Shipment activity across the period does not establish how many customers’ personal details other visitors actually saw.",
+        "label": "The first incident concerned a page sent to the wrong customer. The wider risk concerns other shipping pages.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
       }
     },
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "Possible number or upper bound",
       "people": null,
       "qualifier": null,
-      "source": null
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
     },
     "groups": [
       "Contact & identity",
@@ -96,13 +103,37 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "summary",
+      "reason": "Paragraph 26 links the shipping customer estimate to potential access in the second incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "impact",
+      "reason": "Paragraph 26 links the shipping customer estimate to potential access in the second incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "profile",
+      "reason": "Updated the population assessment using the documented units and limits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "geography",
+      "reason": "Clarified which groups the figures cover and what is known about their location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-comgateway",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The estimate covers customers who made shipments during the period examined for the second incident. The decision gives no country breakdown.",
     "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
   }
 }

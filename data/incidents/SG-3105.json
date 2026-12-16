@@ -22,9 +22,9 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
-  "discovered": null,
-  "notified": null,
+  "occurred": "2017-11-24",
+  "discovered": "2017-11-24",
+  "notified": "2017-11-29",
   "regulatory": {
     "published": "2018-12-13",
     "outcome": "Financial penalty",
@@ -50,7 +50,10 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -110,6 +113,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 2 identifies when the institute notified the PDPC of the disclosure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "occurred",
+      "reason": "Paragraph 6 dates the misdirected email to 24 November 2017.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "discovered",
+      "reason": "An employee noticed the mistaken email within ten minutes, on the day it was sent. See paragraphs 6, 8 and 9.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "notified",
+      "reason": "Paragraph 9(d) says ISCA notified all 1,906 candidates by email or SMS.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
     }
   ],

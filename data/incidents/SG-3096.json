@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Finance",
   "title": "Member information accessible on a financing platform",
-  "summary": "A member reported being able to retrieve other members’ personal details and provided two examples. Those examples do not establish the total affected.",
+  "summary": "One member retrieved personal details of two other members. The PDPC found that more than 4,000 people were at risk. The extent of any further access remains unknown.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -17,7 +17,7 @@
   "impact": null,
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2017-07-25",
   "notified": null,
   "regulatory": {
     "published": "2018-12-13",
@@ -43,7 +43,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
   },
-  "citations": {},
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -56,7 +58,7 @@
         "scope": "Unknown"
       },
       "scope_note": {
-        "label": "Paragraph 13 confirms that two members’ details were extracted. The wider membership was at risk, with no further access established.",
+        "label": "Paragraph 13 confirms two examples. Paragraph 36 describes the wider risk and the limits of the evidence about access.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
       }
     },
@@ -128,14 +130,54 @@
       "field": "regulatory",
       "reason": "Paragraph 1 dates the platform operator’s email notification to the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "summary",
+      "reason": "Paragraph 36(a) describes the wider group at risk. The two confirmed examples in paragraph 13 remain the basis for the people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "discovered",
+      "reason": "Paragraphs 2 and 11 date the member’s alert to July 2017, before the August 2017 notification. Paragraph 29 gives a conflicting year.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "profile",
+      "reason": "Updated the population assessment using the documented units and limits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "geography",
+      "reason": "Clarified which groups the figures cover and what is known about their location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "figures",
+      "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies",
-    "basis": "Members whose details were retrieved in two examples. The source gives no country breakdown for this group.",
+    "basis": "The verified count covers two members. The wider group was at risk. No breakdown by country is available.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "Members whose details were retrieved in two examples"
-  }
+  },
+  "figures": [
+    {
+      "value": 4000,
+      "unit": "people at risk",
+      "label": "Wider group at risk of unauthorised access",
+      "qualifier": "over",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
+    }
+  ]
 }

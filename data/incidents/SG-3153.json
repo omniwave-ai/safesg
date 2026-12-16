@@ -16,7 +16,7 @@
   ],
   "impact": null,
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2019-02-01",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -43,7 +43,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
   },
-  "citations": {},
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -83,6 +85,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The managing agent notified the PDPC on behalf of MCST 3593. The report concerns the release of security footage.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
+    },
+    {
+      "edition": "2026-12-16.8",
+      "field": "occurred",
+      "reason": "Paragraphs 3 to 5 describe the sharing of the recording on the day it was requested, after the January recording.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
     }
   ],
