@@ -79,6 +79,13 @@ test("Follow-ups can postdate the frozen timeline without moving the disclosure"
 });
 test("Follow-up reporting is dated, distinct and cannot support an earlier timeline fact", () => {
   const r = record("SG-0004");
+  // Exercise the original day boundary even after later reports enter the public register.
+  const edition = {
+    ...release,
+    through: "2026-12-14",
+    updates_through: "2026-12-15",
+  };
+  validate([r], edition);
   const links = r.updates[0].reporting;
   assert.equal(links.length, 2);
   assert.deepEqual(
@@ -98,7 +105,7 @@ test("Follow-up reporting is dated, distinct and cannot support an earlier timel
   ]) {
     const sample = structuredClone(r);
     change(sample);
-    assert.throws(() => validate([sample]));
+    assert.throws(() => validate([sample], edition));
   }
 });
 test("Primary notices distinguish page updates, disclosure and detection", () => {
@@ -194,7 +201,10 @@ test("The public health snapshot excludes private fields and visibly ages", () =
   assert.throws(() => verifyHealth(fail));
   const now = Date.parse(health.completed);
   assert(!healthHTML(health, now).includes('class="stale"'));
-  assert(healthHTML(health, now + 8 * 3600000 + 1).includes('class="stale"'));
+  assert(!healthHTML(health, now + 8 * 3600000 + 1).includes('class="stale"'));
+  assert(
+    healthHTML(health, now + 8 * 3600000 + 1, true).includes('class="stale"'),
+  );
   assert.throws(() =>
     verifyHealth({
       ...health,

@@ -1,5 +1,5 @@
 import icons from "./brands.json" with { type: "json" };
-import { dayOf, format, esc, shift } from "./model.js";
+import { newestFirst, dayOf, format, esc, shift } from "./model.js";
 import { populationText, scopeLabel } from "./geography.js";
 
 export function searchBox(id = "q", subject = "incidents") {
@@ -54,8 +54,7 @@ export function orderRows(list, mode, order) {
     numeric: true,
     sensitivity: "base",
   });
-  const newest = (a, b) =>
-    dayOf(b, mode).localeCompare(dayOf(a, mode)) || a.id.localeCompare(b.id);
+  const newest = (a, b) => newestFirst(a, b, mode);
   return [...list].sort((a, b) => {
     if (order === "updated")
       return activity(b, mode).localeCompare(activity(a, mode)) || newest(a, b);
@@ -66,10 +65,7 @@ export function orderRows(list, mode, order) {
       );
     if (order === "name")
       return name.compare(a.organisation, b.organisation) || newest(a, b);
-    if (order === "oldest")
-      return (
-        dayOf(a, mode).localeCompare(dayOf(b, mode)) || a.id.localeCompare(b.id)
-      );
+    if (order === "oldest") return newestFirst(b, a, mode);
     return newest(a, b);
   });
 }

@@ -23,7 +23,7 @@
     "unit": "members",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2018-09-13",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -39,6 +39,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association",
       "published": "2020-01-09"
+    },
+    {
+      "url": "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements",
+      "publisher": "SAFRA (archived)",
+      "published": "2018-09-13",
+      "role": "Organisation notice",
+      "scope": "SAFRA dated its public announcement 13 September. The archived page identifies the 9 September email and 780 members."
     }
   ],
   "updates": [],
@@ -52,7 +59,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association",
+    "disclosed": "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -119,6 +127,12 @@
       "field": "geography",
       "reason": "The figure covers SAFRA National Service Association membership. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association"
+    },
+    {
+      "edition": "2026-12-16.1",
+      "field": "disclosed",
+      "reason": "SAFRA dated its public announcement 13 September. The archived page identifies the 9 September email and 780 members.",
+      "source": "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements"
     }
   ],
   "geography": {

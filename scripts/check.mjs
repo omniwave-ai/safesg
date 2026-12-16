@@ -371,6 +371,7 @@ try {
       health.checks.length,
     );
     assert.equal(await p.locator(".intro .checkline").count(), 0);
+    assert.doesNotMatch(await p.locator("body").innerText(), /Older scan|Scan delayed/);
     await p.locator("footer .foot-links a[href='#notices']").press("Enter");
     await p.waitForSelector(".notice-page");
     await p.locator(".notice-page .explain summary").press("Enter");

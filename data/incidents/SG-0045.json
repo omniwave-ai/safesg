@@ -1,0 +1,97 @@
+{
+  "id": "SG-0045",
+  "uuid": "f1ea1400-cbf0-5fd6-b44d-8890032bb089",
+  "occurred": null,
+  "regulatory": null,
+  "updates": [],
+  "organisation": "Swee Lee",
+  "related": [
+    "Swee Lee Singapore"
+  ],
+  "sector": "Retail",
+  "title": "Swee Lee customer details downloaded from a service provider",
+  "summary": "An unauthorised party downloaded data held by a service provider. The details varied by customer and included names, email addresses or phone numbers. Swee Lee found no indication that payment details or passwords were affected.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Contact details"
+  ],
+  "impact": null,
+  "disclosed": "2026-12-16T10:31:00+08:00",
+  "discovered": "2026-12-11",
+  "notified": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066",
+      "published": "2026-12-16"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/swee-lee-hit-by-data-breach-says-no-indication-customers-payment-details-were-compromised",
+      "published": "2026-12-16"
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066",
+    "discovered": "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "suppliers": [
+        {
+          "provider": "Service provider (unnamed)",
+          "service": "Swee Lee Singapore",
+          "source": "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066"
+        }
+      ],
+      "scope_note": {
+        "label": "The provider confirmed the download on 13 December. Swee Lee did not give a customer count.",
+        "source": "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066",
+    "information_source": "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066",
+    "severity": "Moderate",
+    "reason": "The reported fields include names and contact details. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  },
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/swee-lee-hit-by-data-breach-says-no-indication-customers-payment-details-were-compromised",
+    "basis": "Swee Lee identified customers in Singapore. The total was not disclosed.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066",
+        "note": "Both reports refer to the same customer email. Neither gives a total.",
+        "relation": "Context"
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  }
+}

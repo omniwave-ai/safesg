@@ -42,7 +42,7 @@ function issue({ incomplete, stamp }) {
 // This warning belongs beside the results. A complete, recent scan needs no banner.
 export function scanWarning(health) {
   const label = issue(scanStatus(health, null));
-  return `<a class="scan-warning${label ? " scan-issue" : ""}" href="#sources">${label}<span class="scan-age">${label ? " · " : ""}Older scan</span> · Check sources ↗</a>`;
+  return `<a class="scan-warning${label ? " scan-issue" : ""}" href="#sources">${label}<span class="scan-age">${label ? " · " : ""}Scan delayed</span> · Check sources ↗</a>`;
 }
 export function scannerFooter(health, id = "", live = false) {
   const state = scanStatus(health, null);
@@ -59,10 +59,10 @@ export function scannerFooter(health, id = "", live = false) {
       : `${state.passed} of ${state.total} checks passed`;
   return `<footer class="wrap site-footer">
     <div class="scan-row${label ? " scan-issue" : ""}" aria-live="polite"${state.deadline === null ? "" : ` data-deadline="${state.deadline}"`}>
-    <div class="scan-info"><span class="site-status" role="status">Status unavailable</span>${live ? "" : `<b>Source scanner${state.incomplete ? " · Incomplete scan" : ""}<span class="scan-age"> · Older scan</span></b>`}
-    <span>${state.stamp ? `${live ? "Last scan" : "Edition scan"} · <time datetime="${new Date(health.completed).toISOString()}">${state.stamp}</time>` : "Scan time unavailable"}</span></div>
+    <div class="scan-info"><span class="site-status" role="status">Status unavailable</span>${live ? "" : `<b>Source scanner${state.incomplete ? " · Incomplete scan" : ""}</b>`}
+    <span>${state.stamp ? `${live ? "Last scan" : "Snapshot"} · <time datetime="${new Date(health.completed).toISOString()}">${state.stamp}</time>` : "Scan time unavailable"}</span></div>
     <a class="scan-result" href="${base}#sources">${ticks}${result} ↗</a></div>
-    ${state.deadline === null ? "" : `<noscript><p class="scan-limit">Older scan after ${shortStamp(state.deadline)} SGT.</p></noscript>`}
+    ${state.deadline === null ? "" : `<noscript><p class="scan-limit">This snapshot does not refresh without JavaScript.</p></noscript>`}
     <nav class="foot-links" aria-label="Footer">
     <a href="${base}#notices">Advice &amp; notices</a><a href="${base}#sources">Sources &amp; coverage</a>
     <a href="${base}#method">Methodology</a><a href="${base}#data">Open data</a></nav>

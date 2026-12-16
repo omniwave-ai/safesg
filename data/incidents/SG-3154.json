@@ -15,7 +15,7 @@
     "Images and video"
   ],
   "impact": null,
-  "disclosed": null,
+  "disclosed": "2019-02-27",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -31,6 +31,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management",
       "published": "2020-03-19"
+    },
+    {
+      "url": "https://www.channelnewsasia.com/singapore/alexandra-central-mall-replace-all-glass-doors-after-one-fell-woman-5713846",
+      "publisher": "TODAY via CNA",
+      "published": "2019-02-27",
+      "role": "Original investigation",
+      "scope": "The mall confirmed that it was investigating the unauthorised circulation of its security recording on 27 February. Earlier coverage described the accident."
     }
   ],
   "updates": [],
@@ -43,7 +50,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management"
   },
-  "citations": {},
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/alexandra-central-mall-replace-all-glass-doors-after-one-fell-woman-5713846"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -78,6 +87,12 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-4375-and-breach-of-the-protection-obligation-by-a-best-security-management"
+    },
+    {
+      "edition": "2026-12-16.1",
+      "field": "disclosed",
+      "reason": "The mall confirmed that it was investigating the unauthorised circulation of its security recording on 27 February. Earlier coverage described the accident.",
+      "source": "https://www.channelnewsasia.com/singapore/alexandra-central-mall-replace-all-glass-doors-after-one-fell-woman-5713846"
     }
   ],
   "geography": {

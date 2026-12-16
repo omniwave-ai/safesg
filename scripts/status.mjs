@@ -83,6 +83,7 @@ try {
       await wait("warning");
       assert(await p.locator(".intro .scan-warning").isVisible());
       assert.equal(await status.innerText(), "Scan delayed");
+      assert.match(await p.locator(".scan-warning").innerText(), /Scan delayed/);
       const latest = new Date(start + 8 * 3600000).toISOString();
       scan = {
         ...complete,
@@ -115,7 +116,7 @@ try {
       assert(await p.locator("#health details[open]").isVisible());
       assert.doesNotMatch(
         await p.locator("#health").innerText(),
-        /Failed|Older scan/,
+        /Failed|last full scan was over/,
       );
       assert.equal(
         await p.locator("footer time").getAttribute("datetime"),

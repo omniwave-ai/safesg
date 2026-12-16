@@ -1,3 +1,4 @@
+import { guidanceList } from "./advisories.js";
 import reviews from "../data/notices.json" with { type: "json" };
 import { esc, format, shift, fourWeeks } from "./model.js";
 import { brand, searchBox } from "./reading.js";
@@ -151,11 +152,12 @@ export function noticesPage(records, through) {
   const showcase = records
     .filter((r) => reviews[r.id] || r.notified)
     .sort(
-      (a, b) => dateOf(b).localeCompare(dateOf(a)) || a.id.localeCompare(b.id),
+      (a, b) => (b.disclosed || dateOf(b)).localeCompare(a.disclosed || dateOf(a)) || a.id.localeCompare(b.id),
     );
   return `<div class="notice-page"><h1>Who was told?</h1>
  <p class=lead>Look up a company to see what it disclosed and how to protect yourself. SafeSG never asks for your identity number or account details.</p>
  <div class="filter-row notice-search">${searchBox("notice-finder", "all incidents by company or ID")}</div><div id="notice-matches" aria-live="polite"></div>${help}
+ ${guidanceList()}
  <h2>What did the notices explain?</h2>
  <p>We reviewed ${assessed.length} of ${recent.length} disclosures from ${format(shift(through, 1 - fourWeeks), false)} to ${format(through)}.</p>
  ${Object.entries(dimensions)

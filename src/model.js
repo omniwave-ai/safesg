@@ -85,6 +85,15 @@ export function searchRecords(q) {
     );
   };
 }
+// Preserve Singapore clock times within a disclosure day. Leave date-only
+// records after timed reports without inventing midnight timestamps.
+export function newestFirst(a, b, mode) {
+  const key = (r) =>
+    (mode === "listed" || mode === "news") && r.disclosed
+      ? r.disclosed
+      : dayOf(r, mode);
+  return key(b).localeCompare(key(a)) || a.id.localeCompare(b.id);
+}
 export function select(records, through, f) {
   const { mode, period, sector, status, q, field, bin } = f;
   const low = period ? shift(through, 1 - period) : "0000-01-01";
@@ -102,10 +111,7 @@ export function select(records, through, f) {
       return false;
     return matches(r);
   });
-  return found.sort(
-    (a, b) =>
-      dayOf(b, mode).localeCompare(dayOf(a, mode)) || a.id.localeCompare(b.id),
-  );
+  return found.sort((a, b) => newestFirst(a, b, mode));
 }
 export function buckets(records, through, mode, period) {
   const start = period

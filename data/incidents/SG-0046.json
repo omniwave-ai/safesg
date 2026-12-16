@@ -1,0 +1,88 @@
+{
+  "id": "SG-0046",
+  "uuid": "91061c42-b48a-5aac-ade3-b4bf80e9d982",
+  "occurred": null,
+  "regulatory": null,
+  "updates": [],
+  "organisation": "Chan Brothers Travel",
+  "related": [
+    "Chan’s World Holidays",
+    "Chan Brothers Group"
+  ],
+  "sector": "Travel",
+  "title": "Chan Brothers booking incident may affect about 80,000 customers",
+  "summary": "Chan Brothers and Chan’s World Holidays share the affected booking system. Passport details, email addresses and phone numbers may have been exposed. The group said card and bank details were unaffected. The PDPC is investigating.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Identity documents",
+    "Contact details"
+  ],
+  "impact": {
+    "value": 80000,
+    "unit": "customers",
+    "qualifier": "possibly about",
+    "scope": "Unknown"
+  },
+  "disclosed": "2026-12-16T11:41:10+08:00",
+  "discovered": "2026-12-10",
+  "notified": "2026-12-15",
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+      "published": "2026-12-16"
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
+  },
+  "citations": {
+    "impact": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+    "disclosed": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+    "discovered": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+    "notified": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "scope_note": {
+        "label": "The two brands share one estimate of about 80,000 customers. Individual exposure varies.",
+        "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+    "information_source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+    "basis": "The group said about 95% held local passports. Passport nationality does not establish residence. The estimate covers both brands.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  }
+}

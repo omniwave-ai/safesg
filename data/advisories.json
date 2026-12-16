@@ -1,0 +1,38 @@
+[
+  {
+    "audience": "Swee Lee customers",
+    "headline": "Verify delivery texts",
+    "action": "If a message asks for payment or personal details, open the store’s website yourself to check your order. A name or phone number alone doesn’t prove who sent it.",
+    "incident": "SG-0045",
+    "publisher": "The Straits Times",
+    "source": "https://www.straitstimes.com/singapore/swee-lee-hit-by-data-breach-says-no-indication-customers-payment-details-were-compromised",
+    "published": "2026-12-16",
+    "reviewed": "2026-12-16",
+    "until": "2026-12-23",
+    "featured": true
+  },
+  {
+    "audience": "Chan Brothers and Chan’s World Holidays customers",
+    "headline": "Verify changes to travel bookings",
+    "action": "Call the agency using your original booking details before sharing passport information or paying a new fee.",
+    "incident": "SG-0046",
+    "publisher": "The Straits Times",
+    "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+    "published": "2026-12-16",
+    "reviewed": "2026-12-16",
+    "until": "2026-12-23",
+    "featured": false
+  },
+  {
+    "audience": "Microsoft software users",
+    "headline": "Check for December security updates",
+    "action": "Check for available updates through your device settings. On a managed device, ask your IT team whether the relevant updates are installed.",
+    "incident": null,
+    "publisher": "Cyber Security Agency of Singapore",
+    "source": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-177/",
+    "published": "2026-12-09",
+    "reviewed": "2026-12-16",
+    "until": "2026-12-23",
+    "featured": false
+  }
+]

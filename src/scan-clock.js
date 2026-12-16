@@ -21,7 +21,7 @@ function show(word, state) {
 }
 function refresh() {
   clearTimeout(ageTimer);
-  if (hosted && !window.safeSGScan) return;
+  if (!hosted || !window.safeSGScan) return;
   const until = Number(row.dataset.deadline) - Date.now();
   document.documentElement.classList.toggle("scan-old", until < 0);
   if (until >= 0)
@@ -117,8 +117,7 @@ async function check() {
 }
 if (!hosted) {
   show("Offline copy", "local");
-  refresh();
-  window.addEventListener("pageshow", refresh);
+  document.documentElement.classList.add("offline-snapshot");
   document.addEventListener("visibilitychange", refresh);
 } else {
   window.addEventListener("online", check);
@@ -129,3 +128,15 @@ if (!hosted) {
   });
   check();
 }
+
+// Also retire cards when an already-open tab crosses the review deadline.
+function retireAdvice() {
+  const day = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  for (const card of document.querySelectorAll(".safety-note[data-until]")) {
+    if (card.dataset.until < day) card.remove();
+  }
+}
+retireAdvice();
+document.addEventListener("visibilitychange", retireAdvice);
+window.addEventListener("pageshow", retireAdvice);
+setInterval(retireAdvice, 60000);

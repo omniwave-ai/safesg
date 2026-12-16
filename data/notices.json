@@ -178,5 +178,28 @@
       "https://www.mddi.gov.sg/newsroom/data-security-incident-involving-personal-data/",
       "https://www.channelnewsasia.com/singapore/marina-bay-sands-mbs-customers-personal-data-security-breach-3902491"
     ]
+  },
+  "SG-0045": {
+    "reviewed": "2026-12-16",
+    "stage": "Contact confirmed",
+    "who": "Swee Lee customers in Singapore. The retailer emailed customers about the incident.",
+    "what": "At least one of your name, email address or phone number. Swee Lee found no indication that passwords or payment details were involved.",
+    "action": "Watch for messages impersonating Swee Lee or a delivery company. Check the order through the store’s website before following any payment request.",
+    "help": "Contact Swee Lee through its usual customer support channel.",
+    "sources": [
+      "https://www.channelnewsasia.com/singapore/swee-lee-singapore-music-data-breach-6719066",
+      "https://www.straitstimes.com/singapore/swee-lee-hit-by-data-breach-says-no-indication-customers-payment-details-were-compromised"
+    ]
+  },
+  "SG-0046": {
+    "reviewed": "2026-12-16",
+    "stage": "Direct notice",
+    "who": "Chan Brothers and Chan’s World Holidays customers. A customer email was dated 15 December.",
+    "what": "Passport details, email addresses and contact numbers may be involved. The agency said bank and card details were unaffected.",
+    "action": "Verify booking changes and requests for passport details with your agency using the number on your original booking. Do not rely on a number in an unexpected message.",
+    "help": "Ask your travel agency which information was involved in your booking.",
+    "sources": [
+      "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details"
+    ]
   }
 }

@@ -21,10 +21,10 @@ export function healthHTML(h, now = Date.now(), live = false) {
     })
     .join(" and ");
   return `<section class="health"><h2>Collection history</h2>
-  <p>${state.stamp ? `${live ? "Last scan" : "Edition scan"} · ${state.stamp}<br>` : ""}${summary} passed.${state.incomplete ? " Some checks or verification steps were incomplete." : ""}${!state.stamp ? " Scan time unavailable." : ""} <strong class="${state.older ? "stale" : "scan-age stale"}">Older scan.</strong></p>
+  <p>${state.stamp ? `${live ? "Last scan" : "Snapshot"} · ${state.stamp}<br>` : ""}${summary} passed.${state.incomplete ? " Some checks or verification steps were incomplete." : ""}${!state.stamp ? " Scan time unavailable." : ""} <strong class="${live && state.older ? "stale" : "scan-age stale"}">The last full scan was over eight hours ago.</strong></p>
   <details><summary>Check each source</summary>
   <table><thead><tr><th scope=col>Source</th><th scope=col>Result</th><th scope=col>Last success (SGT)</th></tr></thead><tbody>${h.checks.map((c) => `<tr><td>${esc(c.source)}${c.kind === "Availability" ? " · service" : ""}</td><td>${c.ok ? "Passed" : c.checked ? "Failed" : "Missed"}</td><td>${shortStamp(c.last_success)}</td></tr>`).join("")}</tbody></table>
-  <p>Checks are scheduled every ${h.interval_hours} hours. A check can miss reports. Incident changes appear after editorial review.</p>
+  <p>News feeds are checked every 15 minutes. Full verification runs every ${h.interval_hours} hours. A check can miss reports. Incident changes appear after editorial review.</p>
   </details></section>`;
 }
 const stamp = (day) => `<time datetime="${day}">${format(day)}</time>`;

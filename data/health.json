@@ -1,132 +1,132 @@
 {
-  "completed": "2026-12-15T09:48:18.037553+00:00",
+  "completed": "2026-12-16T01:47:43.136787+00:00",
   "interval_hours": 4,
   "cycle_ok": true,
   "checks": [
     {
       "source": "PDPC decisions",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:20.883850+00:00",
-      "last_success": "2026-12-15T09:47:20.883850+00:00",
+      "checked": "2026-12-16T01:47:29.861625+00:00",
+      "last_success": "2026-12-16T01:47:29.861625+00:00",
       "ok": true
     },
     {
       "source": "CNA Singapore",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:21.044767+00:00",
-      "last_success": "2026-12-15T09:47:21.044767+00:00",
+      "checked": "2026-12-16T01:47:29.964355+00:00",
+      "last_success": "2026-12-16T01:47:29.964355+00:00",
       "ok": true
     },
     {
       "source": "CNA data breach topic",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:21.126845+00:00",
-      "last_success": "2026-12-15T09:47:21.126845+00:00",
+      "checked": "2026-12-16T01:47:30.047121+00:00",
+      "last_success": "2026-12-16T01:47:30.047121+00:00",
       "ok": true
     },
     {
       "source": "The Straits Times",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:21.281926+00:00",
-      "last_success": "2026-12-15T09:47:21.281926+00:00",
+      "checked": "2026-12-16T01:47:31.128835+00:00",
+      "last_success": "2026-12-16T01:47:31.128835+00:00",
       "ok": true
     },
     {
       "source": "The Business Times",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:21.355103+00:00",
-      "last_success": "2026-12-15T09:47:21.355103+00:00",
+      "checked": "2026-12-16T01:47:31.315356+00:00",
+      "last_success": "2026-12-16T01:47:31.315356+00:00",
       "ok": true
     },
     {
       "source": "Mothership",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:21.470209+00:00",
-      "last_success": "2026-12-15T09:47:21.470209+00:00",
+      "checked": "2026-12-16T01:47:31.414488+00:00",
+      "last_success": "2026-12-16T01:47:31.414488+00:00",
       "ok": true
     },
     {
       "source": "MS News",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:21.607165+00:00",
-      "last_success": "2026-12-15T09:47:21.607165+00:00",
+      "checked": "2026-12-16T01:47:31.476259+00:00",
+      "last_success": "2026-12-16T01:47:31.476259+00:00",
       "ok": true
     },
     {
       "source": "MS News search",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:21.690275+00:00",
-      "last_success": "2026-12-15T09:47:21.690275+00:00",
+      "checked": "2026-12-16T01:47:31.551217+00:00",
+      "last_success": "2026-12-16T01:47:31.551217+00:00",
       "ok": true
     },
     {
       "source": "The Independent Singapore",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:22.754613+00:00",
-      "last_success": "2026-12-15T09:47:22.754613+00:00",
+      "checked": "2026-12-16T01:47:32.339718+00:00",
+      "last_success": "2026-12-16T01:47:32.339718+00:00",
       "ok": true
     },
     {
       "source": "Health Sciences Authority",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:54.756243+00:00",
-      "last_success": "2026-12-15T09:47:54.756243+00:00",
+      "checked": "2026-12-16T01:47:32.518166+00:00",
+      "last_success": "2026-12-16T01:47:32.518166+00:00",
       "ok": true
     },
     {
       "source": "MDDI",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:55.314379+00:00",
-      "last_success": "2026-12-15T09:47:55.314379+00:00",
+      "checked": "2026-12-16T01:47:32.756944+00:00",
+      "last_success": "2026-12-16T01:47:32.756944+00:00",
       "ok": true
     },
     {
       "source": "Ministry of Education",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:55.899150+00:00",
-      "last_success": "2026-12-15T09:47:55.899150+00:00",
+      "checked": "2026-12-16T01:47:32.905527+00:00",
+      "last_success": "2026-12-16T01:47:32.905527+00:00",
       "ok": true
     },
     {
       "source": "Ministry of Health",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:56.756309+00:00",
-      "last_success": "2026-12-15T09:47:56.756309+00:00",
+      "checked": "2026-12-16T01:47:33.104189+00:00",
+      "last_success": "2026-12-16T01:47:33.104189+00:00",
       "ok": true
     },
     {
       "source": "Cyber Security Agency",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:57.436398+00:00",
-      "last_success": "2026-12-15T09:47:57.436398+00:00",
+      "checked": "2026-12-16T01:47:33.387334+00:00",
+      "last_success": "2026-12-16T01:47:33.387334+00:00",
       "ok": true
     },
     {
       "source": "Singapore Police Force",
       "kind": "Publisher",
-      "checked": "2026-12-15T09:47:57.752185+00:00",
-      "last_success": "2026-12-15T09:47:57.752185+00:00",
+      "checked": "2026-12-16T01:47:33.531724+00:00",
+      "last_success": "2026-12-16T01:47:33.531724+00:00",
       "ok": true
     },
     {
       "source": "Honk Radar Singapore",
       "kind": "Availability",
-      "checked": "2026-12-15T09:47:57.941787+00:00",
-      "last_success": "2026-12-15T09:47:57.941787+00:00",
+      "checked": "2026-12-16T01:47:33.659082+00:00",
+      "last_success": "2026-12-16T01:47:33.659082+00:00",
       "ok": true
     },
     {
       "source": "Cloudflare",
       "kind": "Availability",
-      "checked": "2026-12-15T09:48:00.896360+00:00",
-      "last_success": "2026-12-15T09:48:00.896360+00:00",
+      "checked": "2026-12-16T01:47:35.722483+00:00",
+      "last_success": "2026-12-16T01:47:35.722483+00:00",
       "ok": true
     },
     {
       "source": "Google Cloud",
       "kind": "Availability",
-      "checked": "2026-12-15T09:48:02.267258+00:00",
-      "last_success": "2026-12-15T09:48:02.267258+00:00",
+      "checked": "2026-12-16T01:47:37.040313+00:00",
+      "last_success": "2026-12-16T01:47:37.040313+00:00",
       "ok": true
     }
   ],

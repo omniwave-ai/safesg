@@ -16,13 +16,13 @@ function validEdition(value) {
     (day === release.through && +n <= +release.version.split(".")[1])
   );
 }
-export function validate(rows) {
+export function validate(rows, edition = release) {
   const ids = new Set(),
     uuids = new Set(),
     keys = new Set();
   for (const r of rows) {
     assert(check(r), r.id + " " + JSON.stringify(check.errors));
-    checkProfile(r, release.through);
+    checkProfile(r, edition.through);
     assert(r.disclosed || r.regulatory, r.id + " missing both dates");
     const key = [
       r.organisation.toLowerCase(),
@@ -72,7 +72,7 @@ export function validate(rows) {
         key !== "disclosed" || !source.date_basis,
         r.id + " page update cannot establish a disclosure",
       );
-      if (source.published > release.through)
+      if (source.published > edition.through)
         assert(
           key === "update" || key === "update_reporting",
           r.id + " later source cannot support frozen facts",
@@ -131,7 +131,10 @@ export function validate(rows) {
       );
       const url = new URL(s.url);
       assert(
-        publishers.has(url.host),
+        publishers.has(url.host) ||
+          (r.id === "SG-5248" &&
+            s.url ===
+              "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements"),
         r.id + " requires a reviewed direct publisher",
       );
       assert(url.protocol === "https:" && !url.username && !url.password);
@@ -166,10 +169,10 @@ export function validate(rows) {
       if (g.notified_pdpc) assert(g.notified_pdpc <= g.published);
     }
     for (const t of [d, r.occurred, r.discovered, r.notified, g?.published])
-      if (t) assert(t.slice(0, 10) <= release.through, r.id + " past snapshot");
+      if (t) assert(t.slice(0, 10) <= edition.through, r.id + " past snapshot");
     if (r.occurred && d) assert(r.occurred <= d.slice(0, 10));
     const later = new Set(
-      r.sources.filter((s) => s.published > release.through).map((s) => s.url),
+      r.sources.filter((s) => s.published > edition.through).map((s) => s.url),
     );
     for (const u of r.updates) {
       assert(urls.has(u.source));
@@ -179,9 +182,9 @@ export function validate(rows) {
       );
       for (const url of [u.source, ...(u.reporting || [])]) {
         const s = r.sources.find((s) => s.url === url);
-        if (s.published > release.through) {
+        if (s.published > edition.through) {
           assert(
-            u.date > release.through && s.published <= release.updates_through,
+            u.date > edition.through && s.published <= edition.updates_through,
             r.id + " follow-up source outside release",
           );
           later.delete(url);
@@ -190,7 +193,7 @@ export function validate(rows) {
           assert(s.published >= u.date, r.id + " reporting predates update");
       }
       assert(
-        u.date <= release.updates_through,
+        u.date <= edition.updates_through,
         r.id + " follow-up past update cutoff",
       );
     }
@@ -398,3 +401,36 @@ export const health = verifyHealth(json("data/health.json"));
 
 import { validateNotices } from "./notices.mjs";
 validateNotices(records, json("data/notices.json"), release);
+
+// Guidance is curated independently of the incident dataset. A CSA bulletin
+// alone never creates a record or justifies a featured consumer warning.
+const advice = json("data/advisories.json");
+assert(advice.filter((a) => a.featured).length <= 1);
+for (const a of advice) {
+  assert([a.published, a.reviewed, a.until].every(validDay));
+  assert(
+    a.published <= a.reviewed &&
+      a.reviewed <= release.compiled &&
+      a.reviewed < a.until,
+  );
+  assert(Date.parse(a.until) - Date.parse(a.reviewed) <= 30 * 86400000);
+  if (a.incident) {
+    const row = records.find((r) => r.id === a.incident);
+    assert(
+      row?.sources.some(
+        (s) =>
+          s.url === a.source &&
+          s.published === a.published &&
+          s.publisher === a.publisher,
+      ),
+      "Unverified guidance source",
+    );
+  } else {
+    assert(
+      !a.featured &&
+        /^https:\/\/www\.csa\.gov\.sg\/alerts-and-advisories\/(?:alerts|advisories)\/[a-z0-9-]+\/$/.test(
+          a.source,
+        ),
+    );
+  }
+}

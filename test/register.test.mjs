@@ -50,7 +50,7 @@ test("Calendar days and weeks use Singapore boundaries", () => {
   ].map((d, i) => ({ ...records[0], id: "" + i, disclosed: d }));
   assert.deepEqual(
     select(sample, "2026-12-14", { mode: "news", period: 1 }).map((r) => r.id),
-    ["1", "2"],
+    ["2", "1"],
   );
 });
 test("Every chart selection returns the same timeline IDs", () => {
