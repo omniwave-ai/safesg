@@ -1,0 +1,81 @@
+// Human-readable titles for both server-rendered pages and in-page navigation.
+export const pagesMeta = {
+  register: [
+    "Singapore Data Breaches Today & Latest Updates",
+    "Check the latest reported Singapore data breaches, see which organisations and customers are affected and find practical steps you can take.",
+  ],
+  read: [
+    "Singapore Data Breach List and PDPC Decisions",
+    "Browse Singapore breach reports and PDPC decisions by date. Open any entry for its sources, affected information and advice.",
+  ],
+  notices: [
+    "Data Breach Notices & Security Advisories in Singapore",
+    "Find customer notifications, actions for affected people, and selected security guidance from Singapore’s Cyber Security Agency.",
+  ],
+  data: [
+    "Singapore Data Breach Dataset and Downloads",
+    "Search and download Singapore data breach reports, impact estimates, source links and PDPC publication dates as open data in CSV and JSON.",
+  ],
+  impact: [
+    "Impact of Singapore Data Breaches",
+    "Explore the information exposed, how many people may be affected and what reported population figures cover.",
+  ],
+  patterns: [
+    "Singapore Data Breach Statistics and Trends",
+    "Explore Singapore breach disclosures and decisions by year, sector and reported category. Compare public disclosure with regulatory publication.",
+  ],
+  organisations: [
+    "Singapore Data Breaches by Organisation",
+    "Look up companies and public bodies named in Singapore breach reports. Compare separate events and aliases across the register.",
+  ],
+  sources: [
+    "Singapore Breach Reporting Sources and Coverage",
+    "Review SafeSG’s sources, verification times and coverage, including PDPC publications, issuer announcements and original reporting.",
+  ],
+  about: [
+    "About SafeSG and Its Open Data",
+    "Learn how SafeSG records data breaches affecting Singapore, checks original sources and uses VERIS concepts.",
+  ],
+  guide: [
+    "What to Do After a Data Breach in Singapore",
+    "Check a breach notice, protect your accounts, recognise impersonation and find Singapore’s official help channels.",
+  ],
+  releases: [
+    "SafeSG Data Releases",
+    "Check the version history and download past public editions of the SafeSG register.",
+  ],
+  api: [
+    "SafeSG Data API",
+    "Access verified Singapore incident records and publication metadata as JSON.",
+  ],
+  worklists: [
+    "SafeSG Contributor Tasks",
+    "Find gaps in the public register and contribute original, dated sources.",
+  ],
+};
+
+export function incidentTitle(r) {
+  const year = (r.disclosed || r.regulatory.published).slice(0, 4);
+  return (
+    r.organisation +
+    (r.disclosed
+      ? " Data Breach (" + year + ")"
+      : " · PDPC Decision (" + year + ")") +
+    " · " +
+    r.id
+  );
+}
+
+export const guide = `<h1>What to do after a data breach in Singapore</h1>
+<p>Start with the information that was exposed. If you’ve lost money or given a scammer access to your bank account, <a href="https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/">call your bank immediately</a> and <a href="https://eservices1.police.gov.sg/phub/eservices/landingpage/police-report">make a police report</a>.</p>
+<h2>Check the notice</h2>
+<p>Open the organisation’s app or type its address yourself. Compare the service, dates and affected customer group with <a href="#notices">the reported notices</a>. An incident affecting a company doesn’t tell you whether your own record was involved.</p>
+<h2>If your contact details were exposed</h2>
+<p>Someone who knows your name, booking or order number may still be impersonating the company. Confirm unexpected payment or delivery requests using contact details you already trust. If you’re unsure, call <a href="https://www.scamshield.gov.sg/">ScamShield at 1799</a>.</p>
+<h2>If your password was exposed</h2>
+<p>Change it from the official app or website. Change it anywhere else you reused it, starting with email. Turn on two-factor authentication and check for unfamiliar sign-ins.</p>
+<h2>If your identity or travel documents were involved</h2>
+<p>Ask the organisation which fields or images were involved. Contact the issuing authority through its normal channels if you need advice. Keep identity numbers and document images out of public reports.</p>
+<h2>Keep checking for updates</h2>
+<p>Look for corrections to the original notice and check account activity. See <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2020-009/">CSA’s data breach guidance</a> and <a href="#register">recent disclosures</a>.</p>
+<p class="note">Reviewed 16 December 2026 · SafeSG is an independent public resource.</p>`;

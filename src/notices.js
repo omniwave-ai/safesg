@@ -111,7 +111,7 @@ export function noticeDetail(r, cite) {
    .map((x) => `<li>${esc(x)}</li>`)
    .join("")}</ul></div>
  ${help}
- <p class="note">SafeSG cannot check your personal details. ${link("csa", "Read CSA’s advice")}</p></section>
+ <p class="note">SafeSG cannot check your personal details. <a href="#guide">Read the breach guide</a> · ${link("csa", "Read CSA’s advice")}</p></section>
  <section class="notice-evidence"><h2>When were people told?</h2>
  <div class="notice-dates">${dates.map(([name, date, url]) => `<div>${name}<strong>${date ? format(date) : "Unknown"}</strong>${url ? cite(url, name) : ""}</div>`).join("")}</div>
  <p class="note">${r.notified ? "This date covers the first documented group. Delivery to everyone is unverified." : n?.stage === "Contact confirmed" ? "Contact was confirmed, but the date remains unknown." : "No individual notice date is verified here. People may still have been contacted."}</p>
@@ -152,10 +152,12 @@ export function noticesPage(records, through) {
   const showcase = records
     .filter((r) => reviews[r.id] || r.notified)
     .sort(
-      (a, b) => (b.disclosed || dateOf(b)).localeCompare(a.disclosed || dateOf(a)) || a.id.localeCompare(b.id),
+      (a, b) =>
+        (b.disclosed || dateOf(b)).localeCompare(a.disclosed || dateOf(a)) ||
+        a.id.localeCompare(b.id),
     );
   return `<div class="notice-page"><h1>Who was told?</h1>
- <p class=lead>Look up a company to see what it disclosed and how to protect yourself. SafeSG never asks for your identity number or account details.</p>
+ <p class=lead>Look up a company to see what it disclosed and how to protect yourself. <a href="#guide">What to do after a data breach →</a></p>
  <div class="filter-row notice-search">${searchBox("notice-finder", "all incidents by company or ID")}</div><div id="notice-matches" aria-live="polite"></div>${help}
  ${guidanceList()}
  <h2>What did the notices explain?</h2>

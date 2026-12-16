@@ -1,0 +1,161 @@
+import { pagesMeta, incidentTitle } from "../src/pages.js";
+import { esc, format } from "../src/model.js";
+import { guidanceList } from "../src/advisories.js";
+import { guide } from "../src/pages.js";
+export const origin = "https://breaches.01-digital.com/";
+const indexPages = [
+  "register",
+  "notices",
+  "guide",
+  "sources",
+  "read",
+  "data",
+  "impact",
+  "patterns",
+  "organisations",
+  "about",
+];
+const address = (key) => origin + (key === "register" ? "" : key);
+export const canonicalIncident = (r) => origin + "incidents/" + r.id;
+export function metadata(key, r) {
+  const url = r ? canonicalIncident(r) : address(key);
+  const [title, description] = r
+    ? [
+        incidentTitle(r),
+        r.summary.length > 175
+          ? r.summary.slice(0, 170).replace(/\s+\S*$/, "") + "…"
+          : r.summary,
+      ]
+    : pagesMeta[key];
+  const page = {
+    "@context": "https://schema.org",
+    "@type": key === "register" ? "CollectionPage" : "WebPage",
+    name: title,
+    url,
+    description,
+    inLanguage: "en-SG",
+    isPartOf: { "@type": "WebSite", name: "SafeSG", url: origin },
+  };
+  if (r) {
+    page.citation = r.sources.map((s) => s.url);
+    page.about = { "@type": "Thing", name: r.title };
+  }
+  if (key === "guide") page.dateModified = "2026-12-16";
+  return `<title>${esc(title)} · SafeSG</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="SafeSG public disclosures" href="${origin}disclosures.xml">
+<meta property="og:title" content="${esc(title)} · SafeSG"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(description)}">
+<script type="application/ld+json">${JSON.stringify(page).replaceAll("<", "\\u003c")}</script>`;
+}
+
+export function searchFiles(write, records, release) {
+  const links = indexPages.map((key) => [
+    address(key),
+    key === "guide"
+      ? "2026-12-16"
+      : [
+            "read",
+            "register",
+            "data",
+            "notices",
+            "impact",
+            "patterns",
+            "organisations",
+          ].includes(key)
+        ? release.compiled
+        : null,
+  ]);
+  // Disclosure dates can predate the register by years. Omit unknown page modification times.
+  for (const r of records) links.push([canonicalIncident(r), null]);
+  write(
+    "sitemap.xml",
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      links
+        .map(
+          ([url, day]) =>
+            "<url><loc>" +
+            esc(url) +
+            "</loc>" +
+            (day ? "<lastmod>" + day + "</lastmod>" : "") +
+            "</url>",
+        )
+        .join("\n") +
+      "\n</urlset>\n",
+  );
+  write(
+    "robots.txt",
+    "User-agent: *\nAllow: /\nDisallow: /private/\n\nSitemap: " +
+      origin +
+      "sitemap.xml\n",
+  );
+}
+
+// Provide useful page-specific HTML while the interactive dataset loads.
+export function sectionPreview(key, records, release) {
+  const [title, summary] = pagesMeta[key];
+  const incidentLink = (r) =>
+    '<a href="incidents/' +
+    r.id +
+    '.html">' +
+    esc(r.organisation) +
+    " · " +
+    esc(r.title) +
+    "</a>";
+  const news = records
+    .filter((r) => r.disclosed)
+    .sort((a, b) => b.disclosed.localeCompare(a.disclosed));
+  const count = records.filter((r) => r.regulatory).length;
+  const browse =
+    '<p><a href="read.html#register">Browse the full register →</a></p>';
+  const latest =
+    "<ul>" +
+    news
+      .slice(0, 6)
+      .map((r) => "<li>" + incidentLink(r) + "</li>")
+      .join("") +
+    "</ul>";
+  let content = "";
+  if (key === "guide")
+    return guide
+      .replace('href="#notices"', 'href="notices"')
+      .replace('href="#register"', 'href="./"');
+  if (key === "notices")
+    content =
+      guidanceList(release.through).replace(
+        /href="#(SG-\d+)"/g,
+        'href="incidents/$1.html"',
+      ) +
+      '<p><a href="guide">What to do after a breach</a></p>' +
+      latest;
+  else if (key === "data")
+    content =
+      "<p>" +
+      records.length +
+      " incidents through " +
+      format(release.through) +
+      '</p><p><a href="incidents.csv">Download CSV</a> · <a href="incidents.json">Download JSON</a> · <a href="disclosures.xml">RSS feed</a></p>';
+  else if (key === "sources")
+    content =
+      "<p>" +
+      news.length +
+      " incidents have dated disclosures and " +
+      count +
+      ' have a PDPC publication. A record can have both.</p><p><a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> · <a href="https://www.channelnewsasia.com/topic/data-breach">CNA reports</a></p>';
+  else if (key === "about")
+    content =
+      '<p>SafeSG is an independent open project supported by 01 Digital. It uses <a href="https://verisframework.org/">VERIS</a> concepts for incident classification.</p><p><a href="https://github.com/omniwave-ai/safesg">Project and contributions</a></p>';
+  else if (key === "patterns") {
+    const counts = new Map();
+    for (const r of news)
+      counts.set(
+        r.disclosed.slice(0, 4),
+        (counts.get(r.disclosed.slice(0, 4)) || 0) + 1,
+      );
+    content =
+      "<h2>Known public disclosures by year</h2><ul>" +
+      [...counts].map(([k, v]) => "<li>" + k + " · " + v + "</li>").join("") +
+      "</ul>";
+  } else if (key === "impact" || key === "organisations") content = latest;
+  return (
+    "<h1>" + esc(title) + "</h1><p>" + esc(summary) + "</p>" + content + browse
+  );
+}

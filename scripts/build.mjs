@@ -1,3 +1,10 @@
+import {
+  canonicalIncident,
+  metadata,
+  searchFiles,
+  sectionPreview,
+  origin,
+} from "./search.mjs";
 import { timelineRow } from "../src/catalogue.js";
 import { buildEditions } from "./editions.mjs";
 import { buildApi } from "./api.mjs";
@@ -129,6 +136,16 @@ write(
   Cache-Control: public, max-age=31536000, immutable
 /status.json
   Cache-Control: no-store
+/offline
+  X-Robots-Tag: noindex
+/offline.html
+  X-Robots-Tag: noindex
+/releases/*
+  X-Robots-Tag: noindex
+/api/*
+  X-Robots-Tag: noindex
+/disclosures.xml
+  Content-Type: application/rss+xml; charset=utf-8
 /navigation.json
   Content-Type: application/speculationrules+json
 /*
@@ -138,11 +155,11 @@ write(
 `,
 );
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>SafeSG · Public disclosures</title><link>https://breaches.01-digital.com/</link><description>${esc(release.coverage)}</description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><atom:link href="${origin}disclosures.xml" rel="self" type="application/rss+xml"/><title>SafeSG · Public disclosures</title><link>https://breaches.01-digital.com/</link><description>${esc(release.coverage)}</description>
 ${select(records, release.through, { mode: "news" })
   .map(
     (r) =>
-      `<item><title>${r.disclosed.slice(0, 10)} · ${esc(r.title)}</title><link>${esc(r.citations.disclosed)}</link><guid isPermaLink="false">urn:uuid:${r.uuid}</guid><description>${esc(r.summary)}</description>${r.disclosed.includes("T") ? "<pubDate>" + new Date(r.disclosed).toUTCString() + "</pubDate>" : ""}</item>`,
+      `<item><title>${r.disclosed.slice(0, 10)} · ${esc(r.title)}</title><link>${canonicalIncident(r)}</link><guid isPermaLink="false">urn:uuid:${r.uuid}</guid><description>${esc(r.summary)}</description>${r.disclosed.includes("T") ? "<pubDate>" + new Date(r.disclosed).toUTCString() + "</pubDate>" : ""}</item>`,
   )
   .join("\n")}
 </channel></rss>\n`;
@@ -183,12 +200,12 @@ const fallback = select(records, release.through, { mode: "listed" })
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${esc(r.organisation)} · SafeSG</title><link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG · Research edition</a>${detail(r).replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r)}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG · Research edition</a>${detail(r).replaceAll('href="#guide"', 'href="../guide"').replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
   write(
     "incidents/" + m.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><title>Record merged · SafeSG</title><meta http-equiv="refresh" content="0;url=${m.into}.html"><p>${esc(m.reason)} <a href="${m.into}.html">Open ${m.into}</a></p></html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><title>Record merged · SafeSG</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${m.into}.html"><p>${esc(m.reason)} <a href="${m.into}.html">Open ${m.into}</a></p></html>`,
   );
 const notices =
   read("LICENSE") +
@@ -225,6 +242,7 @@ write(
 const staticLinks = (markup) =>
   markup
     .replace(/href="#(SG-\d+)(?:\?[^"]*)?"/g, 'href="incidents/$1.html"')
+    .replaceAll('href="#guide"', 'href="guide.html"')
     .replace(
       /href="#(register|patterns|impact)(?:\?[^"]*)?"/g,
       'href="#register"',
@@ -255,7 +273,7 @@ const first = heading(
   .replace(
     /href="#(notices|sources|archive)"/g,
     (_, page) =>
-      'href="read.html#' + (page === "archive" ? "sources" : page) + '"',
+      'href="' + (page === "archive" ? "read.html#sources" : page) + '"',
   );
 // The date summary and counts reserve the same space as the enhanced controls.
 const daily = buckets(recent, release.through, "listed", fourWeeks);
@@ -306,7 +324,10 @@ const pageHTML = (fallback, payload, js) =>
     );
 write(
   "offline.html",
-  pageHTML(offline, complete, await script()) +
+  pageHTML(offline, complete, await script()).replace(
+    "<title>",
+    '<meta name="robots" content="noindex"><title>',
+  ) +
     "\n<!-- " +
     read("dist/THIRD-PARTY.txt").replaceAll("--", "—") +
     " -->",
@@ -316,6 +337,7 @@ write(
   iconsIn(
     shell
       .split("<script id=payload")[0]
+      .replace(/<title>.*?<\/title>/, () => metadata("read"))
       .replace("FALLBACK", () =>
         offline.replace(/^<noscript>|<\/noscript>$/g, ""),
       )
@@ -335,9 +357,14 @@ const web = {
   compact: true,
   base: editions.find((e) => e.version === release.version)?.path || "",
 };
-const site = pageHTML(starter, web, await script(marks));
+const hostedJS = await script(marks);
+searchFiles(write, records, release);
 for (const page of [
   "index",
+  "guide",
+  "patterns",
+  "about",
+  "sources",
   "impact",
   "notices",
   "data",
@@ -348,6 +375,46 @@ for (const page of [
 ]) {
   const hash = page === "index" ? "" : "#" + page;
   const init = `<script>if(location.protocol==="file:")location.replace("offline.html"+(location.hash||"${hash}"));else if(!location.hash&&"${hash}")history.replaceState(null,"","${hash}")</script>`;
-  write(page + ".html", site.replace("<header>", init + "<header>"));
+  const key = page === "index" ? "register" : page;
+  const preview =
+    page === "index"
+      ? starter
+      : '<article id="starter">' +
+        sectionPreview(key, records, release) +
+        "</article>";
+  const site = pageHTML(preview, web, hostedJS)
+    .replace(/<title>.*?<\/title>/, () => metadata(key))
+    .replace(
+      /<header>.*?<\/header>/s,
+      (header) =>
+        init +
+        header.replace(
+          /href="#(register|about|patterns|impact|sources|data)"/g,
+          (_, route) =>
+            'href="' +
+            (route === "register" ? "./" : route) +
+            '" data-route="' +
+            route +
+            '"',
+        ) +
+        '<script>for(const a of document.querySelectorAll("header [data-route]"))a.href="#"+a.dataset.route</script>',
+    )
+    .replace(
+      '<nav class="foot-links" aria-label="Footer">',
+      '<nav class="foot-links" aria-label="Footer"><a href="guide">Breach guide</a><a href="disclosures.xml">RSS</a>',
+    )
+    .replace(
+      'href="#notices">Advice &amp; notices</a>',
+      'href="notices">Advice &amp; notices</a>',
+    )
+    .replace(
+      'href="#sources">Sources &amp; coverage</a>',
+      'href="sources">Sources &amp; coverage</a>',
+    )
+    .replace(
+      'href="#data">Open data</a></nav>',
+      'href="data">Open data</a></nav>',
+    );
+  write(page + ".html", site);
 }
 console.log("Built", records.length, "incidents.", Object.values(checksums)[0]);

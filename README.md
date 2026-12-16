@@ -2,7 +2,11 @@
 
 A public-interest register of data breaches affecting Singapore. The project makes reports traceable, separates public disclosure from regulatory publication and records corrections against stable IDs. The website reads from the same files as its exports.
 
-**Research edition through 14 December 2026 SGT.** [Open SafeSG](https://breaches.01-digital.com/) · [Contribute evidence](CONTRIBUTING.md) · [View the data](https://breaches.01-digital.com/#data). Public reports and regulatory decisions are real. The collection is selective and has not had independent editorial sign-off. It is not a live feed or a whole-of-Singapore total. This edition has no analytics, paid AI dependency, registration or embedded submission form.
+**Research edition through 16 December 2026 SGT.** [Open SafeSG](https://breaches.01-digital.com/) · [Contribute evidence](CONTRIBUTING.md) · [View the data](https://breaches.01-digital.com/#data). Public reports and regulatory decisions are real. The collection is selective and has not had independent editorial sign-off. It is not a live feed or a whole-of-Singapore total. This edition has no analytics, paid AI dependency, registration or embedded submission form.
+
+[Latest public disclosures (RSS)](https://breaches.01-digital.com/disclosures.xml) · [Notices and advice](https://breaches.01-digital.com/notices) · [Breach guide](https://breaches.01-digital.com/guide) · [Sitemap](https://breaches.01-digital.com/sitemap.xml)
+
+The 16 December edition adds [Swee Lee](data/incidents/SG-0045.json) and [Chan Brothers](data/incidents/SG-0046.json). The estimate of 80,000 refers to potentially affected customers across two brands. Their location is unconfirmed. Earlier sources moved [SAFRA](data/incidents/SG-5248.json) and [Alexandra Central Mall](data/incidents/SG-3154.json) to their public disclosure dates. Both retain their PDPC dates.
 
 ## Run locally
 
@@ -68,7 +72,7 @@ Open [Impact](https://breaches.01-digital.com/impact.html) after building. The c
 
 SafeSG 1.0 uses a [local set of rules](src/impact.js), [published method](https://breaches.01-digital.com/#method) and [worked examples](test/impact.test.mjs). We distinguish information types, the principal exposure or disruption, confidence, potential privacy harm and separately evidenced consequences. An operational impact can be serious even if the privacy rating is unassessed. Provider links capture only relationships that have been coded. Multiple services can share an incident.
 
-Of 402 records in edition 2026-12-14.15, 238 have a defensible population band, 266 have a provisional privacy rating and 191 have both. Some population estimates describe a specified subgroup. The remaining units and bounds are preserved for inspection. The rules draw on [VERIS attributes](https://verisframework.org/attributes.html) and [ENISA’s severity methodology](https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf). All 402 profiles await independent review. SafeSG assigns no regulatory status and makes no finding of actual harm from a rating.
+Of 404 records in edition 2026-12-16.1, 238 have a defensible population band, 267 have a provisional privacy rating and 191 have both. Some population estimates describe a specified subgroup. The remaining units and bounds are preserved for inspection. The rules draw on [VERIS attributes](https://verisframework.org/attributes.html) and [ENISA’s severity methodology](https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf). All 402 profiles await independent review. SafeSG assigns no regulatory status and makes no finding of actual harm from a rating.
 
 ### Which people does the figure cover?
 
@@ -81,10 +85,10 @@ The [geography chart](https://breaches.01-digital.com/impact.html#impact?section
 | Regional | 3 | 4 |
 | Global | 1 | 2 |
 | Multiple markets with unclear extent | 2 | 3 |
-| Location unspecified | 129 | 209 |
-| Only other measures or bounds | 112 | — |
-| No usable figure found | 52 | 52 |
-| All incidents | 402 | 402 |
+| Location unspecified | 129 | 210 |
+| Only other measures or bounds | 113 | — |
+| No usable figure found | 53 | 53 |
+| All incidents | 404 | 404 |
 
 The summary groups regional, global and other cross-border counts under **Across markets**. Use **Show full breakdown** to see them separately. Select a bar and choose **Most people affected** to rank the named groups by headcount. The list rounds larger numbers to three significant figures. Open a record for its source amount and any local subsets. [Largest counts with location unspecified](https://breaches.01-digital.com/impact.html#impact?pick=gUnlocated&sort=largest)
 
@@ -96,15 +100,15 @@ A wider figure can include a Singapore subset. For [Love, Bonito in 2019](data/i
 
 ## Read the numbers
 
-Editions 2026-12-14.14 and 2026-12-14.15 add earlier public dates to 25 existing incidents, including the [Sentinel Chain registration incident](data/incidents/SG-3104.json). The PDPC publication date remains available for each. For example, [CASE’s June release](data/incidents/SG-6147.json) appeared on 23 June 2023 and dates its public warning to 22 June. For [ASA Holidays](data/incidents/SG-0040.json), the first public report described an allegation. The PDPC established the extent of the breach later. A further 286 incidents still use the PDPC publication date in the combined timeline.
+Editions 2026-12-14.14 and 2026-12-14.15 add earlier public dates to 25 existing incidents, including the [Sentinel Chain registration incident](data/incidents/SG-3104.json). The PDPC publication date remains available for each. For example, [CASE’s June release](data/incidents/SG-6147.json) appeared on 23 June 2023 and dates its public warning to 22 June. For [ASA Holidays](data/incidents/SG-0040.json), the first public report described an allegation. The PDPC established the extent of the breach later. A further 284 incidents still use the PDPC publication date in the combined timeline.
 
-The 116 public disclosures and 348 incidents with a PDPC publication overlap on 62 records. This gives 402 distinct incidents supported by 613 distinct public URLs. The regulatory timeline groups events by 342 principal publication URLs. Six of those publications each cover two separate events. Three more PDPC URLs are citations on existing incidents. The index therefore links 345 of 388 selected publications. The other 43 include decisions about unrelated obligations and unresolved cases. Only count a combined penalty once. These figures cannot establish a national penalty total.
+The 120 public disclosures and 348 incidents with a PDPC publication overlap on 64 records. This gives 404 distinct incidents supported by 618 distinct public URLs. The regulatory timeline groups events by 342 principal publication URLs. Six of those publications each cover two separate events. Three more PDPC URLs are citations on existing incidents. The index therefore links 345 of 388 selected publications. The other 43 include decisions about unrelated obligations and unresolved cases. Only count a combined penalty once. These figures cannot establish a national penalty total.
 
-The [contribution page](https://breaches.01-digital.com/#contribute) lists 16 investigations still missing an original public notice. These are a separate group from the unlinked PDPC publications. All 402 records include a first-pass, source-linked assessment. Unknown means the evidence available for that assessment was insufficient. These local classifications still require independent review.
+The [contribution page](https://breaches.01-digital.com/#contribute) lists 16 investigations still missing an original public notice. These are a separate group from the unlinked PDPC publications. All 404 records include a first-pass, source-linked assessment. Unknown means the evidence available for that assessment was insufficient. These local classifications still require independent review.
 
 An incident qualifies when a source establishes a connection to Singapore. A multi-market disclosure can qualify even if the publisher gives no Singapore breakdown. Use the geographic scope on each figure. On the timeline, search for an organisation and follow **Show all dates** to find earlier matches while retaining other filters.
 
-All timeline views close on `release.through`. Dated follow-ups to existing records may be included up to `release.updates_through`, no later than compilation. The register links to those extra updates separately. For example, Changi Airport Group updated its 10 December notice on 15 December. The incident remains on 10 December and contributes a single disclosure.
+The current day includes only reports checked by compilation time. All timeline views close on `release.through`. Dated follow-ups to existing records may be included up to `release.updates_through`, no later than compilation. The register links to those extra updates separately. For example, Changi Airport Group updated its 10 December notice on 15 December. The incident remains on 10 December and contributes a single disclosure.
 
 The 7-day, 4-week, 90-day and 365-day ranges end on the last complete Singapore calendar day of the edition. All covers the full register. Periods include both end dates. The data is intentionally frozen so a reader opening the same release later can reproduce the counts. The compact chart uses daily, weekly, monthly and annual buckets depending on range. Pattern totals use only matching incidents. Overlapping data types can add up to more than the incident count. Sectors are editorial classifications of the principal service or operator, with no denominator for measuring risk. Coverage is concentrated in late 2026. Select All to explore the historical years. Counts reflect coverage in this snapshot and cannot establish a national trend.
 
@@ -129,7 +133,7 @@ The [source index](https://breaches.01-digital.com/#sources) and footer use the 
 
 ## Collect and screen evidence
 
-The [collector guide](collectors/README.md) describes direct news and government feeds, separate outage monitoring, optional Codex screening and source checks. The maintainer has scheduled private Codex runs every four hours. Installing this package does not schedule anything. Changes to the review queue have no effect on the public snapshot. A contributor can edit the curated records and build the site without running the pipeline.
+The [collector guide](collectors/README.md) describes direct news and government feeds, separate outage monitoring, optional Codex screening and source checks. Cloudflare polls the fast news sources every 15 minutes, keeping candidates in a private inbox. The four-hour Codex run combines them with the broader source checks and historical research. The live footer reads the last full scan independently of editorial releases. It flags a delay after eight hours. An offline copy displays only its saved time. Selected [guidance](data/advisories.json) has a source and review deadline in Singapore time. Guidance never contributes to an incident count or the public RSS feed. Installing this package does not schedule anything. Changes to the review queue have no effect on the public snapshot. A contributor can edit the curated records and build the site without running the pipeline.
 
 ## Publication and reuse
 

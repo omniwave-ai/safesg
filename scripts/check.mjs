@@ -371,7 +371,10 @@ try {
       health.checks.length,
     );
     assert.equal(await p.locator(".intro .checkline").count(), 0);
-    assert.doesNotMatch(await p.locator("body").innerText(), /Older scan|Scan delayed/);
+    assert.doesNotMatch(
+      await p.locator("body").innerText(),
+      /Older scan|Scan delayed/,
+    );
     await p.locator("footer .foot-links a[href='#notices']").press("Enter");
     await p.waitForSelector(".notice-page");
     await p.locator(".notice-page .explain summary").press("Enter");
@@ -408,7 +411,7 @@ try {
     assert.equal(await p.locator(".day").count(), 28);
     const ticks = await p.locator(".day span:visible").allTextContents();
     assert(ticks.filter(Boolean).length >= 5, "Four-week date labels");
-    if (release.version === "2026-12-14.15") {
+    if (["2026-12-14.15", "2026-12-16.1"].includes(release.version)) {
       const updates = p.getByRole("region", { name: "Recent updates" });
       assert.match(await updates.innerText(), /April 2022/);
       assert.match(await updates.innerText(), /before 1 August 2026/);
@@ -417,7 +420,7 @@ try {
     await p.waitForSelector(".item");
     await count(list(28).length);
     await fit();
-    if (release.through === "2026-12-14") {
+    if (["2026-12-14", "2026-12-16"].includes(release.through)) {
       await p.click('.followups a[href^="#SG-0004"]');
       await p.waitForSelector(".detail");
       const text = await p.innerText(".detail");
@@ -460,7 +463,10 @@ try {
             ).length >= 6,
         ),
     );
-    if (width === 390 && release.version === "2026-12-14.15")
+    if (
+      width === 390 &&
+      ["2026-12-14.15", "2026-12-16.1"].includes(release.version)
+    )
       assert.equal(
         await p.locator(".story .brand img").count(),
         list(365).slice(0, 25).filter(brand).length,

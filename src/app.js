@@ -1,3 +1,4 @@
+import { pagesMeta, guide, incidentTitle } from "./pages.js";
 import { catalogue } from "./catalogue.js";
 import { batches, cancelPreload } from "./batches.js";
 import { heading, story } from "./heading.js";
@@ -135,7 +136,9 @@ const go = (page, params) => {
   location.hash = pack(page, params);
 };
 const title = (t) => {
-  document.title = t + " · SafeSG";
+  const [route] = parsed();
+  const entry = Object.hasOwn(pagesMeta, route) ? pagesMeta[route] : null;
+  document.title = (entry ? entry[0] : t) + " · SafeSG";
 };
 function download(name, text) {
   const a = document.createElement("a");
@@ -171,6 +174,7 @@ function byPublisher(publisher) {
     );
 }
 const pages = {
+  guide,
   get notices() {
     return noticesPage(records, through);
   },
@@ -188,7 +192,7 @@ const pages = {
  <p>Reports through ${end}${release.updates_through && release.updates_through > through ? ", with follow-ups through " + format(release.updates_through) : ""}.</p>
  <h2>How we count</h2><p>The timeline shows ${all("news").length} incidents by public disclosure date and ${records.length - all("news").length} by PDPC publication date. We know when ${all("occurred").length} incidents happened.</p>
  <div id=health></div><h2>Where the evidence comes from</h2><p>We link to ${urls.size} original documents, including company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting.</p>
- <details class="explain"><summary>How we check sources and outages</summary><p>The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Each footer bar represents one source check. Scanner online means the latest scan completed successfully within eight hours. The archive and downloads keep the scan recorded with each edition.</p></details>
+ <details class="explain"><summary>How we check sources and outages</summary><p>The scanner checks news feeds every 15 minutes. The four-hour review gathers evidence for possible additions. The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Each footer bar represents one source check. Scanner online means the latest scan completed successfully within eight hours. The archive and downloads keep the scan recorded with each edition.</p></details>
  <div class="sourceList">${sourceCounts
    .map(
      ([p, n]) =>
@@ -439,7 +443,7 @@ function showDetail(r, p) {
   content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r)}${others.map((x) => `<p>Same PDPC decision · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
  <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
-  title(r.organisation);
+  title(incidentTitle(r));
 }
 function showArchive(p, resume) {
   title("PDPC publication index");

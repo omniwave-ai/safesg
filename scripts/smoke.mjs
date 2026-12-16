@@ -68,6 +68,31 @@ try {
       payload.records.every((r) => ids.has(r.id)),
     "Incomplete index",
   );
+  const [robots, sitemap, guide] = await Promise.all([
+    get("robots.txt"),
+    get("sitemap.xml"),
+    get("guide"),
+  ]);
+  const base = "https://breaches.01-digital.com/";
+  check(
+    robots.includes("Sitemap: " + base + "sitemap.xml"),
+    "Sitemap unadvertised",
+  );
+  const listed = new Set(
+    Array.from(sitemap.toString().matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]),
+  );
+  check(
+    [...ids].every((id) => listed.has(base + "incidents/" + id)) &&
+      ["", "guide", "notices", "read", "data"].every((page) =>
+        listed.has(base + page),
+      ),
+    "Sitemap missing public pages",
+  );
+  check(
+    guide.includes('rel="canonical" href="' + base + 'guide"') &&
+      guide.includes("ScamShield"),
+    "Breach guide incomplete",
+  );
   const sample = index.records[0]?.id;
   if (!/^SG-\d+$/.test(sample)) throw Error("Invalid sample ID");
   const [staticPage, record] = await Promise.all([

@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { origin, canonicalIncident } from "./search.mjs";
+import { records } from "./load.mjs";
+
+const read = (name) => readFileSync("dist/" + name, "utf8");
+const sitemap = read("sitemap.xml");
+const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
+assert.equal(new Set(urls).size, urls.length);
+const expected = [
+  "",
+  "about",
+  "guide",
+  "read",
+  "data",
+  "notices",
+  "sources",
+  "patterns",
+  "organisations",
+  "impact",
+].map((path) => origin + path);
+assert.deepEqual(
+  new Set(urls),
+  new Set([...expected, ...records.map(canonicalIncident)]),
+);
+assert(read("robots.txt").includes("Sitemap: " + origin + "sitemap.xml"));
+const names = new Set();
+for (const url of urls) {
+  const name = url.slice(origin.length) || "index";
+  const html = read(name + ".html").split("<script id=payload")[0];
+  assert(html.includes('<link rel="canonical" href="' + url + '">'), name);
+  assert(!html.includes("noindex"), name);
+  assert(html.includes("<h1"), name);
+  assert(html.includes('type="application/rss+xml"'), name);
+  const data = JSON.parse(
+    html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
+  );
+  assert.equal(data.url, url);
+  assert(data.description && data.name, name);
+  assert(!names.has(data.name), name);
+  names.add(data.name);
+  if (name.startsWith("incidents/")) assert(data.citation.length > 0, name);
+}
+const rss = read("disclosures.xml");
+const links = Array.from(
+  rss.matchAll(/<item>.*?<link>(.*?)<\/link>/g),
+  (m) => m[1],
+);
+const expectedRSS = records.filter((r) => r.disclosed).map(canonicalIncident);
+assert.deepEqual(new Set(links), new Set(expectedRSS));
+assert.equal(links.length, expectedRSS.length);
+console.log(
+  urls.length,
+  "unique canonical pages and",
+  links.length,
+  "reviewed RSS disclosures",
+);

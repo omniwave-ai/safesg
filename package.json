@@ -19,7 +19,7 @@
     "freeze": "node scripts/freeze.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "node scripts/check.mjs && node scripts/status.mjs",
-    "check:hosted": "node scripts/hosted.mjs",
+    "check:hosted": "node scripts/search-check.mjs && node scripts/hosted.mjs",
     "check:live": "node scripts/smoke.mjs",
     "check:mobile": "node scripts/mobile.mjs"
   },
