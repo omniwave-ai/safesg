@@ -33,7 +33,7 @@
     "published": "2023-08-16",
     "outcome": "Financial penalty",
     "penalty_sgd": 74400,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-09-25",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
   },
   "sources": [
@@ -217,6 +217,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
       "reason": "ShopBack notified customers in several markets, including Malaysia and Indonesia. The PDPC counted users whose email addresses were exposed. The notices give no country split for the 1,457,637 users."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraph 1 records when E-Commerce Enablers notified the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers"
     }
   ],
   "figures": [

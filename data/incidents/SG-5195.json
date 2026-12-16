@@ -19,8 +19,8 @@
     "scope": "Unknown"
   },
   "disclosed": "2018-11-06",
-  "occurred": null,
-  "discovered": null,
+  "occurred": "2018-05-25",
+  "discovered": "2018-06-04",
   "notified": null,
   "regulatory": {
     "published": "2020-01-09",
@@ -55,7 +55,9 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative",
-    "disclosed": "https://www.straitstimes.com/singapore/creative-technology-deems-hacking-of-its-support-forum-a-minor-incident-but-cyber-security"
+    "disclosed": "https://www.straitstimes.com/singapore/creative-technology-deems-hacking-of-its-support-forum-a-minor-incident-but-cyber-security",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -106,6 +108,18 @@
       "field": "geography",
       "reason": "The incident concerned forum accounts. The number of Singapore users remains unknown.",
       "source": "https://www.straitstimes.com/singapore/creative-technology-deems-hacking-of-its-support-forum-a-minor-incident-but-cyber-security"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "occurred",
+      "reason": "Paragraph 3 dates the extraction of Creative’s forum user data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "discovered",
+      "reason": "Paragraph 4 says a researcher first alerted Creative on 4 June.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative"
     }
   ],
   "geography": {

@@ -26,7 +26,7 @@
   "disclosed": "2020-09-26",
   "occurred": null,
   "discovered": "2020-09-19",
-  "notified": null,
+  "notified": "2020-09-26",
   "regulatory": {
     "published": "2021-11-11",
     "outcome": "Financial penalty",
@@ -59,7 +59,8 @@
   "citations": {
     "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure",
     "disclosed": "https://www.straitstimes.com/singapore/it-database-breach-at-reddoorz-but-no-sensitive-information-compromised-says-firm",
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -119,6 +120,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers records in the Southeast Asian RedDoorz booking platform database. It counts customer records across that service, without a country split.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "notified",
+      "reason": "Paragraph 7(d) dates the breach email to all affected RedDoorz customers.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-commeasure"
     }
   ],

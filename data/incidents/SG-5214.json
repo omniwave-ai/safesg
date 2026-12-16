@@ -22,7 +22,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2017-11-06",
   "notified": null,
   "regulatory": {
     "published": "2019-08-02",
@@ -49,7 +49,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -86,6 +87,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "discovered",
+      "reason": "Paragraph 16 identifies when Horizon Fast Ferry first learned of the booking site issue. This concerns the earlier of the two ferry booking incidents.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry"
     }
   ],

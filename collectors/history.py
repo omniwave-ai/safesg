@@ -27,6 +27,7 @@ LISTS = {
     "courts": ("https://www.elitigation.sg/gd/", "/gd/s/"),
 }
 COURT = r"/gd/s/20\d\d_SG[A-Z]{2,6}_\d{1,5}"
+COURT_CITATIONS = {"SGHCA": "SGHC(A)"}
 WORDS = re.compile(
     r"data (?:breach|leak|security incident|exfiltration)|ransomware|"
     r"cyber ?(?:security incident|attack)|unauthori[sz]ed (?:access|disclosure|use)|"
@@ -104,7 +105,8 @@ def judgment(url, body):
     soup = BeautifulSoup(body, "html.parser")
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     y, court, seq = url.rsplit("/", 1)[1].split("_")
-    if title != f"[{y}] {court} {seq}":
+    citation = COURT_CITATIONS.get(court, court)
+    if title != f"[{y}] {citation} {seq}":
         raise ValueError("Judgment identity mismatch")
     for el in soup.select("style,script,nav,footer"):
         el.decompose()

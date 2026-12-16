@@ -1,25 +1,12 @@
-import { esc, format, searchRecords } from "./model.js";
-import {
-  readerSummary,
-  brand,
-  resetButton,
-  searchBox,
-  rankedCount,
-} from "./reading.js";
-import { claims, labels } from "./claims.js";
-import {
-  organisations,
-  listingDate,
-  workTypes,
-  worklists,
-  workCSV,
-} from "./public-data.js";
+import { mountChanges } from "./edition-changes.js";
+import { esc, searchRecords } from "./model.js";
+import { brand, resetButton, searchBox, rankedCount } from "./reading.js";
+import { historyPage, stamp, matchNames } from "./organisation.js";
+import { organisations, workTypes, worklists, workCSV } from "./public-data.js";
 
 export const libraryPages = ["organisations", "worklists", "releases", "api"];
 
 const entryCount = (n) => n + " incident" + (n === 1 ? "" : "s");
-const stamp = (r) =>
-  (r.disclosed ? "Disclosed " : "PDPC publication ") + format(listingDate(r));
 const source = (url, text) =>
   `<a href="${esc(url)}" target=_blank rel="noopener noreferrer">${esc(text)} ↗</a>`;
 const changesText = (c) => {
@@ -36,7 +23,8 @@ const changesText = (c) => {
 };
 function archivePage(editions, release, merges) {
   return `<h1>Dataset releases</h1>
- <p>Download any of the ${editions.length} saved editions and see what changed.</p>
+ <p>Compare ${editions.length} saved editions or subscribe to <a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}updates.xml">updates and corrections via RSS</a>.</p>
+ <div id="edition-changes"></div><h2>Download an edition</h2>
  ${merges.length ? `<details class="merge-notes"><summary>Why did the incident count change?</summary>${merges.map((m) => `<p>In ${esc(m.edition)}, ${esc(m.id)} was merged into <a href="#${m.into}">${m.into}</a>. ${esc(m.reason)} ${source(m.source, "Evidence")}</p>`).join("")}</details>` : ""}
  ${editions
    .map(
@@ -85,43 +73,21 @@ const { record } = await get(records[0].record)
 console.log(record.id, record.organisation)</code></pre>
  <p>Filter the returned records locally. The API serves the latest build. A retired ID returns a <code>merged</code> object with its replacement under <code>into</code>. For a fixed analysis use a <a href="#releases">specific edition</a>. Blank counts mean unknown. Keep the population scope and qualifier with each estimate.</p>`;
 }
-function historyPage(rows, p, pack) {
-  const first = rows[0];
-  const directory = pack("organisations", {
-    q: p.q,
-    group: p.group,
-    page: p.page,
-  });
-  return `<a class=return href="${esc(directory)}">← All organisations</a>
- <h1 class=organisation-title>${brand(first)}${esc(first.organisation)}</h1>
- <p>${entryCount(rows.length)}</p>
- ${rows
-   .map((r) => {
-     const events = [
-       ...claims(r)
-         .filter((c) => labels[c.key])
-         .map((c) => ({
-           date: c.value,
-           text:
-             labels[c.key] +
-             (c.key === "published" ? " · " + r.regulatory.outcome : ""),
-           source: c.url,
-         })),
-       ...r.updates,
-     ].sort((a, b) => b.date.localeCompare(a.date));
-     return `<section class=org-history><div class=k>${r.id} · ${stamp(r)}</div>
- <h2><a class=history-link href="${esc(pack(r.id, { from: "organisations", org: p.id, q: p.q, group: p.group, page: p.page }))}">${esc(r.title)} →</a></h2>
- <p>${esc(readerSummary(r))}</p><p class=note>${esc(rankedCount(r))} · ${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</p>
- ${events.map((e) => `<div class=history-event><time datetime="${esc(e.date)}">${format(e.date)}</time><span>${source(e.source, e.text)}</span></div>`).join("")}</section>`;
-   })
-   .join("")}`;
-}
-
 // Use the same filters for the list, URL, correction template and export.
 export function mountLibrary(
   root,
   page,
-  { records, release, requests, editions, merges, p, pack, download },
+  {
+    records,
+    release,
+    requests,
+    editions,
+    editionChanges,
+    merges,
+    p,
+    pack,
+    download,
+  },
 ) {
   const work = page === "worklists",
     group = page === "organisations";
@@ -130,8 +96,16 @@ export function mountLibrary(
   let html = "";
   if (page === "releases") html = archivePage(editions, release, merges);
   else if (page === "api") html = apiPage(records, release);
-  else if (target) html = historyPage(groups.get(target.organisation), p, pack);
-  else
+  else if (target) {
+    const state = { q: p.q, group: p.group, page: p.page };
+    html = historyPage(groups, groups.get(target.organisation), {
+      edition: release.version,
+      back: pack("organisations", state),
+      incident: (r) =>
+        pack(r.id, { from: "organisations", org: target.id, ...state }),
+      organisation: (r) => pack("organisations", { ...state, id: r.id }),
+    });
+  } else
     html = `<h1>${work ? "Contributor tasks" : "Organisation histories"}</h1>
   <p>${work ? "Find a public source to help fill a gap in the register." : "Search " + groups.size + " organisations across " + records.length + " incidents."}</p>
   <div class="library-filter filter-row">${searchBox("library-q", work ? "incidents" : "organisations")}
@@ -147,6 +121,14 @@ export function mountLibrary(
   <div id=library-results></div><div class=data-pager id=library-pager><button id=lib-left>← Previous</button><span id=lib-page></span><button id=lib-right>Next →</button></div>`;
   root.innerHTML = `<article class=library>${html}</article>`;
   const $ = (id) => root.querySelector("#" + id);
+  if (page === "releases")
+    mountChanges($("edition-changes"), {
+      editions,
+      editionChanges,
+      p,
+      pack,
+      download,
+    });
   if (!$("library-mode")) return;
   const choices = $("library-mode"),
     query = $("library-q"),
@@ -168,7 +150,7 @@ export function mountLibrary(
     const all = work
       ? lists[key].filter(matches)
       : [...groups.values()].filter(
-          (rows) => (!key || rows.length > 1) && rows.some(matches),
+          (rows) => (!key || rows.length > 1) && matchNames(rows, query.value),
         );
     const pages = Math.max(1, Math.ceil(all.length / 10));
     num = Math.min(num, pages);
@@ -196,15 +178,16 @@ export function mountLibrary(
         .slice((num - 1) * 10, num * 10)
         .map((item) => {
           const r = work ? item : item[0];
+          const via = work ? null : matchNames(item, query.value);
           const href = work
             ? pack(r.id, { ...state, from: "worklists" })
             : pack("organisations", { ...state, id: r.id });
           return `<div class=library-entry><div><a class=library-link href="${esc(href)}">${brand(r)}<b>${esc(r.organisation)}</b></a>
-   <span>${work ? r.id + " · " : ""}${stamp(r)}</span>
+   ${via?.name ? `<span>${via.label} · ${esc(via.name)}</span>` : ""}<span>${work || via?.row ? (via?.row || r).id + " · " : ""}${stamp(via?.row || r)}</span>
    ${work ? `<p>${esc(r.title)}</p><small>${esc(rankedCount(r))} · ${esc(r.profile.severity)} impact</small>` : ""}</div>${
      work
        ? `<a class=prepare href="${esc(pack("contribute", { ...state, task: key, id: r.id }))}">Prepare correction →</a>`
-       : `<span>${entryCount(item.length)} →</span>`
+       : `<span>${entryCount(item.length)}${via?.row && item.length > 1 ? " total" : ""} →</span>`
    }</div>`;
         })
         .join("") ||

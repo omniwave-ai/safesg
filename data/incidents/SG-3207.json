@@ -27,7 +27,7 @@
     "published": "2022-04-21",
     "outcome": "Financial penalty",
     "penalty_sgd": 35000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-01-12",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-geniusu"
   },
   "sources": [
@@ -107,6 +107,12 @@
       "field": "geography",
       "reason": "The response covers platform users and gives no separate count for Singapore.",
       "source": "https://app.geniusu.com/articles/3880877"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraph 1 records when GeniusU notified the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-geniusu"
     }
   ],
   "geography": {

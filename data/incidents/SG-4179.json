@@ -20,8 +20,8 @@
   },
   "disclosed": "2022-10-21",
   "occurred": null,
-  "discovered": null,
-  "notified": null,
+  "discovered": "2022-10-13",
+  "notified": "2022-10-21",
   "regulatory": {
     "published": "2024-02-22",
     "outcome": "Financial penalty",
@@ -63,7 +63,9 @@
   },
   "citations": {
     "disclosed": "https://www.channelnewsasia.com/singapore/carousell-date-breach-phone-email-7-days-later-5599866",
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "notified": "https://www.channelnewsasia.com/singapore/carousell-date-breach-phone-email-7-days-later-5599866"
   },
   "figures": [
     {
@@ -123,6 +125,18 @@
       "field": "geography",
       "reason": "The wider platform figure and the earlier Singapore account figure cannot be subtracted. One counts people and the other counts accounts. The five-market list concerns the other Carousell incident.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "discovered",
+      "reason": "Paragraphs 15–16 date the alert that revealed misuse of the API. Carousell had identified the software issue in September. This concerns the second incident in the decision.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "notified",
+      "reason": "CNA reported that Carousell emailed an initial group of affected users on 21 October.",
+      "source": "https://www.channelnewsasia.com/singapore/carousell-date-breach-phone-email-7-days-later-5599866"
     }
   ],
   "geography": {

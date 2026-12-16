@@ -17,13 +17,13 @@
   "impact": null,
   "disclosed": "2021-08-06",
   "occurred": null,
-  "discovered": null,
+  "discovered": "2021-08-03",
   "notified": null,
   "regulatory": {
     "published": "2023-04-17",
     "outcome": "Financial penalty",
     "penalty_sgd": 37000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-08-06",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
   },
   "sources": [
@@ -54,7 +54,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
   },
   "citations": {
-    "disclosed": "https://www.channelnewsasia.com/business/orangetee-data-security-breach-real-estate-2096391"
+    "disclosed": "https://www.channelnewsasia.com/business/orangetee-data-security-breach-real-estate-2096391",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -146,6 +147,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie",
       "reason": "The chart uses the customer group from the Singapore property agency’s transaction records. Its agents and employees appear separately below."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "discovered",
+      "reason": "Paragraph 8 dates the ransom demand that alerted OrangeTee & Tie to the stolen data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraphs 1–2 distinguish the PDPC’s initial inquiry from OrangeTee & Tie’s report two days later.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-orangetee-and-tie"
     }
   ],
   "figures": [

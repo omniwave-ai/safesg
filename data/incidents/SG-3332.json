@@ -32,7 +32,7 @@
     "published": "2024-08-02",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2022-10-21",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
   },
   "sources": [
@@ -111,6 +111,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd",
       "reason": "People in delivery and employee records. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "The undertaking distinguishes Geodis’s 21 October notification from Keppel’s separate notification a week later.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
     }
   ],
   "geography": {

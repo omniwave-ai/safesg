@@ -22,14 +22,14 @@
     "scope": "Unknown"
   },
   "disclosed": "2022-12-20",
-  "occurred": null,
+  "occurred": "2022-09-05",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2024-08-02",
     "outcome": "Financial penalty",
     "penalty_sgd": 120000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2022-10-28",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
   },
   "sources": [
@@ -58,7 +58,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation",
-    "disclosed": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-hit-by-data-breach"
+    "disclosed": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-hit-by-data-breach",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -127,6 +128,18 @@
       "field": "geography",
       "reason": "The announcement concerned Keppel files. It did not describe the separate delivery records held by Geodis.",
       "source": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-hit-by-data-breach"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "occurred",
+      "reason": "Paragraph 14 dates unauthorised access to the server holding Keppel’s historical files. The exact copying date remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraph 1 separates Keppel’s 28 October notification from the earlier report about Geodis.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
     }
   ],
   "figures": [

@@ -224,6 +224,64 @@ try {
     await go("archive", "#reports .publication");
     await grow("#reports");
     assert.equal(await p.locator(".publication").count(), archive.length);
+    await go("organisations?q=SITA", ".library-entry");
+    const result = p
+      .locator(".library-entry")
+      .filter({ hasText: "Singapore Airlines" });
+    assert.match(await result.innerText(), /Service provider · SITA/);
+    assert.match(await result.innerText(), /SG-2018 · Disclosed 4 Mar 2021/);
+    await go("organisations?q=sg3185", ".library-entry");
+    assert.match(
+      await p.innerText(".library-entry"),
+      /SG-3185 · Disclosed 24 May 2019/,
+    );
+    await p.click(".library-link");
+    await p.waitForSelector(".org-history");
+    assert.equal(await p.locator(".org-history").count(), 2);
+    await p.locator(".org-history .history-link").last().click();
+    await p.click(".detail .return");
+    await p.waitForSelector(".org-history .history-link:focus");
+    await go("patterns?mode=news&days=0", "#chart-export");
+    async function getDownload(selector) {
+      const [file] = await Promise.all([
+        p.waitForEvent("download"),
+        p.click(selector),
+      ]);
+      return fs.readFileSync(await file.path(), "utf8");
+    }
+    const year = select(records, release.through, { mode: "news" }).filter(
+      (r) => r.disclosed.startsWith("2024"),
+    ).length;
+    assert.ok(
+      (await getDownload("#chart-export")).includes(
+        `"public_disclosure","all","2024-01-01","2024-12-31","${year}"`,
+      ),
+    );
+    await go("releases", ".comparison-controls");
+    await p
+      .locator(".comparison-controls select")
+      .first()
+      .selectOption("2026-12-14.7");
+    await p
+      .locator(".comparison-controls select")
+      .last()
+      .selectOption("2026-12-16.6");
+    assert.match(await p.innerText(".comparison-counts"), /49 of 402/);
+    assert.equal(
+      (await getDownload(".comparison-controls button")).trim().split("\r\n")
+        .length,
+      407,
+    );
+    await p.click(".comparison-pages button:last-child");
+    await p.locator(".comparison-row .history-link").first().click();
+    await p.click(".detail .return");
+    await p.waitForSelector(".comparison-row .history-link:focus");
+    assert.match(p.url(), /page=2/);
+    assert.ok(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
     await p.clock.setFixedTime(new Date(release.through + "T23:59:00+08:00"));
     await p.goto(origin);
     await p.waitForSelector("#rows .item");

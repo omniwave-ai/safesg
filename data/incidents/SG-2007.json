@@ -27,7 +27,7 @@
     "published": "2020-02-11",
     "outcome": "Financial penalty",
     "penalty_sgd": 26000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-02-20",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sph-magazines"
   },
   "sources": [
@@ -90,6 +90,12 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.channelnewsasia.com/singapore/685000-users-affected-after-hardwarezone-hit-security-breach-5739056"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates SPH Magazines’ notification to the PDPC about HardwareZone.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sph-magazines"
     }
   ],
   "geography": {

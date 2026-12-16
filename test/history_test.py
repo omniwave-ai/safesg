@@ -17,6 +17,26 @@ class Followups(unittest.TestCase):
         self.now = datetime.now(h.direct.SGT)
         self.url = "https://www.elitigation.sg/gd/s/2025_SGHC_99991"
 
+    def test_appellate_division_citation_matches_only_its_exact_identity(self):
+        url = "https://www.elitigation.sg/gd/s/2026_SGHCA_32"
+        body = "<p>" + "sample " * 110 + "</p>"
+        page = "<title>[2026] SGHC(A) 32</title>" + body
+        self.assertFalse(h.judgment(url, page))
+        self.assertTrue(h.judgment(url, page + "<p>Data breach</p>"))
+        for citation in (
+            "[2025] SGHC(A) 32",
+            "[2026] SGHC(A) 33",
+            "[2026] SGHC 32",
+            "[2026] SGHCA 32",
+            "[2026] SGHC(A) 32 extra",
+        ):
+            with self.subTest(citation=citation), self.assertRaisesRegex(
+                ValueError, "Judgment identity mismatch"
+            ):
+                h.judgment(url, f"<title>{citation}</title>" + body)
+        with self.assertRaisesRegex(ValueError, "Judgment identity mismatch"):
+            h.judgment(url.replace("SGHCA", "SGHC"), page)
+
     def test_judgment_and_repeat(self):
         page = (
             "<title>[2025] SGHC 99991</title><p>"

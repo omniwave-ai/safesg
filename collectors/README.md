@@ -78,6 +78,21 @@ The fast Worker and local feeds share extra headline patterns in [news-terms.jso
 
 Each four-hour cycle runs the local keyword filter on cached titles and paths for cited URLs on monitored news sites. See `run.headline_replay` for matched, unmatched and unavailable counts, and `run.headline_misses` for the unmatched URLs in the private review file. Titles missing from the cache and failed retrievals are counted separately. This measures recognition of known examples only. It cannot show which stories appeared in a feed, how early the system saw them or the number of missed incidents nationwide.
 
+Each private run records the cause of a missing title in `run.headline_cache_gaps`. An uncached citation has never been fetched into this store. A failed retrieval and a missing title are different cases. `run.discovery_metrics` tracks the oldest outstanding item in each queue, failed checks and the number of distinct URLs seen on more than one monitored news feed. These counts span the retained feed history. Two publications reporting the same story can have different URLs. The scanner sends none of these review fields to the public site.
+
+### Weekly reconciliation
+
+```sh
+.local/venv/bin/python -B collectors/discovery_review.py
+.local/venv/bin/python -B collectors/discovery_review.py --check-missing 10
+```
+
+The first command is offline. The second optionally reads up to ten uncached news citations from the approved original publishers, matching the published date before testing the current headline. Both replace `.local/discovery-review.json` using a read-only database snapshot. Neither updates the evidence store, changes the queue, publishes a scanner result or creates a schedule.
+
+- Review `weekly` for cited news and SGX filings published in the seven Singapore days ending on the last scan date. SGX lead receipts are listed separately from news feed observations. Reconcile alternative URLs against the actual filing. An empty feed list can mean an article predates monitoring or fell outside a feed window. Check the first successful local poll and the original story before treating it as missed.
+- Compare publication and candidate intake by Singapore calendar date. The optional interval in seconds measures the time from feed intake to the first model screen. Imported citations do not establish first observation. The earliest retained frozen edition is a citation reference. Human editorial review and public deployment times remain unknown without their own receipts.
+- `multiple_feeds` reports repeated URLs across feeds, while `previous_outcomes` retains excluded and contextual items for false alarm checks. Compare the unmatched headlines, including indirect wording and coverage of other subjects, against these examples before adjusting either collector. A live blog or site map may contain less text than the article.
+
 ## Recent sources and notices
 
 The private worklist marks sources first observed within 24 hours using a timezone-aware local collection timestamp, even for an old article newly discovered today. The separate publication date identifies the article. A failed or undated check cannot be counted as a timely disclosure. Newly observed review candidates come first, excluding regulator decisions and items screened as unrelated. Treat every suggested match as unverified.

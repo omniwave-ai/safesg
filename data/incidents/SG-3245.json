@@ -23,7 +23,7 @@
   "disclosed": "2020-10-30",
   "occurred": null,
   "discovered": null,
-  "notified": null,
+  "notified": "2020-10-30",
   "regulatory": {
     "published": "2022-12-19",
     "outcome": "Financial penalty",
@@ -70,7 +70,8 @@
   },
   "citations": {
     "disclosed": "https://www.channelnewsasia.com/singapore/lazada-redmart-data-breach-personal-information-millions-account-1305061",
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -126,6 +127,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart",
       "reason": "The earlier total referred to accounts in RedMart’s Singapore grocery service. The PDPC later counted individuals. The account total and the people estimate cannot be added."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "notified",
+      "reason": "The PDPC records that all affected individuals were informed by email and through Lazada’s website and app.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-redmart"
     }
   ],
   "figures": [

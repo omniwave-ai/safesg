@@ -80,9 +80,22 @@
       "publisher": "Singlife",
       "role": "Organisation notice",
       "scope": "Singlife identified 323 group health customers who may have been affected. This is a possible exposure for a specific insurance plan."
+    },
+    {
+      "publisher": "Alliance Healthcare Group",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf",
+      "published": "2026-12-11",
+      "role": "Issuer filing",
+      "scope": "The group reported the outcome of KPMG’s review of the October incident and the status of the PDPC investigation."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-12-11",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf",
+      "text": "Alliance Healthcare Group said KPMG had completed its investigation and found no evidence that the data had been published online. The PDPC was still investigating as of 11 December."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -199,6 +212,12 @@
       "field": "geography",
       "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076",
       "reason": "The provider counted around 110,000 members. Three Singapore insurers reported narrower groups. These figures cannot establish a Singapore total or be added to the provider estimate."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "updates",
+      "reason": "Added the 11 December investigation update. The initial estimate of about 110,000 members is unchanged.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf"
     }
   ],
   "geography": {

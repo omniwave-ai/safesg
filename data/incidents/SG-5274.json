@@ -27,7 +27,7 @@
     "published": "2023-05-11",
     "outcome": "Directions",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-02-04",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore"
   },
   "sources": [
@@ -91,6 +91,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers Law Society of Singapore membership. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the Law Society of Singapore’s report to the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore"
     }
   ],

@@ -352,6 +352,7 @@ h1:first-child {
 }
 .week,
 .org-history h2,
+.org-mentions h2,
 .edition h2 {
   font-size: 1.125rem;
   letter-spacing: -0.025em;
@@ -3325,16 +3326,22 @@ article.library {
   gap: 16px;
   margin-top: 16px;
 }
-.org-history {
+.org-history,
+.org-mentions {
   margin: 28px 0 36px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
 }
 .org-history h2,
+.org-mentions h2,
 .edition h2 {
   margin: 8px 0;
 }
-.org-history p {
+.source-count {
+  white-space: nowrap;
+}
+.org-history p,
+.org-mentions p {
   font-size: 15px;
   margin: 7px 0;
 }
@@ -4103,4 +4110,127 @@ article.library {
 }
 .record-citation input {
   width: 100%;
+}
+
+/* Research tools share the same measure and controls as the directory. */
+.organisation-title .brand {
+  flex-shrink: 0;
+}
+.organisation-title span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.org-aliases {
+  margin-top: 8px;
+}
+.org-history .note a,
+.org-aliases a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#chart-export,
+.comparison-controls button,
+.comparison-pages button {
+  min-height: 42px;
+  padding: 0 13px;
+  font-size: var(--label-size);
+}
+#chart-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+#chart-export:disabled {
+  opacity: 0.5;
+}
+.edition-comparison {
+  margin: var(--section-space) 0;
+}
+.comparison-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin: 16px 0;
+}
+.comparison-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: var(--label-size);
+  font-weight: 550;
+  min-width: 0;
+  color: var(--muted);
+}
+.comparison-controls select {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+}
+.comparison-counts {
+  font-size: var(--label-size);
+  color: #43516a;
+  background: #f2f6ff;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+.comparison-row small {
+  display: block;
+  font-size: var(--meta-size);
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.comparison-row > span {
+  font-size: var(--label-size);
+  color: #374358;
+  line-height: 1.5;
+  text-align: right;
+}
+.comparison-row .history-link {
+  font-weight: 590;
+}
+.comparison-pages {
+  margin: 18px 0;
+}
+@media (max-width: 650px) {
+  .comparison-controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .comparison-controls select {
+    font-size: 14px;
+    padding-left: 8px;
+    padding-right: 21px;
+    background-position: right 6px center;
+  }
+  .comparison-controls button {
+    grid-column: 1/-1;
+  }
+  .comparison-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .comparison-row > span {
+    text-align: left;
+  }
+  #chart-export {
+    font-size: var(--meta-size);
+    padding-inline: 10px;
+  }
+  #summary:has(#chart-export) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+  }
 }

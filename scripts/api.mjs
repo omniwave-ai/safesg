@@ -1,3 +1,4 @@
+import { canonicalOrganisation } from "../src/pages.js";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -59,6 +60,7 @@ export function buildApi({ records, release, merges, requests }, dir = "dist") {
     ...common,
     organisations: [...groups].map(([organisation, rows]) => ({
       organisation,
+      url: canonicalOrganisation(organisation),
       incidents: rows.map((r) => r.id),
     })),
   });

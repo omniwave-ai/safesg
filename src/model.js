@@ -56,14 +56,26 @@ export const impact = (r) =>
         .join(" ")
         .trim()
     : "Count unknown";
+export const compactName = (x) =>
+  x
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^\p{L}\p{N}]/gu, "");
+export const providerNames = (r) =>
+  (
+    r.providers ??
+    r.profile?.facts?.suppliers?.map((s) => s.provider) ??
+    []
+  ).filter((x) => !x.includes("(unnamed)"));
 export function searchRecords(q) {
-  const compact = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const compact = compactName;
   const brand = compact(q || "");
   return (r) => {
     const text = [
       r.id,
       r.organisation,
       ...r.related,
+      ...providerNames(r),
       r.title,
       r.summary,
       r.sector,
@@ -75,7 +87,7 @@ export function searchRecords(q) {
     return (
       !q ||
       (brand.length >= 3 &&
-        [r.organisation, ...r.related].some((x) =>
+        [r.id, r.organisation, ...r.related, ...providerNames(r)].some((x) =>
           compact(x).includes(brand),
         )) ||
       q

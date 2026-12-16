@@ -1,6 +1,16 @@
 // Human-readable titles for both server-rendered pages and in-page navigation.
 export const origin = "https://breaches.01-digital.com/";
 export const canonicalIncident = (r) => origin + "incidents/" + r.id;
+// Stable across ordering, disclosures, and additional incidents.
+export const organisationSlug = (name) =>
+  name
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+export const canonicalOrganisation = (name) =>
+  origin + "organisations/" + organisationSlug(name);
 export const pagesMeta = {
   register: [
     "Singapore Data Breaches Today & Latest Updates",

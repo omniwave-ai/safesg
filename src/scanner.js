@@ -44,9 +44,9 @@ export function scanWarning(health) {
   const label = issue(scanStatus(health, null));
   return `<a class="scan-warning${label ? " scan-issue" : ""}" href="#sources">${label}<span class="scan-age">${label ? " · " : ""}Scan delayed</span> · Check sources ↗</a>`;
 }
-export function scannerFooter(health, id = "", live = false) {
+export function scannerFooter(health, id = "", live = false, nested = !!id) {
   const state = scanStatus(health, null);
-  const base = id ? "../index.html" : "";
+  const base = nested ? "../index.html" : "";
   const label = issue(state);
   const ticks =
     state.stamp && state.total
@@ -57,7 +57,7 @@ export function scannerFooter(health, id = "", live = false) {
     : !state.stamp
       ? "View source coverage"
       : `${state.passed} of ${state.total} checks passed`;
-  return `<footer class="wrap site-footer">
+  return `<footer class="wrap site-footer"${nested ? " data-nested" : ""}>
     <div class="scan-row${label ? " scan-issue" : ""}" aria-live="polite"${state.deadline === null ? "" : ` data-deadline="${state.deadline}"`}>
     <div class="scan-info"><span class="site-status" role="status">Status unavailable</span>${live ? "" : `<b>Source scanner${state.incomplete ? " · Incomplete scan" : ""}</b>`}
     <span>${state.stamp ? `${live ? "Last scan" : "Snapshot"} · <time datetime="${new Date(health.completed).toISOString()}">${state.stamp}</time>` : "Scan time unavailable"}</span></div>
@@ -79,7 +79,7 @@ export function scannerFooter(health, id = "", live = false) {
     <div><strong>Project</strong>
       <a href="${base}#worklists">Contributor tasks</a>
       <a href="https://github.com/omniwave-ai/safesg">GitHub ↗</a>
-      <a href="${id ? "../" : ""}disclosures.xml">RSS feed</a></div>
+      <a href="${nested ? "../" : ""}disclosures.xml">RSS feed</a></div>
     </nav>
     <div class="credit"><span>SafeSG · Independent project supported by 01 Digital</span>
     <a class="correction" href="${base}#contribute"${id ? ` data-record="${encodeURIComponent(id)}"` : ""}>Suggest a correction →</a></div>

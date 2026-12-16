@@ -4,7 +4,9 @@ A public-interest register of data breaches affecting Singapore. The project mak
 
 **Research edition through 16 December 2026 SGT.** [Open SafeSG](https://breaches.01-digital.com/) · [Contribute evidence](CONTRIBUTING.md) · [View the data](https://breaches.01-digital.com/#data). Public reports and regulatory decisions are real. The collection is selective and has not had independent editorial sign-off. It is not a live feed or a whole-of-Singapore total. This edition has no analytics, paid AI dependency, registration or embedded submission form.
 
-[Latest public disclosures (RSS)](https://breaches.01-digital.com/disclosures.xml) · [Notices and advice](https://breaches.01-digital.com/notices) · [Breach guide](https://breaches.01-digital.com/guide) · [Sitemap](https://breaches.01-digital.com/sitemap.xml)
+[Latest public disclosures (RSS)](https://breaches.01-digital.com/disclosures.xml) · [Updates and corrections (RSS)](https://breaches.01-digital.com/updates.xml) · [Notices and advice](https://breaches.01-digital.com/notices) · [Breach guide](https://breaches.01-digital.com/guide) · [Sitemap](https://breaches.01-digital.com/sitemap.xml)
+
+Edition 2026-12-16.6 adds 30 dates from PDPC documents and contemporary reporting across 22 records. These establish four incident starts, seven detections, four notifications to affected people and 15 notifications to the PDPC. No listing dates changed. [Alliance Medinet](data/incidents/SG-0022.json) includes the 11 December filing as a follow-up to the October incident.
 
 Edition 2026-12-16.5 adds the Ministry of Health’s [clarification about the Academy of Medicine Singapore incident](data/incidents/SG-5166.json) and the PDPC’s dates for detection and regulatory notification.
 
@@ -22,7 +24,7 @@ npm test
 npm run build
 ```
 
-Open `dist/offline.html` for the self-contained edition or serve only the generated directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. The hosted entry includes the latest four weeks of static links, up to 25 entries. The separate `read.html` register includes every incident and remains readable if scripts fail. Keep the full directory together for individual static evidence pages and historical downloads. The output includes JSON, flattened CSV, an RSS snapshot, a schema and SHA-256 checksums. RSS items use original source links for this edition. An item without a known publication time has no RSS pubDate.
+Open `dist/offline.html` for the self-contained edition or serve only the generated directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. The hosted entry includes the latest four weeks of static links, up to 25 entries. The separate `read.html` register includes every incident and remains readable if scripts fail. Keep the full directory together for individual static evidence pages and historical downloads. The output includes JSON, flattened CSV, two RSS feeds, a schema and SHA-256 checksums. The disclosure feed links to original sources. The updates feed links to the incident and its supporting evidence. An item without a known publication time has no RSS pubDate.
 
 For browser checks run `npm run check` with Chrome, or install Playwright Chromium and run `BROWSER_CHANNEL=chromium npm run check`. The tests cover six viewport widths, keyboard and pointer selections, search, date windows, links to sources, hash-based navigation, offline use and file equality. The frontend uses vanilla JavaScript, Motion mini, local Inter and JetBrains Mono, and build-time SVGs. See dist/THIRD-PARTY.txt after building.
 
@@ -47,6 +49,14 @@ The [notice comparison](https://breaches.01-digital.com/notices.html) covers the
 Each incident has a short reader section, including loss-of-access cases. The linked incident advice and general precautions are labelled separately. See [CSA’s breach guidance](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2020-009/), [ScamShield’s helpline](https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/) and [bank contacts](https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/). The site collects no personal details. No alert is sent.
 
 Website and app icons in `src/brands.json` have exact organisation matches, embedded image bytes and source URLs. They remain third-party marks outside the open licences. The site shows names alone for all other organisations and performs no external icon lookups. Review permission and attribution before publication.
+
+## Reproduce a finding
+
+[Organisation histories](https://breaches.01-digital.com/#organisations) group records by the primary organisation. Edition 2026-12-16.6 has 374 histories, including 25 covering multiple incidents. Searching a provider or a related name shows which incident matched. The count covers the whole organisation. A mention in another history does not add to that count. For example, [Chan Brothers Travel](https://breaches.01-digital.com/organisations/chan-brothers-travel) has separate records from 2019 and 2026.
+
+Choose **Chart CSV** on [Patterns](https://breaches.01-digital.com/patterns) to download the selected periods, including zero counts, with the date basis, filters, incident IDs and edition. For PDPC dates, the download counts distinct principal publication URLs separately from incident IDs. The dated and full register totals give context for each selection.
+
+[Compare editions](https://breaches.01-digital.com/releases) shows the net changes between two saved datasets. Each shared ID counts once. A move to an earlier listing year means the year changed between the two snapshots. The CSV preserves both dates and their basis. Incident links open the current account. Download either edition for its historical wording. The comparison index and the updates feed are regenerated from saved editions and are separate from the original checksums.
 
 ## Explore or cite a selection
 
@@ -108,11 +118,11 @@ A wider figure can include a Singapore subset. For [Love, Bonito in 2019](data/i
 
 ## Read the numbers
 
-Editions 2026-12-14.14 and 2026-12-14.15 add earlier public dates to 25 existing incidents, including the [Sentinel Chain registration incident](data/incidents/SG-3104.json). The PDPC publication date remains available for each. For example, [CASE’s June release](data/incidents/SG-6147.json) appeared on 23 June 2023 and dates its public warning to 22 June. For [ASA Holidays](data/incidents/SG-0040.json), the first public report described an allegation. The PDPC established the extent of the breach later. A further 283 incidents still use the PDPC publication date in the combined timeline.
+Editions 2026-12-14.14 and 2026-12-14.15 add earlier public dates to 25 existing incidents, including the [Sentinel Chain registration incident](data/incidents/SG-3104.json). The PDPC publication date remains available for each. For example, [CASE’s June release](data/incidents/SG-6147.json) appeared on 23 June 2023 and dates its public warning to 22 June. For [ASA Holidays](data/incidents/SG-0040.json), the first public report described an allegation. The PDPC established the extent of the breach later. In edition 2026-12-16.6, 282 incidents still use the PDPC publication date in the combined timeline.
 
-The 123 public disclosures and 348 incidents with a PDPC publication overlap on 66 records. This gives 405 distinct incidents supported by 628 distinct public URLs. The regulatory timeline groups events by 342 principal publication URLs. Six of those publications each cover two separate events. Three more PDPC URLs are citations on existing incidents. The index therefore links 345 of 388 selected publications. The other 43 include decisions about unrelated obligations and unresolved cases. Only count a combined penalty once. These figures cannot establish a national penalty total.
+The 123 public disclosures and 348 incidents with a PDPC publication overlap on 66 records. This gives 405 distinct incidents supported by 630 distinct public URLs. The regulatory timeline groups events by 342 principal publication URLs. Six of those publications each cover two separate events. Three more PDPC URLs are citations on existing incidents. The index therefore links 345 of 388 selected publications. The other 43 include decisions about unrelated obligations and unresolved cases. Only count a combined penalty once. These figures cannot establish a national penalty total.
 
-The [contribution page](https://breaches.01-digital.com/#contribute) lists 16 investigations still missing an original public notice. These are a separate group from the unlinked PDPC publications. All 404 records include a first-pass, source-linked assessment. Unknown means the evidence available for that assessment was insufficient. These local classifications still require independent review.
+The [contribution page](https://breaches.01-digital.com/#contribute) lists 16 investigations still missing an original public notice. These are a separate group from the unlinked PDPC publications. All 405 records include a first-pass, source-linked assessment. Unknown means the evidence available for that assessment was insufficient. These local classifications still require independent review.
 
 An incident qualifies when a source establishes a connection to Singapore. A multi-market disclosure can qualify even if the publisher gives no Singapore breakdown. Use the geographic scope on each figure. On the timeline, search for an organisation and follow **Show all dates** to find earlier matches while retaining other filters.
 

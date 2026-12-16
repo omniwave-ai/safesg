@@ -23,7 +23,7 @@
   },
   "disclosed": "2020-10-31",
   "occurred": null,
-  "discovered": null,
+  "discovered": "2020-10-30",
   "notified": null,
   "regulatory": {
     "published": "2023-03-10",
@@ -66,7 +66,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international",
-    "disclosed": "https://www.straitstimes.com/tech/personal-data-from-28-million-eatigo-accounts-stolen-put-up-for-sale-online"
+    "disclosed": "https://www.straitstimes.com/tech/personal-data-from-28-million-eatigo-accounts-stolen-put-up-for-sale-online",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -169,6 +170,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international",
       "reason": "CNA reported that the listing named Singapore, Hong Kong and Thailand. The PDPC counted about 2.76 million users overall. The Singapore estimate counts accounts, including older ones."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "discovered",
+      "reason": "Paragraph 4 says Eatigo received alerts from the PDPC, a user and a journalist on the same day.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-eatigo-international"
     }
   ],
   "figures": [

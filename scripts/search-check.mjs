@@ -1,3 +1,5 @@
+import { organisations } from "../src/public-data.js";
+import { canonicalOrganisation, organisationSlug } from "../src/pages.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { origin, canonicalIncident } from "./search.mjs";
@@ -7,6 +9,21 @@ const read = (name) => readFileSync("dist/" + name, "utf8");
 const sitemap = read("sitemap.xml");
 const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
 assert.equal(new Set(urls).size, urls.length);
+const groups = organisations(records);
+for (const [org, rows] of groups) {
+  const html = read("organisations/" + organisationSlug(org) + ".html");
+  assert(
+    html.includes('rel="canonical" href="' + canonicalOrganisation(org) + '"'),
+  );
+  assert.equal(html.includes("noindex"), rows.length === 1);
+  assert.equal(
+    (html.match(/class=org-history>/g) || []).length >= rows.length,
+    true,
+  );
+  for (const r of rows)
+    assert(html.includes('href="../incidents/' + r.id + '.html"'));
+  if (rows.length > 1) assert(urls.includes(canonicalOrganisation(org)));
+}
 const expected = [
   "",
   "about",
@@ -21,7 +38,13 @@ const expected = [
 ].map((path) => origin + path);
 assert.deepEqual(
   new Set(urls),
-  new Set([...expected, ...records.map(canonicalIncident)]),
+  new Set([
+    ...expected,
+    ...records.map(canonicalIncident),
+    ...[...groups]
+      .filter(([, rows]) => rows.length > 1)
+      .map(([org]) => canonicalOrganisation(org)),
+  ]),
 );
 assert(read("robots.txt").includes("Sitemap: " + origin + "sitemap.xml"));
 const names = new Set();

@@ -106,7 +106,7 @@ async function check() {
   const timeout = setTimeout(() => request.abort(), 6000);
   try {
     const r = await fetch(
-      correction.dataset.record ? "../status.json" : "status.json",
+      row.closest("[data-nested]") ? "../status.json" : "status.json",
       {
         cache: "no-store",
         credentials: "omit",

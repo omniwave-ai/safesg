@@ -1,3 +1,4 @@
+import { providerNames } from "./model.js";
 // The initial search index includes every record, independent of the displayed batch.
 export function timelineRow(r) {
   const {
@@ -41,6 +42,7 @@ export function timelineRow(r) {
       publication_url: regulatory.publication_url,
     },
     updates,
+    ...(providerNames(r).length ? { providers: providerNames(r) } : {}),
     sourceCount: r.sources.length,
     profile: { scale: { people, qualifier } },
     geography: { population_scope: r.geography.population_scope },

@@ -1,0 +1,96 @@
+import {
+  esc,
+  format,
+  impact,
+  compactName,
+  providerNames,
+  listingDate,
+} from "./model.js";
+import { readerSummary, brand, rankedCount } from "./reading.js";
+import { claims, labels } from "./claims.js";
+import { scopeLabel } from "./geography.js";
+import { canonicalOrganisation } from "./pages.js";
+
+const evidence = (url, text) =>
+  `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
+export const stamp = (r) =>
+  (r.disclosed ? "Disclosed " : "PDPC publication ") + format(listingDate(r));
+
+// Only names, linked providers and identifiers belong in the name directory.
+// A reference in the summary does not establish an organisational relationship.
+export function matchNames(rows, term) {
+  const key = compactName(term);
+  const matches = (x) => compactName(x).includes(key);
+  if (!key || matches(rows[0].organisation)) return { direct: true };
+  const byId = rows.find((r) => matches(r.id));
+  if (byId) return { direct: true, row: byId };
+  // A supplier often appears among the related names as well.
+  for (const row of rows) {
+    const name = providerNames(row).find(matches);
+    if (name) return { label: "Service provider", name, row };
+  }
+  for (const row of rows) {
+    const name = row.related.find(matches);
+    if (name) return { label: "Related name", name, row };
+  }
+  return null;
+}
+export function historyPage(
+  groups,
+  rows,
+  { edition, back, incident, organisation, marks, standalone = false },
+) {
+  const first = rows[0],
+    name = first.organisation;
+  const link = (n) =>
+    groups.has(n) && n !== name
+      ? `<a href="${esc(organisation(groups.get(n)[0]))}">${esc(n)} →</a>`
+      : esc(n);
+  const providers = new Set(rows.flatMap(providerNames));
+  const related = [...new Set(rows.flatMap((r) => r.related))].filter(
+    (n) => n !== name && !providers.has(n),
+  );
+  const url = canonicalOrganisation(name);
+  const inbound = [...groups].filter(
+    ([n, items]) =>
+      n !== name &&
+      items.some(
+        (r) => r.related.includes(name) || providerNames(r).includes(name),
+      ),
+  );
+  return `<a class=return href="${esc(back)}">← All organisations</a>
+ <h1 class=organisation-title>${brand(first, { library: marks, eager: true })}<span>${esc(name)}</span></h1>
+ <p>${rows.length} incident${rows.length === 1 ? "" : "s"} · ${standalone ? "Edition " + esc(edition) : `<a href="${url}">Permanent link ↗</a>`}</p>
+ ${related.length ? `<p class="note org-aliases">Related names · ${related.map(link).join(", ")}</p>` : ""}
+ ${rows
+   .map((r) => {
+     const events = [
+       ...claims(r)
+         .filter((c) => labels[c.key])
+         .map((c) => ({
+           date: c.value,
+           text:
+             labels[c.key] +
+             (c.key === "published" ? " · " + r.regulatory.outcome : ""),
+           source: c.url,
+         })),
+       ...r.updates,
+     ].sort((a, b) => b.date.localeCompare(a.date));
+     const suppliers = (r.profile.facts.suppliers || []).filter(
+       (x) => x.provider !== name && !x.provider.includes("(unnamed)"),
+     );
+     const amount = r.impact
+       ? evidence(r.citations.impact, impact(r)) +
+         " · " +
+         esc(scopeLabel(r.impact.scope))
+       : esc(rankedCount(r));
+     return `<section class=org-history><div class=k>${r.id} · ${stamp(r)}</div>
+   <h2><a class=history-link href="${esc(incident(r))}">${esc(r.title)} →</a></h2>
+   <p>${esc(readerSummary(r))}</p>
+   <p class=note>${amount} · <span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
+   ${suppliers.map((x) => `<p class=note>Service provider · ${link(x.provider)} · ${evidence(x.source, x.service)}</p>`).join("")}
+   ${events.map((e) => `<div class=history-event><time datetime="${esc(e.date)}">${format(e.date)}</time><span>${evidence(e.source, e.text)}</span></div>`).join("")}</section>`;
+   })
+   .join("")}
+ ${inbound.length ? `<section class=org-mentions><h2>Mentioned in other histories</h2><p class=note>These references are separate from the incident count above.</p><p>${inbound.map(([n]) => link(n)).join(" · ")}</p></section>` : ""}`;
+}

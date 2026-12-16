@@ -25,13 +25,13 @@
   },
   "disclosed": "2020-11-18",
   "occurred": null,
-  "discovered": null,
+  "discovered": "2020-11-13",
   "notified": null,
   "regulatory": {
     "published": "2022-07-14",
     "outcome": "Financial penalty",
     "penalty_sgd": 67000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-11-17",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
   },
   "sources": [
@@ -63,7 +63,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
-    "disclosed": "https://www.coindesk.com/markets/2020/11/18/crypto-exchange-liquid-says-user-data-possibly-exposed-in-security-breach"
+    "disclosed": "https://www.coindesk.com/markets/2020/11/18/crypto-exchange-liquid-says-user-data-possibly-exposed-in-security-breach",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -134,6 +135,18 @@
       "field": "figures",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
       "reason": "Separated components or earlier measures from the full population. 362,035 customers."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "discovered",
+      "reason": "Paragraph 6 dates the provider alert that prompted Quoine to investigate unrequested account changes.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates Quoine’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
     }
   ],
   "geography": {

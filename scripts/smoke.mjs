@@ -106,6 +106,50 @@ try {
       record.edition === manifest.version,
     "Incident page or evidence missing",
   );
+  const [directory, changes, updates] = await Promise.all([
+    json("api/v1/organisations.json"),
+    json("releases/changes.json"),
+    get("updates.xml"),
+  ]);
+  check(
+    directory.edition === manifest.version &&
+      changes.at(-1)?.version === manifest.version,
+    "Outdated organisation index or edition comparison",
+  );
+  const repeated = directory.organisations.filter(
+    (o) => o.incidents.length > 1,
+  );
+  check(
+    repeated.every((o) => listed.has(o.url)),
+    "Missing organisation in sitemap",
+  );
+  if (repeated.length) {
+    const { url, incidents } = repeated[0];
+    if (
+      !url.startsWith(base) ||
+      !/^organisations\/[a-z0-9-]+$/.test(url.slice(base.length))
+    )
+      throw Error("Invalid organisation path");
+    const history = await get(url.slice(base.length));
+    check(
+      incidents.every((id) => history.includes("incidents/" + id + ".html")),
+      "Incomplete organisation history",
+    );
+  }
+  const feed = updates.toString();
+  const keys = [...feed.matchAll(/<guid [^>]*>([^<]+)<\/guid>/g)].map(
+    (m) => m[1],
+  );
+  check(
+    feed.includes("<rss ") &&
+      keys.length > 0 &&
+      keys.length === new Set(keys).size &&
+      keys.length === feed.split("<item>").length - 1,
+    "Missing or duplicate RSS updates",
+  );
+  report.organisations = directory.organisations.length;
+  report.editions = changes.length;
+  report.updates = keys.length;
   const names = Object.keys(manifest.sha256);
   check(
     names.length > 0 &&

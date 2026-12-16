@@ -34,7 +34,7 @@
     "published": "2023-06-22",
     "outcome": "Financial penalty",
     "penalty_sgd": 68000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-10-19",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
   },
   "sources": [
@@ -176,6 +176,12 @@
       "field": "geography",
       "source": "https://www.channelnewsasia.com/singapore/fullerton-health-vendor-hit-hackers-exposing-customer-data-police-report-lodged-5632081",
       "reason": "Fullerton told CNA the incident was confined to its Singapore operations. The PDPC later counted 133,866 direct patients and 23,034 employees of corporate clients. Where they lived was not reported."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates Fullerton’s notification to 19 October and Agape’s separate report to 21 October.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fullerton-healthcare-and-agape-cp-holdings"
     }
   ],
   "figures": [

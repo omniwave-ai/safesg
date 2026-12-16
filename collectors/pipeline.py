@@ -7,7 +7,8 @@ import os
 import sqlite3
 import sys
 import discover
-import early
+import discovery_review
+from discovery_review import headline_replay
 import verify
 import audit
 from collections import Counter
@@ -156,29 +157,6 @@ def latest_signals(db, checks):
     return rows
 
 
-def headline_replay(db, grouped):
-    """Check keyword coverage on previously cited news, independent of live feed reach."""
-    publishers = {urlsplit(direct.FEEDS[key]).hostname for key in early.NEWS}
-    publishers.add("theindependent.sg")
-    counts = {"matched": 0, "unmatched": 0, "unavailable": 0}
-    misses = []
-    for url in sorted(grouped):
-        u = urlsplit(url)
-        if u.hostname not in publishers or not direct.publisher(url):
-            continue
-        row = db.execute(
-            "select title from evidence where url=? and error is null", (url,)
-        ).fetchone()
-        if not row or not row[0]:
-            counts["unavailable"] += 1
-        elif direct.news_hint(u.path, row[0]):
-            counts["matched"] += 1
-        else:
-            counts["unmatched"] += 1
-            misses.append(url)
-    return {"counts": counts, "misses": misses}
-
-
 def cycle(db, limit, batch, citations=0, refresh=0):
     report = {"started": verify.now(), "errors": []}
     grouped = crosscheck.sources()
@@ -231,6 +209,7 @@ def cycle(db, limit, batch, citations=0, refresh=0):
     replay = headline_replay(db, grouped)
     report["headline_replay"] = replay["counts"]
     report["headline_misses"] = replay["misses"]
+    report["headline_cache_gaps"] = replay["cache_gaps"]
     report["articles"] = articles
     report["coverage"] = crosscheck.coverage(grouped, articles)
     if any(i["conflicts"] for i in articles):
@@ -303,6 +282,9 @@ def main():
         verify.prepare(db)
         report = cycle(db, args.fetch, args.codex, args.citations, args.refresh)
         review = export(db)
+        report["discovery_metrics"] = discovery_review.metrics(
+            report, review, discovery_review.channels(db)
+        )
         coverage = health.snapshot(db, report)
         db.close()
         write_queue(target / "worklist.csv", review)
@@ -399,6 +381,7 @@ def main():
                         "coverage",
                         "headline_leads",
                         "headline_misses",
+                        "headline_cache_gaps",
                     )
                 },
                 "rechecks": {

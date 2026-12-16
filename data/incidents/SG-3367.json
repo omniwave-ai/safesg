@@ -25,7 +25,7 @@
     "published": "2025-12-04",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2025-02-13",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
   },
   "sources": [
@@ -117,6 +117,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
       "reason": "The company reported notifying online customers. The later count covers order email addresses linked to about 200,000 past and current customers of two businesses. Neither source gives the Singapore share."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "The undertaking records when Noel Gifts notified the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
     }
   ],
   "geography": {

@@ -20,14 +20,14 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2017-08-18",
   "discovered": null,
-  "notified": null,
+  "notified": "2017-08-24",
   "regulatory": {
     "published": "2020-01-09",
     "outcome": "Financial penalty",
     "penalty_sgd": 34000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2017-08-22",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
   },
   "sources": [
@@ -48,7 +48,9 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -90,6 +92,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "occurred",
+      "reason": "Paragraph 6 dates the unauthorised access to GlobalSign.in’s mailing platform. The emails went out the following day.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraphs 1 and 8 record MSIG’s notification to the PDPC about the GlobalSign.in platform.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "notified",
+      "reason": "Paragraph 10(d) dates the apology email to affected MSIG customers. The earlier website alert was public.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-obligations-by-globalsignin-pte-ltd"
     }
   ],

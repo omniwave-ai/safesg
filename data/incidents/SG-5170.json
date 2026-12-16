@@ -28,7 +28,7 @@
     "published": "2022-07-14",
     "outcome": "Financial penalty",
     "penalty_sgd": 10000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-06-01",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house"
   },
   "sources": [
@@ -109,6 +109,12 @@
       "field": "figures",
       "source": "https://www.straitstimes.com/tech/tech-news/audio-house-customer-data-possibly-stolen-by-hackers",
       "reason": "Kept affected groups, different measures and earlier estimates separate. 180,000 customers."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "Paragraph 1 records Audio House’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house"
     }
   ],
   "geography": {

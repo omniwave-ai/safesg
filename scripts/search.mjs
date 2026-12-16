@@ -1,3 +1,5 @@
+import { organisations } from "../src/public-data.js";
+import { canonicalOrganisation, organisationSlug } from "../src/pages.js";
 import {
   pagesMeta,
   incidentTitle,
@@ -21,16 +23,25 @@ const indexPages = [
   "about",
 ];
 const address = (key) => origin + (key === "register" ? "" : key);
-export function metadata(key, r, modified) {
-  const url = r ? canonicalIncident(r) : address(key);
-  const [title, description] = r
+export function metadata(key, r, modified, history) {
+  const url = history
+    ? canonicalOrganisation(history[0].organisation)
+    : r
+      ? canonicalIncident(r)
+      : address(key);
+  const [title, description] = history
     ? [
-        incidentTitle(r),
-        r.summary.length > 175
-          ? r.summary.slice(0, 170).replace(/\s+\S*$/, "") + "…"
-          : r.summary,
+        history[0].organisation + " · Incident history",
+        `See ${history.length} recorded incident${history.length === 1 ? "" : "s"} for ${history[0].organisation} with dates, sources and reported impact in Singapore’s breach register.`,
       ]
-    : pagesMeta[key];
+    : r
+      ? [
+          incidentTitle(r),
+          r.summary.length > 175
+            ? r.summary.slice(0, 170).replace(/\s+\S*$/, "") + "…"
+            : r.summary,
+        ]
+      : pagesMeta[key];
   const page = {
     "@context": "https://schema.org",
     "@type": key === "register" ? "CollectionPage" : "WebPage",
@@ -45,9 +56,17 @@ export function metadata(key, r, modified) {
     page.citation = r.sources.map((s) => s.url);
     page.about = { "@type": "Thing", name: r.title };
   }
+  if (history) {
+    page["@type"] = "CollectionPage";
+    page.hasPart = history.map((item) => ({
+      "@type": "WebPage",
+      url: canonicalIncident(item),
+    }));
+  }
   if (key === "guide") page.dateModified = "2026-12-16";
   return `<title>${esc(title)} · SafeSG</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="SafeSG public disclosures" href="${origin}disclosures.xml">
+<link rel="alternate" type="application/rss+xml" title="SafeSG updates and corrections" href="${origin}updates.xml">
 <meta property="og:title" content="${esc(title)} · SafeSG"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(description)}">
 <script type="application/ld+json">${JSON.stringify(page).replaceAll("<", "\\u003c")}</script>`;
 }
@@ -72,6 +91,8 @@ export function searchFiles(write, records, release, modified) {
   // Incident dates can predate the register by years. Use verified changes only.
   for (const r of records)
     links.push([canonicalIncident(r), modified.get(r.id)]);
+  for (const [name, rows] of organisations(records))
+    if (rows.length > 1) links.push([canonicalOrganisation(name), null]);
   write(
     "sitemap.xml",
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -132,6 +153,9 @@ export function sectionPreview(key, records, release) {
       ) +
       '<p><a href="guide">What to do after a breach</a></p>' +
       latest;
+  else if (key === "releases")
+    content =
+      '<p><a href="releases/index.json">Saved editions</a> · <a href="updates.xml">Updates and corrections RSS</a></p>';
   else if (key === "data")
     content =
       "<p>" +
@@ -160,7 +184,18 @@ export function sectionPreview(key, records, release) {
       "<h2>Known public disclosures by year</h2><ul>" +
       [...counts].map(([k, v]) => "<li>" + k + " · " + v + "</li>").join("") +
       "</ul>";
-  } else if (key === "impact" || key === "organisations") content = latest;
+  } else if (key === "organisations") {
+    content =
+      "<h2>Organisations with multiple incidents</h2><ul>" +
+      [...organisations(records)]
+        .filter(([, rows]) => rows.length > 1)
+        .map(
+          ([name, rows]) =>
+            `<li><a href="organisations/${organisationSlug(name)}.html">${esc(name)} · ${rows.length} incidents</a></li>`,
+        )
+        .join("") +
+      "</ul>";
+  } else if (key === "impact") content = latest;
   return (
     "<h1>" + esc(title) + "</h1><p>" + esc(summary) + "</p>" + content + browse
   );

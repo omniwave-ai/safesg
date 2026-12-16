@@ -1,3 +1,7 @@
+import { buildChanges } from "./changes.mjs";
+import { organisations } from "../src/public-data.js";
+import { historyPage } from "../src/organisation.js";
+import { organisationSlug } from "../src/pages.js";
 import {
   canonicalIncident,
   metadata,
@@ -126,7 +130,7 @@ const clock = (
   })
 ).outputFiles[0].text;
 const footer = (id, view = "offline") => {
-  let html = scannerFooter(health, id);
+  let html = scannerFooter(health, id, false, !!id || view === "organisation");
   // The offline app uses fragments. Static reader links to interactive tools
   // need to leave the reader, while the website has standalone page routes.
   if (view === "web")
@@ -164,6 +168,8 @@ write(
   X-Robots-Tag: noindex
 /api/*
   X-Robots-Tag: noindex
+/updates.xml
+  Content-Type: application/rss+xml; charset=utf-8
 /disclosures.xml
   Content-Type: application/rss+xml; charset=utf-8
 /navigation.json
@@ -210,6 +216,9 @@ const { editions, modified } = buildEditions({
   ...outputs,
   "manifest.json": manifest,
 });
+const { editionChanges, updates } = buildChanges(editions);
+write("updates.xml", updates);
+write("releases/changes.json", JSON.stringify(editionChanges));
 buildApi({ ...data, requests });
 for (const [name, bytes] of Object.entries(outputs)) write(name, bytes);
 write("manifest.json", manifest);
@@ -220,10 +229,50 @@ const fallback = select(records, release.through, { mode: "listed" })
       `<p>${listingDate(r)} · ${r.disclosed ? "Disclosed" : "PDPC publication"} · <a href="incidents/${r.id}.html">${esc(r.title)}</a></p>`,
   )
   .join("");
+const orgGroups = organisations(records);
+const paths = new Set();
+fs.mkdirSync(dir + "organisations", { recursive: true });
+const historyMarks = Object.fromEntries(
+  Object.entries(marks).map(([k, v]) => [k, { ...v, icon: "../" + v.icon }]),
+);
+for (const [name, rows] of orgGroups) {
+  const slug = organisationSlug(name);
+  if (!slug || paths.has(slug))
+    throw Error("Missing or duplicate organisation path for " + name);
+  paths.add(slug);
+  const history = historyPage(orgGroups, rows, {
+    edition: release.version,
+    back: "../organisations.html",
+    standalone: true,
+    marks: historyMarks,
+    incident: (r) => "../incidents/" + r.id + ".html",
+    organisation: (r) => organisationSlug(r.organisation) + ".html",
+  });
+  write(
+    "organisations/" + slug + ".html",
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("organisation", null, null, rows)}${rows.length === 1 ? '<meta name="robots" content="noindex">' : ""}<link rel=stylesheet href="../style.css"><main class=wrap><article class=library>${history}</article></main>${footer("", "organisation")}</html>`,
+  );
+}
+for (const file of fs.readdirSync(dir + "organisations")) {
+  if (/^[a-z0-9-]+\.html$/.test(file) && !paths.has(file.slice(0, -5)))
+    fs.unlinkSync(dir + "organisations/" + file);
+}
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG</a>${detail(r, release.version).replaceAll('href="#guide"', 'href="../guide"').replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG</a>${detail(
+      r,
+      release.version,
+    )
+      .replace(
+        `href="#organisations?id=${r.id}"`,
+        `href="../organisations/${organisationSlug(r.organisation)}.html"`,
+      )
+      .replaceAll('href="#guide"', 'href="../guide"')
+      .replaceAll(
+        'href="#',
+        'href="../index.html#',
+      )}</article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
   write(
@@ -316,6 +365,7 @@ const starter = `<div id="starter">${first}
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div></div>`;
 const complete = {
+  editionChanges,
   ...data,
   editions,
   archive,

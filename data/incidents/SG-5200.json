@@ -38,7 +38,7 @@
   },
   "disclosed": "2024-07-25",
   "occurred": null,
-  "discovered": null,
+  "discovered": "2024-06-24",
   "notified": null,
   "regulatory": {
     "published": "2025-07-03",
@@ -91,7 +91,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic",
-    "disclosed": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/"
+    "disclosed": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -165,6 +166,12 @@
       "field": "related",
       "reason": "The ministry’s initial statement names the 12 lenders that used the affected vendor.",
       "source": "https://www.mlaw.gov.sg/newsroom/news/statement-by-minlaw-on-a-data-breach-involving-system-of-third-party-it-vendor-engaged-by-lmls/"
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "discovered",
+      "reason": "Paragraph 6 dates Ezynetic’s discovery of the loss of access to its system. The precise start of the incident remains uncertain.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ezynetic"
     }
   ],
   "geography": {

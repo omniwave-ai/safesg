@@ -1,3 +1,4 @@
+import { chartCSV } from "./chart-export.js";
 import { pagesMeta, guide, incidentTitle } from "./pages.js";
 import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
@@ -187,7 +188,7 @@ const pages = {
   },
   get data() {
     return `<h2>All files</h2><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
- <p>For comparisons, use one date basis and cite the edition. <a href="#method">Read the methodology →</a></p>
+ <p>Use one date basis and cite the edition. <a href="#releases">Compare editions →</a> · <a href="#method">Methodology</a></p>
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
  <p>The filtered CSV respects your selection. Full downloads cover the whole edition. Dashes and blank values mean unknown.</p>
@@ -397,7 +398,7 @@ function article(page, p) {
       );
 }
 function showDetail(r, p) {
-  const fromList = ["worklists", "organisations"].includes(p.from);
+  const fromList = ["worklists", "organisations", "releases"].includes(p.from);
   const back =
     returnTo?.url.startsWith("#archive") && returnTo.id === location.hash
       ? returnTo.url
@@ -406,6 +407,8 @@ function showDetail(r, p) {
             q: p.q,
             task: p.task,
             group: p.group,
+            before: p.before,
+            after: p.after,
             page: p.page,
             id: p.org,
           })
@@ -427,7 +430,7 @@ function showDetail(r, p) {
       x.id !== r.id &&
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
-  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
+  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
  <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(incidentTitle(r));
@@ -566,7 +569,7 @@ function present(page, p, r) {
           : page === "worklists" || (r && p.from === "worklists")
             ? "contribute"
             : libraryPages.includes(page) ||
-                (r && ["data", "organisations"].includes(p.from))
+                (r && ["data", "organisations", "releases"].includes(p.from))
               ? "data"
               : (r && p.from === "impact") || page === "method"
                 ? "impact"
@@ -584,10 +587,15 @@ function present(page, p, r) {
       pack,
       download,
       editions,
+      editionChanges: payload.editionChanges,
       merges,
       requests,
     });
-    title(content.querySelector("h1").textContent);
+    if (page === "organisations" && p.id)
+      document.title =
+        content.querySelector("h1").textContent.trim() +
+        " · Organisation history · SafeSG";
+    else title(content.querySelector("h1").textContent);
   } else if (page === "impact") {
     title("Scope and impact");
     impactPage(content, records, p, pack, saveFile);
@@ -693,7 +701,7 @@ function directory(page, p, resume) {
  <div id="chart"></div>
  <div id=summary class=split><span id=count aria-live=polite></span><button id=clear hidden></button>${
    patterns
-     ? ""
+     ? `<button type="button" id="chart-export" aria-label="Download chart data as CSV">ICON_Download01 Chart CSV</button>`
      : `<label class=sorter>Sort by <select id=sort aria-label="Sort by">${Object.entries(
          orders,
        )
@@ -852,7 +860,7 @@ function directory(page, p, resume) {
         : [];
     earlier.hidden = !outside.length && !more.length;
     earlier.innerHTML = outside.length
-      ? `<a href="${esc(pack(page, { ...params(), days: 0, bin: null }))}">Show all dates · ${outside.length} more ${outside.length === 1 ? "match" : "matches"} →</a>`
+      ? `<a href="${esc(pack(page, { ...params(), days: 0, bin: null }))}">Show all dates · ${outside.length + visible.length} ${outside.length + visible.length === 1 ? "match" : "matches"} →</a>`
       : "";
     for (const { other, count } of more) {
       const moreURL = pack(page, {
@@ -891,6 +899,20 @@ function directory(page, p, resume) {
         .querySelector('.day[data-i="' + selected + '"]')
         ?.focus({ preventScroll: true });
     };
+    if (patterns) {
+      $("chart-export").disabled = !list.length;
+      $("chart-export").onclick = () =>
+        download(
+          "safesg-" +
+            release.version +
+            "-" +
+            mode +
+            "-" +
+            (period || "all") +
+            ".csv",
+          chartCSV(records, release, filters()),
+        );
+    }
     const days = buckets(list, through, mode, period);
     chart.innerHTML = timelineChart(days, { through, mode, period, bin });
     chart.querySelectorAll(".day").forEach((b) => {

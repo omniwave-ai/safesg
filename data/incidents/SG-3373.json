@@ -30,7 +30,7 @@
     "published": "2025-03-27",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-03-29",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd"
   },
   "sources": [
@@ -108,6 +108,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd",
       "reason": "The figure covers the jewellery website’s customers. The business held country information but the public account gives no customer split."
+    },
+    {
+      "edition": "2026-12-16.6",
+      "field": "regulatory",
+      "reason": "The undertaking dates Poh Heng Jewellery’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-poh-heng-jewellery-pte-ltd"
     }
   ],
   "geography": {
