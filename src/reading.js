@@ -10,11 +10,11 @@ export function resetButton(id = "reset") {
 }
 
 // Only reviewed organisation matches use local website icons. No requests to logo services.
-export function brand(r) {
+export function brand(r, {eager = false, library = icons} = {}) {
   const name = r.organisation;
-  const mark = Object.hasOwn(icons, name) && icons[name];
+  const mark = Object.hasOwn(library, name) && library[name];
   return mark
-    ? `<span class="brand official${mark.dark ? " reversed" : ""}" aria-hidden="true"><img width="30" height="30" alt="" src="${esc(mark.icon)}"></span>`
+    ? `<span class="brand official${mark.dark ? " reversed" : ""}" aria-hidden="true"><img width="30" height="30" loading="${eager || mark.icon.startsWith("data:") ? "eager" : "lazy"}" decoding="async" alt="" src="${esc(mark.icon)}"></span>`
     : "";
 }
 

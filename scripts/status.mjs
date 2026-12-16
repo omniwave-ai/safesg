@@ -46,6 +46,8 @@ try {
           json: result ? { site: "SafeSG", scan } : {},
         });
       }
+      if (u.pathname.startsWith("/marks/"))
+        return route.fulfill({ path: "dist" + u.pathname });
       if (u.pathname !== "/") errors.push(u.pathname);
       return route.fulfill({ contentType: "text/html", body });
     });
@@ -56,7 +58,7 @@ try {
       const wait = (state) =>
         p.waitForSelector('.site-status[data-state="' + state + '"]');
       await wait("online");
-      assert.equal(await status.innerText(), "Online");
+      assert.equal(await status.innerText(), "Scanner online");
       assert.match(await p.locator(".scan-info").innerText(), /Last scan/);
       result = false;
       await p.clock.fastForward(60001);
@@ -138,9 +140,10 @@ try {
       await p.reload();
       const footer = await p.locator("footer").innerText();
       if (!data) assert.match(footer, /Scan time unavailable/);
-      else if (!data.cycle_ok) assert.match(footer, /Incomplete scan/);
-      else assert.match(footer, /checks passed/);
-      if (javaScriptEnabled && data) assert.match(footer, /Older scan/);
+      else if (!data.cycle_ok && !javaScriptEnabled)
+        assert.match(footer, /Incomplete scan/);
+      else if (!javaScriptEnabled) assert.match(footer, /checks passed/);
+      if (javaScriptEnabled) assert.doesNotMatch(footer, /Older scan/);
       assert.equal(
         await p.evaluate(
           () => document.documentElement.scrollWidth - innerWidth,

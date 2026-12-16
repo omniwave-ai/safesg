@@ -42,7 +42,7 @@ function issue({ incomplete, stamp }) {
 // This warning belongs beside the results. A complete, recent scan needs no banner.
 export function scanWarning(health) {
   const label = issue(scanStatus(health, null));
-  return `<a class="scan-warning${label ? " scan-issue" : ""}" href="#sources">${label}<span class="scan-age">${label ? " · " : ""}Older scan</span> · Coverage may have gaps ↗</a>`;
+  return `<a class="scan-warning${label ? " scan-issue" : ""}" href="#sources">${label}<span class="scan-age">${label ? " · " : ""}Older scan</span> · Check sources ↗</a>`;
 }
 export function scannerFooter(health, id = "", live = false) {
   const state = scanStatus(health, null);

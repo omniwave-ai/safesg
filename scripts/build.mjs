@@ -30,6 +30,9 @@ import {
   impactCSV,
   select,
 } from "../src/model.js";
+import { brand, highlights, caption } from "../src/reading.js";
+import { heading } from "../src/heading.js";
+import { format, fourWeeks } from "../src/model.js";
 import { detail } from "../src/detail.js";
 const read = (f) => fs.readFileSync(f, "utf8");
 const icons = createRequire(import.meta.url)("@untitled-ui/icons-react");
@@ -47,14 +50,28 @@ const css = read("src/style.css")
       "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
     ),
   );
-const js = (
-  await build({
-    entryPoints: ["src/app.js"],
-    bundle: true,
-    write: false,
-    minify: true,
-  })
-).outputFiles[0].text;
+const script = async (marks) =>
+  (
+    await build({
+      entryPoints: ["src/app.js"],
+      plugins: marks
+        ? [
+            {
+              name: "web-logos",
+              setup(build) {
+                build.onLoad({ filter: /brands\.json$/ }, () => ({
+                  contents: JSON.stringify(marks),
+                  loader: "json",
+                }));
+              },
+            },
+          ]
+        : [],
+      bundle: true,
+      write: false,
+      minify: true,
+    })
+  ).outputFiles[0].text;
 const markup = (name) =>
   renderToStaticMarkup(
     createElement(icons[name], { width: 18, height: 18, "aria-hidden": true }),
@@ -71,6 +88,22 @@ for (const name of fs.readdirSync(dir + "incidents")) {
     fs.unlinkSync(dir + "incidents/" + name);
 }
 const write = (p, t) => fs.writeFileSync(dir + p, t);
+const logos = JSON.parse(read("src/brands.json"));
+const marks = {};
+fs.mkdirSync(dir + "marks", { recursive: true });
+for (const [name, { icon, dark }] of Object.entries(logos)) {
+  const [, mime, body] = icon.match(
+    /^data:image\/(png|x-icon|jpeg);base64,(.+)$/,
+  );
+  const bytes = Buffer.from(body, "base64");
+  const path =
+    "marks/" +
+    createHash("sha256").update(bytes).digest("hex").slice(0, 20) +
+    "." +
+    (mime === "x-icon" ? "ico" : mime);
+  write(path, bytes);
+  marks[name] = { icon: path, dark };
+}
 const json = (o) => JSON.stringify(o, null, 2) + "\n";
 const clock = (
   await build({
@@ -88,7 +121,9 @@ write("status.json", json({ site: "SafeSG", edition: release.version }));
 write("navigation.json", json({ prefetch: [] }));
 write(
   "_headers",
-  `/status.json
+  `/marks/*
+  Cache-Control: public, max-age=31536000, immutable
+/status.json
   Cache-Control: no-store
 /navigation.json
   Content-Type: application/speculationrules+json
@@ -144,7 +179,7 @@ const fallback = select(records, release.through, { mode: "listed" })
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${esc(r.organisation)} · SafeSG</title><link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG · Research edition</a>${detail(r).replaceAll('href="#', 'href="../index.html#')}<p>Partial coverage · Through ${release.through} SGT</p></article>${footer(r.id)}</html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${esc(r.organisation)} · SafeSG</title><link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG · Research edition</a>${detail(r).replaceAll('href="#', 'href="../index.html#')}<p>Register through ${format(release.through)} · <a href="../index.html#sources">How we count</a></p></article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
   write(
@@ -199,33 +234,81 @@ const offline = `<noscript>
 <p>Original data and documentation <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/omniwave-ai/safesg">Code and attribution</a></p></article>
 <article id="contribute"><h1>Suggest a correction</h1><p>Include the SG identifier, the change and a public source. Leave out personal information and leaked files. <a href="https://github.com/omniwave-ai/safesg/blob/main/CONTRIBUTING.md">Contribution guide →</a></p></article>
 </noscript>`;
-const html = read("src/shell.html")
-  .replace(/ICON_(\w+)/g, (_, n) => markup(n))
-  .replace("STYLE", () => css)
-  .replace("FALLBACK", () => offline)
-  .replace("SITE_FOOTER", () => footer())
-  .replace("PAYLOAD", () =>
-    JSON.stringify({
-      ...data,
-      editions,
-      archive,
-      schema,
-      requests,
-      health,
-      rss,
-      checksums,
-    }).replaceAll("<", "\\u003c"),
-  )
-  .replace("SCRIPT", () =>
-    js.replace(/ICON_(\w+)/g, (_, n) => markup(n).replaceAll('"', '\\"')),
+// Serve real record links before scripting starts, including on a failed start.
+const recent = select(records, release.through, {
+  mode: "listed",
+  period: fourWeeks,
+});
+const news = highlights(records, release.through);
+const first = heading(
+  records,
+  format(release.through),
+  news.filter((u) => u.date === news[0].date),
+  false,
+  marks,
+)
+  .replace(/href="#(SG-\d+)"/g, 'href="incidents/$1.html"')
+  .replace(
+    /href="#(notices|sources|archive)"/g,
+    (_, page) =>
+      'href="read.html#' + (page === "archive" ? "sources" : page) + '"',
   );
-const site =
-  html +
-  "\n<!-- " +
-  read("dist/THIRD-PARTY.txt").replaceAll("--", "—") +
-  " -->";
-write("index.html", site);
+const starter = `<div id="starter">${first}
+<div class="first-load"><strong>${recent.length} incidents in 4 weeks</strong><a href="read.html#register">Browse all ${records.length} incidents →</a></div>
+<div class="initial-list">${
+  recent
+    .slice(0, 25)
+    .map(
+      (r, i) =>
+        `<a class="item" href="incidents/${r.id}.html"><time datetime="${listingDate(r)}">${format(listingDate(r), false)}</time><span class=story>${brand(r, {eager:i<2, library:marks})}<span class=story-head><strong>${esc(r.organisation)}</strong><span class="tag ${r.status === "Reported" ? "pending" : ""}">${esc(r.status)}</span></span><span class=story-title>${esc(caption(r))}</span><span class=meta>${r.disclosed ? "Disclosure" : "PDPC publication"} · ${esc(r.sector)}</span></span>ICON_ChevronRight</a>`,
+    )
+    .join("") || "<p>No entries recorded for these four weeks.</p>"
+}</div></div>`;
+const complete = {
+  ...data,
+  editions,
+  archive,
+  schema,
+  requests,
+  health,
+  rss,
+  checksums,
+};
+const shell = read("src/shell.html")
+  .replace("STYLE", () => css)
+  .replace("SITE_FOOTER", () => footer());
+const iconsIn = (s) => s.replace(/ICON_(\w+)/g, (_, n) => markup(n));
+const pageHTML = (fallback, payload, js) =>
+  iconsIn(shell.replace("FALLBACK", () => fallback))
+    .replace("PAYLOAD", () =>
+      JSON.stringify(payload).replaceAll("<", "\\u003c"),
+    )
+    .replace("SCRIPT", () =>
+      js.replace(/ICON_(\w+)/g, (_, n) => markup(n).replaceAll('"', '\\"')),
+    );
+write(
+  "offline.html",
+  pageHTML(offline, complete, await script()) +
+    "\n<!-- " +
+    read("dist/THIRD-PARTY.txt").replaceAll("--", "—") +
+    " -->",
+);
+write(
+  "read.html",
+  iconsIn(
+    shell
+      .split("<script id=payload")[0]
+      .replace("FALLBACK", () =>
+        offline.replace(/^<noscript>|<\/noscript>$/g, ""),
+      )
+      .replaceAll('href="#about"', 'href="index.html#about"')
+      .replaceAll('href="#patterns"', 'href="#register"')
+      .replaceAll('href="#impact"', 'href="#method"'),
+  ),
+);
+const site = pageHTML(starter, complete, await script(marks));
 for (const page of [
+  "index",
   "impact",
   "notices",
   "data",
@@ -233,14 +316,9 @@ for (const page of [
   "organisations",
   "worklists",
   "api",
-])
-  write(
-    page + ".html",
-    site.replace(
-      "<script id=payload",
-      '<script>if(!location.hash)history.replaceState(null,"","#' +
-        page +
-        '")</script><script id=payload',
-    ),
-  );
+]) {
+  const hash = page === "index" ? "" : "#" + page;
+  const init = `<script>if(location.protocol==="file:")location.replace("offline.html"+(location.hash||"${hash}"));else if(!location.hash&&"${hash}")history.replaceState(null,"","${hash}")</script>`;
+  write(page + ".html", site.replace("<header>", init + "<header>"));
+}
 console.log("Built", records.length, "incidents.", Object.values(checksums)[0]);

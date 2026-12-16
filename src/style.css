@@ -3785,3 +3785,19 @@ article.library {
   .history-grid :is(th,td) { padding-inline: 2px; }
   .history-grid thead th:last-child { width: 26%; }
 }
+
+/* A saved edition is never evidence of a current scanner failure. */
+.scan-pending .scan-warning,
+.scan-pending .scan-info b,
+.scan-pending .scan-result {display:none}
+.scan-pending .scan-row {min-height:48px}
+@media(max-width:760px){.scan-pending .scan-row{min-height:99px}}
+#starter .first-load { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px 0; font-size:var(--meta-size);color:var(--muted);border-top:1px solid var(--line)}
+#starter .first-load a {padding:9px 0}
+#starter .item {text-decoration:none}
+#starter .week{margin-top:0}
+#starter .first-load:after {content:"";width:100%;height:3px;border-radius:3px;background:var(--line)}
+@media(prefers-reduced-motion:no-preference){
+  #starter .first-load:after {background:linear-gradient(90deg,#eef3fe,#95b7f7,#eef3fe);background-size:200% 100%;animation:loading-line 1.2s linear 6}
+  @keyframes loading-line {to {background-position:-200% 0}}
+}

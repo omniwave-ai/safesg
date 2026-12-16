@@ -1,3 +1,4 @@
+import { heading } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
 import { workTypes } from "./public-data.js";
 import { mountExplorer } from "./explorer.js";
@@ -185,11 +186,16 @@ function byPublisher(publisher) {
     );
 }
 const pages = {
-  notices: noticesPage(records, through),
+  get notices() {
+    return noticesPage(records, through);
+  },
   method: methodology,
-  sources: `<h1>Sources &amp; coverage</h1><p>${release.coverage} Compiled on ${format(release.compiled)}. Some pages require a subscription or JavaScript.</p>
+  get sources() {
+    return `<h1>Sources &amp; coverage</h1><p>Each incident appears once, by public disclosure date when known or by PDPC publication date otherwise. Either date can be much later than the breach.</p>
+ <h2>How we count</h2><p>Of ${records.length} incidents, ${all("news").length} have a verified public disclosure date. The other ${records.length - all("news").length} use the date the PDPC published its findings. Only ${all("occurred").length} have a documented incident date.</p>
+ <p>This register covers selected public reports through ${end}${release.updates_through && release.updates_through > through ? ", with follow-ups through " + format(release.updates_through) : ""}. Some incidents never become public. The total number in Singapore is unknown.</p>
  <div id=health></div><h2>Where the evidence comes from</h2><p>We link to ${urls.size} original documents, including company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting. Open a publisher to see its sources.</p>
- <details class="explain"><summary>How we check sources and outages</summary><p>The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Each footer bar represents one source check. Online means the latest scan completed successfully within eight hours. The archive and downloads keep the scan recorded with each edition.</p></details>
+ <details class="explain"><summary>How we check sources and outages</summary><p>The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Each footer bar represents one source check. Scanner online means the latest scan completed successfully within eight hours. The archive and downloads keep the scan recorded with each edition.</p></details>
  <div class="sourceList">${sourceCounts
    .map(
      ([p, n]) =>
@@ -214,8 +220,10 @@ const pages = {
          .join("")}</details>`,
    )
    .join("")}</div>
- <h2>What is missing?</h2><p>Public reporting can be delayed or incomplete. An empty day means we found no entries in this selection. Some <a href="#archive">PDPC publications</a> have no linked incident. <a href="#contribute">Help fill the gaps →</a></p>`,
-  data: `<h2>All files</h2><p>All ${number(records.length, "incident")} through ${end} · Edition ${release.version}. Filters above only affect the table download.</p>
+ <h2>What is missing?</h2><p>Public reporting can be delayed or incomplete. An empty day means we found no entries in this selection. Some <a href="#archive">PDPC publications</a> have no linked incident. <a href="#contribute">Help fill the gaps →</a></p>`;
+  },
+  get data() {
+    return `<h2>All files</h2><p>All ${number(records.length, "incident")} through ${end} · Edition ${release.version}. Filters above only affect the table download.</p>
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
  <p>The table CSV includes all matching rows, selected columns, stable IDs and relevant date and population details. Full downloads include one row per incident. A blank means unknown.</p>
@@ -223,12 +231,14 @@ const pages = {
  <p>${all("news").length} incidents have public disclosure dates. The RSS feed covers these only. ${all("pdpc").length} incidents use ${publications(records)} principal PDPC publications. Join by publication URL to the <a href="#archive">index of ${archive.length} publications</a>. Group by principal URL to count shared decisions. Some later outcomes appear only in updates.</p>
  <p>Times are in Singapore time. Dates alone imply no specific time. The intervals CSV links both dates to evidence. The evidence CSV links each claim to a publication, which may be later than the event. The notice file combines <a href="#notices">reviewed notices</a> and precautions.</p>
  <p>The geography CSV keeps groups, units and estimates separate. A Singapore service may include overseas users. Never add subsets to totals or combine counts of people with accounts, bookings or records. <a href="#method">Read the assessment rules →</a></p></details>
- <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details>`,
+ <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details>`;
+  },
   about: `<h1>About SafeSG</h1><p>SafeSG is an independent, open register of reported data breaches affecting Singapore. Look up a service, read what changed and find practical steps you can take.</p>
  <h2>What belongs here?</h2><p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. We link to the <a href="#sources">original evidence</a> and welcome <a href="#contribute">corrections</a>.</p>
  <h2>How SafeSG works</h2><p><a href="https://verisframework.org/veris-overview.html">VERIS</a> and its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired how we describe incidents and review contributions. SafeSG uses its own Singapore-focused format. <a href="#method">Read our methodology →</a></p>
  <p>01 Digital supports SafeSG. We have no government affiliation. <a href="https://github.com/omniwave-ai/safesg">Explore the open-source project →</a></p>`,
-  contribute: `<h1>Help improve SafeSG</h1><p><a href="#worklists">Browse contributor tasks →</a></p><p>Start with a public link. An earlier announcement, a better estimate or a correction can improve an existing entry.</p><h2>Prepare a contribution</h2><p>Download a local template for a missing incident or correction. The file stays on your device. <a href="https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml">Suggest a correction on GitHub →</a> GitHub submissions are public.</p><button id=suggest>ICON_Download01 Download suggestion template</button><h2>What to include</h2><p>Give the organisation, when it was made public, its connection to Singapore, the source URL and the claim it supports. For corrections include the existing SG identifier. Do not submit leaked files, exposed details, login credentials or private correspondence.</p>
+  get contribute() {
+    return `<h1>Help improve SafeSG</h1><p><a href="#worklists">Browse contributor tasks →</a></p><p>Start with a public link. An earlier announcement, a better estimate or a correction can improve an existing entry.</p><h2>Prepare a contribution</h2><p>Download a local template for a missing incident or correction. The file stays on your device. <a href="https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml">Suggest a correction on GitHub →</a> GitHub submissions are public.</p><button id=suggest>ICON_Download01 Download suggestion template</button><h2>What to include</h2><p>Give the organisation, when it was made public, its connection to Singapore, the source URL and the claim it supports. For corrections include the existing SG identifier. Do not submit leaked files, exposed details, login credentials or private correspondence.</p>
  <h2>Who was affected in Singapore?</h2>
  <p>Look for a notice that names the service, countries or people involved. A Singapore office alone tells us little about its customers. <a href="#impact?pick=gUnlocated&amp;sort=largest">See the largest groups without a location breakdown →</a></p>
  <details id="second-source"><summary>Find a second source for the largest groups</summary>
@@ -264,27 +274,36 @@ const pages = {
        `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${format(r.regulatory.published)} · ${r.id}</li>`,
    )
    .join("")}</ol></details>
- <p>The <a href="#archive?state=unlinked">PDPC index</a> also lists publications with no linked incident. Some concern other obligations or contain too little evidence to establish exposure.</p>`,
+ <p>The <a href="#archive?state=unlinked">PDPC index</a> also lists publications with no linked incident. Some concern other obligations or contain too little evidence to establish exposure.</p>`;
+  },
 };
 const files = {
-  "notices.json": json(noticeData(records)),
-  "incidents.json": json({ release, records, merges }),
-  "incidents.csv": csv(records),
-  "evidence.csv": evidenceCSV(records),
-  "health.json": json(health),
-  "revisions.csv": revisionsCSV(records),
-  "intervals.csv": timingCSV(records),
-  "impact.csv": impactCSV(records),
-  "geography.csv": geographyCSV(records),
-  "publications.json": json(archive),
-  "disclosures.xml": rss,
-  "schema.json": json(schema),
-  "manifest.json": json({
-    ...release,
-    records: records.length,
-    sha256: checksums,
-  }),
+  "notices.json": () => json(noticeData(records)),
+  "incidents.json": () => json({ release, records, merges }),
+  "incidents.csv": () => csv(records),
+  "evidence.csv": () => evidenceCSV(records),
+  "health.json": () => json(health),
+  "revisions.csv": () => revisionsCSV(records),
+  "intervals.csv": () => timingCSV(records),
+  "impact.csv": () => impactCSV(records),
+  "geography.csv": () => geographyCSV(records),
+  "publications.json": () => json(archive),
+  "disclosures.xml": () => rss,
+  "schema.json": () => json(schema),
+  "manifest.json": () =>
+    json({
+      ...release,
+      records: records.length,
+      sha256: checksums,
+    }),
 };
+function saveFile(name) {
+  if (location.protocol === "file:") return download(name, files[name]());
+  const link = document.createElement("a");
+  link.href = "releases/" + release.version + "/" + name;
+  link.download = name;
+  link.click();
+}
 function renderCoverage() {
   const panel = $("health");
   if (!panel) return;
@@ -342,10 +361,7 @@ function article(page, p) {
   title(content.querySelector("h1").textContent);
   content
     .querySelectorAll("[data-file]")
-    .forEach(
-      (b) =>
-        (b.onclick = () => download(b.dataset.file, files[b.dataset.file])),
-    );
+    .forEach((b) => (b.onclick = () => saveFile(b.dataset.file)));
   if ($("suggest"))
     $("suggest").onclick = () =>
       download(
@@ -391,7 +407,7 @@ function showDetail(r, p) {
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
   content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r)}${others.map((x) => `<p>Same PDPC decision · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
- <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div><p class=note>Partial coverage · Through ${end} SGT</p></article>`;
+ <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div><p class=note>Register through ${end} · <a href="#sources">How we count</a></p></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(r.organisation);
 }
@@ -540,9 +556,7 @@ function render() {
     title(content.querySelector("h1").textContent);
   } else if (page === "impact") {
     title("Scope and impact");
-    impactPage(content, records, p, pack, (file) =>
-      download(file, files[file]),
-    );
+    impactPage(content, records, p, pack, saveFile);
   } else if (page === "archive") showArchive(p);
   else if (r) showDetail(r, p);
   else if (Object.hasOwn(pages, page)) article(page, p);
@@ -615,12 +629,7 @@ function directory(page, p) {
       ? 3
       : 0;
   title(patterns ? "Patterns in the data" : "Singapore’s breach timeline");
-  content.innerHTML = `<section class=intro><div class=k>Independent public register <span>Research edition</span></div>
- <h1>${patterns ? "Patterns in the data" : "Singapore’s breach timeline"}</h1>
- <p>${patterns ? "Explore what was affected and how long it took for incidents to become public. Open a bar to read the records behind it." : 'Check what was exposed. <a href="#notices">Advice &amp; notices →</a>'}</p>
- <div class=byline>Partial coverage · Through ${end} SGT <a href="#archive">PDPC index ↗</a></div>
- ${patterns ? '<div class="byline"><a href="#impact">Explore all ' + records.length + ' impact profiles →</a><a href="#notices">Compare notices →</a></div>' : ""}
- ${!patterns && followups.length ? `<div class="followups" role="region" aria-label="Recent updates">${latest.map(({ record: r, text, date }) => `<a href="#${r.id}">${brand(r)}<span><b>${format(date, false)} update</b> · ${esc(text.split(/(?<=\.) /)[0])} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>
+  content.innerHTML = `${heading(records, end, latest, patterns)}
  <div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
  <div id=chart></div><div class="chart-options"><div class=readout id=readout></div>${coverageTable()}</div>
  <div class="tools filter-row">${searchBox()}
@@ -713,7 +722,7 @@ function directory(page, p) {
       occurred = mode === "occurred";
     const splitCounts = (primary, n) =>
       listed
-        ? [number(primary, "disclosure"), n - primary + " PDPC only"]
+        ? [primary + " by disclosure date", n - primary + " by PDPC date"]
         : pdpc
           ? [number(primary, "undertaking"), number(n - primary, "decision")]
           : [primary + " confirmed", n - primary + " reported"];

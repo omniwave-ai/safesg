@@ -12,6 +12,8 @@ let ageTimer,
   pending,
   reachable = false;
 
+const hosted = /^https?:$/.test(location.protocol);
+if (hosted) document.documentElement.classList.add("scan-pending");
 function show(word, state) {
   if (status.textContent === word) return;
   status.textContent = word;
@@ -19,6 +21,7 @@ function show(word, state) {
 }
 function refresh() {
   clearTimeout(ageTimer);
+  if (hosted && !window.safeSGScan) return;
   const until = Number(row.dataset.deadline) - Date.now();
   document.documentElement.classList.toggle("scan-old", until < 0);
   if (until >= 0)
@@ -27,7 +30,7 @@ function refresh() {
   if (until < 0) show("Scan delayed", "warning");
   else if (scanStatus(window.safeSGScan).incomplete)
     show("Incomplete scan", "warning");
-  else show("Online", "online");
+  else show("Scanner online", "online");
 }
 function apply({ site, scan }) {
   const time = Date.parse(scan?.completed);
@@ -64,6 +67,7 @@ function apply({ site, scan }) {
       );
     window.safeSGScan = scan;
   }
+  document.documentElement.classList.remove("scan-pending");
   reachable = true;
   refresh();
   if (changed) window.dispatchEvent(new Event("safesg-scan"));
@@ -79,7 +83,7 @@ async function check() {
     return;
   }
   if (document.hidden) return;
-  if (!status.dataset.state) show("Checking", "checking");
+  if (!status.dataset.state) show("Checking scanner", "checking");
   const request = new AbortController();
   pending = request;
   const timeout = setTimeout(() => request.abort(), 6000);
@@ -111,7 +115,7 @@ async function check() {
       pollTimer = setTimeout(check, 60000);
   }
 }
-if (!/^https?:$/.test(location.protocol)) {
+if (!hosted) {
   show("Offline copy", "local");
   refresh();
   window.addEventListener("pageshow", refresh);

@@ -44,7 +44,7 @@ try {
     ["#register?mode=pdpc", "pdpc", 1320],
   ]) {
     await p.setViewportSize({ width, height: name === "impact" ? 1050 : 990 });
-    await p.goto(pathToFileURL("dist/index.html").href + hash);
+    await p.goto(pathToFileURL("dist/offline.html").href + hash);
     await p.waitForTimeout(500);
     console.log(
       name,

@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { records, release, archive, requests, health } from "./load.mjs";
 import { intervals } from "../src/claims.js";
 import { select, buckets } from "../src/model.js";
-const file = pathToFileURL("dist/index.html").href;
+const file = pathToFileURL("dist/offline.html").href;
 const list = (period, mode = "listed") =>
   select(records, release.through, { period, mode });
 const b = await chromium.launch(

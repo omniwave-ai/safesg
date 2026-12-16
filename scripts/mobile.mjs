@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { release } from "./load.mjs";
 
-const base = pathToFileURL("dist/index.html").href;
+const base = pathToFileURL("dist/offline.html").href;
 async function check(browser, width, height) {
   const p = await browser.newPage({
     viewport: { width, height },
