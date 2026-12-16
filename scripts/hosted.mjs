@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { gzipSync } from "node:zlib";
 import { records, archive, release, health } from "./load.mjs";
-import { select } from "../src/model.js";
+import { select, fourWeeks } from "../src/model.js";
 import { orderRows } from "../src/reading.js";
 
 const html = fs.readFileSync("dist/index.html", "utf8");
@@ -17,6 +17,20 @@ const b = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || "chrome",
 });
 const errors = [];
+const position = async (page, selector) => {
+  await page.evaluate(() => document.fonts.ready);
+  return page
+    .locator(selector)
+    .first()
+    .evaluate((el) => ({
+      top: el.getBoundingClientRect().top + scrollY,
+      name: el.querySelector("strong").textContent,
+    }));
+};
+const hasRecent =
+  select(records, release.through, { mode: "listed", period: fourWeeks })
+    .length > 0;
+const enhanced = new Map();
 const status = {
   site: "SafeSG",
   scan: { ...health, completed: new Date().toISOString() },
@@ -56,7 +70,12 @@ try {
       await p.goto(origin + "#" + hash);
       await p.waitForSelector(selector);
     };
-    await go("register?days=0", "#rows .item");
+    if (hasRecent) {
+      await p.goto(origin);
+      await p.waitForSelector("#rows .item");
+      enhanced.set(width, await position(p, "#rows .item"));
+    }
+    await go("register?days=0", '[data-h="0"][aria-pressed="true"]');
     assert.equal(await p.locator(".scan-warning").isVisible(), false);
     assert.match(await p.innerText(".site-status"), /Checking/);
     unblock();
@@ -144,8 +163,17 @@ try {
     }),
   );
   await p.goto(origin);
-  assert((await p.locator("#starter .item").count()) > 0);
-  await p.click('[href="read.html#register"]');
+  // Layout-shift observers can miss a jump when the whole list is replaced.
+  for (const [width, live] of enhanced) {
+    await p.setViewportSize({ width, height: 900 });
+    const starter = await position(p, "#starter .item");
+    assert.equal(starter.name, live.name);
+    assert(
+      Math.abs(starter.top - live.top) <= 4,
+      `First incident moved at ${width}px from ${starter.top} to ${live.top}`,
+    );
+  }
+  await p.click('.first-load [href="read.html#register"]');
   assert.equal(
     await p.locator('#register a[href^="incidents/"]').count(),
     records.length,

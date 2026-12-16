@@ -30,10 +30,13 @@ import {
   listingDate,
   impactCSV,
   select,
+  format,
+  fourWeeks,
+  buckets,
+  shift,
 } from "../src/model.js";
-import { brand, highlights, caption } from "../src/reading.js";
-import { heading } from "../src/heading.js";
-import { format, fourWeeks } from "../src/model.js";
+import { highlights } from "../src/reading.js";
+import { heading, story } from "../src/heading.js";
 import { detail } from "../src/detail.js";
 const read = (f) => fs.readFileSync(f, "utf8");
 const icons = createRequire(import.meta.url)("@untitled-ui/icons-react");
@@ -254,15 +257,29 @@ const first = heading(
     (_, page) =>
       'href="read.html#' + (page === "archive" ? "sources" : page) + '"',
   );
+// The date summary and counts reserve the same space as the enhanced controls.
+const daily = buckets(recent, release.through, "listed", fourWeeks);
+const peak = Math.max(1, ...daily.map((d) => d.n));
+const direct = recent.filter((r) => r.disclosed).length;
+const groups = Map.groupBy(recent.slice(0, 25), (r) =>
+  listingDate(r).slice(0, 7),
+);
 const starter = `<div id="starter">${first}
-<h2 class=week>Last 4 weeks <span>${recent.length} incidents</span></h2>
+<div class="switch"><div class="static-period">4 weeks · ${format(shift(release.through, 1 - fourWeeks), false)} – ${format(release.through)}</div></div>
+<div class="static-trend"><span>Daily listings</span><div class="preview-bars" aria-hidden=true>${daily.map((d) => `<i style="height:${Math.max(4, (100 * d.n) / peak)}%;opacity:${d.n ? 1 : 0.18}"></i>`).join("")}</div><span class="preview-key">${direct} by disclosure date · ${recent.length - direct} by PDPC date</span></div>
+<div class="static-summary">${recent.length} incidents in 4 weeks</div>
 <div class="initial-list">${
-  recent
-    .slice(0, 25)
-    .map(
-      (r, i) =>
-        `<a class="item" href="incidents/${r.id}.html"><time datetime="${listingDate(r)}">${format(listingDate(r), false)}</time><span class=story>${brand(r, { eager: i < 2, library: marks })}<span class=story-head><strong>${esc(r.organisation)}</strong><span class="tag ${r.status === "Reported" ? "pending" : ""}">${esc(r.status)}</span></span><span class=story-title>${esc(caption(r))}</span><span class=meta>${r.disclosed ? "Disclosure" : "PDPC publication"} · ${esc(r.sector)}</span></span>ICON_ChevronRight</a>`,
-    )
+  [...groups]
+    .map(([month, rows]) => {
+      const name = new Date(month + "-01T00:00:00Z").toLocaleDateString(
+        "en-GB",
+        { month: "long", year: "numeric", timeZone: "UTC" },
+      );
+      const count = recent.filter((r) =>
+        listingDate(r).startsWith(month),
+      ).length;
+      return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="incidents/${r.id}.html">${story(r, { eager: i < 2, library: marks })}</a>`).join("")}</section>`;
+    })
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div></div>`;
 const complete = {

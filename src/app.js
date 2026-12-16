@@ -1,10 +1,10 @@
 import { catalogue } from "./catalogue.js";
 import { batches, cancelPreload } from "./batches.js";
-import { heading } from "./heading.js";
+import { heading, story } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
 import { workTypes } from "./public-data.js";
 import { mountExplorer } from "./explorer.js";
-import { noticesPage, noticeData, reviews } from "./notices.js";
+import { noticesPage, noticeData } from "./notices.js";
 import {
   brand,
   searchBox,
@@ -13,8 +13,6 @@ import {
   orders,
   highlights,
   orderRows,
-  activity,
-  rankedCount,
 } from "./reading.js";
 import { populationText } from "./geography.js";
 import { impactPage, methodology } from "./impact-view.js";
@@ -30,7 +28,6 @@ import {
   shift,
   format,
   monday,
-  impact,
   select,
   buckets,
   csv,
@@ -1174,44 +1171,7 @@ function directory(page, p, resume) {
         const link = document.createElement("a");
         link.className = "item";
         link.href = pack(r.id, params());
-        const tag = pdpc ? r.regulatory.outcome : r.status;
-        const hour = !byMonth
-          ? d.slice(0, 4)
-          : (listed || mode === "news") && r.disclosed?.includes("T")
-            ? r.disclosed.slice(11, 16) + " SGT"
-            : "";
-        const changed = activity(r, mode);
-        const status = reviews[r.id]?.stage;
-        const hint =
-          changed > d
-            ? "Updated " +
-              format(changed, !period || changed.slice(0, 4) !== d.slice(0, 4))
-            : r.notified
-              ? "Notice " +
-                format(
-                  r.notified,
-                  !period || r.notified.slice(0, 4) !== d.slice(0, 4),
-                )
-              : status;
-        const amount =
-          sort === "largest" && r.profile.scale.people
-            ? rankedCount(r)
-            : r.impact
-              ? impact(r)
-              : "";
-        const meta = [
-          listed && !r.disclosed ? "PDPC publication" : "",
-          r.sector,
-          amount,
-          hint || number(r.sourceCount ?? r.sources.length, "source"),
-        ].filter(Boolean);
-        link.innerHTML = `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>
-      <span class=story>${brand(r)}
-        <span class=story-head><strong>${esc(r.organisation)}</strong>
-        <span class="tag ${(pdpc ? tag !== "Voluntary undertaking" : tag === "Reported") ? "pending" : ""}">${esc(tag)}</span></span>
-        <span class=story-title>${esc(caption(r))}</span>
-        <span class=meta>${meta.map((v) => `<span>${esc(v)}</span>`).join("")}</span>
-      </span>ICON_ChevronRight`;
+        link.innerHTML = story(r, { mode, sort, period });
         return { parent: section, node: link, target: link };
       },
       initial,
