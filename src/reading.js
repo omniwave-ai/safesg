@@ -18,6 +18,18 @@ export function brand(r, { eager = false, library = icons } = {}) {
     : "";
 }
 
+// Keep the archived edition intact. These trailing editorial notes duplicate
+// the dated evidence below the summary in older editions.
+export function readerSummary({ summary }) {
+  for (const suffix of [
+    " No earlier public notice date has been assigned.",
+    " The news report describes the PDPC decision.",
+  ]) {
+    if (summary.endsWith(suffix)) return summary.slice(0, -suffix.length);
+  }
+  return summary;
+}
+
 // Use the full published title when its opening words aren't the organisation name.
 export function caption(r) {
   const title = r.title.trim();

@@ -20,13 +20,11 @@ export function healthHTML(h, now = Date.now(), live = false) {
       );
     })
     .join(" and ");
-  const a = h.citations;
   return `<section class="health"><h2>Collection history</h2>
   <p>${state.stamp ? `${live ? "Last scan" : "Edition scan"} · ${state.stamp}<br>` : ""}${summary} passed.${state.incomplete ? " Some checks or verification steps were incomplete." : ""}${!state.stamp ? " Scan time unavailable." : ""} <strong class="${state.older ? "stale" : "scan-age stale"}">Older scan.</strong></p>
   <details><summary>Check each source</summary>
   <table><thead><tr><th scope=col>Source</th><th scope=col>Result</th><th scope=col>Last success (SGT)</th></tr></thead><tbody>${h.checks.map((c) => `<tr><td>${esc(c.source)}${c.kind === "Availability" ? " · service" : ""}</td><td>${c.ok ? "Passed" : c.checked ? "Failed" : "Missed"}</td><td>${shortStamp(c.last_success)}</td></tr>`).join("")}</tbody></table>
   <p>Checks are scheduled every ${h.interval_hours} hours. A check can miss reports. Incident changes appear after editorial review.</p>
-  ${a ? `<p>For citations outside the PDPC, ${a["date matches"]} dates matched, ${a.manual} need review, ${a.unavailable} pages were unreadable, ${a.pending} are pending and ${a["date conflict"]} dates conflict.</p>` : ""}
   </details></section>`;
 }
 const stamp = (day) => `<time datetime="${day}">${format(day)}</time>`;
@@ -84,7 +82,7 @@ export function effectSection(list, link, mode) {
     list.filter((r) => r.assessment.attributes.includes(value)),
   ]);
   const peak = Math.max(...groups.map(([, rows]) => rows.length));
-  section.innerHTML = `<h2>What was affected?</h2><p>An incident can appear in several categories.</p>
- <div class="drill effects">${groups.map(([label, rows]) => bar(label, rows.length, peak, rows.map((r) => `<li><a href="${esc(link(r.id))}">${esc(r.organisation)}</a>${stamp(dayOf(r, mode))}<span>${esc(r.title)}</span></li>`).join(""))).join("")}</div><details class="explain"><summary>What these categories mean</summary><p>Loss of control means exposure was possible. Access or disclosure means the evidence supports actual access or sharing. <a href="#method">See all definitions →</a></p></details>`;
+  section.innerHTML = `<h2>What was affected?</h2>
+ <div class="drill effects">${groups.map(([label, rows]) => bar(label, rows.length, peak, rows.map((r) => `<li><a href="${esc(link(r.id))}">${esc(r.organisation)}</a>${stamp(dayOf(r, mode))}<span>${esc(r.title)}</span></li>`).join(""))).join("")}</div><details class="explain"><summary>What these categories mean</summary><p>An incident can affect several categories. Loss of control means exposure was possible. Access or disclosure means the evidence supports actual access or sharing. <a href="#method">See all definitions →</a></p></details>`;
   return section;
 }

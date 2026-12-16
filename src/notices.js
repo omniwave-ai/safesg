@@ -157,7 +157,7 @@ export function noticesPage(records, through) {
  <p class=lead>Look up a company to see what it disclosed and how to protect yourself. SafeSG never asks for your identity number or account details.</p>
  <div class="filter-row notice-search">${searchBox("notice-finder", "all incidents by company or ID")}</div><div id="notice-matches" aria-live="polite"></div>${help}
  <h2>What did the notices explain?</h2>
- <p>We reviewed ${assessed.length} of ${recent.length} disclosures from ${format(shift(through, 1 - fourWeeks), false)} to ${format(through)}. Open a bar to see the evidence.</p>
+ <p>We reviewed ${assessed.length} of ${recent.length} disclosures from ${format(shift(through, 1 - fourWeeks), false)} to ${format(through)}.</p>
  ${Object.entries(dimensions)
    .map(([key, label]) => {
      const rows = assessed.filter((r) => reviews[r.id][key]);
@@ -167,6 +167,5 @@ export function noticesPage(records, through) {
  <details class="explain"><summary>How we counted</summary><p>We count each incident once per question, using the notice or original reporting. A gap may reflect incomplete reporting. The review cannot establish compliance or who received a message.</p></details>
  <h2>When did contact begin?</h2>
  <p>${dated.length} of ${records.length} incidents have a verified date for individual notices. ${lag.measured.length ? `For the ${lag.measured.length} with a comparable detection date, the median gap was ${lag.median} calendar days.` : ""} <a href="#patterns?days=0&amp;interval=1">Explore the dates →</a></p>
- <p class=note>The date on the right is the first documented individual notice.</p>
- ${showcase.map((r) => `<a class="notice-row" href="#${r.id}?from=notices">${brand(r)}<span><b>${esc(r.organisation)}</b><small>${format(dateOf(r))} · ${esc(noticeStatus(r))}</small></span><span>${r.notified ? format(r.notified) : "Notice date unknown"} →</span></a>`).join("")}</div>`;
+ ${showcase.map((r) => `<a class="notice-row" href="#${r.id}?from=notices">${brand(r)}<span><b>${esc(r.organisation)}</b><small>${r.disclosed ? "Disclosed" : "PDPC"} ${format(dateOf(r))} · ${esc(noticeStatus(r))}</small></span><span>${r.notified ? "First notice · " + format(r.notified) : "Notice date unknown"} →</span></a>`).join("")}</div>`;
 }

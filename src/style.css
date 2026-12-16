@@ -1000,7 +1000,6 @@ input {
   font-weight: 550;
 }
 .readout,
-#endnote,
 .note {
   color: var(--muted);
   font-size: 13px;
@@ -1009,11 +1008,6 @@ input {
 .readout {
   min-height: 20px;
   padding-top: 4px;
-}
-#endnote {
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-  margin-top: 30px;
 }
 .item,
 .sectorbar {
@@ -2219,10 +2213,6 @@ td {
   padding: 0 6px;
   cursor: pointer;
 }
-.order-note {
-  font-size: 13px;
-  color: var(--muted);
-}
 #summary {
   gap: 4px 14px;
 }
@@ -2991,7 +2981,6 @@ html:has(#column-picker[open]) {
   justify-content: center;
   color: #1a3560;
 }
-#data-note,
 .dataset-citation,
 #cite-result {
   font-size: 13px;

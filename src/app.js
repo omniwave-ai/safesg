@@ -89,10 +89,9 @@ function coverageTable() {
     return `<a href="${esc(url)}" data-coverage="${y}" data-mode="${mode}" aria-label="${y}, ${n} by ${dateLabels[mode]} date">${n}</a>`;
   };
   return `<details class="history-coverage"><summary>Coverage by year</summary>
-  <p>Across the full register, ${all("occurred").length} of ${records.length} records have an incident date and ${all("news").length} have a public disclosure date. A record can appear in different years. Choose a count to see those records.</p>
-  <table class="history-grid"><thead><tr><th scope="col">Year</th><th scope="col">Disclosed</th><th scope="col">Occurred</th><th scope="col">PDPC</th><th scope="col">Disclosure known</th></tr></thead>
+    <table class="history-grid"><thead><tr><th scope="col">Year</th><th scope="col">Disclosed</th><th scope="col">Occurred</th><th scope="col">PDPC</th><th scope="col">Disclosure known</th></tr></thead>
   <tbody>${annual.map((r) => `<tr><th scope="row">${r.year}</th>${names.map((mode) => `<td>${link(r, mode)}</td>`).join("")}<td>${r.pdpc ? `<span class="known" style="--share:${(100 * r.dated) / r.pdpc}%">${r.dated} of ${r.pdpc}</span>` : "–"}</td></tr>`).join("")}</tbody></table>
-  <p>The last column counts records published by the PDPC that year with a known public disclosure date in any year. This measures gaps in SafeSG. The total number of incidents in Singapore is unknown.</p></details>`;
+  <p>“Disclosure known” shows how many incidents in each PDPC year have a verified public disclosure date.</p></details>`;
 }
 const periods = [7, fourWeeks, 90, 365, 0],
   periodsText = ["7 days", "4 weeks", "90 days", "365 days", "All"];
@@ -185,10 +184,10 @@ const pages = {
       "publisher",
     );
 
-    return `<h1>Sources &amp; coverage</h1><p>Each incident appears once, by public disclosure date when known or by PDPC publication date otherwise. Either date can be much later than the breach.</p>
- <h2>How we count</h2><p>Of ${records.length} incidents, ${all("news").length} have a verified public disclosure date. The other ${records.length - all("news").length} use the date the PDPC published its findings. Only ${all("occurred").length} have a documented incident date.</p>
- <p>This register covers selected public reports through ${end}${release.updates_through && release.updates_through > through ? ", with follow-ups through " + format(release.updates_through) : ""}. Some incidents never become public. The total number in Singapore is unknown.</p>
- <div id=health></div><h2>Where the evidence comes from</h2><p>We link to ${urls.size} original documents, including company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting. Open a publisher to see its sources.</p>
+    return `<h1>Sources &amp; coverage</h1>
+ <p>Reports through ${end}${release.updates_through && release.updates_through > through ? ", with follow-ups through " + format(release.updates_through) : ""}.</p>
+ <h2>How we count</h2><p>The timeline shows ${all("news").length} incidents by public disclosure date and ${records.length - all("news").length} by PDPC publication date. We know when ${all("occurred").length} incidents happened.</p>
+ <div id=health></div><h2>Where the evidence comes from</h2><p>We link to ${urls.size} original documents, including company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting.</p>
  <details class="explain"><summary>How we check sources and outages</summary><p>The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Each footer bar represents one source check. Scanner online means the latest scan completed successfully within eight hours. The archive and downloads keep the scan recorded with each edition.</p></details>
  <div class="sourceList">${sourceCounts
    .map(
@@ -196,17 +195,17 @@ const pages = {
        `<details data-publisher="${esc(p)}"><summary>${esc(p)} <span>${n}</span></summary></details>`,
    )
    .join("")}</div>
- <h2>What is missing?</h2><p>Public reporting can be delayed or incomplete. An empty day means we found no entries in this selection. Some <a href="#archive">PDPC publications</a> have no linked incident. <a href="#contribute">Help fill the gaps →</a></p>`;
+ <h2>What is missing?</h2><p>Some breaches surface years later or stay private. Some <a href="#archive">PDPC publications</a> have no linked incident. <a href="#contribute">Help fill the gaps →</a></p>`;
   },
   get data() {
-    return `<h2>All files</h2><p>All ${number(records.length, "incident")} through ${end} · Edition ${release.version}. Filters above only affect the table download.</p>
+    return `<h2>All files</h2><p>All ${number(records.length, "incident")} through ${end} · Edition ${release.version}</p>
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
- <p>The table CSV includes all matching rows, selected columns, stable IDs and relevant date and population details. Full downloads include one row per incident. A blank means unknown.</p>
+ <p>The filtered CSV respects your selection. Full downloads cover the whole edition. Dashes and blank values mean unknown.</p>
  <p>Use stable IDs to join versions. For merged records, follow the <code>into</code> ID under <code>merges</code>. The revision log tracks selected changes since edition 2026-12-14.4.</p>
  <p>${all("news").length} incidents have public disclosure dates. The RSS feed covers these only. ${all("pdpc").length} incidents use ${publications(records)} principal PDPC publications. Join by publication URL to the <a href="#archive">PDPC publication index</a>. Group by principal URL to count shared decisions. Some later outcomes appear only in updates.</p>
  <p>Times are in Singapore time. Dates alone imply no specific time. The intervals CSV links both dates to evidence. The evidence CSV links each claim to a publication, which may be later than the event. The notice file combines <a href="#notices">reviewed notices</a> and precautions.</p>
- <p>The geography CSV keeps groups, units and estimates separate. A Singapore service may include overseas users. Never add subsets to totals or combine counts of people with accounts, bookings or records. <a href="#method">Read the assessment rules →</a></p></details>
+ <p>People can appear in more than one incident. A Singapore service may include overseas users. Never add subsets to totals or combine counts of people with accounts, bookings or records. <a href="#method">Read the assessment rules →</a></p></details>
  <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details>`;
   },
   about: `<h1>About SafeSG</h1><p>SafeSG is an independent, open register of reported data breaches affecting Singapore. Look up a service, read what changed and find practical steps you can take.</p>
@@ -438,7 +437,7 @@ function showDetail(r, p) {
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
   content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r)}${others.map((x) => `<p>Same PDPC decision · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
- <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div><p class=note>Register through ${end} · <a href="#sources">How we count</a></p></article>`;
+ <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(r.organisation);
 }
@@ -710,7 +709,7 @@ function directory(page, p, resume) {
          )
          .join("")}</select></label>`
  }</div>
- <div id=rows tabindex="-1"></div><div id=endnote></div>`;
+ <div id=rows tabindex="-1"></div>`;
   const q = $("q"),
     basis = $("basis"),
     sector = $("sector"),
@@ -999,13 +998,6 @@ function directory(page, p, resume) {
     rows.innerHTML = "";
     rows.dataset.total = visible.length;
     rows.dataset.shown = "0";
-    $("endnote").textContent = listed
-      ? "Each incident appears once, by public disclosure date when known or by PDPC publication date otherwise."
-      : pdpc
-        ? "One PDPC publication can cover several incidents."
-        : occurred
-          ? "Only incidents with a documented date are shown."
-          : "Disclosure dates may be later than the incident.";
     if (!visible.length) {
       rows.innerHTML =
         outside.length || more.length
@@ -1083,21 +1075,13 @@ function directory(page, p, resume) {
         }),
         effectSection(list, detailLink, mode),
       );
-      for (const [key, heading, note] of [
-        [
-          "sector",
-          "By sector",
-          "One sector per incident. Counts reflect reporting coverage.",
-        ],
-        [
-          "information",
-          "Information mentioned",
-          "Data types can overlap and may include possible exposure.",
-        ],
+      for (const [key, heading] of [
+        ["sector", "By sector"],
+        ["information", "Information mentioned"],
       ]) {
         const groups = countBy(list, key);
         const section = document.createElement("section");
-        section.innerHTML = "<h2>" + heading + "</h2><p>" + note + "</p>";
+        section.innerHTML = "<h2>" + heading + "</h2>";
         for (const [name, n] of groups) {
           const b = document.createElement("a");
           b.className = "sectorbar";
@@ -1126,15 +1110,6 @@ function directory(page, p, resume) {
     }
     const ordered = orderRows(visible, mode, sort);
     const byMonth = ["newest", "oldest"].includes(sort);
-    const note =
-      sort === "largest"
-        ? "Ranked by reported people across all locations. Other units and unknown counts appear last."
-        : sort === "updated"
-          ? "Ordered by the latest dated follow-up or original listing. Filters and chart use " +
-            dateLabels[mode] +
-            " dates."
-          : "";
-    if (note) rows.innerHTML = '<p class="order-note">' + esc(note) + "</p>";
     let last, section;
     batches(
       rows,
@@ -1146,7 +1121,7 @@ function directory(page, p, resume) {
           ? month
           : sort === "largest"
             ? r.profile.scale.people
-              ? "Reported people"
+              ? "Reported people across all locations"
               : "No headcount"
             : orders[sort];
         if (last !== group) {

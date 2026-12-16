@@ -236,7 +236,7 @@ export function impactPage(root, records, params, pack, download) {
     const geo = `<section class="ip-geo" aria-labelledby="where"><div class="geo-layout"><div>
     <h2 id="where">Who was affected?</h2>
     <div class="views" role="group" aria-label="Geographic measure"><button data-measure="people" aria-pressed="${measure === "people"}">People</button><button data-measure="reported" aria-pressed="${measure === "reported"}">Reported figures</button></div>
-    <p>${measure === "people" ? `Sources give a count or estimate for <b>${count} of ${N}</b> incidents. A Singapore service can include overseas users.` : `These figures can count accounts, bookings or records. Each incident appears once. Check the unit before comparing figures.`}</p>
+    <p>${measure === "people" ? `Sources give a count or estimate for <b>${count} of ${N}</b> incidents. A Singapore service can include overseas users.` : `Figures may refer to accounts, bookings or records.`}</p>
     <button class="geo-local" data-key="gLocal" ${localRows.length ? "" : "disabled"}>See Singapore figures and subsets · <b>${add("gLocal", "Singapore figures and subsets", localRows)}</b> ↗</button>
     <button class="geo-save">Download geography CSV ↓</button></div>
     <div class="geo-bars"><div class=k>Incidents by scope</div>${sets.map(({ id, label, list }) => bar(id, label, list, peak)).join("")}
@@ -267,18 +267,17 @@ export function impactPage(root, records, params, pack, download) {
    <table id="impact-grid" aria-label="Incidents by number of people and potential privacy harm"><thead><tr><th scope=col>People</th>${levels.map((l) => `<th scope=col>${l === "Unassessed" ? "No rating" : l}</th>`).join("")}</tr></thead>
    <tbody>${bands.map(([k, , range], i) => `<tr><th scope=row><span>${i === 7 ? "No count" : k}</span><small>${range}</small></th>${grid[i].map((n, j) => tile(n, i, j)).join("")}</tr>`).join("")}</tbody></table>
    <div class="ip-key"><span>Fewer <i></i> More incidents</span><span><em></em> Missing count or rating</span></div>
-   <p class="note">Select a count to see incidents. Scale includes people affected by disruption alone.</p>
-   <details class="explain"><summary>How to read the ratings</summary><p>Each incident appears once. A missing rating means the evidence was insufficient to assess privacy harm. People in the reported group can face different risks. <a href="#method">See the rating rules →</a></p></details><div data-result="m"></div></section>`;
+   <details class="explain"><summary>How to read the ratings</summary><p>Scale includes people affected by disruption alone. A missing rating means the evidence was insufficient to assess privacy harm. People in the reported group can face different risks. <a href="#method">See the rating rules →</a></p></details><div data-result="m"></div></section>`;
     body.innerHTML =
       matrix +
       geo +
-      `<div class="ip-pair"><section><h2>Information involved</h2><p>Categories may overlap or apply to a subset.</p>
+      `<div class="ip-pair"><section><h2>Information involved</h2>
    ${sorted("s", [...Object.keys(categories), "Unspecified"], (r, l) => (l === "Unspecified" ? !r.profile.groups.length : r.profile.groups.includes(l)))}
-   </section><section><h2>Exposure</h2><p>One principal finding per incident.</p>
+   </section><section><h2>Exposure</h2>
    ${sorted("e", exposures, (r, l) => r.profile.exposure === l)}</section></div><div data-result="se"></div>
-   <section class="ip-proof"><h2>Evidence coverage</h2><p>Select a gap to see what remains unverified.</p>
+   <section class="ip-proof"><h2>Evidence coverage</h2>
    <div class="ip-lines"><div class="ip-columns"><span>Field</span><span>Recorded</span><span>Gaps</span></div>${covered}</div><div data-result="c"></div></section>
-   <section class="ip-links"><h2>Providers and services</h2><p>${linked.length} incidents with documented links. Services can overlap. A link does not assign fault.</p>
+   <section class="ip-links"><h2>Providers and services</h2><p>${linked.length} linked incidents. A link does not assign fault.</p>
    <div class="ip-tree"></div></section>`;
     const matrixMode = () => {
       $("#impact-grid").classList.toggle("labelled", labelled);

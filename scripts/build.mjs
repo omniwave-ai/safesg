@@ -183,7 +183,7 @@ const fallback = select(records, release.through, { mode: "listed" })
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${esc(r.organisation)} · SafeSG</title><link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG · Research edition</a>${detail(r).replaceAll('href="#', 'href="../index.html#')}<p>Register through ${format(release.through)} · <a href="../index.html#sources">How we count</a></p></article>${footer(r.id)}</html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${esc(r.organisation)} · SafeSG</title><link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG · Research edition</a>${detail(r).replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
   write(
@@ -230,9 +230,9 @@ const staticLinks = (markup) =>
       'href="#register"',
     );
 const offline = `<noscript>
-<section id="register"><h1>Singapore’s breach timeline</h1><p>${esc(release.coverage)}</p>${scanWarning(health)}${fallback}</section>
+<section id="register"><h1>Singapore’s breach timeline</h1><p>${records.length} recorded incidents · Through ${format(release.through)}</p>${scanWarning(health)}${fallback}</section>
 <article id="notices">${staticLinks(noticesPage(records, release.through))}</article>
-<article id="sources"><h1>Sources &amp; coverage</h1><p>${esc(release.coverage)}</p>${healthHTML(health, null)}<p>Each incident lists its original sources. <a href="#register">Find an incident →</a></p></article>
+<article id="sources"><h1>Sources &amp; coverage</h1><p>${records.length} incidents · Through ${format(release.through)}</p><h2>How we count</h2><p>The timeline uses the public disclosure date for ${records.filter((r) => r.disclosed).length} incidents and the PDPC publication date for the rest.</p>${healthHTML(health, null)}<p><a href="#register">Find an incident →</a></p></article>
 <article id="method">${staticLinks(methodology)}</article>
 <article id="data"><h1>Open data</h1><p>${records.length} incidents through ${release.through} SGT · <a href="incidents.csv">Download CSV</a> · <a href="incidents.json">Download JSON</a></p>
 <p>Original data and documentation <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/omniwave-ai/safesg">Code and attribution</a></p></article>

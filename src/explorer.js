@@ -251,7 +251,6 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
  </div></div></div>
  <div id=data-result></div>
  <div class="data-pager split"><span id=drange></span><div><button id=dprev aria-label="Previous page">←</button><span id=dpage></span><button id=dnext aria-label="Next page">→</button></div></div>
- <p id=data-note></p>
  <details class=dataset-citation><summary>Cite this dataset</summary><p>${esc(citation)}</p><button id=copy-citation>Copy citation</button><span id=cite-result role=status></span></details>`;
   const controls = {
     q: el("dq"),
@@ -420,16 +419,12 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
     el("dpage").textContent = `Page ${page} of ${pages}`;
     el("dprev").disabled = page <= 1;
     el("dnext").disabled = page >= pages;
-    const note = el("data-note");
     if (!total) {
       target.innerHTML = `<p class=no-data>${view === "history" && filtered.length ? "No revisions recorded for these incidents." : "No matching incidents. Try a different name or reset the filters."}</p>`;
-      note.textContent = "";
       return;
     }
     if (view === "fields") {
       target.innerHTML = columns.map((c) => fieldSummary(c, filtered)).join("");
-      note.textContent =
-        "Unknown and Unassessed count as filled. Blanks have no recorded value.";
     } else if (view === "history") {
       target.innerHTML = revisions
         .slice(start, end)
@@ -438,8 +433,6 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
             `<div class=change-line><div><code>${esc(c.edition)}</code><br>${esc(c.field)}</div><div>${link(r)}<p>${esc(c.reason)}</p></div><a href="${esc(c.source)}" target=_blank rel="noopener noreferrer">Source ↗</a></div>`,
         )
         .join("");
-      note.textContent =
-        "Selected revisions since edition 2026-12-14.4, newest first. A single incident can have several revisions.";
     } else {
       const cols = keys.map((k) => byKey.get(k));
       const offset = target.firstElementChild?.scrollLeft || 0;
@@ -467,8 +460,6 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
               .focus({ preventScroll: true });
           }),
       );
-      note.textContent =
-        "Listed by disclosure date, or PDPC publication if unknown. A dash means unknown. People may overlap across incidents.";
     }
   }
   function refresh() {

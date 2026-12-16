@@ -1,5 +1,11 @@
 import { esc, format, searchRecords } from "./model.js";
-import { brand, resetButton, searchBox, rankedCount } from "./reading.js";
+import {
+  readerSummary,
+  brand,
+  resetButton,
+  searchBox,
+  rankedCount,
+} from "./reading.js";
 import { claims, labels } from "./claims.js";
 import {
   organisations,
@@ -47,7 +53,7 @@ const changesText = (c) => {
 };
 function archivePage(editions, release, merges) {
   return `<h1>Dataset releases</h1>
- <p>These ${editions.length} saved editions preserve the data as it appeared at the time. Changes compare incident records with the preceding saved edition. The full register includes one row per incident.</p>
+ <p>Download any of the ${editions.length} saved editions and see what changed.</p>
  ${merges.length ? `<details class="merge-notes"><summary>Why did the incident count change?</summary>${merges.map((m) => `<p>In ${esc(m.edition)}, ${esc(m.id)} was merged into <a href="#${m.into}">${m.into}</a>. ${esc(m.reason)} ${source(m.source, "Evidence")}</p>`).join("")}</details>` : ""}
  ${editions
    .map(
@@ -67,8 +73,7 @@ function archivePage(editions, release, merges) {
    .join("")}</div></section>`,
    )
    .join("")}
- <h2>Reproduce a result</h2><p>Save the edition number and filters with your analysis. Compare your file’s SHA-256 with the manifest for that edition. The <a href="releases/index.json">release index</a> lists each directory and its manifest checksum.</p>
- <p class=note>The register covers selected public reports. Later editions can correct older figures. A retired ID may still appear in earlier files.</p>`;
+ <h2>Reproduce a result</h2><p>Save the edition number and filters with your analysis. Compare your file’s SHA-256 with the manifest for that edition. The <a href="releases/index.json">release index</a> lists each directory and its manifest checksum.</p>`;
 }
 function apiPage(records, release) {
   const example = records[0].id;
@@ -106,7 +111,7 @@ function historyPage(rows, p, pack) {
   });
   return `<a class=return href="${esc(directory)}">← All organisations</a>
  <h1 class=organisation-title>${brand(first)}${esc(first.organisation)}</h1>
- <p>${entryCount(rows.length)} under this name. Entries are ordered by public disclosure or, where unavailable, PDPC publication. People may appear in more than one incident.</p>
+ <p>${entryCount(rows.length)}</p>
  ${rows
    .map((r) => {
      const events = [
@@ -123,7 +128,7 @@ function historyPage(rows, p, pack) {
      ].sort((a, b) => b.date.localeCompare(a.date));
      return `<section class=org-history><div class=k>${r.id} · ${stamp(r)}</div>
  <h2><a class=history-link href="${esc(pack(r.id, { from: "organisations", org: p.id, q: p.q, group: p.group, page: p.page }))}">${esc(r.title)} →</a></h2>
- <p>${esc(r.summary)}</p><p class=note>${esc(rankedCount(r))} · ${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</p>
+ <p>${esc(readerSummary(r))}</p><p class=note>${esc(rankedCount(r))} · ${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</p>
  ${events.map((e) => `<div class=history-event><time datetime="${esc(e.date)}">${format(e.date)}</time><span>${source(e.source, e.text)}</span></div>`).join("")}</section>`;
    })
    .join("")}`;
@@ -145,7 +150,7 @@ export function mountLibrary(
   else if (target) html = historyPage(groups.get(target.organisation), p, pack);
   else
     html = `<h1>${work ? "Contributor tasks" : "Organisation histories"}</h1>
-  <p>${work ? "Choose a question and look for a public source. An incident can need more than one check. Preparing a correction saves a file locally." : "Explore " + groups.size + " organisation names across " + records.length + " incidents. Each history uses the exact name in the register. A supplier and its customers can have separate entries."}</p>
+  <p>${work ? "Choose a question and look for a public source. An incident can need more than one check. Preparing a correction saves a file locally." : "Explore " + groups.size + " organisation names across " + records.length + " incidents."}</p>
   <div class="library-filter filter-row">${searchBox("library-q", work ? "incidents" : "organisations")}
   <select id=library-mode aria-label="${work ? "Task" : "Incidents per organisation"}">${
     work
@@ -154,7 +159,7 @@ export function mountLibrary(
           .join("")
       : '<option value="">All organisations</option><option value="repeat">Multiple incidents</option>'
   }</select>${resetButton("library-reset")}</div>
-  <p class=note id=library-guide></p>
+  ${work ? "<p class=note id=library-guide></p>" : ""}
   <div class="split library-count"><span role=status id=library-count></span>${work ? "<button id=library-export>ICON_Download01 Task CSV</button>" : ""}</div>
   <div id=library-results></div><div class=data-pager id=library-pager><button id=lib-left>← Previous</button><span id=lib-page></span><button id=lib-right>Next →</button></div>`;
   root.innerHTML = `<article class=library>${libraryLinks(page)}${html}</article>`;
@@ -191,9 +196,7 @@ export function mountLibrary(
     };
     const url = pack(page, state);
     if (location.hash !== url) history.replaceState(null, "", url);
-    $("library-guide").textContent = work
-      ? spec.guide
-      : "Newest listing first. Select an organisation to see the evidence for key dates.";
+    if (work) $("library-guide").textContent = spec.guide;
     $("library-count").textContent = work
       ? entryCount(all.length)
       : all.length + " organisation" + (all.length === 1 ? "" : "s");

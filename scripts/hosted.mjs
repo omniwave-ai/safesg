@@ -12,6 +12,13 @@ const bytes = gzipSync(html).length;
 assert(bytes < 300000, "Hosted HTML exceeds 300 KB compressed");
 assert(!html.includes("data:image/png;base64,"));
 assert.match(html, /id="starter"/);
+for (const r of records) {
+  const page = fs.readFileSync(`dist/incidents/${r.id}.html`, "utf8");
+  assert.doesNotMatch(
+    page,
+    /appears in the PDPC view only|No earlier public notice date has been assigned|The news report describes the PDPC decision/,
+  );
+}
 const origin = "https://safesg.test/";
 const b = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || "chrome",
@@ -94,6 +101,7 @@ try {
           .map((r) => r.id),
       );
     }
+    assert.equal(await p.locator("#endnote,.order-note").count(), 0);
     const grow = async (id) =>
       p.locator(id).evaluate((root) => {
         while (root.querySelector(".show-more:not([hidden])")) {
@@ -137,6 +145,7 @@ try {
     assert.match(await p.innerText(".detail"), new RegExp(all[0].id));
     mode = "";
     await go("data", ".data-scroll");
+    assert.equal(await p.locator("#data-note").count(), 0);
     const [saved] = await Promise.all([
       p.waitForEvent("download"),
       p.click('[data-file="incidents.csv"]'),
@@ -150,6 +159,19 @@ try {
       fs.readFileSync("dist/incidents.csv"),
     );
     mode = "";
+    const fallback = all.find((r) => !r.disclosed);
+    if (fallback) {
+      await go(fallback.id, ".detail");
+      for (const text of [
+        await p.innerText(".detail"),
+        fs.readFileSync(`dist/incidents/${fallback.id}.html`, "utf8"),
+      ]) {
+        assert.doesNotMatch(text, /PDPC view only|Register through/i);
+        assert.match(text, /PDPC published the outcome/i);
+      }
+    }
+    await go("sources", ".sourceList");
+    assert.match(await p.innerText("main"), /How we count/);
     await go("archive", "#reports .publication");
     await grow("#reports");
     assert.equal(await p.locator(".publication").count(), archive.length);
