@@ -77,7 +77,7 @@ test("Notice export covers all IDs, distinguishes unknowns, offers conditional s
   assert.match(guidance(row("0003")).join(" "), /two-factor/);
   assert.match(guidance(row("0001")).join(" "), /vehicle number/);
   assert.match(guidance(row("0009")).join(" "), /your bank/);
-  if (release.version === "2026-12-14.14") {
+  if (release.version === "2026-12-14.15") {
     assert.equal(data.filter((d) => d.review).length, 15);
     assert.equal(data.filter((d) => d.notified).length, 15);
     assert(news.every((r) => reviews[r.id]));

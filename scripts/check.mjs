@@ -407,7 +407,7 @@ try {
     assert.equal(await p.locator(".day").count(), 28);
     const ticks = await p.locator(".day span:visible").allTextContents();
     assert(ticks.filter(Boolean).length >= 5, "Four-week date labels");
-    if (release.version === "2026-12-14.14") {
+    if (release.version === "2026-12-14.15") {
       const updates = p.getByRole("region", { name: "Recent updates" });
       assert.match(await updates.innerText(), /April 2022/);
       assert.match(await updates.innerText(), /before 1 August 2026/);
@@ -459,7 +459,7 @@ try {
             ).length >= 6,
         ),
     );
-    if (width === 390 && release.version === "2026-12-14.14")
+    if (width === 390 && release.version === "2026-12-14.15")
       assert.equal(
         await p.locator(".story .brand img").count(),
         list(365).slice(0, 25).filter(brand).length,

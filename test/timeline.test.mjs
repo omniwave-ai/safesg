@@ -85,7 +85,7 @@ test("Yearly disclosure coverage uses the PDPC cohort, even across years", () =>
     { year: "2020", occurred: 0, news: 1, pdpc: 0, dated: 0 },
     { year: "2019", occurred: 1, news: 0, pdpc: 0, dated: 0 },
   ]);
-  if (release.version !== "2026-12-14.14") return;
+  if (release.version !== "2026-12-14.15") return;
   const period = yearlyCoverage(records, release.through).filter(
     (r) => r.year >= "2019" && r.year <= "2025",
   );
@@ -93,7 +93,7 @@ test("Yearly disclosure coverage uses the PDPC cohort, even across years", () =>
     ["occurred", "news", "pdpc", "dated"].map((k) =>
       period.reduce((n, x) => n + x[k], 0),
     ),
-    [29, 68, 258, 50],
+    [29, 68, 258, 51],
   );
 });
 

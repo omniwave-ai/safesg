@@ -44,7 +44,7 @@ async function check(browser, width, height) {
     await p.goto(base + "#register?days=7");
     await p.waitForSelector(".day", { state: "attached" });
     await p.evaluate(() => document.fonts.ready);
-    if (release.version === "2026-12-14.14") {
+    if (release.version === "2026-12-14.15") {
       for (const [id, copy] of [
         ["SG-0003", "April 2022"],
         ["SG-0004", "before 1 August 2026"],

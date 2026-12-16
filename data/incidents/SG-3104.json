@@ -19,7 +19,7 @@
     "qualifier": "exact",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2018-02-07",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -35,6 +35,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-infocorp",
       "published": "2019-06-20"
+    },
+    {
+      "publisher": "Sentinel Chain",
+      "url": "https://medium.com/sentinelchain/letter-to-the-sentinel-chain-community-ceo-roy-lai-on-the-kyc-registration-incident-7f92f97aa52b",
+      "published": "2018-02-07",
+      "role": "Organisation notice",
+      "scope": "InfoCorp’s chief executive published a letter on 7 February about the Sentinel Chain registration incident. The letter mentions an earlier community alert without giving a date for it."
     }
   ],
   "updates": [],
@@ -48,7 +55,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-infocorp"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-infocorp"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-infocorp",
+    "disclosed": "https://medium.com/sentinelchain/letter-to-the-sentinel-chain-community-ceo-roy-lai-on-the-kyc-registration-incident-7f92f97aa52b"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -122,12 +130,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-infocorp",
       "reason": "Participants in the same online registration session. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.15",
+      "field": "disclosed",
+      "reason": "InfoCorp’s chief executive published a letter on 7 February about the Sentinel Chain registration incident. The letter mentions an earlier community alert without giving a date for it.",
+      "source": "https://medium.com/sentinelchain/letter-to-the-sentinel-chain-community-ceo-roy-lai-on-the-kyc-registration-incident-7f92f97aa52b"
+    },
+    {
+      "edition": "2026-12-14.15",
+      "field": "geography",
+      "reason": "The letter and the PDPC decision both identify 21 participants. Neither gives a breakdown by country.",
+      "source": "https://medium.com/sentinelchain/letter-to-the-sentinel-chain-community-ceo-roy-lai-on-the-kyc-registration-incident-7f92f97aa52b"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-infocorp",
     "basis": "Participants in the same online registration session. The source gives no country breakdown for this group.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://medium.com/sentinelchain/letter-to-the-sentinel-chain-community-ceo-roy-lai-on-the-kyc-registration-incident-7f92f97aa52b",
+        "relation": "Same figure",
+        "note": "The letter and the PDPC decision both identify 21 participants. Neither gives a breakdown by country."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "Participants in the same online registration session"
