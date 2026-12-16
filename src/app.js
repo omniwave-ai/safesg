@@ -23,6 +23,7 @@ import { scanWarning } from "./scanner.js";
 import { intervals } from "./claims.js";
 import { animate } from "motion/mini";
 import {
+  searchRecords,
   dayOf,
   yearlyCoverage,
   fourWeeks,
@@ -214,7 +215,8 @@ const pages = {
   about: `<h1>About SafeSG</h1><p>SafeSG is an independent, open register of reported data breaches affecting Singapore. Look up a service, read what changed and find practical steps you can take.</p>
  <h2>What belongs here?</h2><p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. We link to the <a href="#sources">original evidence</a> and welcome <a href="#contribute">corrections</a>.</p>
  <h2>How SafeSG works</h2><p><a href="https://verisframework.org/veris-overview.html">VERIS</a> and its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired how we describe incidents and review contributions. SafeSG uses its own Singapore-focused format. <a href="#method">Read our methodology →</a></p>
- <p>01 Digital supports SafeSG. We have no government affiliation. <a href="https://github.com/omniwave-ai/safesg">Explore the open-source project →</a></p>`,
+ <p>01 Digital supports SafeSG. We have no government affiliation. <a href="https://github.com/omniwave-ai/safesg">Explore the open-source project →</a></p>
+ <p>${payload.compact ? '<a href="offline.html" download>Download the offline edition</a> · <a href="THIRD-PARTY.txt">Credits</a>' : ""}</p>`,
   get contribute() {
     return `<h1>Help improve SafeSG</h1><p><a href="#worklists">Browse contributor tasks →</a></p><p>Start with a public link. An earlier announcement, a better estimate or a correction can improve an existing entry.</p><h2>Prepare a contribution</h2><p>Download a local template for a missing incident or correction. The file stays on your device. <a href="https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml">Suggest a correction on GitHub →</a> GitHub submissions are public.</p><button id=suggest>ICON_Download01 Download suggestion template</button><h2>What to include</h2><p>Give the organisation, when it was made public, its connection to Singapore, the source URL and the claim it supports. For corrections include the existing SG identifier. Do not submit leaked files, exposed details, login credentials or private correspondence.</p>
  <h2>Who was affected in Singapore?</h2>
@@ -312,6 +314,29 @@ function article(page, p) {
       : "<article><div class=k>SafeSG · Research edition</div>") +
     pages[page] +
     "</article>";
+  if (page === "notices") {
+    const finder = $("notice-finder"),
+      results = $("notice-matches");
+    finder.oninput = () => {
+      const q = finder.value.trim();
+      results.replaceChildren();
+      if (!q) return;
+      const list = all("listed").filter(searchRecords(q));
+      results.innerHTML =
+        list
+          .slice(0, 5)
+          .map(
+            (r) =>
+              `<a href="#${r.id}?from=notices">${brand(r)}<span>${esc(r.organisation)} · ${format(dayOf(r, "listed"))}<small>${esc(caption(r))}</small></span></a>`,
+          )
+          .join("") +
+        (list.length > 5
+          ? `<a href="${esc(pack("register", { days: 0, q }))}">All ${list.length} matches →</a>`
+          : list.length
+            ? ""
+            : "<p>No published matches. Try another name or ID.</p>");
+    };
+  }
   if (page === "data")
     mountExplorer($("explorer"), { records, release, p, pack, download });
   for (const item of content.querySelectorAll("[data-publisher]")) {
@@ -386,33 +411,36 @@ function article(page, p) {
 }
 function showDetail(r, p) {
   const fromList = ["worklists", "organisations"].includes(p.from);
-  const back = fromList
-    ? pack(p.from, {
-        q: p.q,
-        task: p.task,
-        group: p.group,
-        page: p.page,
-        id: p.org,
-      })
-    : p.from === "data"
-      ? pack("data", { ...p, from: null })
-      : p.from === "notices"
-        ? "#notices"
-        : pack(
-            p.from === "impact"
-              ? "impact"
-              : p.from === "patterns"
-                ? "patterns"
-                : "register",
-            p.mode ? p : { mode: "listed", days: 0 },
-          );
+  const back =
+    returnTo?.url.startsWith("#archive") && returnTo.id === location.hash
+      ? returnTo.url
+      : fromList
+        ? pack(p.from, {
+            q: p.q,
+            task: p.task,
+            group: p.group,
+            page: p.page,
+            id: p.org,
+          })
+        : p.from === "data"
+          ? pack("data", { ...p, from: null })
+          : p.from === "notices"
+            ? "#notices"
+            : pack(
+                p.from === "impact"
+                  ? "impact"
+                  : p.from === "patterns"
+                    ? "patterns"
+                    : "register",
+                p.mode ? p : { mode: "listed", days: 0 },
+              );
   const others = records.filter(
     (x) =>
       r.regulatory &&
       x.id !== r.id &&
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
-  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r)}${others.map((x) => `<p>Same PDPC decision · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
+  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r)}${others.map((x) => `<p>Same PDPC decision · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
  <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div><p class=note>Register through ${end} · <a href="#sources">How we count</a></p></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(r.organisation);
@@ -579,9 +607,17 @@ function present(page, p, r) {
   else if (r) showDetail(r, p);
   else if (Object.hasOwn(pages, page)) article(page, p);
   else if (["register", "patterns"].includes(page)) directory(page, p, resume);
-  else
+  else {
+    title("Page unavailable");
     content.innerHTML =
-      '<article><h1>Page unavailable</h1><a href="#register">Return to the register</a></article>';
+      '<article><h1>Page unavailable</h1><p>Search the register for a company or incident ID.</p><form class="filter-row" id="find-record">' +
+      searchBox("missing") +
+      '<button>Search</button></form><a href="#register">Return to the register</a></article>';
+    $("find-record").onsubmit = (e) => {
+      e.preventDefault();
+      go("register", { days: 0, q: $("missing").value });
+    };
+  }
   document.querySelector("footer .correction").href = r
     ? pack("contribute", { id: r.id })
     : "#contribute";
@@ -649,7 +685,6 @@ function directory(page, p, resume) {
   title(patterns ? "Patterns in the data" : "Singapore’s breach timeline");
   content.innerHTML = `${heading(records, end, latest, patterns)}
  <div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
- <div id=chart></div><div class="chart-options"><div class=readout id=readout></div>${coverageTable()}</div>
  <div class="tools filter-row">${searchBox()}
  <button id=filters aria-expanded="false" aria-controls="timeline-filters" aria-label="More filters">ICON_FilterLines</button>
  <div id=timeline-filters>
@@ -662,6 +697,10 @@ function directory(page, p, resume) {
  <select id=sector aria-label="Sector"><option value="">All sectors</option>${options(sectors, p.sector)}</select>
  <select id=state></select>
  <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select></div>${resetButton()}</div>
+ <div id="active-filters"></div>
+ <div id="earlier" aria-live="polite" hidden></div>
+ ${patterns ? "" : '<button id="trend" aria-controls="chart chart-options" aria-expanded="false"><span></span><span class="mini-plot" aria-hidden="true"></span></button>'}
+ <div id="chart"></div><div class="chart-options" id="chart-options"><div class=readout id=readout></div><select id="choose-date" aria-label="Choose a date or period"></select>${coverageTable()}</div>
  <div id=summary class=split><span id=count aria-live=polite></span><button id=clear hidden></button>${
    patterns
      ? ""
@@ -674,7 +713,7 @@ function directory(page, p, resume) {
          )
          .join("")}</select></label>`
  }</div>
- <div id="earlier" aria-live="polite" hidden></div><div id=rows></div><div id=endnote></div>`;
+ <div id=rows tabindex="-1"></div><div id=endnote></div>`;
   const q = $("q"),
     basis = $("basis"),
     sector = $("sector"),
@@ -682,6 +721,35 @@ function directory(page, p, resume) {
     field = $("field"),
     rows = $("rows"),
     chart = $("chart");
+  const intro = content.querySelector(".intro");
+  const tools = content.querySelector(".tools");
+  const updates = content.querySelector(".followups");
+  const chips = $("active-filters"),
+    chooser = $("choose-date");
+  (updates || intro).insertAdjacentElement(
+    updates ? "beforebegin" : "beforeend",
+    tools,
+  );
+  tools.after(chips, $("earlier"));
+  const trend = $("trend");
+  if (trend)
+    trend.onclick = () => {
+      trend.setAttribute(
+        "aria-expanded",
+        String(trend.getAttribute("aria-expanded") !== "true"),
+      );
+    };
+  if (!patterns) {
+    const jump = document.createElement("button");
+    jump.className = "jump-list";
+    jump.textContent = "Jump to incidents ↓";
+    jump.onclick = () => {
+      const target = rows.querySelector(".item") || rows;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    };
+    intro.querySelector(".byline").append(jump);
+  }
   q.value = p.q || "";
   const toggle = (open) => {
     $("filters").setAttribute("aria-expanded", open);
@@ -747,6 +815,32 @@ function directory(page, p, resume) {
         : pdpc
           ? [number(primary, "undertaking"), number(n - primary, "decision")]
           : [primary + " confirmed", n - primary + " reported"];
+    const searching = !!q.value.trim();
+    if (updates) updates.hidden = searching || !!bin;
+    if (trend) trend.hidden = searching;
+    chart.hidden = chart.nextElementSibling.hidden = searching && !patterns;
+    chips.replaceChildren();
+    for (const select of [basis, sector, state, field]) {
+      if (!select.selectedIndex) continue;
+      const remove = document.createElement("button");
+      remove.textContent = select.selectedOptions[0].textContent + " ×";
+      remove.setAttribute(
+        "aria-label",
+        "Remove " + select.selectedOptions[0].textContent,
+      );
+      remove.onclick = () => {
+        select.selectedIndex = 0;
+        select.dispatchEvent(new Event(select === basis ? "change" : "input"));
+        $("filters").focus({ preventScroll: true });
+      };
+      chips.append(remove);
+    }
+    const n = chips.childElementCount;
+    $("filters").dataset.active = n || "";
+    $("filters").setAttribute(
+      "aria-label",
+      n ? "More filters, " + n + " active" : "More filters",
+    );
     sync();
     document
       .querySelectorAll(".period")
@@ -777,7 +871,7 @@ function directory(page, p, resume) {
         : [];
     earlier.hidden = !outside.length && !more.length;
     earlier.innerHTML = outside.length
-      ? `<a href="${esc(pack(page, { ...params(), days: 0, bin: null }))}">Show all dates · ${outside.length} more ${outside.length === 1 ? "match" : "matches"} outside this range →</a>`
+      ? `<a href="${esc(pack(page, { ...params(), days: 0, bin: null }))}">Show all dates · ${outside.length} more ${outside.length === 1 ? "match" : "matches"} →</a>`
       : "";
     for (const { other, count } of more) {
       const moreURL = pack(page, {
@@ -800,9 +894,11 @@ function directory(page, p, resume) {
         ? number(publications(visible), "PDPC publication")
         : occurred
           ? "by incident date"
-          : visible.filter((r) => dayOf(r, mode) === through).length +
-            " on " +
-            format(through, false));
+          : bin
+            ? "selected dates"
+            : period
+              ? "in " + periodsText[periods.indexOf(period)]
+              : "all dates");
     $("clear").hidden = !bin;
     if (bin) $("clear").textContent = dateLabel(...bin) + " ×";
     $("clear").onclick = () => {
@@ -824,6 +920,22 @@ function directory(page, p, resume) {
         ? ["Undertakings", "Decisions"]
         : statuses;
     const peak = Math.max(1, ...days.map((d) => d.n));
+    if (trend) {
+      const noun = listed
+        ? "listings"
+        : pdpc
+          ? "PDPC dates"
+          : occurred
+            ? "incident dates"
+            : "disclosures";
+      trend.firstElementChild.textContent = unit + " " + noun;
+      trend.lastElementChild.innerHTML = days
+        .map(
+          ({ n }) =>
+            `<i style="height:${n ? Math.max(12, (n / peak) * 100) : 5}%;opacity:${n ? 1 : 0.2}"></i>`,
+        )
+        .join("");
+    }
     const range = period
       ? dateLabel(shift(through, 1 - period), through)
       : "All recorded dates";
@@ -845,6 +957,22 @@ function directory(page, p, resume) {
       return `<button class=day data-i="${i}" aria-label="${text}" aria-pressed="${from === bin?.[0]}" ${n ? "" : "disabled"}><i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,#3167dc " + (primary / n) * 100 + "%,#afcaff " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span>${!period || i % step === 0 ? axis : ""}</span></button>`;
     })
     .join("")}</div>`;
+    chooser.innerHTML =
+      '<option value="">Choose date</option>' +
+      days
+        .map(({ from, to, n }, i) =>
+          n
+            ? `<option value="${i}" ${bin?.[0] === from ? "selected" : ""}>${dateLabel(from, to)} · ${n}</option>`
+            : "",
+        )
+        .join("");
+    chooser.disabled = !list.length;
+    chooser.onchange = () => {
+      const d = days[chooser.value];
+      bin = d ? [d.from, d.to] : null;
+      if (patterns) go("register", params());
+      else filter();
+    };
     const hint = !list.length
       ? "No entries for the selected filters."
       : patterns
@@ -869,7 +997,8 @@ function directory(page, p, resume) {
         }
       };
     });
-    if (!q.value && !bin) move(".bar", { scaleY: [0, 1] }, 0.32);
+    if (!q.value && !bin && chart.offsetHeight)
+      move(".bar", { scaleY: [0, 1] }, 0.32);
     rows.innerHTML = "";
     rows.dataset.total = visible.length;
     rows.dataset.shown = "0";
@@ -883,8 +1012,14 @@ function directory(page, p, resume) {
     if (!visible.length) {
       rows.innerHTML =
         outside.length || more.length
-          ? "<p>No matches in this view.</p>"
-          : "<p>No entries match these filters.</p>";
+          ? ""
+          : '<p>No entries match these filters. <button class="clear-empty">Reset filters</button></p>';
+      const empty = rows.querySelector(".clear-empty");
+      if (empty)
+        empty.onclick = () => {
+          $("reset").click();
+          q.focus();
+        };
       return;
     }
     if (patterns) {
@@ -1199,7 +1334,8 @@ async function render(event) {
       notice.innerHTML = `<span>${row ? "Incident details" : "Archive"} unavailable.</span> <button type="button">Retry</button> <a href="${row ? "incidents/" + row.id + ".html" : "read.html"}">Open static copy</a> <button type="button" aria-label="Dismiss">×</button>`;
       notice.querySelector("button").onclick = () => render(true);
       notice.lastElementChild.onclick = () => {
-        location.hash = "#register";
+        const previous = returnTo?.id === location.hash ? returnTo.url : null;
+        location.hash = previous || "#register";
         resetLoad();
       };
       notice.hidden = false;

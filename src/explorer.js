@@ -229,13 +229,13 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
  ]
    .map(([key, label]) => `<button data-view="${key}">${label}</button>`)
    .join("")}</div>
- <div class=data-actions><button id=share-view>ICON_Link01 ${location.protocol === "file:" ? "Copy view ID" : "Copy link"}</button><button id=export-view>ICON_Download01 Download CSV</button></div></div>
+ <div class=data-actions><button id=share-view>ICON_Link01 ${location.protocol === "file:" ? "Copy view ID" : "Copy link"}</button><button id=export-view>ICON_Download01 Filtered CSV</button></div></div>
  <div id=share-result role=status></div>
  <div class="data-filters filter-row">
  ${searchBox("dq")}
  <select aria-label="Listed year" id=dyear><option value="">All years</option>${options(years)}</select>
  <select aria-label="Sector" id=dsector><option value="">All sectors</option>${options(unique(records.map((r) => r.sector)))}</select>
- <select aria-label="Date basis" id=dbasis><option value="">All records</option><option value="disclosure">Has disclosure</option><option value="pdpc">PDPC only</option><option value="both">Both dates</option></select>
+ <select aria-label="Date basis" id=dbasis><option value="">All records</option><option value="disclosure">Has disclosure</option><option value="pdpc">PDPC date used</option><option value="both">Both dates</option></select>
  <select aria-label="Population scope" id=dscope><option value="">All populations</option>${options(unique(records.map((r) => r.geography.population_scope)), scopeLabel)}</select>
  ${resetButton("dreset")}</div>
  <div class="data-tools split"><span id=dcount role=status></span>
@@ -247,7 +247,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
  <div class=column-actions><button id=ddefault>Default columns</button><button id=ddone class=dark>Done</button></div></dialog>
  <div id=column-steps role=group aria-label="Browse columns">
  <button id=dleft aria-label="Previous column">ICON_ChevronLeft</button>
- <button id=dright aria-label="Next column">ICON_ChevronRight</button>
+ <select id=visible-field aria-label="Visible column"></select><button id=dright aria-label="Next column">ICON_ChevronRight</button>
  </div></div></div>
  <div id=data-result></div>
  <div class="data-pager split"><span id=drange></span><div><button id=dprev aria-label="Previous page">←</button><span id=dpage></span><button id=dnext aria-label="Next page">→</button></div></div>
@@ -303,7 +303,28 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
       right = el("dright");
     const fields = [...scroller.querySelectorAll("thead th")].slice(1);
     const position = (th) => th.offsetLeft - fields[0].offsetLeft;
+    const picker = el("visible-field");
+    picker.replaceChildren(
+      ...fields.map((th) => {
+        const key = th.querySelector("button").dataset.by;
+        return new Option(byKey.get(key).label, key);
+      }),
+    );
+    picker.onchange = () => {
+      const th = fields[picker.selectedIndex];
+      if (th) scroller.scrollLeft = position(th);
+    };
     function updateSteps() {
+      if (!scroller.isConnected) return;
+      if (fields.length)
+        picker.selectedIndex = fields.reduce(
+          (nearest, th, i) =>
+            Math.abs(position(th) - scroller.scrollLeft) <
+            Math.abs(position(fields[nearest]) - scroller.scrollLeft)
+              ? i
+              : nearest,
+          0,
+        );
       left.disabled = scroller.scrollLeft <= 1;
       right.disabled =
         scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1;

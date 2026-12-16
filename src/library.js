@@ -19,9 +19,14 @@ const menu = {
   worklists: "Contributor tasks",
 };
 export const libraryLinks = (page) =>
-  `<div class=library-links>${Object.entries(menu)
+  `<div class=library-links>${page === "data" ? "" : '<span class="crumb">SafeSG /</span>'}${Object.entries(
+    menu,
+  )
     .filter(([key]) => key !== page)
-    .map(([key, title]) => `<a href="#${key}">${title} →</a>`)
+    .map(
+      ([key, title]) =>
+        `<a href="#${key}">${title}${page === "data" ? " →" : ""}</a>`,
+    )
     .join("")}</div>`;
 const entryCount = (n) => n + " incident" + (n === 1 ? "" : "s");
 const stamp = (r) =>
@@ -63,7 +68,7 @@ function archivePage(editions, release, merges) {
    )
    .join("")}
  <h2>Reproduce a result</h2><p>Save the edition number and filters with your analysis. Compare your file’s SHA-256 with the manifest for that edition. The <a href="releases/index.json">release index</a> lists each directory and its manifest checksum.</p>
- <p class=note>Coverage is partial. Later editions can correct older figures. A retired ID may still appear in earlier files.</p>`;
+ <p class=note>The register covers selected public reports. Later editions can correct older figures. A retired ID may still appear in earlier files.</p>`;
 }
 function apiPage(records, release) {
   const example = records[0].id;

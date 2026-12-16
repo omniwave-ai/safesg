@@ -30,8 +30,10 @@ jobs:
           node scripts/review.mjs "$BASE_COMMIT"
           npm test
           python -B -m unittest discover -s test -p '*_test.py'
-      - name: Build and exercise the offline site
+      - name: Check the online build and standalone edition
         run: |
           npm run build
-          node_modules/.bin/playwright install --with-deps chromium
+          node_modules/.bin/playwright install --with-deps chromium webkit
           BROWSER_CHANNEL=chromium npm run check
+          BROWSER_CHANNEL=chromium npm run check:mobile
+          BROWSER_CHANNEL=chromium npm run check:hosted

@@ -118,6 +118,7 @@ export function impactPage(root, records, params, pack, download) {
   let sector = sectors.includes(params.sector) ? params.sector : "";
   let measure = params.measure === "reported" ? "reported" : "people";
   let detail = params.detail === "1" || /^g[0-9]+$/.test(params.pick || "");
+  let labelled = false;
   let largest = params.sort === "largest";
   let choice = params.pick || "",
     more = params.more === "1";
@@ -184,7 +185,7 @@ export function impactPage(root, records, params, pack, download) {
       const id = cell(i, j),
         muted = i === 7 || j === 4;
       const intensity = n ? Math.min(5, Math.ceil(5 * Math.sqrt(n / max))) : 0;
-      return `<td><button data-key="${id}" class="${muted ? "gap" : "heat" + intensity}" aria-label="${groups.get(id).label}, ${n} incidents" ${n ? "" : "disabled"}>${n || "–"}</button></td>`;
+      return `<td data-level="${j === 4 ? "No rating" : levels[j] + " harm"}"><button data-key="${id}" class="${muted ? "gap" : "heat" + intensity}" aria-label="${groups.get(id).label}, ${n} incidents" ${n ? "" : "disabled"}>${n || "–"}</button></td>`;
     };
     const bar = (id, label, list, den = N) => {
       const n = add(id, label, list);
@@ -262,8 +263,9 @@ export function impactPage(root, records, params, pack, download) {
     };
     const matrix = `<section class="ip-matrix"><h2>Scale and potential harm</h2>
    <p class="ip-summary" role="status"><b>${N} incidents</b> · ${count} with a population estimate · ${rated} with a provisional rating</p>
-   <table aria-label="Incidents by number of people and potential privacy harm"><thead><tr><th scope=col>People</th>${levels.map((l) => `<th scope=col>${l === "Unassessed" ? "No rating" : l}</th>`).join("")}</tr></thead>
-   <tbody>${bands.map(([k, , range], i) => `<tr><th scope=row><span>${i === 7 ? "Unknown" : k}</span><small>${range}</small></th>${grid[i].map((n, j) => tile(n, i, j)).join("")}</tr>`).join("")}</tbody></table>
+   <button class="matrix-toggle" aria-controls="impact-grid">View as labelled rows</button>
+   <table id="impact-grid" aria-label="Incidents by number of people and potential privacy harm"><thead><tr><th scope=col>People</th>${levels.map((l) => `<th scope=col>${l === "Unassessed" ? "No rating" : l}</th>`).join("")}</tr></thead>
+   <tbody>${bands.map(([k, , range], i) => `<tr><th scope=row><span>${i === 7 ? "No count" : k}</span><small>${range}</small></th>${grid[i].map((n, j) => tile(n, i, j)).join("")}</tr>`).join("")}</tbody></table>
    <div class="ip-key"><span>Fewer <i></i> More incidents</span><span><em></em> Missing count or rating</span></div>
    <p class="note">Select a count to see incidents. Scale includes people affected by disruption alone.</p>
    <details class="explain"><summary>How to read the ratings</summary><p>Each incident appears once. A missing rating means the evidence was insufficient to assess privacy harm. People in the reported group can face different risks. <a href="#method">See the rating rules →</a></p></details><div data-result="m"></div></section>`;
@@ -278,6 +280,18 @@ export function impactPage(root, records, params, pack, download) {
    <div class="ip-lines"><div class="ip-columns"><span>Field</span><span>Recorded</span><span>Gaps</span></div>${covered}</div><div data-result="c"></div></section>
    <section class="ip-links"><h2>Providers and services</h2><p>${linked.length} incidents with documented links. Services can overlap. A link does not assign fault.</p>
    <div class="ip-tree"></div></section>`;
+    const matrixMode = () => {
+      $("#impact-grid").classList.toggle("labelled", labelled);
+      $(".matrix-toggle").textContent = labelled
+        ? "View as matrix"
+        : "View as labelled rows";
+      $(".ip-key").hidden = labelled;
+    };
+    $(".matrix-toggle").onclick = () => {
+      labelled = !labelled;
+      matrixMode();
+    };
+    matrixMode();
     body.querySelectorAll("[data-measure]").forEach(
       (b) =>
         (b.onclick = () => {

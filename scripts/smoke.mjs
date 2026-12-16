@@ -1,0 +1,141 @@
+// Read-only public checks. Configure operator alerts separately from public scan status.
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import { setTimeout as wait } from "node:timers/promises";
+import { scanStatus } from "../src/scanner.js";
+import baseline from "../data/health.json" with { type: "json" };
+
+const root = process.env.SAFESG_PREVIEW || "https://breaches.01-digital.com/";
+const local = process.argv.includes("--monitor");
+const state = ".local/site-check.json";
+const before =
+  local && fs.existsSync(state) ? JSON.parse(fs.readFileSync(state)) : null;
+const findings = [];
+const check = (condition, reason) => {
+  if (!condition) findings.push(reason);
+};
+const get = async (path) => {
+  for (let i = 0; i < 2; i++) {
+    try {
+      const res = await fetch(new URL(path, root), {
+        signal: AbortSignal.timeout(15000),
+        cache: "no-store",
+        redirect: "error",
+      });
+      if (!res.ok) throw Error("HTTP " + res.status);
+      return Buffer.from(await res.arrayBuffer());
+    } catch (err) {
+      if (i) throw Error((path || "homepage") + ": " + err.message);
+      await wait(800);
+    }
+  }
+};
+const json = async (path) => JSON.parse(await get(path));
+const report = { checked: new Date().toISOString(), findings };
+try {
+  const [home, manifest, index, status] = await Promise.all([
+    get(""),
+    json("manifest.json"),
+    json("api/v1/incidents.json"),
+    json("status.json"),
+  ]);
+  const html = home.toString();
+  const payload = JSON.parse(
+    html.match(
+      /<script id=payload type=application\/json>(.*?)<\/script>/s,
+    )?.[1] || "null",
+  );
+  check(
+    html.includes('id="starter"') &&
+      html.includes("Singapore’s breach timeline") &&
+      html.includes('href="read.html#register"'),
+    "Missing static timeline",
+  );
+  report.edition = manifest.version;
+  report.through = manifest.through;
+  check(
+    payload?.release.version === manifest.version &&
+      index.edition === manifest.version &&
+      status.edition === manifest.version,
+    "Edition mismatch",
+  );
+  const ids = new Set(index.records.map((r) => r.id));
+  check(
+    ids.size > 0 &&
+      ids.size === manifest.records &&
+      index.records.length === ids.size &&
+      payload?.records.length === ids.size &&
+      payload.records.every((r) => ids.has(r.id)),
+    "Incomplete index",
+  );
+  const sample = index.records[0]?.id;
+  if (!/^SG-\d+$/.test(sample)) throw Error("Invalid sample ID");
+  const [staticPage, record] = await Promise.all([
+    get("incidents/" + sample),
+    json("api/v1/incidents/" + sample + ".json"),
+  ]);
+  check(
+    staticPage.includes(sample) &&
+      staticPage.includes('class="wrap detail"') &&
+      record.record?.id === sample &&
+      record.edition === manifest.version,
+    "Incident page or evidence missing",
+  );
+  const names = Object.keys(manifest.sha256);
+  check(
+    names.length > 0 &&
+      Object.keys(payload?.checksums || {}).length === names.length,
+    "Missing export checksums",
+  );
+  for (let pos = 0; pos < names.length; pos += 3)
+    await Promise.all(
+      names.slice(pos, pos + 3).map(async (name) => {
+        if (!/^[a-z]+\.(csv|json|xml)$/.test(name))
+          throw Error("Unexpected filename");
+        const hash = createHash("sha256")
+          .update(await get(name))
+          .digest("hex");
+        check(
+          hash === manifest.sha256[name] && payload?.checksums[name] === hash,
+          "Checksum mismatch for " + name,
+        );
+      }),
+    );
+  report.files = names.length;
+  const scan = status.scan;
+  const health = scanStatus(scan);
+  report.scan = scan?.completed;
+  report.passed = health.passed;
+  report.total = health.total;
+  const roster = new Set(scan?.checks?.map((x) => x.source));
+  check(
+    health.total === baseline.checks.length &&
+      baseline.checks.every((x) => roster.has(x.source)),
+    "Unexpected source roster",
+  );
+  check(
+    health.deadline &&
+      !health.older &&
+      Date.parse(scan.completed) <= Date.now() + 60000,
+    "Scan missing or delayed",
+  );
+  report.failed =
+    scan?.checks?.filter((c) => !c.ok || !c.checked).map((c) => c.source) || [];
+  if (health.incomplete) findings.push("Incomplete scan");
+  if (before?.scan !== report.scan)
+    report.repeated = report.failed.filter((n) => before?.failed?.includes(n));
+  else report.repeated = before?.repeated || [];
+  if (report.repeated.length) findings.push("Repeated source failures");
+} catch (e) {
+  findings.push(e.message.slice(0, 180));
+}
+if (local) {
+  fs.mkdirSync(".local", { recursive: true });
+  const tmp = state + "." + process.pid;
+  fs.writeFileSync(tmp, JSON.stringify(report, null, 2) + "\n", {
+    mode: 0o600,
+  });
+  fs.renameSync(tmp, state);
+}
+console.log(JSON.stringify(report));
+if (findings.length) process.exitCode = 1;

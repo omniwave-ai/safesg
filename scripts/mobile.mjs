@@ -42,7 +42,7 @@ async function check(browser, width, height) {
   };
   try {
     await p.goto(base + "#register?days=7");
-    await p.waitForSelector(".day");
+    await p.waitForSelector(".day", { state: "attached" });
     await p.evaluate(() => document.fonts.ready);
     if (release.version === "2026-12-14.13") {
       for (const [id, copy] of [
@@ -59,6 +59,17 @@ async function check(browser, width, height) {
       }
     }
     await p.tap('[data-h="28"]');
+    if (width <= 760) {
+      assert(await p.isHidden("#chart"));
+      await p.tap("#trend");
+      await p.waitForSelector("#chart");
+      const first = await p
+        .locator("#choose-date option")
+        .nth(1)
+        .getAttribute("value");
+      await p.selectOption("#choose-date", first);
+      await p.tap("#clear");
+    }
     assert(
       await p
         .locator(".day span:visible")
@@ -78,6 +89,14 @@ async function check(browser, width, height) {
     assert.equal(await p.inputValue("#basis"), "occurred");
     assert.match(p.url(), /days=28/);
     await fit();
+    if (width <= 760) {
+      await p.tap("#filters");
+      assert(await p.isVisible("#active-filters button"));
+      await p.tap("#active-filters button");
+      assert.equal(await p.inputValue("#basis"), "listed");
+      await p.tap("#filters");
+      await p.selectOption("#basis", "occurred");
+    }
     await p.tap(".history-coverage summary");
     await fit();
     const headings = p.locator(".history-grid thead th:not(:last-child)");
@@ -122,10 +141,24 @@ async function check(browser, width, height) {
       await p.waitForSelector("#clear:visible");
       await fit();
     }
+    await p.goto(base + "#impact");
+    await p.tap(".matrix-toggle");
+    await p.waitForSelector("#impact-grid.labelled");
+    await fit();
+    await p.tap("#impact-grid td button:enabled >> nth=0");
+    await p.waitForSelector(".ip-results");
+    await p.goto(base + "#notices");
+    await p.fill("#notice-finder", "lovebonito");
+    await p.waitForSelector("#notice-matches a");
+    await fit();
     await p.goto(base + "#data");
     await p.waitForSelector(".data-scroll");
     await fit();
     if (width <= 600) {
+      await field("listed");
+      await p.selectOption("#visible-field", "sector");
+      await field("sector");
+      await p.selectOption("#visible-field", "listed");
       await field("listed");
       for (const key of ["basis", "sector", "people", "scope", "sources"]) {
         await p.tap("#dright");

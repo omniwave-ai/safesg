@@ -395,7 +395,15 @@ try {
       assert.equal(await p.locator(".tools select:visible").count(), 4);
       await p.click("#filters");
     }
-    assert.equal(control[0], width <= 930 ? 44 : 40);
+    assert.equal(control[0], 44);
+    assert.equal(control[1], "16px");
+    const expandPlot = async () => {
+      if (width > 760) return;
+      if (await p.isVisible("#trend[aria-expanded=false]"))
+        await p.click("#trend");
+    };
+    if (width <= 760) assert(!(await p.isVisible("#chart")));
+    await expandPlot();
     assert.equal(await p.locator(".day").count(), 28);
     const ticks = await p.locator(".day span:visible").allTextContents();
     assert(ticks.filter(Boolean).length >= 5, "Four-week date labels");
@@ -428,6 +436,7 @@ try {
     ]);
     await p.click('[data-h="7"]');
     await count(list(7).length);
+    await expandPlot();
     await p.click('[data-h="365"]');
     await count(list(365).length);
     const monthly = buckets(list(365), release.through, "listed", 365);
@@ -634,6 +643,7 @@ try {
     await count(list(1).length);
     await p.click('[data-h="0"]');
     await count(list(0).length);
+    await expandPlot();
     await p.locator(".annual .day").first().press("Enter");
     await count(buckets(list(0), release.through, "listed", 0)[0].n);
     await fit();

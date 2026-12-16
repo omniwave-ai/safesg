@@ -255,7 +255,7 @@ const first = heading(
       'href="read.html#' + (page === "archive" ? "sources" : page) + '"',
   );
 const starter = `<div id="starter">${first}
-<div class="first-load"><strong>${recent.length} incidents in 4 weeks</strong><a href="read.html#register">Browse all ${records.length} incidents →</a></div>
+<h2 class=week>Last 4 weeks <span>${recent.length} incidents</span></h2>
 <div class="initial-list">${
   recent
     .slice(0, 25)

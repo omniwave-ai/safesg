@@ -14,11 +14,15 @@ npm test
 npm run build
 ```
 
-Open `dist/index.html` directly or serve only the generated directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. The interactive index is self-contained. Static evidence pages and a no-script list accompany it. The output includes JSON, flattened CSV, an RSS snapshot, a schema and SHA-256 checksums. RSS items use original source links for this edition. An item without a known publication time has no RSS pubDate.
+Open `dist/offline.html` for the self-contained edition or serve only the generated directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. The hosted entry includes the latest four weeks of static links, up to 25 entries. The separate `read.html` register includes every incident and remains readable if scripts fail. Keep the full directory together for individual static evidence pages and historical downloads. The output includes JSON, flattened CSV, an RSS snapshot, a schema and SHA-256 checksums. RSS items use original source links for this edition. An item without a known publication time has no RSS pubDate.
 
 For browser checks run `npm run check` with Chrome, or install Playwright Chromium and run `BROWSER_CHANNEL=chromium npm run check`. The tests cover six viewport widths, keyboard and pointer selections, search, date windows, links to sources, hash-based navigation, offline use and file equality. The frontend uses vanilla JavaScript, Motion mini, local Inter and JetBrains Mono, and build-time SVGs. See dist/THIRD-PARTY.txt after building.
 
 For touch checks, install Playwright WebKit with `node_modules/.bin/playwright install webkit` alongside Chrome, then run `npm run check:mobile` after building. Set `BROWSER_CHANNEL=chromium` to use Playwright Chromium instead of Chrome. The tests emulate small phones and landscape orientation. They exercise recent updates, date selection, the calendar, and the Open Data column picker, including returning to a field after inspecting an incident.
+
+Run `npm run check:hosted` after building to exercise a simulated web origin, the compressed size budget, slow and failed requests, pinned downloads and deep history restoration. The hosted site embeds a compact search index. It loads reviewed logos from local files, requests individual evidence on demand, and checks the edition before displaying it. Larger views reuse complete release files. The Timeline and PDPC index render 25 results at a time. Search, charts, sorting and totals always cover the full selection.
+
+After deployment, `npm run check:live` checks the public register, static evidence, API, scanner freshness and export checksums. Set `SAFESG_PREVIEW` to a trusted preview base URL ending in a slash for a local test. Operators can run `npm run check:live -- --monitor` to keep the latest result in ignored `.local/site-check.json` and distinguish repeated failures across scans. The command returns a nonzero exit on a failed check and never sends notifications.
 
 ## Find an incident or check a message
 
@@ -119,7 +123,7 @@ Open [Patterns](https://breaches.01-digital.com/#patterns?days=0) to change the 
 | notices.json | One entry per ID with the date and source when established, optional editorial review and general precautions. Null denotes missing evidence. |
 | health.json | A dated summary of publisher and service checks. The build reads an approved snapshot and never loads the private database. |
 
-The [source index](https://breaches.01-digital.com/#sources) and footer use the [latest scan](https://breaches.01-digital.com/status.json). Online means the scanner completed successfully within eight hours. A partial run shows Incomplete scan. After two missed intervals the status changes to Scan delayed. Each bar represents a source check. Service disruptions and incident totals stay separate.
+The [source index](https://breaches.01-digital.com/#sources) and footer use the [latest scan](https://breaches.01-digital.com/status.json). Scanner online means the scanner completed successfully within eight hours. A partial run shows Incomplete scan. After two missed intervals the status changes to Scan delayed. Each bar represents a source check. Service disruptions and incident totals stay separate.
 
 ## Collect and screen evidence
 
