@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 import direct
 import advisories
+import early
 from pathlib import Path
 import hashlib, json, sqlite3, sys, time, ssl, re
 
@@ -197,6 +198,11 @@ def main():
             "update candidates set disposition='matched' where url=? and disposition in ('review','indexed','hold','retry')",
             [(v,) for v in known],
         )
+    report = early.sync(db, target, known, indexed)
+    report["checked"] = datetime.now(timezone.utc).isoformat()
+    tmp = target / "early-news.tmp"
+    tmp.write_text(json.dumps(report, indent=2) + "\n")
+    tmp.replace(target / "early-news.json")
     success = True
     for key in SOURCES:
         stamp = datetime.now(timezone.utc).isoformat()

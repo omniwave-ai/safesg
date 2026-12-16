@@ -160,6 +160,9 @@ def cycle(db, limit, batch, citations=0, refresh=0):
     grouped = crosscheck.sources()
     try:
         report["discovery_ok"] = discover.main() == 0
+        early = discover.ROOT / ".local/early-news.json"
+        if early.exists():
+            report["early_news"] = json.loads(early.read_text())
         if not report["discovery_ok"]:
             report["errors"].append("discovery incomplete, inspect checks table")
         report.update(verify.collect(db, limit))

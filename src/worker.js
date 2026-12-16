@@ -1,10 +1,18 @@
+import { collect, privateBatch } from "./discovery.js";
 import { DurableObject } from "cloudflare:workers";
 import { decodeReport, recordLatest } from "./status-report.js";
 import release from "../data/release.json" with { type: "json" };
 
 // SQLite-backed synchronous storage keeps the comparison and write together.
-// Only one small summary survives, including across UI deployments.
+// The private inbox and public status use different named instances.
 export class Scanner extends DurableObject {
+  async inbox(refresh) {
+    const store = this.ctx.storage.kv;
+    const batch = refresh
+      ? await this.ctx.blockConcurrencyWhile(() => collect(store))
+      : store.get("queue");
+    return privateBatch(batch);
+  }
   read() {
     return this.ctx.storage.kv.get("latest") ?? null;
   }
@@ -37,8 +45,33 @@ async function authentic(secret, signature, body) {
   return crypto.subtle.verify("HMAC", key, mac, body);
 }
 export default {
+  async scheduled(_event, env) {
+    await env.SCANNER.getByName("news-inbox").inbox(true);
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/private/discovery") {
+      const stamp = request.headers.get("X-SafeSG-Time");
+      const operation = request.headers.get("X-SafeSG-Operation");
+      const message = bytes.encode(
+        ["private-discovery-v1", stamp, operation].join("|"),
+      );
+      if (
+        request.method !== "POST" ||
+        !/^\d{13}$/.test(stamp) ||
+        Math.abs(Date.now() - Number(stamp)) > 60000 ||
+        !["collect", "read"].includes(operation) ||
+        !(await authentic(
+          env.SCAN_SIGNING_KEY,
+          request.headers.get("X-SafeSG-Signature") || "",
+          message,
+        ))
+      ) {
+        return reply({ error: "Unauthorized" }, 401);
+      }
+      const inbox = env.SCANNER.getByName("news-inbox");
+      return reply(await inbox.inbox(operation === "collect"));
+    }
     if (url.pathname !== "/status.json") return env.ASSETS.fetch(request);
     const scanner = env.SCANNER.getByName("source-checks");
     if (request.method === "GET" || request.method === "HEAD") {

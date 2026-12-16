@@ -9,12 +9,13 @@
       "zone_name": "01-digital.com",
     },
   ],
+  "triggers": { "crons": ["*/15 * * * *"] },
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
     "binding": "ASSETS",
-    "run_worker_first": ["/status.json"],
+    "run_worker_first": ["/status.json", "/private/discovery"],
   },
   "main": "src/worker.js",
   "durable_objects": {

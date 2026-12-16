@@ -21,7 +21,7 @@ FEEDS = {
     "mothership": "https://mothership.sg/feed/",
     "ms_news": "https://mustsharenews.com/feed/",
     "ms_news_search": "https://mustsharenews.com/?s=data+breach&feed=rss2",
-    "independent": "https://www.theindependent.sg/feed.xml",
+    "independent": "https://theindependent.sg/feed.xml",
     "hsa": "https://www.hsa.gov.sg/sitemap.xml",
     "mddi": "https://www.mddi.gov.sg/sitemap.xml",
     "moe": "https://www.moe.gov.sg/sitemap.xml",
