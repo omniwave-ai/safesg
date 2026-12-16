@@ -28,7 +28,7 @@
     "published": "2022-10-25",
     "outcome": "Financial penalty",
     "penalty_sgd": 26000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-06-16",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings"
   },
   "sources": [
@@ -93,6 +93,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings",
       "reason": "Students and staff at three schools. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates Cognita’s report about the incident affecting three schools. The initial network entry is dated only to April.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings"
     }
   ],
   "geography": {

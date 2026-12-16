@@ -23,14 +23,14 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
-  "discovered": null,
+  "occurred": "2018-07-25",
+  "discovered": "2018-09-21",
   "notified": null,
   "regulatory": {
     "published": "2019-12-05",
     "outcome": "Financial penalty",
     "penalty_sgd": 12000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-10-01",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011"
   },
   "sources": [
@@ -51,7 +51,9 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -87,6 +89,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "Paragraph 2 dates the loss of the portable disk containing personal data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "discovered",
+      "reason": "Paragraph 2 dates the employer’s first report from its employee about the missing disk. The July police report covered the laptop alone.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 directly dates the company’s report of the missing disk to the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011"
     }
   ],

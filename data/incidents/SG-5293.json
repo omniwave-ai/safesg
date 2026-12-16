@@ -22,7 +22,7 @@
   "impact": null,
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2020-11-12",
   "notified": null,
   "regulatory": {
     "published": "2021-12-09",
@@ -48,7 +48,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
   },
-  "citations": {},
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -135,6 +137,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore",
       "reason": "The chart uses the group connected to Belden Singapore. The separate Grass Valley Singapore group includes another company’s employees and business contacts. The groups may overlap."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "discovered",
+      "reason": "Paragraph 6 states when Belden’s IT team detected unusual activity. It records earlier unauthorised access only to the month.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
     }
   ],
   "figures": [

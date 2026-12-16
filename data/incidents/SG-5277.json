@@ -25,7 +25,7 @@
     "unit": "people",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2022-06-21",
   "occurred": null,
   "discovered": "2022-06-12",
   "notified": null,
@@ -41,6 +41,20 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
       "published": "2023-11-10"
+    },
+    {
+      "publisher": "Tokyo Century Leasing Singapore",
+      "url": "https://www.tcls.com.sg/notice-of-data-breach/",
+      "published": "2022-06-21",
+      "role": "Organisation notice",
+      "scope": "The public notice describes the ransomware detected on 12 June and the categories of customer information held in the affected systems."
+    },
+    {
+      "publisher": "Tokyo Century Leasing Singapore",
+      "url": "https://www.tcls.com.sg/decision-on-pdpc/",
+      "published": "2023-11-13",
+      "role": "Organisation notice",
+      "scope": "The company links its June 2022 notice to the November 2023 PDPC decision and describes the findings of its forensic review."
     }
   ],
   "updates": [],
@@ -56,7 +70,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
-    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
+    "disclosed": "https://www.tcls.com.sg/notice-of-data-breach/"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -137,6 +152,12 @@
       "field": "regulatory",
       "reason": "The decision records a report to the PDPC two days after the customer alert.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "disclosed",
+      "reason": "Tokyo Century Leasing published a customer notice on 21 June 2022 describing the ransomware detected on 12 June and the customer records affected. Its 13 November 2023 statement links the notice to this PDPC decision.",
+      "source": "https://www.tcls.com.sg/notice-of-data-breach/"
     }
   ],
   "geography": {

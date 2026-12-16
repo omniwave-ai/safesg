@@ -27,7 +27,7 @@
     "published": "2023-05-11",
     "outcome": "Financial penalty",
     "penalty_sgd": 8000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-12-24",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
   },
   "sources": [
@@ -147,6 +147,12 @@
       "field": "geography",
       "reason": "The initial account describes possible exposure of logins. The later decision separately identifies payment card data.",
       "source": "https://www.zaobao.com.sg/realtime/singapore/story20211230-1227906"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates FortyTwo’s report about code on its website capturing personal data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
     }
   ],
   "figures": [

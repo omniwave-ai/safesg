@@ -18,8 +18,8 @@
     "Financial data"
   ],
   "impact": null,
-  "disclosed": "2026-09-15",
-  "occurred": null,
+  "disclosed": "2026-09-07",
+  "occurred": "2026-08-30",
   "discovered": null,
   "notified": null,
   "regulatory": null,
@@ -35,6 +35,14 @@
       "published": "2026-09-17",
       "scope": "MUIS identifies 48 mosques and four madrasahs among affected clients. Those are organisations, not individual exposures.",
       "role": "Authority statement"
+    },
+    {
+      "publisher": "Avelogic",
+      "url": "https://www.avelogic.com/downloads/notice.html",
+      "published": "2026-09-24",
+      "date_basis": "Page updated",
+      "role": "Organisation notice",
+      "scope": "Avelogic confirms activity on 30–31 August and service restoration. Its investigators found no evidence of bulk data theft."
     }
   ],
   "updates": [],
@@ -48,7 +56,8 @@
     "source": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised"
   },
   "citations": {
-    "disclosed": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised"
+    "disclosed": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised",
+    "occurred": "https://www.avelogic.com/downloads/notice.html"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -86,6 +95,18 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "disclosed",
+      "reason": "The Straits Times identifies Avelogic’s public website notice on 7 September and its update on 14 September. The newspaper published its own report on 15 September.",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/payroll-system-of-mosques-madrasahs-hit-by-ransomware-staff-details-potentially-compromised"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "Avelogic dates confirmed activity on SmartHRMS to 30–31 August. The first documented day is used here.",
+      "source": "https://www.avelogic.com/downloads/notice.html"
     }
   ],
   "geography": {

@@ -24,13 +24,13 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2018-09-11",
   "notified": null,
   "regulatory": {
     "published": "2019-10-10",
     "outcome": "Warning",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-10-15",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
   },
   "sources": [
@@ -51,7 +51,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -107,6 +108,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance",
       "reason": "Policyholders whose details were shown to other intermediaries. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 2 identifies when ERGO informed the PDPC about the access issue.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "discovered",
+      "reason": "Paragraph 2 dates ERGO’s discovery of the issue to 11 September.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
     }
   ],
   "geography": {

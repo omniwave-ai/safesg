@@ -101,7 +101,15 @@ test("Q3 reproduces the monthly counts and keeps the direct evidence links", () 
   }
   assert.equal(briefCSV(r).trimEnd().split("\r\n").length, 12);
   assert.ok(html.includes("/releases/" + entry.edition + "/incidents.json"));
-  assert.equal(snapshot("2026-12-16.6", "2026-Q3").started, 1);
+  const original = snapshot("2026-12-16.6", "2026-Q3");
+  const corrected = snapshot("2026-12-16.7", "2026-Q3");
+  assert.deepEqual([original.started, corrected.started], [1, 2]);
+  assert.deepEqual(original.counts, corrected.counts);
+  assert.equal(
+    corrected.items.find((r) => r.id === "SG-0025").listed,
+    "2026-09-07",
+  );
+  assert.ok(html.includes('href="2026-12-16.6/2026-q3.csv"'));
 });
 
 test("An eligible quarter regenerates in a private folder only, with identical retry output", (t) => {

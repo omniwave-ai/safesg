@@ -29,7 +29,7 @@
     "published": "2025-02-27",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-08-12",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors"
   },
   "sources": [
@@ -121,6 +121,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors",
       "reason": "The filing reports the group incident. The PDPC gives a combined figure across several companies. No source separates the people by country."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Singapore United Estates notified the PDPC on 12 August about the ransomware incident in the Bukit Sembawang group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors"
     }
   ],
   "geography": {

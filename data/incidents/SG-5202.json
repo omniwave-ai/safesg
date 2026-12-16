@@ -29,7 +29,7 @@
     "published": "2021-04-15",
     "outcome": "Warning",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-11-12",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-flying-cape"
   },
   "sources": [
@@ -87,6 +87,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-flying-cape"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Flying Cape reported the incident affecting ACCA users to the PDPC on 12 November.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-flying-cape"
     }
   ],

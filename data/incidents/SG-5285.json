@@ -28,7 +28,7 @@
     "published": "2020-12-18",
     "outcome": "Warning",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-04-09",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
   },
   "sources": [
@@ -93,6 +93,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab",
       "reason": "Employees in the affected files. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the company’s report to the PDPC. The ransomware infection date is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
     }
   ],
   "geography": {

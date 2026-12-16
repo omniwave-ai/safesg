@@ -22,13 +22,13 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2018-08-30",
   "notified": null,
   "regulatory": {
     "published": "2019-08-02",
     "outcome": "Financial penalty",
     "penalty_sgd": 16000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-09-07",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
   },
   "sources": [
@@ -54,7 +54,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -111,6 +112,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
       "reason": "The payroll and attendance system belonged to the Singapore restaurant operation. The decision describes separate local and foreign employee identifiers. The incident prevented access to data. Investigators found no evidence of theft."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates Genki Sushi Singapore’s notification to the PDPC. All full-time and most part-time employees had been informed by then. Former employees could not be reached.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "discovered",
+      "reason": "Paragraph 3 dates the first sign of the incident, when IT staff found the server unresponsive.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
     }
   ],
   "geography": {

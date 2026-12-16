@@ -30,7 +30,7 @@
     "published": "2021-04-15",
     "outcome": "Directions",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-10-06",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer"
   },
   "sources": [
@@ -110,6 +110,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer",
       "reason": "People on the church membership list. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the chapel’s report about the file that appeared in search results.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer"
     }
   ],
   "geography": {

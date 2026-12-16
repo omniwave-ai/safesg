@@ -30,7 +30,7 @@
     "published": "2023-07-20",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-03-25",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd"
   },
   "sources": [
@@ -121,6 +121,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd",
       "reason": "This is the Singapore job and training programme’s affected group. The larger group whose data might have been reachable is excluded."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The undertaking records the Employment and Employability Institute’s report about its contact centre provider.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-and-employability-institute-pte-ltd"
     }
   ],
   "geography": {

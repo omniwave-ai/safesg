@@ -29,7 +29,7 @@
     "published": "2019-12-05",
     "outcome": "Financial penalty",
     "penalty_sgd": 6000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-04-16",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
   },
   "sources": [
@@ -117,6 +117,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international",
       "reason": "Individuals in the client emails. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 2 dates the Employment and Employability Institute’s report concerning i-vic International.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
     }
   ],
   "geography": {

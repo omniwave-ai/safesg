@@ -20,14 +20,14 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2021-02-22",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2022-02-18",
     "outcome": "Financial penalty",
     "penalty_sgd": 4000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-02-24",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
   },
   "sources": [
@@ -53,7 +53,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -125,6 +126,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club",
       "reason": "The figure covers the club’s records. It does not mean that everyone in those records lived in Singapore."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the club’s notification about access to an employee’s account.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "Paragraphs 1 and 3 date the incident involving 600 phishing messages to 22 February. The original compromise may have been earlier.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
     }
   ],
   "geography": {

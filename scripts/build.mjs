@@ -245,6 +245,19 @@ for (const copy of briefs) {
   reportFiles.add(route);
   write(route + ".html", briefHTML(report, copy, footer("", "organisation")));
   write(route + ".csv", briefCSV(report));
+  // Keep earlier figures reproducible when a brief receives a correction.
+  const versions = new Set([report.edition]);
+  for (const entry of copy.previous ?? []) {
+    if (versions.has(entry.edition) || !entry.note?.trim())
+      throw Error("Invalid previous brief or missing change note");
+    versions.add(entry.edition);
+    const old = snapshot(entry.edition, copy.quarter);
+    fs.mkdirSync(dir + "reports/" + old.edition, { recursive: true });
+    write(
+      "reports/" + old.edition + "/" + copy.quarter.toLowerCase() + ".csv",
+      briefCSV(old),
+    );
+  }
 }
 for (const file of fs.readdirSync(dir + "reports")) {
   if (

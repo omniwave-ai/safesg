@@ -21,14 +21,14 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2020-01-28",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2020-09-10",
     "outcome": "Warning",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-01-31",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
   },
   "sources": [
@@ -49,7 +49,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -105,6 +106,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers the Singapore Medical Association. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The Singapore Medical Association notified the PDPC on 31 January about unauthorised email forwarding.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "The PDPC dates the unauthorised forwarding to 28–30 January. The first day of that period is recorded.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
     }
   ],

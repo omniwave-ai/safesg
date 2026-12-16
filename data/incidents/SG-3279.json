@@ -23,12 +23,12 @@
   "disclosed": null,
   "occurred": "2021-02-17",
   "discovered": null,
-  "notified": null,
+  "notified": "2021-04-08",
   "regulatory": {
     "published": "2022-04-21",
     "outcome": "Financial penalty",
     "penalty_sgd": 20000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-03-11",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
   },
   "sources": [
@@ -55,7 +55,8 @@
   },
   "citations": {
     "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -115,6 +116,18 @@
       "field": "figures",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
       "reason": "Separated components or earlier measures from the full population. 8,300 minors."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 records the date Trinity Christian Centre notified the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "notified",
+      "reason": "Paragraph 8 records when Trinity Christian Centre notified church members. It does not establish that everyone in the database received a notice.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre"
     }
   ],
   "geography": {

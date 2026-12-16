@@ -21,7 +21,7 @@
   },
   "disclosed": null,
   "occurred": "2021-01-27",
-  "discovered": null,
+  "discovered": "2021-01-27",
   "notified": null,
   "regulatory": {
     "published": "2023-05-11",
@@ -49,7 +49,8 @@
   },
   "citations": {
     "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore",
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -97,6 +98,12 @@
       "edition": "2026-12-16.6",
       "field": "regulatory",
       "reason": "Paragraph 1 dates the Law Society of Singapore’s report to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "discovered",
+      "reason": "Paragraphs 6–8 identify the attack day and confirm detection by the Law Society’s software that same day.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore"
     }
   ],

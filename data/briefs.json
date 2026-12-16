@@ -1,12 +1,18 @@
 [
   {
     "quarter": "2026-Q3",
-    "edition": "2026-12-16.6",
+    "edition": "2026-12-16.7",
     "listings": 11,
     "disclosures": 5,
     "headline": "Five public disclosures among 11 listings",
     "analysis": "Seven listings appeared in September. Four came from voluntary undertakings that the PDPC published on 21 September. All six undertakings published in the quarter concerned incidents reported to the regulator before July.",
     "example": "SG-1287",
-    "exampleText": "The Delugs incident began on 4 December 2025. The company notified the PDPC 11 days later. Its undertaking appeared in September 2026."
+    "exampleText": "The Delugs incident began on 4 December 2025. The company notified the PDPC 11 days later. Its undertaking appeared in September 2026.",
+    "previous": [
+      {
+        "edition": "2026-12-16.6",
+        "note": "Avelogic’s disclosure moved from 15 to 7 September. Its newly documented August start changes the start count from one to two. The monthly listing totals are unchanged."
+      }
+    ]
   }
 ]

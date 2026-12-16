@@ -33,7 +33,7 @@
     "published": "2024-09-25",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2023-12-11",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
   },
   "sources": [
@@ -143,6 +143,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities",
       "reason": "Mainly current and former staff of the affected subsidiaries. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The undertaking dates the Koh Brothers companies’ first report to the PDPC to 11 December.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-kb-group-entities"
     }
   ],
   "figures": [

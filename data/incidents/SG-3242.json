@@ -16,14 +16,14 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
-  "discovered": null,
+  "occurred": "2019-03-01",
+  "discovered": "2019-03-04",
   "notified": null,
   "regulatory": {
     "published": "2020-01-09",
     "outcome": "Financial penalty",
     "penalty_sgd": 5000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2019-03-15",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
   },
   "sources": [
@@ -49,7 +49,9 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -125,6 +127,24 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/singapore/public-healthcare-cluster-nhg-fined-6000-for-not-securing-personal-data",
       "reason": "The Straits Times identifies PeopleSearch and the loss of access to client information. The regulator gives the count of 944 people."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the listed parent company’s notification about the PeopleSearch payroll incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "Paragraph 1 dates the attack to 1–2 March. The first day of that period is recorded.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "discovered",
+      "reason": "Paragraph 6 says PeopleSearch discovered the attack when staff saw a ransom note on 4 March.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
     }
   ],
   "figures": [

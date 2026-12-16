@@ -29,7 +29,7 @@
     "published": "2024-11-29",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-08-02",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc"
   },
   "sources": [
@@ -93,6 +93,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc",
       "reason": "People in records held by the law firm. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The undertaking dates SC Wong Law Chambers’ ransomware notification to 2 August.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc"
     }
   ],
   "geography": {

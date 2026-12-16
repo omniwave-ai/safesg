@@ -4,8 +4,8 @@
   "organisation": "GrabCar",
   "related": [],
   "sector": "Technology",
-  "title": "Email revealed one customer’s details to another",
-  "summary": "A customer received personal information about someone else in a message sent by the company. This decision concerned email correspondence.",
+  "title": "GrabCar marketing emails exposed 120,747 customers’ details",
+  "summary": "Of 399,751 promotional emails sent on 17 December 2017, 120,747 included another customer’s name and mobile number. The PDPC counted 120,747 affected customers.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -13,20 +13,20 @@
     "Contact details"
   ],
   "impact": {
-    "value": 1,
+    "value": 120747,
     "qualifier": "exact",
     "unit": "people",
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2017-12-17",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2019-06-11",
     "outcome": "Financial penalty",
     "penalty_sgd": 16000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-01-05",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty"
   },
   "sources": [
@@ -34,6 +34,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty",
       "published": "2019-06-11"
+    },
+    {
+      "publisher": "The Straits Times",
+      "published": "2019-06-12",
+      "url": "https://www.straitstimes.com/singapore/grabcar-fined-16000-for-personal-data-breaches"
     }
   ],
   "updates": [],
@@ -47,16 +52,17 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {},
     "scale": {
-      "band": "Individual",
+      "band": "Major",
       "basis": "Reported population",
-      "people": 1,
+      "people": 120747,
       "qualifier": "exact",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty"
     },
@@ -101,14 +107,62 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty",
       "reason": "The customer identified in another customer’s email. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "GrabTaxi Holdings notified the PDPC on GrabCar’s behalf about the promotional email.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "Paragraph 3 dates the campaign that sent customers’ details to other recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "impact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty",
+      "reason": "Paragraphs 1 and 3 distinguish the total of 120,747 affected customers from an example involving one customer."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "title",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty",
+      "reason": "The title now describes the full marketing campaign."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "summary",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty",
+      "reason": "The campaign sent 399,751 messages. The smaller figure counts customers whose details were disclosed."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty",
+      "reason": "The corrected population covers the affected customers. Their countries of residence are unknown."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "profile",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty",
+      "reason": "The scale now reflects the full affected population in the decision."
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-financial-penalty",
-    "basis": "The customer identified in another customer’s email. The source gives no country breakdown for this group.",
-    "comparisons": [],
+    "basis": "The PDPC identified 120,747 affected customers. It gives no country breakdown for that group.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/grabcar-fined-16000-for-personal-data-breaches",
+        "relation": "Same figure",
+        "note": "The Straits Times also reports 120,747 customers. Its account draws on the same regulatory decision."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "The customer identified in another customer’s email"
+    "population_group": "Customers whose names and mobile numbers appeared in emails sent to other people"
   }
 }

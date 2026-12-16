@@ -24,7 +24,7 @@
     "published": "2022-07-14",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-09-08",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
   },
   "sources": [
@@ -93,6 +93,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The opening paragraph records the day Asia Petworld notified the PDPC of unauthorised access.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
     }
   ],

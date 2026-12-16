@@ -28,7 +28,7 @@
     "published": "2016-09-21",
     "outcome": "Financial penalty",
     "penalty_sgd": 25000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2016-03-09",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
   },
   "sources": [
@@ -103,6 +103,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 records Aviva’s report to the PDPC about the printing incident.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
     }
   ],

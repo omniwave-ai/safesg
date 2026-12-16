@@ -20,7 +20,7 @@
   ],
   "impact": null,
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2020-04-26",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -47,7 +47,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
   },
-  "citations": {},
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -131,6 +133,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others",
       "reason": "The count covers staff records from four Singapore operations held on a server in Australia. The count measures disruption to the companies’ personnel records. Investigators found no evidence of theft."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "Paragraph 12 dates the first documented access to Toll’s network in Australia. The later ransomware attack affected servers in Singapore too.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
     }
   ],
   "geography": {

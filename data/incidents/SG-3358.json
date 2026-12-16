@@ -30,7 +30,7 @@
     "published": "2024-05-23",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2022-06-23",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services"
   },
   "sources": [
@@ -94,6 +94,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers residents in the Methodist Welfare Services vaccination records. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The undertaking dates Methodist Welfare Services’ notification about Bethany Nursing Home to 23 June.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services"
     }
   ],

@@ -19,13 +19,13 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2018-07-30",
   "notified": null,
   "regulatory": {
     "published": "2019-12-05",
     "outcome": "Financial penalty",
     "penalty_sgd": 8000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-07-31",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
   },
   "sources": [
@@ -46,7 +46,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -87,6 +88,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The regulator confirms that the affected users included some in Singapore. It gives no local count or full list of markets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates Chizzle’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "discovered",
+      "reason": "Paragraph 2 records when Chizzle first noticed that its app had stopped responding.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
     }
   ],

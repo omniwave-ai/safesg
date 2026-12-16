@@ -30,7 +30,7 @@
     "published": "2025-07-31",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-03-27",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
   },
   "sources": [
@@ -117,6 +117,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The PDPC counts people across Singapore, Taiwan, Malaysia and Hong Kong together.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The Oddle Company notified the PDPC two days after the checkout incident.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
     }
   ],

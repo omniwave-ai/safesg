@@ -30,7 +30,7 @@
     "published": "2020-08-03",
     "outcome": "Financial penalty",
     "penalty_sgd": 32000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2019-05-03",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
   },
   "sources": [
@@ -136,6 +136,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp",
       "reason": "The PDPC counted Singapore depository account holders whose dividend cheques went to old addresses. The decision does not establish who read those letters."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The PDPC dates the Central Depository’s report about dividend cheques to 3 May. The earlier mailing incident is separate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
     }
   ],
   "geography": {

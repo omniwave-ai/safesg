@@ -22,7 +22,7 @@
   "disclosed": null,
   "occurred": "2019-08-30",
   "discovered": null,
-  "notified": null,
+  "notified": "2019-08-30",
   "regulatory": {
     "published": "2020-09-10",
     "outcome": "Financial penalty",
@@ -54,7 +54,8 @@
   },
   "citations": {
     "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-grabcar",
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-grabcar"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-grabcar",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-grabcar"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -89,6 +90,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-grabcar"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "notified",
+      "reason": "Paragraphs 1 and 7(b) and footnote 2 confirm same-day notification of the first 5,651 GrabHitch drivers. The later assessment covered up to 21,541 drivers and passengers.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-grabcar"
     }
   ],

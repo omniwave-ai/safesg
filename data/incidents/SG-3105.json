@@ -29,7 +29,7 @@
     "published": "2018-12-13",
     "outcome": "Financial penalty",
     "penalty_sgd": 6000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2017-11-27",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
   },
   "sources": [
@@ -104,6 +104,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers the Institute of Singapore Chartered Accountants. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 2 identifies when the institute notified the PDPC of the disclosure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
     }
   ],

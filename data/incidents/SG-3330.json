@@ -23,14 +23,14 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2021-12-19",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2024-05-23",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2022-01-12",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-focus-adventure-pte-ltd"
   },
   "sources": [
@@ -52,7 +52,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-focus-adventure-pte-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-focus-adventure-pte-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-focus-adventure-pte-ltd",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-focus-adventure-pte-ltd"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -98,6 +99,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-focus-adventure-pte-ltd",
       "reason": "People in the copied and encrypted records. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Focus Adventure filed its breach notification on 12 January, two days after the PDPC contacted it.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-focus-adventure-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "The investigation dates the ransomware attack on Focus Adventure’s servers to 19 December.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-focus-adventure-pte-ltd"
     }
   ],
   "geography": {

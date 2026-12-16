@@ -23,7 +23,7 @@
     "published": "2018-12-13",
     "outcome": "Financial penalty",
     "penalty_sgd": 30000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2017-08-14",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
   },
   "sources": [
@@ -122,6 +122,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies",
       "reason": "Members whose details were retrieved in two examples. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the platform operator’s email notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-funding-societies"
     }
   ],
   "geography": {

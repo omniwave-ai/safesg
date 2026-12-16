@@ -22,13 +22,13 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2019-04-12",
   "notified": null,
   "regulatory": {
     "published": "2020-02-11",
     "outcome": "Financial penalty",
     "penalty_sgd": 16000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2019-04-14",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
   },
   "sources": [
@@ -50,7 +50,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -136,6 +137,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The vendor’s database contained customer and employee data. The 440 check-in customers are a subset of 6,004. The decision does not identify their home countries.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the cruise operator’s report to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "discovered",
+      "reason": "Paragraph 3 dates the vendor’s confirmation of an attack. The cruise operator had reported service trouble a day earlier.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
     }
   ],

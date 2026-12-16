@@ -14,7 +14,7 @@
   ],
   "impact": null,
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2017-02-01",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -41,7 +41,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
   },
-  "citations": {},
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -88,6 +90,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "Paragraphs 3 and 12 date the ransomware attack on Marshall Cavendish Education’s network. The ministry was informed two days later.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
     }
   ],

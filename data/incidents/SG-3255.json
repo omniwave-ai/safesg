@@ -23,7 +23,7 @@
     "published": "2021-09-21",
     "outcome": "Financial penalty",
     "penalty_sgd": 8000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-06-16",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-seriously-keto"
   },
   "sources": [
@@ -95,6 +95,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-seriously-keto"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates Seriously Keto’s notification. The PDPC describes the start of the infection only approximately.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-seriously-keto"
     }
   ],

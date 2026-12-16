@@ -18,7 +18,7 @@
     "published": "2019-06-06",
     "outcome": "Financial penalty",
     "penalty_sgd": 30000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2017-12-05",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
   },
   "sources": [
@@ -83,6 +83,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Both figures refer to Victoria School. Stored student records and students whose results were modified measure different things.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 2 identifies GovTech as reporting the school incident to the PDPC on behalf of the Ministry of Education.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
     }
   ],

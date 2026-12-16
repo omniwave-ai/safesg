@@ -29,7 +29,7 @@
     "published": "2024-08-02",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2023-10-13",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
   },
   "sources": [
@@ -103,6 +103,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The PDPC received Coca-Cola Singapore Beverages’ notification on 13 October.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
     }
   ],

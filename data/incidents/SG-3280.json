@@ -18,7 +18,7 @@
     "published": "2021-04-15",
     "outcome": "Financial penalty",
     "penalty_sgd": 29000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-03-03",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
   },
   "sources": [
@@ -88,6 +88,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates Tripartite Alliance’s report to the PDPC. The infection date is approximate.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
     }
   ],

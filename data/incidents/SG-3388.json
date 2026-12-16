@@ -17,14 +17,14 @@
   ],
   "impact": null,
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2022-08-10",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2023-06-22",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2022-08-17",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
   },
   "sources": [
@@ -44,7 +44,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
   },
-  "citations": {},
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -91,6 +93,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "The opening paragraph of the undertaking dates the ransomware attack on Simmons to 10 August 2022.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The opening paragraph of the undertaking dates Simmons’ report to the PDPC one week after the attack.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
     }
   ],

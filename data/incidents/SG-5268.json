@@ -28,7 +28,7 @@
     "published": "2021-04-15",
     "outcome": "Warning",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-10-16",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-josephs-institution-international"
   },
   "sources": [
@@ -93,6 +93,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers St. Joseph’s Institution International. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-josephs-institution-international"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the school’s report to the PDPC. The earlier upload is dated only approximately.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-josephs-institution-international"
     }
   ],

@@ -31,7 +31,7 @@
     "published": "2024-11-29",
     "outcome": "Financial penalty",
     "penalty_sgd": 10000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-05-02",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-science"
   },
   "sources": [
@@ -116,6 +116,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-science",
       "reason": "Former students of a Singapore healthcare training provider. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "HMI Institute of Health Science notified the PDPC on 2 May after receiving a complaint.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-science"
     }
   ],
   "geography": {

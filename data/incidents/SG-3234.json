@@ -21,7 +21,7 @@
     "published": "2022-02-18",
     "outcome": "Financial penalty",
     "penalty_sgd": 10000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-07-02",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
   },
   "sources": [
@@ -88,6 +88,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figures identify applicants to the Singapore school by document type. The same applicant can appear in several groups.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 records when North London Collegiate School (Singapore) reported the incident.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
     }
   ],

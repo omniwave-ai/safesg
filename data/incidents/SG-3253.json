@@ -20,7 +20,7 @@
     "published": "2020-10-16",
     "outcome": "Directions",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-02-17",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
   },
   "sources": [
@@ -74,6 +74,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates Security Masters’ notification about its employee’s use of personal data.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
     }
   ],

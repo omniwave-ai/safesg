@@ -22,7 +22,7 @@
     "published": "2025-02-27",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-07-31",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch"
   },
   "sources": [
@@ -88,6 +88,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The opening paragraph directly dates the Singapore branch’s ransomware report to the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch"
     }
   ],

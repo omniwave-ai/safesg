@@ -23,14 +23,14 @@
   ],
   "impact": null,
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2021-10-13",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2023-02-10",
     "outcome": "Directions",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-10-29",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
   },
   "sources": [
@@ -50,7 +50,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
   },
-  "citations": {},
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -118,6 +120,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "Paragraph 4 dates the first unauthorised access to CPR Vision’s network. The ransomware ran about two days later.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Paragraph 1 records L’Oréal Singapore’s report on 29 October and L’Occitane Singapore’s report on 1 November 2021. The earlier date records the first report about the shared provider.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
     }
   ],

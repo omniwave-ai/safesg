@@ -29,7 +29,7 @@
     "published": "2021-07-12",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-09-22",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-assisi-hospice"
   },
   "sources": [
@@ -116,6 +116,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers patient entries at Assisi Hospice. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-assisi-hospice"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The PDPC dates Assisi Hospice’s notification about the misdirected emails to 22 September.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-assisi-hospice"
     }
   ],

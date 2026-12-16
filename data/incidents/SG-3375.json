@@ -31,7 +31,7 @@
     "published": "2024-05-23",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-10-18",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-protemps-employment-services-pte-ltd"
   },
   "sources": [
@@ -110,6 +110,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-protemps-employment-services-pte-ltd",
       "reason": "The regulator counted individuals in the affected files. The agency’s earlier estimate counted what it considered genuine applicants. The sources used different criteria."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "Protemps lodged its breach notification on 18 October.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-protemps-employment-services-pte-ltd"
     }
   ],
   "geography": {

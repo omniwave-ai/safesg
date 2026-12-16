@@ -23,14 +23,14 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2021-11-24",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2023-03-10",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-12-06",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd"
   },
   "sources": [
@@ -51,7 +51,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -95,6 +96,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd",
       "reason": "Restaurant employees in encrypted records. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "regulatory",
+      "reason": "The undertaking dates Pu Tien Restaurant’s report to 6 December.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.7",
+      "field": "occurred",
+      "reason": "The undertaking dates the ransomware attack to 24 November.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd"
     }
   ],
   "geography": {
