@@ -22,7 +22,7 @@
     "unit": "people",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2019-11-22",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -38,6 +38,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission",
       "published": "2020-08-03"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631",
+      "published": "2019-11-22",
+      "role": "Original investigation",
+      "scope": "CNA reported the Commission’s statement on 22 November about the disclosure of exam results and personal details."
     }
   ],
   "updates": [],
@@ -51,7 +58,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission",
+    "disclosed": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -107,12 +115,30 @@
       "field": "geography",
       "reason": "The figure covers the Singapore Accountancy Commission. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "CNA reported the Commission’s statement on 22 November about the disclosure of exam results and personal details.",
+      "source": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The Commission’s statement and the PDPC decision both identify 6,541 people.",
+      "source": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission",
     "basis": "The figure covers the Singapore Accountancy Commission. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631",
+        "relation": "Same figure",
+        "note": "The Commission’s statement and the PDPC decision both identify 6,541 people."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Singapore service"
   }

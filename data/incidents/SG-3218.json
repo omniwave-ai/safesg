@@ -20,7 +20,7 @@
     "qualifier": "exact",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2019-03-02",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -36,6 +36,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-iapps",
       "published": "2021-03-11"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/sport/sport-singapore-apologises-for-glitch-on-activesg-app",
+      "published": "2019-03-02",
+      "role": "Original investigation",
+      "scope": "Sport Singapore apologised publicly on 2 March for the ActiveSG app error on 1 March. The PDPC identified iAPPS as the app operator."
     }
   ],
   "updates": [],
@@ -49,7 +56,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-iapps"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-iapps"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-iapps",
+    "disclosed": "https://www.straitstimes.com/sport/sport-singapore-apologises-for-glitch-on-activesg-app"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -92,12 +100,30 @@
       "field": "geography",
       "reason": "The figure covers the ActiveSG app. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-iapps"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "Sport Singapore apologised publicly on 2 March for the ActiveSG app error on 1 March. The PDPC identified iAPPS as the app operator.",
+      "source": "https://www.straitstimes.com/sport/sport-singapore-apologises-for-glitch-on-activesg-app"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "Sport Singapore reported 108 affected members. The PDPC confirmed access to 108 people’s details and identified a larger group at risk.",
+      "source": "https://www.straitstimes.com/sport/sport-singapore-apologises-for-glitch-on-activesg-app"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-iapps",
     "basis": "The figure covers the ActiveSG app. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/sport/sport-singapore-apologises-for-glitch-on-activesg-app",
+        "relation": "Same figure",
+        "note": "Sport Singapore reported 108 affected members. The PDPC confirmed access to 108 people’s details and identified a larger group at risk."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Singapore service"
   }

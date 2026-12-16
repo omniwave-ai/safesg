@@ -407,7 +407,7 @@ try {
     assert.equal(await p.locator(".day").count(), 28);
     const ticks = await p.locator(".day span:visible").allTextContents();
     assert(ticks.filter(Boolean).length >= 5, "Four-week date labels");
-    if (release.version === "2026-12-14.13") {
+    if (release.version === "2026-12-14.14") {
       const updates = p.getByRole("region", { name: "Recent updates" });
       assert.match(await updates.innerText(), /April 2022/);
       assert.match(await updates.innerText(), /before 1 August 2026/);
@@ -459,7 +459,7 @@ try {
             ).length >= 6,
         ),
     );
-    if (width === 390 && release.version === "2026-12-14.13")
+    if (width === 390 && release.version === "2026-12-14.14")
       assert.equal(
         await p.locator(".story .brand img").count(),
         list(365).slice(0, 25).filter(brand).length,
@@ -525,9 +525,18 @@ try {
       await chooseBasis("news");
       assert.equal(await p.inputValue("#q"), "K Box Entertainment");
       assert.equal(await p.inputValue("#sort"), "largest");
-      await p.locator("#earlier .other").press("Enter");
+      assert.equal(await p.locator("#earlier .other").count(), 0);
+      await p.locator("#earlier a").press("Enter");
       await p.waitForSelector('.item[href^="#SG-3081"]');
       assert.equal(await p.inputValue("#q"), "K Box Entertainment");
+      assert.equal(await p.inputValue("#sort"), "largest");
+      // Exercise the cross-view link with a record still awaiting a public date.
+      const pending = records.find((r) => r.regulatory && !r.disclosed);
+      assert(pending);
+      await p.fill("#q", pending.id);
+      await p.locator('#earlier .other[href*="mode=pdpc"]').press("Enter");
+      await p.waitForSelector(`.item[href^="#${pending.id}"]`);
+      assert.equal(await p.inputValue("#q"), pending.id);
       assert.equal(await p.inputValue("#sort"), "largest");
       await fit();
       await p.goto(file + "#notices");

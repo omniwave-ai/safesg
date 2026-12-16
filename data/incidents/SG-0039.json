@@ -15,7 +15,7 @@
     "Financial data"
   ],
   "impact": null,
-  "disclosed": null,
+  "disclosed": "2024-08-29",
   "occurred": null,
   "discovered": "2024-08-13",
   "notified": null,
@@ -31,6 +31,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sesami-singapore-pte-ltd-and-abecha-pte-ltd",
       "published": "2026-02-26"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/esso-discount-programme-customers-credit-card-details-possibly-exposed-after-ransomware-attack",
+      "published": "2024-08-29",
+      "role": "Original investigation",
+      "scope": "The Straits Times reported the attack on Abecha’s fleet programme on 29 August. Abecha had emailed customers the previous day."
     }
   ],
   "updates": [],
@@ -44,7 +51,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sesami-singapore-pte-ltd-and-abecha-pte-ltd"
   },
   "citations": {
-    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sesami-singapore-pte-ltd-and-abecha-pte-ltd"
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sesami-singapore-pte-ltd-and-abecha-pte-ltd",
+    "disclosed": "https://www.straitstimes.com/singapore/esso-discount-programme-customers-credit-card-details-possibly-exposed-after-ransomware-attack"
   },
   "figures": [
     {
@@ -99,12 +107,30 @@
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sesami-singapore-pte-ltd-and-abecha-pte-ltd"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "The Straits Times reported the attack on Abecha’s fleet programme on 29 August. Abecha had emailed customers the previous day.",
+      "source": "https://www.straitstimes.com/singapore/esso-discount-programme-customers-credit-card-details-possibly-exposed-after-ransomware-attack"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The report concerns the fleet programme. The PDPC also identified a separate group of platform registrants.",
+      "source": "https://www.straitstimes.com/singapore/esso-discount-programme-customers-credit-card-details-possibly-exposed-after-ransomware-attack"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sesami-singapore-pte-ltd-and-abecha-pte-ltd",
     "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/esso-discount-programme-customers-credit-card-details-possibly-exposed-after-ransomware-attack",
+        "relation": "Different measure",
+        "note": "The report concerns the fleet programme. The PDPC also identified a separate group of platform registrants."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

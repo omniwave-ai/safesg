@@ -25,7 +25,7 @@
     "unit": "people",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2021-11-03",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -41,6 +41,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-national-university-of-singapore-society",
       "published": "2022-08-11"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/tech-news/1355-from-nus-graduate-club-hit-by-data-breach",
+      "published": "2021-11-03",
+      "role": "Original investigation",
+      "scope": "The Straits Times reported the breach of the NUSS website on 3 November, after members received an email."
     }
   ],
   "updates": [],
@@ -54,7 +61,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-national-university-of-singapore-society"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-national-university-of-singapore-society"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-national-university-of-singapore-society",
+    "disclosed": "https://www.straitstimes.com/tech/tech-news/1355-from-nus-graduate-club-hit-by-data-breach"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -98,12 +106,30 @@
       "field": "geography",
       "reason": "The figure covers the National University of Singapore Society. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-national-university-of-singapore-society"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "The Straits Times reported the breach of the NUSS website on 3 November, after members received an email.",
+      "source": "https://www.straitstimes.com/tech/tech-news/1355-from-nus-graduate-club-hit-by-data-breach"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The initial report put the number of affected members at 1,355. The regulator later counted 3,725.",
+      "source": "https://www.straitstimes.com/tech/tech-news/1355-from-nus-graduate-club-hit-by-data-breach"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-national-university-of-singapore-society",
     "basis": "The figure covers the National University of Singapore Society. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/tech-news/1355-from-nus-graduate-club-hit-by-data-breach",
+        "relation": "Different estimate",
+        "note": "The initial report put the number of affected members at 1,355. The regulator later counted 3,725."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Other figures only"
   }

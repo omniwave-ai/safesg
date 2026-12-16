@@ -19,7 +19,7 @@
     "unit": "email addresses",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2022-10-11",
   "occurred": "2022-10-08",
   "discovered": null,
   "notified": null,
@@ -35,6 +35,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
       "published": "2024-08-28"
+    },
+    {
+      "publisher": "CASE",
+      "url": "https://www.case.org.sg/wp-content/uploads/2023/05/Media-Release-CASE-alerts-consumers-on-phishing-emails-impersonating-its-officers-and-requesting-for-personal-and-bank-details-111022.pdf",
+      "published": "2022-10-11",
+      "role": "Organisation notice",
+      "scope": "CASE warned the public on 11 October that attackers had used its mail service to impersonate officers."
     }
   ],
   "updates": [],
@@ -49,7 +56,8 @@
   },
   "citations": {
     "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
+    "disclosed": "https://www.case.org.sg/wp-content/uploads/2023/05/Media-Release-CASE-alerts-consumers-on-phishing-emails-impersonating-its-officers-and-requesting-for-personal-and-bank-details-111022.pdf"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -91,12 +99,30 @@
       "field": "geography",
       "reason": "The figure covers the Singapore consumer association’s email systems. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "CASE warned the public on 11 October that attackers had used its mail service to impersonate officers.",
+      "source": "https://www.case.org.sg/wp-content/uploads/2023/05/Media-Release-CASE-alerts-consumers-on-phishing-emails-impersonating-its-officers-and-requesting-for-personal-and-bank-details-111022.pdf"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The warning concerned the October 2022 emails. The PDPC later estimated how many addresses could have been harvested.",
+      "source": "https://www.case.org.sg/wp-content/uploads/2023/05/Media-Release-CASE-alerts-consumers-on-phishing-emails-impersonating-its-officers-and-requesting-for-personal-and-bank-details-111022.pdf"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
     "basis": "The figure covers the Singapore consumer association’s email systems. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.case.org.sg/wp-content/uploads/2023/05/Media-Release-CASE-alerts-consumers-on-phishing-emails-impersonating-its-officers-and-requesting-for-personal-and-bank-details-111022.pdf",
+        "relation": "Context",
+        "note": "The warning concerned the October 2022 emails. The PDPC later estimated how many addresses could have been harvested."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Other figures only"
   }

@@ -21,7 +21,7 @@
     "unit": "people at risk",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2023-06-22",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -37,6 +37,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
       "published": "2024-08-28"
+    },
+    {
+      "publisher": "CASE",
+      "url": "https://www.case.org.sg/wp-content/uploads/2023/06/Media-Release-CASE-alerts-consumers-on-phishing-emails.pdf",
+      "published": "2023-06-23",
+      "role": "Organisation notice",
+      "scope": "CASE’s 23 June release says it posted warnings on its website and Facebook on 22 June. The use of complaint summaries identifies the second incident."
     }
   ],
   "updates": [],
@@ -50,7 +57,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
+    "disclosed": "https://www.case.org.sg/wp-content/uploads/2023/06/Media-Release-CASE-alerts-consumers-on-phishing-emails.pdf"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -92,12 +100,30 @@
       "field": "geography",
       "reason": "The figure covers the Consumers Association of Singapore case system. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "CASE’s 23 June release says it posted warnings on its website and Facebook on 22 June. The use of complaint summaries identifies the second incident.",
+      "source": "https://www.case.org.sg/wp-content/uploads/2023/06/Media-Release-CASE-alerts-consumers-on-phishing-emails.pdf"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The messages included details of individual complaints. The PDPC’s estimate covers the wider group whose data was at risk.",
+      "source": "https://www.case.org.sg/wp-content/uploads/2023/06/Media-Release-CASE-alerts-consumers-on-phishing-emails.pdf"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-consumers-association-of-singapore",
     "basis": "The figure covers the Consumers Association of Singapore case system. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.case.org.sg/wp-content/uploads/2023/06/Media-Release-CASE-alerts-consumers-on-phishing-emails.pdf",
+        "relation": "Context",
+        "note": "The messages included details of individual complaints. The PDPC’s estimate covers the wider group whose data was at risk."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Other figures only"
   }

@@ -1,6 +1,8 @@
 [
+  "app.geniusu.com",
   "assets.azalea.com.sg",
   "corporate.starhub.com",
+  "cybersecurity-jp.com",
   "file.go.gov.sg",
   "links.sgx.com",
   "lovebonito.zendesk.com",
@@ -13,6 +15,7 @@
   "support.shopback.co.id",
   "support.shopback.my",
   "theassemblyplace.listedcompany.com",
+  "thecyberexpress.com",
   "theindependent.sg",
   "uobkh.com.sg",
   "www.asiaone.com",
@@ -20,6 +23,7 @@
   "www.boc.cn",
   "www.br.de",
   "www.businesstimes.com.sg",
+  "www.case.org.sg",
   "www.changiairport.com",
   "www.channelnewsasia.com",
   "www.coindesk.com",
@@ -33,6 +37,7 @@
   "www.income.com.sg",
   "www.instructure.com",
   "www.jcu.edu.sg",
+  "www.linkedin.com",
   "www.m1.com.sg",
   "www.marketing-interactive.com",
   "www.mas.gov.sg",
@@ -43,6 +48,8 @@
   "www.moh.gov.sg",
   "www.moneysmart.sg",
   "www.muis.gov.sg",
+  "www.nas.gov.sg",
+  "www.nipponexpress.com",
   "www.parking.sg",
   "www.pdpc.gov.sg",
   "www.police.gov.sg",
@@ -55,5 +62,6 @@
   "www.tech.gov.sg",
   "www.uobgroup.com",
   "www.zaobao.com.sg",
+  "www1.hkexnews.hk",
   "ymca.org.sg"
 ]

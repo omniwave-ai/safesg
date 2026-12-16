@@ -22,7 +22,7 @@
     "unit": "people",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2015-06-11",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -38,6 +38,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-jul",
       "published": "2016-07-21"
+    },
+    {
+      "publisher": "SGX",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/6SQ7APQQJZLCN2WV/4356d5d91b19caf57900f6f1fd01977dc506980f002b2238a6a21f097a18ed53",
+      "published": "2015-06-11",
+      "role": "Issuer filing",
+      "scope": "SGX announced the printing error on 11 June. The PDPC identified Toh-Shi as the printer of the May CDP statements."
     }
   ],
   "updates": [],
@@ -51,7 +58,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-jul"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-jul"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-jul",
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/6SQ7APQQJZLCN2WV/4356d5d91b19caf57900f6f1fd01977dc506980f002b2238a6a21f097a18ed53"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -119,12 +127,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-jul",
       "reason": "Customers of Singapore’s securities depository. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "SGX announced the printing error on 11 June. The PDPC identified Toh-Shi as the printer of the May CDP statements.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/6SQ7APQQJZLCN2WV/4356d5d91b19caf57900f6f1fd01977dc506980f002b2238a6a21f097a18ed53"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The announcement concerns the affected monthly statements. The PDPC supplied the count of affected people.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/6SQ7APQQJZLCN2WV/4356d5d91b19caf57900f6f1fd01977dc506980f002b2238a6a21f097a18ed53"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-jul",
     "basis": "Customers of Singapore’s securities depository. The service is based in Singapore. Residence was not reported.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/6SQ7APQQJZLCN2WV/4356d5d91b19caf57900f6f1fd01977dc506980f002b2238a6a21f097a18ed53",
+        "relation": "Context",
+        "note": "The announcement concerns the affected monthly statements. The PDPC supplied the count of affected people."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Singapore service",
     "population_group": "Customers of Singapore’s securities depository"

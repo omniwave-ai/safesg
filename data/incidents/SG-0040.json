@@ -24,7 +24,7 @@
     "qualifier": "exact",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2023-12-20",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -40,6 +40,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
       "published": "2026-01-08"
+    },
+    {
+      "publisher": "The Cyber Express",
+      "url": "https://thecyberexpress.com/cyberattack-on-asa-holidays/",
+      "published": "2023-12-20",
+      "role": "Original investigation",
+      "scope": "The Cyber Express reported an allegation about ASA Holidays on 20 December. The PDPC was alerted to reporting the next day and later confirmed the incident."
     }
   ],
   "updates": [],
@@ -53,7 +60,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
+    "disclosed": "https://thecyberexpress.com/cyberattack-on-asa-holidays/"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -103,12 +111,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
       "reason": "These were records in a Singapore travel agency’s outbound booking system. The worldwide destinations do not identify where customers lived."
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "The Cyber Express reported an allegation about ASA Holidays on 20 December. The PDPC was alerted to reporting the next day and later confirmed the incident.",
+      "source": "https://thecyberexpress.com/cyberattack-on-asa-holidays/"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The initial article reported a claim. The figure for people affected comes from the later PDPC investigation.",
+      "source": "https://thecyberexpress.com/cyberattack-on-asa-holidays/"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
     "basis": "These were records in a Singapore travel agency’s outbound booking system. The worldwide destinations do not identify where customers lived.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://thecyberexpress.com/cyberattack-on-asa-holidays/",
+        "relation": "Context",
+        "note": "The initial article reported a claim. The figure for people affected comes from the later PDPC investigation."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Singapore service",
     "population_group": "People in the Singapore agency’s outbound booking system"

@@ -19,7 +19,7 @@
     "qualifier": "about",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2021-01-11",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -35,6 +35,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-geniusu",
       "published": "2022-04-21"
+    },
+    {
+      "publisher": "GeniusU",
+      "url": "https://app.geniusu.com/articles/3880877",
+      "published": "2021-01-11",
+      "role": "Organisation notice",
+      "scope": "GeniusU publicly described the breach of its user database on 11 January. Its support team had learned of it two days earlier."
     }
   ],
   "updates": [],
@@ -48,7 +55,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-geniusu"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-geniusu"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-geniusu",
+    "disclosed": "https://app.geniusu.com/articles/3880877"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -87,12 +95,30 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-geniusu"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "GeniusU publicly described the breach of its user database on 11 January. Its support team had learned of it two days earlier.",
+      "source": "https://app.geniusu.com/articles/3880877"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The response covers platform users and gives no separate count for Singapore.",
+      "source": "https://app.geniusu.com/articles/3880877"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-geniusu",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://app.geniusu.com/articles/3880877",
+        "relation": "Context",
+        "note": "The response covers platform users and gives no separate count for Singapore."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

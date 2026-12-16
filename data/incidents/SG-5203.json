@@ -19,7 +19,7 @@
     "unit": "login records",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2021-12-30",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -40,6 +40,13 @@
       "url": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches",
       "published": "2023-05-12",
       "publisher": "The Straits Times"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/realtime/singapore/story20211230-1227906",
+      "published": "2021-12-30",
+      "role": "Original investigation",
+      "scope": "Lianhe Zaobao reported possible exposure of FortyTwo customers’ login details on 30 December, citing the retailer’s customer notice."
     }
   ],
   "updates": [],
@@ -53,7 +60,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo",
+    "disclosed": "https://www.zaobao.com.sg/realtime/singapore/story20211230-1227906"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -127,6 +135,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fortytwo",
       "reason": "This chart uses the login group. The regulator describes a further 98 card exposures, listed separately so readers can distinguish the risks."
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "Lianhe Zaobao reported possible exposure of FortyTwo customers’ login details on 30 December, citing the retailer’s customer notice.",
+      "source": "https://www.zaobao.com.sg/realtime/singapore/story20211230-1227906"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The initial account describes possible exposure of logins. The later decision separately identifies payment card data.",
+      "source": "https://www.zaobao.com.sg/realtime/singapore/story20211230-1227906"
     }
   ],
   "figures": [
@@ -147,6 +167,11 @@
         "source": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches",
         "relation": "Different measure",
         "note": "The Straits Times reported 6,339 customers across the two groups. The PDPC separately describes 6,241 logins and 98 payment card exposures."
+      },
+      {
+        "source": "https://www.zaobao.com.sg/realtime/singapore/story20211230-1227906",
+        "relation": "Different measure",
+        "note": "The initial account describes possible exposure of logins. The later decision separately identifies payment card data."
       }
     ],
     "scope": "Unknown",

@@ -15,7 +15,7 @@
     "unit": "people",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2021-12-09",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -31,6 +31,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nippon-express-group",
       "published": "2023-01-13"
+    },
+    {
+      "publisher": "Nippon Express Holdings",
+      "url": "https://www.nipponexpress.com/sites/default/files/2026-05/30-Mar-22-1.pdf",
+      "published": "2022-03-30",
+      "role": "Organisation notice",
+      "scope": "The company’s March 2022 update explicitly dates its first announcement about the Singapore systems to 9 December 2021."
     }
   ],
   "updates": [],
@@ -44,7 +51,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nippon-express-group"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nippon-express-group"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nippon-express-group",
+    "disclosed": "https://www.nipponexpress.com/sites/default/files/2026-05/30-Mar-22-1.pdf"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -78,12 +86,30 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nippon-express-group"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "The company’s March 2022 update explicitly dates its first announcement about the Singapore systems to 9 December 2021.",
+      "source": "https://www.nipponexpress.com/sites/default/files/2026-05/30-Mar-22-1.pdf"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The statement identifies the affected systems in Singapore. It gives no local population breakdown.",
+      "source": "https://www.nipponexpress.com/sites/default/files/2026-05/30-Mar-22-1.pdf"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nippon-express-group",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.nipponexpress.com/sites/default/files/2026-05/30-Mar-22-1.pdf",
+        "relation": "Context",
+        "note": "The statement identifies the affected systems in Singapore. It gives no local population breakdown."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

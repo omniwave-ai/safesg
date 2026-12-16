@@ -20,7 +20,7 @@
     "unit": "people",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2019-12-21",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -36,6 +36,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics",
       "published": "2021-06-10"
+    },
+    {
+      "publisher": "MINDEF",
+      "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf",
+      "published": "2019-12-21",
+      "role": "Authority statement",
+      "scope": "MINDEF announced the ST Logistics incident on 21 December. The same statement separately described HMI Institute."
     }
   ],
   "updates": [],
@@ -49,7 +56,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics",
+    "disclosed": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -115,12 +123,30 @@
       "field": "geography",
       "reason": "The figure covers MINDEF and Singapore Armed Forces personnel. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "MINDEF announced the ST Logistics incident on 21 December. The same statement separately described HMI Institute.",
+      "source": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "MINDEF also estimated that about 2,400 defence personnel had information on the affected logistics systems.",
+      "source": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics",
     "basis": "The figure covers MINDEF and Singapore Armed Forces personnel. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf",
+        "relation": "Same figure",
+        "note": "MINDEF also estimated that about 2,400 defence personnel had information on the affected logistics systems."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Singapore service"
   }

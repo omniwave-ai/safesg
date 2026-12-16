@@ -131,7 +131,7 @@ try {
       true,
     );
     await p.fill("#q", "lovebonito");
-    if (release.version === "2026-12-14.13")
+    if (release.version === "2026-12-14.14")
       assert.deepEqual(await ids(), ["SG-0026", "SG-3225"]);
     await p.click("#reset");
     mode = "delay";

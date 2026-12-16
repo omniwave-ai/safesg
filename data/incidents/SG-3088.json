@@ -17,7 +17,7 @@
     "qualifier": "exact",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2016-12-30",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -33,6 +33,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-chambers",
       "published": "2018-10-04"
+    },
+    {
+      "publisher": "Mothership",
+      "url": "https://mothership.sg/2016/12/gaming-shop-resorts-to-shaming-misbehaving-kids-but-giving-away-too-much-personal-info/",
+      "published": "2016-12-30",
+      "role": "Original investigation",
+      "scope": "The PDPC cites the 30 December report on personal details displayed at the gaming centre."
     }
   ],
   "updates": [],
@@ -46,7 +53,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-chambers"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-chambers"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-chambers",
+    "disclosed": "https://mothership.sg/2016/12/gaming-shop-resorts-to-shaming-misbehaving-kids-but-giving-away-too-much-personal-info/"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -90,12 +98,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-chambers",
       "reason": "People banned from the gaming centre. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "The PDPC cites the 30 December report on personal details displayed at the gaming centre.",
+      "source": "https://mothership.sg/2016/12/gaming-shop-resorts-to-shaming-misbehaving-kids-but-giving-away-too-much-personal-info/"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The public report concerns the display at the gaming centre. The PDPC later established the number of people involved.",
+      "source": "https://mothership.sg/2016/12/gaming-shop-resorts-to-shaming-misbehaving-kids-but-giving-away-too-much-personal-info/"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-chambers",
     "basis": "People banned from the gaming centre. The source gives no country breakdown for this group.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://mothership.sg/2016/12/gaming-shop-resorts-to-shaming-misbehaving-kids-but-giving-away-too-much-personal-info/",
+        "relation": "Context",
+        "note": "The public report concerns the display at the gaming centre. The PDPC later established the number of people involved."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "People banned from the gaming centre"

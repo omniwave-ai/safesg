@@ -22,7 +22,7 @@ test("Every incident is covered once in each scope distribution and every figure
     geographyCSV(records).split("\r\n").length,
     records.reduce((n, r) => n + Math.max(1, measures(r).length), 2),
   );
-  if (release.version === "2026-12-14.13") {
+  if (release.version === "2026-12-14.14") {
     const dist = (field) =>
       Object.fromEntries(
         [...new Set(records.map((r) => r.geography[field]))].map((v) => [
@@ -52,7 +52,7 @@ test("Every incident is covered once in each scope distribution and every figure
   }
 });
 test("A second incident, country of storage and number of accounts do not inherit people counts", () => {
-  if (release.version !== "2026-12-14.13") return;
+  if (release.version !== "2026-12-14.14") return;
   assert.equal(localFigures(record("3225"))[0].value, 4474);
   assert.equal(record("3225").profile.scale.people, 5561);
   assert.equal(record("0026").geography.scope, "Undisclosed");
@@ -99,7 +99,7 @@ test("The overview separates local service, wider footprint and missing headcoun
     overviewScope("Singapore-specific"),
   );
   assert.notEqual(overviewScope("Unknown"), overviewScope("Undisclosed"));
-  if (release.version !== "2026-12-14.13") return;
+  if (release.version !== "2026-12-14.14") return;
   assert.equal(record("5197").profile.scale.people, 2760000);
   assert.equal(localFigures(record("5197"))[0].unit, "accounts");
   assert.equal(localFigures(record("5197"))[0].value, 400000);

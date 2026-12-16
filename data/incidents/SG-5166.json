@@ -26,7 +26,7 @@
     "unit": "people",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2023-09-11",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -47,6 +47,13 @@
       "url": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-academy-of-medicine-s-pore-fined-for-data-leaks",
       "published": "2024-08-07",
       "publisher": "The Straits Times"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20230911-1432492",
+      "published": "2023-09-11",
+      "role": "Original investigation",
+      "scope": "The Academy confirmed the July attack to Lianhe Zaobao on 11 September. Its July circular went to members."
     }
   ],
   "updates": [],
@@ -61,7 +68,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore",
+    "disclosed": "https://www.zaobao.com.sg/news/singapore/story20230911-1432492"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -112,6 +120,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore",
       "reason": "The count includes former members and participants in activities and examinations organised by the Singapore academy."
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "The Academy confirmed the July attack to Lianhe Zaobao on 11 September. Its July circular went to members.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20230911-1432492"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The early account describes members. The PDPC’s total also includes programme participants.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20230911-1432492"
     }
   ],
   "geography": {
@@ -122,6 +142,11 @@
         "source": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-academy-of-medicine-s-pore-fined-for-data-leaks",
         "relation": "Same figure",
         "note": "The report also describes the 6,574 people as a mix of members and participants, rather than members alone."
+      },
+      {
+        "source": "https://www.zaobao.com.sg/news/singapore/story20230911-1432492",
+        "relation": "Different measure",
+        "note": "The early account describes members. The PDPC’s total also includes programme participants."
       }
     ],
     "scope": "Singapore service",

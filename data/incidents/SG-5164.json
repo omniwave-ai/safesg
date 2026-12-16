@@ -25,7 +25,7 @@
     "unit": "Singapore customers",
     "scope": "Singapore-specific"
   },
-  "disclosed": null,
+  "disclosed": "2020-06-18",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -41,6 +41,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion",
       "published": "2021-10-14"
+    },
+    {
+      "publisher": "Bossini International Holdings",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0618/2020061801241.pdf",
+      "published": "2020-06-18",
+      "role": "Issuer filing",
+      "scope": "Bossini’s 18 June filing described the customer data breach. The PDPC linked the Singapore incident to this stock exchange announcement."
     }
   ],
   "updates": [],
@@ -55,7 +62,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion",
+    "disclosed": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0618/2020061801241.pdf"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -129,6 +137,18 @@
       "field": "geography",
       "reason": "The decision identifies Singapore customers. The smaller number covers data taken. The larger customer group experienced encryption.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "Bossini’s 18 June filing described the customer data breach. The PDPC linked the Singapore incident to this stock exchange announcement.",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0618/2020061801241.pdf"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "Bossini covered loyalty members and online shoppers across the group. The PDPC established the Singapore figure.",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0618/2020061801241.pdf"
     }
   ],
   "figures": [
@@ -152,7 +172,13 @@
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-transfer-limitation-obligations-by-j-r-bossini-fashion",
     "basis": "The decision identifies Singapore customers. The smaller number covers data taken. The larger customer group experienced encryption.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0618/2020061801241.pdf",
+        "relation": "Context",
+        "note": "Bossini covered loyalty members and online shoppers across the group. The PDPC established the Singapore figure."
+      }
+    ],
     "scope": "Singapore-specific",
     "population_scope": "Singapore service"
   }

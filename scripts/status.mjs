@@ -46,7 +46,12 @@ try {
           json: result ? { site: "SafeSG", scan } : {},
         });
       }
-      if (u.pathname.startsWith("/releases/"))
+      // Before freezing an edition the catalogue uses the root exports.
+      if (
+        u.pathname === "/incidents.json" ||
+        u.pathname === "/publications.json" ||
+        u.pathname.startsWith("/releases/")
+      )
         return route.fulfill({ path: "dist" + u.pathname });
       if (u.pathname.startsWith("/marks/"))
         return route.fulfill({ path: "dist" + u.pathname });

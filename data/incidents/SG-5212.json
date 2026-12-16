@@ -19,7 +19,7 @@
     "Contact details"
   ],
   "impact": null,
-  "disclosed": null,
+  "disclosed": "2019-12-21",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -35,6 +35,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences",
       "published": "2021-06-10"
+    },
+    {
+      "publisher": "MINDEF",
+      "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf",
+      "published": "2019-12-21",
+      "role": "Authority statement",
+      "scope": "MINDEF disclosed the HMI Institute training server incident on 21 December. Its statement also described a separate logistics incident."
     }
   ],
   "updates": [],
@@ -47,7 +54,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
   },
-  "citations": {},
+  "citations": {
+    "disclosed": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -96,6 +105,18 @@
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "MINDEF disclosed the HMI Institute training server incident on 21 December. Its statement also described a separate logistics incident.",
+      "source": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "MINDEF initially estimated 120,000 people, including about 98,000 defence personnel. The PDPC later reported participants and employees separately.",
+      "source": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf"
     }
   ],
   "figures": [
@@ -119,7 +140,13 @@
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences",
     "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf",
+        "relation": "Different estimate",
+        "note": "MINDEF initially estimated 120,000 people, including about 98,000 defence personnel. The PDPC later reported participants and employees separately."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

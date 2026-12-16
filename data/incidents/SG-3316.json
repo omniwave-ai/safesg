@@ -25,7 +25,7 @@
     "qualifier": "exact",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2024-05-09",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -41,6 +41,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-citizen-watches-hk-ltd",
       "published": "2025-01-23"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/personal-details-of-citizen-watches-customers-in-singapore-stolen-in-data-breach-pdpc-investigating",
+      "published": "2024-05-09",
+      "role": "Original investigation",
+      "scope": "The Straits Times reported the theft of Singapore members’ details on 9 May. Citizen had already emailed some customers in April."
     }
   ],
   "updates": [],
@@ -54,7 +61,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-citizen-watches-hk-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-citizen-watches-hk-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-citizen-watches-hk-ltd",
+    "disclosed": "https://www.straitstimes.com/singapore/personal-details-of-citizen-watches-customers-in-singapore-stolen-in-data-breach-pdpc-investigating"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -122,12 +130,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-citizen-watches-hk-ltd",
       "reason": "People in the watch retailer’s membership database. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "The Straits Times reported the theft of Singapore members’ details on 9 May. Citizen had already emailed some customers in April.",
+      "source": "https://www.straitstimes.com/singapore/personal-details-of-citizen-watches-customers-in-singapore-stolen-in-data-breach-pdpc-investigating"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The report identifies the Singapore membership database. The final count comes from the PDPC.",
+      "source": "https://www.straitstimes.com/singapore/personal-details-of-citizen-watches-customers-in-singapore-stolen-in-data-breach-pdpc-investigating"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-citizen-watches-hk-ltd",
     "basis": "People in the watch retailer’s membership database. The source gives no country breakdown for this group.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/personal-details-of-citizen-watches-customers-in-singapore-stolen-in-data-breach-pdpc-investigating",
+        "relation": "Context",
+        "note": "The report identifies the Singapore membership database. The final count comes from the PDPC."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "People in the watch retailer’s membership database"

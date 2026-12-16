@@ -20,7 +20,7 @@
     "unit": "people",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2024-09-12",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -36,6 +36,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yamato-transport-pte-ltd",
       "published": "2025-03-27"
+    },
+    {
+      "publisher": "サイバーセキュリティ.com",
+      "url": "https://cybersecurity-jp.com/news/101656",
+      "published": "2024-09-17",
+      "role": "Original investigation",
+      "scope": "Japanese reporting dates Yamato’s announcement about its Singapore servers to 12 September. The extent of data loss was still under investigation."
     }
   ],
   "updates": [],
@@ -49,7 +56,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yamato-transport-pte-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yamato-transport-pte-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yamato-transport-pte-ltd",
+    "disclosed": "https://cybersecurity-jp.com/news/101656"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -105,12 +113,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yamato-transport-pte-ltd",
       "reason": "The files covered Yamato employees and people in its clients’ records. Neither a separate staff count nor a country split was published."
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "Japanese reporting dates Yamato’s announcement about its Singapore servers to 12 September. The extent of data loss was still under investigation.",
+      "source": "https://cybersecurity-jp.com/news/101656"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The announcement identified the Singapore subsidiary. The PDPC later provided the number of people affected.",
+      "source": "https://cybersecurity-jp.com/news/101656"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yamato-transport-pte-ltd",
     "basis": "The files covered Yamato employees and people in its clients’ records. Neither a separate staff count nor a country split was published.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://cybersecurity-jp.com/news/101656",
+        "relation": "Context",
+        "note": "The announcement identified the Singapore subsidiary. The PDPC later provided the number of people affected."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "People in client files and employee records"

@@ -22,7 +22,7 @@
     "qualifier": "about",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2022-11-02",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -38,6 +38,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yayasan-mendaki",
       "published": "2024-04-22"
+    },
+    {
+      "publisher": "Yayasan MENDAKI",
+      "url": "https://www.linkedin.com/posts/yayasan-mendaki_media-statement-2-november-2022-release-activity-6993533259062136832-u1WT",
+      "published": "2022-11-02",
+      "role": "Organisation notice",
+      "scope": "MENDAKI’s media statement on 2 November identified the ransomware attack on 27 October."
     }
   ],
   "updates": [],
@@ -52,7 +59,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yayasan-mendaki"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yayasan-mendaki"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yayasan-mendaki",
+    "disclosed": "https://www.linkedin.com/posts/yayasan-mendaki_media-statement-2-november-2022-release-activity-6993533259062136832-u1WT"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -96,12 +104,30 @@
       "field": "geography",
       "reason": "The figure covers Yayasan MENDAKI’s local programmes. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yayasan-mendaki"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "MENDAKI’s media statement on 2 November identified the ransomware attack on 27 October.",
+      "source": "https://www.linkedin.com/posts/yayasan-mendaki_media-statement-2-november-2022-release-activity-6993533259062136832-u1WT"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The statement confirmed the attack. The PDPC later counted people whose data was unavailable.",
+      "source": "https://www.linkedin.com/posts/yayasan-mendaki_media-statement-2-november-2022-release-activity-6993533259062136832-u1WT"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-yayasan-mendaki",
     "basis": "The figure covers Yayasan MENDAKI’s local programmes. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.linkedin.com/posts/yayasan-mendaki_media-statement-2-november-2022-release-activity-6993533259062136832-u1WT",
+        "relation": "Context",
+        "note": "The statement confirmed the attack. The PDPC later counted people whose data was unavailable."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Other figures only"
   }

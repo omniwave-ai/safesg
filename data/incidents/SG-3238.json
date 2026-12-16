@@ -20,7 +20,7 @@
     "qualifier": "up to",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2018-06-14",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -36,6 +36,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift",
       "published": "2019-06-06"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/400-nsmen-sent-each-others-personal-contact-details-after-vendors-technical-error",
+      "published": "2018-06-14",
+      "role": "Original investigation",
+      "scope": "Option Gift publicly explained the NSmen rewards email error on 14 June. The report identifies the vendor and redemption service."
     }
   ],
   "updates": [],
@@ -49,7 +56,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift",
+    "disclosed": "https://www.straitstimes.com/singapore/400-nsmen-sent-each-others-personal-contact-details-after-vendors-technical-error"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -104,12 +112,30 @@
       "field": "geography",
       "reason": "The figure covers a Singapore national service recognition programme. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "Option Gift publicly explained the NSmen rewards email error on 14 June. The report identifies the vendor and redemption service.",
+      "source": "https://www.straitstimes.com/singapore/400-nsmen-sent-each-others-personal-contact-details-after-vendors-technical-error"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The original report covered a batch for 427 NSmen. The PDPC put the number whose information was disclosed at up to 426.",
+      "source": "https://www.straitstimes.com/singapore/400-nsmen-sent-each-others-personal-contact-details-after-vendors-technical-error"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift",
     "basis": "The figure covers a Singapore national service recognition programme. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/400-nsmen-sent-each-others-personal-contact-details-after-vendors-technical-error",
+        "relation": "Different measure",
+        "note": "The original report covered a batch for 427 NSmen. The PDPC put the number whose information was disclosed at up to 426."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Other figures only"
   }

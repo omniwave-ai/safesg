@@ -24,7 +24,7 @@
     "unit": "members",
     "scope": "Singapore service"
   },
-  "disclosed": null,
+  "disclosed": "2014-09-16",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -58,7 +58,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-and-openness-obligations-by-k-box-entertainment-group-and-finantech-holdings",
+    "disclosed": "https://www.channelnewsasia.com/singapore/slack-security-measures-led-leak-k-box-customers-data-5777526"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -119,6 +120,12 @@
       "edition": "2026-12-14.12",
       "field": "geography",
       "reason": "Secondary reporting confirms the unit. It repeats the regulatory count and does not independently establish where members lived.",
+      "source": "https://www.channelnewsasia.com/singapore/slack-security-measures-led-leak-k-box-customers-data-5777526"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "CNA and the PDPC both date the first public report of the K Box membership leak to 16 September 2014.",
       "source": "https://www.channelnewsasia.com/singapore/slack-security-measures-led-leak-k-box-customers-data-5777526"
     }
   ],

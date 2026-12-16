@@ -21,7 +21,7 @@
     "unit": "people at risk",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2022-12-20",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -37,6 +37,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation",
       "published": "2024-08-02"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-hit-by-data-breach",
+      "published": "2022-12-20",
+      "role": "Original investigation",
+      "scope": "Keppel announced the intrusion on 20 December. The statement concerned files left on a server it previously used."
     }
   ],
   "updates": [],
@@ -50,7 +57,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation",
+    "disclosed": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-hit-by-data-breach"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -107,6 +115,18 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "Keppel announced the intrusion on 20 December. The statement concerned files left on a server it previously used.",
+      "source": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-hit-by-data-breach"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The announcement concerned Keppel files. It did not describe the separate delivery records held by Geodis.",
+      "source": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-hit-by-data-breach"
     }
   ],
   "figures": [
@@ -122,7 +142,13 @@
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/keppel-telecommunications-and-transportation-hit-by-data-breach",
+        "relation": "Context",
+        "note": "The announcement concerned Keppel files. It did not describe the separate delivery records held by Geodis."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

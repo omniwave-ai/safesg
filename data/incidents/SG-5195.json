@@ -18,7 +18,7 @@
     "unit": "accounts",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2018-11-06",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -34,6 +34,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative",
       "published": "2020-01-09"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/creative-technology-deems-hacking-of-its-support-forum-a-minor-incident-but-cyber-security",
+      "published": "2018-11-06",
+      "role": "Original investigation",
+      "scope": "Creative confirmed the breach of its support forum to The Straits Times. The article dates the public report to 6 November."
     }
   ],
   "updates": [],
@@ -47,7 +54,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative",
+    "disclosed": "https://www.straitstimes.com/singapore/creative-technology-deems-hacking-of-its-support-forum-a-minor-incident-but-cyber-security"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -86,12 +94,30 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "disclosed",
+      "reason": "Creative confirmed the breach of its support forum to The Straits Times. The article dates the public report to 6 November.",
+      "source": "https://www.straitstimes.com/singapore/creative-technology-deems-hacking-of-its-support-forum-a-minor-incident-but-cyber-security"
+    },
+    {
+      "edition": "2026-12-14.14",
+      "field": "geography",
+      "reason": "The incident concerned forum accounts. The number of Singapore users remains unknown.",
+      "source": "https://www.straitstimes.com/singapore/creative-technology-deems-hacking-of-its-support-forum-a-minor-incident-but-cyber-security"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-creative",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/creative-technology-deems-hacking-of-its-support-forum-a-minor-incident-but-cyber-security",
+        "relation": "Context",
+        "note": "The incident concerned forum accounts. The number of Singapore users remains unknown."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }
