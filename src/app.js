@@ -1,3 +1,4 @@
+import briefs from "../data/briefs.json" with { type: "json" };
 import { chartCSV } from "./chart-export.js";
 import { pagesMeta, guide, incidentTitle } from "./pages.js";
 import { singaporeDay } from "./advisories.js";
@@ -189,6 +190,7 @@ const pages = {
   get data() {
     return `<h2>All files</h2><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
  <p>Use one date basis and cite the edition. <a href="#releases">Compare editions →</a> · <a href="#method">Methodology</a></p>
+ ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}.html">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
  <p>The filtered CSV respects your selection. Full downloads cover the whole edition. Dashes and blank values mean unknown.</p>

@@ -150,6 +150,19 @@ try {
   report.organisations = directory.organisations.length;
   report.editions = changes.length;
   report.updates = keys.length;
+  const brief = [...listed].find((u) => u.startsWith(base + "reports/"));
+  if (brief) {
+    const route = brief.slice(base.length);
+    if (!/^reports\/\d{4}-q[1-4]$/.test(route))
+      throw Error("Invalid quarterly path");
+    const [page, table] = await Promise.all([get(route), get(route + ".csv")]);
+    check(
+      page.includes('class="brief-entry"') &&
+        table.includes('"in_timeline"') &&
+        page.includes('href="' + route.slice(8) + '.csv"'),
+      "Quarterly report or CSV missing",
+    );
+  }
   const names = Object.keys(manifest.sha256);
   check(
     names.length > 0 &&

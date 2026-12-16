@@ -58,6 +58,12 @@ Choose **Chart CSV** on [Patterns](https://breaches.01-digital.com/patterns) to 
 
 [Compare editions](https://breaches.01-digital.com/releases) shows the net changes between two saved datasets. Each shared ID counts once. A move to an earlier listing year means the year changed between the two snapshots. The CSV preserves both dates and their basis. Incident links open the current account. Download either edition for its historical wording. The comparison index and the updates feed are regenerated from saved editions and are separate from the original checksums.
 
+### Reproduce a quarterly brief
+
+The [July–September 2026 brief](https://breaches.01-digital.com/reports/2026-q3) and [CSV](https://breaches.01-digital.com/reports/2026-q3.csv) use one saved edition. Count unique IDs where `in_timeline` is true, then group by month of `listed` and by `listed_by`. Count distinct `pdpc_source` links where `in_publications` is true to count regulatory publications. An incident disclosed in an earlier quarter can appear in the file solely because of a later publication. A missing start date stays blank.
+
+After building, run `python3 scripts/check_brief.py dist/reports/2026-q3.csv` to recalculate the figures directly from the frozen JSON. With downloaded files, put the edition JSON and manifest in the same directory and run `python3 scripts/check_brief.py 2026-q3.csv --edition-dir path/to/edition`. The check uses only the Python standard library. It verifies the source checksum, dates, links, IDs and totals without using the site’s generator.
+
 ## Explore or cite a selection
 
 Open [Open data](https://breaches.01-digital.com/data.html). The table lists each incident once using the public disclosure date where available and the principal regulatory publication date otherwise. The year filter uses that same listed date. “Has disclosure” includes cases with both dates. “PDPC only” excludes them. To find all incidents linked to a regulatory publication in a given year, choose **PDPC dates** on the timeline.

@@ -1,3 +1,5 @@
+import briefs from "../data/briefs.json" with { type: "json" };
+import { origin } from "./pages.js";
 import { mountChanges } from "./edition-changes.js";
 import { esc, searchRecords } from "./model.js";
 import { brand, resetButton, searchBox, rankedCount } from "./reading.js";
@@ -24,7 +26,9 @@ const changesText = (c) => {
 function archivePage(editions, release, merges) {
   return `<h1>Dataset releases</h1>
  <p>Compare ${editions.length} saved editions or subscribe to <a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}updates.xml">updates and corrections via RSS</a>.</p>
- <div id="edition-changes"></div><h2>Download an edition</h2>
+ <div id="edition-changes"></div>
+ ${briefs.length ? "<h2>Quarterly briefs</h2>" + briefs.map((b) => `<p><a href="${location.protocol === "file:" ? origin : ""}reports/${b.quarter.toLowerCase()}.html">${esc(b.quarter.replace("-", " "))} · ${esc(b.headline)} →</a></p>`).join("") : ""}
+ <h2>Download an edition</h2>
  ${merges.length ? `<details class="merge-notes"><summary>Why did the incident count change?</summary>${merges.map((m) => `<p>In ${esc(m.edition)}, ${esc(m.id)} was merged into <a href="#${m.into}">${m.into}</a>. ${esc(m.reason)} ${source(m.source, "Evidence")}</p>`).join("")}</details>` : ""}
  ${editions
    .map(

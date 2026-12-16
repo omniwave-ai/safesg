@@ -4234,3 +4234,101 @@ article.library {
     justify-content: space-between;
   }
 }
+
+/* The two colours match the combined timeline. Numbers also appear as text. */
+article.library.brief {
+  max-width: 740px;
+  margin-inline: auto;
+}
+.brief .k {
+  margin: 32px 0 10px;
+  letter-spacing: 0.04em;
+}
+.brief h1 {
+  text-wrap: balance;
+}
+.brief h2 {
+  margin: var(--section-space) 0 var(--heading-gap);
+}
+.brief-figure {
+  margin: 26px 0;
+  padding: 20px 0 8px;
+  border-block: 1px solid var(--line);
+}
+.brief-figure figcaption,
+.brief-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: baseline;
+}
+.brief-figure figcaption {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.brief-figure figcaption span,
+.brief-bar small,
+.brief-entry span {
+  font-size: var(--label-size);
+  color: var(--muted);
+}
+.brief-figure i {
+  display: inline-block;
+  background: #3068d9;
+}
+.brief-figure i + i {
+  background: #adcaff;
+}
+.brief-figure figcaption i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 3px;
+}
+.brief-figure figcaption i + i {
+  margin-left: 10px;
+}
+.brief-bar {
+  display: grid;
+  grid-template-columns: 36px 1fr 22px;
+  gap: 3px 10px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 13px;
+}
+.brief-bar span:nth-child(2) {
+  height: 14px;
+  display: flex;
+  background: #f0f3f9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.brief-bar small {
+  grid-column: 2/-1;
+  font-size: var(--meta-size);
+}
+.brief-bar b {
+  text-align: right;
+}
+.brief-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.brief-entry > a {
+  font-weight: 600;
+}
+.brief-files {
+  font-weight: 550;
+  font-size: var(--label-size);
+}
+@media (max-width: 620px) {
+  .brief-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

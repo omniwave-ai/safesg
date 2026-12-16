@@ -35,13 +35,13 @@ def canonical(raw):
     return urlunsplit(("https", u.netloc.lower(), u.path.rstrip("/"), u.query, ""))
 
 
-def extract(key, body, *, headlines=None):
+def extract(key, body, *, headlines=None, eligible=None):
     if key == "pdpc":
         # The public listing embeds relative decision URLs in its page data.
         slugs = re.findall(re.escape(PDPC_PATH) + r'/([a-zA-Z0-9_-]+)(?=["\\])', body)
         urls = [SOURCES["pdpc"] + "/" + slug for slug in slugs]
     else:
-        return direct.feed(key, body, headlines=headlines)
+        return direct.feed(key, body, headlines=headlines, eligible=eligible)
     result = {v for raw in urls if (v := canonical(raw))}
     if not result:
         raise ValueError("No public evidence links. Check the response and parser.")
@@ -66,11 +66,12 @@ def fetch(key):
         return body.decode("utf-8")
 
 
-def run(store, key, body, known, stamp, indexed=frozenset()):
+def run(store, key, body, known, stamp, indexed=frozenset(), *, sample=None):
     if key in direct.MONITORS:
         return direct.monitor(store, key, body, stamp)
     headlines = set()
-    links = extract(key, body, headlines=headlines)
+    eligible = set() if sample is not None and key in early.NEWS else None
+    links = extract(key, body, headlines=headlines, eligible=eligible)
     last = store.execute(
         "select count from checks where source=? and error is null order by rowid desc limit 1",
         (key,),
@@ -135,6 +136,8 @@ def run(store, key, body, known, stamp, indexed=frozenset()):
                 hashlib.sha256("\n".join(sorted(links)).encode()).hexdigest(),
             ),
         )
+    if eligible is not None:
+        sample[key] = (stamp, eligible, {canonical(u) for u in links})
     return dict(
         source=key,
         links=len(links),
@@ -172,7 +175,7 @@ def reconcile_review(db, decisions):
             )
 
 
-def main():
+def main(*, sample=None):
     target = ROOT / ".local"
     target.mkdir(exist_ok=True)
     db = sqlite3.connect(target / "discovery.sqlite")
@@ -209,7 +212,8 @@ def main():
         for i in range(2):
             try:
                 body = fetch(key)
-                print(json.dumps(run(db, key, body, known, stamp, indexed)))
+                result = run(db, key, body, known, stamp, indexed, sample=sample)
+                print(json.dumps(result))
                 if key == "csa":
                     # An optional guidance review must never alter incident coverage.
                     try:

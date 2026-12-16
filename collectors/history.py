@@ -317,8 +317,8 @@ def next_searches(db, records, now, pending=(), context=None, matches=None):
             (
                 i not in matches and outcome.get(i) != "reopen",
                 i in checked,
-                -research_size(r),
                 priority(r),
+                -research_size(r),
                 checked.get(i, ""),
                 i,
             )
@@ -327,7 +327,7 @@ def next_searches(db, records, now, pending=(), context=None, matches=None):
     rest.sort()
     batch = followups[:1] + rest[:2]
     batch += (rest[2:] + followups[1:])[: 3 - len(batch)]
-    return [row[-1] for row in sorted(batch, key=lambda x: (x[2], x[-1]))]
+    return [row[-1] for row in sorted(batch, key=lambda x: (x[2], x[3], x[-1]))]
 
 
 def brief(r, hint, matches):

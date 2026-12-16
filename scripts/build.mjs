@@ -1,3 +1,4 @@
+import { snapshot, briefCSV, briefHTML, briefPath } from "./quarterly.mjs";
 import { buildChanges } from "./changes.mjs";
 import { organisations } from "../src/public-data.js";
 import { historyPage } from "../src/organisation.js";
@@ -229,6 +230,29 @@ const fallback = select(records, release.through, { mode: "listed" })
       `<p>${listingDate(r)} · ${r.disclosed ? "Disclosed" : "PDPC publication"} · <a href="incidents/${r.id}.html">${esc(r.title)}</a></p>`,
   )
   .join("");
+const briefs = JSON.parse(read("data/briefs.json"));
+const reportFiles = new Set();
+fs.mkdirSync(dir + "reports", { recursive: true });
+for (const copy of briefs) {
+  const report = snapshot(copy.edition, copy.quarter);
+  const route = briefPath(report.quarter);
+  if (
+    copy.disclosures !== report.disclosures ||
+    copy.listings !== report.listings
+  )
+    throw Error("Reconcile the quarterly headline with its frozen edition");
+  if (reportFiles.has(route)) throw Error("Duplicate quarterly brief");
+  reportFiles.add(route);
+  write(route + ".html", briefHTML(report, copy, footer("", "organisation")));
+  write(route + ".csv", briefCSV(report));
+}
+for (const file of fs.readdirSync(dir + "reports")) {
+  if (
+    /^\d{4}-q[1-4]\.(html|csv)$/.test(file) &&
+    !reportFiles.has("reports/" + file.split(".")[0])
+  )
+    fs.unlinkSync(dir + "reports/" + file);
+}
 const orgGroups = organisations(records);
 const paths = new Set();
 fs.mkdirSync(dir + "organisations", { recursive: true });
@@ -429,7 +453,7 @@ const web = {
   base: editions.find((e) => e.version === release.version)?.path || "",
 };
 const hostedJS = await script(marks);
-searchFiles(write, records, release, modified);
+searchFiles(write, records, release, modified, [...reportFiles]);
 for (const page of [
   "index",
   "guide",

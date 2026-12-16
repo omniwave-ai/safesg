@@ -71,7 +71,7 @@ export function metadata(key, r, modified, history) {
 <script type="application/ld+json">${JSON.stringify(page).replaceAll("<", "\\u003c")}</script>`;
 }
 
-export function searchFiles(write, records, release, modified) {
+export function searchFiles(write, records, release, modified, reports = []) {
   const links = indexPages.map((key) => [
     address(key),
     key === "guide"
@@ -88,6 +88,7 @@ export function searchFiles(write, records, release, modified) {
         ? release.compiled
         : null,
   ]);
+  for (const report of reports) links.push([origin + report, null]);
   // Incident dates can predate the register by years. Use verified changes only.
   for (const r of records)
     links.push([canonicalIncident(r), modified.get(r.id)]);

@@ -90,7 +90,7 @@ def channels(db):
 
 def metrics(run, items, feeds):
     """Only compact aggregates go into the private cycle log."""
-    finished = datetime.fromisoformat(run["finished"])
+    finished = datetime.fromisoformat(run["finished"].replace("Z", "+00:00"))
     ages = defaultdict(list)
     for item in items:
         try:
@@ -152,10 +152,13 @@ def stages(db, url, day, feeds):
     return result
 
 
-def report(db, review, grouped, history, editions, check_missing=0):
+def report(
+    db, review, grouped, history, editions, check_missing=0, *, since=None, through=None
+):
     run = review["run"]
-    end = datetime.fromisoformat(run["finished"]).astimezone(direct.SGT).date()
-    start = end - timedelta(days=6)
+    finished = datetime.fromisoformat(run["finished"].replace("Z", "+00:00"))
+    end = through or finished.astimezone(direct.SGT).date()
+    start = since or end - timedelta(days=6)
     feeds = channels(db)
     first_check = {}
     for key, stamp in db.execute(

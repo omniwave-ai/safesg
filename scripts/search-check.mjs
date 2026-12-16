@@ -1,3 +1,5 @@
+import briefs from "../data/briefs.json" with { type: "json" };
+import { briefPath } from "./quarterly.mjs";
 import { organisations } from "../src/public-data.js";
 import { canonicalOrganisation, organisationSlug } from "../src/pages.js";
 import assert from "node:assert/strict";
@@ -40,6 +42,7 @@ assert.deepEqual(
   new Set(urls),
   new Set([
     ...expected,
+    ...briefs.map((b) => origin + briefPath(b.quarter)),
     ...records.map(canonicalIncident),
     ...[...groups]
       .filter(([, rows]) => rows.length > 1)

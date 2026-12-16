@@ -5,9 +5,11 @@ import fcntl
 import json
 import os
 import sqlite3
+import subprocess
 import sys
 import discover
 import discovery_review
+import discovery_week
 from discovery_review import headline_replay
 import verify
 import audit
@@ -157,11 +159,11 @@ def latest_signals(db, checks):
     return rows
 
 
-def cycle(db, limit, batch, citations=0, refresh=0):
+def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
     report = {"started": verify.now(), "errors": []}
     grouped = crosscheck.sources()
     try:
-        report["discovery_ok"] = discover.main() == 0
+        report["discovery_ok"] = discover.main(sample=sample) == 0
         early = discover.ROOT / ".local/early-news.json"
         if early.exists():
             report["early_news"] = json.loads(early.read_text())
@@ -280,11 +282,21 @@ def main():
         db = sqlite3.connect(target / "discovery.sqlite")
         db.row_factory = sqlite3.Row
         verify.prepare(db)
-        report = cycle(db, args.fetch, args.codex, args.citations, args.refresh)
+        sample = {}
+        report = cycle(
+            db, args.fetch, args.codex, args.citations, args.refresh, sample=sample
+        )
         review = export(db)
         report["discovery_metrics"] = discovery_review.metrics(
             report, review, discovery_review.channels(db)
         )
+        # A private measurement failure cannot suppress the queue or signed status.
+        try:
+            report["discovery_week"] = discovery_week.update(
+                target, db, dict(run=report, items=review), sample
+            )
+        except Exception as exc:
+            report["discovery_week"] = {"error": type(exc).__name__}
         coverage = health.snapshot(db, report)
         db.close()
         write_queue(target / "worklist.csv", review)
@@ -362,6 +374,15 @@ def main():
                 "regulatory_url",
             ),
         )
+        # A pending brief must never hold up collection or publish unreviewed data.
+        try:
+            draft = subprocess.run(
+                ["node", "scripts/quarterly.mjs"], cwd=discover.ROOT,
+                text=True, capture_output=True, check=True, timeout=20,
+            )
+            report["quarterly_drafts"] = json.loads(draft.stdout)
+        except (OSError, subprocess.SubprocessError, ValueError) as exc:
+            report["quarterly_error"] = type(exc).__name__
         tmp = target / "review.tmp"
         tmp.write_text(
             json.dumps(dict(run=report, items=review), indent=2, ensure_ascii=False)

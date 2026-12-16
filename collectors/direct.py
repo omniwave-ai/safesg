@@ -205,7 +205,7 @@ def read(url):
         return data.decode("utf-8-sig")
 
 
-def feed(key, body, *, headlines=None):
+def feed(key, body, *, headlines=None, eligible=None):
     base = FEEDS[key]
     host = urlsplit(base).netloc
     if key == "independent":
@@ -254,6 +254,9 @@ def feed(key, body, *, headlines=None):
             u.path,
         ):
             continue
+        # Keep a private comparison sample before applying headline rules.
+        if eligible is not None:
+            eligible.add(link.rstrip("/"))
         if key == "cna_topic" or news_hint(u.path, title):
             links.add(link)
     if not approved:

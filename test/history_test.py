@@ -116,7 +116,7 @@ class Followups(unittest.TestCase):
         ]
         self.assertEqual(h.research_size(rows[1]), 100)
         self.assertEqual(
-            h.next_searches(self.db, rows, self.now), ["SG-0004", "SG-0001", "SG-0003"]
+            h.next_searches(self.db, rows, self.now), ["SG-0003", "SG-0002", "SG-0004"]
         )
         ids = {r["id"] for r in rows}
         for num, day in [(1, "2018-05-31"), (2, "2019-06-01"), (3, "2025-06-02")]:
@@ -124,7 +124,7 @@ class Followups(unittest.TestCase):
         self.assertEqual(h.next_searches(self.db, rows, self.now), ["SG-0004"])
         self.assertEqual(
             h.next_searches(self.db, rows, self.now + timedelta(days=31)),
-            ["SG-0004", "SG-0001", "SG-0003"],
+            ["SG-0003", "SG-0004", "SG-0001"],
         )
 
     def test_review_files_do_not_hide_group_leads(self):
