@@ -16,7 +16,7 @@
   "impact": null,
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2023-08-02",
   "notified": null,
   "regulatory": {
     "published": "2024-08-02",
@@ -42,7 +42,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
   },
-  "citations": {},
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -88,6 +90,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "discovered",
+      "reason": "The undertaking says employees first discovered the incident when they could not access files.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
     }
   ],

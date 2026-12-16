@@ -43,7 +43,10 @@ class Followups(unittest.TestCase):
             )
 
         first = h.scan(self.db, self.now, read, lambda _: None)
-        self.assertEqual(4, sum(c["added"] for c in first.values()))
+        self.assertEqual(len(h.LISTS), sum(c["added"] for c in first.values()))
+        for key in ("mot", "mindef", "govtech", "msf"):
+            self.assertEqual(first[key]["added"], 1)
+            self.assertFalse(h.valid(key, "https://www.example.com/media/data-breach/"))
         second = h.scan(self.db, self.now, read, lambda _: None)
         self.assertEqual(0, sum(c["added"] for c in second.values()))
         self.assertEqual(0, second["courts"]["fetched"])

@@ -20,7 +20,9 @@ These commands run one cycle. Installing the project creates no scheduled tasks.
 
 ## Private historical follow-up
 
-Run `python -B collectors/history.py` after the main cycle. It checks the public CPIB, Ministry of Home Affairs and Ministry of Law sitemaps for possible incidents and parliamentary replies. It also checks recent Singapore Courts judgments, including the judgment text when the citation matches. Results are leads. A reference to a law or an allegation may be unrelated to any new incident. The latest judgments page can miss older decisions. Only links, check information and document fingerprints persist. Previously checked judgments are eligible again after seven days.
+Run `python -B collectors/history.py` after the main cycle. It checks the public CPIB, Ministry of Home Affairs, Ministry of Law, GovTech, Ministry of Transport, MINDEF and Ministry of Social and Family Development sitemaps for possible incidents and parliamentary replies. It also checks recent Singapore Courts judgments, including the judgment text when the citation matches. Results are leads. A reference to a law or an allegation may be unrelated to any new incident. The latest judgments page can miss older decisions. Only links, check information and document fingerprints persist. Previously checked judgments are eligible again after seven days.
+
+The private report includes missing disclosure counts and any known dates for occurrence, detection and PDPC notification. Use those dates as search windows. Never promote them to public disclosure dates without separate evidence. Archive checks are separate from the 18 core checks on the website.
 
 Use the initial `research_next` list in `.local/historical-discovery.json` for the entire cycle. Recording a result refreshes the list. The legacy `search_next` field contains the same IDs. Use `python -B collectors/history.py --queue-only` to rebuild the private list without polling the publishers.
 
@@ -69,6 +71,12 @@ Outage observations live in a separate table. They cannot enter the incident que
 4. Optionally screen one batch of up to 12 previously unscreened excerpts, separating news and notices from PDPC summaries. The ephemeral CLI runs with shell, agent and web tools disabled. It receives a row number and up to 1,600 characters of filtered public text. Filtering is imperfect. Never supply leaked records or private material. Missing, repeated or unsupported classifications and passages invalidate the whole batch. The accepted labels are exposure, unclear and other. A verbatim match establishes where the suggestion came from. It cannot determine if a claim is true.
 5. Compare the index date and publication type with cached PDPC metadata. Only the aliases in [aliases.json](aliases.json) count as equivalent regulator links. [holds.json](holds.json) records earlier unresolved regulator cases. [decisions.json](decisions.json) ties newer context and hold decisions to the reviewed summary digest. Discovery applies those decisions only to matching cached summaries and reopens the item if the stored digest changes. A summary check cannot detect a PDF replaced in place. Reopen and compare the actual document when reviewing a ruling. Check date agreement for news and notices separately. Potential duplicate IDs come from organisation or alias mentions. Preserve all possible matches until an editor determines the event.
 6. For incidents with non-PDPC evidence, list publisher hosts with matching dates and names, primary-source matches and literal hits for the stored figure. A missing name may reflect a translation or short excerpt. A matching number can refer to a different unit or region. Multiple publishers can repeat a single account. Read the full evidence and record the scope, date, qualifiers and source for each material claim.
+
+## Checking discovery
+
+The fast Worker and local feeds share extra headline patterns in [news-terms.json](news-terms.json). Tests in both runtimes replay the same positive and negative examples. This extends the existing filters while leaving publisher, path and duplicate checks in place. New matches are private.
+
+Each four-hour cycle runs the local keyword filter on cached titles and paths for cited URLs on monitored news sites. See `run.headline_replay` for matched, unmatched and unavailable counts, and `run.headline_misses` for the unmatched URLs in the private review file. Titles missing from the cache and failed retrievals are counted separately. This measures recognition of known examples only. It cannot show which stories appeared in a feed, how early the system saw them or the number of missed incidents nationwide.
 
 ## Recent sources and notices
 

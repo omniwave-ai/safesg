@@ -1,8 +1,13 @@
-import { pagesMeta, incidentTitle } from "../src/pages.js";
+import {
+  pagesMeta,
+  incidentTitle,
+  origin,
+  canonicalIncident,
+} from "../src/pages.js";
 import { esc, format } from "../src/model.js";
 import { guidanceList } from "../src/advisories.js";
 import { guide } from "../src/pages.js";
-export const origin = "https://breaches.01-digital.com/";
+export { origin, canonicalIncident };
 const indexPages = [
   "register",
   "notices",
@@ -16,7 +21,6 @@ const indexPages = [
   "about",
 ];
 const address = (key) => origin + (key === "register" ? "" : key);
-export const canonicalIncident = (r) => origin + "incidents/" + r.id;
 export function metadata(key, r, modified) {
   const url = r ? canonicalIncident(r) : address(key);
   const [title, description] = r

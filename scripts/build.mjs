@@ -223,7 +223,7 @@ const fallback = select(records, release.through, { mode: "listed" })
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG</a>${detail(r).replaceAll('href="#guide"', 'href="../guide"').replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG</a>${detail(r, release.version).replaceAll('href="#guide"', 'href="../guide"').replaceAll('href="#', 'href="../index.html#')}</article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
   write(

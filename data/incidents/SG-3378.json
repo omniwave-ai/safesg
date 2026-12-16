@@ -28,7 +28,7 @@
     "published": "2024-11-29",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-05-14",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
   },
   "sources": [
@@ -109,6 +109,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The PDPC identifies the affected Geolancer users as a worldwide group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "The undertaking dates the operator’s notification to the PDPC about the Geolancer incident.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
     }
   ],

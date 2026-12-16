@@ -28,7 +28,7 @@
     "published": "2025-05-21",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-07-15",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd"
   },
   "sources": [
@@ -111,6 +111,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd",
       "reason": "The PDPC attributes all 10,281 customers to Widex Singapore’s own retail records. Its sister company ran the Australian system where those records were kept. Hosting in Australia tells us nothing about customer residence."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "The undertaking dates Widex Singapore’s report about files stored in Australia.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-widex-singapore-pte-ltd"
     }
   ],
   "geography": {

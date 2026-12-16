@@ -1,0 +1,10 @@
+[
+  "\\b(?:cyber ?security|database|data (?:security|privacy|protection)) breach(?:es)?\\b",
+  "\\b(?:security breach|personal data lapse|personal data protection lapse)s?\\b",
+  "\\b(?:database|records|personal details|(?:e ?mail|email) addresses|phone numbers|passport (?:info|details)|customer details)\\b.{0,48}\\b(?:expos\\w*|stolen|compromis\\w*|leak\\w*|sold|taken|hacked|accessed)\\b",
+  "\\b(?:data|information) (?:of|on) .{1,52}\\b(?:leak\\w*|expos\\w*|stolen|compromis\\w*|taken)\\b",
+  "\\b(?:leak\\w*|expos\\w*|stole|sale of|sell\\w*|sold|misus\\w*)\\b.{0,46}\\b(?:personal data|personal information|(?:customer|patient|user|employee|member|student)s?.{0,3} (?:details|information|records|data))\\b",
+  "\\b(?:customers|patients|members|users|employees)\\b.{0,35}\\b(?:urged|told|asked) to (?:change|reset) (?:their )?passwords\\b",
+  "\\b(?:privacy watchdog|PDPC) (?:fines?|penalises?)\\b",
+  "\\b(?:fined|penalised)\\b.{0,54}\\bpersonal data\\b"
+]

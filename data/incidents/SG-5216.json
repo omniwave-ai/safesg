@@ -26,7 +26,7 @@
     "published": "2024-05-23",
     "outcome": "Financial penalty",
     "penalty_sgd": 28000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2023-04-25",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
   },
   "sources": [
@@ -103,6 +103,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05",
       "reason": "These passengers booked through a Singapore operator serving Singapore and Batam. The route tells us where the service operates, not where passengers live."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the notification from Horizon Fast Ferry. The March messages and later technical findings describe different stages of discovery.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
     }
   ],
   "geography": {

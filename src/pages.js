@@ -1,4 +1,6 @@
 // Human-readable titles for both server-rendered pages and in-page navigation.
+export const origin = "https://breaches.01-digital.com/";
+export const canonicalIncident = (r) => origin + "incidents/" + r.id;
 export const pagesMeta = {
   register: [
     "Singapore Data Breaches Today & Latest Updates",
@@ -6,7 +8,7 @@ export const pagesMeta = {
   ],
   read: [
     "Singapore Data Breach List and PDPC Decisions",
-    "Browse Singapore breach reports and PDPC decisions by date. Open any entry for its sources, affected information and advice.",
+    "Browse Singapore breach reports and PDPC publications by date. Open any entry for its sources, affected information and advice.",
   ],
   notices: [
     "Data Breach Notices & Security Advisories in Singapore",
@@ -46,7 +48,7 @@ export const pagesMeta = {
   ],
   api: [
     "SafeSG Data API",
-    "Access verified Singapore incident records and publication metadata as JSON.",
+    "Access published Singapore incident records and publication metadata as JSON.",
   ],
   worklists: [
     "SafeSG Contributor Tasks",
@@ -56,14 +58,14 @@ export const pagesMeta = {
 
 export function incidentTitle(r) {
   const year = (r.disclosed || r.regulatory.published).slice(0, 4);
-  return (
-    r.organisation +
-    (r.disclosed
-      ? " Data Breach (" + year + ")"
-      : " · PDPC Decision (" + year + ")") +
-    " · " +
-    r.id
-  );
+  const subject = !r.disclosed
+    ? r.regulatory.outcome === "Voluntary undertaking"
+      ? "PDPC voluntary undertaking"
+      : "PDPC decision"
+    : r.status === "Reported"
+      ? "Possible data exposure reported"
+      : "Data incident disclosed";
+  return r.organisation + " · " + subject + " (" + year + ") · " + r.id;
 }
 
 export const guide = `<h1>What to do after a data breach in Singapore</h1>

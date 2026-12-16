@@ -40,6 +40,31 @@ for (const url of urls) {
   assert(!names.has(data.name), name);
   names.add(data.name);
   if (name.startsWith("incidents/")) {
+    const row = records.find((r) => canonicalIncident(r) === url);
+    assert(
+      html.includes('class="citation-text"') &&
+        html.includes('href="' + url + '"'),
+      name,
+    );
+    if (!row.disclosed) {
+      assert(
+        data.name.includes(
+          row.regulatory.outcome === "Voluntary undertaking"
+            ? "PDPC voluntary undertaking"
+            : "PDPC decision",
+        ),
+        name,
+      );
+    } else {
+      assert(
+        data.name.includes(
+          row.status === "Reported"
+            ? "Possible data exposure reported"
+            : "Data incident disclosed",
+        ),
+        name,
+      );
+    }
     assert(data.citation.length > 0, name);
     const stamp = sitemap.split("<loc>" + url + "</loc>")[1].split("</url>")[0];
     assert.equal(

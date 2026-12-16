@@ -1,3 +1,4 @@
+import { canonicalIncident, origin } from "./pages.js";
 import { noticeDetail } from "./notices.js";
 import { readerSummary, brand } from "./reading.js";
 import { scopeLabel } from "./geography.js";
@@ -7,7 +8,7 @@ import { format, impact, esc } from "./model.js";
 export function sourceLink(s) {
   return `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.publisher)} ↗</a> · ${s.date_basis ? "Updated " : ""}${format(s.published)}${s.role ? " · " + esc(s.role) + '<br><span class="note">' + esc(s.scope) + "</span>" : ""}`;
 }
-export function detail(r) {
+export function detail(r, edition) {
   const g = r.regulatory;
   const cite = (url, field) => {
     const n = r.sources.findIndex((s) => s.url === url);
@@ -83,5 +84,11 @@ export function detail(r) {
  <h2>What happened when</h2>
  ${dates.map(([d, text]) => "<div class=milestone><time>" + format(d) + (d.includes("T") ? "<small>" + d.slice(11, 16) + " SGT</small>" : "") + "</time><span>" + text + "</span></div>").join("")}
  <h2>Evidence</h2><ol>${r.sources.map((s) => "<li>" + sourceLink(s) + "</li>").join("")}</ol>
+ <details class="explain record-citation"><summary>Cite this incident</summary>
+ <p class="citation-text">SafeSG. ${esc(r.organisation)} · ${esc(r.title)}. ${r.id}. Research edition ${esc(edition)}. <a href="${canonicalIncident(r)}">${canonicalIncident(r)}</a></p>
+ <button type="button" class="copy-record">Copy citation</button>
+ <span role="status"></span>
+ <a class="citation-file" href="${origin}releases/${esc(edition)}/incidents.json">Edition JSON ↓</a>
+ </details>
  ${r.revisions ? `<details class="revisions"><summary>Changes to this record (${r.revisions.length})</summary><ul>${r.revisions.map((c) => `<li>Edition ${esc(c.edition)} · ${esc(labels[c.field] || c.field)}<br>${esc(c.reason)}${cite(c.source, c.field)}</li>`).join("")}</ul></details>` : ""}`;
 }

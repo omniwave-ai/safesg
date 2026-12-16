@@ -174,6 +174,7 @@ const pages = {
     return `<h1>Sources &amp; coverage</h1>
  <p>${urls.size} sources covering ${records.length} incidents through ${end}${release.updates_through && release.updates_through > through ? ", with follow-ups through " + format(release.updates_through) : ""}.</p>
  <h2>How we count</h2><p>The timeline shows ${all("news").length} incidents by public disclosure date and ${records.length - all("news").length} by PDPC publication date. We know when ${all("occurred").length} incidents happened.</p>
+ <p>These are selected public records. Some incidents never become public. <a href="#method">How we verify dates and figures →</a></p>
  <div id=health></div><h2>Where the evidence comes from</h2><p>We use company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting.</p>
  <details class="explain"><summary>How we check sources and outages</summary><p>The scanner checks news feeds every 15 minutes. The four-hour review gathers evidence for possible additions. The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex highlights passages for editorial review. Editors decide which changes appear in each edition.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Each footer bar represents one source check. Scanner online means the latest scan completed successfully within eight hours. The archive and downloads keep the scan recorded with each edition.</p></details>
  <div class="sourceList">${sourceCounts
@@ -186,6 +187,7 @@ const pages = {
   },
   get data() {
     return `<h2>All files</h2><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
+ <p>For comparisons, use one date basis and cite the edition. <a href="#method">Read the methodology →</a></p>
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
  <p>The filtered CSV respects your selection. Full downloads cover the whole edition. Dashes and blank values mean unknown.</p>
@@ -197,7 +199,9 @@ const pages = {
   },
   about: `<h1>About SafeSG</h1><p>SafeSG is an independent, open-source register of data breaches affecting Singapore.</p>
  <h2>What belongs here?</h2><p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. We link to the <a href="#sources">original evidence</a> and welcome <a href="#contribute">corrections</a>.</p>
- <h2>How SafeSG works</h2><p><a href="https://verisframework.org/veris-overview.html">VERIS</a> and its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired how we describe incidents and review contributions. SafeSG uses its own Singapore-focused format. <a href="#method">Read our methodology →</a></p>
+ <h2>How SafeSG works</h2><p>We check public notices, filings, reporting and regulatory publications. AI helps identify leads for a private review queue. A scanner check never publishes an incident.</p>
+ <p>We publish a research edition. Independent review of the full register is still pending. Each record links to its evidence, and <a href="#releases">saved editions</a> preserve earlier findings.</p>
+ <p><a href="https://verisframework.org/veris-overview.html">VERIS</a> and its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired how we describe incidents and review contributions. SafeSG uses its own Singapore-focused format. <a href="#method">Read our methodology →</a></p>
  <p>01 Digital supports SafeSG. We have no government affiliation. <a href="https://github.com/omniwave-ai/safesg">Explore the open-source project →</a></p>
  <p>${payload.compact ? '<a href="offline.html" download>Download the offline edition</a> · <a href="THIRD-PARTY.txt">Credits</a>' : ""}</p>`,
   get contribute() {
@@ -423,7 +427,7 @@ function showDetail(r, p) {
       x.id !== r.id &&
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
-  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r)}${others.map((x) => `<p>Same PDPC decision · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
+  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
  <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(incidentTitle(r));
@@ -642,7 +646,9 @@ function present(page, p, r) {
 }
 function directory(page, p, resume) {
   const patterns = page === "patterns";
-  const initialMode = Object.hasOwn(dateViews, p.mode) ? p.mode : "listed";
+  // Only compare like dates in Patterns. The Timeline also has the combined index.
+  const modes = patterns ? names : Object.keys(dateViews);
+  const initialMode = modes.includes(p.mode) ? p.mode : modes[0];
   const defaultPeriod = patterns ? 90 : fourWeeks;
   const requested =
     p.days === "1" ? 7 : p.days === "30" ? fourWeeks : Number(p.days);
@@ -673,10 +679,10 @@ function directory(page, p, resume) {
  <div class="tools filter-row">${searchBox()}
  <button id=filters aria-expanded="false" aria-controls="timeline-filters" aria-label="More filters">ICON_FilterLines</button>
  <div id=timeline-filters>
- <select id=basis aria-label="Date basis">${Object.entries(dateViews)
+ <select id=basis aria-label="Date basis">${modes
    .map(
-     ([key, name]) =>
-       `<option value="${key}" ${key === initialMode ? "selected" : ""}>${name}</option>`,
+     (key) =>
+       `<option value="${key}" ${key === initialMode ? "selected" : ""}>${dateViews[key]}</option>`,
    )
    .join("")}</select>
  <select id=sector aria-label="Sector"><option value="">All sectors</option>${options(sectors, p.sector)}</select>
@@ -726,7 +732,7 @@ function directory(page, p, resume) {
   }
   setStatuses(p.status);
   toggle(
-    !!(initialMode !== "listed" || sector.value || field.value || state.value),
+    !!(initialMode !== modes[0] || sector.value || field.value || state.value),
   );
   $("filters").onclick = () =>
     toggle($("filters").getAttribute("aria-expanded") === "false");
@@ -763,6 +769,7 @@ function directory(page, p, resume) {
       "patterns",
       {
         ...params(),
+        mode: basis.value === "listed" ? "news" : basis.value,
         days: period,
         bin: null,
       },
@@ -776,6 +783,21 @@ function directory(page, p, resume) {
       listed = mode === "listed",
       pdpc = mode === "pdpc",
       occurred = mode === "occurred";
+    if (patterns) {
+      const total = records.filter((row) => dayOf(row, mode)).length;
+      const label = pdpc
+        ? "a PDPC publication date"
+        : occurred
+          ? "a known incident date"
+          : "a public disclosure date";
+      intro.querySelector(".overview").innerHTML =
+        total +
+        " of " +
+        records.length +
+        " incidents have " +
+        label +
+        '. <a href="#method">How we count</a>';
+    }
     const searching = !!q.value.trim();
     if (updates) updates.hidden = searching;
     chips.replaceChildren();
@@ -1069,7 +1091,7 @@ function directory(page, p, resume) {
     filter();
   };
   $("reset").onclick = () => {
-    basis.value = "listed";
+    basis.value = modes[0];
     setStatuses("");
     toggle(false);
     sort = "newest";

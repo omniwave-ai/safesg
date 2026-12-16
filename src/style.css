@@ -4080,3 +4080,27 @@ article.library {
   margin: 12px 0;
   font-size: var(--label-size);
 }
+
+.record-citation {
+  overflow-wrap: anywhere;
+}
+.record-citation .copy-record {
+  display: none;
+}
+.copy-enabled .record-citation .copy-record {
+  display: inline-flex;
+  margin-right: 8px;
+  min-height: 44px;
+  align-items: center;
+}
+.record-citation .citation-file {
+  display: inline-block;
+  padding-block: 10px;
+}
+.record-citation [role="status"]:not(:empty) {
+  display: block;
+  margin-block: 8px;
+}
+.record-citation input {
+  width: 100%;
+}

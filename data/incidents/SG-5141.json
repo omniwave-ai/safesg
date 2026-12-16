@@ -22,13 +22,13 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2018-02-24",
   "notified": null,
   "regulatory": {
     "published": "2019-06-13",
     "outcome": "Financial penalty",
     "penalty_sgd": 33000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-02-25",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
   },
   "sources": [
@@ -50,7 +50,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -99,6 +100,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource",
       "reason": "Applicants for part-time jobs in Singapore. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "discovered",
+      "reason": "Paragraph 4 dates the discovery of unauthorised access and deletion.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "The background section records when DS Human Resource informed the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
     }
   ],
   "geography": {

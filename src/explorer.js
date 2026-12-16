@@ -1,3 +1,4 @@
+import { copy } from "./copy.js";
 import { listingDate } from "./public-data.js";
 import { esc, format, searchRecords, tableCSV } from "./model.js";
 import { brand, searchBox, resetButton } from "./reading.js";
@@ -500,19 +501,6 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
       "safesg-" + release.version + "-selection.csv",
       selectionCSV(filtered, chosen()),
     );
-  async function copy(value, result, success) {
-    try {
-      await navigator.clipboard.writeText(value);
-      result.textContent = success;
-    } catch {
-      const field = document.createElement("input");
-      field.readOnly = true;
-      field.value = value;
-      field.setAttribute("aria-label", "Copy text");
-      result.replaceChildren(field);
-      field.select();
-    }
-  }
   el("share-view").onclick = () =>
     copy(
       location.protocol === "file:" ? hash : location.href,

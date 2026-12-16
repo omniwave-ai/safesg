@@ -20,6 +20,10 @@ LISTS = {
     "cpib": ("https://www.cpib.gov.sg/sitemap.xml", "/press-room/"),
     "mha": ("https://www.mha.gov.sg/sitemap.xml", "/media-room/newsroom/"),
     "minlaw": ("https://www.mlaw.gov.sg/sitemap.xml", "/newsroom/"),
+    "govtech": ("https://www.tech.gov.sg/sitemap.xml", "/media/"),
+    "mot": ("https://www.mot.gov.sg/sitemap.xml", "/news-resources/newsroom/"),
+    "mindef": ("https://www.mindef.gov.sg/sitemap.xml", "/news-and-events/latest-releases/"),
+    "msf": ("https://www.msf.gov.sg/sitemap.xml", "/media-room/article/"),
     "courts": ("https://www.elitigation.sg/gd/", "/gd/s/"),
 }
 COURT = r"/gd/s/20\d\d_SG[A-Z]{2,6}_\d{1,5}"
@@ -338,6 +342,12 @@ def brief(r, hint, matches):
         or r.get("occurred")
         or r.get("discovered")
         or r["regulatory"].get("notified_pdpc"),
+        # These dates narrow searches. None proves a public announcement.
+        chronology={
+            "incident": r.get("occurred"),
+            "detection": r.get("discovered"),
+            "pdpc_notified": r["regulatory"].get("notified_pdpc"),
+        },
         prior_lead=bool(hint.get("lead")),
         question=hint.get(
             "question", "Find the earliest public account of this specific incident."
@@ -444,6 +454,15 @@ def report(db, checks, records, now, pending, context=None, matches=None):
         private=True,
         publication_authorised=False,
         checks=checks,
+        missing_disclosures={
+            "total": len(records),
+            "pdpc_2019_2025": sum(not priority(r) for r in records),
+            "dated_incident": sum(bool(r.get("occurred")) for r in records),
+            "dated_detection": sum(bool(r.get("discovered")) for r in records),
+            "dated_pdpc_notification": sum(
+                bool((r.get("regulatory") or {}).get("notified_pdpc")) for r in records
+            ),
+        },
         search_next=batch,
         research_next=[
             brief(by_id[i], context.get(i, {}), matches.get(i, [])) for i in batch

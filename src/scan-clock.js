@@ -1,7 +1,21 @@
+import { copy } from "./copy.js";
 import { recentDays } from "./reading.js";
 import { shift } from "./model.js";
 import { singaporeDay } from "./advisories.js";
 import { scanStatus, scannerFooter } from "./scanner.js";
+
+// Both the standalone evidence pages and the app load this script.
+document.documentElement.classList.add("copy-enabled");
+document.addEventListener("click", (event) => {
+  const button = event.target.closest(".copy-record");
+  if (!button) return;
+  const container = button.closest(".record-citation");
+  copy(
+    container.querySelector(".citation-text").textContent,
+    container.querySelector('[role="status"]'),
+    "Citation copied.",
+  );
+});
 
 // Start with the edition snapshot. Offline copies never contact the service.
 const row = document.querySelector(".scan-row");

@@ -1,4 +1,6 @@
 // A private early look between verification runs. Never fetch a URL from a feed.
+import extraTerms from "../collectors/news-terms.json" with { type: "json" };
+const additional = new RegExp(extraTerms.join("|"), "i");
 export const feeds = {
   cna: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416",
   cna_topic: "https://www.channelnewsasia.com/topic/data-breach",
@@ -81,8 +83,8 @@ export async function parseLinks(key, text) {
       )
     )
       continue;
-    if (!relevant.test(u.pathname.replace(/[-_]/g, " ") + " " + title))
-      continue;
+    const hint = (u.pathname + " " + title).replace(/[-_]+/g, " ");
+    if (!relevant.test(hint) && !additional.test(hint)) continue;
     entries.set(url, { key, url, fingerprint: await digest(title || url) });
     if (entries.size === 60) break;
   }

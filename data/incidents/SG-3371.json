@@ -26,7 +26,7 @@
     "published": "2024-09-25",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-06-28",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pioneer-electronics-asiacentre-pte-ltd"
   },
   "sources": [
@@ -95,6 +95,12 @@
       "field": "figures",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pioneer-electronics-asiacentre-pte-ltd",
       "reason": "Kept affected groups, different measures and earlier estimates separate. 11,229 customers."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "The undertaking dates Pioneer’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pioneer-electronics-asiacentre-pte-ltd"
     }
   ],
   "geography": {

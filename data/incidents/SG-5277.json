@@ -33,7 +33,7 @@
     "published": "2023-11-10",
     "outcome": "Financial penalty",
     "penalty_sgd": 82000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2022-06-14",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
   },
   "sources": [
@@ -131,6 +131,12 @@
       "field": "figures",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing",
       "reason": "Separated components or earlier measures from the full population. 111,156 customers, 30,220 guarantors, 36 employees."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "The decision records a report to the PDPC two days after the customer alert.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tokyo-century-leasing"
     }
   ],
   "geography": {

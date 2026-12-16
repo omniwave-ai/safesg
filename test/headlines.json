@@ -1,0 +1,19 @@
+{
+  "include": [
+    "Cybersecurity breach affects passenger bookings",
+    "Retailer discloses data security breach",
+    "Health records reportedly exposed",
+    "Members urged to reset their passwords",
+    "Sports club apologises after e-mail addresses leaked",
+    "Information of 400 visitors stolen",
+    "Database exposed online",
+    "PDPC fines logistics provider"
+  ],
+  "exclude": [
+    "Airline expands its routes",
+    "Tips for protecting a phone",
+    "Company reports quarterly earnings",
+    "Passwords will be optional for new users",
+    "Travel bookings return to normal"
+  ]
+}

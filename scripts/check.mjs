@@ -653,7 +653,13 @@ try {
     assert.deepEqual(await searchMetrics(), control);
     await fit();
     await p.selectOption("#interval", "1");
-    const measured = list(90).filter(
+    assert.equal(await p.inputValue("#basis"), "news");
+    assert.equal(await p.locator("#basis option").count(), 3);
+    assert.match(
+      await p.innerText(".intro .overview"),
+      /public disclosure date/,
+    );
+    const measured = list(90, "news").filter(
       (r) => r.discovered && r.notified && r.notified >= r.discovered,
     );
     assert.equal(await p.locator("#duration li").count(), measured.length);
@@ -686,7 +692,9 @@ try {
     );
     await p.locator(".day:not([disabled])").last().press("Enter");
     await p.waitForSelector("#clear");
-    await count(list(1).length);
+    await count(list(1, "news").length);
+    assert.equal(await p.inputValue("#basis"), "news");
+    await p.click("#reset");
     await p.click('[data-h="0"]');
     await count(list(0).length);
     assert(await p.isVisible("#chart"));

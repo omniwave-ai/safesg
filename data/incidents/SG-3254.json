@@ -16,13 +16,13 @@
   "impact": null,
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2021-02-10",
   "notified": null,
   "regulatory": {
     "published": "2021-09-21",
     "outcome": "Financial penalty",
     "penalty_sgd": 9000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-02-13",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
   },
   "sources": [
@@ -42,7 +42,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
   },
-  "citations": {},
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -118,6 +120,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
       "reason": "Sendtech customers, counted separately from contractors. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "discovered",
+      "reason": "Paragraph 2 says Sendtech became aware of the incident when its cloud account was shut down.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates Sendtech’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
     }
   ],
   "figures": [

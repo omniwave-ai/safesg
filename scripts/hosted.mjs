@@ -189,6 +189,28 @@ try {
     const fallback = all.find((r) => !r.disclosed);
     if (fallback) {
       await go(fallback.id, ".detail");
+      await p.click(".record-citation summary");
+      const cite = await p.innerText(".citation-text");
+      assert(
+        cite.includes(release.version) &&
+          cite.includes("/incidents/" + fallback.id),
+      );
+      assert.equal(
+        await p.getAttribute(".citation-file", "href"),
+        "https://breaches.01-digital.com/releases/" +
+          release.version +
+          "/incidents.json",
+      );
+      // A clipboard denial must still leave the full citation selectable.
+      await p.evaluate(() =>
+        Object.defineProperty(navigator, "clipboard", {
+          configurable: true,
+          value: undefined,
+        }),
+      );
+      await p.click(".copy-record");
+      assert.equal(await p.inputValue(".record-citation input"), cite);
+      await p.evaluate(() => delete navigator.clipboard);
       for (const text of [
         await p.innerText(".detail"),
         fs.readFileSync(`dist/incidents/${fallback.id}.html`, "utf8"),

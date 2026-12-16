@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit, urljoin, urlunsplit, unquote
 from urllib.request import Request, HTTPSHandler, HTTPRedirectHandler, build_opener
 from xml.etree import ElementTree as ET
+from pathlib import Path
 import hashlib, json, re, ssl
 from html import unescape
 from bs4 import BeautifulSoup
@@ -141,6 +142,17 @@ TERMS = re.compile(
 )
 
 
+# Matched against publisher paths and headlines only. A match is a review lead.
+EXTRA_TERMS = re.compile(
+    "|".join(json.loads(Path(__file__).with_name("news-terms.json").read_text())), re.I
+)
+
+
+def news_hint(path, title):
+    text = re.sub("[-_]+", " ", path + " " + title)
+    return bool(TERMS.search(text) or EXTRA_TERMS.search(text))
+
+
 def publisher(url):
     u = urlsplit(url)
     info = PUBLISHERS.get(u.netloc)
@@ -234,7 +246,7 @@ def feed(key, body, *, headlines=None):
             key in ("cna", "cna_topic")
             and re.fullmatch(r"/singapore/cna-now-[a-z0-9-]+-live-blog-[0-9]+/?", u.path)
         ):
-            if headlines is not None and TERMS.search(title):
+            if headlines is not None and news_hint("", title):
                 headlines.add((link, " ".join(title.split())[:280]))
             continue
         if key in ("csa", "mddi") and re.search(
@@ -242,9 +254,7 @@ def feed(key, body, *, headlines=None):
             u.path,
         ):
             continue
-        if key == "cna_topic" or TERMS.search(
-            re.sub("[-_]+", " ", u.path + " " + title)
-        ):
+        if key == "cna_topic" or news_hint(u.path, title):
             links.add(link)
     if not approved:
         raise ValueError("No recognisable publisher entries")

@@ -76,14 +76,21 @@ export function profileDetail(r, cite) {
 export const methodology = `<h1>Methodology</h1>
 <p>Each entry describes one incident with a documented Singapore link. We keep the original sources, dates and units so you can check what a figure means.</p>
 <h2>What counts as an incident?</h2>
-<p>We include confirmed exposure or credible reports of possible exposure involving people in Singapore, a Singapore organisation or a local service. General warnings, unsupported claims and outages alone are excluded.</p>
+<p>We include documented loss of access, alteration, loss or exposure of personal data and credible reports of possible exposure involving people in Singapore, a Singapore organisation or a local service. General warnings, unsupported claims and outages alone are excluded.</p>
 <details class="explain"><summary>Evidence labels and examples</summary>
 <p><b>Confirmed</b> means an organisation or authority acknowledged the incident, directly or through reporting. <b>Reported</b> means personal information may have been involved. The labels do not assign fault. A decision may describe lost access to files without evidence of theft.</p>
 <p><a href="#SG-0021">MoneySmart</a> reported an incident affecting Singapore and Hong Kong. A regional total cannot tell us how many people in Singapore were affected.</p>
 <p>For <a href="#SG-3225">Love, Bonito in 2019</a>, 4,474 people in Singapore were part of the 5,561 customers overall. A <a href="#SG-0026">separate disclosure in July 2026</a> gave no total. <a href="#register?days=0&amp;q=lovebonito">Compare the two incidents →</a></p></details>
+<h2>How do we check evidence?</h2>
+<p>We look for public notices, company filings, official findings and original reporting. Two articles quoting one statement can support the same claim without independently confirming it.</p>
+<p>Automated tools and AI flag possible matches and changes for private review. Publication is separate. This research edition has yet to receive independent review of the full dataset. <a href="#sources">See source coverage</a>.</p>
 <h2>Which date do we use?</h2>
-<p>The timeline uses the earliest public disclosure we can verify for the Singapore connection. The PDPC view uses the publication date. Discovery, individual notices and regulatory action can fall on different days.</p>
+<p>The timeline lists each incident by its earliest known public disclosure involving Singapore. When that date is missing, it uses the PDPC publication date. An earlier source can move a listing to another year.</p>
+<p>Patterns counts incidents by one date at a time. Disclosures show when news became public, incident dates show when events began, and PDPC dates show when the regulator published an outcome. Records without the selected date are excluded. Changes in reporting and coverage can affect trends.</p>
+<p>For example, <a href="#SG-0032">COURTS</a> reported a 2022 incident in 2026. The company reported no evidence that the data was taken.</p>
 <details class="explain"><summary>Dates and counting rules</summary><p>Ranges end on the last Singapore calendar day covered by this edition. We show times only when verified. Four weeks covers 28 days. One decision can cover several incidents. When a disclosure date is missing, combined lists use the PDPC publication date.</p></details>
+<h2>How do corrections work?</h2>
+<p><a href="#contribute">Suggest a correction</a> with a public source and the incident ID. GitHub submissions are public. Leave out personal information and private correspondence. Changes are described on the record, and <a href="#releases">previous editions</a> remain available for comparison.</p>
 <h2>Who was affected?</h2><p>A Singapore group is explicitly identified by location or a stated local characteristic such as citizenship. A Singapore service may include visitors and overseas users. Check each source for the definition. An organisation’s address, a server location or a Singapore regulator alone cannot locate a population.</p><p>Regional figures span several markets in one region. Global requires evidence of worldwide coverage. Multiple markets applies when the full extent is unclear. Geography unclear means there is a figure but no verified boundary. No figure found means we have no usable amount from the evidence reviewed. Neither gap means zero.</p>
 <details class="explain"><summary>How the geographic groups work</summary><p>In the People view, each incident appears once under the group used for the population estimate. Across markets includes regional, global and other multi-market counts. No headcount includes reports that give only other measures and those without a usable figure. Show the full breakdown to separate them. The list rounds larger numbers for readability. Open an incident for the figure as reported and any narrower local groups.</p>
 <p>The Reported figures view uses the headline measure, then a stated subgroup or the remaining figures. A count of records, an upper bound or a possible exposure can have known geography without an established population count. Select an incident for separate figures and sources. Never add a subset to a total.</p></details>
@@ -123,7 +130,7 @@ export function impactPage(root, records, params, pack, download) {
   let choice = params.pick || "",
     more = params.more === "1";
   root.innerHTML = `<section class="intro ip-intro">
- <h1>Scope and impact</h1><p>How many people were affected, and what risks did they face?</p></section>
+ <h1>Scope and impact</h1><p>Population estimates can include people outside Singapore. Harm ratings are provisional.</p></section>
  <div class="ip-controls"><div class=views>${Object.entries(modes)
    .map(([k, label]) => `<button data-mode="${k}">${label}</button>`)
    .join("")}</div>

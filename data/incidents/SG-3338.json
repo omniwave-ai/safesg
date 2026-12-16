@@ -29,7 +29,7 @@
     "published": "2024-08-02",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2023-11-27",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd"
   },
   "sources": [
@@ -92,6 +92,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd",
       "reason": "KitchenPal users in a test database. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "The undertaking dates the report of the deletion to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd"
     }
   ],
   "geography": {

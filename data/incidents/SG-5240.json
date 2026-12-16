@@ -21,14 +21,14 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
-  "discovered": null,
+  "occurred": "2022-12-29",
+  "discovered": "2023-01-16",
   "notified": null,
   "regulatory": {
     "published": "2024-04-22",
     "outcome": "Financial penalty",
     "penalty_sgd": 4000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2023-03-27",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
   },
   "sources": [
@@ -49,7 +49,9 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -95,6 +97,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u",
       "reason": "Employees of a payroll client. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "occurred",
+      "reason": "Paragraph 4 dates the first unauthorised activity to 29 December. The exact date of copying remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "discovered",
+      "reason": "Paragraph 3 dates the emails that triggered the immediate internal investigation.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "Paragraph 2 records when the organisation notified the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
     }
   ],
   "geography": {

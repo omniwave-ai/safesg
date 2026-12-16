@@ -74,3 +74,19 @@ test("conditional requests and failures preserve the private queue", async () =>
   );
   assert.equal(privateBatch(null), null);
 });
+
+import samples from "./headlines.json" with { type: "json" };
+test("Fast intake recognises indirect headlines and keeps leads private", async () => {
+  for (const [group, headlines] of Object.entries(samples)) {
+    for (const headline of headlines) {
+      const found = await parseLinks("cna", body(headline));
+      assert.equal(found.length, group === "include" ? 1 : 0, headline);
+      if (found.length)
+        assert.deepEqual(Object.keys(found[0]).sort(), [
+          "fingerprint",
+          "key",
+          "url",
+        ]);
+    }
+  }
+});

@@ -54,6 +54,24 @@ class TestQueue(unittest.TestCase):
             STORY,
         )
 
+    def test_indirect_news_headlines(self):
+        samples = json.loads(Path(__file__).with_name("headlines.json").read_text())
+        url = "https://mustsharenews.com/story/"
+        for key, examples in samples.items():
+            for title in examples:
+                expected = {url} if key == "include" else set()
+                self.assertEqual(discover.extract("ms_news", rss(url, title)), expected, title)
+
+    def test_keyword_replay_distinguishes_missing_headlines(self):
+        prefix = "https://mustsharenews.com/"
+        urls = [prefix + k for k in ("alpha", "beta", "gamma")]
+        for url, title in zip(urls, ["Records exposed", "Annual report"]):
+            self.db.execute("insert into evidence(url,title) values(?,?)", (url, title))
+        result = pipeline.headline_replay(self.db, urls + [direct.FEEDS["moh"]])
+        self.assertEqual(result["counts"], dict(matched=1, unmatched=1, unavailable=1))
+        self.assertEqual(result["misses"], [urls[1]])
+        self.assertEqual(self.db.execute("select count(*) from candidates").fetchone()[0], 0)
+
     def test_direct_feeds(self):
         self.assertEqual(
             discover.extract(

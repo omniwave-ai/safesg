@@ -18,14 +18,14 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2024-06-11",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2024-10-23",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2024-06-14",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
   },
   "sources": [
@@ -46,7 +46,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -88,6 +89,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd",
       "reason": "People in the affected payroll records. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "occurred",
+      "reason": "The undertaking dates unauthorised access to the network to 11 June.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "The undertaking records when Hiap Seng Engineering notified the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
     }
   ],
   "geography": {

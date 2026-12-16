@@ -18,8 +18,8 @@
     "scope": "Regional"
   },
   "disclosed": null,
-  "occurred": null,
-  "discovered": null,
+  "occurred": "2022-07-13",
+  "discovered": "2022-08-18",
   "notified": null,
   "regulatory": {
     "published": "2024-02-22",
@@ -51,7 +51,9 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -92,6 +94,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The first Carousell incident affected people in Singapore, Malaysia, Indonesia, Taiwan and the Philippines. The PDPC gives one total for all five markets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "occurred",
+      "reason": "Paragraphs 5–7 date the first chat change affecting guests. A later change widened exposure to registered users.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "discovered",
+      "reason": "Paragraph 8 identifies the user report that alerted Carousell to the expanded chat issue. This is separate from the second incident in the decision.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-carousell"
     }
   ],

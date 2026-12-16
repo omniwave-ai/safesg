@@ -256,3 +256,36 @@ test("365 days clip both calendar edges and include leap day", () => {
   assert.equal(bars[7].to, "2024-02-29");
   assert.equal(bars.at(-1).to, "2024-07-09");
 });
+
+test("16 December research edition counts regulatory notices separately from disclosures", () => {
+  if (release.version !== "2026-12-16.4") return;
+  assert.deepEqual(
+    ["listed", "news", "occurred", "pdpc"].map((mode) => list(mode).length),
+    [405, 123, 50, 348],
+  );
+  assert.equal(records.filter((r) => r.discovered).length, 49);
+  assert.equal(records.filter((r) => r.regulatory?.notified_pdpc).length, 114);
+  assert.equal(records.filter((r) => r.notified).length, 16);
+  const in2024 = { bin: ["2024-01-01", "2024-12-31"] };
+  assert.equal(list("listed", 0, in2024).length, 57);
+  assert.equal(list("news", 0, in2024).length, 12);
+  const changes = records.flatMap(
+    (r) => r.revisions?.filter((x) => x.edition === release.version) || [],
+  );
+  assert.equal(changes.length, 24);
+  assert(
+    changes.every((x) =>
+      ["occurred", "discovered", "regulatory"].includes(x.field),
+    ),
+  );
+  const portal = records.find((r) => r.id === "SG-3276");
+  assert.deepEqual(
+    [
+      portal.occurred,
+      portal.discovered,
+      portal.regulatory.notified_pdpc,
+      portal.disclosed,
+    ],
+    ["2020-04-16", "2020-09-08", "2020-10-26", null],
+  );
+});

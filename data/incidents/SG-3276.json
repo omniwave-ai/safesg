@@ -21,14 +21,14 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
-  "discovered": null,
+  "occurred": "2020-04-16",
+  "discovered": "2020-09-08",
   "notified": null,
   "regulatory": {
     "published": "2022-12-19",
     "outcome": "Directions",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-10-26",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
   },
   "sources": [
@@ -54,7 +54,9 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -140,6 +142,24 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/tech/redmart-fined-72000-after-address-partial-credit-card-info-of-nearly-900000-people-leaked",
       "reason": "The article separately reports 44,679 visitors to Thomson Medical. The much larger figure in the headline belongs to a different incident."
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "occurred",
+      "reason": "Paragraph 2 dates the start of public file storage to the first day the visitor portal was used.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "discovered",
+      "reason": "Paragraph 8 says the developer first discovered and corrected the error on this date.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
+    },
+    {
+      "edition": "2026-12-16.4",
+      "field": "regulatory",
+      "reason": "Paragraph 1 records when the PDPC was notified about the portal.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-thomson-medical"
     }
   ],
   "geography": {
