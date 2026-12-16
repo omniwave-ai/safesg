@@ -6,6 +6,8 @@ A public-interest register of data breaches affecting Singapore. The project mak
 
 [Latest public disclosures (RSS)](https://breaches.01-digital.com/disclosures.xml) · [Notices and advice](https://breaches.01-digital.com/notices) · [Breach guide](https://breaches.01-digital.com/guide) · [Sitemap](https://breaches.01-digital.com/sitemap.xml)
 
+Edition 2026-12-16.5 adds the Ministry of Health’s [clarification about the Academy of Medicine Singapore incident](data/incidents/SG-5166.json) and the PDPC’s dates for detection and regulatory notification.
+
 Edition 2026-12-16.4 adds 24 historical dates from the original PDPC decisions and undertakings. These are four incident starts, seven detection dates and 13 notifications to the PDPC. They leave the 123 known public disclosures unchanged.
 
 The 16 December edition includes a [Secura Group supplier filing](data/incidents/SG-0047.json), separate [Parking.sg session and vehicle counts](data/incidents/SG-0001.json) and a November 2024 public notice for the [Singapore Teachers’ Co-operative](data/incidents/SG-3389.json). It also adds [Swee Lee](data/incidents/SG-0045.json) and [Chan Brothers](data/incidents/SG-0046.json). CNA reported that data was extracted from a booking service used by both travel brands. The estimate of 80,000 covers both brands together. The number of Singapore residents remains unknown. [COURTS](data/incidents/SG-0032.json) published its own statement on the PDPC publication date, 26 October 2026. It confirmed disruption and reported no evidence of data extraction. Earlier sources moved [SAFRA](data/incidents/SG-5248.json) and [Alexandra Central Mall](data/incidents/SG-3154.json) to their public disclosure dates. Both retain their PDPC dates.

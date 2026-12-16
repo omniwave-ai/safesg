@@ -289,3 +289,34 @@ test("16 December research edition counts regulatory notices separately from dis
     ["2020-04-16", "2020-09-08", "2020-10-26", null],
   );
 });
+
+test("The Academy follow-up keeps disclosure, detection and regulatory dates separate", () => {
+  const r = records.find((r) => r.id === "SG-5166");
+  assert.equal(r.discovered, "2023-07-13");
+  assert.equal(r.regulatory.notified_pdpc, "2023-08-04");
+  assert(
+    r.updates.some(
+      (u) =>
+        u.date === "2023-11-06" &&
+        u.source.startsWith("https://www.moh.gov.sg/"),
+    ),
+  );
+  if (release.version === "2026-12-16.5") {
+    assert.equal(dayOf(r, "listed"), "2023-09-11");
+    assert.equal(r.occurred, null);
+    assert.deepEqual(
+      ["listed", "news", "occurred", "pdpc"].map((m) => list(m).length),
+      [405, 123, 50, 348],
+    );
+    assert.equal(records.filter((x) => x.discovered).length, 50);
+    assert.equal(
+      records.filter((x) => x.regulatory?.notified_pdpc).length,
+      115,
+    );
+    assert.equal(records.filter((x) => x.notified).length, 16);
+    assert.equal(
+      new Set(records.flatMap((x) => x.sources.map((s) => s.url))).size,
+      629,
+    );
+  }
+});

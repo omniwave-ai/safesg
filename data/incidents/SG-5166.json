@@ -28,13 +28,13 @@
   },
   "disclosed": "2023-09-11",
   "occurred": null,
-  "discovered": null,
+  "discovered": "2023-07-13",
   "notified": null,
   "regulatory": {
     "published": "2024-08-02",
     "outcome": "Financial penalty",
     "penalty_sgd": 9000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2023-08-04",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
   },
   "sources": [
@@ -54,9 +54,22 @@
       "published": "2023-09-11",
       "role": "Original investigation",
       "scope": "The Academy confirmed the July attack to Lianhe Zaobao on 11 September. Its July circular went to members."
+    },
+    {
+      "publisher": "Ministry of Health",
+      "url": "https://www.moh.gov.sg/newsroom/impact-of-recent-leak-of-personal-data-at-academy-of-medicine-singapore-on-ministry-of-health's-operations-and-data-security/",
+      "published": "2023-11-06",
+      "role": "Authority statement",
+      "scope": "The Ministry of Health explained the impact on its own operations and data in a parliamentary reply."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2023-11-06",
+      "text": "The Ministry of Health said the incident did not affect its operations or data security. It had no system connections with the academy and shared no government data with it.",
+      "source": "https://www.moh.gov.sg/newsroom/impact-of-recent-leak-of-personal-data-at-academy-of-medicine-singapore-on-ministry-of-health's-operations-and-data-security/"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
@@ -69,7 +82,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore",
-    "disclosed": "https://www.zaobao.com.sg/news/singapore/story20230911-1432492"
+    "disclosed": "https://www.zaobao.com.sg/news/singapore/story20230911-1432492",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -132,6 +146,24 @@
       "field": "geography",
       "reason": "The early account describes members. The PDPC’s total also includes programme participants.",
       "source": "https://www.zaobao.com.sg/news/singapore/story20230911-1432492"
+    },
+    {
+      "edition": "2026-12-16.5",
+      "field": "discovered",
+      "reason": "Paragraph 3 of the decision dates discovery to the staff reports on 13 July. The exact start of the incident is uncertain.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
+    },
+    {
+      "edition": "2026-12-16.5",
+      "field": "regulatory",
+      "reason": "Paragraph 1 records when the PDPC was informed of the incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-academy-of-medicine-singapore"
+    },
+    {
+      "edition": "2026-12-16.5",
+      "field": "updates",
+      "reason": "The ministry clarified which operations and data were unaffected in its parliamentary reply.",
+      "source": "https://www.moh.gov.sg/newsroom/impact-of-recent-leak-of-personal-data-at-academy-of-medicine-singapore-on-ministry-of-health's-operations-and-data-security/"
     }
   ],
   "geography": {
