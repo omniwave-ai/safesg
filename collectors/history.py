@@ -167,29 +167,65 @@ def targets():
     for f in (ROOT / "data/incidents").glob("SG-*.json"):
         r = json.loads(f.read_text())
         pub = (r["regulatory"] or {}).get("published", "")
-        if not r["disclosed"] and "2019" <= pub[:4] <= "2025":
+        if not r["disclosed"] and pub:
             result.append(r)
     return result
+
+
+def research_size(r):
+    """Prioritise the largest reported group without adding overlapping counts."""
+    scale = (r.get("profile") or {}).get("scale") or {}
+    figures = [r.get("impact") or {}, *(r.get("figures") or [])]
+    # Document images can outnumber the people they describe.
+    numbers = [f.get("value") or 0 for f in figures if f.get("unit") != "images"]
+    return max([scale.get("people") or 0, *numbers])
+
+
+def publication(r):
+    return (r.get("regulatory") or {}).get("published", "")
+
+
+def priority(r):
+    return not ("2019" <= publication(r)[:4] <= "2025")
+
+
+def pending_dates(local):
+    pending = set()
+    for name in ("historical-triangulation.json", "disclosure-review.json"):
+        path = local / name
+        if path.exists():
+            for item in json.loads(path.read_text())["date_review"]:
+                if item["field"] == "disclosed" and item.get("review") != "Group match":
+                    pending.add(item["id"])
+    return pending
 
 
 def next_searches(db, records, now, pending=()):
     checked = dict(
         db.execute("select subject,max(checked) from searches group by subject")
     )
-    leads = {
-        v[0] for v in db.execute("select subject from searches where result='lead'")
-    }
+    # An article reporting a penalty must not retire an earlier-date search.
+    leads = dict(
+        db.execute(
+            "select subject,min(published) from searches "
+            "where result='lead' and published!='' group by subject"
+        )
+    )
     available = [
         r
         for r in records
-        if r["id"] not in leads
+        if not (
+            r["id"] in leads
+            and (not publication(r) or leads[r["id"]] < publication(r))
+        )
         and r["id"] not in pending
         and checked.get(r["id"], "") < (now - timedelta(days=30)).isoformat()
     ]
     available.sort(
         key=lambda r: (
+            priority(r),
             checked.get(r["id"], ""),
-            -((r.get("impact") or {}).get("value") or 0),
+            -research_size(r),
             r["id"],
         )
     )
@@ -276,16 +312,7 @@ def main():
     now = datetime.now(direct.SGT)
     db = open_db(local / "history.sqlite")
     records = targets()
-    review = local / "historical-triangulation.json"
-    pending = (
-        {
-            q["id"]
-            for q in json.loads(review.read_text())["date_review"]
-            if q["field"] == "disclosed"
-        }
-        if review.exists()
-        else set()
-    )
+    pending = pending_dates(local)
     target = local / "historical-discovery.json"
     if args.subject:
         record(

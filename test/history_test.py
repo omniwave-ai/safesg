@@ -1,4 +1,6 @@
 """Supplemental checks never promote a source to an approved incident."""
+import json
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -74,3 +76,44 @@ class Followups(unittest.TestCase):
         with self.assertRaises(ValueError):
             h.record(self.db, self.now, "SG-1001", "lead", self.url, "2999-01-01", ids)
         self.assertFalse(h.valid("cpib", "https://www.cpib.gov.sg/press-room/../../"))
+
+    def test_priority_and_archive(self):
+        def incident(n, year, *sizes):
+            return {
+                "id": f"SG-{n:04}",
+                "regulatory": {"published": f"{year}-06-01"},
+                "figures": [{"value": size, "unit": "users"} for size in sizes],
+            }
+
+        rows = [
+            incident(1, 2018, 2000),
+            incident(2, 2019, 100, 40),
+            incident(3, 2025, 120),
+            incident(4, 2026, 4000),
+        ]
+        self.assertEqual(h.research_size(rows[1]), 100)
+        self.assertEqual(
+            h.next_searches(self.db, rows, self.now), ["SG-0003", "SG-0002", "SG-0004"]
+        )
+        ids = {r["id"] for r in rows}
+        for num, day in [(1, "2018-05-31"), (2, "2019-06-01"), (3, "2025-06-02")]:
+            h.record(self.db, self.now, f"SG-{num:04}", "lead", self.url, day, ids)
+        self.assertEqual(h.next_searches(self.db, rows, self.now), ["SG-0004"])
+        self.assertEqual(
+            h.next_searches(self.db, rows, self.now + timedelta(days=31)),
+            ["SG-0003", "SG-0002", "SG-0004"],
+        )
+
+    def test_review_files_do_not_hide_group_leads(self):
+        with tempfile.TemporaryDirectory() as root:
+            local = Path(root)
+            for filename, number in [
+                ("historical-triangulation.json", 1), ("disclosure-review.json", 2)
+            ]:
+                rows = [
+                    {"id": f"SG-{number:04}", "field": "disclosed", "review": "Proposed"},
+                    {"id": "SG-0003", "field": "disclosed", "review": "Group match"},
+                    {"id": "SG-0004", "field": "notified"},
+                ]
+                (local / filename).write_text(json.dumps({"date_review": rows}))
+            self.assertEqual(h.pending_dates(local), {"SG-0001", "SG-0002"})
