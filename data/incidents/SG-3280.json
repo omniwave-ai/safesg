@@ -5,13 +5,20 @@
   "related": [],
   "sector": "Community",
   "title": "Customer relationship database accessed without authorisation",
-  "summary": "The PDPC described about 12,000 individuals and 8,000 companies in the system. Records also contained details of company representatives. There is no verified distinct total for all people involved.",
+  "summary": "The system held information on about 12,000 individuals and 8,000 companies, including company representatives. The fields varied and could include identification numbers, contact details, age, race, marital status, salary and compensation. The decision does not establish how many distinct people were affected.",
   "status": "Confirmed",
   "category": "Unauthorised access",
-  "information": [],
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Email addresses",
+    "Employment",
+    "Financial data"
+  ],
   "impact": null,
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2020-02-14",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -26,6 +33,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance",
       "published": "2021-04-15"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/tech-news/organisation-that-oversees-tafep-fined-29000-after-data-of-20000-people-hacked",
+      "published": "2021-04-28",
+      "role": "Original investigation",
+      "scope": "Tripartite Alliance dated the infection of TAFEP’s system to 14 February. It found no evidence of data theft."
     }
   ],
   "updates": [],
@@ -38,11 +52,15 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
   },
-  "citations": {},
+  "citations": {
+    "occurred": "https://www.straitstimes.com/tech/tech-news/organisation-that-oversees-tafep-fined-29000-after-data-of-20000-people-hacked"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "uncertain": true
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Separate groups only",
@@ -50,13 +68,18 @@
       "qualifier": null,
       "source": null
     },
-    "groups": [],
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance",
     "severity": "Unassessed",
-    "reason": "The data types are missing or too broad to assess.",
+    "reason": "The particular fields accessed remain uncertain.",
     "possible": null
   },
   "revisions": [
@@ -94,6 +117,30 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 dates Tripartite Alliance’s report to the PDPC. The infection date is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "summary",
+      "reason": "Separate company and individual counts, and describe the fields in paragraph 5.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "information",
+      "reason": "Paragraph 5 lists the information held in the database. The fields varied by individual.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "occurred",
+      "reason": "Tripartite Alliance dated the infection to 14 February. The PDPC records earlier attempts and an outage on 17 February.",
+      "source": "https://www.straitstimes.com/tech/tech-news/organisation-that-oversees-tafep-fined-29000-after-data-of-20000-people-hacked"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "profile",
+      "reason": "The database contained employment and identity information. The fields varied by individual and data theft was not established.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
     }
   ],

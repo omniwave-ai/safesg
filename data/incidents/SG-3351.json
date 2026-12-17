@@ -36,9 +36,22 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-low-keng-huat-singapore-ltd",
       "published": "2024-03-22"
+    },
+    {
+      "publisher": "Low Keng Huat (Singapore)",
+      "url": "https://links.sgx.com/FileOpen/20240510_LKHS_Sustainability%20Report.ashx?App=Announcement&FileID=802999",
+      "published": "2024-05-10",
+      "role": "Issuer filing",
+      "scope": "The company’s sustainability report confirms detection in July 2023 and contact with stakeholders and business associates. It gives no exact date for individual notices."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2024-05-10",
+      "text": "The company’s sustainability report confirms detection in July 2023 and contact with stakeholders and business associates. It gives no exact date for individual notices.",
+      "source": "https://links.sgx.com/FileOpen/20240510_LKHS_Sustainability%20Report.ashx?App=Announcement&FileID=802999"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
@@ -109,6 +122,12 @@
       "field": "regulatory",
       "reason": "The undertaking records when Low Keng Huat notified the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-low-keng-huat-singapore-ltd"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "updates",
+      "reason": "The organisation described its response without dating individual notices.",
+      "source": "https://links.sgx.com/FileOpen/20240510_LKHS_Sustainability%20Report.ashx?App=Announcement&FileID=802999"
     }
   ],
   "geography": {

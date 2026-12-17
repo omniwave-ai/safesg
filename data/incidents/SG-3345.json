@@ -23,7 +23,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2022-12-19",
   "notified": null,
   "regulatory": {
     "published": "2024-07-04",
@@ -50,7 +50,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jw-premium-and-exclusive-pte-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jw-premium-and-exclusive-pte-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jw-premium-and-exclusive-pte-ltd",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jw-premium-and-exclusive-pte-ltd"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -106,6 +107,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jw-premium-and-exclusive-pte-ltd",
       "reason": "Customers who submitted warranty registrations. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "discovered",
+      "reason": "The customer first alerted the organisation on 19 December. The complaint to the PDPC followed in March.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jw-premium-and-exclusive-pte-ltd"
     }
   ],
   "geography": {

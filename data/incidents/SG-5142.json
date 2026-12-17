@@ -5,13 +5,22 @@
   "related": [],
   "sector": "Professional services",
   "title": "Property correspondence went to an incorrect address",
-  "summary": "An address error in refinancing correspondence recurred in a later email about the same matter. The PDPC also documented a separate disclosure in an attachment.",
+  "summary": "Two emails about property refinancing went to an incorrect address. They exposed details of the same two clients, including their names, identity numbers and mortgage information. A separate attachment affected two other clients.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
-    "Financial data"
+    "Financial data",
+    "Names",
+    "Identity documents",
+    "Addresses",
+    "Email addresses"
   ],
-  "impact": null,
+  "impact": {
+    "value": 2,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
   "disclosed": null,
   "occurred": "2017-08-28",
   "discovered": null,
@@ -46,28 +55,31 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
   },
   "citations": {
-    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {},
     "scale": {
-      "band": "Unknown",
-      "basis": "No total reported",
-      "people": null,
-      "qualifier": null,
-      "source": null
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 2,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
     },
     "groups": [
-      "Finance"
+      "Identity documents",
+      "Finance",
+      "Contact & identity"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
-    "severity": "Moderate",
-    "reason": "The reported fields include financial data. They may identify someone or reveal personal activity.",
+    "severity": "High",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
     "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
@@ -88,11 +100,41 @@
       "field": "geography",
       "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
       "source": "https://www.straitstimes.com/singapore/law-firm-fined-8000-for-data-protection-breaches"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "summary",
+      "reason": "Distinguish the refinancing emails from the later attachment.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "information",
+      "reason": "Paragraphs 3 and 4 identify the mortgage information and identity details disclosed in the two emails.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "impact",
+      "reason": "The first two emails affected the same two clients. The third email involved two other clients, recorded separately.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "profile",
+      "reason": "The assessment now uses the number of individuals identified in the decision.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "geography",
+      "reason": "Distinguished the affected group from any estimate of Singapore residents.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The first two emails affected the same two clients. The third email involved two other clients, recorded separately. The decision gives no breakdown by residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/law-firm-fined-8000-for-data-protection-breaches",
@@ -100,7 +142,7 @@
         "note": "The report distinguishes the emails sent to a wrong address from the separate disclosure in an attachment."
       }
     ],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "scope": "Unknown",
+    "population_scope": "Unknown"
   }
 }

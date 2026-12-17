@@ -42,9 +42,22 @@
       "url": "https://www.channelnewsasia.com/singapore/farrer-park-hospital-data-breach-pdpc-medical-information-3089466",
       "published": "2022-11-21",
       "publisher": "CNA"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/farrer-park-hospital-fined-58k-for-leaking-patient-data-medical-records",
+      "published": "2022-11-21",
+      "role": "Original investigation",
+      "scope": "The hospital said it informed affected patients. No exact notification date was given."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2022-11-21",
+      "text": "The hospital said it informed affected patients. No exact notification date was given.",
+      "source": "https://www.straitstimes.com/tech/farrer-park-hospital-fined-58k-for-leaking-patient-data-medical-records"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -113,6 +126,12 @@
       "field": "figures",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
       "reason": "Kept affected groups, different measures and earlier estimates separate. 1,923 people."
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "updates",
+      "reason": "The organisation described its response without dating individual notices.",
+      "source": "https://www.straitstimes.com/tech/farrer-park-hospital-fined-58k-for-leaking-patient-data-medical-records"
     }
   ],
   "geography": {

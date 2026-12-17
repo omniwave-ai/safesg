@@ -15,7 +15,12 @@
     "Contact details",
     "Location data"
   ],
-  "impact": null,
+  "impact": {
+    "value": 2,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
   "disclosed": null,
   "occurred": null,
   "discovered": null,
@@ -49,7 +54,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
   },
-  "citations": {},
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -57,11 +64,11 @@
       "distribution": "Publicly disclosed"
     },
     "scale": {
-      "band": "Unknown",
-      "basis": "No total reported",
-      "people": null,
-      "qualifier": null,
-      "source": null
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 2,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
     },
     "groups": [
       "Contact & identity",
@@ -105,11 +112,29 @@
       "field": "geography",
       "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
       "source": "https://www.straitstimes.com/singapore/personal-data-breach-grab-beefs-up-data-protection"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "impact",
+      "reason": "Paragraph 36 identifies two people directly affected by the GrabHitch disclosures. The marketing email case is separate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "profile",
+      "reason": "The assessment now uses the number of individuals identified in the decision.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "geography",
+      "reason": "Distinguished the affected group from any estimate of Singapore residents.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "Paragraph 36 identifies two people directly affected by the GrabHitch disclosures. The marketing email case is separate. The decision gives no breakdown by residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/personal-data-breach-grab-beefs-up-data-protection",
@@ -117,7 +142,7 @@
         "note": "The GrabHitch section covers driver conduct. The article also describes a separate disclosure by GrabCar."
       }
     ],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "scope": "Unknown",
+    "population_scope": "Unknown"
   }
 }

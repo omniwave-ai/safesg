@@ -25,7 +25,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2022-09-05",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -40,9 +40,22 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd",
       "published": "2024-08-02"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation",
+      "published": "2024-08-02",
+      "role": "Official finding",
+      "scope": "The companion decision dates unauthorised access to a server owned by Geodis. The regulator separately describes the two organisations’ affected records."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2024-08-02",
+      "text": "The PDPC’s Keppel decision dates unauthorised access to one Geodis server to 5 September 2022. Investigators found access to files on 1 and 2 October. The decision gives no exact date for the theft of delivery images.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
@@ -53,7 +66,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -117,6 +131,18 @@
       "field": "regulatory",
       "reason": "The undertaking distinguishes Geodis’s 21 October notification from Keppel’s separate notification a week later.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "occurred",
+      "reason": "Paragraph 14 of the Keppel decision dates the intrusion on a Geodis server. It does not identify when each person’s data was taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "updates",
+      "reason": "The companion decision identifies the shared server and distinguishes access to the server from access to individual files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
     }
   ],
   "geography": {

@@ -37,6 +37,13 @@
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566",
       "published": "2026-12-16"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261216-10162625",
+      "published": "2026-12-16",
+      "role": "Original investigation",
+      "scope": "Chan Brothers confirmed the two affected travel brands and the provider’s role to Lianhe Zaobao. The PDPC separately confirmed its investigation."
     }
   ],
   "assessment": {
@@ -98,6 +105,11 @@
         "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566",
         "note": "CNA reports the same estimate across both brands. Passport nationality does not establish residence.",
         "relation": "Same figure"
+      },
+      {
+        "source": "https://www.zaobao.com.sg/news/singapore/story20261216-10162625",
+        "relation": "Context",
+        "note": "Chan Brothers confirmed the two affected travel brands and the provider’s role to Lianhe Zaobao. The PDPC separately confirmed its investigation."
       }
     ],
     "scope": "Unknown",
@@ -139,6 +151,12 @@
       "field": "geography",
       "reason": "The passport breakdown does not identify the number of residents in Singapore.",
       "source": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "geography",
+      "reason": "Added the organisation’s own account of the affected service or response.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261216-10162625"
     }
   ]
 }

@@ -42,6 +42,13 @@
       "publisher": "The Business Times",
       "url": "https://www.businesstimes.com.sg/companies-markets/singtel-ninja-van-fined-privacy-watchdog-over-separate-data-breaches",
       "published": "2019-11-05"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/singtel-fined-25k-for-data-breach-involving-app",
+      "published": "2019-11-06",
+      "role": "Original investigation",
+      "scope": "Singtel described changes to its app after the incident. The figure refers to subscribers at risk."
     }
   ],
   "updates": [],
@@ -104,6 +111,12 @@
       "field": "geography",
       "reason": "Added reporting that explains the scope of the published finding. This is a later account of the same incident.",
       "source": "https://www.businesstimes.com.sg/companies-markets/singtel-ninja-van-fined-privacy-watchdog-over-separate-data-breaches"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "geography",
+      "reason": "Added the organisation’s own account of the affected service or response.",
+      "source": "https://www.straitstimes.com/singapore/singtel-fined-25k-for-data-breach-involving-app"
     }
   ],
   "geography": {
@@ -114,6 +127,11 @@
         "source": "https://www.businesstimes.com.sg/companies-markets/singtel-ninja-van-fined-privacy-watchdog-over-separate-data-breaches",
         "relation": "Context",
         "note": "The Business Times describes up to 330,000 subscribers at risk in the same My Singtel case. The count remains an estimate."
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/singtel-fined-25k-for-data-breach-involving-app",
+        "relation": "Context",
+        "note": "Singtel described changes to its app after the incident. The figure refers to subscribers at risk."
       }
     ],
     "scope": "Singapore service",

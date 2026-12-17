@@ -21,7 +21,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2020-07-16",
   "notified": null,
   "regulatory": {
     "published": "2021-01-14",
@@ -48,7 +48,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -90,6 +91,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers the High Commission of India’s Singapore appointment service. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "discovered",
+      "reason": "Paragraph 5 dates the regulator’s alert to BLS.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
     }
   ],

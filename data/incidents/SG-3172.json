@@ -12,9 +12,14 @@
     "Contact details",
     "Account information"
   ],
-  "impact": null,
+  "impact": {
+    "value": 9,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2017-11-09",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -41,17 +46,20 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
   },
-  "citations": {},
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {},
     "scale": {
-      "band": "Unknown",
-      "basis": "No total reported",
-      "people": null,
-      "qualifier": null,
-      "source": null
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 9,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
     },
     "groups": [
       "Account access",
@@ -89,13 +97,37 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "impact",
+      "reason": "The PDPC identified nine people by their mobile numbers. The two delivery lists cannot be added together.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "occurred",
+      "reason": "Paragraphs 4 to 6 date the collection and subsequent disclosure to that evening.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "profile",
+      "reason": "The assessment now uses the number of individuals identified in the decision.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "geography",
+      "reason": "Distinguished the affected group from any estimate of Singapore residents.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The PDPC identified nine people by their mobile numbers. The two delivery lists cannot be added together. The decision gives no breakdown by residence.",
     "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "scope": "Unknown",
+    "population_scope": "Unknown"
   }
 }

@@ -20,7 +20,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2019-06-28",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -53,7 +53,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -115,6 +116,12 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
       "reason": "The report identifies 87 other policyholders in a scanned attachment sent to one recipient. The recipient is outside that count."
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "occurred",
+      "reason": "Paragraph 1 dates the email with the unintended attachment.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
     }
   ],
   "geography": {

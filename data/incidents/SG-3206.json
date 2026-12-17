@@ -20,7 +20,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2019-06-20",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -53,7 +53,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -126,6 +127,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 dates FWD Singapore’s report about misdirected payment advice letters.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "occurred",
+      "reason": "Paragraph 1 dates the misdirected letters from 20 June to 17 July 2019.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
     }
   ],

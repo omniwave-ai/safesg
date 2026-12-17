@@ -19,14 +19,14 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
-  "discovered": null,
+  "occurred": "2020-07-14",
+  "discovered": "2020-07-14",
   "notified": null,
   "regulatory": {
     "published": "2022-07-14",
     "outcome": "Financial penalty",
     "penalty_sgd": 12000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2020-07-27",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
   },
   "sources": [
@@ -48,7 +48,9 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -126,6 +128,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
       "reason": "The confirmed group covers four altered records in Singapore’s Stay-Home Notice programme. A larger group of 125 people was potentially at risk."
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "occurred",
+      "reason": "The first portal changes occurred on 14 July. Another change followed on 21 July.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "discovered",
+      "reason": "Paragraph 8 records the first unauthorised remarks and the organisation’s immediate response.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "regulatory",
+      "reason": "Paragraph 2 records when the Singapore Police Force notified the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
     }
   ],
   "geography": {

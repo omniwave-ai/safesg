@@ -24,7 +24,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2019-03-20",
   "notified": null,
   "regulatory": {
     "published": "2020-08-03",
@@ -56,7 +56,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -141,6 +142,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The PDPC dates the Central Depository’s report about dividend cheques to 3 May. The earlier mailing incident is separate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "discovered",
+      "reason": "Paragraph 6 records the complaint that triggered the investigation. The full scope emerged later.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
     }
   ],

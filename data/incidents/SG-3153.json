@@ -17,7 +17,7 @@
   "impact": null,
   "disclosed": null,
   "occurred": "2019-02-01",
-  "discovered": null,
+  "discovered": "2019-02-13",
   "notified": null,
   "regulatory": {
     "published": "2020-03-19",
@@ -44,7 +44,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
   },
   "citations": {
-    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -91,6 +92,12 @@
       "edition": "2026-12-16.8",
       "field": "occurred",
       "reason": "Paragraphs 3 to 5 describe the sharing of the recording on the day it was requested, after the January recording.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "discovered",
+      "reason": "Paragraph 5 dates the alert to the management corporation. The residence manager and vendor knew earlier.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
     }
   ],

@@ -194,3 +194,51 @@ test("The Widex and CH Offshore notices establish public dates without moving re
   assert.equal(club.impact.value, 155 + 284 + 28);
   assert.doesNotMatch(after.get("SG-5271").summary, /467 people/);
 });
+
+test("Supporting dates and newly documented populations leave every public listing unchanged", () => {
+  const before = edition(10),
+    after = edition(11);
+  const dates = { occurred: 0, discovered: 0, notified_pdpc: 0 };
+  let changed = 0;
+  const populations = {};
+  assert.equal(after.size, before.size);
+  for (const [id, r] of after) {
+    const prev = before.get(id);
+    assert.equal(r.uuid, prev.uuid);
+    assert.equal(r.disclosed, prev.disclosed);
+    assert.equal(r.regulatory?.published, prev.regulatory?.published);
+    assert.equal(r.notified, prev.notified);
+    if (JSON.stringify(prev) !== JSON.stringify(r)) changed++;
+    for (const field of Object.keys(dates)) {
+      const value = (row) =>
+        field === "notified_pdpc" ? row.regulatory?.notified_pdpc : row[field];
+      if (value(prev) === value(r)) continue;
+      assert.equal(value(prev), null);
+      dates[field]++;
+    }
+    if (JSON.stringify(prev.impact) !== JSON.stringify(r.impact)) {
+      assert.equal(prev.impact, null);
+      assert.equal(r.impact.scope, "Unknown");
+      assert.equal(r.impact.unit, "people");
+      populations[id] = r.impact.value;
+    }
+  }
+  assert.equal(changed, 23);
+  assert.deepEqual(dates, { occurred: 9, discovered: 7, notified_pdpc: 1 });
+  assert.deepEqual(populations, {
+    "SG-3100": 2,
+    "SG-3172": 9,
+    "SG-3253": 8,
+    "SG-5142": 2,
+  });
+  assert.equal(after.get("SG-5142").profile.severity, "High");
+  assert.equal(after.get("SG-3280").occurred, "2020-02-14");
+  assert.equal(after.get("SG-3332").occurred, "2022-09-05");
+  assert.equal(
+    after.get("SG-3332").citations.occurred,
+    after.get("SG-5221").regulatory.publication_url,
+  );
+  assert.equal(after.get("SG-5272").regulatory.notified_pdpc, "2020-07-27");
+  assert.equal(after.get("SG-5201").notified, null);
+  assert.equal(after.get("SG-3351").notified, null);
+});

@@ -21,7 +21,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2019-02-26",
   "notified": null,
   "regulatory": {
     "published": "2019-07-04",
@@ -48,7 +48,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -116,6 +117,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor",
       "reason": "Customers named on the back of another invoice. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "discovered",
+      "reason": "Paragraph 12 dates the organisation’s receipt of the complaint.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sme-motor"
     }
   ],
   "geography": {

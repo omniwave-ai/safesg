@@ -25,7 +25,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2018-02-07",
   "notified": "2018-02-19",
   "regulatory": {
     "published": "2020-01-09",
@@ -58,7 +58,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group",
-    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -166,6 +167,12 @@
       "edition": "2026-12-16.8",
       "field": "figures",
       "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "discovered",
+      "reason": "Paragraphs 4 and 6 date the discovery and alert to National Healthcare Group.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
     }
   ],

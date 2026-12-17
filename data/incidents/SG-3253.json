@@ -11,7 +11,12 @@
   "information": [
     "Contact details"
   ],
-  "impact": null,
+  "impact": {
+    "value": 8,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
   "disclosed": null,
   "occurred": null,
   "discovered": null,
@@ -40,17 +45,19 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
   },
-  "citations": {},
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {},
     "scale": {
-      "band": "Unknown",
-      "basis": "No total reported",
-      "people": null,
-      "qualifier": null,
-      "source": null
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 8,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
     },
     "groups": [
       "Contact & identity"
@@ -81,13 +88,31 @@
       "field": "regulatory",
       "reason": "Paragraph 1 dates Security Masters’ notification about its employee’s use of personal data.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "impact",
+      "reason": "The employee used the phone numbers of eight building visitors.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "profile",
+      "reason": "The assessment now uses the number of individuals identified in the decision.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
+    },
+    {
+      "edition": "2026-12-16.11",
+      "field": "geography",
+      "reason": "Distinguished the affected group from any estimate of Singapore residents.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The employee used the phone numbers of eight building visitors. The decision gives no breakdown by residence.",
     "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "scope": "Unknown",
+    "population_scope": "Unknown"
   }
 }
