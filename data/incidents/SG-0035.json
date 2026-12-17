@@ -4,8 +4,8 @@
   "organisation": "Olam Group",
   "related": [],
   "sector": "Food services",
-  "title": "Incident involved records relating to past, current and prospective employees",
-  "summary": "The group reported the incident in December 2024. The files included identity and financial information. The publication does not establish that all of those affected were in Singapore.",
+  "title": "Ransomware attack exposed employee and applicant data at Olam",
+  "summary": "An intruder copied files from Olam’s servers containing data on 42,351 people, mainly current, former and prospective employees. The information varied by person and included identity, health, insurance, financial and education records.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -18,7 +18,8 @@
     "Email addresses",
     "Contact details",
     "Dates of birth",
-    "Images and video"
+    "Images and video",
+    "Education"
   ],
   "impact": {
     "value": 42351,
@@ -41,14 +42,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-olam-group-limited",
-      "published": "2026-06-05"
+      "published": "2026-06-05",
+      "role": "Official finding",
+      "scope": "The background to the undertaking identifies the servers, the employee and applicant records involved and the difference between notification to the PDPC and contact with individuals."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -63,7 +66,7 @@
     "facts": {
       "distribution": "Copied or taken",
       "scope_note": {
-        "label": "The PDPC identifies 42,351 individuals affected by the extraction of files from the group’s servers. The information varied by individual.",
+        "label": "Olam notified the PDPC on 4 December 2024. It also contacted affected individuals, but the undertaking gives no date for those notices or country breakdown for the 42,351 people.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-olam-group-limited"
       }
     },
@@ -126,6 +129,36 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-olam-group-limited",
       "reason": "Mainly current, former and prospective Olam employees. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "title",
+      "reason": "The undertaking confirms extraction from servers and includes education and insurance information. The December date refers to notification to the PDPC. No date for individual notices was given.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-olam-group-limited"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "summary",
+      "reason": "The undertaking confirms extraction from servers and includes education and insurance information. The December date refers to notification to the PDPC. No date for individual notices was given.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-olam-group-limited"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "information",
+      "reason": "The undertaking confirms extraction from servers and includes education and insurance information. The December date refers to notification to the PDPC. No date for individual notices was given.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-olam-group-limited"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "assessment",
+      "reason": "The undertaking confirms extraction from servers and includes education and insurance information. The December date refers to notification to the PDPC. No date for individual notices was given.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-olam-group-limited"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "profile",
+      "reason": "The undertaking confirms extraction from servers and includes education and insurance information. The December date refers to notification to the PDPC. No date for individual notices was given.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-olam-group-limited"
     }
   ],
   "geography": {

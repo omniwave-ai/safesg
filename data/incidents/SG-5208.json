@@ -4,15 +4,19 @@
   "organisation": "Genki Sushi",
   "related": [],
   "sector": "Food services",
-  "title": "Ransomware affected a restaurant operator’s personnel records",
-  "summary": "The affected server held data on current and former employees. The estimate describes the staff database.",
+  "title": "Ransomware encrypted employee records at Genki Sushi",
+  "summary": "Ransomware encrypted records of about 360 current and former employees, including salaries, identity numbers and bank and branch information. The PDPC found no evidence that the data was copied or disclosed.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Employment",
     "Names",
     "Identity documents",
-    "Bank details"
+    "Bank details",
+    "Dates of birth",
+    "Financial data",
+    "Addresses",
+    "Contact details"
   ],
   "impact": {
     "value": 360,
@@ -35,7 +39,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
-      "published": "2019-08-02"
+      "published": "2019-08-02",
+      "role": "Official finding",
+      "scope": "Paragraphs 4–6 list the payroll information. Paragraph 7(d) explains which staff received notice. Paragraph 25(a) confirms unauthorised modification and the absence of evidence of theft."
     },
     {
       "url": "https://www.straitstimes.com/tech/five-companies-fined-a-total-of-117000-for-failing-to-secure-personal-data",
@@ -49,7 +55,8 @@
     "action": "Malware",
     "asset": "Server",
     "attributes": [
-      "Availability"
+      "Availability",
+      "Integrity"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
   },
@@ -60,7 +67,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "By 7 September 2018, Genki Sushi had notified all full-time and most part-time employees. It could not reach former employees because their contact details were encrypted. Some fields, including addresses and phone numbers, appeared only in certain files.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+      }
+    },
     "scale": {
       "band": "Moderate",
       "basis": "Reported population",
@@ -123,6 +135,36 @@
       "edition": "2026-12-16.7",
       "field": "discovered",
       "reason": "Paragraph 3 dates the first sign of the incident, when IT staff found the server unresponsive.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "title",
+      "reason": "The decision confirms that encryption altered the files and prevented access. It specifies additional payroll fields and describes which staff were reached by 7 September, without dating the first notice.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "summary",
+      "reason": "The decision confirms that encryption altered the files and prevented access. It specifies additional payroll fields and describes which staff were reached by 7 September, without dating the first notice.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "information",
+      "reason": "The decision confirms that encryption altered the files and prevented access. It specifies additional payroll fields and describes which staff were reached by 7 September, without dating the first notice.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "assessment",
+      "reason": "The decision confirms that encryption altered the files and prevented access. It specifies additional payroll fields and describes which staff were reached by 7 September, without dating the first notice.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "profile",
+      "reason": "The decision confirms that encryption altered the files and prevented access. It specifies additional payroll fields and describes which staff were reached by 7 September, without dating the first notice.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi"
     }
   ],

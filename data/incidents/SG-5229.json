@@ -4,8 +4,8 @@
   "organisation": "MDIS Corporation",
   "related": [],
   "sector": "Education",
-  "title": "Course registration spreadsheet accessible through a link",
-  "summary": "The spreadsheet contained personal information about people who had registered for courses.",
+  "title": "Search results exposed a course registration spreadsheet twice",
+  "summary": "A course applicant found the same spreadsheet through a search on 2 May and again on 17 June 2019. The file contained details of 304 people, including identity numbers, contact numbers, billing addresses and course information.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -13,7 +13,9 @@
     "Names",
     "Employment",
     "Identity documents",
-    "Email addresses"
+    "Email addresses",
+    "Contact details",
+    "Addresses"
   ],
   "impact": {
     "value": 304,
@@ -36,7 +38,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
-      "published": "2020-08-03"
+      "published": "2020-08-03",
+      "role": "Official finding",
+      "scope": "Paragraphs 5–9 list the fields in the spreadsheet, describe both occasions when it was accessible and date the fix."
     },
     {
       "url": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
@@ -61,7 +65,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The two searches led to the same file. MDIS said it had temporarily lifted the block during testing when the second search took place. The vendor had fixed the issue by 19 June 2019.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+      }
+    },
     "scale": {
       "band": "Moderate",
       "basis": "Reported population",
@@ -117,6 +126,30 @@
       "edition": "2026-12-16.10",
       "field": "discovered",
       "reason": "Paragraphs 5 and 6 date the first complaint to the organisation. A later report concerned repeat access.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "title",
+      "reason": "The decision identifies two occasions when the same 304-person file was accessible. It also lists phone numbers and billing addresses. The first search does not establish when the exposure began.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "summary",
+      "reason": "The decision identifies two occasions when the same 304-person file was accessible. It also lists phone numbers and billing addresses. The first search does not establish when the exposure began.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "information",
+      "reason": "The decision identifies two occasions when the same 304-person file was accessible. It also lists phone numbers and billing addresses. The first search does not establish when the exposure began.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "profile",
+      "reason": "The decision identifies two occasions when the same 304-person file was accessible. It also lists phone numbers and billing addresses. The first search does not establish when the exposure began.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
     }
   ],

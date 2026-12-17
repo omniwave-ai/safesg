@@ -604,3 +604,70 @@ test("Edition 17 dates the alumni notice and separates confirmed access from ris
   assert.equal(campaign.figures[0].unit, "people at risk");
   assert.match(campaign.geography.basis, /overlapped/);
 });
+
+test("Edition 18 separates messages, people and repeated access to the same records", () => {
+  const before = edition(17),
+    after = edition(18);
+  assert.equal(after.size, before.size);
+  const changed = [];
+  for (const [id, row] of after) {
+    const prior = before.get(id);
+    if (JSON.stringify(row) === JSON.stringify(prior)) continue;
+    changed.push(id);
+    for (const key of [
+      "uuid",
+      "disclosed",
+      "occurred",
+      "discovered",
+      "notified",
+      "regulatory",
+      "impact",
+    ])
+      assert.deepEqual(row[key], prior[key], id + " changed " + key);
+    assert.deepEqual(row.profile.scale, prior.profile.scale);
+    assert.equal(row.profile.severity, prior.profile.severity);
+    assert.deepEqual(row.profile, derive(row, row.profile.facts));
+    assert.deepEqual(footprint(row), footprint(prior));
+  }
+  assert.deepEqual(changed.sort(), [
+    "SG-0035",
+    "SG-3115",
+    "SG-3165",
+    "SG-5208",
+    "SG-5229",
+  ]);
+  const club = after.get("SG-3165");
+  assert.equal(club.assessment.asset, "Email");
+  assert.equal(club.profile.scale.people, 467);
+  assert.deepEqual(
+    club.figures.map((v) => [v.value, v.unit]),
+    [
+      [600, "emails"],
+      [155, "people"],
+      [284, "people"],
+      [28, "people"],
+    ],
+  );
+  assert.equal(after.get("SG-5271").impact, null);
+  const staff = after.get("SG-5208");
+  assert.deepEqual(staff.assessment.attributes, ["Availability", "Integrity"]);
+  assert.equal(staff.profile.exposure, "Loss of access");
+  assert.equal(staff.profile.scale.qualifier, "about");
+  assert.equal(staff.profile.severity, "Unassessed");
+  assert.equal(staff.notified, null);
+  assert.match(staff.profile.facts.scope_note.label, /By 7 September 2018/);
+  const courses = after.get("SG-5229");
+  assert.equal(courses.profile.scale.people, 304);
+  assert(courses.information.includes("Addresses"));
+  assert(courses.information.includes("Contact details"));
+  assert.match(courses.summary, /2 May and again on 17 June 2019/);
+  const employee = after.get("SG-0035");
+  assert.equal(employee.assessment.asset, "Server");
+  assert(employee.information.includes("Education"));
+  assert.equal(employee.geography.population_scope, "Unknown");
+  assert.equal(employee.notified, null);
+  const event = after.get("SG-3115");
+  assert.equal(event.assessment.actor, "Internal");
+  assert.equal(event.assessment.action, "Error");
+  assert.equal(event.profile.scale.people, 214);
+});

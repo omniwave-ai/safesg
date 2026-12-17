@@ -4,8 +4,8 @@
   "organisation": "Tanah Merah Country Club",
   "related": [],
   "sector": "Community",
-  "title": "Unauthorised access to personal information held by the club",
-  "summary": "An intruder accessed personal information about 467 people. The intruder sent phishing emails to 155 club members and 284 other people. The mailbox also held information about 28 others.",
+  "title": "Compromised club mailbox used to send phishing emails",
+  "summary": "An intruder used one employee’s mailbox to send 600 phishing emails to 155 club members and 284 members of the public. The mailbox also held data on 28 other people. In all, the intruder accessed information about 467 people.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -34,7 +34,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club",
-      "published": "2022-02-18"
+      "published": "2022-02-18",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 and 4 distinguish the employee’s account, the 600 messages sent and the three groups within the 467 people affected."
     },
     {
       "url": "https://www.straitstimes.com/singapore/tanah-merah-country-club-fined-4000-for-data-breach-0",
@@ -46,7 +48,7 @@
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Email",
     "attributes": [
       "Confidentiality"
     ],
@@ -144,6 +146,36 @@
       "field": "summary",
       "reason": "Paragraph 4 gives the total and three groups. The previous summary incorrectly described the count as unknown.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "title",
+      "reason": "The decision confirms access to one employee mailbox. It counts 600 phishing emails and 467 people affected, including 28 whose details were in the mailbox.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "summary",
+      "reason": "The decision confirms access to one employee mailbox. It counts 600 phishing emails and 467 people affected, including 28 whose details were in the mailbox.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "assessment",
+      "reason": "The decision confirms access to one employee mailbox. It counts 600 phishing emails and 467 people affected, including 28 whose details were in the mailbox.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "geography",
+      "reason": "The decision confirms access to one employee mailbox. It counts 600 phishing emails and 467 people affected, including 28 whose details were in the mailbox.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-16.18",
+      "field": "figures",
+      "reason": "The decision confirms access to one employee mailbox. It counts 600 phishing emails and 467 people affected, including 28 whose details were in the mailbox.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
     }
   ],
   "geography": {
@@ -153,11 +185,45 @@
       {
         "source": "https://www.straitstimes.com/singapore/tanah-merah-country-club-fined-4000-for-data-breach-0",
         "relation": "Same figure",
-        "note": "The report describes access to the accounts and personal information of 467 individuals in the club incident."
+        "note": "The report gives the same breakdown as the PDPC. The decision identifies one compromised mailbox and 467 people whose information was accessed."
       }
     ],
     "scope": "Singapore service",
     "population_scope": "Singapore service",
-    "population_group": "People whose club records were accessed"
-  }
+    "population_group": "People whose data was accessed in the club employee’s mailbox"
+  },
+  "figures": [
+    {
+      "value": 600,
+      "unit": "emails",
+      "label": "Phishing messages sent from the employee’s mailbox",
+      "scope": "Singapore service",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "value": 155,
+      "unit": "people",
+      "label": "Club members sent phishing emails, included in the 467",
+      "scope": "Singapore service",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "value": 284,
+      "unit": "people",
+      "label": "Members of the public sent phishing emails, included in the 467",
+      "scope": "Singapore service",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "value": 28,
+      "unit": "people",
+      "label": "Other people whose data was in the mailbox, included in the 467",
+      "scope": "Singapore service",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    }
+  ]
 }
