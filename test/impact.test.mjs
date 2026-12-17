@@ -45,7 +45,10 @@ test("Published subgroups, possible exposure and operational effects remain dist
   assert.equal(get("2031").profile.scale.people, null);
   assert.equal(get("2031").profile.facts.suppliers.length, 3);
   assert.equal(get("2008").profile.severity, "Very high");
-  assert.equal(get("5240").profile.severity, "High");
+  const payroll = get("5240");
+  assert(payroll.information.includes("Bank details"));
+  assert(payroll.information.includes("Identity documents"));
+  assert.equal(payroll.profile.severity, "Very high");
   assert.equal(get("1297").profile.severity, "Unassessed");
   assert.equal(get("5144").profile.severity, "Unassessed");
   for (const r of records) {

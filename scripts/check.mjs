@@ -830,15 +830,26 @@ try {
         .evaluateAll((nodes) =>
           nodes.map((n) =>
             [...n.querySelectorAll("p")].map((row) =>
-              [...row.querySelectorAll("time")].map((el) => el.dateTime),
+              [...row.querySelectorAll("a[target]")].map((link) => {
+                const date = link.querySelector("time");
+                if (date) return date.dateTime;
+                if (link.textContent.trim() !== "Supporting document ↗")
+                  throw new Error("Unlabelled source without a publication day");
+                return "";
+              }),
             ),
           ),
         );
+      assert.equal(
+        sources.flat(2).filter((day) => day === "").length,
+        records.flatMap((r) => r.sources).filter((s) => s.published === null).length,
+      );
       for (const publisher of sources) {
         const dates = publisher.map((d) => d[0]);
         assert.deepEqual(dates, [...dates].sort().reverse());
         for (const row of publisher) {
           assert(row.length);
+          assert(row.every((day) => day === "" || /^\d{4}-\d{2}-\d{2}$/.test(day)));
           assert.deepEqual(row, [...row].sort().reverse());
         }
       }
