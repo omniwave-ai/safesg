@@ -9,14 +9,17 @@
   ],
   "sector": "Professional services",
   "title": "Group ransomware attack affected Singapore personnel files",
-  "summary": "An encrypted server in Australia held records of 1,748 current and former employees. Seven employees had additional data fields on file. The companies found no evidence of theft of employee data from that server.",
+  "summary": "The encrypted server held records of 1,748 current and former employees. Seven had extra information on file, including identity, emergency contact and medical details. The companies found no evidence of theft from this server.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Names",
     "Addresses",
     "Employment",
-    "Financial data"
+    "Financial data",
+    "Identity documents",
+    "Contact details",
+    "Health context"
   ],
   "impact": null,
   "disclosed": null,
@@ -73,7 +76,9 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
     },
     "groups": [
+      "Identity documents",
       "Finance",
+      "Health",
       "Contact & identity",
       "Work & education"
     ],
@@ -138,6 +143,24 @@
       "edition": "2026-12-16.7",
       "field": "occurred",
       "reason": "Paragraph 12 dates the first documented access to Toll’s network in Australia. The later ransomware attack affected servers in Singapore too.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 10–11 distinguish seven employees with extra information, including identity documents, emergency contacts and medical details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraphs 10–11 distinguish seven employees with extra information, including identity documents, emergency contacts and medical details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraphs 10–11 distinguish seven employees with extra information, including identity documents, emergency contacts and medical details.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
     }
   ],

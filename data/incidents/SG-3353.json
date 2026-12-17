@@ -5,12 +5,13 @@
   "related": [],
   "sector": "Finance",
   "title": "Financial adviser misplaced a portable drive",
-  "summary": "The unencrypted drive held copies of identity documents and forms used for financial assessments.",
+  "summary": "A Manulife representative lost an unencrypted drive with files relating to 104 people. They included medical reports, identity documents, insurance claims and financial assessments.",
   "status": "Confirmed",
   "category": "Data loss",
   "information": [
     "Identity documents",
-    "Financial data"
+    "Financial data",
+    "Health context"
   ],
   "impact": {
     "value": 104,
@@ -63,7 +64,8 @@
     },
     "groups": [
       "Identity documents",
-      "Finance"
+      "Finance",
+      "Health"
     ],
     "exposure": "Possible exposure",
     "confidence": "Possible",
@@ -84,6 +86,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-manulife-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists medical reports among the documents on the missing drive.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-manulife-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists medical reports among the documents on the missing drive.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-manulife-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists medical reports among the documents on the missing drive.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-manulife-singapore-pte-ltd"
     }
   ],

@@ -5,11 +5,18 @@
   "related": [],
   "sector": "Engineering",
   "title": "Ransomware affected payroll records",
-  "summary": "The encrypted files held information about current and former staff and contractors. Much of that data was held in the company’s payroll system.",
+  "summary": "Ransomware encrypted records for 10,000 current and former employees and contractors. The data varied by person and included contact details, dates of birth, photos, identity numbers and bank information.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
-    "Employment"
+    "Employment",
+    "Names",
+    "Addresses",
+    "Identity documents",
+    "Dates of birth",
+    "Images and video",
+    "Bank details",
+    "Contact details"
   ],
   "impact": {
     "value": 10000,
@@ -61,7 +68,11 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
     },
     "groups": [
-      "Work & education"
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education",
+      "Personal activity"
     ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
@@ -100,6 +111,24 @@
       "edition": "2026-12-16.4",
       "field": "regulatory",
       "reason": "The undertaking records when Hiap Seng Engineering notified the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists names, addresses, identification and work permit numbers, birth dates, photographs, bank details, phone numbers and passport numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists names, addresses, identification and work permit numbers, birth dates, photographs, bank details, phone numbers and passport numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists names, addresses, identification and work permit numbers, birth dates, photographs, bank details, phone numbers and passport numbers.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
     }
   ],

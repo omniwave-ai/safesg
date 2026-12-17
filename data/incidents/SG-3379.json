@@ -5,13 +5,16 @@
   "related": [],
   "sector": "Technology",
   "title": "Ransomware encrypted and deleted employee records",
-  "summary": "The incident affected current and former staff. The records included identity numbers, birth dates and salaries.",
+  "summary": "Ransomware encrypted and deleted records for about 75 current and former employees. They included names, home addresses, phone numbers, identity numbers, birth dates and salaries.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Identity documents",
     "Dates of birth",
-    "Financial data"
+    "Financial data",
+    "Names",
+    "Addresses",
+    "Contact details"
   ],
   "impact": {
     "value": 75,
@@ -93,6 +96,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quest-technology-pte-ltd",
       "reason": "Employees in encrypted and deleted files. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC identifies names, home addresses and phone numbers in the affected employee records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quest-technology-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC identifies names, home addresses and phone numbers in the affected employee records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quest-technology-pte-ltd"
     }
   ],
   "geography": {

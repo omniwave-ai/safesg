@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Finance",
   "title": "Customer database advertised for sale",
-  "summary": "The regulator described a customer database offered for sale and directed the lender to review its cloud storage safeguards. The listing does not establish that a sale occurred.",
+  "summary": "A database containing loan contracts, income documents and identity card images for 5,421 customers was offered for sale. Crawfort informed those affected. The listing does not establish that a sale occurred.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -107,6 +107,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-crawfort",
       "reason": "The loan records include Singapore income documents such as CPF statements and IRAS assessments. The PDPC describes the Singapore lending operation during the circuit breaker. No breakdown by residence was published."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 2 and 6 identify the documents and confirm the company notified those affected. The date of individual notices remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-crawfort"
     }
   ],
   "geography": {

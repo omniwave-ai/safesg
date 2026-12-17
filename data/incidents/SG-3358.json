@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Residents’ vaccination records made inaccessible",
-  "summary": "Ransomware encrypted personal details and vaccination information held for residents. The figure describes affected records regardless of whether they were copied.",
+  "summary": "Ransomware encrypted contact details and vaccination records for about 500 residents of Bethany Nursing Home in Choa Chu Kang. Invoices also contained names and addresses of family members.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -14,7 +14,8 @@
     "Identity documents",
     "Dates of birth",
     "Contact details",
-    "Health context"
+    "Health context",
+    "Email addresses"
   ],
   "impact": {
     "value": 500,
@@ -100,6 +101,18 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The undertaking dates Methodist Welfare Services’ notification about Bethany Nursing Home to 23 June.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC specifically lists resident email addresses among the records encrypted at Bethany Nursing Home in Choa Chu Kang.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC specifically lists resident email addresses among the records encrypted at Bethany Nursing Home in Choa Chu Kang.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services"
     }
   ],

@@ -5,10 +5,12 @@
   "related": [],
   "sector": "Technology",
   "title": "School records accessed and changed without permission",
-  "summary": "An education system supplied by the company allowed unauthorised changes to student records. The system was used for examination results and teacher comments.",
+  "summary": "The school system held 2,792 student records. Victoria School corrected 11 unauthorised changes to 10 students’ examination results. Their grades were unaffected.",
   "status": "Confirmed",
   "category": "Unauthorised access",
-  "information": [],
+  "information": [
+    "Education"
+  ],
   "impact": null,
   "disclosed": null,
   "occurred": null,
@@ -53,13 +55,15 @@
       "qualifier": null,
       "source": null
     },
-    "groups": [],
+    "groups": [
+      "Work & education"
+    ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant",
     "severity": "Unassessed",
-    "reason": "The data types are missing or too broad to assess.",
+    "reason": "The evidence does not establish how easily the information identifies someone.",
     "possible": null
   },
   "revisions": [
@@ -97,6 +101,24 @@
       "edition": "2026-12-16.8",
       "field": "discovered",
       "reason": "Paragraph 7 expressly dates the discovery of unauthorised access.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 6 confirms that 10 students’ examination results were changed. The other fields listed in paragraph 5 varied by record.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 6 confirms that 10 students’ examination results were changed. The other fields listed in paragraph 5 varied by record.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 6 confirms that 10 students’ examination results were changed. The other fields listed in paragraph 5 varied by record.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
     }
   ],

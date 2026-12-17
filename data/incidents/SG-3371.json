@@ -5,12 +5,13 @@
   "related": [],
   "sector": "Retail",
   "title": "Encryption incident affected customers and business contacts",
-  "summary": "Most affected individuals were customers. The records also included information about employees, landlords and business partners.",
+  "summary": "Ransomware encrypted information on about 11,461 people. The group included 11,229 customers whose names, email addresses and mobile numbers were affected, as well as employees, landlords and business partners.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Names",
-    "Email addresses"
+    "Email addresses",
+    "Contact details"
   ],
   "impact": {
     "value": 11461,
@@ -100,6 +101,18 @@
       "edition": "2026-12-16.4",
       "field": "regulatory",
       "reason": "The undertaking dates Pioneer’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pioneer-electronics-asiacentre-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC identifies names, email addresses and mobile numbers for 11,229 customers within the larger affected group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pioneer-electronics-asiacentre-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC identifies names, email addresses and mobile numbers for 11,229 customers within the larger affected group.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pioneer-electronics-asiacentre-pte-ltd"
     }
   ],

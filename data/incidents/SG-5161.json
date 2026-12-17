@@ -8,7 +8,7 @@
   ],
   "sector": "Technology",
   "title": "Employee records appeared online and in search results",
-  "summary": "The incident affected staff at several employers from December 2017 to February 2018. The penalty applied to Times Software. Dentons and TMF received warnings.",
+  "summary": "Employee records appeared online from December 2017 to February 2018. The files for Red Hat and Liberty Specialty Markets included birth dates and bank account details. Times Software was fined. Dentons and TMF received warnings.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -17,7 +17,9 @@
     "Identity documents",
     "Addresses",
     "Contact details",
-    "Financial data"
+    "Financial data",
+    "Dates of birth",
+    "Bank details"
   ],
   "impact": {
     "value": 616,
@@ -81,7 +83,7 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf",
     "severity": "Very high",
-    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "reason": "The reported fields include identity documents, bank details and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
     "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
@@ -119,6 +121,24 @@
       "edition": "2026-12-16.11",
       "field": "occurred",
       "reason": "Paragraph 7 gives the start of the exposure period for data held on the file server.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 7(b) specifically lists birth dates and bank account information for Red Hat and Liberty Specialty Markets employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 7(b) specifically lists birth dates and bank account information for Red Hat and Liberty Specialty Markets employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 7(b) specifically lists birth dates and bank account information for Red Hat and Liberty Specialty Markets employees.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
     }
   ],

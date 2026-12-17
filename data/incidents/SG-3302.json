@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "Ransomware disrupted access to customer systems",
-  "summary": "The provider and its clients lost access to personal data for at least 931,727 people. Investigators found no evidence the data was copied out.",
+  "summary": "Ransomware locked the virtual disks Ardent IT hosted for its clients. Access to records for at least 931,727 people was disrupted. Investigators found no evidence that the attacker took personal data.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [],
@@ -97,6 +97,12 @@
       "edition": "2026-12-16.6",
       "field": "regulatory",
       "reason": "The undertaking dates Ardent IT’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ardent-it-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The undertaking describes an interruption at the hosting provider and gives a lower bound for the number affected.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ardent-it-pte-ltd"
     }
   ],

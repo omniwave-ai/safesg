@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Engineering",
   "title": "Ransomware encrypted equipment company systems",
-  "summary": "Current and former employees and family contacts had information in the affected systems. The investigation found no evidence of data theft.",
+  "summary": "Records for current and former employees and their family contacts were at risk. The files included bank account numbers and fingerprints used for door access. Investigators found no evidence of theft, and the company recovered the data.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -90,6 +90,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tat-hong-heavyequipment-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The undertaking identifies fingerprints used for door access and confirms that the data was restored.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tat-hong-heavyequipment-pte-ltd"
     }
   ],

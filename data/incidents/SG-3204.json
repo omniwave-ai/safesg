@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Finance",
   "title": "Online mailbox exposed insurance reports",
-  "summary": "Policyholders or their advisers downloaded 42 reports containing information about other customers. The insurer estimated that 240 people were affected, including 11 whose policy numbers were disclosed.",
+  "summary": "A policyholder spotted the problem on 12 December 2017. Policyholders or their advisers downloaded 42 reports about other customers. The insurer estimated that 240 people were affected, including 11 whose policy numbers were disclosed.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -103,6 +103,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The decision dates Friends Provident International’s report to the PDPC to 10 May.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 5 and 6 distinguish the policyholder’s discovery from the insurer learning of the problem through MAS. The insurer’s exact awareness date is unclear.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
     }
   ],

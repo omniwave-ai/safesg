@@ -12,7 +12,8 @@
     "Identity documents",
     "Addresses",
     "Dates of birth",
-    "Financial data"
+    "Financial data",
+    "Names"
   ],
   "impact": null,
   "disclosed": null,
@@ -91,6 +92,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source gives a range of about 400 to 500 people. Its endpoints describe the same population and have no verified geographic split.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC identifies full names among the lost staff records, alongside work permit details and salary or CPF payment information.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd"
     }
   ],

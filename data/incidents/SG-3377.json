@@ -14,7 +14,8 @@
     "Names",
     "Contact details",
     "Identity documents",
-    "Bank details"
+    "Bank details",
+    "Education"
   ],
   "impact": {
     "value": 350,
@@ -68,7 +69,8 @@
     "groups": [
       "Identity documents",
       "Finance",
-      "Contact & identity"
+      "Contact & identity",
+      "Work & education"
     ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
@@ -107,6 +109,18 @@
       "edition": "2026-12-16.7",
       "field": "occurred",
       "reason": "The undertaking dates the ransomware attack to 24 November.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC reports images of birth and education certificates in the encrypted staff records. It found no evidence the data was copied out.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC reports images of birth and education certificates in the encrypted staff records. It found no evidence the data was copied out.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd"
     }
   ],

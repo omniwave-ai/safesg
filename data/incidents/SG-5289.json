@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Food services",
   "title": "Customer information exposed through a public link",
-  "summary": "The restaurant operator’s ordering service exposed information on about 148 customers through a publicly accessible link.",
+  "summary": "An ordering link exposed contact details for about 148 customers. Spize learnt about it on 14 August 2017 and asked its provider to fix the problem. Public access ended on 16 August.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -23,7 +23,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2017-08-14",
   "notified": null,
   "regulatory": {
     "published": "2019-07-04",
@@ -50,7 +50,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -104,6 +105,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The decision ties the orders to Singapore customers of the food outlets.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 2 and 3 distinguish the complaint, the operator’s awareness and the end of public access.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "discovered",
+      "reason": "Paragraph 3 records when Spize learnt of the exposure. The complaint on 12 August and closure of the link on 16 August were separate events.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
     }
   ],

@@ -7,14 +7,15 @@
   ],
   "sector": "Technology",
   "title": "Test database included real customer information",
-  "summary": "Of the 252,813 records taken from a staging system, 3,916 belonged to real users. The remainder were synthetic.",
+  "summary": "Of the 252,813 records taken from a test system, 3,916 belonged to real users. Their data included names, usernames, email addresses and password hashes. Some records also included phone numbers. The remaining records were synthetic.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
     "Names",
     "Email addresses",
     "Contact details",
-    "Account information"
+    "Account information",
+    "Password data"
   ],
   "impact": {
     "value": 3916,
@@ -74,9 +75,9 @@
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pinc-interactive",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pinc-interactive",
-    "severity": "Moderate",
-    "reason": "The reported fields include names, email addresses, contact details and account information. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
+    "possible": "Account misuse if credentials can be used"
   },
   "revisions": [
     {
@@ -89,6 +90,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pinc-interactive"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 2 lists password hashes among the information concerning the real users.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pinc-interactive"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 2 lists password hashes among the information concerning the real users.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pinc-interactive"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 2 lists password hashes among the information concerning the real users.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pinc-interactive"
     }
   ],

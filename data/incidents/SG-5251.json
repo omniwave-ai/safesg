@@ -5,14 +5,16 @@
   "related": [],
   "sector": "Recruitment",
   "title": "Search results exposed jobseekers’ résumés",
-  "summary": "Résumés uploaded by applicants appeared in search results and could be opened by people outside the recruitment process.",
+  "summary": "People could open applicants’ résumés from search results. The files generally included names, phone numbers, qualifications and work history. One résumé also contained a date of birth and current salary.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Employment",
     "Names",
     "Contact details",
-    "Education"
+    "Education",
+    "Dates of birth",
+    "Financial data"
   ],
   "impact": null,
   "disclosed": null,
@@ -58,6 +60,7 @@
       "source": null
     },
     "groups": [
+      "Finance",
       "Contact & identity",
       "Work & education"
     ],
@@ -65,9 +68,9 @@
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-searchasia-consulting",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-searchasia-consulting",
-    "severity": "Moderate",
-    "reason": "The reported fields include employment, names, contact details and education. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -104,6 +107,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The decision dates SearchAsia Consulting’s report to the PDPC to 26 September.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-searchasia-consulting"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 2 of the PDPC decision confirms that one accessible résumé included the applicant’s date of birth and current salary.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-searchasia-consulting"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 2 of the PDPC decision confirms that one accessible résumé included the applicant’s date of birth and current salary.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-searchasia-consulting"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 2 of the PDPC decision confirms that one accessible résumé included the applicant’s date of birth and current salary.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-searchasia-consulting"
     }
   ],

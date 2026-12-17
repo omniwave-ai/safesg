@@ -5,11 +5,16 @@
   "related": [],
   "sector": "Education",
   "title": "Mobile app database deleted in an attack",
-  "summary": "The affected application served users in several countries, including Singapore. The PDPC upheld its directions on reconsideration.",
+  "summary": "The app database held names, birth dates and email addresses. Some records also contained mobile numbers and home addresses. The users were in several countries, including Singapore.",
   "status": "Confirmed",
   "category": "Data loss",
   "information": [
-    "Account information"
+    "Account information",
+    "Names",
+    "Dates of birth",
+    "Email addresses",
+    "Contact details",
+    "Addresses"
   ],
   "impact": {
     "value": 2213,
@@ -61,7 +66,8 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
     },
     "groups": [
-      "Account access"
+      "Account access",
+      "Contact & identity"
     ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
@@ -100,6 +106,24 @@
       "edition": "2026-12-16.7",
       "field": "discovered",
       "reason": "Paragraph 2 records when Chizzle first noticed that its app had stopped responding.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 2 lists names, dates of birth and email addresses in the deleted database. Some users also had mobile numbers and home addresses on file.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 2 lists names, dates of birth and email addresses in the deleted database. Some users also had mobile numbers and home addresses on file.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 2 lists names, dates of birth and email addresses in the deleted database. Some users also had mobile numbers and home addresses on file.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle"
     }
   ],

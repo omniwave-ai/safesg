@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Construction",
   "title": "Intruder encrypted staff and applicant files",
-  "summary": "The affected data included information on former and current employees and people who had applied for work.",
+  "summary": "The files covered current and former employees and job applicants. They included personal email addresses for 689 of the 2,130 people affected.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -16,7 +16,8 @@
     "Dates of birth",
     "Contact details",
     "Images and video",
-    "Financial data"
+    "Financial data",
+    "Email addresses"
   ],
   "impact": {
     "value": 2130,
@@ -122,6 +123,18 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The PDPC dates Sunray Woodcraft Construction’s report to 11 May.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sunray-woodcraft-construction-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC says personal email addresses were affected for 689 of the 2,130 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sunray-woodcraft-construction-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC says personal email addresses were affected for 689 of the 2,130 people.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sunray-woodcraft-construction-pte-ltd"
     }
   ],

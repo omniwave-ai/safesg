@@ -7,13 +7,15 @@
   ],
   "sector": "Construction",
   "title": "Worksite display exposed crane operators’ details",
-  "summary": "Personal information about eight operators was displayed on the outside of a construction site. The PDPC issued a warning to Greatearth.",
+  "summary": "A list posted outside a construction site showed eight crane operators’ names, NRIC numbers, contact numbers and photographs. The PDPC issued Greatearth a warning.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Employment",
     "Names",
-    "Identity documents"
+    "Identity documents",
+    "Contact details",
+    "Images and video"
   ],
   "impact": {
     "value": 8,
@@ -66,7 +68,8 @@
     "groups": [
       "Identity documents",
       "Contact & identity",
-      "Work & education"
+      "Work & education",
+      "Personal activity"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
@@ -112,6 +115,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation",
       "reason": "Crane operators at the Geylang worksite. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 4 and 9 of the PDPC decision confirm that the list posted outside the worksite included contact numbers and identification photographs.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraphs 4 and 9 of the PDPC decision confirm that the list posted outside the worksite included contact numbers and identification photographs.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraphs 4 and 9 of the PDPC decision confirm that the list posted outside the worksite included contact numbers and identification photographs.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation"
     }
   ],
   "geography": {

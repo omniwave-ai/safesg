@@ -5,10 +5,16 @@
   "related": [],
   "sector": "Retail",
   "title": "Website incident exposed details of seven people",
-  "summary": "The regulator found that a breach involving the company’s website compromised personal data belonging to seven individuals.",
+  "summary": "A fault in L’Oréal’s website could show customers another person’s profile after login. Seven people’s names, email addresses, postal addresses, mobile numbers and dates of birth were at risk.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
-  "information": [],
+  "information": [
+    "Names",
+    "Email addresses",
+    "Addresses",
+    "Contact details",
+    "Dates of birth"
+  ],
   "impact": {
     "value": 7,
     "unit": "people",
@@ -57,11 +63,13 @@
       "qualifier": null,
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-l-oreal-singapore"
     },
-    "groups": [],
+    "groups": [
+      "Contact & identity"
+    ],
     "exposure": "Possible exposure",
     "confidence": "Possible",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-l-oreal-singapore",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-l-oreal-singapore",
     "severity": "Unassessed",
     "reason": "The record does not establish access to the personal data with enough certainty.",
     "possible": null
@@ -77,6 +85,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-l-oreal-singapore"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 1 to 3 of the PDPC decision identify the profile details that other customers could see and put seven people at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-l-oreal-singapore"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraphs 1 to 3 of the PDPC decision identify the profile details that other customers could see and put seven people at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-l-oreal-singapore"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraphs 1 to 3 of the PDPC decision identify the profile details that other customers could see and put seven people at risk.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-l-oreal-singapore"
     }
   ],

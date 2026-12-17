@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Travel",
   "title": "Hotel records encrypted in a ransomware attack",
-  "summary": "The affected files included contact details, identity records and partial payment card information. Investigators found no evidence of data being taken from the network.",
+  "summary": "Ransomware encrypted files covering 680,000 people. Identity numbers, passport scans and the last four card digits already had encryption protection in storage. Investigators found no evidence of data theft.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -95,6 +95,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-orchid-hotel-pte-ltd",
       "reason": "The hotel reported 680,000 people in encrypted records. These could include overseas visitors. The investigation found no evidence that the files were taken."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The undertaking identifies the card digits involved and distinguishes safeguards already in place from the effects of the attack.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-orchid-hotel-pte-ltd"
     }
   ],
   "geography": {

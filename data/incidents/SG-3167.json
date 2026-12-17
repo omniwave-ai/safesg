@@ -9,7 +9,8 @@
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
-    "Employment"
+    "Employment",
+    "Names"
   ],
   "impact": {
     "value": 160,
@@ -60,6 +61,7 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-actstitude"
     },
     "groups": [
+      "Contact & identity",
       "Work & education"
     ],
     "exposure": "Possible exposure",
@@ -81,6 +83,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-actstitude"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 4 of the PDPC decision confirms that searches for names in the uploaded résumés returned links to those files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-actstitude"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 4 of the PDPC decision confirms that searches for names in the uploaded résumés returned links to those files.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-actstitude"
     }
   ],

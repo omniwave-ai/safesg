@@ -5,13 +5,15 @@
   "related": [],
   "sector": "Healthcare",
   "title": "Courier misplaced patients’ GIRO application forms",
-  "summary": "The missing package contained forms for 87 people. The loss came to light when the polyclinics checked on the applications with the banks.",
+  "summary": "A courier lost GIRO forms for 87 people. The forms included names, phone numbers, NRIC numbers, bank account numbers and payment limits.",
   "status": "Confirmed",
   "category": "Data loss",
   "information": [
     "Names",
     "Contact details",
-    "Bank details"
+    "Bank details",
+    "Identity documents",
+    "Financial data"
   ],
   "impact": {
     "value": 87,
@@ -62,6 +64,7 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics"
     },
     "groups": [
+      "Identity documents",
       "Finance",
       "Contact & identity"
     ],
@@ -90,6 +93,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers SingHealth Polyclinics. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC identifies NRIC numbers and transaction limits on the missing GIRO applications.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC identifies NRIC numbers and transaction limits on the missing GIRO applications.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC identifies NRIC numbers and transaction limits on the missing GIRO applications.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics"
     }
   ],

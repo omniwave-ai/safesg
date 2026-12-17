@@ -5,10 +5,15 @@
   "related": [],
   "sector": "Healthcare",
   "title": "Ransomware encrypted a patient database",
-  "summary": "The centre reported that one server was affected and the database containing patient information was encrypted.",
+  "summary": "Ransomware encrypted a database of 373 patients. It held names, NRIC numbers, dates of birth, electrocardiogram data and treadmill stress test results.",
   "status": "Confirmed",
   "category": "Ransomware",
-  "information": [],
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Health context"
+  ],
   "impact": {
     "value": 373,
     "qualifier": "exact",
@@ -57,11 +62,15 @@
       "qualifier": "exact",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd"
     },
-    "groups": [],
+    "groups": [
+      "Identity documents",
+      "Health",
+      "Contact & identity"
+    ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd",
     "severity": "Unassessed",
     "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
     "possible": null
@@ -83,6 +92,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers patients of StarMed Specialist Centre. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC identifies names, NRIC numbers, birth dates, electrocardiogram data and treadmill stress test data in the encrypted patient database.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC identifies names, NRIC numbers, birth dates, electrocardiogram data and treadmill stress test data in the encrypted patient database.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC identifies names, NRIC numbers, birth dates, electrocardiogram data and treadmill stress test data in the encrypted patient database.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd"
     }
   ],

@@ -8,7 +8,7 @@
   ],
   "sector": "Technology",
   "title": "Ransomware encrypted records held for two cosmetics brands",
-  "summary": "The provider held information on 83,640 L’Occitane customers and 35,079 L’Oréal customers. Some individuals could appear in both groups.",
+  "summary": "The provider held information on 83,640 L’Occitane customers and 35,079 L’Oréal customers. The groups may overlap. L’Oréal reported the incident to the PDPC on 29 October 2021 and L’Occitane on 1 November.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -132,6 +132,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 records L’Oréal Singapore’s report on 29 October and L’Occitane Singapore’s report on 1 November 2021. The earlier date records the first report about the shared provider.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 1 dates the two brands’ reports separately. The earlier report remains the incident’s first documented notification to the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd"
     }
   ],

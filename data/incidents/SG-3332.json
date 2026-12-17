@@ -7,7 +7,7 @@
   ],
   "sector": "Professional services",
   "title": "Logistics data taken in a ransomware attack",
-  "summary": "The affected material included proof-of-delivery images. The PDPC also described information relating to employees and directors.",
+  "summary": "The PDPC reported 6,337 people affected. The stolen material included 6,287 proof-of-delivery images with signatures and order details. It also included identity and bank information for directors and employees.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -16,7 +16,9 @@
     "Addresses",
     "Contact details",
     "Identity documents",
-    "Bank details"
+    "Bank details",
+    "Images and video",
+    "Orders and bookings"
   ],
   "impact": {
     "value": 6337,
@@ -85,7 +87,8 @@
     "groups": [
       "Identity documents",
       "Finance",
-      "Contact & identity"
+      "Contact & identity",
+      "Personal activity"
     ],
     "exposure": "Copied or taken",
     "confidence": "Direct source",
@@ -143,6 +146,24 @@
       "field": "updates",
       "reason": "The companion decision identifies the shared server and distinguishes access to the server from access to individual files.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists 6,287 delivery images containing product details, signatures, order numbers and sales bill numbers. The image count is separate from the number of people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists 6,287 delivery images containing product details, signatures, order numbers and sales bill numbers. The image count is separate from the number of people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists 6,287 delivery images containing product details, signatures, order numbers and sales bill numbers. The image count is separate from the number of people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
     }
   ],
   "geography": {

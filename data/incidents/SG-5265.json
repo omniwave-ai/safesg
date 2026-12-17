@@ -13,7 +13,9 @@
   "information": [
     "Names",
     "Addresses",
-    "Dates of birth"
+    "Dates of birth",
+    "Contact details",
+    "Email addresses"
   ],
   "impact": {
     "value": 2445,
@@ -71,7 +73,7 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-specialized-asia-pacific",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-specialized-asia-pacific",
     "severity": "Moderate",
-    "reason": "The reported fields include names, addresses and dates of birth. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include names, addresses, dates of birth, contact details and email addresses. They may identify someone or reveal personal activity.",
     "possible": "Unwanted contact or targeted impersonation"
   },
   "revisions": [
@@ -91,6 +93,18 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 dates Specialized Asia Pacific’s report about its Cadence application.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-specialized-asia-pacific"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 3 lists phone numbers and email addresses among the details at risk under the app’s default privacy setting.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-specialized-asia-pacific"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 3 lists phone numbers and email addresses among the details at risk under the app’s default privacy setting.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-specialized-asia-pacific"
     }
   ],

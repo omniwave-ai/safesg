@@ -5,12 +5,18 @@
   "related": [],
   "sector": "Engineering",
   "title": "Company records encrypted",
-  "summary": "The incident affected data on 200 people. The encrypted records included names and addresses.",
+  "summary": "Ransomware encrypted records relating to 200 people. They included identity and passport numbers, birth dates, contact details, salaries and bank account numbers.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Names",
-    "Addresses"
+    "Addresses",
+    "Email addresses",
+    "Contact details",
+    "Identity documents",
+    "Dates of birth",
+    "Financial data",
+    "Bank details"
   ],
   "impact": {
     "value": 200,
@@ -61,6 +67,8 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-murata-machinery-singapore-pte-ltd"
     },
     "groups": [
+      "Identity documents",
+      "Finance",
       "Contact & identity"
     ],
     "exposure": "Loss of access",
@@ -89,6 +97,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-murata-machinery-singapore-pte-ltd",
       "reason": "People in the encrypted company files. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists email addresses, phone numbers, identity and passport numbers, birth dates, salaries and bank account numbers among the encrypted records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-murata-machinery-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists email addresses, phone numbers, identity and passport numbers, birth dates, salaries and bank account numbers among the encrypted records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-murata-machinery-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists email addresses, phone numbers, identity and passport numbers, birth dates, salaries and bank account numbers among the encrypted records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-murata-machinery-singapore-pte-ltd"
     }
   ],
   "geography": {

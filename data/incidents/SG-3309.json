@@ -7,10 +7,18 @@
   ],
   "sector": "Education",
   "title": "Trainee records lost after a ransomware attack",
-  "summary": "A shared storage device held records processed by BIIPMI for training provider XPrienz. The incident resulted in the loss of trainee information.",
+  "summary": "BIIPMI lost trainee records it processed for XPrienz. They included identity and contact details, employer names and educational qualifications.",
   "status": "Confirmed",
   "category": "Ransomware",
-  "information": [],
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Dates of birth",
+    "Identity documents",
+    "Employment",
+    "Education"
+  ],
   "impact": {
     "value": 2954,
     "unit": "people",
@@ -67,11 +75,15 @@
       "qualifier": "about",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-biipmi-pte-ltd-and-xprienz-pte-ltd"
     },
-    "groups": [],
+    "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
+    ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-biipmi-pte-ltd-and-xprienz-pte-ltd",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-biipmi-pte-ltd-and-xprienz-pte-ltd",
     "severity": "Unassessed",
     "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
     "possible": null
@@ -94,6 +106,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-biipmi-pte-ltd-and-xprienz-pte-ltd",
       "reason": "Trainees in the affected system. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC identifies trainee names, phone numbers, email addresses, birth dates, NRIC numbers, employers and educational qualifications in the lost records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-biipmi-pte-ltd-and-xprienz-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC identifies trainee names, phone numbers, email addresses, birth dates, NRIC numbers, employers and educational qualifications in the lost records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-biipmi-pte-ltd-and-xprienz-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC identifies trainee names, phone numbers, email addresses, birth dates, NRIC numbers, employers and educational qualifications in the lost records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-biipmi-pte-ltd-and-xprienz-pte-ltd"
     }
   ],
   "geography": {

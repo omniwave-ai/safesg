@@ -15,7 +15,8 @@
     "Email addresses",
     "Identity documents",
     "Dates of birth",
-    "Financial data"
+    "Financial data",
+    "Employment"
   ],
   "impact": {
     "value": 795,
@@ -68,7 +69,8 @@
     "groups": [
       "Identity documents",
       "Finance",
-      "Contact & identity"
+      "Contact & identity",
+      "Work & education"
     ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
@@ -96,6 +98,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-wizvision-pte-ltd",
       "reason": "People in the encrypted files and backups. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists employment history among the details affected when ransomware encrypted the files and backups.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-wizvision-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists employment history among the details affected when ransomware encrypted the files and backups.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-wizvision-pte-ltd"
     }
   ],
   "geography": {

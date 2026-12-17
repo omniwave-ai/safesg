@@ -5,11 +5,14 @@
   "related": [],
   "sector": "Food services",
   "title": "Restaurant booking information accessible online",
-  "summary": "Data collected for dining reservations remained accessible online after it was needed for the original booking.",
+  "summary": "The restaurant kept reservation records online after it closed. The PDPC found that names, phone numbers, email addresses and booking details for 149 people were at risk.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
-    "Orders and bookings"
+    "Orders and bookings",
+    "Names",
+    "Contact details",
+    "Email addresses"
   ],
   "impact": {
     "value": 149,
@@ -60,6 +63,7 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-barnacles"
     },
     "groups": [
+      "Contact & identity",
       "Personal activity"
     ],
     "exposure": "Possible exposure",
@@ -81,6 +85,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-barnacles"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 1 of the PDPC decision lists customer names, phone numbers and email addresses in the accessible booking records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-barnacles"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 1 of the PDPC decision lists customer names, phone numbers and email addresses in the accessible booking records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-barnacles"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 1 of the PDPC decision lists customer names, phone numbers and email addresses in the accessible booking records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-barnacles"
     }
   ],

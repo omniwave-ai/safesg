@@ -5,11 +5,18 @@
   "related": [],
   "sector": "Retail",
   "title": "Employee and contractor records encrypted",
-  "summary": "The affected files held personal information about staff, beauty consultants, promoters and contractors.",
+  "summary": "Ransomware encrypted records of employees, beauty consultants, promoters and contractors. The files included passport, salary and bank account details.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
-    "Employment"
+    "Employment",
+    "Names",
+    "Email addresses",
+    "Contact details",
+    "Identity documents",
+    "Dates of birth",
+    "Bank details",
+    "Financial data"
   ],
   "impact": {
     "value": 2351,
@@ -60,6 +67,9 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-shiseido-group"
     },
     "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
       "Work & education"
     ],
     "exposure": "Loss of access",
@@ -93,6 +103,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The three Shiseido companies reported the same incident on 14 August.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-shiseido-group"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists names, email addresses, phone numbers, passport details, birth dates, bank accounts and salaries in the encrypted files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-shiseido-group"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists names, email addresses, phone numbers, passport details, birth dates, bank accounts and salaries in the encrypted files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-shiseido-group"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists names, email addresses, phone numbers, passport details, birth dates, bank accounts and salaries in the encrypted files.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-shiseido-group"
     }
   ],

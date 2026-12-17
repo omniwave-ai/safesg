@@ -5,13 +5,15 @@
   "related": [],
   "sector": "Professional services",
   "title": "Appointment website exposed booking details",
-  "summary": "Appointment confirmations exposed contact details and booking information. The PDPC counted 3,357 users at risk. How many records others actually viewed remains unknown.",
+  "summary": "The booking system put 3,357 people’s appointment details at risk, including names, passport numbers and contact information. The PDPC did not establish how many confirmations others viewed.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
     "Contact details",
     "Email addresses",
-    "Orders and bookings"
+    "Orders and bookings",
+    "Names",
+    "Identity documents"
   ],
   "impact": {
     "value": 3357,
@@ -63,6 +65,7 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
     },
     "groups": [
+      "Identity documents",
       "Contact & identity",
       "Personal activity"
     ],
@@ -97,6 +100,24 @@
       "edition": "2026-12-16.11",
       "field": "discovered",
       "reason": "Paragraph 5 dates the regulator’s alert to BLS.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 2 lists names and passport numbers on appointment confirmations. The 3,357 users were at risk. Actual viewing remains unquantified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 2 lists names and passport numbers on appointment confirmations. The 3,357 users were at risk. Actual viewing remains unquantified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 2 lists names and passport numbers on appointment confirmations. The 3,357 users were at risk. Actual viewing remains unquantified.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bls-international-services-singapore"
     }
   ],

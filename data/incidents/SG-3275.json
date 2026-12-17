@@ -7,14 +7,20 @@
   ],
   "sector": "Healthcare",
   "title": "Unauthorised access to a National Kidney Foundation mailbox",
-  "summary": "The account contained information about patients, employees and other people. Investigators believed the intruder had downloaded its contents. The estimate covers the people mentioned in the mailbox.",
+  "summary": "The mailbox held information about patients, employees and others. Some records included patient dialysis readings. Health screening reports covered 25 nurses. Investigators believed the intruder downloaded the contents.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Financial data",
     "Bank details",
     "Dates of birth",
-    "Employment"
+    "Employment",
+    "Identity documents",
+    "Contact details",
+    "Education",
+    "Email addresses",
+    "Health context",
+    "Images and video"
   ],
   "impact": {
     "value": 500,
@@ -67,9 +73,12 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
     },
     "groups": [
+      "Identity documents",
       "Finance",
+      "Health",
       "Contact & identity",
-      "Work & education"
+      "Work & education",
+      "Personal activity"
     ],
     "exposure": "Possible exposure",
     "confidence": "Possible",
@@ -102,6 +111,24 @@
       "edition": "2026-12-16.10",
       "field": "notified",
       "reason": "The decision records the date the foundation notified affected individuals.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 4 lists foreign identification numbers, emergency contact numbers, education certificates, email addresses, dialysis readings, health reports and headshots in the mailbox.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 4 lists foreign identification numbers, emergency contact numbers, education certificates, email addresses, dialysis readings, health reports and headshots in the mailbox.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 4 lists foreign identification numbers, emergency contact numbers, education certificates, email addresses, dialysis readings, health reports and headshots in the mailbox.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
     }
   ],

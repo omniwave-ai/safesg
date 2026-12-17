@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Travel",
   "title": "Travel service user database appeared online",
-  "summary": "A database containing information about roughly 71,000 users became publicly available on an internet forum.",
+  "summary": "A database for about 71,002 Have Halal, Will Travel users appeared on an internet forum. It included 57,693 email addresses and 453 phone numbers. Hello Travel informed affected users.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -86,6 +86,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hello-travel"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 3 and 7 distinguish the fields involved and confirm notification without an exact date.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hello-travel"
     }
   ],

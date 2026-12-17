@@ -5,13 +5,13 @@
   "related": [],
   "sector": "Professional services",
   "title": "Personal information sold to a financial consultant",
-  "summary": "Amicus sold two lists of personal data to a financial consultant and a third to another buyer. It lacked consent. The penalty comprised S$48,000 for Amicus and S$10,000 for the consultant.",
+  "summary": "Amicus sold three lists without consent. They contained mobile numbers and gender, with age or partial birth dates. Some entries also included the first four digits of an NRIC number. The lists did not include names. The penalty comprised S$48,000 for Amicus and S$10,000 for the consultant.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
-    "Names",
     "Contact details",
-    "Dates of birth"
+    "Dates of birth",
+    "Identity documents"
   ],
   "impact": null,
   "disclosed": null,
@@ -46,7 +46,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "Some entries included the first four NRIC digits. The three lists excluded names.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Separate groups only",
@@ -55,15 +60,16 @@
       "source": null
     },
     "groups": [
+      "Identity documents",
       "Contact & identity"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant",
-    "severity": "Moderate",
-    "reason": "The reported fields include names, contact details and dates of birth. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
   },
   "revisions": [
     {
@@ -112,6 +118,24 @@
       "edition": "2026-12-16.8",
       "field": "figures",
       "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 8, 9 and 23 distinguish the lists. They excluded names. Some entries in the first two lists included the first four NRIC digits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraphs 8, 9 and 23 distinguish the lists. They excluded names. Some entries in the first two lists included the first four NRIC digits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraphs 8, 9 and 23 describe partial identifiers and the absence of names.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-amicus-solutions-and-a-financial-consultant"
     }
   ],

@@ -5,13 +5,15 @@
   "related": [],
   "sector": "Professional services",
   "title": "Files taken in a ransomware attack",
-  "summary": "The regulator identified 10,417 employees and customers whose data was potentially at risk. Information included addresses and contact details.",
+  "summary": "Files were taken from the company’s systems. The PDPC identified 10,417 employees and customers potentially at risk. Most records involved contact details. A small number included NRIC or passport numbers.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Names",
     "Addresses",
-    "Contact details"
+    "Contact details",
+    "Email addresses",
+    "Identity documents"
   ],
   "impact": null,
   "disclosed": null,
@@ -46,7 +48,13 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The 10,417 people were potentially at risk. Only a small number of files contained identity or passport numbers.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch"
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Separate groups only",
@@ -55,15 +63,16 @@
       "source": null
     },
     "groups": [
+      "Identity documents",
       "Contact & identity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch",
-    "severity": "Moderate",
-    "reason": "The reported fields include names, addresses and contact details. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
   },
   "revisions": [
     {
@@ -94,6 +103,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The opening paragraph directly dates the Singapore branch’s ransomware report to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists phone numbers or email addresses for most people and NRIC or passport numbers for a small group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists phone numbers or email addresses for most people and NRIC or passport numbers for a small group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC confirms theft of files, with 10,417 people potentially affected. The identity numbers concern only a small subset.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-melchers-gmbh-co-kg-singapore-branch"
     }
   ],

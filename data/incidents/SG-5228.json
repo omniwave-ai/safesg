@@ -5,14 +5,17 @@
   "related": [],
   "sector": "Housing",
   "title": "Condominium management files exposed online",
-  "summary": "A directory intended for internal use became publicly accessible. It held information collected for managing the development and contacting owners.",
+  "summary": "The directory included unit numbers, vehicle registrations and financial records for 550 property owners. Files for 12 council members included identity or passport numbers.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Names",
     "Identity documents",
     "Contact details",
-    "Email addresses"
+    "Email addresses",
+    "Addresses",
+    "Vehicle data",
+    "Financial data"
   ],
   "impact": {
     "value": 562,
@@ -65,7 +68,9 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Finance",
+      "Contact & identity",
+      "Travel & location"
     ],
     "exposure": "Possible exposure",
     "confidence": "Possible",
@@ -92,6 +97,24 @@
       "edition": "2026-12-16.10",
       "field": "discovered",
       "reason": "Paragraph 5 dates the regulator’s alert to the management corporation.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 4(b) lists block and unit numbers, vehicle registration numbers, account statements and arrears for property owners.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 4(b) lists block and unit numbers, vehicle registration numbers, account statements and arrears for property owners.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 4(b) lists block and unit numbers, vehicle registration numbers, account statements and arrears for property owners.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400"
     }
   ],

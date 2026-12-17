@@ -5,12 +5,16 @@
   "related": [],
   "sector": "Technology",
   "title": "Stay-home notice records were accessed and changed",
-  "summary": "Investigators confirmed changes to four records. The person could have accessed information on 125 people assigned to the former team. The PDPC set the penalty at S$12,000 on reconsideration.",
+  "summary": "An unauthorised user accessed four people’s stay-home notice records and changed remarks. The records included contact details, addresses, the last four digits of NRIC numbers and COVID-19 test appointment dates. The user could have accessed records for 125 people. The PDPC set the penalty at S$12,000 on reconsideration.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Location data",
-    "Identity documents"
+    "Identity documents",
+    "Names",
+    "Contact details",
+    "Addresses",
+    "Health context"
   ],
   "impact": {
     "value": 4,
@@ -76,6 +80,8 @@
     },
     "groups": [
       "Identity documents",
+      "Health",
+      "Contact & identity",
       "Travel & location"
     ],
     "exposure": "Access or sharing",
@@ -83,8 +89,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
     "severity": "High",
-    "reason": "The reported fields include identity documents, which could be linked to individuals.",
-    "possible": "Identity misuse"
+    "reason": "The reported fields include identity documents and health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
   },
   "revisions": [
     {
@@ -145,6 +151,24 @@
       "edition": "2026-12-16.11",
       "field": "regulatory",
       "reason": "Paragraph 2 records when the Singapore Police Force notified the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 4 of the PDPC decision lists names, phone numbers, stay-home addresses and COVID-19 test appointment dates. Paragraph 15 confirms access to four people’s records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 4 of the PDPC decision lists names, phone numbers, stay-home addresses and COVID-19 test appointment dates. Paragraph 15 confirms access to four people’s records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 4 of the PDPC decision lists names, phone numbers, stay-home addresses and COVID-19 test appointment dates. Paragraph 15 confirms access to four people’s records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
     }
   ],

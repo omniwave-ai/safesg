@@ -7,10 +7,17 @@
   ],
   "sector": "Education",
   "title": "University research project portal compromised",
-  "summary": "The incident affected students, former students, alumni and others associated with the portal used to select and archive student projects.",
+  "summary": "The project portal held information about students, alumni, supervisors and staff. The fields varied and included portal passwords, programme details, photographs and contact information.",
   "status": "Confirmed",
   "category": "Unauthorised access",
-  "information": [],
+  "information": [
+    "Names",
+    "Email addresses",
+    "Contact details",
+    "Education",
+    "Password data",
+    "Images and video"
+  ],
   "impact": {
     "value": 1823,
     "qualifier": "exact",
@@ -59,11 +66,16 @@
       "qualifier": null,
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-university-of-social-sciences"
     },
-    "groups": [],
+    "groups": [
+      "Account access",
+      "Contact & identity",
+      "Work & education",
+      "Personal activity"
+    ],
     "exposure": "Possible exposure",
     "confidence": "Possible",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-university-of-social-sciences",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-university-of-social-sciences",
     "severity": "Unassessed",
     "reason": "The record does not establish access to the personal data with enough certainty.",
     "possible": null
@@ -85,6 +97,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers a Singapore university portal. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-university-of-social-sciences"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists names, emails, phone numbers, programme information, Capstone portal passwords and photographs in varying combinations.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-university-of-social-sciences"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists names, emails, phone numbers, programme information, Capstone portal passwords and photographs in varying combinations.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-university-of-social-sciences"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists names, emails, phone numbers, programme information, Capstone portal passwords and photographs in varying combinations.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singapore-university-of-social-sciences"
     }
   ],

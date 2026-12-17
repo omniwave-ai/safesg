@@ -7,13 +7,14 @@
   ],
   "sector": "Professional services",
   "title": "Policy renewal mailings contained incorrect reply envelopes",
-  "summary": "Toppan mailed 87 renewal letters for AIG with the wrong return envelopes. One customer used the incorrect envelope. A separate AIG event involved a fax number.",
+  "summary": "Toppan sent 87 AIG policy renewal letters with return envelopes addressed to another company. The forms included vehicle registration and policy details. One customer used the incorrect envelope.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
     "Names",
     "Addresses",
-    "Financial data"
+    "Financial data",
+    "Vehicle data"
   ],
   "impact": {
     "value": 87,
@@ -77,7 +78,8 @@
     },
     "groups": [
       "Finance",
-      "Contact & identity"
+      "Contact & identity",
+      "Travel & location"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
@@ -146,6 +148,24 @@
       "edition": "2026-12-16.8",
       "field": "discovered",
       "reason": "Paragraph 6 dates AIG’s discovery. The date of the original error is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 8(a) of the PDPC decision confirms that each renewal notice showed the vehicle make and registration number. Paragraph 49(c) confirms that one customer used the wrong return envelope.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 8(a) of the PDPC decision confirms that each renewal notice showed the vehicle make and registration number. Paragraph 49(c) confirms that one customer used the wrong return envelope.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 8(a) of the PDPC decision confirms that each renewal notice showed the vehicle make and registration number. Paragraph 49(c) confirms that one customer used the wrong return envelope.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
     }
   ],

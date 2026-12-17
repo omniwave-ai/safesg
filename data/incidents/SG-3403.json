@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "Customer data exposed on merchant checkout pages",
-  "summary": "The incident involved checkout pages for several merchants. The number covers users in Singapore and other markets.",
+  "summary": "A fake payment form on merchant checkout pages affected 7,358 people across Singapore, Taiwan, Malaysia and Hong Kong. The data included full credit card details. Oddle notified everyone affected.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -123,6 +123,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The Oddle Company notified the PDPC two days after the checkout incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC names four markets, identifies full card information and confirms the notices without giving a day.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
     }
   ],

@@ -7,7 +7,7 @@
   ],
   "sector": "Recruitment",
   "title": "Spreadsheet of jobseeker details sent outside the organisation",
-  "summary": "A member of staff selected an external recipient instead of a colleague. The attachment included identity information, qualifications and current or expected salaries.",
+  "summary": "An employee sent a spreadsheet about 101 jobseekers to an outside recipient by mistake. It included identity numbers and qualifications, along with 24 current salaries and 77 expected salaries.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -16,7 +16,8 @@
     "Email addresses",
     "Dates of birth",
     "Employment",
-    "Financial data"
+    "Financial data",
+    "Education"
   ],
   "impact": {
     "value": 101,
@@ -104,6 +105,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd",
       "reason": "Jobseekers on the e2i spreadsheet. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists jobseekers’ qualifications in the spreadsheet sent to the wrong recipient.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists jobseekers’ qualifications in the spreadsheet sent to the wrong recipient.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
     }
   ],
   "geography": {

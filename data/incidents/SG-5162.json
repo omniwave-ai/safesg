@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "Payroll information was placed in a public repository",
-  "summary": "Roche found employee data in a repository intended for restricted use. The PDPC recorded 308 affected individuals.",
+  "summary": "The file covered 308 current and former Roche employees and their dependants. Employee records included salaries and bank accounts. Dependant records included contact numbers.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -18,7 +18,8 @@
     "Dates of birth",
     "Email addresses",
     "Financial data",
-    "Bank details"
+    "Bank details",
+    "Contact details"
   ],
   "impact": {
     "value": 308,
@@ -139,6 +140,18 @@
       "edition": "2026-12-16.11",
       "field": "occurred",
       "reason": "Paragraph 7 dates public exposure from 28 February to 3 March 2020. The upload time is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 5(b) lists contact numbers for dependants. The bank and salary details in paragraph 5(a) applied to employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 5(b) lists contact numbers for dependants. The bank and salary details in paragraph 5(a) applied to employees.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly"
     }
   ],

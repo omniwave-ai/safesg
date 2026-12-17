@@ -5,12 +5,17 @@
   "related": [],
   "sector": "Education",
   "title": "Student application documents exposed on school website",
-  "summary": "Files submitted by parents of prospective students included identity documents and photographs. Counts for individual document types may overlap.",
+  "summary": "Search engines indexed admissions files that included academic reports for 676 people and immunisation records for 670. The counts for different documents may overlap.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Identity documents",
-    "Images and video"
+    "Images and video",
+    "Names",
+    "Addresses",
+    "Dates of birth",
+    "Health context",
+    "Education"
   ],
   "impact": null,
   "disclosed": null,
@@ -55,6 +60,9 @@
     },
     "groups": [
       "Identity documents",
+      "Health",
+      "Contact & identity",
+      "Work & education",
       "Personal activity"
     ],
     "exposure": "Possible exposure",
@@ -94,6 +102,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 records when North London Collegiate School (Singapore) reported the incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 4–5 list names, addresses and birth dates. Academic reports covered 676 people and immunisation records covered 670. The groups can overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraphs 4–5 list names, addresses and birth dates. Academic reports covered 676 people and immunisation records covered 670. The groups can overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraphs 4–5 list names, addresses and birth dates. Academic reports covered 676 people and immunisation records covered 670. The groups can overlap.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-north-london-collegiate-school"
     }
   ],

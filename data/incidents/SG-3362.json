@@ -5,14 +5,16 @@
   "related": [],
   "sector": "Retail",
   "title": "Customer purchase information taken in ransomware attack",
-  "summary": "The regulator described both encryption and copying of information. The affected group included 8,561 customers whose details included purchase history.",
+  "summary": "The attacker copied and encrypted data for 8,561 customers and nine employees. It included contact details and dates of birth, with purchase information for customers and payroll information for employees.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Names",
     "Dates of birth",
     "Contact details",
-    "Orders and bookings"
+    "Orders and bookings",
+    "Employment",
+    "Financial data"
   ],
   "impact": {
     "value": 8570,
@@ -55,7 +57,13 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "Purchase information concerned customers. Only the nine employees had payroll information involved.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+      }
+    },
     "scale": {
       "band": "Large",
       "basis": "Reported population",
@@ -64,16 +72,18 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
     },
     "groups": [
+      "Finance",
       "Contact & identity",
+      "Work & education",
       "Personal activity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd",
-    "severity": "Moderate",
-    "reason": "The reported fields include names, dates of birth, contact details and orders and bookings. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -98,6 +108,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The opening paragraph records the date Moncler Singapore notified the PDPC of the theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC distinguishes payroll information for nine employees from purchase records for 8,561 customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC distinguishes payroll information for nine employees from purchase records for 8,561 customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The undertaking distinguishes the customer and employee groups and confirms copying.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
     }
   ],

@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "Ransomware affected employee information",
-  "summary": "The organisation found its files encrypted around 1 December 2023. The affected employee records included contact and identity information.",
+  "summary": "Ransomware affected records for about 48 employees, including home addresses and contact details. The PDPC found no evidence that anyone copied the data out of the company’s systems.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -13,7 +13,8 @@
     "Identity documents",
     "Employment",
     "Contact details",
-    "Dates of birth"
+    "Dates of birth",
+    "Addresses"
   ],
   "impact": {
     "value": 48,
@@ -94,6 +95,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd",
       "reason": "Employees in the encrypted records. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists residential addresses among the employee details at risk. It found no evidence that data was taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists residential addresses among the employee details at risk. It found no evidence that data was taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd"
     }
   ],
   "geography": {

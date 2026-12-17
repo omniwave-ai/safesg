@@ -5,14 +5,17 @@
   "related": [],
   "sector": "Professional services",
   "title": "Ransomware encrypted personnel files",
-  "summary": "An incident around 30 March 2020 affected staff records, including names and identity numbers.",
+  "summary": "Ransomware encrypted records for 28 employees around 30 March 2020. The data included birth dates, addresses, mobile numbers, identity numbers and photographs.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Names",
     "Identity documents",
     "Employment",
-    "Addresses"
+    "Addresses",
+    "Dates of birth",
+    "Contact details",
+    "Images and video"
   ],
   "impact": {
     "value": 28,
@@ -65,7 +68,8 @@
     "groups": [
       "Identity documents",
       "Contact & identity",
-      "Work & education"
+      "Work & education",
+      "Personal activity"
     ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
@@ -98,6 +102,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 dates the company’s report to the PDPC. The ransomware infection date is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 2 of the PDPC decision identifies birth dates, mobile numbers and photographs in the encrypted employee records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 2 of the PDPC decision identifies birth dates, mobile numbers and photographs in the encrypted employee records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 2 of the PDPC decision identifies birth dates, mobile numbers and photographs in the encrypted employee records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
     }
   ],

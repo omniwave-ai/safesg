@@ -5,14 +5,17 @@
   "related": [],
   "sector": "Recruitment",
   "title": "Intruder accessed and deleted a personnel database",
-  "summary": "The database held names, identity numbers, dates of birth and emergency contact information. The total describes the database contents.",
+  "summary": "The deleted staffing database held bank details, work history, educational qualifications and images of identity cards. The estimate covers people in the database.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Identity documents",
     "Dates of birth",
-    "Contact details"
+    "Contact details",
+    "Bank details",
+    "Employment",
+    "Education"
   ],
   "impact": {
     "value": 2100,
@@ -66,15 +69,17 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Finance",
+      "Contact & identity",
+      "Work & education"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource",
     "severity": "High",
-    "reason": "The reported fields include identity documents, which could be linked to individuals.",
-    "possible": "Identity misuse"
+    "reason": "The reported fields include identity documents and bank details, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -111,6 +116,24 @@
       "edition": "2026-12-16.4",
       "field": "regulatory",
       "reason": "The background section records when DS Human Resource informed the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraphs 3–4 list bank accounts, work history, educational qualifications and identity card images in the database the intruder accessed and deleted.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraphs 3–4 list bank accounts, work history, educational qualifications and identity card images in the database the intruder accessed and deleted.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraphs 3–4 list bank accounts, work history, educational qualifications and identity card images in the database the intruder accessed and deleted.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-ds-human-resource"
     }
   ],

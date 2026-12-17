@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Membership website data appeared on external forums",
-  "summary": "The affected accounts belonged to members and non-members. The data included mailing addresses, dates of birth, occupations, company names, membership types and encrypted passwords.",
+  "summary": "The affected accounts belonged to members and non-members. The data included mailing addresses, dates of birth, occupations, company names, membership types and encrypted passwords. The society says it informed members in November 2020.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -41,6 +41,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society",
       "published": "2022-01-14"
+    },
+    {
+      "publisher": "Nature Society (Singapore)",
+      "url": "https://nss.org.sg/download/6464/#page=10",
+      "published": null,
+      "role": "Supporting document",
+      "scope": "The 2020 annual report, page 5 (PDF page 10), says the society told members in November 2020. It gives no exact day of notification."
     }
   ],
   "updates": [],
@@ -141,6 +148,12 @@
       "field": "profile",
       "reason": "Paragraph 2 lists mailing addresses, dates of birth and employment information for affected website accounts.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The society’s annual report confirms the month of member notification. The exact date and any separate contact with non-members remain unknown.",
+      "source": "https://nss.org.sg/download/6464/#page=10"
     }
   ],
   "geography": {

@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Retail",
   "title": "Server deletion affected customer and staff information",
-  "summary": "The PDPC reported that about 21,000 customers faced possible exposure. Data concerning 60 employees was also affected. The incident included the loss of backups.",
+  "summary": "About 21,000 customers faced possible exposure of names, addresses, phone numbers and email addresses. The incident also affected 60 employees’ identity, bank and pay records.",
   "status": "Confirmed",
   "category": "Data loss",
   "information": [
@@ -13,7 +13,10 @@
     "Dates of birth",
     "Identity documents",
     "Bank details",
-    "Financial data"
+    "Financial data",
+    "Addresses",
+    "Contact details",
+    "Email addresses"
   ],
   "impact": null,
   "disclosed": null,
@@ -99,6 +102,18 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The opening paragraph records the day Asia Petworld notified the PDPC of unauthorised access.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists customer addresses, phone numbers and email addresses separately from staff payroll data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists customer addresses, phone numbers and email addresses separately from staff payroll data.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-petworld-pte-ltd"
     }
   ],

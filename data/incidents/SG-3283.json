@@ -5,10 +5,16 @@
   "related": [],
   "sector": "Community",
   "title": "Ransomware affected members and non-members",
-  "summary": "Ransomware encrypted the data of about 4,500 members and 4,000 non-members. The PDPC reported 8,500 individuals in total.",
+  "summary": "Around 31 March 2020, ransomware encrypted data for about 4,500 members and 4,000 non-members. The records included NRIC numbers, contact details, birth dates and donation details.",
   "status": "Confirmed",
   "category": "Ransomware",
-  "information": [],
+  "information": [
+    "Names",
+    "Addresses",
+    "Contact details",
+    "Identity documents",
+    "Dates of birth"
+  ],
   "impact": {
     "value": 8500,
     "unit": "people",
@@ -57,11 +63,14 @@
       "qualifier": "exact",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-vimalakirti-buddhist-centre"
     },
-    "groups": [],
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-vimalakirti-buddhist-centre",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-vimalakirti-buddhist-centre",
     "severity": "Unassessed",
     "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
     "possible": null
@@ -113,6 +122,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 explicitly dates the centre’s report to the PDPC. Paragraph 3 gives only an approximate date for the attack.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-vimalakirti-buddhist-centre"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 3 lists names, addresses, phone numbers, NRIC numbers, dates of birth and donation details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-vimalakirti-buddhist-centre"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 3 lists names, addresses, phone numbers, NRIC numbers, dates of birth and donation details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-vimalakirti-buddhist-centre"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 3 lists names, addresses, phone numbers, NRIC numbers, dates of birth and donation details.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-vimalakirti-buddhist-centre"
     }
   ],

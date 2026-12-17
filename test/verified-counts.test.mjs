@@ -289,3 +289,66 @@ test("Company responses clarify Commonwealth and Kingsforce without inflating co
     assert.equal(after.get(id).profile.severity, "Unassessed");
   }
 });
+
+test("The PDPC evidence corrections preserve chronology and separate affected groups", () => {
+  const before = edition(12),
+    after = edition(13);
+  assert.equal(after.size, before.size);
+  let changed = 0,
+    information = 0;
+  const ratings = {},
+    detection = [],
+    totals = [];
+  for (const [id, r] of after) {
+    const old = before.get(id);
+    assert.equal(r.uuid, old.uuid);
+    assert.equal(r.disclosed, old.disclosed);
+    assert.equal(r.notified, old.notified);
+    assert.deepEqual(r.regulatory, old.regulatory);
+    if (JSON.stringify(r) !== JSON.stringify(old)) changed++;
+    if (JSON.stringify(old.information) !== JSON.stringify(r.information))
+      information++;
+    if (JSON.stringify(old.impact) !== JSON.stringify(r.impact))
+      totals.push(id);
+    if (old.discovered !== r.discovered) detection.push(id);
+    if (old.profile.severity !== r.profile.severity)
+      ratings[id] = r.profile.severity;
+  }
+  assert.deepEqual([changed, information], [76, 64]);
+  assert.deepEqual(detection, ["SG-5289"]);
+  assert.equal(after.get("SG-5289").discovered, "2017-08-14");
+  assert.deepEqual(totals, ["SG-3306"]);
+  const school = after.get("SG-3306");
+  assert.equal(school.impact, null);
+  assert.deepEqual(
+    school.figures.map((f) => [f.value, f.unit]),
+    [
+      [6222, "students"],
+      [6225, "parents"],
+    ],
+  );
+  assert.equal(school.profile.scale.people, 6222);
+  assert.match(school.profile.scale.basis, /Students/);
+  assert(!after.get("SG-3136").information.includes("Names"));
+  const nss = after.get("SG-5155");
+  assert.equal(nss.notified, null);
+  assert.equal(nss.disclosed, null);
+  assert.equal(nss.sources.at(-1).published, null);
+  assert.match(nss.sources.at(-1).scope, /November 2020/);
+  assert.equal(after.get("SG-3342").profile.severity, "Unassessed");
+  assert.match(
+    after.get("SG-3342").profile.facts.consequences[0].label,
+    /139,000/,
+  );
+  assert.deepEqual(ratings, {
+    "SG-3306": "Very high",
+    "SG-5251": "High",
+    "SG-5240": "Very high",
+    "SG-3300": "Very high",
+    "SG-3136": "High",
+    "SG-3314": "High",
+    "SG-5131": "High",
+    "SG-3362": "High",
+    "SG-3298": "Very high",
+  });
+});

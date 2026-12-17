@@ -13,7 +13,8 @@
     "Membership details",
     "Names",
     "Dates of birth",
-    "Contact details"
+    "Contact details",
+    "Addresses"
   ],
   "impact": {
     "value": 2300,
@@ -74,7 +75,7 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics",
     "severity": "Moderate",
-    "reason": "The reported fields include email addresses, membership details, names, dates of birth and contact details. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include email addresses, membership details, names, dates of birth, contact details and addresses. They may identify someone or reveal personal activity.",
     "possible": "Unwanted contact or targeted impersonation"
   },
   "revisions": [
@@ -119,6 +120,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics",
       "reason": "Members in Bud Cosmetics’ mailing list. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 6 lists residential addresses in the membership list that appeared in online searches.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 6 lists residential addresses in the membership list that appeared in online searches.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics"
     }
   ],
   "geography": {

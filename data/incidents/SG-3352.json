@@ -5,10 +5,20 @@
   "related": [],
   "sector": "Professional services",
   "title": "Intruder encrypted employee and customer files",
-  "summary": "A compromise involving several servers affected information held about employees and customers.",
+  "summary": "An attacker encrypted files containing data on 5,834 employees and customers. The information varied and included contact details, identity numbers, photos, birth dates and bank information. Salary data concerned employees only.",
   "status": "Confirmed",
   "category": "Unauthorised access",
-  "information": [],
+  "information": [
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Identity documents",
+    "Images and video",
+    "Dates of birth",
+    "Bank details",
+    "Financial data",
+    "Employment"
+  ],
   "impact": {
     "value": 5834,
     "qualifier": "exact",
@@ -57,11 +67,17 @@
       "qualifier": "exact",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-malca-amit-singapore-pte-ltd"
     },
-    "groups": [],
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education",
+      "Personal activity"
+    ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-malca-amit-singapore-pte-ltd",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-malca-amit-singapore-pte-ltd",
     "severity": "Unassessed",
     "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
     "possible": null
@@ -84,6 +100,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-malca-amit-singapore-pte-ltd",
       "reason": "Employees and customers in the affected servers. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists names, postal and email addresses, NRIC or passport data, photographs, dates of birth, bank details and salary information. Salary details concerned employees only.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-malca-amit-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists names, postal and email addresses, NRIC or passport data, photographs, dates of birth, bank details and salary information. Salary details concerned employees only.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-malca-amit-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists names, postal and email addresses, NRIC or passport data, photographs, dates of birth, bank details and salary information. Salary details concerned employees only.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-malca-amit-singapore-pte-ltd"
     }
   ],
   "geography": {

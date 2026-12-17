@@ -5,13 +5,14 @@
   "related": [],
   "sector": "Technology",
   "title": "Fleet partners received information about drivers outside their fleets",
-  "summary": "A report sent to nine partners contained details for 110,931 drivers. Each partner was meant to see only the drivers in its own fleet.",
+  "summary": "GrabCar sent nine fleet partners a report containing names, NRIC numbers, phone numbers and vehicle rental details for 110,931 drivers. All nine confirmed deletion within 40 minutes.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
     "Names",
     "Identity documents",
-    "Contact details"
+    "Contact details",
+    "Vehicle data"
   ],
   "impact": {
     "value": 110931,
@@ -64,7 +65,8 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Contact & identity",
+      "Travel & location"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
@@ -92,6 +94,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grabcar-pte-ltd",
       "reason": "The count covers drivers in the rental fleet report. The nine fleet partners were recipients of the report, not additional drivers."
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC says the report included vehicle rental details for 110,931 drivers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grabcar-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC says the report included vehicle rental details for 110,931 drivers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grabcar-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC says the report included vehicle rental details for 110,931 drivers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grabcar-pte-ltd"
     }
   ],
   "geography": {

@@ -7,12 +7,14 @@
   ],
   "sector": "Technology",
   "title": "Geolancer user information taken and advertised for sale",
-  "summary": "The regulator’s figure covers users of the Geolancer app worldwide. The incident concerned data held by the Singapore company.",
+  "summary": "Someone took data on about 75,087 Geolancer users worldwide and offered it for sale. The records included user IDs, contact details, cities and cryptocurrency addresses. Quadrant notified those affected. Quadrant notified those affected.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
     "Email addresses",
-    "Location data"
+    "Location data",
+    "Account information",
+    "Contact details"
   ],
   "impact": {
     "value": 75087,
@@ -69,6 +71,7 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
     },
     "groups": [
+      "Account access",
       "Contact & identity",
       "Travel & location"
     ],
@@ -77,7 +80,7 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd",
     "severity": "Moderate",
-    "reason": "The reported fields include email addresses and location data. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include email addresses, location data, account information and contact details. They may identify someone or reveal personal activity.",
     "possible": "Inference of movements or routines"
   },
   "revisions": [
@@ -115,6 +118,24 @@
       "edition": "2026-12-16.4",
       "field": "regulatory",
       "reason": "The undertaking dates the operator’s notification to the PDPC about the Geolancer incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The undertaking confirms notification of affected users without a precise day.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists user IDs and telephone numbers alongside email addresses, city locations and cryptocurrency addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists user IDs and telephone numbers alongside email addresses, city locations and cryptocurrency addresses.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
     }
   ],

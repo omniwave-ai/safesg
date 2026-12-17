@@ -5,11 +5,14 @@
   "related": [],
   "sector": "Education",
   "title": "App user information accessible through a public link",
-  "summary": "The affected dataset included users of the preschool’s app. The regulator also identified a risk involving the birth certificate numbers of 607 children.",
+  "summary": "An online link made app data for about 6,521 people accessible, including email addresses, login passwords and mobile numbers. The birth certificate numbers of 607 children were also at risk. MindChamps reset all app passwords.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
-    "Identity documents"
+    "Identity documents",
+    "Email addresses",
+    "Password data",
+    "Contact details"
   ],
   "impact": {
     "value": 6521,
@@ -60,7 +63,9 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-mindchamps-preschool-limited"
     },
     "groups": [
-      "Identity documents"
+      "Identity documents",
+      "Account access",
+      "Contact & identity"
     ],
     "exposure": "Possible exposure",
     "confidence": "Possible",
@@ -81,6 +86,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-mindchamps-preschool-limited"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists email addresses, login passwords and mobile numbers for app users. It identifies a separate risk to children’s birth certificate numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-mindchamps-preschool-limited"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists email addresses, login passwords and mobile numbers for app users. It identifies a separate risk to children’s birth certificate numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-mindchamps-preschool-limited"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists email addresses, login passwords and mobile numbers for app users. It identifies a separate risk to children’s birth certificate numbers.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-mindchamps-preschool-limited"
     }
   ],

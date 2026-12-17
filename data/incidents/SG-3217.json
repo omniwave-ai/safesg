@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "Software error exposed personal details in emails",
-  "summary": "An issue in software used by the service provider caused information processed for a client to be disclosed by email.",
+  "summary": "An email error sent documents about three people to nine unintended recipients. All three people’s names and NRIC numbers were disclosed, along with two people’s bank account numbers and one person’s qualifications and work history.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -13,7 +13,10 @@
     "Contact details",
     "Email addresses",
     "Bank details",
-    "Education"
+    "Education",
+    "Names",
+    "Identity documents",
+    "Employment"
   ],
   "impact": {
     "value": 3,
@@ -69,6 +72,7 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
     },
     "groups": [
+      "Identity documents",
       "Finance",
       "Contact & identity",
       "Work & education"
@@ -78,7 +82,7 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international",
     "severity": "High",
-    "reason": "The reported fields include bank details, which could be linked to individuals.",
+    "reason": "The reported fields include identity documents and bank details, which could be linked to individuals.",
     "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
@@ -122,6 +126,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 2 dates the Employment and Employability Institute’s report concerning i-vic International.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 6 of the PDPC decision lists names and NRIC numbers for all three people, bank account numbers for two and work experience for one.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 6 of the PDPC decision lists names and NRIC numbers for all three people, bank account numbers for two and work experience for one.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 6 of the PDPC decision lists names and NRIC numbers for all three people, bank account numbers for two and work experience for one.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
     }
   ],

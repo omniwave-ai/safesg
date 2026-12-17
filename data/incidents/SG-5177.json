@@ -5,13 +5,14 @@
   "related": [],
   "sector": "Professional services",
   "title": "Parcel tracking service revealed another recipient’s details",
-  "summary": "A complainant saw another individual’s information. The PDPC found that 44,357 people were at risk of unauthorised access.",
+  "summary": "A complainant could see another person’s delivery information. The PDPC found that records for 44,357 people were at risk, including photographs of signatures.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Addresses",
-    "Contact details"
+    "Contact details",
+    "Images and video"
   ],
   "impact": {
     "value": 44357,
@@ -62,15 +63,16 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-budgetcars"
     },
     "groups": [
-      "Contact & identity"
+      "Contact & identity",
+      "Personal activity"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-budgetcars",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-budgetcars",
     "severity": "Moderate",
-    "reason": "The reported fields include names, addresses and contact details. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "reason": "The reported fields include names, addresses, contact details and images and video. They may identify someone or reveal personal activity.",
+    "possible": "Loss of personal privacy"
   },
   "revisions": [
     {
@@ -83,6 +85,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-budgetcars"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 3 identifies photographs of signatures alongside names, addresses and contact numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-budgetcars"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 3 identifies photographs of signatures alongside names, addresses and contact numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-budgetcars"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 3 identifies photographs of signatures alongside names, addresses and contact numbers.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-budgetcars"
     }
   ],

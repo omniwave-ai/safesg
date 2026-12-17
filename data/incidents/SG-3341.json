@@ -5,13 +5,16 @@
   "related": [],
   "sector": "Retail",
   "title": "Customer and staff records encrypted",
-  "summary": "The affected files covered 70 customers and 30 employees. The records included names, addresses and contact information.",
+  "summary": "Ransomware encrypted data for 70 customers and 30 employees. Both groups had names, addresses and phone numbers in the files. Employee records also included identity and passport numbers, birth dates and salaries.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Names",
     "Addresses",
-    "Contact details"
+    "Contact details",
+    "Identity documents",
+    "Dates of birth",
+    "Financial data"
   ],
   "impact": null,
   "disclosed": null,
@@ -57,6 +60,8 @@
       "source": null
     },
     "groups": [
+      "Identity documents",
+      "Finance",
       "Contact & identity"
     ],
     "exposure": "Loss of access",
@@ -96,6 +101,24 @@
       "edition": "2026-12-16.4",
       "field": "discovered",
       "reason": "The undertaking says employees first discovered the incident when they could not access files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC identifies NRIC and passport numbers, dates of birth and salaries specifically in the employee records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC identifies NRIC and passport numbers, dates of birth and salaries specifically in the employee records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC identifies NRIC and passport numbers, dates of birth and salaries specifically in the employee records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd"
     }
   ],

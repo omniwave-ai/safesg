@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "Ransomware made law firm files inaccessible",
-  "summary": "The encrypted records included identity and passport details, photographs and contact information.",
+  "summary": "Ransomware made information for about 4,000 people inaccessible. The records included identity and passport numbers, photographs, email addresses and dates of birth. The PDPC found no evidence of data theft.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -13,7 +13,9 @@
     "Addresses",
     "Identity documents",
     "Contact details",
-    "Dates of birth"
+    "Dates of birth",
+    "Email addresses",
+    "Images and video"
   ],
   "impact": {
     "value": 4000,
@@ -65,7 +67,8 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Contact & identity",
+      "Personal activity"
     ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
@@ -98,6 +101,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The undertaking dates SC Wong Law Chambers’ ransomware notification to 2 August.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists email addresses and photographs among the encrypted records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists email addresses and photographs among the encrypted records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists email addresses and photographs among the encrypted records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc"
     }
   ],

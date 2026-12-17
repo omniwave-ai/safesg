@@ -7,13 +7,20 @@
   ],
   "sector": "Recruitment",
   "title": "Employee and applicant files taken and deleted",
-  "summary": "The incident affected a shared system. The regulator described data for 3,885 people held by Aerospec and a further dataset covering 200 people held by Jobsite. Overlap is unknown.",
+  "summary": "Aerospec held employment and applicant records for 3,885 people, including identity, pay and bank details. Jobsite held work pass information for 200 people, including passport, salary and education details. The groups may overlap.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Names",
     "Addresses",
-    "Contact details"
+    "Contact details",
+    "Email addresses",
+    "Identity documents",
+    "Employment",
+    "Dates of birth",
+    "Bank details",
+    "Financial data",
+    "Education"
   ],
   "impact": null,
   "disclosed": null,
@@ -51,7 +58,9 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Copied or taken"
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Separate groups only",
@@ -60,15 +69,18 @@
       "source": null
     },
     "groups": [
-      "Contact & identity"
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd",
-    "severity": "Moderate",
-    "reason": "The reported fields include names, addresses and contact details. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents, bank details and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -93,6 +105,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists employment, bank and salary details for Aerospec records and education details for Jobsite work pass applications. Both sets included passport information and dates of birth.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists employment, bank and salary details for Aerospec records and education details for Jobsite work pass applications. Both sets included passport information and dates of birth.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC reports that the attacker copied and deleted data held by Aerospec and Jobsite.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-aerospec-supplies-pte-ltd-jobsitecom-pte-ltd"
     }
   ],

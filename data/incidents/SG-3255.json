@@ -8,7 +8,12 @@
   "summary": "The PDPC described a ransomware incident affecting the names and contact information of about 3,073 people.",
   "status": "Confirmed",
   "category": "Ransomware",
-  "information": [],
+  "information": [
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Contact details"
+  ],
   "impact": {
     "value": 3073,
     "unit": "people",
@@ -57,11 +62,13 @@
       "qualifier": null,
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-seriously-keto"
     },
-    "groups": [],
+    "groups": [
+      "Contact & identity"
+    ],
     "exposure": "Unknown",
     "confidence": "Undetermined",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-seriously-keto",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-seriously-keto",
     "severity": "Unassessed",
     "reason": "The record does not establish access to the personal data with enough certainty.",
     "possible": null
@@ -101,6 +108,18 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 dates Seriously Keto’s notification. The PDPC describes the start of the infection only approximately.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-seriously-keto"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 1 identifies names, addresses, email addresses and telephone numbers among the data affected by ransomware.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-seriously-keto"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "Paragraph 1 identifies names, addresses, email addresses and telephone numbers among the data affected by ransomware.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-seriously-keto"
     }
   ],

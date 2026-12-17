@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Food services",
   "title": "Ransomware made salary and bank data inaccessible",
-  "summary": "Affected files contained contact details and identity numbers as well as salary and bank information. Encryption prevented access to the records.",
+  "summary": "Ransomware made records for 12,000 people inaccessible. The files included email addresses, phone numbers, identity numbers, salaries and bank details. The PDPC found no evidence of data theft.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -14,7 +14,8 @@
     "Identity documents",
     "Contact details",
     "Financial data",
-    "Bank details"
+    "Bank details",
+    "Email addresses"
   ],
   "impact": {
     "value": 12000,
@@ -100,6 +101,18 @@
       "edition": "2026-12-16.4",
       "field": "regulatory",
       "reason": "The undertaking records the date the PDPC received the report from RE&S Enterprises.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-res-enterprises-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC explicitly includes email addresses among the encrypted records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-res-enterprises-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC explicitly includes email addresses among the encrypted records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-res-enterprises-pte-ltd"
     }
   ],

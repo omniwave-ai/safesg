@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Food services",
   "title": "Ransomware affected business systems and backups",
-  "summary": "Affected information included employee identifiers, bank account numbers, names and contact details. The regulator also described deletion of backup data.",
+  "summary": "Ransomware encrypted systems and deleted backup data. The incident affected 5,937 people. Records included employee IDs, bank account numbers and contact details. The company confirmed data was taken from a server holding personal information.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -13,7 +13,8 @@
     "Contact details",
     "Addresses",
     "Bank details",
-    "Email addresses"
+    "Email addresses",
+    "Employment"
   ],
   "impact": {
     "value": 5937,
@@ -70,7 +71,8 @@
     },
     "groups": [
       "Finance",
-      "Contact & identity"
+      "Contact & identity",
+      "Work & education"
     ],
     "exposure": "Unknown",
     "confidence": "Undetermined",
@@ -109,6 +111,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The PDPC received Coca-Cola Singapore Beverages’ notification on 13 October.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC lists employee identification numbers alongside personal contact and bank details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC lists employee identification numbers alongside personal contact and bank details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The PDPC lists employee identification numbers alongside personal contact and bank details.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-coca-cola-singapore-beverages-pte-ltd"
     }
   ],

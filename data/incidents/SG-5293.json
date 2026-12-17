@@ -7,7 +7,7 @@
   ],
   "sector": "Engineering",
   "title": "Information on two Singapore companies’ staff and vendors was taken",
-  "summary": "The incident affected 126 people linked to Belden and 63 linked to Grass Valley. The PDPC considered the organisations’ overseas data transfers.",
+  "summary": "An intruder copied data relating to 126 people linked to Belden Singapore and 63 linked to Grass Valley Singapore. The records included contact details, identity numbers, photographs, salary and tax information.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -17,7 +17,9 @@
     "Dates of birth",
     "Identity documents",
     "Images and video",
-    "Financial data"
+    "Financial data",
+    "Names",
+    "Addresses"
   ],
   "impact": null,
   "disclosed": null,
@@ -148,6 +150,18 @@
       "edition": "2026-12-16.8",
       "field": "regulatory",
       "reason": "Paragraph 2 gives 19 and 20 November for the two organisations. This records the first report only, without attributing it to either company.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "Paragraph 7 of the PDPC decision identifies names and addresses among the data taken from the two companies.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "Paragraph 7 of the PDPC decision identifies names and addresses among the data taken from the two companies.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
     }
   ],

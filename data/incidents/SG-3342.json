@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Travel",
   "title": "Five corporate email accounts accessed",
-  "summary": "The affected mailboxes contained information relating to about 37,623 people, most of them customers. Information varied between accounts.",
+  "summary": "Five mailboxes held information on about 37,623 people, mostly customers. Records varied and included passport details, employment and health information. A customer paid US$139,000 after receiving fraudulent payment instructions.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -16,7 +16,8 @@
     "Identity documents",
     "Images and video",
     "Dates of birth",
-    "Health context"
+    "Health context",
+    "Employment"
   ],
   "impact": {
     "value": 37623,
@@ -62,7 +63,13 @@
       "scope_note": {
         "label": "Access to the mailboxes was established. The number associated with their contents cannot show which records the intruder actually read.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jet-aviation-asia-pacific-pte-ltd"
-      }
+      },
+      "consequences": [
+        {
+          "label": "The attacker used false payment instructions to divert a customer payment of US$139,000.",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jet-aviation-asia-pacific-pte-ltd"
+        }
+      ]
     },
     "scale": {
       "band": "Unknown",
@@ -75,6 +82,7 @@
       "Identity documents",
       "Health",
       "Contact & identity",
+      "Work & education",
       "Personal activity"
     ],
     "exposure": "Possible exposure",
@@ -108,6 +116,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jet-aviation-asia-pacific-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "summary",
+      "reason": "The PDPC includes employment information among the personal data in five mailboxes. The information varied by person.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jet-aviation-asia-pacific-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "information",
+      "reason": "The PDPC includes employment information among the personal data in five mailboxes. The information varied by person.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jet-aviation-asia-pacific-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.13",
+      "field": "profile",
+      "reason": "The undertaking confirms diversion of one payment. It does not establish which personal records were read.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jet-aviation-asia-pacific-pte-ltd"
     }
   ],
