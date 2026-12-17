@@ -71,18 +71,18 @@ def run(db, grouped, limit, news_limit=0):
         ):
             continue
         row = db.execute(
-            """SELECT e.digest,e.published,e.title,r.checked
+            """SELECT e.digest,e.published,e.title,r.checked,r.error
               FROM evidence e LEFT JOIN revisions r USING(url)
               WHERE e.url=? AND e.error is null AND e.digest IS NOT NULL
               AND (r.checked IS NULL OR r.checked<=?)""",
             (url, urgent_cutoff if fresh else news_cutoff if news else cutoff),
         ).fetchone()
-        if row:
-            digest, day, title, checked = row
+        if row and not verify.cooling_down(url, row[3], row[4]):
+            digest, day, title, checked, _ = row
             (recent if fresh else reporting if news else eligible).append(
                 (checked or "", url, origin, digest, day, title)
             )
-    count = errors = 0
+    count = errors = blocked = 0
     priority = sorted(recent)[:min(limit, 4)]
     for _, url, origin, baseline, day, title in (
         priority + sorted(eligible)[:limit] + sorted(reporting)[:news_limit]
@@ -106,6 +106,9 @@ def run(db, grouped, limit, news_limit=0):
             errors += 1
             state = "unavailable"
             error = type(exc).__name__ + " " + str(exc)[:100]
+            if verify.denied_article(url, exc):
+                blocked += 1
+                error = verify.ARTICLE_DENIED
         with db:
             db.execute(
                 "INSERT OR REPLACE INTO revisions VALUES(?,?,?,?,?,?,?)",
@@ -151,6 +154,7 @@ def run(db, grouped, limit, news_limit=0):
         recent_attempts=len(priority),
         news_attempts=min(len(reporting), news_limit) + sum(direct.publisher(r[2])[1] != "primary" for r in priority),
         failed=errors,
+        blocked_articles=blocked,
         unavailable=problems,
         changes=changes,
     )

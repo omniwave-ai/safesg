@@ -1,6 +1,6 @@
 """Private, bounded public source triage. No path from a model response to public files."""
 import argparse
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -12,6 +12,7 @@ import sys
 import tempfile
 import time
 from urllib.parse import urlsplit
+from urllib.error import HTTPError
 from urllib.request import Request, HTTPRedirectHandler, HTTPSHandler, build_opener
 import ssl
 
@@ -179,17 +180,43 @@ def save(db, url, published, title, text):
         )
 
 
+ARTICLE_DENIED = "HTTPError HTTP Error 403: Forbidden"
+
+
+def news_article(url):
+    info = direct.publisher(url)
+    return bool(
+        info and info[1] in ("news", "independent") and url not in direct.FEEDS.values()
+    )
+
+
+def denied_article(url, exc):
+    # An individual story may be restricted even when its feed works.
+    # Never downgrade a feed, official notice, parser or network failure.
+    return isinstance(exc, HTTPError) and exc.code == 403 and news_article(url)
+
+
+def cooling_down(url, checked, error):
+    if error != ARTICLE_DENIED or not checked or not news_article(url):
+        return False
+    try:
+        last = datetime.fromisoformat(checked.replace("Z", "+00:00"))
+        return timedelta(0) <= datetime.now(timezone.utc) - last < timedelta(days=1)
+    except (ValueError, TypeError):
+        return False
+
+
 def collect(db, limit, include_index=False, citations_only=False):
     # Rotate past failed pages. Never treat an exception as a clean check.
     pending = db.execute(
-        """SELECT c.url,(SELECT original_url FROM observations o WHERE o.url=c.url ORDER BY checked DESC LIMIT 1) AS origin
+        """SELECT c.url,(SELECT original_url FROM observations o WHERE o.url=c.url ORDER BY checked DESC LIMIT 1) AS origin,e.checked,e.error
         FROM candidates c LEFT JOIN evidence e USING(url)
         WHERE (c.disposition='review' OR (c.disposition='retry' AND EXISTS (SELECT 1 FROM observations o WHERE o.url=c.url)) OR (? AND c.disposition IN ('matched','indexed'))) AND (e.url IS NULL OR e.error IS NOT NULL)
         ORDER BY e.checked, c.first_seen DESC, c.url""",
         (include_index,),
     ).fetchall()
-    count = failed = 0
-    for url, origin in pending:
+    count = failed = blocked = deferred = 0
+    for url, origin, checked, error in pending:
         if citations_only and (
             not direct.publisher(url)
             or not db.execute(
@@ -200,6 +227,9 @@ def collect(db, limit, include_index=False, citations_only=False):
         if count >= limit:
             break
         if not allowed(url) or (direct.publisher(url) and not origin):
+            continue
+        if cooling_down(url, checked, error):
+            deferred += 1
             continue
         count += 1
         try:
@@ -216,13 +246,22 @@ def collect(db, limit, include_index=False, citations_only=False):
                 save(db, url, *parse(get(url)))
         except Exception as exc:
             failed += 1
+            message = type(exc).__name__ + " " + str(exc)[:100]
+            if denied_article(url, exc):
+                blocked += 1
+                message = ARTICLE_DENIED
             with db:
                 db.execute(
                     "INSERT OR REPLACE INTO evidence(url,checked,error) VALUES(?,?,?)",
-                    (url, now(), type(exc).__name__ + " " + str(exc)[:100]),
+                    (url, now(), message),
                 )
         time.sleep(0.5)
-    return {"fetched": count - failed, "fetch_errors": failed}
+    return dict(
+        fetched=count - failed,
+        fetch_errors=failed,
+        blocked_articles=blocked,
+        deferred_articles=deferred,
+    )
 
 
 def prompt(row):

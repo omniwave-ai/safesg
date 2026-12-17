@@ -170,23 +170,44 @@ def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
         if not report["discovery_ok"]:
             report["errors"].append("discovery incomplete, inspect checks table")
         report.update(verify.collect(db, limit))
-        if report["fetch_errors"]:
+        if report["fetch_errors"] != report["blocked_articles"]:
             report["errors"].append("fetch incomplete, inspect review queue")
         if citations:
             crosscheck.register(db, grouped)
             report["citation_fetch"] = verify.collect(
                 db, citations, True, citations_only=True
             )
-            if report["citation_fetch"]["fetch_errors"]:
+            citation = report["citation_fetch"]
+            if citation["fetch_errors"] != citation["blocked_articles"]:
                 report["errors"].append("citation retrieval incomplete")
         report["rechecks"] = recheck.run(
             db, grouped, refresh, news_limit=2 if refresh else 0
         )
-        if report["rechecks"]["failed"]:
+        if report["rechecks"]["failed"] != report["rechecks"]["blocked_articles"]:
             report["errors"].append("source recheck incomplete")
         report["screened"] = verify.screen(db, batch, include_impact=True)
     except Exception as e:
         report["errors"].append(type(e).__name__ + " " + str(e)[:120])
+    # Private backlog includes earlier denials even when no retry was due.
+    blocked = {
+        url for (url,) in db.execute(
+            """SELECT e.url FROM evidence e JOIN candidates c USING(url)
+               WHERE e.error=? AND c.disposition IN ('review','hold','retry','matched','indexed')""",
+            (verify.ARTICLE_DENIED,),
+        )
+        if verify.news_article(url)
+    }
+    blocked.update(
+        row["url"] for row in report.get("rechecks", {}).get("unavailable", [])
+        if row["error"] == verify.ARTICLE_DENIED and verify.news_article(row["url"])
+    )
+    report["article_access"] = {
+        "denied_this_cycle": sum(
+            part.get("blocked_articles", 0)
+            for part in (report, report.get("citation_fetch", {}), report.get("rechecks", {}))
+        ),
+        "unresolved": len(blocked),
+    }
     report["candidates_by_status"] = dict(
         db.execute("SELECT disposition,COUNT(*) FROM candidates GROUP BY disposition")
     )
