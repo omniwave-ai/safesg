@@ -11,6 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "collectors"))
 import discover
 import discovery_week as week
+import early
 import verify
 
 MONDAY = "2026-12-13T16:00:00+00:00"
@@ -167,6 +168,92 @@ class CompletedWeek(unittest.TestCase):
         self.assertEqual(data["independent"][NEWS]["intake_period"], "later")
         self.assertEqual(data["independent"][NEWS]["reviewed_at"], MONDAY)
 
+    def test_reports_retrieval_and_events_use_distinct_denominators(self):
+        stamp = "2026-12-10T07:00:00Z"
+        discover.run(self.db, "cna", xml(NEWS, "Data breach"), set(), stamp)
+        self.db.executemany(
+            "insert into evidence(url,checked,published,digest,error) values(?,?,?,?,?)",
+            [
+                (NEWS, stamp, "2026-12-10", "hash", None),
+                (ALT, stamp, "2026-12-10", None, "403"),
+                (OUT, stamp, "2026-12-09", "hash", None),
+            ],
+        )
+        rows = [
+            dict(example(NEWS), event="A"),
+            dict(example(ALT), event="A"),
+            dict(example(OUT), event="B"),
+            example(NEWS + "4"),
+        ]
+        data = self.validate(rows)
+        self.assertEqual(
+            data["summary"]["sample_events"],
+            dict(
+                ungrouped_reports=1,
+                total=2,
+                observed=1,
+                observed_in_period=1,
+                multiple_hosts=1,
+            ),
+        )
+        self.assertEqual(
+            data["summary"]["sample_feed_day"], {"same_day": 1, "no_feed_receipt": 3}
+        )
+        self.assertEqual(
+            data["summary"]["sample_retrieval"],
+            dict(date_match=1, failed=1, date_conflict=1, no_receipt=1),
+        )
+        self.assertNotIn("decision", data["independent"][NEWS])
+
+    def test_earliest_feed_receipt_survives_imports_replays_and_later_polls(self):
+        self.db.execute(
+            "insert into candidates values (?,?,?,?)",
+            (NEWS, "citation", "2026-12-09T03:00:00Z", "matched"),
+        )
+        for stamp in ("2026-12-10T19:00:00Z", MONDAY):
+            discover.run(self.db, "cna", xml(NEWS, "Data breach"), {NEWS}, stamp)
+        rows = [dict(example(NEWS), event="A")]
+        result = self.validate(rows)["independent"][NEWS]
+        self.assertNotIn("candidate_first_seen", result)
+        self.assertEqual(result["feed_day"], "later")
+        self.assertEqual(result["intake_period"], "unknown")
+        seen = int(week.local_stamp("2026-12-10T15:30:00Z").timestamp() * 1000)
+        item = dict(
+            url=NEWS, key="cna", fingerprint="7" * 64, seen=seen, changed=seen + 3000
+        )
+        batch = dict(
+            entries=[item],
+            completed=seen + 4000,
+            checks={k: 200 for k in early.NEWS},
+            overflow=False,
+        )
+        for _ in range(2):
+            self.assertEqual(
+                early.process(self.db, batch, {NEWS}, set(), seen + 5000)["added"], 0
+            )
+        result = self.validate(rows)["independent"][NEWS]
+        self.assertEqual(result["feed_day"], "same_day")
+        self.assertNotIn("candidate_first_seen", result)
+        self.assertEqual(
+            self.db.execute("select source from candidates").fetchall(), [("citation",)]
+        )
+
+    def test_preview_reads_legacy_database_and_leaves_week_open(self):
+        self.db.execute("drop table news_receipts")
+        self.db.commit()
+        dest = sqlite3.connect(self.local / "discovery.sqlite")
+        self.db.backup(dest)
+        dest.close()
+        (self.local / "cycle.lock").touch()
+        week.save(self.local / "review.json", review("2026-12-10T17:00:00Z"))
+        week.save(self.local / "discovery-sample.json", [example(NEWS)])
+        with patch.object(week.crosscheck, "sources", return_value={}):
+            result = week.preview(self.local)
+        self.assertTrue(result["provisional"])
+        self.assertEqual(result["window_sgt"], ["2026-12-07", "2026-12-11"])
+        self.assertFalse(result["publication_authorised"])
+        self.assertEqual(list(self.folder.iterdir()), [])
+
     def test_independent_sample_rejects_duplicate_unsupported_and_unearned_decision(
         self,
     ):
@@ -175,6 +262,8 @@ class CompletedWeek(unittest.TestCase):
             [example("https://example.com/news")],
             [dict(example(NEWS), reviewed_at=MONDAY)],
             [dict(example(NEWS), decision="include")],
+            [dict(example(NEWS), event="A B")],
+            [dict(example(NEWS), event="A", assessment="context")],
             [
                 dict(
                     example(NEWS),

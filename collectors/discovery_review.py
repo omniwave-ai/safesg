@@ -73,6 +73,8 @@ def headline_replay(db, grouped, check_missing=0):
 def channels(db):
     """An imported citation or a name match is never a feed observation."""
     rows = "select source,url from observations"
+    if has_receipts(db):
+        rows += " union select source,url from news_receipts"
     if db.execute(
         "select 1 from sqlite_master where type='table' and name='early_news'"
     ).fetchone():
@@ -127,7 +129,29 @@ def first_editions(folder, urls):
     return found
 
 
+def has_receipts(db):
+    return (
+        db.execute(
+            "select 1 from sqlite_master where type='table' and name='news_receipts'"
+        ).fetchone()
+        is not None
+    )
+
+
 def stages(db, url, day, feeds):
+    result = {}
+    if feeds and has_receipts(db):
+        stamps = [
+            stamp
+            for source, stamp in db.execute(
+                "select source,seen from news_receipts where url=?", (url,)
+            )
+            if source in feeds
+        ]
+        if stamps:
+            result["earliest_feed_receipt"] = min(
+                stamps, key=lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
+            )
     # Exclude imports, including URLs initially seeded from the register.
     row = db.execute(
         """select c.source,c.first_seen,min(s.checked) from candidates c
@@ -135,15 +159,17 @@ def stages(db, url, day, feeds):
         (url,),
     ).fetchone()
     if not row or row[0] not in feeds:
-        return {}
+        return result
     seen = datetime.fromisoformat(row[1].replace("Z", "+00:00"))
     if seen.tzinfo is None:
-        return {}
+        return result
     lag = (seen.astimezone(direct.SGT).date() - date.fromisoformat(day)).days
-    result = {
-        "candidate_first_seen": row[1],
-        "publication_to_intake_days": lag if lag >= 0 else None,
-    }
+    result.update(
+        {
+            "candidate_first_seen": row[1],
+            "publication_to_intake_days": lag if lag >= 0 else None,
+        }
+    )
     if row[2]:
         screened = datetime.fromisoformat(row[2].replace("Z", "+00:00"))
         if screened.tzinfo is not None and screened >= seen:

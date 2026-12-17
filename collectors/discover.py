@@ -93,6 +93,8 @@ def run(store, key, body, known, stamp, indexed=frozenset(), *, sample=None):
             if not normalized:
                 continue
             linked += int(normalized in known)
+            if key in early.NEWS:
+                early.observe_news(store, key, normalized, stamp)
             store.execute(
                 """INSERT INTO observations VALUES(?,?,?,?)
              ON CONFLICT(source,url) DO UPDATE SET checked=excluded.checked,
@@ -153,6 +155,7 @@ def init(db):
     CREATE TABLE IF NOT EXISTS rolling(url TEXT, digest TEXT, title TEXT, first_seen TEXT, PRIMARY KEY(url,digest));
     CREATE TABLE IF NOT EXISTS candidates(url TEXT PRIMARY KEY, source TEXT, first_seen TEXT, disposition TEXT);
     CREATE TABLE IF NOT EXISTS observations(source TEXT,url TEXT,original_url TEXT,checked TEXT,PRIMARY KEY(source,url));
+    CREATE TABLE IF NOT EXISTS news_receipts(source TEXT,url TEXT,seen TEXT,PRIMARY KEY(source,url));
     CREATE TABLE IF NOT EXISTS checks(source TEXT, checked_at TEXT, count INTEGER, fingerprint TEXT, error TEXT);
     """
     )

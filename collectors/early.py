@@ -51,6 +51,16 @@ def read(settings, operation="read"):
         return json.loads(response.read(512000))
 
 
+def observe_news(db, key, url, stamp):
+    """Keep earliest recorded feed evidence, even when a citation came first."""
+    db.execute(
+        """insert into news_receipts(source,url,seen) values (?,?,?)
+        on conflict(source,url) do update set seen=excluded.seen
+        where julianday(excluded.seen) < julianday(news_receipts.seen)""",
+        (key, url, stamp),
+    )
+
+
 def process(db, batch, known, indexed, now):
     if (
         not batch
@@ -90,12 +100,13 @@ def process(db, batch, known, indexed, now):
                 rejected += 1
                 continue
             normalized = url.rstrip("/")
+            stamp = datetime.fromtimestamp(row["seen"] / 1000, timezone.utc).isoformat()
+            observe_news(db, k, normalized, stamp)
             prior = db.execute(
                 "select fingerprint,changed from early_news where url=?", (normalized,)
             ).fetchone()
             if prior and prior[1] >= row["changed"]:
                 continue
-            stamp = datetime.fromtimestamp(row["seen"] / 1000, timezone.utc).isoformat()
             if prior and prior[0] != row["fingerprint"]:
                 changed.append(url)
             db.execute(
