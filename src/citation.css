@@ -1,0 +1,76 @@
+/* Without JS the sections remain readable in the regular article flow. */
+.record-tools {
+  display: none;
+}
+.copy-enabled .record-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: -3px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.record-tools button {
+  height: auto;
+  min-width: var(--control-size);
+  min-height: var(--control-size);
+  padding: 0 2px;
+  color: #1c55b7;
+  font-size: var(--label-size);
+  font-weight: 550;
+  border-radius: 4px;
+  box-shadow: none;
+  background: none;
+}
+.record-tools button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.record-tools + .lead {
+  margin-top: 0;
+}
+#record-evidence h2,
+#record-corrections h2,
+.record-citation summary {
+  scroll-margin-top: 24px;
+}
+#record-evidence ol,
+#record-corrections ul {
+  padding-inline-start: 22px;
+}
+#record-evidence li + li,
+#record-corrections li + li {
+  margin-top: 12px;
+}
+#record-evidence li > a,
+#record-corrections p a {
+  color: #1c55b7;
+  font-weight: 550;
+}
+#record-evidence li .note {
+  display: block;
+  margin-top: 3px;
+  max-width: 74ch;
+}
+.revision-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  color: #1c55b7;
+  font-size: var(--meta-size);
+}
+.revision-links .cite {
+  padding-block: 6px;
+  margin: 0;
+  font-size: inherit;
+}
+.record-citation .citation-current {
+  display: inline-block;
+  margin-inline-start: 12px;
+  padding-block: 10px;
+}
+@media print {
+  .copy-enabled .record-tools,
+  .copy-enabled .record-citation .copy-record {
+    display: none;
+  }
+}

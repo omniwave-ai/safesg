@@ -1,12 +1,30 @@
 import briefs from "../data/briefs.json" with { type: "json" };
 import { origin } from "./pages.js";
 import { mountChanges } from "./edition-changes.js";
-import { esc, searchRecords } from "./model.js";
+import { esc, impact, searchRecords } from "./model.js";
 import { brand, resetButton, searchBox, rankedCount } from "./reading.js";
 import { historyPage, stamp, matchNames } from "./organisation.js";
 import { organisations, workTypes, worklists, workCSV } from "./public-data.js";
 
 export const libraryPages = ["organisations", "worklists", "releases", "api"];
+
+// A published figure can be useful even when it cannot support a people count.
+export function taskCount(r) {
+  const { people, basis } = r.profile.scale;
+  if (people != null) return rankedCount(r);
+  if (!r.impact)
+    return r.figures?.length
+      ? "Separate figures only · A combined total is unknown"
+      : "No total reported";
+  const reason =
+    {
+      "Possible number or upper bound": "Possible extent only",
+      "No distinct people count": "Distinct people unknown",
+      "Extent unconfirmed": "Exposure unconfirmed",
+      "Lower bound only": "Minimum only",
+    }[basis] || basis;
+  return impact(r) + " · " + reason;
+}
 
 const entryCount = (n) => n + " incident" + (n === 1 ? "" : "s");
 const source = (url, text) =>
@@ -62,7 +80,7 @@ function apiPage(records, release) {
     ["organisations.json", "Organisation names and incident IDs"],
     ["worklists.json", "Contributor tasks and incident IDs"],
   ];
-  return `<h1>Read-only API</h1><p>Download the register and its supporting evidence as JSON. Edition ${esc(release.version)} contains ${entryCount(records.length)}.</p>
+  return `<h1>Read-only API</h1><p>Download the register and its supporting evidence as JSON. Edition ${esc(release.version)} contains ${entryCount(records.length)}. <a href="#research">Research downloads →</a></p>
  <p class=note>${location.protocol === "file:" ? "You’re viewing a local copy. Open the files below or serve the site locally to try the example." : "Use GET requests from this site’s origin. No key is required."}</p>
  ${links.map(([path, label]) => `<div class=resource-row><a href="api/v1/${path}"><code>api/v1/${path}</code></a><span>${label}</span></div>`).join("")}
  <h2>Read an incident</h2><p>With the site served over HTTP, run this JavaScript on the site. Each summary has a record path relative to the API directory.</p>
@@ -111,7 +129,7 @@ export function mountLibrary(
     });
   } else
     html = `<h1>${work ? "Contributor tasks" : "Organisation histories"}</h1>
-  <p>${work ? "Find a public source to help fill a gap in the register." : "Search " + groups.size + " organisations across " + records.length + " incidents."}</p>
+  <p>${work ? 'Pick one fact to check against a public source. <a href="#contribute">Try a starter task →</a>' : "Search " + groups.size + " organisations across " + records.length + " incidents."}</p>
   <div class="library-filter filter-row">${searchBox("library-q", work ? "incidents" : "organisations")}
   <select id=library-mode aria-label="${work ? "Task" : "Incidents per organisation"}">${
     work
@@ -188,9 +206,9 @@ export function mountLibrary(
             : pack("organisations", { ...state, id: r.id });
           return `<div class=library-entry><div><a class=library-link href="${esc(href)}">${brand(r)}<b>${esc(r.organisation)}</b></a>
    ${via?.name ? `<span>${via.label} · ${esc(via.name)}</span>` : ""}<span>${work || via?.row ? (via?.row || r).id + " · " : ""}${stamp(via?.row || r)}</span>
-   ${work ? `<p>${esc(r.title)}</p><small>${esc(rankedCount(r))} · ${esc(r.profile.severity)} impact</small>` : ""}</div>${
+   ${work ? `<p>${esc(r.title)}</p><small>${esc(taskCount(r))} · ${esc(r.profile.severity)} impact</small>` : ""}</div>${
      work
-       ? `<a class=prepare href="${esc(pack("contribute", { ...state, task: key, id: r.id }))}">Prepare correction →</a>`
+       ? `<a class=prepare aria-label="Prepare correction for ${esc(r.organisation)} · ${r.id}" href="${esc(pack("contribute", { ...state, task: key, id: r.id }))}">Prepare correction →</a>`
        : `<span>${entryCount(item.length)}${via?.row && item.length > 1 ? " total" : ""} →</span>`
    }</div>`;
         })

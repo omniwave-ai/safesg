@@ -1,0 +1,126 @@
+.resource-page :is(p, li, dd) {
+  text-wrap: pretty;
+}
+.resource-page .resource-links {
+  display: flex;
+  gap: 6px 22px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 14px 0;
+}
+.resource-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--text-size);
+  font-weight: 550;
+}
+.metric-lines {
+  margin: 10px 0 22px;
+  font-size: var(--text-size);
+}
+.metric-lines > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 30%) 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.metric-lines dt {
+  font-weight: 600;
+}
+.metric-lines dd {
+  margin: 0;
+  color: #454650;
+}
+.metric-lines b {
+  font-weight: 680;
+  color: var(--ink);
+}
+.example-box {
+  background: #f0f5ff;
+  padding: 18px 20px;
+  border-radius: 14px;
+  margin: 24px 0 16px;
+  font-size: var(--text-size);
+}
+article .example-box h2 {
+  margin-top: 0;
+  font-size: 1.14rem;
+  line-height: 1.32;
+}
+article .example-box p {
+  color: #273b61;
+  margin-bottom: 8px;
+}
+.resource-page li {
+  margin-bottom: 10px;
+  font-size: var(--text-size);
+}
+.resource-page .record-citation input {
+  max-width: 100%;
+  width: 100%;
+}
+.resource-page code {
+  font-family: Jet, monospace;
+  font-size: 0.87em;
+}
+.resource-page .note {
+  font-size: var(--label-size);
+}
+@media (max-width: 620px) {
+  .metric-lines > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .resource-page .resource-links {
+    column-gap: 15px;
+    row-gap: 0;
+  }
+  .example-box {
+    padding: 16px;
+  }
+}
+.snapshot .details-link {
+  display: inline-block;
+  padding: 12px 0;
+}
+.snapshot .edition-tag {
+  display: block;
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: #525d72;
+  margin: 0 0 12px;
+}
+.snapshot .resource-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 16px;
+}
+.snapshot li {
+  font-size: var(--text-size);
+  margin-bottom: 10px;
+}
+.snapshot .record-citation {
+  margin-top: 18px;
+}
+.snapshot .record-citation input {
+  width: 100%;
+  max-width: 100%;
+}
+.snapshot pre {
+  font:
+    13px/1.55 Jet,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: #f6f7fa;
+}
+@media print {
+  .snapshot button,
+  .snapshot .details-link {
+    display: none;
+  }
+}

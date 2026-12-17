@@ -71,11 +71,13 @@ export function scannerFooter(health, id = "", live = false, nested = !!id) {
     <div><strong>Evidence</strong>
       <a href="${base}#sources">Sources &amp; coverage</a>
       <a href="${base}#archive">PDPC index</a>
-      <a href="${base}#method">Methodology</a></div>
+      <a href="${base}#method">Methodology</a>
+      <a href="${base}#newsroom">For journalists</a></div>
     <div><strong>Data</strong>
       <a href="${base}#data">Open data</a>
       <a href="${base}#releases">Dataset releases</a>
-      <a href="${base}#api">API</a></div>
+      <a href="${base}#api">API</a>
+      <a href="${base}#research">Research</a></div>
     <div><strong>Project</strong>
       <a href="${base}#worklists">Contributor tasks</a>
       <a href="https://github.com/omniwave-ai/safesg">GitHub ↗</a>

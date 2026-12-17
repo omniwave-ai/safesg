@@ -1,16 +1,38 @@
 # Contributing to SafeSG
 
-## Contribute an organisation mark
-
-Run `node scripts/marks.mjs > marks-to-review.csv` after installing dependencies. It lists organisations still shown as text, with recent disclosures first. Keep the generated worklist local. Check the exact entity, service and period against the incident sources. Supply an official website or app listing, a link to the original artwork and any usage conditions. A new owner of a former domain may be unrelated.
-
-For approved artwork, add a local PNG, JPEG, WebP or ICO data URI to `src/brands.json` keyed by the exact organisation. Include the HTTPS asset URL in `source` and the publisher page in `page` if different. Use `dark` only for a white mark that needs contrast. Run the site checks and inspect its size on mobile. Keep uncertain names as plain text. Third-party marks are excluded from the open licences.
-
 ## Suggest an incident or correction
 
-Use primary sources, original news reports and independent publications. Leave other breach databases out of discovery and citations. Start with the public notice URL, the affected service, the Singapore connection, the relevant dates and what the source establishes. For a correction, include the existing SG identifier. Do not send leaked files, credentials, identity numbers, private email or exposed personal data. The site can prepare a suggestion locally. Use the [public evidence form](https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml) or open a pull request. Everything submitted is public.
+**One fact and one public source are enough to get started.** No coding, installation or pull request required.
+
+1. Pick a [starter task](https://breaches.01-digital.com/#contribute) or [search the register](https://breaches.01-digital.com/#register?mode=listed&days=0) for the organisation and service. Keep the SG ID for an existing incident.
+2. Open an organisation’s public notice, a regulator’s decision, a filing or original reporting. Give its link, publication date, Singapore connection and a sentence explaining the fact. Point to a page or paragraph if possible. For a count, say what was counted, where and whether it was an estimate. Leave other breach databases out of discovery and citations. An outage alone cannot establish exposure.
+3. Use the [public evidence form](https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml). GitHub shows your submission and account publicly. If a search came up empty, link the starting source, say where you looked and leave the answer open.
+
+**Without a GitHub account**, use **Copy template** on the [contribution page](https://breaches.01-digital.com/#contribute?new=1), fill it in and email the text to [hello@01-digital.com](mailto:hello@01-digital.com?subject=SafeSG%20evidence) with SafeSG and the record ID in the subject. This is sponsor 01 Digital’s general inbox. Copying or downloading a template sends nothing. Email reveals your sender address to the recipient.
+
+**Public evidence only.** Keep leaked files, screenshots, identifying details, credentials, private correspondence and links with access tokens out of both channels. Report an unpatched vulnerability directly to the affected service’s security channel.
+
+### Five ways to start
+
+| Record | One question |
+| --- | --- |
+| [Secura Group · SG-0047](https://breaches.01-digital.com/#contribute?task=starter&id=SG-0047) | Are the SGX announcement and its attachment independent accounts? What does the unit “shareholders” cover? |
+| [Mobile Guardian · SG-2027](https://breaches.01-digital.com/#contribute?task=starter&id=SG-2027) | Who received the ministry’s email, and when? Check paragraphs 12 and 13 for any count of records viewed. |
+| [Love, Bonito · SG-3225](https://breaches.01-digital.com/#contribute?task=starter&id=SG-3225) | Where do the Singapore and wider counts come from? Does one include the other? |
+| [Chicha San Chen · SG-2029](https://breaches.01-digital.com/#contribute?task=starter&id=SG-2029) | Which source disclosed the incident first? What did the later figure measure? |
+| [GrabCar · SG-3550](https://breaches.01-digital.com/#contribute?task=starter&id=SG-3550) | Can you find a dated public notice before the PDPC publication about the report sent to nine fleet partners? |
+
+For example, “SG-2029 was public by 19 June 2024. [YKGI’s SGX announcement](https://links.sgx.com/1.0.0/corporate-announcements/9AB16F97QLI0B2NO/4822d6fa4ccf6f376581131e620f7d18a64cd7175712b6700385a4e9b6e36306) identifies the same Singapore membership service covered in [CNA’s 25 June report](https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856).” The [21 June update](https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7) counted 247,185 pieces of personal data. The number of people remains unknown.
+
+### What happens next
+
+A human editor checks external submissions against the original source and existing records. A finding can confirm an existing entry, justify a correction or leave a question open. Accepted changes have a cited record and [edition history](https://breaches.01-digital.com/#releases). Editors should explain the outcome on the issue or pull request without reposting private material.
+
+SafeSG credits contributors on the site only with explicit consent. Tick the optional box on GitHub or request credit under a public handle in your email. Editors should leave the handle off the site by default and never publish an email address or infer consent from a public post. GitHub discussions remain public either way. See [reuse](#reuse) for licence terms.
 
 ## Review and edit
+
+The remaining instructions are for people editing the dataset or code. Contributors can stop after sharing evidence. For code changes, follow [Run locally](README.md#run-locally) and describe the behaviour you tested.
 
 1. Check the original disclosure or attributed reporting. Open the cited page and check its date and corrections. Trace syndicated stories to their common source. For a new publisher, add its reviewed host to data/publishers.json. Service monitors are leads only and cannot be used as incident evidence. Confirm the scope in Singapore. Exclude service outages alone, unsupported allegations, overseas incidents without a demonstrated link and regulator activity unrelated to data exposure. Do not use a regulator's finding that a disclosure was lawful as evidence of a breach.
 2. Search by service name, affiliates, vendor, date range and source. Merge multiple reports of one event. Preserve distinct events covered by a common decision. When the relationship is uncertain, hold for review. Do not add speculative records to the public files.
@@ -105,6 +127,12 @@ Use the unlinked filter to find research leads. A ruling that found no breach of
 
 Find an earlier notice for an incident with a regulatory publication alone, verify the date of a customer notice, or improve accessibility with a regression test. A full fork should remain usable without paid services. Keep raw material, inboxes and local collector state outside the public history.
 
+## Contribute an organisation mark
+
+Run `node scripts/marks.mjs > marks-to-review.csv` after installing dependencies. It lists organisations still shown as text, with recent disclosures first. Keep the generated worklist local. Check the exact entity, service and period against the incident sources. Supply an official website or app listing, a link to the original artwork and any usage conditions. A new owner of a former domain may be unrelated.
+
+For approved artwork, add a local PNG, JPEG, WebP or ICO data URI to `src/brands.json` keyed by the exact organisation. Include the HTTPS asset URL in `source` and the publisher page in `page` if different. Use `dark` only for a white mark that needs contrast. Run the site checks and inspect its size on mobile. Keep uncertain names as plain text. Third-party marks are excluded from the open licences.
+
 ## Check what a reader can act on
 
 When the incident has a notice, add a review under its stable ID in [data/notices.json](data/notices.json). Record the review date, stage and cited URLs from the incident. Summarise who, which information, what to do and where to get help. Use `null` for unanswered questions. A public statement or promise of contact is insufficient to fill `notified`. Use a dated report for a documented first group, naming that group explicitly. Use `Contact confirmed` for confirmed contact with no date. Keep regulator dates separate. If another authority establishes the PDPC date, use `citations.notified_pdpc` for that statement.
@@ -113,7 +141,7 @@ Prefer original organisation or regulator statements and independent reporting. 
 
 ## Reviewing an edition
 
-On [Contributor tasks](https://breaches.01-digital.com/worklists.html), choose a question, open the cited evidence and use **Prepare correction** to save a template with the record ID and field. A search or CSV download uses released data alone. Never send private correspondence, customer files or leaked information.
+On [Contributor tasks](https://breaches.01-digital.com/worklists.html), choose a question, open the cited evidence and use **Prepare correction** to copy a note or download a template with the record ID and field. The task CSV includes the reported figure, its unit and scope, and the reason a people count may be unavailable. A search or CSV download uses released data alone. Never send private correspondence, customer files or leaked information.
 
 After a change to any released export, use the next edition number in `data/release.json` and follow the existing evidence review. Maintainers can save an approved edition after all checks pass.
 

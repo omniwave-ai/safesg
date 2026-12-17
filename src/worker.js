@@ -1,3 +1,4 @@
+import { snapshotPath, snapshotResponse } from "./snapshot.js";
 import { collect, privateBatch } from "./discovery.js";
 import { DurableObject } from "cloudflare:workers";
 import { decodeReport, recordLatest } from "./status-report.js";
@@ -50,6 +51,8 @@ export default {
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    const snapshot = snapshotPath.exec(url.pathname);
+    if (snapshot) return snapshotResponse(request, env.ASSETS, snapshot);
     if (url.pathname === "/private/discovery") {
       const stamp = request.headers.get("X-SafeSG-Time");
       const operation = request.headers.get("X-SafeSG-Operation");

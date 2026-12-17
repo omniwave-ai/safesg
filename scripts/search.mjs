@@ -1,3 +1,7 @@
+import briefs from "../data/briefs.json" with { type: "json" };
+import { researchPage } from "../src/research.js";
+import { methodology } from "../src/impact-view.js";
+import { newsroom, editorial } from "../src/reference.js";
 import { organisations } from "../src/public-data.js";
 import { canonicalOrganisation, organisationSlug } from "../src/pages.js";
 import {
@@ -21,9 +25,13 @@ const indexPages = [
   "patterns",
   "organisations",
   "about",
+  "newsroom",
+  "methodology",
+  "research",
+  "contribute",
 ];
 const address = (key) => origin + (key === "register" ? "" : key);
-export function metadata(key, r, modified, history) {
+export function metadata(key, r, modified, history, release) {
   const url = history
     ? canonicalOrganisation(history[0].organisation)
     : r
@@ -63,6 +71,28 @@ export function metadata(key, r, modified, history) {
       url: canonicalIncident(item),
     }));
   }
+  if (key === "data" && release)
+    Object.assign(page, {
+      "@type": "Dataset",
+      identifier: origin + "releases/" + release.version + "/manifest.json",
+      version: release.version,
+      dateModified: release.compiled,
+      creator: {
+        "@type": "Organization",
+        name: "SafeSG contributors",
+        url: origin + "about",
+      },
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      isAccessibleForFree: true,
+      measurementTechnique: origin + "methodology",
+      spatialCoverage: { "@type": "Place", name: "Singapore" },
+      distribution: ["incidents.csv", "incidents.json"].map((file) => ({
+        "@type": "DataDownload",
+        name: "SafeSG " + release.version + " " + file,
+        contentUrl: origin + "releases/" + release.version + "/" + file,
+        encodingFormat: file.endsWith("csv") ? "text/csv" : "application/json",
+      })),
+    });
   if (key === "guide") page.dateModified = "2026-12-16";
   return `<title>${esc(title)} · SafeSG</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="SafeSG public disclosures" href="${origin}disclosures.xml">
@@ -142,6 +172,22 @@ export function sectionPreview(key, records, release) {
       .join("") +
     "</ul>";
   let content = "";
+  const routes = (html) =>
+    html
+      .replace(/href="#(SG-\d+)"/g, 'href="incidents/$1"')
+      .replace(
+        /href="#(newsroom|research|worklists|data|api|contribute|releases|organisations|sources|method)"/g,
+        (_, p) => 'href="' + (p === "method" ? "methodology" : p) + '"',
+      )
+      .replace(
+        /href="#(register|archive|impact|patterns)/g,
+        'href="index.html#$1',
+      );
+  if (key === "methodology") return routes(methodology + editorial);
+  if (key === "newsroom") return routes(newsroom(records, release));
+  if (key === "research") return routes(researchPage(release, briefs));
+  if (key === "contribute")
+    return '<h1>Help improve SafeSG</h1><p>Send a public source, incident ID and the specific fact it supports. Leave out personal data, leaked files and confidential material.</p><p><a href="https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml">Submit public evidence on GitHub</a> or email <a href="mailto:hello@01-digital.com?subject=SafeSG%20evidence">01 Digital’s general inbox</a>.</p>';
   if (key === "guide")
     return guide
       .replace('href="#notices"', 'href="notices"')
@@ -173,7 +219,7 @@ export function sectionPreview(key, records, release) {
       ' have a PDPC publication. A record can have both.</p><p><a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> · <a href="https://www.channelnewsasia.com/topic/data-breach">CNA reports</a></p>';
   else if (key === "about")
     content =
-      '<p>SafeSG is an independent open project supported by 01 Digital. It uses <a href="https://verisframework.org/">VERIS</a> concepts for incident classification.</p><p><a href="https://github.com/omniwave-ai/safesg">Project and contributions</a></p>';
+      '<p>SafeSG is an independent open project supported by 01 Digital. It uses <a href="https://verisframework.org/">VERIS</a> concepts for incident classification.</p><p><a href="newsroom">For journalists</a> · <a href="research">For researchers</a> · <a href="methodology">Methodology</a> · <a href="contribute">Contribute</a></p>';
   else if (key === "patterns") {
     const counts = new Map();
     for (const r of news)

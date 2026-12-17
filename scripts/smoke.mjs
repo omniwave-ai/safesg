@@ -83,9 +83,17 @@ try {
   );
   check(
     [...ids].every((id) => listed.has(base + "incidents/" + id)) &&
-      ["", "guide", "notices", "read", "data"].every((page) =>
-        listed.has(base + page),
-      ),
+      [
+        "",
+        "guide",
+        "notices",
+        "read",
+        "data",
+        "newsroom",
+        "methodology",
+        "research",
+        "contribute",
+      ].every((page) => listed.has(base + page)),
     "Sitemap missing public pages",
   );
   check(
@@ -95,6 +103,21 @@ try {
   );
   const sample = index.records[0]?.id;
   if (!/^SG-\d+$/.test(sample)) throw Error("Invalid sample ID");
+  const pinned = "releases/" + manifest.version + "/incidents/" + sample;
+  const [saved, savedPage, files] = await Promise.all([
+    json(pinned + ".json"),
+    get(pinned),
+    json("research-manifest.json"),
+  ]);
+  check(
+    saved.edition === manifest.version &&
+      saved.record?.id === sample &&
+      savedPage.includes(base + pinned) &&
+      files.version === manifest.version &&
+      files.records === ids.size &&
+      files.source_sha256 === manifest.sha256["incidents.csv"],
+    "Research downloads or archived citation out of sync",
+  );
   const [staticPage, record] = await Promise.all([
     get("incidents/" + sample),
     json("api/v1/incidents/" + sample + ".json"),

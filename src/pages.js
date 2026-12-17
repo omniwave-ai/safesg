@@ -12,6 +12,22 @@ export const organisationSlug = (name) =>
 export const canonicalOrganisation = (name) =>
   origin + "organisations/" + organisationSlug(name);
 export const pagesMeta = {
+  newsroom: [
+    "Singapore Data Breaches for Journalists",
+    "Trace Singapore incident reports to their sources, interpret the dates and cite the exact SafeSG edition used in a story.",
+  ],
+  methodology: [
+    "SafeSG Methodology and Corrections",
+    "Read how SafeSG evaluates evidence, separates public disclosures from regulatory decisions, records uncertainty and handles corrections.",
+  ],
+  research: [
+    "Singapore Breach Research and Replication Files",
+    "Download the research table, reproduce a quarterly finding and check SafeSG’s definitions, file hashes and coverage.",
+  ],
+  contribute: [
+    "Contribute to SafeSG",
+    "Check one incident, share public evidence or suggest a correction to the Singapore breach register.",
+  ],
   register: [
     "Singapore Data Breaches Today & Latest Updates",
     "Check the latest reported Singapore data breaches, see which organisations and customers are affected and find practical steps you can take.",

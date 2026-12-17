@@ -1,5 +1,25 @@
 import { listingDate, tableCSV } from "./model.js";
+import { editionIncident } from "./record-citation.js";
 export { listingDate };
+
+// Share the date and count semantics between the API and the research export.
+// An incident's reported unit can differ from the assessed population.
+export function researchSummary(r, version) {
+  const { scale } = r.profile;
+  return {
+    listed: listingDate(r),
+    listed_by: r.disclosed ? "Public disclosure" : "PDPC publication",
+    people: scale.people,
+    qualifier: scale.qualifier,
+    population_scope: r.geography.population_scope,
+    scale_basis: scale.basis,
+    reported_value: r.impact?.value ?? null,
+    reported_unit: r.impact?.unit ?? null,
+    reported_qualifier: r.impact?.qualifier ?? null,
+    reported_scope: r.impact?.scope ?? null,
+    edition_record: editionIncident(r, version),
+  };
+}
 
 // Keep service relationships and similarly named businesses out of one another's histories.
 export const byLatest = (a, b) =>
@@ -28,16 +48,16 @@ export const workTypes = {
       "Find the location of the people counted, or a separate Singapore figure. Check the scope of each figure against the original source.",
   },
   population: {
-    title: "Missing headcounts",
+    title: "Check people counts",
     field: "impact",
     guide:
-      "Look for a later count of people. Keep accounts, bookings and sessions separate. High and very high provisional ratings appear first.",
+      "Find how many distinct people were affected. A reported figure may count records, describe people at risk or cover overlapping groups. Check high and very high impact cases first.",
   },
   corroborate: {
-    title: "Single sources",
+    title: "One cited link",
     field: "sources",
     guide:
-      "Find independent reporting, a regulator’s decision or a company notice. Check whether it adds evidence or repeats the existing account.",
+      "Find a second account. Explain who confirmed the fact and whether the new source adds evidence. Two links can repeat the same account.",
   },
   disclosure: {
     title: "Disclosure dates",
@@ -84,6 +104,11 @@ export function workCSV(rows, key, version) {
       "population_scope",
       "provisional_rating",
       "source_urls",
+      "scale_basis",
+      "reported_value",
+      "reported_unit",
+      "reported_qualifier",
+      "reported_scope",
     ],
     ...rows.map((r) => [
       version,
@@ -97,6 +122,11 @@ export function workCSV(rows, key, version) {
       r.geography.population_scope,
       r.profile.severity,
       r.sources.map((s) => s.url).join(" | "),
+      r.profile.scale.basis,
+      r.impact?.value,
+      r.impact?.unit,
+      r.impact?.qualifier,
+      r.impact?.scope,
     ]),
   ]);
 }

@@ -8,6 +8,8 @@ import { origin, canonicalIncident } from "./search.mjs";
 import { records } from "./load.mjs";
 
 const read = (name) => readFileSync("dist/" + name, "utf8");
+const release = JSON.parse(read("manifest.json"));
+const archive = origin + "releases/" + release.version + "/";
 const sitemap = read("sitemap.xml");
 const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
 assert.equal(new Set(urls).size, urls.length);
@@ -29,6 +31,10 @@ for (const [org, rows] of groups) {
 const expected = [
   "",
   "about",
+  "newsroom",
+  "methodology",
+  "research",
+  "contribute",
   "guide",
   "read",
   "data",
@@ -65,11 +71,40 @@ for (const url of urls) {
   assert(data.description && data.name, name);
   assert(!names.has(data.name), name);
   names.add(data.name);
+  if (name === "data") {
+    assert.equal(data["@type"], "Dataset");
+    assert.equal(data.version, release.version);
+    assert.equal(data.identifier, archive + "manifest.json");
+    assert.equal(data.license, "https://creativecommons.org/licenses/by/4.0/");
+    assert.deepEqual(
+      data.distribution.map((item) => item.contentUrl),
+      [archive + "incidents.csv", archive + "incidents.json"],
+    );
+  }
+  if (name === "newsroom") {
+    for (const field of ["disclosed", "occurred"]) {
+      const n = records.filter((r) => r[field]).length;
+      assert(html.includes("<b>" + n + "</b>"), field);
+      if (field === "disclosed")
+        assert(
+          html.includes("<b>" + (records.length - n) + "</b>"),
+          "PDPC fallback",
+        );
+    }
+  }
+  if (name === "research") {
+    for (const b of briefs) {
+      const zip = briefPath(b.quarter) + ".zip";
+      assert(html.includes(zip));
+      assert.equal(readFileSync("dist/" + zip).readUInt32LE(), 0x04034b50);
+    }
+  }
   if (name.startsWith("incidents/")) {
     const row = records.find((r) => canonicalIncident(r) === url);
     assert(
       html.includes('class="citation-text"') &&
-        html.includes('href="' + url + '"'),
+        html.includes('href="' + url + '"') &&
+        html.includes('href="' + archive + "incidents/" + row.id + '"'),
       name,
     );
     if (!row.disclosed) {

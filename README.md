@@ -1,10 +1,20 @@
 # SafeSG
 
-A public-interest register of data breaches affecting Singapore. The project makes reports traceable, separates public disclosure from regulatory publication and records corrections against stable IDs. The website reads from the same files as its exports.
+SafeSG is an open-source register of publicly documented data breaches connected to Singapore. Our aim is to help people understand what happened and what they can do, help journalists check a claim against its source and give researchers data they can reproduce and improve.
 
-**Research edition through 16 December 2026 SGT.** [Open SafeSG](https://breaches.01-digital.com/) · [Contribute evidence](CONTRIBUTING.md) · [View the data](https://breaches.01-digital.com/#data). Public reports and regulatory decisions are real. The collection is selective and has not had independent editorial sign-off. It is not a live feed or a whole-of-Singapore total. This edition has no analytics, paid AI dependency, registration or embedded submission form.
+- [Check a report](https://breaches.01-digital.com/newsroom) · Find the original evidence and cite a saved version of an incident.
+- [Use the data](https://breaches.01-digital.com/research) · Get Excel, CSV, Python and R files, [API examples and field definitions](RESEARCH.md), or the [quarterly replication ZIP](https://breaches.01-digital.com/reports/2026-q3.zip).
+- [Contribute a source](https://breaches.01-digital.com/contribute) · Try one of five starter tasks. No code or GitHub account required. Read [how to contribute](CONTRIBUTING.md) or [review a finding](REVIEWING.md).
+- [Read the methodology](https://breaches.01-digital.com/methodology) · Check how dates, reported figures, updates and conflicts are handled.
+
+[Open SafeSG](https://breaches.01-digital.com/) · [Explore the data](https://breaches.01-digital.com/data) · [Current edition and checksums](https://breaches.01-digital.com/manifest.json) · [Edition history](https://breaches.01-digital.com/releases)
+
+Coverage is selective. This independent project has no government affiliation. No independent review of the full register has been completed. Original data and writing are [CC BY 4.0](LICENSE-DATA.md), and original code is [MIT](LICENSE). Third-party sources and logos retain their own terms.
 
 [Latest public disclosures (RSS)](https://breaches.01-digital.com/disclosures.xml) · [Updates and corrections (RSS)](https://breaches.01-digital.com/updates.xml) · [Notices and advice](https://breaches.01-digital.com/notices) · [Breach guide](https://breaches.01-digital.com/guide) · [Sitemap](https://breaches.01-digital.com/sitemap.xml)
+
+<details>
+<summary>Selected changes from earlier editions</summary>
 
 Edition 2026-12-16.11 adds 17 supporting dates and four previously unknown counts across 23 revised records. [Tripartite Alliance](data/incidents/SG-3280.json) dated the infection to 14 February 2020. The [Geodis record](data/incidents/SG-3332.json) distinguishes access to a server from later access to files. The [Matthew Chiong Partnership emails](data/incidents/SG-5142.json) affected the same two clients and included identity and mortgage details. Its provisional rating is now High. Public listing dates and the 16 December coverage cutoff are unchanged.
 
@@ -24,6 +34,8 @@ Edition 2026-12-16.4 adds 24 historical dates from the original PDPC decisions a
 
 The 16 December edition includes a [Secura Group supplier filing](data/incidents/SG-0047.json), separate [Parking.sg session and vehicle counts](data/incidents/SG-0001.json) and a November 2024 public notice for the [Singapore Teachers’ Co-operative](data/incidents/SG-3389.json). It also adds [Swee Lee](data/incidents/SG-0045.json) and [Chan Brothers](data/incidents/SG-0046.json). CNA reported that data was extracted from a booking service used by both travel brands. The estimate of 80,000 covers both brands together. The number of Singapore residents remains unknown. [COURTS](data/incidents/SG-0032.json) published its own statement on the PDPC publication date, 26 October 2026. It confirmed disruption and reported no evidence of data extraction. Earlier sources moved [SAFRA](data/incidents/SG-5248.json) and [Alexandra Central Mall](data/incidents/SG-3154.json) to their public disclosure dates. Both retain their PDPC dates.
 
+</details>
+
 ## Run locally
 
 Use Node 22 and npm. No credentials are needed.
@@ -35,6 +47,8 @@ npm run build
 ```
 
 Open `dist/offline.html` for the self-contained edition or serve only the generated directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. The hosted entry includes the latest four weeks of static links, up to 25 entries. The separate `read.html` register includes every incident and remains readable if scripts fail. Keep the full directory together for individual static evidence pages and historical downloads. The output includes JSON, flattened CSV, two RSS feeds, a schema and SHA-256 checksums. The disclosure feed links to original sources. The updates feed links to the incident and its supporting evidence. An item without a known publication time has no RSS pubDate.
+
+On the public site a Cloudflare Worker serves `/releases/{edition}/incidents/{id}` and the corresponding `.json` from an index compiled from verified archives. A local static server cannot resolve those routes. For a static copy, open `releases/{edition}/incidents.json` and find the incident ID in `records`.
 
 For browser checks run `npm run check` with Chrome, or install Playwright Chromium and run `BROWSER_CHANNEL=chromium npm run check`. The tests cover six viewport widths, keyboard and pointer selections, search, date windows, links to sources, hash-based navigation, offline use and file equality. The frontend uses vanilla JavaScript, Motion mini, local Inter and JetBrains Mono, and build-time SVGs. See dist/THIRD-PARTY.txt after building.
 
@@ -136,9 +150,9 @@ A wider figure can include a Singapore subset. For [Love, Bonito in 2019](data/i
 
 Editions 2026-12-14.14 and 2026-12-14.15 add earlier public dates to 25 existing incidents, including the [Sentinel Chain registration incident](data/incidents/SG-3104.json). The PDPC publication date remains available for each. For example, [CASE’s June release](data/incidents/SG-6147.json) appeared on 23 June 2023 and dates its public warning to 22 June. For [ASA Holidays](data/incidents/SG-0040.json), the first public report described an allegation. The PDPC established the extent of the breach later. In edition 2026-12-16.6, 282 incidents still use the PDPC publication date in the combined timeline.
 
-The 123 public disclosures and 348 incidents with a PDPC publication overlap on 66 records. This gives 405 distinct incidents supported by 630 distinct public URLs. The regulatory timeline groups events by 342 principal publication URLs. Six of those publications each cover two separate events. Three more PDPC URLs are citations on existing incidents. The index therefore links 345 of 388 selected publications. The other 43 include decisions about unrelated obligations and unresolved cases. Only count a combined penalty once. These figures cannot establish a national penalty total.
+Public disclosures and regulatory publications can describe the same incident. In [edition 2026-12-16.14](https://breaches.01-digital.com/releases/2026-12-16.14/manifest.json), 129 incidents have a public disclosure date and 348 have a PDPC publication date. The two groups overlap on 72 IDs, giving 405 distinct incidents. The remaining 276 listings rely on PDPC dates. One publication can cover several incidents. Count a shared penalty only once.
 
-The [contribution page](https://breaches.01-digital.com/#contribute) lists 16 investigations still missing an original public notice. These are a separate group from the unlinked PDPC publications. All 405 records include a first-pass, source-linked assessment. Unknown means the evidence available for that assessment was insufficient. These local classifications still require independent review.
+The [contributor worklists](https://breaches.01-digital.com/worklists) show where the register lacks original public notices or other evidence. These gaps differ from PDPC publications that have no linked incident. Unknown means the available evidence was insufficient. Local assessments remain provisional.
 
 An incident qualifies when a source establishes a connection to Singapore. A multi-market disclosure can qualify even if the publisher gives no Singapore breakdown. Use the geographic scope on each figure. On the timeline, search for an organisation and follow **Show all dates** to find earlier matches while retaining other filters.
 

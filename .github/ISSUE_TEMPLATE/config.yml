@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Try a starter task
+    url: https://breaches.01-digital.com/#contribute
+    about: Check a single public fact or prepare a note without GitHub. Never share private or leaked material.

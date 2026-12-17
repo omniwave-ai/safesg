@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite SafeSG contributors, the edition used, its archived data URL and any incident IDs. Describe modifications and retain the CC BY 4.0 attribution."
+title: "SafeSG Singapore data breach register"
+type: dataset
+authors:
+  - name: "SafeSG contributors"
+url: "https://breaches.01-digital.com/releases"
+repository-code: "https://github.com/omniwave-ai/safesg"
+license: CC-BY-4.0
+abstract: "A versioned public-interest collection of reported data breaches affecting Singapore, with evidence, publication and incident dates, and the scope of reported figures. Coverage is selective. The licence covers original data and documentation. Third-party content is excluded. The code is licensed separately under MIT."
+keywords:
+  - Singapore
+  - data breaches
+  - incident research

@@ -1,25 +1,27 @@
-name: Public evidence or correction
-description: Link a public source about a Singapore incident or correct a specific field.
+name: Check one fact or suggest a report
+description: Share a dated public source, correct one fact or describe what you checked. No coding required.
 title: "[Evidence] "
 body:
   - type: markdown
     attributes:
       value: |
-        This issue is public. Use a published article, issuer notice or regulator link.
+        **Your GitHub account and everything you post here are public.** An editor checks the evidence before publication.
+        Use the organisation’s statement, an official filing, a regulator’s publication or original reporting.
         Do not paste exposed details, private correspondence, screenshots, leaked files, credentials or personal identifiers.
-        Do not report an unpatched vulnerability here. Contact the service through its security channel.
+        Report unpatched vulnerabilities directly to the service through its security channel.
+        [See examples and the review process](https://github.com/omniwave-ai/safesg/blob/main/CONTRIBUTING.md).
   - type: input
     id: record
     attributes:
-      label: Organisation and existing SG ID if known
-      placeholder: "Organisation · SG-0000 or new report"
+      label: Organisation and SG ID for an existing incident
+      placeholder: "Chicha San Chen · SG-2029 or organisation · new report"
     validations:
       required: true
   - type: input
     id: url
     attributes:
       label: Original public source URL
-      description: Use the publisher's page. Leave breach databases and uptime monitors out of submissions.
+      description: Link the publisher's page without private access tokens. If a search found nothing new, link the original source you checked. Leave breach databases and uptime monitors out.
       placeholder: "https://"
     validations:
       required: true
@@ -27,7 +29,8 @@ body:
     id: evidence
     attributes:
       label: What does the source establish?
-      description: Give the Singapore connection, source date and specific correction. For a number, include its unit, region and whether it is an estimate. Refer to a page or paragraph where possible.
+      description: Give the publication date, Singapore connection and fact you verified or would change. Cite a page or paragraph if possible. For a figure, give its unit, scope and any estimate. A search with no result can simply describe where you looked and what remains unknown.
+      placeholder: The 19 June 2024 SGX announcement identifies the Singapore membership service. It predates the 25 June report.
     validations:
       required: true
   - type: checkboxes
@@ -37,3 +40,10 @@ body:
       options:
         - label: I used public sources and left out private material and affected individuals’ details.
           required: true
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Optional credit on SafeSG
+      description: Leaving this blank keeps your handle off SafeSG. The GitHub issue remains public.
+      options:
+        - label: SafeSG may credit my public GitHub handle for this contribution.

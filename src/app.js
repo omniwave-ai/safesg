@@ -1,3 +1,5 @@
+import { newsroom, editorial, datasetCitation } from "./reference.js";
+import { researchPage } from "./research.js";
 import briefs from "../data/briefs.json" with { type: "json" };
 import { chartCSV } from "./chart-export.js";
 import { pagesMeta, guide, incidentTitle } from "./pages.js";
@@ -7,7 +9,11 @@ import { batches, cancelPreload } from "./batches.js";
 import { dateLabel, statuses, timelineChart } from "./timeline-chart.js";
 import { heading, story } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
-import { workTypes } from "./public-data.js";
+import {
+  bindContribution,
+  contributionLink,
+  contributionPage,
+} from "./contribute.js";
 import { mountExplorer } from "./explorer.js";
 import { noticesPage, noticeData } from "./notices.js";
 import {
@@ -19,7 +25,6 @@ import {
   highlights,
   orderRows,
 } from "./reading.js";
-import { populationText } from "./geography.js";
 import { impactPage, methodology } from "./impact-view.js";
 import { healthHTML, timingSection, effectSection } from "./insights.js";
 import { scanWarning } from "./scanner.js";
@@ -164,7 +169,21 @@ const pages = {
   get notices() {
     return noticesPage(records, through);
   },
-  method: methodology,
+  method: methodology + editorial,
+  get newsroom() {
+    return newsroom(
+      records,
+      release,
+      location.protocol === "file:" ? "https://breaches.01-digital.com/" : "",
+    );
+  },
+  get research() {
+    return researchPage(
+      release,
+      briefs,
+      location.protocol === "file:" ? "https://breaches.01-digital.com/" : "",
+    );
+  },
   get sources() {
     const urls = new Map(
       records.flatMap((r) => r.sources.map((s) => [s.url, s.publisher])),
@@ -190,7 +209,8 @@ const pages = {
   },
   get data() {
     return `<h2>All files</h2><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
- <p>Use one date basis and cite the edition. <a href="#releases">Compare editions →</a> · <a href="#method">Methodology</a></p>
+ <p><a href="#research">Research downloads</a> · <a href="#newsroom">For journalists</a> · <a href="#releases">Compare editions</a> · <a href="#method">Methodology</a></p>
+ ${datasetCitation(release)}
  ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}.html">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
@@ -201,7 +221,8 @@ const pages = {
  <p>People can appear in more than one incident. A Singapore service may include overseas users. Never add subsets to totals or combine counts of people with accounts, bookings or records. <a href="#method">Read the assessment rules →</a></p></details>
  <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details>`;
   },
-  about: `<h1>About SafeSG</h1><p>SafeSG is an independent, open-source register of data breaches affecting Singapore.</p>
+  about: `<h1>About SafeSG</h1><p>SafeSG helps people understand data breaches affecting Singapore, check the evidence and decide what to do next.</p>
+ <p><a href="#newsroom">For journalists</a> · <a href="#research">For researchers</a> · <a href="#worklists">Help verify a fact</a></p>
  <h2>What belongs here?</h2><p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. We link to the <a href="#sources">original evidence</a> and welcome <a href="#contribute">corrections</a>.</p>
  <h2>How SafeSG works</h2><p>We check public notices, filings, reporting and regulatory publications. AI helps identify leads for a private review queue. New incidents need human review. Codex can update existing records from verified sources. Each correction has a citation and a revision history.</p>
  <p>We publish a research edition. Independent review of the full register is still pending. Each record links to its evidence, and <a href="#releases">saved editions</a> preserve earlier findings.</p>
@@ -209,43 +230,7 @@ const pages = {
  <p>01 Digital supports SafeSG. We have no government affiliation. <a href="https://github.com/omniwave-ai/safesg">Explore the open-source project →</a></p>
  <p>${payload.compact ? '<a href="offline.html" download>Download the offline edition</a> · <a href="THIRD-PARTY.txt">Credits</a>' : ""}</p>`,
   get contribute() {
-    return `<h1>Help improve SafeSG</h1><p>Share a public source for a missing incident, an earlier announcement or a correction. You can also <a href="#worklists">browse open tasks</a>.</p><h2>Prepare a contribution</h2><p>Download a local template for a missing incident or correction. The file stays on your device. <a href="https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml">Suggest a correction on GitHub →</a> GitHub submissions are public.</p><button id=suggest>ICON_Download01 Download suggestion template</button><h2>What to include</h2><p>Give the organisation, when it was made public, its connection to Singapore, the source URL and the claim it supports. For corrections include the existing SG identifier. Do not submit leaked files, exposed details, login credentials or private correspondence.</p>
- <h2>Who was affected in Singapore?</h2>
- <p>Look for a notice that names the service, countries or people involved. A Singapore office alone tells us little about its customers. <a href="#impact?pick=gUnlocated&amp;sort=largest">See the largest groups without a location breakdown →</a></p>
- <details id="second-source"><summary>Find a second source for the largest groups</summary>
- <p>These incidents have a headcount and one cited source. Look for company notices, filings or reporting from the time. Check the date and the group being counted. An incident can involve lost access without evidence that data was stolen.</p>
- <ol>${records
-   .filter((r) => r.sources.length === 1 && r.profile.scale.people)
-   .sort(
-     (a, b) =>
-       b.profile.scale.people - a.profile.scale.people ||
-       a.id.localeCompare(b.id),
-   )
-   .slice(0, 10)
-   .map(
-     (r) =>
-       `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${esc(populationText(r, true))} · ${esc(r.profile.exposure)}</li>`,
-   )
-   .join("")}</ol></details>
- <h2>Find an original notice</h2><p>We have reporting on these ${requests.length} incidents. We are looking for a public statement from the organisation or an authority. Check the name, service and dates against the existing report. A private customer email should stay private.</p>
- <ol id="notice-requests">${all("news")
-   .filter((r) => requests.includes(r.id))
-   .map(
-     (r) =>
-       `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${format(r.disclosed.slice(0, 10))}</li>`,
-   )
-   .join("")}</ol>
- <h2>Trace an earlier disclosure</h2><p>For ${all("pdpc").filter((r) => !r.disclosed).length} incidents we have a regulatory publication but no verified public disclosure date. The PDPC may have published its decision years later. Look for a dated notice or original report from the time.</p>
- <details><summary>Browse incidents by PDPC publication date</summary><ol>${all(
-   "pdpc",
- )
-   .filter((r) => !r.disclosed)
-   .map(
-     (r) =>
-       `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${format(r.regulatory.published)} · ${r.id}</li>`,
-   )
-   .join("")}</ol></details>
- <p>The <a href="#archive?state=unlinked">PDPC index</a> also lists publications with no linked incident. Some concern other obligations or contain too little evidence to establish exposure.</p>`;
+    return contributionPage(records, requests, parsed()[1], pack);
   },
 };
 const files = {
@@ -362,82 +347,50 @@ function article(page, p) {
     };
   }
   renderCoverage();
-  const target = records.find((r) => r.id === p.id);
-  const task =
-    target && Object.hasOwn(workTypes, p.task) ? workTypes[p.task] : null;
-  if (task && $("suggest")) {
-    const back = pack("worklists", {
-      q: p.q,
-      task: p.task === "notice" ? null : p.task,
-      page: p.page,
-    });
-    $("suggest").insertAdjacentHTML(
-      "beforebegin",
-      `<p class=task-help><a href="${esc(back)}">← Back to tasks</a> · ${esc(task.title)}<br>${esc(task.guide)}</p>`,
-    );
-  }
-  if (target && $("suggest")) {
-    $("suggest").textContent = "Download correction for " + target.id;
-    $("suggest").insertAdjacentHTML(
-      "beforebegin",
-      `<p>Correcting <a href="#${target.id}">${esc(target.organisation)} · ${target.id}</a></p>`,
-    );
-  }
+  if (page === "contribute")
+    bindContribution(content, records, release.version, p, download);
   title(content.querySelector("h1").textContent);
   content
     .querySelectorAll("[data-file]")
     .forEach((b) => (b.onclick = () => saveFile(b.dataset.file)));
-  if ($("suggest"))
-    $("suggest").onclick = () =>
-      download(
-        target ? target.id + "-correction.json" : "suggestion.json",
-        json({
-          id: target?.id || "",
-          organisation: target?.organisation || "",
-          field: task?.field || "",
-          evidence_supports: "",
-          public_source_url: "",
-          date: "",
-          singapore_connection: "",
-          suggested_change: "",
-        }),
-      );
 }
 function showDetail(r, p) {
   const fromList = ["worklists", "organisations", "releases"].includes(p.from);
   const back =
-    returnTo?.url.startsWith("#archive") && returnTo.id === location.hash
-      ? returnTo.url
-      : fromList
-        ? pack(p.from, {
-            q: p.q,
-            task: p.task,
-            group: p.group,
-            before: p.before,
-            after: p.after,
-            page: p.page,
-            id: p.org,
-          })
-        : p.from === "data"
-          ? pack("data", { ...p, from: null })
-          : p.from === "notices"
-            ? "#notices"
-            : pack(
-                p.from === "impact"
-                  ? "impact"
-                  : p.from === "patterns"
-                    ? "patterns"
-                    : "register",
-                p.mode ? p : { mode: "listed", days: 0 },
-              );
+    p.from === "contribute"
+      ? contributionLink(r, p, pack)
+      : returnTo?.url.startsWith("#archive") && returnTo.id === location.hash
+        ? returnTo.url
+        : fromList
+          ? pack(p.from, {
+              q: p.q,
+              task: p.task,
+              group: p.group,
+              before: p.before,
+              after: p.after,
+              page: p.page,
+              id: p.org,
+            })
+          : p.from === "data"
+            ? pack("data", { ...p, from: null })
+            : p.from === "notices"
+              ? "#notices"
+              : pack(
+                  p.from === "impact"
+                    ? "impact"
+                    : p.from === "patterns"
+                      ? "patterns"
+                      : "register",
+                  p.mode ? p : { mode: "listed", days: 0 },
+                );
   const others = records.filter(
     (x) =>
       r.regulatory &&
       x.id !== r.id &&
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
-  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
- <div class=downloads><button id=single>ICON_Download01 Download record</button><a href="#contribute?id=${r.id}">Suggest a correction</a></div></article>`;
+  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
+ <div class=downloads><button id=single>ICON_Download01 Download record</button></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(incidentTitle(r));
 }
@@ -583,16 +536,20 @@ function present(page, p, r) {
       "#" +
         (page === "guide" || (r && p.from === "notices")
           ? "notices"
-          : page === "worklists" || (r && p.from === "worklists")
+          : page === "worklists" ||
+              (r && ["worklists", "contribute"].includes(p.from))
             ? "contribute"
-            : libraryPages.includes(page) ||
-                (r && ["data", "organisations", "releases"].includes(p.from))
-              ? "data"
-              : (r && p.from === "impact") || page === "method"
-                ? "impact"
-                : r
-                  ? "register"
-                  : page)
+            : page === "newsroom"
+              ? "about"
+              : page === "research" ||
+                  libraryPages.includes(page) ||
+                  (r && ["data", "organisations", "releases"].includes(p.from))
+                ? "data"
+                : (r && p.from === "impact") || page === "method"
+                  ? "impact"
+                  : r
+                    ? "register"
+                    : page)
         ? a.setAttribute("aria-current", "page")
         : a.removeAttribute("aria-current"),
     );
@@ -631,9 +588,14 @@ function present(page, p, r) {
       go("register", { days: 0, q: $("missing").value });
     };
   }
-  document.querySelector("footer .correction").href = r
-    ? pack("contribute", { id: r.id })
-    : "#contribute";
+  const correction = r ? contributionLink(r, p, pack) : "#contribute";
+  document.querySelector("footer .correction").href = correction;
+  if (r) {
+    for (const link of content.querySelectorAll(
+      '.detail a[href^="#contribute"]',
+    ))
+      link.href = correction;
+  }
   const lead = content.querySelector(
     ".intro .overview, .dataset .overview, .notice-page .lead, .archive-tools",
   );

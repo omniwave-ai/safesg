@@ -1,0 +1,106 @@
+.contribution .starter-list,
+.contribution #notice-requests {
+  padding: 0;
+  list-style: none;
+}
+.contribution .starter-list li {
+  padding-block: 16px;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.contribution .starter-link {
+  display: inline-block;
+  font-size: var(--text-size);
+}
+.contribution .starter-link b {
+  font-weight: 600;
+}
+.contribution .brand {
+  margin-right: 8px;
+  display: inline-flex;
+  vertical-align: middle;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+.contribution .brand img {
+  width: 23px;
+  height: 23px;
+}
+.contribution .starter-list p {
+  margin: 6px 0;
+}
+.contribution .task-help h2 {
+  margin-top: 12px;
+}
+.contribution .task-help p {
+  margin: 10px 0;
+}
+.contribution .task-sources,
+.contribution-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.contribution .task-sources a {
+  padding: 4px 0;
+}
+.contribution
+  :is(summary, .task-help, .starter-list, #second-source, #notice-requests) {
+  font-size: var(--label-size);
+}
+.contribution summary {
+  cursor: pointer;
+  padding-block: 10px;
+  color: #264f9b;
+  font-weight: 550;
+}
+.contribution .example summary {
+  padding-block: 0 8px;
+}
+.contribution .contribution-privacy {
+  margin-top: 12px;
+  border-left: 3px solid #b6caef;
+  padding-left: 12px;
+}
+.contribution-actions {
+  gap: 12px;
+  margin: 18px 0 12px;
+}
+.contribution-actions :is(button, a) {
+  min-height: var(--control-size);
+  height: auto;
+  padding-block: 8px;
+  max-width: 100%;
+  font-size: var(--label-size);
+  text-align: left;
+}
+.contribution #copy-result,
+.contribution p.contribution-meta {
+  font-size: var(--label-size);
+  color: var(--muted);
+}
+.contribution #copy-result textarea {
+  display: block;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-size);
+}
+.contribution #notice-requests {
+  columns: 2 260px;
+  color: var(--muted);
+}
+.contribution #notice-requests li {
+  break-inside: avoid;
+}
+@media (max-width: 540px) {
+  .contribution-actions :is(button, a) {
+    flex-basis: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}

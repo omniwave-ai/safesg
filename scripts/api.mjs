@@ -6,6 +6,7 @@ import {
   workTypes,
   worklists,
   byLatest,
+  researchSummary,
 } from "../src/public-data.js";
 
 export function buildApi({ records, release, merges, requests }, dir = "dist") {
@@ -37,6 +38,8 @@ export function buildApi({ records, release, merges, requests }, dir = "dist") {
       full_register: "../../incidents.json",
       manifest: "../../manifest.json",
       schema: "../../schema.json",
+      research_csv: "../../research.csv",
+      research_manifest: "../../research-manifest.json",
     },
     merges: merges.map(({ id, into }) => ({ id, into })),
   });
@@ -50,9 +53,7 @@ export function buildApi({ records, release, merges, requests }, dir = "dist") {
       status: r.status,
       disclosed: r.disclosed,
       pdpc_published: r.regulatory?.published ?? null,
-      people: r.profile.scale.people,
-      qualifier: r.profile.scale.qualifier,
-      population_scope: r.geography.population_scope,
+      ...researchSummary(r, release.version),
       record: "incidents/" + r.id + ".json",
     })),
   });

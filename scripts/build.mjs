@@ -12,6 +12,8 @@ import {
 } from "./search.mjs";
 import { timelineRow } from "../src/catalogue.js";
 import { buildEditions } from "./editions.mjs";
+import { researchFiles, briefBundle } from "./research-files.mjs";
+import { indexEditions } from "./record-index.mjs";
 import { buildApi } from "./api.mjs";
 import { scannerFooter, scanWarning } from "../src/scanner.js";
 import { healthHTML } from "../src/insights.js";
@@ -56,7 +58,9 @@ const icons = createRequire(import.meta.url)("@untitled-ui/icons-react");
 const font = (f) =>
   "data:font/woff2;base64," +
   fs.readFileSync("node_modules/" + f).toString("base64");
-const css = read("src/style.css")
+const css = ["style", "citation", "reference", "contribute"]
+  .map((n) => read("src/" + n + ".css"))
+  .join("\n")
   .replace(
     "INTERFILE",
     font("@fontsource-variable/inter/files/inter-latin-standard-normal.woff2"),
@@ -141,7 +145,7 @@ const footer = (id, view = "offline") => {
     );
   if (view === "reader")
     html = html.replace(
-      /href="#(worklists|releases|organisations|archive|api|guide)"/g,
+      /href="#(worklists|releases|organisations|archive|api|guide|newsroom|research)"/g,
       'href="index.html#$1"',
     );
   if (!id && view === "offline")
@@ -159,6 +163,22 @@ write(
   "_headers",
   `/marks/*
   Cache-Control: public, max-age=31536000, immutable
+/*.csv
+  Content-Type: text/csv; charset=utf-8
+/research.xlsx
+  Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  Content-Disposition: attachment; filename="research.xlsx"
+/research.py
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment; filename="research.py"
+/check_brief.py
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment; filename="check_brief.py"
+/research.R
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment; filename="research.R"
+/research.md
+  Content-Type: text/markdown; charset=utf-8
 /status.json
   Cache-Control: no-store
 /offline
@@ -221,6 +241,20 @@ const { editionChanges, updates } = buildChanges(editions);
 write("updates.xml", updates);
 write("releases/changes.json", JSON.stringify(editionChanges));
 buildApi({ ...data, requests });
+indexEditions(editions);
+researchFiles(write, records, release);
+write("check_brief.py", read("scripts/check_brief.py"));
+write(
+  "citation-copy.js",
+  (
+    await build({
+      entryPoints: ["src/citation-copy.js"],
+      bundle: true,
+      write: false,
+      minify: true,
+    })
+  ).outputFiles[0].text,
+);
 for (const [name, bytes] of Object.entries(outputs)) write(name, bytes);
 write("manifest.json", manifest);
 write("style.css", css);
@@ -245,6 +279,7 @@ for (const copy of briefs) {
   reportFiles.add(route);
   write(route + ".html", briefHTML(report, copy, footer("", "organisation")));
   write(route + ".csv", briefCSV(report));
+  write(route + ".zip", briefBundle(copy.quarter));
   // Keep earlier figures reproducible when a brief receives a correction.
   const versions = new Set([report.edition]);
   for (const entry of copy.previous ?? []) {
@@ -261,7 +296,7 @@ for (const copy of briefs) {
 }
 for (const file of fs.readdirSync(dir + "reports")) {
   if (
-    /^\d{4}-q[1-4]\.(html|csv)$/.test(file) &&
+    /^\d{4}-q[1-4]\.(html|csv|zip)$/.test(file) &&
     !reportFiles.has("reports/" + file.split(".")[0])
   )
     fs.unlinkSync(dir + "reports/" + file);
@@ -480,8 +515,13 @@ for (const page of [
   "organisations",
   "worklists",
   "api",
+  "newsroom",
+  "methodology",
+  "research",
+  "contribute",
 ]) {
-  const hash = page === "index" ? "" : "#" + page;
+  const hash =
+    page === "index" ? "" : page === "methodology" ? "#method" : "#" + page;
   const init = `<script>if(location.protocol==="file:")location.replace("offline.html"+(location.hash||"${hash}"));else if(!location.hash&&"${hash}")history.replaceState(null,"","${hash}")</script>`;
   const key = page === "index" ? "register" : page;
   const preview =
@@ -491,7 +531,9 @@ for (const page of [
         sectionPreview(key, records, release) +
         "</article>";
   const site = pageHTML(preview, web, hostedJS)
-    .replace(/<title>.*?<\/title>/, () => metadata(key))
+    .replace(/<title>.*?<\/title>/, () =>
+      metadata(key, null, null, null, release),
+    )
     .replace(
       /<header>.*?<\/header>/s,
       (header) =>

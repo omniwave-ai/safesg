@@ -1,0 +1,258 @@
+import { esc, format } from "./model.js";
+import { brand } from "./reading.js";
+import { populationText } from "./geography.js";
+import { byLatest, workTypes } from "./public-data.js";
+
+// Select the intended episode and source, even if newer evidence changes the order.
+export const starterTasks = [
+  {
+    id: "SG-0047",
+    title: "Check a source pair",
+    field: "sources",
+    publisher: "Secura Group",
+    day: "2026-12-04",
+    guide:
+      "Compare the SGX filing with its attachment. Are they independent accounts? What does the unit “shareholders” tell us?",
+  },
+  {
+    id: "SG-2027",
+    title: "Locate the passage",
+    field: "notified",
+    publisher: "Ministry of Education",
+    day: "2024-05-07",
+    guide:
+      "Read paragraphs 12 and 13. Who did the ministry email, and when? Can we tell how many records were viewed?",
+  },
+  {
+    id: "SG-3225",
+    title: "Check the geography",
+    field: "geography",
+    publisher: "CNA",
+    day: "2019-12-14",
+    guide:
+      "Compare the first report with the PDPC decision. Cite the Singapore figure and the wider total. Does one include the other?",
+  },
+  {
+    id: "SG-2029",
+    title: "Check a timeline",
+    field: "disclosed",
+    publisher: "YKGI",
+    day: "2024-06-19",
+    guide:
+      "Which came first, the issuer filing or the news story? Check whether the later figure counts people or data items.",
+  },
+  {
+    id: "SG-3550",
+    title: "Find an earlier public notice",
+    field: "disclosed",
+    publisher: "PDPC",
+    day: "2020-09-10",
+    guide:
+      "Look for public reporting before the PDPC decision about a report sent to nine fleet partners. Other Grab cases are separate. If nothing turns up, share where you looked.",
+  },
+];
+const workKey = (key) => Object.hasOwn(workTypes, key);
+const starterFor = (r) => starterTasks.find((t) => t.id === r.id);
+const sourceFor = (r, t) =>
+  r.sources.find(
+    (s) =>
+      s.publisher === t.publisher &&
+      s.published === t.day &&
+      (r.id !== "SG-0047" || !s.url.endsWith(".pdf")),
+  );
+
+// Preserve local filters through the record page. Never put them in an outbound URL.
+export function contributionLink(r, p, pack) {
+  const state =
+    p.from === "worklists"
+      ? { q: p.q, task: workKey(p.task) ? p.task : "notice", page: p.page }
+      : p.from === "contribute" && p.task === "starter" && starterFor(r)
+        ? { task: "starter" }
+        : {};
+  return pack("contribute", { ...state, id: r.id });
+}
+export function contributionData(records, p) {
+  const record = records.find((r) => r.id === p.id);
+  const task =
+    record &&
+    (p.task === "starter"
+      ? starterFor(record)
+      : workKey(p.task)
+        ? workTypes[p.task]
+        : undefined);
+  const issue = new URL(
+    "https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml",
+  );
+  if (record) {
+    issue.searchParams.set(
+      "title",
+      `[Evidence] ${record.id} · ${task?.title || "Correction"}`,
+    );
+    issue.searchParams.set("record", `${record.organisation} · ${record.id}`);
+  }
+  const subject = "SafeSG evidence" + (record ? " " + record.id : "");
+  const email =
+    "mailto:hello@01-digital.com?subject=" + encodeURIComponent(subject);
+  return { record, task, issue: issue.href, email };
+}
+
+export function evidenceTemplate({ record, task }, version) {
+  return {
+    id: record?.id || "",
+    organisation: record?.organisation || "",
+    field: task?.field || "",
+    edition: version,
+    question: task?.guide || "",
+    public_source_url: "",
+    date: "",
+    passage: "",
+    singapore_connection: "",
+    evidence_supports: "",
+    suggested_change: "",
+    credit_requested: false,
+  };
+}
+
+export function evidenceText(template) {
+  return [
+    `SafeSG · edition ${template.edition}`,
+    template.id
+      ? `${template.organisation} · ${template.id}`
+      : "Organisation and incident ID, if known",
+    template.question,
+    "Public source URL and publication date",
+    "Relevant page or paragraph",
+    "Singapore connection",
+    "One fact to confirm or correct, and any limits",
+    "I prefer no credit on SafeSG. Replace this line to opt in with a public handle.",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+const reference = (s, label) =>
+  s
+    ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
+    : "";
+function starters(records, pack) {
+  return starterTasks
+    .map((t) => {
+      const r = records.find((x) => x.id === t.id);
+      if (!r) return "";
+      const source = sourceFor(r, t);
+      return `<li><a class=starter-link href="${esc(pack("contribute", { task: "starter", id: r.id }))}">${brand(r)}<b>${esc(r.organisation)}</b> · ${esc(t.title)} →</a>
+      <p>${esc(t.guide)}</p>${reference(source, t.publisher + " · " + format(t.day))}</li>`;
+    })
+    .join("");
+}
+
+function focus({ record: r, task }, p, pack) {
+  if (!r) return "";
+  const fromList = task && workKey(p.task);
+  const state = fromList
+    ? { q: p.q, task: p.task === "notice" ? null : p.task, page: p.page }
+    : {};
+  const back = fromList ? pack("worklists", state) : "#contribute";
+  const recordLink = pack(
+    r.id,
+    fromList
+      ? { ...state, from: "worklists" }
+      : { from: "contribute", task: task ? "starter" : null },
+  );
+  const sources = r.sources.map((s, i) =>
+    reference(
+      s,
+      `${i + 1}. ${s.publisher}${s.published ? " · " + format(s.published) : ""}`,
+    ),
+  );
+  return `<section class=task-help>
+    <a href="${esc(back)}">← ${fromList ? "Back to tasks" : "All contributions"}</a>
+    <h2>${esc(task?.title || "Check this record")}</h2>
+    <a class=starter-link href="${esc(recordLink)}">${brand(r)}<b>${esc(r.organisation)}</b> · ${r.id} →</a>
+    <p>${esc(task?.guide || r.title)}</p>
+    <div class=task-sources>${sources.join("")}</div>
+    </section>`;
+}
+function example(records) {
+  const r = records.find((row) => row.id === "SG-2029");
+  if (!r) return "";
+  const at = (date) => r.sources.find((s) => s.published === date);
+  const first = at("2024-06-19"),
+    later = at("2024-06-21"),
+    report = at("2024-06-25");
+  if (!first || !later || !report) return "";
+  return `<details class=example><summary>Example · How to check a date</summary>
+    <p><a href="#SG-2029">SG-2029 · Chicha San Chen</a> — ${reference(first, "YKGI’s SGX filing")} disclosed the membership incident on 19 June 2024, before ${reference(report, "CNA’s 25 June report")}. The ${reference(later, "21 June update")} counted 247,185 pieces of personal data. The number of members affected remains unknown.</p>
+    <p>One useful finding would be “Use 19 June 2024 for the public disclosure. The first SGX filing names the same Singapore membership service.” Include the filing link.</p></details>`;
+}
+
+export function contributionPage(records, requests, p, pack) {
+  const selection = contributionData(records, p);
+  const { record, issue, email } = selection;
+  const notices = records.filter((r) => requests.includes(r.id)).sort(byLatest);
+  const largest = records
+    .filter((r) => r.sources.length === 1 && r.profile.scale.people)
+    .sort(
+      (a, b) =>
+        b.profile.scale.people - a.profile.scale.people ||
+        a.id.localeCompare(b.id),
+    )
+    .slice(0, 10);
+  const start = `<h2>Try one small check</h2>
+    <p>Pick a question, read the source and tell us what it confirms or leaves open.</p>
+    <ul class=starter-list>${starters(records, pack)}</ul>
+    <p><a href="#worklists">Browse all contributor tasks →</a></p>`;
+  return `<div class=contribution>
+    <h1>Help improve SafeSG</h1>
+    <p>One public source and one sentence can help verify a date, a figure or a missing incident. No coding required.${!record && !p.new ? ' <a href="#contribute?new=1">Already have a source? Share it →</a>' : ""}</p>
+    ${focus(selection, p, pack)}
+    ${record || p.new ? "" : start}
+    <h2>Share one finding</h2>
+    <p>Give the source link, publication date and Singapore connection. Point to the passage and explain what it establishes. For a count, specify the unit, location and any uncertainty.</p>
+    ${example(records)}
+    <p class=contribution-privacy><strong>Public evidence only.</strong> Leave out personal details, private messages, screenshots, credentials and leaked files. Report security vulnerabilities directly to the service through its security channel.</p>
+    <div class=contribution-actions>
+      <a class="btn dark" target="_blank" rel="noopener noreferrer" href="${esc(issue)}">Open public GitHub form ↗</a>
+      <button id=copy-note type=button>Copy template</button>
+      <button id=suggest type=button>ICON_Download01 Download ${record ? "correction for " + record.id : "template"} (JSON)</button>
+    </div>
+    <div id=copy-result role=status></div>
+    <p class=contribution-meta>GitHub requires an account and shows your submission publicly. Copying or downloading a template sends nothing.</p>
+    <p><strong>Without GitHub</strong>, paste your completed note into an email to <a href="${esc(email)}">hello@01-digital.com</a>. This is our sponsor 01 Digital’s general inbox. Your sender address will be visible. Keep confidential material out.</p>
+    <p>An editor checks the source before publication. We credit you on SafeSG only if you ask. <a href="https://github.com/omniwave-ai/safesg/blob/main/CONTRIBUTING.md" rel=noreferrer>Review process and licences ↗</a></p>
+    ${p.new ? '<p><a href="#contribute">Browse starter tasks →</a></p>' : ""}
+    <h2>Find an original notice</h2>
+    <p>Look for a dated company statement or official filing about the same service. Keep private customer emails private.</p>
+    <ul id=notice-requests>${notices.map((r) => `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${format(r.disclosed)}</li>`).join("")}</ul>
+    <details id=second-source><summary>Find a second source for the largest groups</summary>
+    <ol>${largest.map((r) => `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${esc(populationText(r, true))} · ${esc(r.profile.exposure)}</li>`).join("")}</ol></details>
+    <p><a href="#worklists?task=disclosure">Trace an earlier disclosure</a> · <a href="#worklists?task=geography">Check a Singapore figure</a> · <a href="#archive?state=unlinked">Unlinked PDPC decisions</a></p>
+  </div>`;
+}
+
+export function bindContribution(root, records, version, p, download) {
+  const template = evidenceTemplate(contributionData(records, p), version);
+  const copy = root.querySelector("#copy-note");
+  const result = root.querySelector("#copy-result");
+  root.querySelector("#suggest").onclick = () =>
+    download(
+      template.id ? template.id + "-correction.json" : "suggestion.json",
+      JSON.stringify(template, null, 2) + "\n",
+    );
+  copy.onclick = async () => {
+    const text = evidenceText(template);
+    try {
+      await navigator.clipboard.writeText(text);
+      result.textContent = "Template copied. Add your evidence before sharing.";
+    } catch {
+      result.textContent = "Select and copy the template below.";
+      const fallback = document.createElement("textarea");
+      fallback.readOnly = true;
+      fallback.value = text;
+      fallback.setAttribute("aria-label", "Evidence template");
+      fallback.rows = 9;
+      result.append(fallback);
+      fallback.select();
+    }
+  };
+}

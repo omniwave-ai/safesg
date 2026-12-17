@@ -67,11 +67,11 @@ export function profileDetail(r, cite) {
  <div><span>Potential privacy harm</span><strong>${esc(p.severity)}</strong><small>Provisional · Pending review</small></div></div>
  <div class="geo-evidence"><h3>Who was affected?</h3>
  <p>${esc(g.basis)}${cite(g.source, "Geographic evidence")}</p>
- ${g.comparisons.length ? `<details><summary>Compare sources (${g.comparisons.length})</summary>${g.comparisons.map((c) => `<p><b>${esc(c.relation)}</b> · ${esc(c.note)}${cite(c.source, "Comparison")}</p>`).join("")}<p class="note">Publishers may rely on the same announcement.</p></details>` : ""}</div>
+ ${g.comparisons.length ? `<details><summary>Compare sources (${g.comparisons.length})</summary>${g.comparisons.map((c) => `<p><b>${esc(c.relation)}</b> · ${esc(c.note)}${cite(c.source, "Comparison")}</p>`).join("")}</details>` : ""}</div>
  ${f.scope_note ? `<p class="scope-note"><b>What the source establishes</b> · ${esc(f.scope_note.label)}${cite(f.scope_note.source, "Scope")}</p>` : ""}
  <p>${esc(p.reason)}${p.information_source ? cite(p.information_source, "Information types") : ""}</p>
- ${p.possible ? `<p><b>Possible consequence</b> · ${esc(p.possible)}. Actual harm is unverified.</p>` : ""}
- ${reported ? `<h3>Reported effects</h3>${reported}` : '<p class="note">No documented outcome in this review.</p>'}
+ ${p.possible ? `<p><b>Possible consequence</b> · ${esc(p.possible)}.</p>` : ""}
+ ${reported ? `<h3>Reported effects</h3>${reported}` : ""}
  ${links ? `<h3>Provider and service</h3>${links}` : ""}
 </section>`;
 }

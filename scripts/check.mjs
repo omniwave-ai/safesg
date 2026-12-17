@@ -374,7 +374,7 @@ try {
     );
     assert.equal(await p.locator(".intro .checkline").count(), 0);
     assert.equal(await p.locator("header nav a").count(), 6);
-    assert.equal(await p.locator("footer .foot-links a").count(), 12);
+    assert.equal(await p.locator("footer .foot-links a").count(), 14);
     assert.equal(
       await p
         .locator(".jump-list,#choose-date,.history-coverage,.chart-options")
@@ -834,7 +834,9 @@ try {
                 const date = link.querySelector("time");
                 if (date) return date.dateTime;
                 if (link.textContent.trim() !== "Supporting document ↗")
-                  throw new Error("Unlabelled source without a publication day");
+                  throw new Error(
+                    "Unlabelled source without a publication day",
+                  );
                 return "";
               }),
             ),
@@ -842,14 +844,17 @@ try {
         );
       assert.equal(
         sources.flat(2).filter((day) => day === "").length,
-        records.flatMap((r) => r.sources).filter((s) => s.published === null).length,
+        records.flatMap((r) => r.sources).filter((s) => s.published === null)
+          .length,
       );
       for (const publisher of sources) {
         const dates = publisher.map((d) => d[0]);
         assert.deepEqual(dates, [...dates].sort().reverse());
         for (const row of publisher) {
           assert(row.length);
-          assert(row.every((day) => day === "" || /^\d{4}-\d{2}-\d{2}$/.test(day)));
+          assert(
+            row.every((day) => day === "" || /^\d{4}-\d{2}-\d{2}$/.test(day)),
+          );
           assert.deepEqual(row, [...row].sort().reverse());
         }
       }
