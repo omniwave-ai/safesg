@@ -32,6 +32,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-smiling-orchid",
       "published": "2016-11-04"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/group-warned-over-revealing-data-in-blacklist",
+      "published": "2016-12-01"
     }
   ],
   "updates": [],
@@ -92,12 +97,24 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-smiling-orchid"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "geography",
+      "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
+      "source": "https://www.straitstimes.com/singapore/group-warned-over-revealing-data-in-blacklist"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-smiling-orchid",
     "basis": "No affected population figure was established from the reviewed evidence.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/group-warned-over-revealing-data-in-blacklist",
+        "relation": "Context",
+        "note": "The report separately covers the catering website and the risk to customer data."
+      }
+    ],
     "scope": "Undisclosed",
     "population_scope": "Undisclosed"
   }

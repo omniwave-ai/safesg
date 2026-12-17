@@ -6,6 +6,8 @@ A public-interest register of data breaches affecting Singapore. The project mak
 
 [Latest public disclosures (RSS)](https://breaches.01-digital.com/disclosures.xml) · [Updates and corrections (RSS)](https://breaches.01-digital.com/updates.xml) · [Notices and advice](https://breaches.01-digital.com/notices) · [Breach guide](https://breaches.01-digital.com/guide) · [Sitemap](https://breaches.01-digital.com/sitemap.xml)
 
+Edition 2026-12-16.10 dates [CH Offshore](data/incidents/SG-5183.json) to its 13 May 2024 filing and [Widex Singapore](data/incidents/SG-3408.json) to the group’s 10 September 2024 announcement. It adds 11 supporting dates and corrects the summary for [Tanah Merah Country Club](data/incidents/SG-3165.json). The register contains 405 incidents through 16 December, including 128 with a known public disclosure date.
+
 Edition 2026-12-16.9 moves [Chicha San Chen](data/incidents/SG-2029.json) to 19 June 2024 using YKGI’s first SGX announcement. The vendor reported 247,185 pieces of personal data. The number of people remains unknown. This edition also adds 30 supporting dates, corrects the [MINDEF count](data/incidents/SG-2004.json) to 854 personnel and records [467 email addresses](data/incidents/SG-0024.json) on a National Cancer Centre mailing. The coverage cutoff remains 16 December.
 
 Edition 2026-12-16.8 retains the 16 December coverage cutoff. It adds or corrects 25 dates and clarifies eight population figures. The [GlobalSign.in decision](data/incidents/SG-5163.json) gives conflicting totals for email addresses. The [Funding Societies record](data/incidents/SG-3096.json) distinguishes confirmed access from the larger population at risk. [Compare editions](https://breaches.01-digital.com/releases) to check a change.

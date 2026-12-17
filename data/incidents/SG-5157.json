@@ -38,6 +38,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011",
       "published": "2019-12-05"
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/startups-tech/startups/it-vendor-schools-learnaholic-and-startup-honestbee-among-5-firms-fined",
+      "published": "2019-12-06"
     }
   ],
   "updates": [],
@@ -108,12 +113,24 @@
       "field": "regulatory",
       "reason": "Paragraph 1 directly dates the company’s report of the missing disk to the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "geography",
+      "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
+      "source": "https://www.businesstimes.com.sg/startups-tech/startups/it-vendor-schools-learnaholic-and-startup-honestbee-among-5-firms-fined"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-the-travel-corporation-2011",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.businesstimes.com.sg/startups-tech/startups/it-vendor-schools-learnaholic-and-startup-honestbee-among-5-firms-fined",
+        "relation": "Context",
+        "note": "The report describes the missing drive. The presence of records on the drive does not establish who saw them."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

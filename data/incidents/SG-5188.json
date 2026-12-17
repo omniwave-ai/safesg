@@ -21,7 +21,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2021-06-13",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -49,7 +49,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -98,6 +99,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 dates Cognita’s report about the incident affecting three schools. The initial network entry is dated only to April.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "occurred",
+      "reason": "Paragraph 1 dates the ransomware incident at the three schools to 13 June 2021.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings"
     }
   ],

@@ -154,3 +154,43 @@ test("Individual data items, addresses, personnel and platform totals retain the
     platform.impact.value,
   );
 });
+
+test("The Widex and CH Offshore notices establish public dates without moving regulator outcomes", () => {
+  const before = edition(9),
+    after = edition(10);
+  const moved = [];
+  let changes = 0;
+  assert.equal(after.size, 405);
+  for (const [id, r] of after) {
+    const prev = before.get(id);
+    assert.equal(r.uuid, prev.uuid);
+    assert.deepEqual(r.regulatory, prev.regulatory);
+    assert.deepEqual(r.impact, prev.impact);
+    if (JSON.stringify(prev) !== JSON.stringify(r)) changes++;
+    if (r.disclosed !== prev.disclosed) {
+      assert.equal(prev.disclosed, null);
+      assert.ok(r.disclosed.slice(0, 10) < r.regulatory.published);
+      assert.notEqual(r.citations.disclosed, r.citations.impact);
+      moved.push(id);
+    }
+  }
+  assert.equal(changes, 22);
+  assert.deepEqual(moved.sort(), ["SG-3408", "SG-5183"]);
+  const widex = after.get("SG-3408");
+  assert.equal(widex.disclosed, "2024-09-10");
+  assert.equal(widex.discovered, "2024-07-05");
+  assert.equal(widex.notified, null);
+  assert.equal(widex.impact.value, 10281);
+  assert.ok(widex.information.includes("Health context"));
+  assert.equal(widex.profile.severity, "Very high");
+  const offshore = after.get("SG-5183");
+  assert.equal(offshore.disclosed, "2024-05-13T17:41:59+08:00");
+  assert.equal(offshore.impact.value, 5906);
+  assert.equal(after.get("SG-5274").notified, "2021-02-04");
+  assert.equal(after.get("SG-3275").notified, "2020-07-24");
+  assert.equal(after.get("SG-3275").disclosed, null);
+  const club = after.get("SG-3165");
+  assert.match(club.summary, /467 people/);
+  assert.equal(club.impact.value, 155 + 284 + 28);
+  assert.doesNotMatch(after.get("SG-5271").summary, /467 people/);
+});

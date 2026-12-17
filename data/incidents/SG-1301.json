@@ -22,7 +22,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2024-12-17",
   "notified": null,
   "regulatory": {
     "published": "2026-01-08",
@@ -49,7 +49,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -92,6 +93,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd",
       "reason": "Mostly current and former employees. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "discovered",
+      "reason": "The undertaking explicitly dates the organisation’s discovery of the incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
     }
   ],
   "geography": {

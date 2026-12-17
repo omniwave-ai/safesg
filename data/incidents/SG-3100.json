@@ -32,6 +32,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions",
       "published": "2019-06-11"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/personal-data-breach-grab-beefs-up-data-protection",
+      "published": "2019-06-13"
     }
   ],
   "updates": [],
@@ -94,12 +99,24 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "geography",
+      "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
+      "source": "https://www.straitstimes.com/singapore/personal-data-breach-grab-beefs-up-data-protection"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions",
     "basis": "No affected population figure was established from the reviewed evidence.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/personal-data-breach-grab-beefs-up-data-protection",
+        "relation": "Context",
+        "note": "The GrabHitch section covers driver conduct. The article also describes a separate disclosure by GrabCar."
+      }
+    ],
     "scope": "Undisclosed",
     "population_scope": "Undisclosed"
   }

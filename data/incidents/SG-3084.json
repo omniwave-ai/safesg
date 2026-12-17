@@ -32,6 +32,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-asia-pacific-star",
       "published": "2017-05-31"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/two-companies-warned-for-breaching-personal-data-protection-act",
+      "published": "2017-06-02"
     }
   ],
   "updates": [],
@@ -82,12 +87,24 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-asia-pacific-star"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "geography",
+      "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/two-companies-warned-for-breaching-personal-data-protection-act"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-asia-pacific-star",
     "basis": "No affected population figure was established from the reviewed evidence.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/courts-crime/two-companies-warned-for-breaching-personal-data-protection-act",
+        "relation": "Context",
+        "note": "The report identifies the discarded passenger list. It gives no headcount for the affected page."
+      }
+    ],
     "scope": "Undisclosed",
     "population_scope": "Undisclosed"
   }

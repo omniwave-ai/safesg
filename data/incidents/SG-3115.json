@@ -23,7 +23,7 @@
   },
   "disclosed": null,
   "occurred": "2015-03-16",
-  "discovered": null,
+  "discovered": "2015-03-16",
   "notified": null,
   "regulatory": {
     "published": "2016-04-21",
@@ -51,7 +51,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society",
-    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society"
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -118,6 +119,12 @@
       "edition": "2026-12-16.7",
       "field": "occurred",
       "reason": "The decision identifies the email sent to event registrants on 16 March.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "discovered",
+      "reason": "Paragraph 4 records an alert and a recall within 40 minutes of the email going out.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society"
     }
   ],

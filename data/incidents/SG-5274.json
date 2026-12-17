@@ -22,7 +22,7 @@
   "disclosed": null,
   "occurred": "2021-01-27",
   "discovered": "2021-01-27",
-  "notified": null,
+  "notified": "2021-02-04",
   "regulatory": {
     "published": "2023-05-11",
     "outcome": "Directions",
@@ -35,6 +35,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore",
       "published": "2023-05-11"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches",
+      "published": "2023-05-12"
     }
   ],
   "updates": [],
@@ -50,7 +55,8 @@
   "citations": {
     "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore",
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore",
-    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore"
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore",
+    "notified": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -105,6 +111,12 @@
       "field": "discovered",
       "reason": "Paragraphs 6–8 identify the attack day and confirm detection by the Law Society’s software that same day.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "notified",
+      "reason": "The Law Society told the newspaper that it informed members on 4 February and 1 April 2021. This records the earlier notice.",
+      "source": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches"
     }
   ],
   "geography": {

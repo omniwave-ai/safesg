@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Unauthorised access to personal information held by the club",
-  "summary": "The regulator confirmed access to data under the club’s control. Its summary did not specify how many people were affected.",
+  "summary": "An intruder accessed personal information about 467 people. The intruder sent phishing emails to 155 club members and 284 other people. The mailbox also held information about 28 others.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -137,6 +137,12 @@
       "edition": "2026-12-16.7",
       "field": "occurred",
       "reason": "Paragraphs 1 and 3 date the incident involving 600 phishing messages to 22 February. The original compromise may have been earlier.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "summary",
+      "reason": "Paragraph 4 gives the total and three groups. The previous summary incorrectly described the count as unknown.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-by-tanah-merah-country-club"
     }
   ],

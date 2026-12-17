@@ -34,6 +34,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works",
       "published": "2016-12-23"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/cellar-door-web-host-fined-over-data-protection-breach",
+      "published": "2016-12-29"
     }
   ],
   "updates": [],
@@ -94,12 +99,24 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "geography",
+      "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/cellar-door-web-host-fined-over-data-protection-breach"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-cellar-door-and-global-interactive-works",
     "basis": "No affected population figure was established from the reviewed evidence.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/courts-crime/cellar-door-web-host-fined-over-data-protection-breach",
+        "relation": "Context",
+        "note": "The article reports the joint investigation into the retailer and its hosting provider."
+      }
+    ],
     "scope": "Undisclosed",
     "population_scope": "Undisclosed"
   }

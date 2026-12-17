@@ -19,7 +19,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2017-06-12",
   "notified": null,
   "regulatory": {
     "published": "2018-04-29",
@@ -46,7 +46,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -87,6 +88,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers the Singapore Management University alumni association. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "discovered",
+      "reason": "The alumni association was told of the complaint on 12 June, five days after the complaint to the regulator.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
     }
   ],

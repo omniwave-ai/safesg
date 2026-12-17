@@ -22,7 +22,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2019-09-02",
   "notified": null,
   "regulatory": {
     "published": "2020-08-03",
@@ -49,7 +49,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -85,6 +86,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "discovered",
+      "reason": "Paragraph 5 dates the regulator’s alert to the management corporation.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mcst-3400"
     }
   ],

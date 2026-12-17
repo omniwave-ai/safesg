@@ -28,7 +28,7 @@
     "unit": "people",
     "scope": "Unknown"
   },
-  "disclosed": null,
+  "disclosed": "2024-05-13T17:41:59+08:00",
   "occurred": null,
   "discovered": "2023-03-29",
   "notified": null,
@@ -41,8 +41,20 @@
   },
   "sources": [
     {
+      "publisher": "CH Offshore",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/Y0F7WS255YS0NLCZ/2a290e36cec43c1772efd53b1920e1e3aaa68d445003f9e639ff7410ad331109",
+      "published": "2024-05-13",
+      "role": "Issuer filing",
+      "scope": "CH Offshore disclosed the encryption of files containing personal information and reported the penalty before the PDPC published its decision."
+    },
+    {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore",
+      "published": "2024-07-04"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/offshore-vessel-firm-fined-18000-after-health-and-financial-info-of-seamen-affected-in-data-breach",
       "published": "2024-07-04"
     }
   ],
@@ -59,7 +71,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore",
-    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore",
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/Y0F7WS255YS0NLCZ/2a290e36cec43c1772efd53b1920e1e3aaa68d445003f9e639ff7410ad331109"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -123,6 +136,12 @@
       "field": "discovered",
       "reason": "CH Offshore staff discovered they could no longer open shared files on 29 March. The attack date is approximate.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ch-offshore"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "disclosed",
+      "reason": "SGX records the broadcast time of the issuer’s announcement about the same incident.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/Y0F7WS255YS0NLCZ/2a290e36cec43c1772efd53b1920e1e3aaa68d445003f9e639ff7410ad331109"
     }
   ],
   "geography": {

@@ -33,6 +33,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
       "published": "2019-06-03"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/law-firm-fined-8000-for-data-protection-breaches",
+      "published": "2019-06-11"
     }
   ],
   "updates": [],
@@ -83,12 +88,24 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "geography",
+      "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
+      "source": "https://www.straitstimes.com/singapore/law-firm-fined-8000-for-data-protection-breaches"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/law-firm-fined-8000-for-data-protection-breaches",
+        "relation": "Context",
+        "note": "The report identifies two other clients in the attachment, a separate incident covered by the same decision."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

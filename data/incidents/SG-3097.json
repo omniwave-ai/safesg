@@ -35,6 +35,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart",
       "published": "2017-05-31"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/two-companies-warned-for-breaching-personal-data-protection-act",
+      "published": "2017-06-02"
     }
   ],
   "updates": [],
@@ -102,12 +107,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart",
       "reason": "The customer named on the misdirected invoice. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "geography",
+      "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/two-companies-warned-for-breaching-personal-data-protection-act"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart",
     "basis": "The customer named on the misdirected invoice. The source gives no country breakdown for this group.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/courts-crime/two-companies-warned-for-breaching-personal-data-protection-act",
+        "relation": "Context",
+        "note": "The same report separately describes an invoice printed on the reverse of another customer’s document."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "The customer named on the misdirected invoice"

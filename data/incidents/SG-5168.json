@@ -19,7 +19,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2017-12-28",
   "discovered": "2017-12-30",
   "notified": null,
   "regulatory": {
@@ -34,6 +34,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia",
       "published": "2019-06-20"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/aia-fined-10k-for-personal-data-breach",
+      "published": "2019-06-22"
     }
   ],
   "updates": [],
@@ -48,7 +53,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia",
-    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -119,6 +125,12 @@
       "edition": "2026-12-16.7",
       "field": "discovered",
       "reason": "Paragraph 9 states when AIA learned about the error from a customer’s social media post. The post itself has no verified publication date.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "occurred",
+      "reason": "The first day of the dispatch period in paragraph 7. The letters were sent between 28 December 2017 and 2 January 2018.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
     }
   ],

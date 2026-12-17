@@ -23,7 +23,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2019-05-02",
   "notified": null,
   "regulatory": {
     "published": "2020-08-03",
@@ -55,7 +55,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -111,6 +112,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation",
       "reason": "The registration data supported course administration and verification for Singapore’s SkillsFuture credits. The source gives no residential breakdown or count of credit claimants."
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "discovered",
+      "reason": "Paragraphs 5 and 6 date the first complaint to the organisation. A later report concerned repeat access.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mdis-corporation"
     }
   ],
   "geography": {

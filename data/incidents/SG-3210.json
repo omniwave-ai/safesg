@@ -37,6 +37,11 @@
       "published": "2020-09-10"
     },
     {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/startups-tech/startups/grab-fined-s10000-compromising-data-more-21000-individuals",
+      "published": "2020-09-11"
+    },
+    {
       "publisher": "MS News",
       "url": "https://mustsharenews.com/grab-personal-data-breach/",
       "published": "2020-09-13"
@@ -109,6 +114,12 @@
       "field": "discovered",
       "reason": "Grab dated detection of the GrabHitch incident to 30 August in its statement to Mothership.",
       "source": "https://mothership.sg/2020/09/grab-fined-data-breach/"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "geography",
+      "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
+      "source": "https://www.businesstimes.com.sg/startups-tech/startups/grab-fined-s10000-compromising-data-more-21000-individuals"
     }
   ],
   "geography": {
@@ -119,6 +130,11 @@
         "source": "https://mustsharenews.com/grab-personal-data-breach/",
         "note": "The report repeats the 21,541 figure. The PDPC describes it as an upper limit.",
         "relation": "Same figure"
+      },
+      {
+        "source": "https://www.businesstimes.com.sg/startups-tech/startups/grab-fined-s10000-compromising-data-more-21000-individuals",
+        "relation": "Context",
+        "note": "Grab’s response relates to the app update affecting up to 21,541 people."
       }
     ],
     "scope": "Unknown",

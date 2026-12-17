@@ -25,7 +25,7 @@
   "disclosed": null,
   "occurred": "2020-05-17",
   "discovered": null,
-  "notified": null,
+  "notified": "2020-07-24",
   "regulatory": {
     "published": "2021-10-14",
     "outcome": "Warning",
@@ -52,7 +52,8 @@
   },
   "citations": {
     "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation",
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -95,6 +96,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers the National Kidney Foundation’s Singapore service. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
+    },
+    {
+      "edition": "2026-12-16.10",
+      "field": "notified",
+      "reason": "The decision records the date the foundation notified affected individuals.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-national-kidney-foundation"
     }
   ],
