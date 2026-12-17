@@ -5,13 +5,16 @@
   "related": [],
   "sector": "Technology",
   "title": "Cloud account incident affected customers and delivery contractors",
-  "summary": "The regulator described data on 64,196 customers and a separate group of 3,401 contractors and their personnel. The groups have not been added together.",
+  "summary": "An intruder accessed contact details and the last four card digits for 64,196 customers. For 3,401 contractors and their employees, the data included photos and copies of identity cards or work permits. The PDPC found no evidence that the intruder took copies.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Contact details",
     "Email addresses",
-    "Addresses"
+    "Addresses",
+    "Financial data",
+    "Images and video",
+    "Identity documents"
   ],
   "impact": null,
   "disclosed": null,
@@ -68,15 +71,18 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
     },
     "groups": [
-      "Contact & identity"
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
-    "severity": "Moderate",
-    "reason": "The reported fields include contact details, email addresses and addresses. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "High",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -131,6 +137,24 @@
       "edition": "2026-12-16.4",
       "field": "regulatory",
       "reason": "Paragraph 1 dates Sendtech’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "summary",
+      "reason": "Paragraph 3 distinguishes partial card numbers for customers from identification documents for contractors and staff. It confirms access without evidence of extraction.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "information",
+      "reason": "Paragraph 3 distinguishes partial card numbers for customers from identification documents for contractors and staff. It confirms access without evidence of extraction.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "profile",
+      "reason": "Paragraph 3 distinguishes partial card numbers for customers from identification documents for contractors and staff. It confirms access without evidence of extraction.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
     }
   ],

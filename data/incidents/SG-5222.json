@@ -39,6 +39,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-kingsforce-management-services",
       "published": "2023-05-11"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches",
+      "published": "2023-05-12",
+      "role": "Original investigation",
+      "scope": "Kingsforce said that most affected jobseekers came from outside Singapore. It gave no country breakdown."
     }
   ],
   "updates": [],
@@ -102,12 +109,24 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-kingsforce-management-services"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "geography",
+      "reason": "The employer described where applicants came from. No precise country breakdown or count of unique people was available.",
+      "source": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-kingsforce-management-services",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/law-society-2-firms-found-responsible-for-data-breaches",
+        "relation": "Context",
+        "note": "Kingsforce said most affected applicants were from outside Singapore. The PDPC counted about 54,900 records. The number of Singapore residents is unknown."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

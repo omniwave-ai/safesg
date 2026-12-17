@@ -5,12 +5,14 @@
   "related": [],
   "sector": "Education",
   "title": "Ransomware disrupted access to learning platform data",
-  "summary": "Ransomware disrupted access to data for more than 250,000 people. The company found no evidence that anyone took the data. Two devices held copies of the same user database.",
+  "summary": "Ransomware disrupted access to records for more than 250,000 people. The records included names, school details and logins based on all or part of a birth certificate or NRIC number. The company found no evidence of data theft.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Account information",
-    "Education"
+    "Education",
+    "Names",
+    "Identity documents"
   ],
   "impact": {
     "value": 250000,
@@ -62,7 +64,9 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
     },
     "groups": [
+      "Identity documents",
       "Account access",
+      "Contact & identity",
       "Work & education"
     ],
     "exposure": "Loss of access",
@@ -126,6 +130,24 @@
       "edition": "2026-12-16.8",
       "field": "geography",
       "reason": "Clarified which groups the figures cover and what is known about their location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "summary",
+      "reason": "Paragraph 4 lists mandatory names and login IDs containing full or partial identity numbers. The loss of access is distinct from theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "information",
+      "reason": "Paragraph 4 lists mandatory names and login IDs containing full or partial identity numbers. The loss of access is distinct from theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "profile",
+      "reason": "Paragraph 4 lists mandatory names and login IDs containing full or partial identity numbers. The loss of access is distinct from theft.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education"
     }
   ],

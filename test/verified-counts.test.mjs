@@ -242,3 +242,50 @@ test("Supporting dates and newly documented populations leave every public listi
   assert.equal(after.get("SG-5201").notified, null);
   assert.equal(after.get("SG-3351").notified, null);
 });
+
+test("Company responses clarify Commonwealth and Kingsforce without inflating counts", () => {
+  const before = edition(11),
+    after = edition(12);
+  const moved = [],
+    ratings = {};
+  let changed = 0;
+  assert.equal(after.size, before.size);
+  for (const [id, r] of after) {
+    const old = before.get(id);
+    assert.equal(r.uuid, old.uuid);
+    assert.deepEqual(r.regulatory, old.regulatory);
+    assert.deepEqual(r.impact, old.impact);
+    assert.deepEqual(r.figures, old.figures);
+    if (JSON.stringify(old) !== JSON.stringify(r)) changed++;
+    if (r.disclosed !== old.disclosed) moved.push(id);
+    if (r.profile.severity !== old.profile.severity)
+      ratings[id] = r.profile.severity;
+  }
+  assert.equal(changed, 11);
+  assert.deepEqual(moved, ["SG-3318"]);
+  assert.deepEqual(ratings, {
+    "SG-3318": "Very high",
+    "SG-3254": "High",
+    "SG-5295": "High",
+  });
+  const capital = after.get("SG-3318");
+  assert.equal(capital.disclosed, "2024-01-28");
+  assert.equal(capital.regulatory.notified_pdpc, "2024-01-04");
+  assert.equal(capital.updates[0].date, "2024-08-02");
+  assert.equal(capital.impact.value, 2951);
+  assert.match(capital.summary, /1,276/);
+  assert.equal(capital.notified, null);
+  assert.notEqual(capital.citations.impact, capital.citations.disclosed);
+  const kingsforce = after.get("SG-5222");
+  assert.equal(kingsforce.impact.unit, "records");
+  assert.equal(kingsforce.profile.scale.people, null);
+  assert.equal(kingsforce.geography.scope, "Unknown");
+  assert.equal(after.get("SG-5148").occurred, "2017-12-09");
+  assert.equal(after.get("SG-5148").disclosed, null);
+  assert.equal(after.get("SG-5294").regulatory.notified_pdpc, null);
+  assert.equal(after.get("SG-5155").notified, null);
+  for (const id of ["SG-3388", "SG-5227", "SG-3338"]) {
+    assert.equal(after.get(id).profile.exposure, "Loss of access");
+    assert.equal(after.get(id).profile.severity, "Unassessed");
+  }
+});

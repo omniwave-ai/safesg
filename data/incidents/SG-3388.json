@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Retail",
   "title": "Ransomware encrypted customer information on a test server",
-  "summary": "The regulator reported data on 87,824 customers and separately described encrypted information for 128 employees. Customer records included sales order details.",
+  "summary": "Ransomware encrypted order and payment information for 87,824 customers. Separately, it encrypted work email addresses, user IDs and passwords for 128 employees. The PDPC found no evidence of data theft.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -13,7 +13,10 @@
     "Addresses",
     "Contact details",
     "Email addresses",
-    "Orders and bookings"
+    "Orders and bookings",
+    "Financial data",
+    "Account information",
+    "Password data"
   ],
   "impact": null,
   "disclosed": null,
@@ -59,6 +62,8 @@
       "source": null
     },
     "groups": [
+      "Finance",
+      "Account access",
       "Contact & identity",
       "Personal activity"
     ],
@@ -105,6 +110,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "The opening paragraph of the undertaking dates Simmons’ report to the PDPC one week after the attack.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "summary",
+      "reason": "The undertaking distinguishes customer payment records from employee credentials. It found no evidence of data theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "information",
+      "reason": "The undertaking distinguishes customer payment records from employee credentials. It found no evidence of data theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "profile",
+      "reason": "The undertaking distinguishes customer payment records from employee credentials. It found no evidence of data theft.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited"
     }
   ],

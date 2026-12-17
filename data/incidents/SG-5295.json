@@ -7,12 +7,16 @@
   ],
   "sector": "Technology",
   "title": "Customer order information taken from Shopify systems",
-  "summary": "Unauthorised access to data held in Canada affected shoppers’ purchase histories and partial payment details. The PDPC examined the transfer arrangements with Supernova.",
+  "summary": "The stolen customer data included names, contact details, billing and shipping addresses, purchase histories and the last four card digits. The PDPC examined how Supernova and Shopify Commerce Singapore transferred data to Canada.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
     "Orders and bookings",
-    "Financial data"
+    "Financial data",
+    "Names",
+    "Email addresses",
+    "Addresses",
+    "Contact details"
   ],
   "impact": {
     "value": 23928,
@@ -67,14 +71,15 @@
     },
     "groups": [
       "Finance",
+      "Contact & identity",
       "Personal activity"
     ],
     "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova",
-    "severity": "Moderate",
-    "reason": "The reported fields include orders and bookings and financial data. They may identify someone or reveal personal activity.",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
     "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
@@ -106,6 +111,24 @@
       "edition": "2026-12-16.4",
       "field": "regulatory",
       "reason": "Paragraph 1 records Supernova’s notification to the PDPC about its Singapore customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "summary",
+      "reason": "Paragraph 6 lists names and contact details alongside purchase histories and partial payment card numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "information",
+      "reason": "Paragraph 6 lists names and contact details alongside purchase histories and partial payment card numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "profile",
+      "reason": "Paragraph 6 lists names and contact details alongside purchase histories and partial payment card numbers.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
     }
   ],

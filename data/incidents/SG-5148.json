@@ -7,7 +7,7 @@
   ],
   "sector": "Travel",
   "title": "Holiday booking details exposed on the travel agency website",
-  "summary": "A complaint led the PDPC to identify two groups of affected customers. Together the groups accounted for 1,077 customers.",
+  "summary": "Between 9 December 2017 and 14 January 2019, links on the travel website exposed invoices for 1,077 customers to possible access. The PDPC confirmed that one visitor saw 20 invoices.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -27,7 +27,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2017-12-09",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -55,7 +55,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-eu-holidays"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-eu-holidays"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-eu-holidays",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-eu-holidays"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -110,6 +111,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-eu-holidays"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "summary",
+      "reason": "Paragraph 5 identifies the exposure period. The confirmed disclosure concerned 20 invoices.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-eu-holidays"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "occurred",
+      "reason": "Paragraph 5 dates the start of invoice exposure to 9 December 2017 using the company’s internal records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-eu-holidays"
     }
   ],

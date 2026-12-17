@@ -7,7 +7,7 @@
   ],
   "sector": "Education",
   "title": "Names and account identifiers taken from overseas university databases",
-  "summary": "An intruder took names and account identifiers from databases in the UK and Malaysia. They held 1,083 and 194 Singapore records respectively. A distinct count of people is unknown.",
+  "summary": "An intruder took names and user IDs from databases in the UK and Malaysia. They held 1,083 and 194 Singapore records respectively. The PDPC received two notifications, on 17 September and 13 November 2020. The decision does not say who filed each report.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -92,6 +92,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The decision describes records of Singapore-based individuals held in two countries. The databases may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-nuinternational-singapore-and-newcastle-research-and-innovation-institute"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "summary",
+      "reason": "Paragraphs 1 and 2 record both notices and separate database counts. No single date is attributed to either organisation.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-nuinternational-singapore-and-newcastle-research-and-innovation-institute"
     }
   ],

@@ -13,7 +13,8 @@
   "information": [
     "Names",
     "Email addresses",
-    "Dates of birth"
+    "Dates of birth",
+    "Images and video"
   ],
   "impact": {
     "value": 95713,
@@ -64,7 +65,8 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd"
     },
     "groups": [
-      "Contact & identity"
+      "Contact & identity",
+      "Personal activity"
     ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
@@ -97,6 +99,18 @@
       "edition": "2026-12-16.4",
       "field": "regulatory",
       "reason": "The undertaking dates the report of the deletion to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "information",
+      "reason": "The undertaking includes photographs among data deleted from the staging server.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "profile",
+      "reason": "The undertaking includes photographs among data deleted from the staging server.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd"
     }
   ],

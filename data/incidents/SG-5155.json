@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Membership website data appeared on external forums",
-  "summary": "The affected website accounts belonged to members and non-members. They included contact information and encrypted passwords.",
+  "summary": "The affected accounts belonged to members and non-members. The data included mailing addresses, dates of birth, occupations, company names, membership types and encrypted passwords.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -14,7 +14,10 @@
     "Email addresses",
     "Contact details",
     "Password data",
-    "Membership details"
+    "Membership details",
+    "Addresses",
+    "Dates of birth",
+    "Employment"
   ],
   "impact": {
     "value": 5131,
@@ -79,6 +82,7 @@
     "groups": [
       "Account access",
       "Contact & identity",
+      "Work & education",
       "Personal activity"
     ],
     "exposure": "Publicly disclosed",
@@ -118,6 +122,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers the Nature Society (Singapore) website. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "summary",
+      "reason": "Paragraph 2 lists mailing addresses, dates of birth and employment information for affected website accounts.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "information",
+      "reason": "Paragraph 2 lists mailing addresses, dates of birth and employment information for affected website accounts.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
+    },
+    {
+      "edition": "2026-12-16.12",
+      "field": "profile",
+      "reason": "Paragraph 2 lists mailing addresses, dates of birth and employment information for affected website accounts.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-nature-society"
     }
   ],
