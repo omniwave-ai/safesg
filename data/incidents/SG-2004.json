@@ -8,7 +8,7 @@
   ],
   "sector": "Public services",
   "title": "MINDEF reports theft of personal data from its internet system",
-  "summary": "The ministry said personal details of about 850 service personnel and employees were taken. These included identity numbers, dates of birth and telephone numbers.",
+  "summary": "MINDEF said the personal data of 854 service personnel and employees was stolen. It included identity numbers, dates of birth and telephone numbers. The ministry confirmed it had contacted all 854 by 3 April.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -17,14 +17,14 @@
     "Dates of birth"
   ],
   "impact": {
-    "value": 850,
-    "qualifier": "about",
+    "value": 854,
+    "qualifier": "exact",
     "unit": "people",
     "scope": "Singapore service"
   },
   "disclosed": "2017-02-28",
   "occurred": null,
-  "discovered": null,
+  "discovered": "2017-02-01",
   "notified": null,
   "regulatory": null,
   "sources": [
@@ -32,6 +32,13 @@
       "publisher": "MINDEF",
       "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
       "published": "2017-02-28"
+    },
+    {
+      "publisher": "MINDEF",
+      "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/",
+      "published": "2017-04-03",
+      "role": "Authority statement",
+      "scope": "In a parliamentary reply MINDEF dated detection to 1 February and confirmed contact with 854 affected personnel."
     }
   ],
   "updates": [],
@@ -46,7 +53,8 @@
   },
   "citations": {
     "disclosed": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
-    "impact": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/"
+    "impact": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/",
+    "discovered": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -57,9 +65,9 @@
     "scale": {
       "band": "Large",
       "basis": "Reported population",
-      "people": 850,
-      "qualifier": "about",
-      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/"
+      "people": 854,
+      "qualifier": "exact",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/"
     },
     "groups": [
       "Identity documents",
@@ -85,12 +93,49 @@
       "field": "geography",
       "reason": "The figure covers Singapore defence service personnel. It does not establish where each person lives.",
       "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "summary",
+      "reason": "MINDEF confirmed the final number and that it had contacted the affected group.",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "impact",
+      "reason": "The ministry’s April reply gives the exact number behind the February estimate of about 850.",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "discovered",
+      "reason": "The ministerial reply gives the day MINDEF detected the breach.",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "profile",
+      "reason": "The profile now uses the ministry’s exact count of 854 personnel.",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "geography",
+      "reason": "The April figure covers the same service population as the February estimate.",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/"
     }
   ],
   "geography": {
-    "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
-    "basis": "The figure covers Singapore defence service personnel. It does not establish where each person lives.",
-    "comparisons": [],
+    "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/",
+    "basis": "The count covers service personnel and employees. Their places of residence were not reported.",
+    "comparisons": [
+      {
+        "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
+        "relation": "Different estimate",
+        "note": "MINDEF initially estimated about 850 people and later specified 854."
+      }
+    ],
+    "population_group": "Affected service personnel and employees",
     "scope": "Singapore service",
     "population_scope": "Singapore service"
   }

@@ -7,14 +7,19 @@
   ],
   "sector": "Healthcare",
   "title": "Email invitation exposed recipients on a cancer support mailing list",
-  "summary": "Visible addresses linked recipients to a sensitive health context and could identify workplaces. The centre apologised and reported the incident to MOH and the PDPC.",
+  "summary": "An invitation to a National Cancer Centre Singapore event exposed 467 email addresses to other recipients. The addresses could link recipients to a sensitive health context. The centre apologised and reported the incident to MOH and the PDPC.",
   "status": "Confirmed",
   "category": "Email disclosure",
   "information": [
     "Contact details",
     "Health context"
   ],
-  "impact": null,
+  "impact": {
+    "value": 467,
+    "qualifier": "exact",
+    "unit": "email addresses",
+    "scope": "Singapore service"
+  },
   "disclosed": "2026-09-19",
   "occurred": "2026-09-18",
   "discovered": null,
@@ -24,6 +29,11 @@
     {
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
+      "published": "2026-09-19"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/national-cancer-centre-singapore-email-lapse-pdpa-6396601",
       "published": "2026-09-19"
     }
   ],
@@ -39,23 +49,24 @@
   },
   "citations": {
     "occurred": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
-    "disclosed": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces"
+    "disclosed": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
+    "impact": "https://www.channelnewsasia.com/singapore/national-cancer-centre-singapore-email-lapse-pdpa-6396601"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "Recipients of a National Cancer Centre invitation could see other addresses. The report gives no recipient total.",
-        "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces"
+        "label": "Recipients could see the other addresses. The centre did not give a count of distinct people.",
+        "source": "https://www.channelnewsasia.com/singapore/national-cancer-centre-singapore-email-lapse-pdpa-6396601"
       }
     },
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "No distinct people count",
       "people": null,
       "qualifier": null,
-      "source": null
+      "source": "https://www.channelnewsasia.com/singapore/national-cancer-centre-singapore-email-lapse-pdpa-6396601"
     },
     "groups": [
       "Health",
@@ -87,13 +98,43 @@
       "field": "geography",
       "reason": "The report describes recipients on a support mailing list. The size of that group remains unclear.",
       "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "summary",
+      "reason": "The centre specified how many addresses were visible to recipients.",
+      "source": "https://www.channelnewsasia.com/singapore/national-cancer-centre-singapore-email-lapse-pdpa-6396601"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "impact",
+      "reason": "The centre confirmed the size of the mailing list in email addresses. The number of people remains unknown.",
+      "source": "https://www.channelnewsasia.com/singapore/national-cancer-centre-singapore-email-lapse-pdpa-6396601"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "profile",
+      "reason": "The exposure concerned a mailing list. The people count remains unknown.",
+      "source": "https://www.channelnewsasia.com/singapore/national-cancer-centre-singapore-email-lapse-pdpa-6396601"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "geography",
+      "reason": "The figure describes a mailing for a Singapore service.",
+      "source": "https://www.channelnewsasia.com/singapore/national-cancer-centre-singapore-email-lapse-pdpa-6396601"
     }
   ],
   "geography": {
-    "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
-    "basis": "The report describes recipients on a support mailing list. The size of that group remains unclear.",
-    "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "source": "https://www.channelnewsasia.com/singapore/national-cancer-centre-singapore-email-lapse-pdpa-6396601",
+    "basis": "The count covers addresses on the centre’s mailing list. No patient or resident count was given.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/national-cancer-centre-e-mail-lapse-allegedly-exposes-patients-details-including-names-workplaces",
+        "relation": "Same figure",
+        "note": "Both reports cite the centre’s statement about 467 email addresses."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
   }
 }

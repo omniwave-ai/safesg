@@ -4,6 +4,7 @@ import {
   impact,
   compactName,
   providerNames,
+  serviceNames,
   listingDate,
 } from "./model.js";
 import { readerSummary, brand, rankedCount } from "./reading.js";
@@ -30,7 +31,7 @@ export function matchNames(rows, term) {
     if (name) return { label: "Service provider", name, row };
   }
   for (const row of rows) {
-    const name = row.related.find(matches);
+    const name = [...row.related, ...serviceNames(row)].find(matches);
     if (name) return { label: "Related name", name, row };
   }
   return null;

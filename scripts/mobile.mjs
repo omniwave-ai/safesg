@@ -58,6 +58,36 @@ async function check(browser, width, height) {
         assert.match(p.url(), /days=7/);
       }
     }
+    await p.fill("#q", "LingoAce");
+    await p.tap("#earlier a");
+    const result = p.locator('#rows .item[href^="#SG-5132"]:focus');
+    await result.waitFor();
+    const box = await result.boundingBox();
+    assert(
+      box.y >= 0 && box.y < height,
+      "Reveal first result after widening dates",
+    );
+    assert.match(await result.innerText(), /557,144 users worldwide/);
+    const years = p.locator(".annual .day span");
+    assert(await years.first().isVisible());
+    assert(await years.last().isVisible());
+    const ticks = await p
+      .locator(".annual .day span:visible")
+      .evaluateAll((els) =>
+        els.map((el) => el.getBoundingClientRect().toJSON()),
+      );
+    assert(
+      ticks.every((t, i) => !i || t.left >= ticks[i - 1].right),
+      "Year labels overlap",
+    );
+    await result.tap();
+    assert.match(
+      await p.locator(".market-summary").innerText(),
+      /Singapore figure unknown/,
+    );
+    await p.locator(".return").tap();
+    await result.waitFor();
+    await p.fill("#q", "");
     await p.tap('[data-h="28"]');
     if (width <= 760) {
       assert.equal(await p.locator("#trend").count(), 0);

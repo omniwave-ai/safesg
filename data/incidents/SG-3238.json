@@ -28,21 +28,21 @@
     "published": "2019-06-06",
     "outcome": "Financial penalty",
     "penalty_sgd": 4000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-06-12",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift"
   },
   "sources": [
-    {
-      "publisher": "PDPC",
-      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift",
-      "published": "2019-06-06"
-    },
     {
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/400-nsmen-sent-each-others-personal-contact-details-after-vendors-technical-error",
       "published": "2018-06-14",
       "role": "Original investigation",
       "scope": "Option Gift publicly explained the NSmen rewards email error on 14 June. The report identifies the vendor and redemption service."
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift",
+      "published": "2019-06-06"
     }
   ],
   "updates": [],
@@ -124,6 +124,12 @@
       "field": "geography",
       "reason": "The original report covered a batch for 427 NSmen. The PDPC put the number whose information was disclosed at up to 426.",
       "source": "https://www.straitstimes.com/singapore/400-nsmen-sent-each-others-personal-contact-details-after-vendors-technical-error"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "regulatory",
+      "reason": "The decision dates the organisation’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-option-gift"
     }
   ],
   "geography": {

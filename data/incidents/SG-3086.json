@@ -25,7 +25,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2016-11-01",
   "notified": null,
   "regulatory": {
     "published": "2017-10-11",
@@ -57,7 +57,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -132,6 +133,12 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/tech/privacy-watchdog-fines-three-insurers-highlights-serious-lapses-in-new-advisory",
       "reason": "The policy forms included Singapore CPF information in an insurance mailing. This count covers the two people named in the documents. It does not establish residency."
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "discovered",
+      "reason": "A family member alerted Aviva to the misdirected correspondence on 1 November.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct"
     }
   ],
   "geography": {

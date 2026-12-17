@@ -541,8 +541,17 @@ function showArchive(p, resume) {
 
 const returnLinks =
   ".publication a[href^='#SG-'], a.item, a.notice-row, a.data-link, a.library-link, a.history-link, a.prepare";
-let returnTo;
+let returnTo, resultTarget;
 content.addEventListener("click", (event) => {
+  const more = event.target.closest("#earlier a");
+  if (
+    more &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  )
+    resultTarget = more.hash;
   const row = event.target.closest(returnLinks + ", .followups a");
   if (row && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
     returnTo = {
@@ -557,6 +566,8 @@ content.addEventListener("click", (event) => {
 });
 function present(page, p, r) {
   cancelPreload();
+  const revealResults = resultTarget === location.hash;
+  resultTarget = null;
   if (history.state?.reader?.url === location.hash)
     returnTo = history.state.reader;
   const resume = returnTo?.url === location.hash ? returnTo.shown : 0;
@@ -643,6 +654,14 @@ function present(page, p, r) {
     !(page === "contribute" && p.task)
   )
     returnTo = null;
+  if (page === "register" && revealResults) {
+    const first = content.querySelector("#rows a.item");
+    if (first) {
+      first.focus({ preventScroll: true });
+      $("summary").scrollIntoView({ block: "start" });
+      return;
+    }
+  }
   if (page === "register" && p.bin && !$("clear").hidden)
     $("summary").scrollIntoView({ block: "center" });
   else if (

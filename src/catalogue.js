@@ -1,3 +1,4 @@
+import { overviewScope } from "./geography.js";
 import { providerNames } from "./model.js";
 // The initial search index includes every record, independent of the displayed batch.
 export function timelineRow(r) {
@@ -20,6 +21,18 @@ export function timelineRow(r) {
     updates,
   } = r;
   const { people, qualifier } = r.profile.scale;
+  // Keep only the local comparison measures needed before the full record loads.
+  const local =
+    overviewScope(impact?.scope) === "Across markets"
+      ? r.figures
+          ?.filter((f) => f.scope === "Singapore-specific")
+          .map(({ value, unit, qualifier, scope }) => ({
+            value,
+            unit,
+            qualifier,
+            scope,
+          }))
+      : null;
   return {
     id,
     organisation,
@@ -42,6 +55,7 @@ export function timelineRow(r) {
       publication_url: regulatory.publication_url,
     },
     updates,
+    ...(local?.length ? { figures: local } : {}),
     ...(providerNames(r).length ? { providers: providerNames(r) } : {}),
     sourceCount: r.sources.length,
     profile: { scale: { people, qualifier } },

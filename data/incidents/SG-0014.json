@@ -19,12 +19,17 @@
   "disclosed": "2026-11-11",
   "occurred": "2026-11-01",
   "discovered": null,
-  "notified": null,
+  "notified": "2026-11-11",
   "regulatory": null,
   "sources": [
     {
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/cara-app-dementia-singapore-cybersecurity-incident-6542871",
+      "published": "2026-11-11"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/personal-data-of-dementia-singapores-app-users-potentially-compromised-in-cybersecurity-incident",
       "published": "2026-11-11"
     },
     {
@@ -47,7 +52,8 @@
   },
   "citations": {
     "occurred": "https://www.channelnewsasia.com/singapore/cara-app-dementia-singapore-cybersecurity-incident-6542871",
-    "disclosed": "https://www.channelnewsasia.com/singapore/cara-app-dementia-singapore-cybersecurity-incident-6542871"
+    "disclosed": "https://www.channelnewsasia.com/singapore/cara-app-dementia-singapore-cybersecurity-incident-6542871",
+    "notified": "https://www.straitstimes.com/singapore/personal-data-of-dementia-singapores-app-users-potentially-compromised-in-cybersecurity-incident"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -84,6 +90,12 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.channelnewsasia.com/singapore/cara-app-dementia-singapore-cybersecurity-incident-6542871"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "notified",
+      "reason": "The Straits Times dates the CARA user email to 11 November.",
+      "source": "https://www.straitstimes.com/singapore/personal-data-of-dementia-singapores-app-users-potentially-compromised-in-cybersecurity-incident"
     }
   ],
   "geography": {

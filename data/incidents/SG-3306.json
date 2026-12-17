@@ -18,7 +18,7 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2024-04-21",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -46,7 +46,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-australian-international-school-pte-ltd"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-australian-international-school-pte-ltd"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-australian-international-school-pte-ltd",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-australian-international-school-pte-ltd"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -87,6 +88,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers the Australian International School in Singapore. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-australian-international-school-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "occurred",
+      "reason": "The undertaking dates the former employee’s access and download to 21 April.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-australian-international-school-pte-ltd"
     }
   ],

@@ -20,7 +20,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2023-03-19",
   "notified": null,
   "regulatory": {
     "published": "2024-05-23",
@@ -52,7 +52,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -108,6 +109,12 @@
       "edition": "2026-12-16.4",
       "field": "regulatory",
       "reason": "Paragraph 1 dates the notification from Horizon Fast Ferry. The March messages and later technical findings describe different stages of discovery.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "discovered",
+      "reason": "Paragraph 12 dates the first emails revealing the loss of passenger data to 19 March. The later technical finding came on 29 March.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry-2024-05"
     }
   ],

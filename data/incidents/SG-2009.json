@@ -23,13 +23,18 @@
   },
   "disclosed": "2018-07-25",
   "occurred": null,
-  "discovered": null,
-  "notified": null,
+  "discovered": "2018-07-25",
+  "notified": "2018-07-25",
   "regulatory": null,
   "sources": [
     {
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
+      "published": "2018-07-25"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/database-of-securities-investors-association-singapore-hacked-in-2013-csa",
       "published": "2018-07-25"
     }
   ],
@@ -45,7 +50,9 @@
   },
   "citations": {
     "disclosed": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
-    "impact": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396"
+    "impact": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
+    "discovered": "https://www.straitstimes.com/singapore/database-of-securities-investors-association-singapore-hacked-in-2013-csa",
+    "notified": "https://www.straitstimes.com/singapore/database-of-securities-investors-association-singapore-hacked-in-2013-csa"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -90,6 +97,18 @@
       "field": "geography",
       "reason": "The figure covers members of Singapore’s securities investors association. It does not establish where each person lives.",
       "source": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "discovered",
+      "reason": "SIAS said CSA informed the association that morning. The theft occurred in 2013.",
+      "source": "https://www.straitstimes.com/singapore/database-of-securities-investors-association-singapore-hacked-in-2013-csa"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "notified",
+      "reason": "The association confirmed members were informed on 25 July.",
+      "source": "https://www.straitstimes.com/singapore/database-of-securities-investors-association-singapore-hacked-in-2013-csa"
     }
   ],
   "geography": {

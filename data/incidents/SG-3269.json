@@ -28,21 +28,21 @@
     "published": "2021-06-10",
     "outcome": "Financial penalty",
     "penalty_sgd": 8000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2019-12-16",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics"
   },
   "sources": [
-    {
-      "publisher": "PDPC",
-      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics",
-      "published": "2021-06-10"
-    },
     {
       "publisher": "MINDEF",
       "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf",
       "published": "2019-12-21",
       "role": "Authority statement",
       "scope": "MINDEF announced the ST Logistics incident on 21 December. The same statement separately described HMI Institute."
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics",
+      "published": "2021-06-10"
     }
   ],
   "updates": [],
@@ -135,6 +135,12 @@
       "field": "geography",
       "reason": "MINDEF also estimated that about 2,400 defence personnel had information on the affected logistics systems.",
       "source": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/MINDEF_20191221001.pdf"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "regulatory",
+      "reason": "The decision dates the organisation’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-st-logistics"
     }
   ],
   "geography": {

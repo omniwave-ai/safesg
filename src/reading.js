@@ -1,5 +1,5 @@
 import icons from "./brands.json" with { type: "json" };
-import { newestFirst, dayOf, format, esc, shift } from "./model.js";
+import { newestFirst, dayOf, format, esc, shift, impact } from "./model.js";
 import { populationText, scopeLabel } from "./geography.js";
 
 export function searchBox(id = "q", subject = "incidents") {
@@ -69,6 +69,28 @@ export function orderRows(list, mode, order) {
     return newest(a, b);
   });
 }
+// Preserve source units and bounds. A local measure may cover accounts
+// while the wider estimate counts people. Never subtract or combine them.
+export function marketFigures(r) {
+  const scope = r.impact?.scope;
+  if (!["Regional", "Global", "Multiple markets"].includes(scope)) return [];
+  const area =
+    scope === "Global"
+      ? "worldwide"
+      : scope === "Regional"
+        ? "across the region"
+        : "across markets";
+  return [
+    { text: impact(r) + " " + area, source: r.citations?.impact },
+    ...(r.figures || [])
+      .filter((f) => f.scope === "Singapore-specific")
+      .map((f) => ({
+        text: impact({ impact: f }) + " in Singapore",
+        source: f.source,
+      })),
+  ];
+}
+
 export const rankedCount = (r) =>
   r.profile.scale.people
     ? populationText(r) + " · " + scopeLabel(r.geography.population_scope)

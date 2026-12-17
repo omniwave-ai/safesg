@@ -36,6 +36,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry",
       "published": "2019-08-02"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/tech/five-companies-fined-a-total-of-117000-for-failing-to-secure-personal-data",
+      "published": "2019-08-07"
     }
   ],
   "updates": [],
@@ -94,12 +99,24 @@
       "field": "discovered",
       "reason": "Paragraph 16 identifies when Horizon Fast Ferry first learned of the booking site issue. This concerns the earlier of the two ferry booking incidents.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "geography",
+      "reason": "Added reporting that explains the scope of the published finding. This is a later account of the same incident.",
+      "source": "https://www.straitstimes.com/tech/five-companies-fined-a-total-of-117000-for-failing-to-secure-personal-data"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-horizon-fast-ferry",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/five-companies-fined-a-total-of-117000-for-failing-to-secure-personal-data",
+        "relation": "Context",
+        "note": "The Straits Times reports the earlier ferry case. It does not establish a count of people whose data was read."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

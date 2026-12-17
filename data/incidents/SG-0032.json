@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Retail",
   "title": "Courts ransomware incident affected customers and employees",
-  "summary": "Ransomware temporarily disrupted COURTS’ systems. Customer and employee information was affected. COURTS said it found no evidence that the data was downloaded or made public.",
+  "summary": "The PDPC dates initial access to around 21 September 2022. COURTS dates the ransomware disruption to 26 September. It notified affected employees but did not notify affected customers. It found no evidence of data being downloaded or made public.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -26,15 +26,10 @@
     "published": "2026-10-26",
     "outcome": "Financial penalty",
     "penalty_sgd": 178000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2023-01-13",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd"
   },
   "sources": [
-    {
-      "publisher": "The Straits Times",
-      "url": "https://www.straitstimes.com/singapore/courts-fined-178000-for-massive-data-leak-affecting-close-to-1-million-customers-employees",
-      "published": "2026-11-03"
-    },
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd",
@@ -46,6 +41,11 @@
       "published": "2026-10-26",
       "role": "Organisation notice",
       "scope": "The company gives the date of the ransomware incident, describes temporary disruption and reports no evidence of data extraction."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/courts-fined-178000-for-massive-data-leak-affecting-close-to-1-million-customers-employees",
+      "published": "2026-11-03"
     }
   ],
   "updates": [],
@@ -140,6 +140,18 @@
       "field": "geography",
       "reason": "The statement does not specify a local population.",
       "source": "https://www.courts.com.sg/newsroom/2026/pdpc-official-holding-statement.html"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "summary",
+      "reason": "The decision distinguishes initial access from the disruption and describes different notification outcomes for staff and customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "regulatory",
+      "reason": "Paragraph 1 dates the notification from COURTS to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd"
     }
   ],
   "geography": {

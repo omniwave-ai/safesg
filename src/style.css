@@ -271,6 +271,17 @@ article .lead {
   color: #484f60;
   text-wrap: pretty;
 }
+.market-summary {
+  margin: 14px 0;
+  font-size: var(--label-size);
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.market-summary strong {
+  color: var(--ink);
+  font-weight: 600;
+}
 .intro p,
 .dataset p {
   margin: 0;
@@ -1321,7 +1332,8 @@ td {
   .publication time {
     font-size: 11px;
   }
-  .annual .day:nth-child(even) span {
+  .annual .day:nth-child(even):not(:last-child) span,
+  .annual .day:nth-last-child(2):not(:first-child) span {
     display: none;
   }
 }

@@ -205,14 +205,15 @@
     ]
   },
   "SG-0032": {
-    "reviewed": "2026-12-16",
-    "stage": "Public statement",
-    "who": "COURTS customers and current and former staff.",
+    "reviewed": "2026-12-17",
+    "stage": "Contact confirmed",
+    "who": "COURTS notified affected employees. The PDPC says the company did not notify affected customers.",
     "what": "Ransomware disrupted COURTS’ systems. The company found no evidence that information was downloaded or made public.",
     "action": "Check financial statements for unfamiliar transactions and stay alert for impersonation.",
     "help": null,
     "sources": [
-      "https://www.courts.com.sg/newsroom/2026/pdpc-official-holding-statement.html"
+      "https://www.courts.com.sg/newsroom/2026/pdpc-official-holding-statement.html",
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd"
     ]
   },
   "SG-0047": {

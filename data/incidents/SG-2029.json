@@ -5,21 +5,42 @@
   "related": [],
   "sector": "Food services",
   "title": "Rewards programme server accessed without permission",
-  "summary": "Chicha San Chen told members that an unknown party accessed the server. The company said the incident did not affect vouchers or points. No common provider with R&B Tea was established.",
+  "summary": "Someone copied membership data from a vendor’s system. YKGI said the data included names, phone numbers, email addresses, dates of birth and encrypted passwords. The number of members affected is unknown.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Contact details",
-    "Email addresses"
+    "Email addresses",
+    "Dates of birth",
+    "Password data"
   ],
-  "impact": null,
-  "disclosed": "2024-06-25",
-  "occurred": null,
-  "discovered": null,
+  "impact": {
+    "value": 247185,
+    "qualifier": "exact",
+    "unit": "pieces of personal data",
+    "scope": "Unknown"
+  },
+  "disclosed": "2024-06-19T18:02:05+08:00",
+  "occurred": "2024-04-29",
+  "discovered": "2024-06-11",
   "notified": "2024-06-23",
   "regulatory": null,
   "sources": [
+    {
+      "publisher": "YKGI",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/9AB16F97QLI0B2NO/4822d6fa4ccf6f376581131e620f7d18a64cd7175712b6700385a4e9b6e36306",
+      "published": "2024-06-19",
+      "role": "Issuer filing",
+      "scope": "YKGI announced that someone had gained unauthorised access to the Chicha San Chen membership database."
+    },
+    {
+      "publisher": "YKGI",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7",
+      "published": "2024-06-21",
+      "role": "Issuer filing",
+      "scope": "YKGI dated the extraction and the company’s first notification from the vendor. The vendor counted pieces of data, without giving a member total."
+    },
     {
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
@@ -32,40 +53,41 @@
     "action": "Unknown",
     "asset": "Server",
     "attributes": [
-      "Possession"
+      "Confidentiality"
     ],
-    "source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856"
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
   },
   "citations": {
     "notified": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
-    "disclosed": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856"
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/9AB16F97QLI0B2NO/4822d6fa4ccf6f376581131e620f7d18a64cd7175712b6700385a4e9b6e36306",
+    "occurred": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7",
+    "discovered": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7",
+    "impact": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "scope_note": {
-        "label": "The company confirmed access to its rewards server. The public report also covers another brand. We cannot confidently assign every listed data field to this incident.",
-        "source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856"
-      }
+      "distribution": "Copied or taken"
     },
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "No distinct people count",
       "people": null,
       "qualifier": null,
-      "source": null
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
     },
     "groups": [
+      "Account access",
       "Contact & identity"
     ],
-    "exposure": "Possible exposure",
-    "confidence": "Possible",
-    "source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
-    "information_source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
-    "severity": "Unassessed",
-    "reason": "The record does not establish access to the personal data with enough certainty.",
-    "possible": null
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7",
+    "information_source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7",
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
+    "possible": "Account misuse if credentials can be used"
   },
   "revisions": [
     {
@@ -85,13 +107,73 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "summary",
+      "reason": "YKGI identified the information taken from this membership programme in its response to SGX.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "information",
+      "reason": "The follow-up identifies dates of birth and encrypted passwords among the affected fields.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "impact",
+      "reason": "The vendor counted pieces of personal data. A member could account for more than one.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "disclosed",
+      "reason": "YKGI announced the incident on SGX on 19 June 2024, six days before the news report previously cited. The 23 June member email is a separate event.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/9AB16F97QLI0B2NO/4822d6fa4ccf6f376581131e620f7d18a64cd7175712b6700385a4e9b6e36306"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "occurred",
+      "reason": "The vendor dated the extraction of membership data to 29 April.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "discovered",
+      "reason": "YKGI learned of the incident on 11 June. The vendor had received an earlier alert on 7 June.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "assessment",
+      "reason": "The filing confirms that membership data was taken.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "profile",
+      "reason": "The issuer confirmed extraction and identified the affected fields. The number of people remains unknown.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "geography",
+      "reason": "The reported unit cannot be used to estimate a Singapore population.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7"
     }
   ],
   "geography": {
-    "source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
-    "basis": "No affected population figure was established from the reviewed evidence.",
-    "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/RWG81UDB7N6J3HMZ/903f9e123a7e13a13e9d08272b2707d43410adbcb248b0da32415d7c2a61cbe7",
+    "basis": "The vendor counted pieces of data in the membership database. There is no count of distinct members or breakdown by residence.",
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/9AB16F97QLI0B2NO/4822d6fa4ccf6f376581131e620f7d18a64cd7175712b6700385a4e9b6e36306",
+        "relation": "Context",
+        "note": "The first announcement identified the database. YKGI gave the measure two days later."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
   }
 }

@@ -20,7 +20,7 @@
   "impact": null,
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2024-04-29",
   "notified": null,
   "regulatory": {
     "published": "2026-01-08",
@@ -46,7 +46,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
   },
-  "citations": {},
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
+  },
   "figures": [
     {
       "label": "Employees at risk",
@@ -109,6 +111,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "discovered",
+      "reason": "Paragraph 4 dates the alert that triggered the immediate investigation to 29 April.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
     }
   ],

@@ -39,6 +39,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car",
       "published": "2023-09-15"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/manpower-services-firm-fined-9000-for-data-leak-affecting-23940-people",
+      "published": "2023-09-16"
     }
   ],
   "updates": [],
@@ -102,12 +107,24 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "geography",
+      "reason": "Added reporting that explains the scope of the published finding. This is a later account of the same incident.",
+      "source": "https://www.straitstimes.com/singapore/manpower-services-firm-fined-9000-for-data-leak-affecting-23940-people"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/manpower-services-firm-fined-9000-for-data-leak-affecting-23940-people",
+        "relation": "Context",
+        "note": "The Straits Times covers the Shariot database in a separate section of its report. The figure measures sets of data."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

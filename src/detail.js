@@ -1,6 +1,6 @@
 import { canonicalIncident, origin } from "./pages.js";
 import { noticeDetail } from "./notices.js";
-import { readerSummary, brand } from "./reading.js";
+import { readerSummary, brand, marketFigures } from "./reading.js";
 import { scopeLabel } from "./geography.js";
 import { profileDetail } from "./impact-view.js";
 import { claims, labels } from "./claims.js";
@@ -15,6 +15,7 @@ export function detail(r, edition) {
     const publisher = esc(r.sources[n].publisher);
     return ` <a class="cite" href="${esc(url)}" aria-label="${esc(field)} evidence, source ${n + 1}, ${publisher}" target="_blank" rel="noopener noreferrer">[${n + 1}] ${publisher} ↗</a>`;
   };
+  const markets = marketFigures(r);
   const dates = [
     ...claims(r)
       .filter((c) => labels[c.key])
@@ -32,7 +33,20 @@ export function detail(r, edition) {
     .filter((x) => x[0])
     .sort(([a], [b]) => a.localeCompare(b));
   return `<div class="identity"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}">${brand(r)}${esc(r.organisation)} →</a><span>${g ? "PDPC record" : r.status}</span></div>
- <h1>${esc(r.title)}</h1><p class=lead>${esc(readerSummary(r))}</p>
+ <h1>${esc(r.title)}</h1>
+ ${
+   markets.length
+     ? `<div class="market-summary">${markets
+         .map(
+           ({ text, source }) =>
+             `<div><strong>${esc(text)}</strong>${cite(source, "Reported figure")}</div>`,
+         )
+         .join(
+           "",
+         )}${markets.length === 1 ? "<div>Singapore figure unknown</div>" : ""}</div>`
+     : ""
+ }
+ <p class=lead>${esc(readerSummary(r))}</p>
  ${noticeDetail(r, cite)}
  ${profileDetail(r, cite)}
  <dl>${[

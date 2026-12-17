@@ -1,6 +1,12 @@
 import { featuredGuidance } from "./advisories.js";
 import { esc, format, dayOf, impact, fourWeeks } from "./model.js";
-import { brand, activity, caption, rankedCount } from "./reading.js";
+import {
+  brand,
+  activity,
+  caption,
+  rankedCount,
+  marketFigures,
+} from "./reading.js";
 import { reviews } from "./notices.js";
 
 // The first response and the interactive timeline share the same heading and updates.
@@ -47,6 +53,7 @@ export function story(
             !period || r.notified.slice(0, 4) !== d.slice(0, 4),
           )
         : status;
+  const markets = marketFigures(r);
   const amount =
     sort === "largest" && r.profile.scale.people
       ? rankedCount(r)
@@ -56,7 +63,7 @@ export function story(
   const meta = [
     listed && !r.disclosed ? "PDPC publication" : "",
     r.sector,
-    amount,
+    ...(markets.length ? markets.map((m) => m.text) : [amount]),
     hint || number(r.sourceCount ?? r.sources.length, "source"),
   ].filter(Boolean);
   return `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>

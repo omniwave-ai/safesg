@@ -87,3 +87,70 @@ test("The eight corrected populations retain bounds, overlaps and distinct units
   assert.deepEqual(counts("3126"), [7794]);
   assert.deepEqual(counts("3232"), [129, 5]);
 });
+
+test("Chicha moved to the issuer announcement, separate from 30 supporting dates", () => {
+  const before = edition(8),
+    after = edition(9);
+  assert.equal(after.size, 405);
+  assert.equal(before.size, after.size);
+  const totals = {};
+  let changed = 0;
+  for (const [id, r] of after) {
+    const old = before.get(id);
+    assert.equal(old.uuid, r.uuid);
+    if (JSON.stringify(old) !== JSON.stringify(r)) changed++;
+    for (const key of [
+      "occurred",
+      "discovered",
+      "notified",
+      "notified_pdpc",
+      "disclosed",
+    ]) {
+      const get = (item) =>
+        key === "notified_pdpc" ? item.regulatory?.notified_pdpc : item[key];
+      if (get(old) === get(r)) continue;
+      assert.ok(get(r));
+      totals[key] = (totals[key] ?? 0) + 1;
+    }
+  }
+  assert.equal(changed, 27);
+  assert.deepEqual(totals, {
+    occurred: 6,
+    discovered: 11,
+    notified: 4,
+    notified_pdpc: 9,
+    disclosed: 1,
+  });
+  const tea = after.get("SG-2029");
+  assert.equal(tea.disclosed, "2024-06-19T18:02:05+08:00");
+  assert.equal(tea.occurred, "2024-04-29");
+  assert.equal(tea.discovered, "2024-06-11");
+  assert.equal(tea.notified, "2024-06-23");
+  assert.equal(new URL(tea.citations.disclosed).hostname, "links.sgx.com");
+  assert.equal(after.get("SG-0032").notified, null);
+  assert.equal(after.get("SG-0032").regulatory.notified_pdpc, "2023-01-13");
+});
+
+test("Individual data items, addresses, personnel and platform totals retain their units", () => {
+  const rows = edition(9);
+  for (const [id, value, unit, people] of [
+    ["SG-0024", 467, "email addresses", null],
+    ["SG-2029", 247185, "pieces of personal data", null],
+    ["SG-2004", 854, "people", 854],
+  ]) {
+    const r = rows.get(id);
+    assert.equal(r.impact.value, value);
+    assert.equal(r.impact.unit, unit);
+    assert.equal(derive(r, r.profile.facts).scale.people, people);
+  }
+  const platform = rows.get("SG-5132");
+  assert.equal(platform.impact.scope, "Global");
+  assert.deepEqual(
+    platform.figures.map((f) => f.value),
+    [303238, 244021, 9395, 490],
+  );
+  assert.equal(
+    platform.figures.reduce((s, f) => s + f.value, 0),
+    platform.impact.value,
+  );
+});

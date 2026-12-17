@@ -21,9 +21,9 @@
     "scope": "Singapore service"
   },
   "disclosed": "2016-01-06",
-  "occurred": null,
+  "occurred": "2015-12-26",
   "discovered": null,
-  "notified": null,
+  "notified": "2015-12-27",
   "regulatory": {
     "published": "2017-07-06",
     "outcome": "Financial penalty",
@@ -33,6 +33,13 @@
   },
   "sources": [
     {
+      "publisher": "Marketing-Interactive",
+      "url": "https://www.marketing-interactive.com/ion-embroiled-hacking-incident",
+      "published": "2016-01-06",
+      "role": "Original investigation",
+      "scope": "The mall confirmed the ION+ incident to Marketing-Interactive. Its 6 January report followed emails to subscribers in December."
+    },
+    {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments",
       "published": "2017-07-06"
@@ -41,13 +48,6 @@
       "url": "https://news.bloomberglaw.com/privacy-and-data-security/singapore-privacy-office-issues-lax-password-management-fine",
       "published": "2017-07-06",
       "publisher": "Bloomberg Law"
-    },
-    {
-      "publisher": "Marketing-Interactive",
-      "url": "https://www.marketing-interactive.com/ion-embroiled-hacking-incident",
-      "published": "2016-01-06",
-      "role": "Original investigation",
-      "scope": "The mall confirmed the ION+ incident to Marketing-Interactive. Its 6 January report followed emails to subscribers in December."
     }
   ],
   "updates": [],
@@ -62,7 +62,9 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments",
-    "disclosed": "https://www.marketing-interactive.com/ion-embroiled-hacking-incident"
+    "disclosed": "https://www.marketing-interactive.com/ion-embroiled-hacking-incident",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments",
+    "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -129,6 +131,18 @@
       "field": "geography",
       "reason": "The article identifies the loyalty programme. The regulator supplied the subscriber count.",
       "source": "https://www.marketing-interactive.com/ion-embroiled-hacking-incident"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "occurred",
+      "reason": "Paragraph 6 dates the unauthorised access to 26 December.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "notified",
+      "reason": "The first subscriber warning went out on 27 December. The organisation also emailed subscribers on 29 December.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-orchard-turn-developments"
     }
   ],
   "geography": {

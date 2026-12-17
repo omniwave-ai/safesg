@@ -24,28 +24,28 @@
     "scope": "Singapore service"
   },
   "disclosed": "2018-09-13",
-  "occurred": null,
-  "discovered": null,
+  "occurred": "2018-09-09",
+  "discovered": "2018-09-09",
   "notified": null,
   "regulatory": {
     "published": "2020-01-09",
     "outcome": "Financial penalty",
     "penalty_sgd": 10000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2018-09-13",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association"
   },
   "sources": [
-    {
-      "publisher": "PDPC",
-      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association",
-      "published": "2020-01-09"
-    },
     {
       "url": "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements",
       "publisher": "SAFRA (archived)",
       "published": "2018-09-13",
       "role": "Organisation notice",
       "scope": "SAFRA dated its public announcement 13 September. The archived page identifies the 9 September email and 780 members."
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association",
+      "published": "2020-01-09"
     }
   ],
   "updates": [],
@@ -60,7 +60,9 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association",
-    "disclosed": "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements"
+    "disclosed": "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -133,6 +135,24 @@
       "field": "disclosed",
       "reason": "SAFRA dated its public announcement 13 September. The archived page identifies the 9 September email and 780 members.",
       "source": "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "occurred",
+      "reason": "Paragraph 4 dates the mass mailing to 9 September.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "discovered",
+      "reason": "The employee found the attachment immediately after a member’s alert during the second mailing.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "regulatory",
+      "reason": "The decision dates the organisation’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-safra-national-service-association"
     }
   ],
   "geography": {

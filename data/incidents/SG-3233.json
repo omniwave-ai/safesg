@@ -33,6 +33,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ninja-logistics",
       "published": "2019-11-04"
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/singtel-ninja-van-fined-privacy-watchdog-over-separate-data-breaches",
+      "published": "2019-11-05"
     }
   ],
   "updates": [],
@@ -98,12 +103,24 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ninja-logistics"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "geography",
+      "reason": "Added reporting that explains the scope of the published finding. This is a later account of the same incident.",
+      "source": "https://www.businesstimes.com.sg/companies-markets/singtel-ninja-van-fined-privacy-watchdog-over-separate-data-breaches"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ninja-logistics",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.businesstimes.com.sg/companies-markets/singtel-ninja-van-fined-privacy-watchdog-over-separate-data-breaches",
+        "relation": "Context",
+        "note": "The Business Times reports the decision and Ninja Van’s response. The rounded figure refers to the same tracking incident."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

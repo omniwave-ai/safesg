@@ -23,28 +23,28 @@
     "scope": "Singapore service"
   },
   "disclosed": "2019-11-22",
-  "occurred": null,
-  "discovered": null,
-  "notified": null,
+  "occurred": "2019-06-12",
+  "discovered": "2019-11-07",
+  "notified": "2019-11-22",
   "regulatory": {
     "published": "2020-08-03",
     "outcome": "Financial penalty",
     "penalty_sgd": 5000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2019-11-18",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission"
   },
   "sources": [
-    {
-      "publisher": "PDPC",
-      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission",
-      "published": "2020-08-03"
-    },
     {
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631",
       "published": "2019-11-22",
       "role": "Original investigation",
       "scope": "CNA reported the Commission’s statement on 22 November about the disclosure of exam results and personal details."
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission",
+      "published": "2020-08-03"
     }
   ],
   "updates": [],
@@ -59,7 +59,10 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission",
-    "disclosed": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631"
+    "disclosed": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631",
+    "discovered": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631",
+    "notified": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -127,6 +130,30 @@
       "field": "geography",
       "reason": "The Commission’s statement and the PDPC decision both identify 6,541 people.",
       "source": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "occurred",
+      "reason": "The first documented email in the series was sent on 12 June. The series ran through 22 October.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "discovered",
+      "reason": "SAC told CNA the incident came to light on 7 November.",
+      "source": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "notified",
+      "reason": "SAC said it informed affected people on 22 November. Its earlier deletion request went to unintended recipients.",
+      "source": "https://www.channelnewsasia.com/singapore/accountancy-exam-results-personal-data-6541-people-accidentally-disclosed-mof-statutory-body-5694631"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "regulatory",
+      "reason": "The decision dates the organisation’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-accountancy-commission"
     }
   ],
   "geography": {

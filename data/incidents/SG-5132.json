@@ -41,6 +41,11 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo-2024",
       "published": "2024-05-23"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/poor-password-causes-software-firm-to-be-fined-74000-for-data-breach-affecting-half-a-million-users",
+      "published": "2024-05-24"
     }
   ],
   "updates": [
@@ -103,6 +108,18 @@
       "field": "geography",
       "reason": "The decision uses the global figure. It records notifications in over 40 other affected locations, without a Singapore subtotal.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "geography",
+      "reason": "Added reporting that explains the scope of the published finding. This is a later account of the same incident.",
+      "source": "https://www.straitstimes.com/singapore/poor-password-causes-software-firm-to-be-fined-74000-for-data-breach-affecting-half-a-million-users"
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "figures",
+      "reason": "Paragraph 9 separates the worldwide total into four groups. They are already included in the reported total.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
     }
   ],
   "geography": {
@@ -113,9 +130,48 @@
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo-2024",
         "relation": "Same figure",
         "note": "The May publication repeats case DP-2205-B9761 and its 557,144 users. Both publications describe one incident and represent one source."
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/poor-password-causes-software-firm-to-be-fined-74000-for-data-breach-affecting-half-a-million-users",
+        "relation": "Context",
+        "note": "The Straits Times reports the same regulatory finding. The coverage provides no Singapore subtotal."
       }
     ],
     "scope": "Global",
     "population_scope": "Other figures only"
-  }
+  },
+  "figures": [
+    {
+      "label": "Students",
+      "value": 303238,
+      "unit": "people",
+      "scope": "Global",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+    },
+    {
+      "label": "Parents",
+      "value": 244021,
+      "unit": "people",
+      "scope": "Global",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+    },
+    {
+      "label": "Current and former teachers",
+      "value": 9395,
+      "unit": "people",
+      "scope": "Global",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+    },
+    {
+      "label": "Other current and former staff",
+      "value": 490,
+      "unit": "people",
+      "scope": "Global",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-pplingo"
+    }
+  ]
 }

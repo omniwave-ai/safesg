@@ -67,15 +67,23 @@ export const providerNames = (r) =>
     r.profile?.facts?.suppliers?.map((s) => s.provider) ??
     []
   ).filter((x) => !x.includes("(unnamed)"));
+// The service shown on the PPLingo mark is named in paragraph 4 of its
+// PDPC decision. Keep this search synonym local to the incident.
+export const serviceNames = (r) => (r.id === "SG-5132" ? ["LingoAce"] : []);
+
 export function searchRecords(q) {
   const compact = compactName;
   const brand = compact(q || "");
   return (r) => {
-    const text = [
+    const names = [
       r.id,
       r.organisation,
       ...r.related,
       ...providerNames(r),
+      ...serviceNames(r),
+    ];
+    const text = [
+      ...names,
       r.title,
       r.summary,
       r.sector,
@@ -86,10 +94,7 @@ export function searchRecords(q) {
       .toLowerCase();
     return (
       !q ||
-      (brand.length >= 3 &&
-        [r.id, r.organisation, ...r.related, ...providerNames(r)].some((x) =>
-          compact(x).includes(brand),
-        )) ||
+      (brand.length >= 3 && names.some((x) => compact(x).includes(brand))) ||
       q
         .trim()
         .toLowerCase()

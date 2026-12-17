@@ -27,15 +27,10 @@
     "published": "2020-10-16",
     "outcome": "Warning",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2019-05-23",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
   },
   "sources": [
-    {
-      "publisher": "PDPC",
-      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel",
-      "published": "2020-10-16"
-    },
     {
       "url": "https://www.channelnewsasia.com/singapore/pdpc-investigating-security-vulnerability-chan-brothers-website-5706991",
       "published": "2019-05-24",
@@ -45,6 +40,11 @@
       "url": "https://www.straitstimes.com/singapore/chan-brothers-travel-under-probe-for-website-data-leak",
       "published": "2019-05-25",
       "publisher": "The Straits Times"
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel",
+      "published": "2020-10-16"
     }
   ],
   "updates": [],
@@ -161,6 +161,12 @@
       "field": "figures",
       "source": "https://www.straitstimes.com/singapore/chan-brothers-travel-under-probe-for-website-data-leak",
       "reason": "Separated components or earlier measures from the full population. 450 clients."
+    },
+    {
+      "edition": "2026-12-16.9",
+      "field": "regulatory",
+      "reason": "The decision dates the organisation’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chan-brothers-travel"
     }
   ],
   "geography": {
