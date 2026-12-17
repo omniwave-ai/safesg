@@ -406,3 +406,62 @@ test("Reported groups, notification recipients and people remain distinct", () =
   assert.equal(after.get("SG-2001").impact.value, 647);
   assert.equal(after.get("SG-5213").impact.qualifier, "about");
 });
+
+test("Combined estimates, participant notices and separate tuition cases retain their scope", () => {
+  const before = edition(14);
+  const after = edition(15);
+  const changed = [];
+  for (const [id, record] of after) {
+    const old = before.get(id);
+    if (JSON.stringify(record) === JSON.stringify(old)) continue;
+    changed.push(id);
+    for (const key of [
+      "uuid",
+      "disclosed",
+      "occurred",
+      "discovered",
+      "notified",
+      "impact",
+      "regulatory",
+    ])
+      assert.deepEqual(record[key], old[key], id + " changed " + key);
+    assert.deepEqual(record.profile.scale, old.profile.scale);
+    assert.equal(record.profile.severity, old.profile.severity);
+    assert.deepEqual(record.profile, derive(record, record.profile.facts));
+    assert.equal(record.sources[0].role, "Official finding");
+  }
+  assert.deepEqual(changed.sort(), [
+    "SG-3184",
+    "SG-3339",
+    "SG-4339",
+    "SG-5250",
+    "SG-5522",
+  ]);
+  const march = after.get("SG-3339"),
+    october = after.get("SG-4339");
+  assert.match(march.summary, /combined.*about 6,769,184/);
+  assert.match(october.summary, /March and October incidents together/);
+  for (const r of [march, october]) {
+    assert.equal(r.impact, null);
+    assert.equal(r.profile.scale.people, null);
+    assert.equal(r.figures?.length ?? 0, 0);
+    assert.match(r.geography.basis, /both websites/);
+    assert.match(r.profile.facts.scope_note.label, /without assigning/);
+  }
+  const scal = after.get("SG-5250");
+  assert.equal(scal.profile.scale.people, 3628);
+  assert.equal(scal.notified, null);
+  assert.deepEqual(
+    scal.figures.map((f) => [f.value, f.qualifier, f.unit, f.scope]),
+    [[27, "about", "participants", "Singapore service"]],
+  );
+  assert.match(scal.figures[0].label, /included in the 3,628/);
+  assert(scal.information.includes("Employment"));
+  assert(scal.information.includes("Addresses"));
+  const tutors = after.get("SG-5522"),
+    students = after.get("SG-3184");
+  assert.match(tutors.summary, /business contact information/);
+  assert.equal(tutors.impact.value, 4899);
+  assert.equal(students.impact.value, 4625);
+  assert.match(students.summary, /offered for sale/);
+});

@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "Data taken from a second website in October 2020",
-  "summary": "A separate incident occurred around 7 October 2020. The company made a second breach notification in January 2021. The publication covers both events.",
+  "summary": "Data was taken from a second website around 7 October 2020. Inmagine Lab gave one estimate for the March and October incidents together. The number of people affected in October alone is unknown.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -32,7 +32,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd",
-      "published": "2022-08-11"
+      "published": "2022-08-11",
+      "role": "Official finding",
+      "scope": "Schedule A, paragraphs 1–2 of the attached undertaking cover two websites. The estimated population and data types refer to both incidents together."
     },
     {
       "publisher": "BleepingComputer",
@@ -62,7 +64,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Copied or taken"
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The two incidents appear separately as SG-3339 and SG-4339. The undertaking lists contact details, user IDs, password hashes and login location data across the two websites without assigning the fields to each one.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
+      }
     },
     "scale": {
       "band": "Unknown",
@@ -106,11 +112,29 @@
       "edition": "2026-12-16.8",
       "source": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/",
       "reason": "The public report identifies Pixlr as the service involved in the second incident."
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "summary",
+      "reason": "Schedule A gives a combined estimate for the March and October incidents. Neither incident has a separate headcount or a Singapore breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "geography",
+      "reason": "Schedule A gives a combined estimate for the March and October incidents. Neither incident has a separate headcount or a Singapore breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "profile",
+      "reason": "Schedule A gives a combined estimate for the March and October incidents. Neither incident has a separate headcount or a Singapore breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The undertaking gives one estimate for both websites. It does not break the figure down by website or country of residence.",
     "comparisons": [],
     "scope": "Undisclosed",
     "population_scope": "Undisclosed"

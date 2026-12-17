@@ -5,13 +5,15 @@
   "related": [],
   "sector": "Education",
   "title": "Course registration documents exposed online",
-  "summary": "The files included information submitted during course registration, including names, birth dates and identity numbers.",
+  "summary": "Search results linked to registration documents for 3,628 participants. The files included identity numbers, birth dates, addresses and employment details. SCAL Academy notified about 27 participants it considered at risk of significant harm.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Names",
     "Dates of birth",
-    "Identity documents"
+    "Identity documents",
+    "Addresses",
+    "Employment"
   ],
   "impact": {
     "value": 3628,
@@ -34,7 +36,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-scal-academy",
-      "published": "2020-02-11"
+      "published": "2020-02-11",
+      "role": "Official finding",
+      "scope": "Paragraph 3 lists the affected fields and the full group. Paragraph 5(e) gives the approximate number the academy notified."
     },
     {
       "url": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
@@ -59,7 +63,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The academy selected a group to notify based on the risk of harm. The decision gives no date for those notices.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-scal-academy"
+      }
     },
     "scale": {
       "band": "Large",
@@ -70,7 +78,8 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Contact & identity",
+      "Work & education"
     ],
     "exposure": "Publicly disclosed",
     "confidence": "Direct source",
@@ -122,6 +131,30 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
       "reason": "The PDPC counted 3,628 participants in the Singapore Contractors Association’s training programmes. Training in Singapore does not establish residence."
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "summary",
+      "reason": "Paragraphs 3 and 5(e) identify additional personal data and distinguish the approximately 27 participants notified from all 3,628 participants whose documents were exposed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-scal-academy"
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "information",
+      "reason": "Paragraphs 3 and 5(e) identify additional personal data and distinguish the approximately 27 participants notified from all 3,628 participants whose documents were exposed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-scal-academy"
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "figures",
+      "reason": "Paragraphs 3 and 5(e) identify additional personal data and distinguish the approximately 27 participants notified from all 3,628 participants whose documents were exposed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-scal-academy"
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "profile",
+      "reason": "Paragraphs 3 and 5(e) identify additional personal data and distinguish the approximately 27 participants notified from all 3,628 participants whose documents were exposed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-scal-academy"
     }
   ],
   "geography": {
@@ -137,5 +170,15 @@
     "scope": "Singapore service",
     "population_scope": "Singapore service",
     "population_group": "Trainees in SCAL Academy’s Singapore programmes"
-  }
+  },
+  "figures": [
+    {
+      "value": 27,
+      "unit": "participants",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "label": "Notified by SCAL Academy, included in the 3,628 participants",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-scal-academy"
+    }
+  ]
 }

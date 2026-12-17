@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "Website data taken in March 2020",
-  "summary": "The company reported access to one of its websites around 22 March 2020. The regulator listed names and contact details across the two incidents without separating the counts.",
+  "summary": "Data was taken from one website around 22 March 2020. Inmagine Lab’s undertaking puts the combined figure for the March and October incidents at about 6,769,184 people. It gave no count for March alone.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -30,7 +30,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd",
-      "published": "2022-08-11"
+      "published": "2022-08-11",
+      "role": "Official finding",
+      "scope": "Schedule A, paragraphs 1–2 of the attached undertaking cover two websites. The estimated population and data types refer to both incidents together."
     }
   ],
   "updates": [],
@@ -48,7 +50,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Copied or taken"
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The two incidents appear separately as SG-3339 and SG-4339. The undertaking lists contact details, user IDs, password hashes and login location data across the two websites without assigning the fields to each one.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
+      }
     },
     "scale": {
       "band": "Unknown",
@@ -80,11 +86,29 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "summary",
+      "reason": "Schedule A gives a combined estimate for the March and October incidents. Neither incident has a separate headcount or a Singapore breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "geography",
+      "reason": "Schedule A gives a combined estimate for the March and October incidents. Neither incident has a separate headcount or a Singapore breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.15",
+      "field": "profile",
+      "reason": "Schedule A gives a combined estimate for the March and October incidents. Neither incident has a separate headcount or a Singapore breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The undertaking gives one estimate for both websites. It does not break the figure down by website or country of residence.",
     "comparisons": [],
     "scope": "Undisclosed",
     "population_scope": "Undisclosed"
