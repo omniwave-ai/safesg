@@ -60,6 +60,8 @@ For a reissued decision retain the original citation, add the other URL to sourc
 
 ## Citations, figures and corrections
 
+If a first-party document confirms relevant context but has no verifiable publication day, use the source role `Supporting document` with `published: null`. Cite the page or section and identify what it confirms in `scope`. Keep any month-only information in prose. The annual reporting period, file properties and retrieval time cannot establish the publication date. Use separate dated evidence for timeline entries, counts, assessments and notifications.
+
 For each non-null occurrence, discovery, public disclosure, individual notification and impact, put the exact supporting URL under the matching field in `citations`. The page must be in that incident’s sources. Keep the mapping empty when the only known facts are regulatory. Use the principal PDPC publication for the regulatory fields. Link dated updates and the assessment separately. See [Cycle & Carriage](data/incidents/SG-0031.json) for an example with four dates and several publishers.
 
 Choose a scope for every reported measure in `impact.scope`, `figures[].scope` and any `profile.facts.people.scope`. Use the geographic boundary of that exact group.

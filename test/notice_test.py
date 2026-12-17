@@ -15,6 +15,19 @@ import recheck
 
 
 class NoticeTests(unittest.TestCase):
+    def test_undated_supporting_document_does_not_date_a_notice(self):
+        url = "https://nss.org.sg/download/6464/#page=10"
+        source = dict(url=url, published=None, role="Supporting document")
+        grouped = {url: [(source, dict(id="SG-5155", updates=[]))]}
+        report = dict(started="2026-12-17T05:00:00Z")
+        self.assertEqual(notices.followups(grouped, report), [])
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        verify.prepare(db)
+        check = crosscheck.report(db, grouped)[0]
+        self.assertEqual(check["status"], "manual")
+        self.assertEqual(check["conflicts"], [])
+
     def test_first_seen_window_and_new_matching_headlines(self):
         rows = [dict(first_seen=day, disposition="review", source_class="news",
                      triage=None, published="2019-01-01")

@@ -45,6 +45,49 @@ test("A correction release keeps existing identities, evidence and a narrow file
   );
 });
 
+test("An undated supporting document can give context without supplying an event date or population", () => {
+  const r = record("SG-0006");
+  const source = {
+    publisher: "Nature Society (Singapore)",
+    url: "https://nss.org.sg/download/6464/#page=10",
+    published: null,
+    role: "Supporting document",
+    scope: "The annual report names the month only.",
+  };
+  r.sources.push(source);
+  validate([r]);
+  assert.equal(
+    claims(r).filter((c) => c.url === source.url)[0].key,
+    "supporting_document",
+  );
+  assert(evidenceCSV([r]).includes("supporting_document"));
+  assert(!evidenceCSV([r]).includes("null"));
+  for (const change of [
+    (x) => {
+      x.citations.disclosed = source.url;
+    },
+    (x) => {
+      x.citations.impact = source.url;
+    },
+    (x) => {
+      x.sources.at(-1).date_basis = "Page updated";
+    },
+    (x) => {
+      x.sources.at(-1).role = "Issuer filing";
+    },
+    (x) => {
+      x.sources.at(-1).published = "2020-01-01";
+    },
+    (x) => {
+      delete x.sources.at(-1).scope;
+    },
+  ]) {
+    const copy = structuredClone(r);
+    change(copy);
+    assert.throws(() => validate([copy]));
+  }
+});
+
 test("Citations track existing, dated facts and each distinct population", () => {
   const r = record("SG-0006");
   assert.notEqual(r.citations.impact, r.citations.disclosed);

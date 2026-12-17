@@ -161,7 +161,7 @@ def report(db, grouped):
     items = []
     for url, uses in grouped.items():
         evidence = db.execute("select * from evidence where url=?", (url,)).fetchone()
-        kind = direct.publisher(url)
+        kind = direct.publisher(url) if any(s.get("published") for s, _ in uses) else None
         state = "manual"
         issues = []
         names = []
@@ -182,7 +182,7 @@ def report(db, grouped):
                         record["impact"]["value"],
                     ):
                         numbers.append(record["id"])
-                    if evidence["published"] != source["published"]:
+                    if source["published"] and evidence["published"] != source["published"]:
                         issues.append(record["id"])
                 if issues:
                     state = "date conflict"

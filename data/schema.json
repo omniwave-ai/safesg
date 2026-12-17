@@ -275,8 +275,11 @@
             "pattern": "^https://[^<>\" ]+$"
           },
           "published": {
-            "type": "string",
-            "format": "date"
+            "anyOf": [
+              { "type": "string", "format": "date" },
+              { "type": "null" }
+            ],
+            "description": "Only a supporting document can have an unknown publication date."
           },
           "role": {
             "enum": [
@@ -286,7 +289,8 @@
               "Issuer filing",
               "Original investigation",
               "Provider update",
-              "Listing metadata"
+              "Listing metadata",
+              "Supporting document"
             ]
           },
           "scope": {
@@ -299,7 +303,14 @@
             "const": "Page updated",
             "description": "The page shows a last update date only. It cannot establish first disclosure."
           }
-        }
+        },
+        "if": { "properties": { "published": { "type": "null" } } },
+        "then": {
+          "required": ["role", "scope"],
+          "properties": { "role": { "const": "Supporting document" } },
+          "not": { "required": ["date_basis"] }
+        },
+        "else": { "properties": { "role": { "not": { "const": "Supporting document" } } } }
       },
       "minItems": 1,
       "uniqueItems": true

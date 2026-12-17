@@ -6,7 +6,10 @@ import { profileDetail } from "./impact-view.js";
 import { claims, labels } from "./claims.js";
 import { format, impact, esc } from "./model.js";
 export function sourceLink(s) {
-  return `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.publisher)} ↗</a> · ${s.date_basis ? "Updated " : ""}${format(s.published)}${s.role ? " · " + esc(s.role) + '<br><span class="note">' + esc(s.scope) + "</span>" : ""}`;
+  const date = s.published
+    ? (s.date_basis ? "Updated " : "") + format(s.published)
+    : "Publication date unknown";
+  return `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.publisher)} ↗</a> · ${date}${s.role ? " · " + esc(s.role) + '<br><span class="note">' + esc(s.scope) + "</span>" : ""}`;
 }
 export function detail(r, edition) {
   const g = r.regulatory;

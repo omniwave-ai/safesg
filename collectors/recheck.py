@@ -58,7 +58,7 @@ def run(db, grouped, limit, news_limit=0):
         fresh = limit > 0 and (not news or news_limit > 0) and any(
             since <= day <= window.isoformat()
             for use in uses
-            for day in [use[0].get("published", "")]
+            for day in [use[0].get("published") or ""]
             + ([u["date"] for u in use[1].get("updates", []) if u["source"] == origin] if len(use) > 1 else [])
         )
         if news and not fresh and (

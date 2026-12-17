@@ -16,6 +16,8 @@ def followups(grouped, report):
     jobs = {}
     for url, uses in grouped.items():
         for source, r in uses:
+            if source["published"] is None:
+                continue
             day = max([str(r.get("disclosed") or "")[:10], source["published"]]
                       + [u["date"] for u in r["updates"] if u["source"] == source["url"]])
             if url not in changed and not since <= day <= today.isoformat():

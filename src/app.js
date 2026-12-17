@@ -149,13 +149,14 @@ function byPublisher(publisher) {
       organisation: r.organisation,
       sources: r.sources
         .filter((s) => s.publisher === publisher)
-        .sort((a, b) => b.published.localeCompare(a.published)),
+        .sort((a, b) => (b.published || "").localeCompare(a.published || "")),
     }))
     .filter((row) => row.sources.length)
     .sort(
       (a, b) =>
-        b.sources[0].published.localeCompare(a.sources[0].published) ||
-        a.id.localeCompare(b.id),
+        (b.sources[0].published || "").localeCompare(
+          a.sources[0].published || "",
+        ) || a.id.localeCompare(b.id),
     );
 }
 const pages = {
@@ -344,12 +345,15 @@ function article(page, p) {
                     '<a target="_blank" rel="noreferrer" href="' +
                     esc(s.url) +
                     '">' +
-                    (s.date_basis ? "Updated " : "") +
-                    '<time datetime="' +
-                    s.published +
-                    '">' +
-                    format(s.published) +
-                    "</time> ↗</a>",
+                    (s.published
+                      ? (s.date_basis ? "Updated " : "") +
+                        '<time datetime="' +
+                        s.published +
+                        '">' +
+                        format(s.published) +
+                        "</time>"
+                      : "Supporting document") +
+                    " ↗</a>",
                 )
                 .join(" · ")}</p>`,
           )

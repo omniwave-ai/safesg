@@ -9,6 +9,10 @@ export const labels = {
 };
 export function claims(r) {
   const rows = [];
+  for (const s of r.sources || []) {
+    if (s.role === "Supporting document")
+      rows.push({ key: "supporting_document", value: s.scope, url: s.url });
+  }
   for (const key of [
     "occurred",
     "discovered",

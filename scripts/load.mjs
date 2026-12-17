@@ -69,6 +69,10 @@ export function validate(rows, edition = release) {
       const source = r.sources.find((s) => s.url === url);
       assert(source, r.id + " unlisted evidence for " + key);
       assert(
+        source.published !== null || key === "supporting_document",
+        r.id + " undated document cannot establish " + key,
+      );
+      assert(
         key !== "disclosed" || !source.date_basis,
         r.id + " page update cannot establish a disclosure",
       );
@@ -96,6 +100,11 @@ export function validate(rows, edition = release) {
         r.id + " revision must cite its own evidence",
       );
       assert(validEdition(revision.edition), r.id + " invalid edition");
+      if (r.sources.find((s) => s.url === revision.source)?.published === null)
+        assert(
+          ["summary", "sources"].includes(revision.field),
+          r.id + " undated document cannot support a dated or quantitative revision",
+        );
     }
     if (r.figures)
       assert.equal(

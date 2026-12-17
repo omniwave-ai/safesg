@@ -13,7 +13,10 @@ export function checkProfile(r, cutoff) {
   const f = p.facts;
   const sources = new Set(
     r.sources
-      .filter((s) => s.published <= cutoff && s.role !== "Listing metadata")
+      .filter(
+        (s) =>
+          s.published && s.published <= cutoff && s.role !== "Listing metadata",
+      )
       .map((s) => s.url),
   );
   for (const url of [

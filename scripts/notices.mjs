@@ -39,6 +39,7 @@ export function validateNotices(records, reviews, release) {
         r.sources.some(
           (s) =>
             s.url === url &&
+            s.published !== null &&
             s.published <= n.reviewed &&
             s.role !== "Listing metadata",
         ),
