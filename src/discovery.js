@@ -20,7 +20,7 @@ const patterns = {
   independent: /^\/[\w-]+\/?$/,
 };
 const relevant =
-  /data (?:breach|security|leak|theft|expos|stolen|compromis|accessed)|cyber ?(?:attack|security incident|incident|breach)|personal (?:data|information)|passport (?:data|details)|ransomware|unauthori[sz]ed (?:access|disclosure)|customer (?:information|details)/i;
+  /data (?:breach|security|leak|theft|expos|stolen|compromis|accessed)|cyber ?(?:attack|security incident|incident|breach)|personal (?:data|information(?! sessions?\b))|passport (?:data|details)|ransomware|unauthori[sz]ed (?:access|disclosure)|customer (?:information|details)/i;
 const unbox = (s) =>
   s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")

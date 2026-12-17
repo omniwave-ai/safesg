@@ -12,5 +12,9 @@
   "\\b(?:breach(?:ed|ing)?|violat(?:es?|ed|ing)) (?:the )?(?:personal )?data protection (?:laws?|act|rules)\\b",
   "\\bPDPC (?:investigat\\w*|prob\\w*)\\b.{0,42}\\b(?:security|privacy|disclosure)\\b",
   "\\b(?:disclos\\w* (?:the )?(?:particulars|personal details) of|sent (?:one another|each other).{0,3} (?:personal )?contact details)\\b",
-  "\\b(?:website|portal) hacked\\b.{0,52}\\b(?:details|records|information)\\b"
+  "\\b(?:website|portal) hacked\\b.{0,52}\\b(?:details|records|information)\\b",
+  "\\b(?:hack(?:ed|ers?|ing)|stolen|leak\\w*|expos\\w*)\\b.{0,48}\\b(?:(?:NRIC|IC|identity card|passport) (?:scans?|copies|numbers?|details)|salary records)\\b",
+  "\\b(?:PDPC|(?:privacy )?watchdog)\\b.{0,12}\\b(?:prob\\w*|investigat\\w*)\\b.{0,66}\\b(?:data access|access to (?:personal|customer|patient) records)\\b",
+  "\\b(?:warned|fined|penalised)\\b.{0,24}\\b(?:reveal\\w*|disclos\\w*) (?:personal )?data\\b.{0,30}\\b(?:blacklist\\w*|online|to outsiders)\\b",
+  "\\b(?:giving away|shared?|sharing|posted|posting|disclos\\w*) (?:too much |other people['’]s |someone else['’]s )personal info(?:rmation)?\\b"
 ]
