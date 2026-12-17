@@ -5,10 +5,11 @@
   "related": [],
   "sector": "Healthcare",
   "title": "Work emails were automatically forwarded outside the hospital",
-  "summary": "Two hospital mailboxes were set to forward incoming mail to an outside address. Between March 2018 and October 2019, 9,271 emails disclosed information about 3,539 people.",
+  "summary": "From March 2018 to October 2019, two hospital mailboxes automatically forwarded 9,271 emails to an outside address. The emails disclosed information about 3,539 people, including 1,923 whose medical information was exposed.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
+    "Names",
     "Health context",
     "Dates of birth",
     "Identity documents",
@@ -36,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital",
-      "published": "2022-11-18"
+      "published": "2022-11-18",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–2 and 7–9 distinguish the forwarding period, messages sent, people affected and patients whose medical information was disclosed."
     },
     {
       "url": "https://www.channelnewsasia.com/singapore/farrer-park-hospital-data-breach-pdpc-medical-information-3089466",
@@ -132,6 +135,24 @@
       "field": "updates",
       "reason": "The organisation described its response without dating individual notices.",
       "source": "https://www.straitstimes.com/tech/farrer-park-hospital-fined-58k-for-leaking-patient-data-medical-records"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "summary",
+      "reason": "The decision counts 9,271 emails separately from 3,539 people. It lists names among the data exposed and includes the 1,923 people with medical information in the overall count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "information",
+      "reason": "The decision counts 9,271 emails separately from 3,539 people. It lists names among the data exposed and includes the 1,923 people with medical information in the overall count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "figures",
+      "reason": "The decision counts 9,271 emails separately from 3,539 people. It lists names among the data exposed and includes the 1,923 people with medical information in the overall count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
     }
   ],
   "geography": {
@@ -153,6 +174,14 @@
       "label": "Patients whose medical information was also disclosed",
       "value": 1923,
       "unit": "people",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"
+    },
+    {
+      "label": "Emails forwarded from two hospital mailboxes",
+      "value": 9271,
+      "unit": "emails",
       "qualifier": "exact",
       "scope": "Singapore service",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-farrer-park-hospital"

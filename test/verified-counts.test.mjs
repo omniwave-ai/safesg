@@ -465,3 +465,70 @@ test("Combined estimates, participant notices and separate tuition cases retain 
   assert.equal(students.impact.value, 4625);
   assert.match(students.summary, /offered for sale/);
 });
+
+test("Edition 16 separates service scope, record counts and disputed notification dates", () => {
+  const before = edition(15),
+    after = edition(16);
+  assert.equal(after.size, before.size);
+  const changed = [];
+  for (const [id, record] of after) {
+    const old = before.get(id);
+    if (JSON.stringify(old) === JSON.stringify(record)) continue;
+    changed.push(id);
+    for (const key of [
+      "uuid",
+      "disclosed",
+      "occurred",
+      "discovered",
+      "notified",
+    ])
+      assert.equal(record[key], old[key], id + " changed " + key);
+    assert.equal(record.regulatory.published, old.regulatory.published);
+    assert.equal(record.profile.scale.people, old.profile.scale.people);
+    assert.deepEqual(record.profile, derive(record, record.profile.facts));
+    const { scope, population_scope } = record.geography;
+    assert.deepEqual(footprint(record), { scope, population_scope });
+    if (id !== "SG-4339")
+      assert.equal(record.profile.severity, old.profile.severity);
+  }
+  assert.deepEqual(changed.sort(), [
+    "SG-3100",
+    "SG-3181",
+    "SG-3351",
+    "SG-4339",
+    "SG-5201",
+  ]);
+  const pixlr = after.get("SG-4339");
+  assert.deepEqual(pixlr.impact, {
+    value: 1921141,
+    unit: "user records",
+    qualifier: "exact",
+    scope: "Unknown",
+  });
+  assert.match(pixlr.citations.impact, /bleepingcomputer\.com\//);
+  assert.equal(pixlr.profile.scale.people, null);
+  assert.equal(pixlr.geography.population_scope, "Other figures only");
+  assert.equal(pixlr.discovered, null);
+  assert.equal(pixlr.profile.severity, "High");
+  assert.deepEqual(pixlr.information, ["Email addresses", "Password data"]);
+  assert.match(pixlr.profile.information_source, /to%20public\.pdf$/);
+  assert.equal(after.get("SG-3339").impact, null);
+  const ride = after.get("SG-3100");
+  assert.equal(ride.profile.scale.people, 2);
+  assert.equal(ride.geography.population_scope, "Singapore service");
+  assert.equal(after.get("SG-3101").profile.scale.people, 120747);
+  const hospital = after.get("SG-5201");
+  assert.equal(hospital.profile.scale.people, 3539);
+  assert.deepEqual(
+    hospital.figures.map((f) => [f.value, f.unit]),
+    [
+      [1923, "people"],
+      [9271, "emails"],
+    ],
+  );
+  assert.equal(before.get("SG-3351").regulatory.notified_pdpc, "2023-07-04");
+  assert.equal(after.get("SG-3351").regulatory.notified_pdpc, null);
+  assert.equal(after.get("SG-3351").profile.scale.people, null);
+  assert.equal(after.get("SG-3181").occurred, null);
+  assert.equal(after.get("SG-3181").regulatory.penalty_sgd, 36000);
+});

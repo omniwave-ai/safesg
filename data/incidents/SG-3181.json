@@ -8,7 +8,7 @@
   ],
   "sector": "Finance",
   "title": "Printed notices contained other account holders’ details",
-  "summary": "The final penalties were S$24,000 for CDP and S$12,000 for its printing provider. The provider’s penalty was reduced on reconsideration.",
+  "summary": "Around 27 June 2017, a printing error put the names or account numbers of 1,358 CDP account holders on letters sent to other people. Some letters also revealed securities held and dividend amounts. The final penalties were S$24,000 for CDP and S$12,000 for Toppan after reconsideration.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp-and-toppan-security-printing",
-      "published": "2019-08-02"
+      "published": "2019-08-02",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–3 describe the printing error and the affected account holders. The editorial note records the reduction in Toppan’s penalty."
     },
     {
       "url": "https://www.straitstimes.com/tech/five-companies-fined-a-total-of-117000-for-failing-to-secure-personal-data",
@@ -129,6 +131,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp-and-toppan-security-printing",
       "reason": "Singapore’s securities depository counted the people whose information appeared in the wrong mailers. It did not report their home countries."
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "summary",
+      "reason": "The decision identifies the information printed on the wrong letters. It gives an approximate event date. The final penalties reflect reconsideration.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp-and-toppan-security-printing"
     }
   ],
   "geography": {

@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "GrabHitch drivers shared passenger details on social media",
-  "summary": "Some carpool drivers posted passenger information without permission. The regulator directed the operator to address its safeguards.",
+  "summary": "Two GrabHitch drivers shared passengers’ details on social media without permission. The PDPC directed GrabCar to improve safeguards for passenger information.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -19,7 +19,7 @@
     "value": 2,
     "unit": "people",
     "qualifier": "exact",
-    "scope": "Unknown"
+    "scope": "Singapore service"
   },
   "disclosed": null,
   "occurred": null,
@@ -36,7 +36,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions",
-      "published": "2019-06-11"
+      "published": "2019-06-11",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–3 describe the two rides, paragraphs 12–13 cover the Singapore driver terms and paragraph 36 counts the passengers affected."
     },
     {
       "publisher": "The Straits Times",
@@ -130,19 +132,38 @@
       "field": "geography",
       "reason": "Distinguished the affected group from any estimate of Singapore residents.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "summary",
+      "reason": "The decision identifies the Singapore carpool service and two directly affected passengers. Their countries of residence remain unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "impact",
+      "reason": "The decision identifies the Singapore carpool service and two directly affected passengers. Their countries of residence remain unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "geography",
+      "reason": "The decision identifies the Singapore carpool service and two directly affected passengers. Their countries of residence remain unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions",
-    "basis": "Paragraph 36 identifies two people directly affected by the GrabHitch disclosures. The marketing email case is separate. The decision gives no breakdown by residence.",
+    "basis": "The PDPC applied the Singapore GrabHitch driver terms to both rides. It counted two passengers and gave no breakdown by residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/personal-data-breach-grab-beefs-up-data-protection",
         "relation": "Context",
-        "note": "The GrabHitch section covers driver conduct. The article also describes a separate disclosure by GrabCar."
+        "note": "The Straits Times describes two passenger complaints about drivers. Its account of a marketing email concerns a separate incident."
       }
     ],
-    "scope": "Unknown",
-    "population_scope": "Unknown"
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Passengers on two separate Singapore GrabHitch rides"
   }
 }

@@ -6,17 +6,20 @@
     "Pixlr"
   ],
   "sector": "Technology",
-  "title": "Data taken from a second website in October 2020",
-  "summary": "Data was taken from a second website around 7 October 2020. Inmagine Lab gave one estimate for the March and October incidents together. The number of people affected in October alone is unknown.",
+  "title": "Pixlr email addresses and password hashes exposed",
+  "summary": "Inmagine Lab said data was taken around 7 October 2020. BleepingComputer reported 1,921,141 user records in a file attributed to Pixlr. The number of people affected in October alone is unknown.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
-    "Names",
-    "Addresses",
     "Email addresses",
-    "Contact details"
+    "Password data"
   ],
-  "impact": null,
+  "impact": {
+    "value": 1921141,
+    "unit": "user records",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
   "disclosed": "2021-01-20",
   "occurred": null,
   "discovered": null,
@@ -39,12 +42,16 @@
     {
       "publisher": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/",
-      "published": "2021-01-20"
+      "published": "2021-01-20",
+      "role": "Original investigation",
+      "scope": "The 20 January correction counts entries in a file attributed to Pixlr. The reporter confirmed that some addresses belonged to registered users. The report gives no count of distinct people or Singapore users."
     },
     {
       "publisher": "Regional School District 13",
       "url": "https://www.rsd13ct.org/documents/Student%20Data%20Privacy%20Breach%20Info/2021-01-22%20-%20Pixlr%20Breach%20Notification%20from%20RSD13%20to%20public.pdf",
-      "published": "2021-01-22"
+      "published": "2021-01-22",
+      "role": "Organisation notice",
+      "scope": "The district’s public notice to families identifies email addresses and password hashes for affected students. It gives no total for Pixlr."
     }
   ],
   "updates": [],
@@ -58,7 +65,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
   },
   "citations": {
-    "disclosed": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/"
+    "disclosed": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/",
+    "impact": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -66,27 +74,29 @@
     "facts": {
       "distribution": "Copied or taken",
       "scope_note": {
-        "label": "The two incidents appear separately as SG-3339 and SG-4339. The undertaking lists contact details, user IDs, password hashes and login location data across the two websites without assigning the fields to each one.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
-      }
+        "label": "The district’s public notice identifies email addresses and password hashes for students who used Pixlr. Inmagine Lab lists other data types across two websites without saying which site held each field.",
+        "source": "https://www.rsd13ct.org/documents/Student%20Data%20Privacy%20Breach%20Info/2021-01-22%20-%20Pixlr%20Breach%20Notification%20from%20RSD13%20to%20public.pdf"
+      },
+      "information_source": "https://www.rsd13ct.org/documents/Student%20Data%20Privacy%20Breach%20Info/2021-01-22%20-%20Pixlr%20Breach%20Notification%20from%20RSD13%20to%20public.pdf"
     },
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "No distinct people count",
       "people": null,
       "qualifier": null,
-      "source": null
+      "source": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/"
     },
     "groups": [
+      "Account access",
       "Contact & identity"
     ],
     "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd",
-    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd",
-    "severity": "Moderate",
-    "reason": "The reported fields include names, addresses, email addresses and contact details. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "information_source": "https://www.rsd13ct.org/documents/Student%20Data%20Privacy%20Breach%20Info/2021-01-22%20-%20Pixlr%20Breach%20Notification%20from%20RSD13%20to%20public.pdf",
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
+    "possible": "Account misuse if credentials can be used"
   },
   "revisions": [
     {
@@ -130,13 +140,55 @@
       "field": "profile",
       "reason": "Schedule A gives a combined estimate for the March and October incidents. Neither incident has a separate headcount or a Singapore breakdown.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "title",
+      "reason": "The district’s 22 January notice and the original reporting identify email addresses and password hashes for Pixlr. Other fields in the undertaking cover two websites together.",
+      "source": "https://www.rsd13ct.org/documents/Student%20Data%20Privacy%20Breach%20Info/2021-01-22%20-%20Pixlr%20Breach%20Notification%20from%20RSD13%20to%20public.pdf"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "summary",
+      "reason": "BleepingComputer corrected its record count on 20 January. The number of distinct people and their locations remain unknown. Inmagine Lab’s estimate also covers the March incident.",
+      "source": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "information",
+      "reason": "The district’s 22 January notice and the original reporting identify email addresses and password hashes for Pixlr. Other fields in the undertaking cover two websites together.",
+      "source": "https://www.rsd13ct.org/documents/Student%20Data%20Privacy%20Breach%20Info/2021-01-22%20-%20Pixlr%20Breach%20Notification%20from%20RSD13%20to%20public.pdf"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "impact",
+      "reason": "BleepingComputer corrected its record count on 20 January. The number of distinct people and their locations remain unknown. Inmagine Lab’s estimate also covers the March incident.",
+      "source": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "profile",
+      "reason": "The district’s 22 January notice and the original reporting identify email addresses and password hashes for Pixlr. Other fields in the undertaking cover two websites together.",
+      "source": "https://www.rsd13ct.org/documents/Student%20Data%20Privacy%20Breach%20Info/2021-01-22%20-%20Pixlr%20Breach%20Notification%20from%20RSD13%20to%20public.pdf"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "geography",
+      "reason": "BleepingComputer corrected its record count on 20 January. The number of distinct people and their locations remain unknown. Inmagine Lab’s estimate also covers the March incident.",
+      "source": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-inmagine-lab-pte-ltd",
-    "basis": "The undertaking gives one estimate for both websites. It does not break the figure down by website or country of residence.",
-    "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "basis": "Inmagine Lab estimated the number of people across both websites together. It gave no country breakdown or separate headcount for Pixlr.",
+    "comparisons": [
+      {
+        "source": "https://www.bleepingcomputer.com/news/security/hacker-posts-19-million-pixlr-user-records-for-free-on-forum/",
+        "relation": "Different measure",
+        "note": "The corrected report counts records in a file. Several records could belong to the same person."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
   }
 }

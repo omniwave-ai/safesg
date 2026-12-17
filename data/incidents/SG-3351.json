@@ -5,14 +5,18 @@
   "related": [],
   "sector": "Construction",
   "title": "Company files affected by ransomware",
-  "summary": "The regulator described personal information being encrypted or taken. Its figure covers both possible outcomes.",
+  "summary": "Ransomware encrypted company files in July 2023. The PDPC said the incident affected data about 1,400 people, including identity documents, photographs and property transaction details. How much information was copied remains unclear.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Contact details",
     "Email addresses",
     "Identity documents",
-    "Dates of birth"
+    "Dates of birth",
+    "Names",
+    "Addresses",
+    "Images and video",
+    "Financial data"
   ],
   "impact": {
     "value": 1400,
@@ -28,14 +32,16 @@
     "published": "2024-03-22",
     "outcome": "Voluntary undertaking",
     "penalty_sgd": null,
-    "notified_pdpc": "2023-07-04",
+    "notified_pdpc": null,
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-low-keng-huat-singapore-ltd"
   },
   "sources": [
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-low-keng-huat-singapore-ltd",
-      "published": "2024-03-22"
+      "published": "2024-03-22",
+      "role": "Official finding",
+      "scope": "Schedule A, paragraphs 1–2 describe the July ransomware incident and the affected information. The overview and the undertaking give different dates for notification to the PDPC."
     },
     {
       "publisher": "Low Keng Huat (Singapore)",
@@ -82,7 +88,9 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
     ],
     "exposure": "Unknown",
     "confidence": "Undetermined",
@@ -128,6 +136,30 @@
       "field": "updates",
       "reason": "The organisation described its response without dating individual notices.",
       "source": "https://links.sgx.com/FileOpen/20240510_LKHS_Sustainability%20Report.ashx?App=Announcement&FileID=802999"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "summary",
+      "reason": "Schedule A and the PDPC overview identify additional information in the affected files. The evidence does not establish how much was copied.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-low-keng-huat-singapore-ltd"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "information",
+      "reason": "Schedule A and the PDPC overview identify additional information in the affected files. The evidence does not establish how much was copied.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-low-keng-huat-singapore-ltd"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "regulatory",
+      "reason": "The PDPC overview and the attached undertaking disagree on when the company notified the regulator. The company’s filing does not resolve the day, so the date remains open.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-low-keng-huat-singapore-ltd"
+    },
+    {
+      "edition": "2026-12-16.16",
+      "field": "profile",
+      "reason": "Schedule A and the PDPC overview identify additional information in the affected files. The evidence does not establish how much was copied.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-low-keng-huat-singapore-ltd"
     }
   ],
   "geography": {
