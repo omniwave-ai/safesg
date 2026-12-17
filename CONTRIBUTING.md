@@ -18,7 +18,16 @@ Use primary sources, original news reports and independent publications. Leave o
 4. Record public disclosure, incident start, detection, notification and PDPC publication separately. Enter an ISO date for day precision or a timestamp with Singapore offset when established. No assumed midnight. A date based on attributed reporting can predate that source's publication. If the only evidence is a retrospective regulatory release, leave disclosed null until a separate disclosure is located. Unknowns stay null.
 5. Use Confirmed when the organisation or an authority acknowledges exposure. Reported covers credible but unresolved personal data exposure. Describe uncertainty in the title and summary. In regulatory records Confirmed can describe a confirmed breach affecting availability without evidence of theft. Always preserve impact qualifiers and units. Never add people to records, assume groups are disjoint or sum affected people across services.
 6. Copy the official decision URL into regulatory.publication_url. Use the date the PDPC published the decision. Check data/publications.json for the URL and add its verified date, public organisation name and type if missing. Place an unlinked publication in the index only. Record any fine once per decision. For a combined penalty affecting multiple organisations, give the separate amounts in the summary. The same URL can appear on multiple records. Do not equate a voluntary undertaking with a financial penalty.
-7. Advance the release metadata only after checking the coverage cutoff. Run tests, build and browser checks. Review the evidence, date buckets, possible personal data, internal consistency and export diff. Automated checks are structural. They cannot verify a claim. Require human review before public release. For disputed corrections, request an independent second review.
+7. Advance the release metadata only after checking the coverage cutoff. Run tests, build and browser checks. Review the evidence, date buckets, possible personal data, internal consistency and export diff. Automated checks are structural. They cannot verify a claim. Apply the release rules below. Disputed interpretations need independent review.
+
+## Release verified corrections
+
+The maintainer authorises Codex to publish supported corrections to existing incidents without a separate approval for each batch. The public record should reflect the strongest evidence for each claim. An explicit correction can supersede an earlier estimate for the same group and period. A newer article repeating a figure from another story gives no extra confirmation. Preserve earlier facts in the archived edition and explain what changed.
+
+1. Read the original document or attributed interview and check for amendments. Match the organisation, service, event, dates and affected population to the existing ID. Compare against other original sources where available. Cite the precise fact, who confirmed it, when it became public and how it differs from the previous version. Retain the original unit, scope and qualifications. Never use the time a lead was collected as a public date.
+2. Hold conflicts, unsupported claims and ambiguous event matches privately. New incidents, external submissions, merges, changes to scoring rules and original research still require human review. An alert, model label or automated test can never establish a fact.
+3. Make a new edition for material changes. Preserve the previous cutoff for historical corrections. For later evidence check the new coverage date and describe the cutoff accurately. Keep stable identifiers, earlier sources, change reasons and archived releases. Recalculate affected profiles and add an edition regression test.
+4. Use the local [release procedure](collectors/README.md#verified-corrections) after evidence review. Record the Git commit, production version and live checks. If publication is interrupted, compare local, remote and deployed versions before retrying.
 
 ## Review the impact profile
 
@@ -33,7 +42,7 @@ node scripts/profiles.mjs --refresh SG-3122
 node scripts/profiles.mjs
 ```
 
-Read the resulting explanation against the source. Do not edit a derived rating by hand. Document a change to an existing profile with a sourced `profile` revision as well as any changes to other fields. Rule changes need a version, a method update, reviewed examples and a fresh comparison. Pending review marks the provisional nature of this edition. The contributor workflow and human reviewer decide release readiness.
+Read the resulting explanation against the source. Do not edit a derived rating by hand. Document a change to an existing profile with a sourced `profile` revision as well as any changes to other fields. Rule changes need a version, a method update, reviewed examples and a fresh comparison. Pending review marks the provisional nature of this edition. Follow the release rules above for corrections. Changes to the method need independent review.
 
 ## Record evidence precisely
 
@@ -80,7 +89,7 @@ The source package includes a [public evidence form](.github/ISSUE_TEMPLATE/evid
 
 From a standalone register checkout, run `node scripts/review.mjs BASE_SHA` with the full base commit hash to compare stable identities and change reasons. Then run `npm test`, the [offline collector tests](collectors/README.md), `npm run build` and `npm run check`. For new editions, update the release metadata and add the new edition’s accounting regression test.
 
-Maintainers should require a passing review job and independent approval before merge. A second editor should open each changed source and review the dates, unit, group, scope and classification. Record any exceptions in the review. The workflow does not configure branch protection or grant approval.
+For external contributions, require a passing review job and independent approval before merge. A second editor should open each changed source and review the dates, unit, group, scope and classification. Record any exceptions in the review. The workflow does not configure branch protection or grant approval.
 
 ## When two records describe one event
 

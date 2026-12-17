@@ -1,9 +1,14 @@
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { records, release, mergedRecords, merges } from "./load.mjs";
-import { compare } from "./compare.mjs";
+import { compare, checkCorrections } from "./compare.mjs";
 const base = process.argv[2];
 assert(/^[a-f0-9]{40}$/.test(base), "Provide the full base commit SHA");
+assert(
+  process.argv.length === 3 ||
+    (process.argv.length === 4 && process.argv[3] === "--corrections-only"),
+  "Unknown review option",
+);
 const git = (...args) =>
   execFileSync("git", args, { encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
 const paths = git("ls-tree", "-r", "--name-only", base, "--", "data/incidents/")
@@ -66,6 +71,22 @@ for (const [index, old] of mergedRecords.entries()) {
       "Only a current, documented merge may retire an ID",
     );
   }
+}
+if (process.argv[3] === "--corrections-only") {
+  assert.equal(
+    git("rev-parse", "HEAD").trim(),
+    base,
+    "Review changes against the current checkout",
+  );
+  assert.deepEqual(merges, formerMerges, "Merges need separate review");
+  const changed = git("diff", "--no-renames", "--name-only", "-z", base, "--");
+  const untracked = git("ls-files", "--others", "--exclude-standard", "-z");
+  checkCorrections(
+    previous,
+    records,
+    release.version,
+    (changed + untracked).split("\0").filter(Boolean),
+  );
 }
 const stillActive = previous.filter(
   (old) => !merges.some((m) => m.id === old.id),

@@ -9,9 +9,41 @@ import {
 } from "../scripts/load.mjs";
 import { claims, intervals, timings } from "../src/claims.js";
 import { healthHTML } from "../src/insights.js";
-import { compare } from "../scripts/compare.mjs";
+import { compare, checkCorrections } from "../scripts/compare.mjs";
 import { evidenceCSV, revisionsCSV } from "../src/model.js";
 const record = (id) => structuredClone(records.find((r) => r.id === id));
+
+test("A correction release keeps existing identities, evidence and a narrow file scope", () => {
+  const row = record("SG-0006");
+  const revised = structuredClone(row);
+  const edition = "2026-12-16.99";
+  revised.summary += " Additional verified detail.";
+  revised.revisions.push({
+    edition,
+    field: "summary",
+    reason: "Test",
+    source: row.sources[0].url,
+  });
+  const files = ["data/release.json", "data/incidents/SG-0006.json"];
+  const check = (rows, extra = []) =>
+    checkCorrections([row], rows, edition, [...files, ...extra]);
+  check([revised]);
+  assert.throws(() => check([row]), /No material changes/);
+  assert.throws(() => check([revised, record("SG-0001")]), /count changed/);
+  assert.throws(
+    () => check([{ ...revised, uuid: "different" }]),
+    /existing incident/,
+  );
+  assert.throws(() => check([{ ...revised, sources: [] }]), /source removed/);
+  assert.throws(
+    () => check([{ ...revised, revisions: row.revisions }]),
+    /sourced revision/,
+  );
+  assert.throws(
+    () => check([revised], ["src/worker.js"]),
+    /Unexpected release file/,
+  );
+});
 
 test("Citations track existing, dated facts and each distinct population", () => {
   const r = record("SG-0006");

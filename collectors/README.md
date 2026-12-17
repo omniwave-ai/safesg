@@ -203,7 +203,16 @@ The frozen download is separate. For a new edition, `.local/venv/bin/python -B c
 
 ## Editorial review
 
-Read the evidence, check Singapore relevance and distinguish incident, notice, article and regulatory dates. Look for an original notice and corrections. Established sources can disagree. Hold unresolved claims and record a reason. Only an editor changes the curated JSON files. Adding a publisher requires review of its host in [publishers.json](../data/publishers.json), with separate path and parser tests if automated. See the [contribution guide](../CONTRIBUTING.md). No collection command can publish a record.
+Read the evidence, check Singapore relevance and distinguish incident, notice, article and regulatory dates. Look for an original notice and corrections. Established sources can disagree. Hold unresolved claims and record a reason. A separate release step can apply verified corrections to existing records. Adding a publisher requires review of its host in [publishers.json](../data/publishers.json), with separate path and parser tests if automated. See the [contribution guide](../CONTRIBUTING.md). No collection command can publish a record.
+
+## Verified corrections
+
+The collector and fast news feed only gather evidence. The operator's scheduled Codex task can separately release verified corrections under the [contribution rules](../CONTRIBUTING.md#release-verified-corrections). Reopen sources, resolve event identity, record each fact and link in the existing record, and keep unresolved findings in the queue. No receipt in the discovery benchmark counts as human review. Research drafts and advisories stay separate.
+
+1. Start on a clean main branch synchronised with the remote. Record the base SHA and check the live edition. If a prior release is partially complete, reconcile its commit, archive and live exports before doing new work. Protect unrelated edits. Skip release work if there are no verified changes.
+2. After preparing the new edition and a regression test, run `node scripts/review.mjs BASE_SHA --corrections-only` with the full base SHA. Check the changed IDs, claims, source dates, ratings and listing buckets. Inspect the generated exports after `npm run build`. Freeze the checked files with `npm run freeze` and rebuild to include the new archive.
+3. Run the offline Python tests, `npm test`, `npm run check`, `npm run check:hosted` and `npm run check:mobile`. Inspect affected records and citation links. Stage only the changed existing records, release metadata, new edition archive and accounting test. Repeat the comparison and check the staged diff and base before pushing. Never stage the queue, logs, evidence copies or secrets.
+4. Publish using the existing authorised GitHub and Cloudflare targets. Confirm the remote SHA and production edition, then compare the live manifest, incident export and corrected record endpoints with the approved build. Run `npm run check:live`. Report scanner health separately from any deployment discrepancy. Retain a private release receipt. No external messages.
 
 ## Review a historical batch with Codex
 

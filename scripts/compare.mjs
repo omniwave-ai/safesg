@@ -23,6 +23,45 @@ const core = [
   "citations",
   "sources",
 ];
+// This guard limits the release scope. It cannot establish the truth of a claim.
+export function checkCorrections(previous, current, edition, files) {
+  const before = new Map(previous.map((row) => [row.id, row]));
+  assert.equal(current.length, before.size, "Incident count changed");
+  const allowed = new Set([
+    "data/release.json",
+    "data/editions/" + edition + ".json.gz",
+    "test/verified-counts.test.mjs",
+  ]);
+  for (const row of current) {
+    const old = before.get(row.id);
+    assert(
+      old && row.uuid === old.uuid,
+      row.id + " is not an existing incident",
+    );
+    assert.equal(
+      row.organisation,
+      old.organisation,
+      row.id + " organisation changed",
+    );
+    assert(
+      old.sources.every((s) => row.sources.some((t) => t.url === s.url)),
+      row.id + " previous source removed",
+    );
+    before.delete(row.id);
+    allowed.add("data/incidents/" + row.id + ".json");
+  }
+  for (const file of files)
+    assert(allowed.has(file), "Unexpected release file " + file);
+  assert(
+    files.includes("data/release.json"),
+    "Use a new edition for corrections",
+  );
+  assert(
+    compare(previous, current, edition).changed > 0,
+    "No material changes",
+  );
+}
+
 export function compare(previous, current, edition) {
   const live = new Map(current.map((row) => [row.id, row]));
   const report = { added: 0, changed: 0, unchanged: 0 };
