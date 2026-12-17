@@ -4,30 +4,41 @@
   "organisation": "Nanyang Polytechnic",
   "related": [],
   "sector": "Education",
-  "title": "Personal and banking data of 240 alumni leaked",
-  "summary": "The Straits Times reported that information from a polytechnic system had been taken and posted online.",
+  "title": "Data on about 240 Nanyang Polytechnic alumni exposed online",
+  "summary": "The school said the stolen data included names, student admission numbers and bank account numbers used for GIRO fee payments. Most of the affected alumni were from the 1994 to 1999 cohorts.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
     "Bank details",
-    "Names"
+    "Names",
+    "Education"
   ],
   "impact": {
     "value": 240,
-    "qualifier": "exact",
+    "qualifier": "about",
     "unit": "people",
     "scope": "Singapore service"
   },
-  "disclosed": "2015-02-10",
+  "disclosed": "2015-02-09",
   "occurred": null,
-  "discovered": null,
-  "notified": null,
+  "discovered": "2015-01-14",
+  "notified": "2015-02-05",
   "regulatory": null,
   "sources": [
     {
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
       "published": "2015-02-10"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501",
+      "published": "2015-02-10"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/opinion/pacnet-hacking-exposes-wider-cyber-issue",
+      "published": "2015-06-15"
     }
   ],
   "updates": [],
@@ -42,7 +53,9 @@
   },
   "citations": {
     "disclosed": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
-    "impact": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+    "impact": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501",
+    "discovered": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501",
+    "notified": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -50,25 +63,27 @@
     "facts": {
       "distribution": "Publicly disclosed",
       "scope_note": {
-        "label": "Reporting quotes a school notification confirming that names and bank account numbers were copied. The count covers alumni.",
-        "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
-      }
+        "label": "The school learned of possible unauthorised access on 14 January. It sent letters to affected alumni on 5 February. The date of the initial access is unknown.",
+        "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
+      },
+      "information_source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
     },
     "scale": {
       "band": "Moderate",
       "basis": "Reported population",
       "people": 240,
-      "qualifier": "exact",
-      "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+      "qualifier": "about",
+      "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
     },
     "groups": [
       "Finance",
-      "Contact & identity"
+      "Contact & identity",
+      "Work & education"
     ],
     "exposure": "Publicly disclosed",
     "confidence": "Attributed report",
     "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
-    "information_source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
+    "information_source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501",
     "severity": "High",
     "reason": "The reported fields include bank details, which could be linked to individuals.",
     "possible": "Financial impersonation or targeted scams"
@@ -103,13 +118,79 @@
       "field": "geography",
       "reason": "The figure covers Nanyang Polytechnic alumni. It does not establish where each person lives.",
       "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "title",
+      "reason": "CNA’s report and the June Straits Times retrospective both describe about 240 former students. The earlier report gave a precise number.",
+      "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "summary",
+      "reason": "A school spokesperson identified the alumni records involved, including student admission numbers and the bank account numbers used for GIRO payments.",
+      "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "information",
+      "reason": "A school spokesperson identified the alumni records involved, including student admission numbers and the bank account numbers used for GIRO payments.",
+      "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "impact",
+      "reason": "CNA’s report and the June Straits Times retrospective both describe about 240 former students. The earlier report gave a precise number.",
+      "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "disclosed",
+      "reason": "The Straits Times reported on Tuesday 10 February that Lianhe Wanbao had covered the breach on Monday, 9 February. This date is attributed to that report. The original Wanbao article was unavailable.",
+      "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "discovered",
+      "reason": "The school told CNA it learned of possible unauthorised access late on 14 January. The timing of the access itself remains unknown.",
+      "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "notified",
+      "reason": "CNA dates the school’s letter to affected alumni to 5 February. The June Straits Times retrospective confirms the same date.",
+      "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "profile",
+      "reason": "A school spokesperson identified the alumni records involved, including student admission numbers and the bank account numbers used for GIRO payments.",
+      "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "geography",
+      "reason": "CNA’s report and the June Straits Times retrospective both describe about 240 former students. The earlier report gave a precise number.",
+      "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501"
     }
   ],
   "geography": {
-    "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
-    "basis": "The figure covers Nanyang Polytechnic alumni. It does not establish where each person lives.",
-    "comparisons": [],
+    "source": "https://www.channelnewsasia.com/singapore/nanyang-polytechnic-alumni-database-breached-bank-details-stolen-5841501",
+    "basis": "CNA reported that about 240 former Nanyang Polytechnic students were affected. Their countries of residence remain unknown.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/nanyang-polytechnic-computer-system-hacked-information-on-240-alumni-leaked",
+        "relation": "Same figure",
+        "note": "The first Straits Times report gave 240 alumni without a qualifier. CNA and the June retrospective describe the number as approximate."
+      },
+      {
+        "source": "https://www.straitstimes.com/opinion/pacnet-hacking-exposes-wider-cyber-issue",
+        "relation": "Same figure",
+        "note": "The June retrospective also puts the figure at about 240 former students and dates the notification to 5 February."
+      }
+    ],
     "scope": "Singapore service",
-    "population_scope": "Singapore service"
+    "population_scope": "Singapore service",
+    "population_group": "Former Nanyang Polytechnic students"
   }
 }

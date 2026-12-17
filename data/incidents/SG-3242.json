@@ -4,11 +4,20 @@
   "organisation": "PeopleSearch",
   "related": [],
   "sector": "Recruitment",
-  "title": "Ransomware affected client information",
-  "summary": "Ransomware made client information unavailable. The PDPC estimated that 944 people were affected, including 472 employees and an estimated 472 next of kin.",
+  "title": "Ransomware blocked access to payroll records",
+  "summary": "PeopleSearch lost access to payroll records for about two days. The files held bank account numbers and salaries for 472 employees of two clients. Including next of kin, the PDPC estimated about 944 people were affected. It found no sign that data was taken.",
   "status": "Confirmed",
   "category": "Ransomware",
-  "information": [],
+  "information": [
+    "Names",
+    "Identity documents",
+    "Addresses",
+    "Contact details",
+    "Email addresses",
+    "Bank details",
+    "Financial data",
+    "Employment"
+  ],
   "impact": {
     "value": 944,
     "unit": "people",
@@ -30,7 +39,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch",
-      "published": "2020-01-09"
+      "published": "2020-01-09",
+      "role": "Official finding",
+      "scope": "Paragraphs 3–5 and footnote 3 list the payroll data and explain the estimate. Paragraphs 8–9, 13 and 15 distinguish encryption and loss of access from theft."
     },
     {
       "url": "https://www.straitstimes.com/singapore/public-healthcare-cluster-nhg-fined-6000-for-not-securing-personal-data",
@@ -44,7 +55,8 @@
     "action": "Malware",
     "asset": "Unknown",
     "attributes": [
-      "Availability"
+      "Availability",
+      "Integrity"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
   },
@@ -56,7 +68,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "PeopleSearch restored access from a backup. The employee count is exact. The PDPC estimated the number of next of kin because a separate count was unavailable.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+      }
+    },
     "scale": {
       "band": "Large",
       "basis": "Reported population",
@@ -64,11 +81,16 @@
       "qualifier": "about",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
     },
-    "groups": [],
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch",
-    "information_source": null,
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch",
     "severity": "Unassessed",
     "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
     "possible": null
@@ -145,6 +167,42 @@
       "field": "discovered",
       "reason": "Paragraph 6 says PeopleSearch discovered the attack when staff saw a ransom note on 4 March.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "title",
+      "reason": "The PDPC identified the payroll fields and found that encryption altered the data and prevented access for about two days. There was no indication of copying. The estimate includes next of kin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "summary",
+      "reason": "The PDPC identified the payroll fields and found that encryption altered the data and prevented access for about two days. There was no indication of copying. The estimate includes next of kin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "information",
+      "reason": "The PDPC identified the payroll fields and found that encryption altered the data and prevented access for about two days. There was no indication of copying. The estimate includes next of kin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "assessment",
+      "reason": "The PDPC identified the payroll fields and found that encryption altered the data and prevented access for about two days. There was no indication of copying. The estimate includes next of kin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "profile",
+      "reason": "The PDPC identified the payroll fields and found that encryption altered the data and prevented access for about two days. There was no indication of copying. The estimate includes next of kin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "geography",
+      "reason": "The PDPC identified the payroll fields and found that encryption altered the data and prevented access for about two days. There was no indication of copying. The estimate includes next of kin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch"
     }
   ],
   "figures": [
@@ -164,7 +222,7 @@
       {
         "source": "https://www.straitstimes.com/singapore/public-healthcare-cluster-nhg-fined-6000-for-not-securing-personal-data",
         "relation": "Context",
-        "note": "The Straits Times identifies PeopleSearch and the loss of access to client information. The regulator gives the count of 944 people."
+        "note": "The Straits Times confirmed the loss of access to client data. The PDPC estimated the total including next of kin and gave an exact count for employees."
       }
     ],
     "scope": "Unknown",

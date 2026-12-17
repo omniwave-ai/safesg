@@ -532,3 +532,75 @@ test("Edition 16 separates service scope, record counts and disputed notificatio
   assert.equal(after.get("SG-3181").occurred, null);
   assert.equal(after.get("SG-3181").regulatory.penalty_sgd, 36000);
 });
+
+test("Edition 17 dates the alumni notice and separates confirmed access from risk", () => {
+  const before = edition(16),
+    after = edition(17);
+  assert.equal(after.size, before.size);
+  const changed = [];
+  for (const [id, row] of after) {
+    const prior = before.get(id);
+    if (JSON.stringify(row) === JSON.stringify(prior)) continue;
+    changed.push(id);
+    assert.equal(row.uuid, prior.uuid);
+    assert.deepEqual(row.regulatory, prior.regulatory);
+    assert.equal(row.profile.scale.people, prior.profile.scale.people);
+    assert.equal(row.profile.severity, prior.profile.severity);
+    assert.deepEqual(row.profile, derive(row, row.profile.facts));
+    assert.deepEqual(footprint(row), footprint(prior));
+    if (id !== "SG-2003") {
+      for (const key of [
+        "disclosed",
+        "occurred",
+        "discovered",
+        "notified",
+        "impact",
+        "figures",
+      ])
+        assert.deepEqual(row[key], prior[key], id + " changed " + key);
+    }
+  }
+  assert.deepEqual(changed.sort(), [
+    "SG-2003",
+    "SG-3242",
+    "SG-3261",
+    "SG-5135",
+    "SG-5290",
+  ]);
+  const alumni = after.get("SG-2003");
+  assert.equal(before.get("SG-2003").disclosed, "2015-02-10");
+  assert.equal(alumni.occurred, null);
+  assert.equal(alumni.discovered, "2015-01-14");
+  assert.equal(alumni.notified, "2015-02-05");
+  assert.equal(alumni.disclosed, "2015-02-09");
+  assert.match(alumni.citations.disclosed, /straitstimes\.com\//);
+  assert.match(alumni.citations.notified, /channelnewsasia\.com\//);
+  assert.equal(alumni.citations.discovered, alumni.citations.notified);
+  assert.equal(alumni.profile.scale.people, 240);
+  assert.equal(alumni.profile.scale.qualifier, "about");
+  assert.equal(alumni.geography.population_scope, "Singapore service");
+  assert(alumni.information.includes("Education"));
+  const payroll = after.get("SG-3242");
+  assert.equal(payroll.profile.exposure, "Loss of access");
+  assert.equal(payroll.profile.severity, "Unassessed");
+  assert(payroll.information.includes("Bank details"));
+  assert.deepEqual(payroll.assessment.attributes, [
+    "Availability",
+    "Integrity",
+  ]);
+  assert.equal(payroll.profile.scale.qualifier, "about");
+  assert.equal(payroll.profile.scale.people, 944);
+  assert.equal(payroll.figures[0].value, 472);
+  const mobile = after.get("SG-3261");
+  assert.equal(mobile.profile.scale.people, 39);
+  assert.equal(mobile.figures[0].value, 750);
+  assert.match(mobile.summary, /Six users tried/);
+  const video = after.get("SG-5135");
+  assert.equal(video.impact, null);
+  assert.match(video.summary, /removed the video/);
+  const campaign = after.get("SG-5290");
+  assert.equal(campaign.profile.scale.people, 403);
+  assert.equal(campaign.figures[0].value, 1165);
+  assert.equal(campaign.figures[0].unit, "people at risk");
+  assert.match(campaign.geography.basis, /overlapped/);
+});

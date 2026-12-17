@@ -4,8 +4,8 @@
   "organisation": "O2 Advertising",
   "related": [],
   "sector": "Media",
-  "title": "Public database exposed personal records",
-  "summary": "One database contained information on 403 people. Another 1,165 people’s records were at risk in a separate database.",
+  "title": "Search results exposed personal data from an advertising campaign",
+  "summary": "A search result led to a database with personal data for 403 participants in a 2015 advertising campaign. A second database held information on 1,165 people at risk of exposure. O2 deleted the data after the PDPC contacted it.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
-      "published": "2019-09-06"
+      "published": "2019-09-06",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–4 distinguish the search result from possible access to a second database. Paragraph 10 describes deletion after the complaint."
     },
     {
       "url": "https://www.straitstimes.com/singapore/advertising-firm-fined-10k-for-not-securing-personal-data",
@@ -140,16 +142,34 @@
       "field": "figures",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
       "reason": "Separated components or earlier measures from the full population. 1,165 people at risk."
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "title",
+      "reason": "The PDPC counts people separately for each database. The decision does not establish that the groups were distinct or that anyone accessed the second database.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "summary",
+      "reason": "The PDPC counts people separately for each database. The decision does not establish that the groups were distinct or that anyone accessed the second database.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "geography",
+      "reason": "The PDPC counts people separately for each database. The decision does not establish that the groups were distinct or that anyone accessed the second database.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-retention-and-accountability-obligations-by-o2-advertising",
-    "basis": "The PDPC traces the records to a campaign run through the company’s Singapore advertising service. The 403 people in the exposed database are distinct from the separate estimate of records at risk.",
+    "basis": "The campaign used O2’s Singapore advertising service. The PDPC reported separate figures for the two databases without saying whether the groups overlapped or where participants lived.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/advertising-firm-fined-10k-for-not-securing-personal-data",
-        "relation": "Different measure",
-        "note": "The first database held data on 403 people. A separate database covering 1,165 people was at risk."
+        "relation": "Same figure",
+        "note": "The Straits Times reports the PDPC’s two figures. The first database was accessible online. Access to the second was a risk."
       }
     ],
     "scope": "Singapore service",

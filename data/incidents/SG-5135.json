@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Finance",
   "title": "Debt collection video posted without consent",
-  "summary": "A debt collector recorded an exchange with a debtor company’s staff and shared the footage on social media despite an objection.",
+  "summary": "Majestic Debt Recovery posted a video on its public Facebook page despite an objection. People at the debtor company could be identified by their faces and voices. The agency removed the video after the PDPC contacted it.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -27,7 +27,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-accountability-obligations-by-majestic-debt-recovery",
-      "published": "2020-11-24"
+      "published": "2020-11-24",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–3 explain how people could be identified. Paragraph 5 records removal of the videos from the public Facebook page."
     }
   ],
   "updates": [],
@@ -76,6 +78,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-accountability-obligations-by-majestic-debt-recovery"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "summary",
+      "reason": "The decision confirms that both images and audio identified people. It also confirms removal from Facebook without establishing a headcount or the posting date.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-accountability-obligations-by-majestic-debt-recovery"
     }
   ],

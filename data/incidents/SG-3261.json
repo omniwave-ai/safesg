@@ -6,8 +6,8 @@
     "My Singtel"
   ],
   "sector": "Telecommunications",
-  "title": "Mobile app exposed customer information",
-  "summary": "The My Singtel app put information for 750 subscribers at risk. Other subscribers actually accessed the information of 39 of them.",
+  "title": "My Singtel users could see other subscribers’ account details",
+  "summary": "A billing system change put 750 subscribers’ details at risk for about 11 hours. Other app users viewed information for 39 of them. Six users tried to change add-on services on other accounts.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -35,7 +35,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel",
-      "published": "2020-02-11"
+      "published": "2020-02-11",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 and 6–7 distinguish the subscribers at risk, those whose details others viewed and the users who tried to modify services."
     },
     {
       "url": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
@@ -62,7 +64,7 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "The regulator distinguished 39 subscribers whose data others accessed from the wider group of 750 at risk.",
+        "label": "The app showed phone and account numbers, plans, usage and add-ons. The figure of six refers to users who tried to change services on other accounts. The decision does not say whether the changes succeeded.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
       }
     },
@@ -163,6 +165,24 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
       "reason": "The 39 subscribers were part of a wider group of 750 at risk during a My Singtel billing change. This identifies the affected service. It does not establish subscriber residence."
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "title",
+      "reason": "Paragraph 7 identifies the available account details and six users who attempted to change add-ons. They are not an additional count of affected subscribers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "summary",
+      "reason": "Paragraph 7 identifies the available account details and six users who attempted to change add-ons. They are not an additional count of affected subscribers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
+    },
+    {
+      "edition": "2026-12-16.17",
+      "field": "profile",
+      "reason": "Paragraph 7 identifies the available account details and six users who attempted to change add-ons. They are not an additional count of affected subscribers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singtel"
     }
   ],
   "figures": [
