@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Finance",
   "title": "Private bank statements found on a third party’s computer",
-  "summary": "The Business Times reported that monthly statements for 647 clients of the Singapore private bank were found outside the bank’s control.",
+  "summary": "Bank statements for 647 clients of Standard Chartered’s Singapore private bank were stolen from its printing supplier’s server. The Monetary Authority of Singapore later took supervisory action against the bank.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -28,6 +28,16 @@
       "publisher": "The Business Times",
       "url": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen",
       "published": "2013-12-05"
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/mas-takes-supervisory-action-against-bank",
+      "published": "2014-04-11"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/timeline-attack-singhealths-it-systems-and-other-notable-cyber-breaches-in-singapore-5728836",
+      "published": "2018-07-20"
     }
   ],
   "updates": [],
@@ -127,12 +137,35 @@
       "field": "geography",
       "reason": "The figure covers the private bank’s Singapore statement service. It does not establish where each person lives.",
       "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "summary",
+      "reason": "The Business Times followed up its original report with the outcome of the regulator’s review.",
+      "source": "https://www.businesstimes.com.sg/companies-markets/mas-takes-supervisory-action-against-bank"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "geography",
+      "reason": "The later account corroborates the client count without establishing residence.",
+      "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen"
     }
   ],
   "geography": {
     "source": "https://www.businesstimes.com.sg/incoming/647-stanchart-clients-data-stolen",
     "basis": "The figure covers the private bank’s Singapore statement service. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/timeline-attack-singhealths-it-systems-and-other-notable-cyber-breaches-in-singapore-5728836",
+        "relation": "Same figure",
+        "note": "A TODAY retrospective published by CNA reports the same 647 private banking clients and the same printing supplier incident."
+      },
+      {
+        "source": "https://www.businesstimes.com.sg/companies-markets/mas-takes-supervisory-action-against-bank",
+        "relation": "Context",
+        "note": "The supervisory action concerns the theft of private banking statements. The report gives no residence breakdown."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Singapore service"
   }

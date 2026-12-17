@@ -5,14 +5,22 @@
   "related": [],
   "sector": "Travel",
   "title": "Deletion of receipt data affected cruise customers",
-  "summary": "The decision identified 6,004 cruise customers. A subset of 440 supplied additional information during online check-in. A vendor’s receipt database was deleted and a ransom demand was left.",
+  "summary": "An attacker deleted a vendor’s receipt database and demanded a ransom. The incident affected 6,004 cruise customers and 25 employees. Royal Caribbean notified 440 of those customers on 1 May 2019 because their online check-in details, including partial passport numbers, were also at risk. Employee data included account passwords.",
   "status": "Confirmed",
   "category": "Data loss",
   "information": [
     "Names",
     "Orders and bookings",
     "Financial data",
-    "Travel"
+    "Travel",
+    "Dates of birth",
+    "Addresses",
+    "Contact details",
+    "Email addresses",
+    "Identity documents",
+    "Account information",
+    "Password data",
+    "Location data"
   ],
   "impact": {
     "value": 6004,
@@ -71,7 +79,9 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
     },
     "groups": [
+      "Identity documents",
       "Finance",
+      "Account access",
       "Contact & identity",
       "Travel & location",
       "Personal activity"
@@ -162,6 +172,30 @@
       "field": "notified",
       "reason": "Paragraph 7(d) dates contact with the subset of 440 customers whose additional data may have been exposed.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "summary",
+      "reason": "Paragraphs 4 to 7 distinguish customer and employee data and identify the 440 customers notified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "information",
+      "reason": "The additional check-in details were at risk for a subset of customers. The receipt system also held employee credentials and workplace locations.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "profile",
+      "reason": "The decision identifies extra fields at risk for online check-in customers and credentials for 25 employees. It does not confirm theft of every field.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "geography",
+      "reason": "The report corroborates the separate employee figure and gives a rounded customer count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia"
     }
   ],
   "figures": [
@@ -185,7 +219,13 @@
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-royal-caribbean-cruises-asia",
     "basis": "The vendor’s database contained customer and employee data. The 440 check-in customers are a subset of 6,004. The decision does not identify their home countries.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-fined-over-data-breaches",
+        "relation": "Same figure",
+        "note": "The Straits Times rounded the customer number to about 6,000 and also reported 25 employees."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

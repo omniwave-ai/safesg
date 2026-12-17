@@ -8,7 +8,7 @@
   ],
   "sector": "Education",
   "title": "School device portal exposed parent and staff information",
-  "summary": "The Ministry of Education said names and email addresses were accessed at five primary and 122 secondary schools. This was the April incident.",
+  "summary": "Someone accessed names and email addresses through Mobile Guardian’s management portal. On 19 April, the Ministry of Education emailed about 67,000 parents and 22,000 school staff across 127 schools. These figures cover everyone the ministry contacted. It did not say how many individual records were viewed.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -19,7 +19,7 @@
   "disclosed": "2024-04-19",
   "occurred": null,
   "discovered": null,
-  "notified": null,
+  "notified": "2024-04-19",
   "regulatory": null,
   "sources": [
     {
@@ -36,6 +36,11 @@
       "publisher": "Ministry of Education",
       "url": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps",
       "published": "2024-05-07"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/moe-requests-forensic-investigation-after-data-breach-affecting-89000-parents-school-employees",
+      "published": "2024-05-08"
     }
   ],
   "updates": [],
@@ -49,7 +54,8 @@
     "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems"
   },
   "citations": {
-    "disclosed": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems"
+    "disclosed": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems",
+    "notified": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -65,7 +71,7 @@
     },
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "Separate groups only",
       "people": null,
       "qualifier": null,
       "source": null
@@ -93,19 +99,72 @@
       "field": "geography",
       "reason": "The earlier Mobile Guardian incident involved contact details. The later device-wipe count belongs to a different event.",
       "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "summary",
+      "reason": "MOE’s parliamentary reply identifies the groups notified after the April incident. The August device wipe was a separate event.",
+      "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "notified",
+      "reason": "Paragraph 13 confirms the ministry emailed affected users on 19 April. The provider had informed the ministry two days earlier.",
+      "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "profile",
+      "reason": "The April incident has notification figures for two groups. The number of distinct people whose records were viewed remains unknown.",
+      "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "geography",
+      "reason": "The ministry identified the school service and the two groups it contacted.",
+      "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "figures",
+      "reason": "Paragraphs 12 and 13 report the two groups notified. Neither figure is a count of records known to have been read.",
+      "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps"
     }
   ],
   "geography": {
-    "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems",
-    "basis": "The earlier Mobile Guardian incident involved contact details. The later device-wipe count belongs to a different event.",
+    "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps",
+    "basis": "MOE contacted users at 127 Singapore schools who had information accessible through the portal. The two groups may overlap. Residence was not reported.",
     "comparisons": [
       {
-        "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps",
-        "note": "The later reply describes the first incident. Student device losses in August concern a separate event.",
-        "relation": "Context"
+        "source": "https://www.moe.gov.sg/news/press-releases/20240419-no-sensitive-data-compromised--from-unauthorised-access-into-mobile-guardians-systems",
+        "relation": "Context",
+        "note": "The April announcement lists five primary and 122 secondary schools."
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/moe-requests-forensic-investigation-after-data-breach-affecting-89000-parents-school-employees",
+        "relation": "Same figure",
+        "note": "The newspaper attributes both group sizes to the same parliamentary reply."
       }
     ],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
-  }
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  },
+  "figures": [
+    {
+      "value": 67000,
+      "unit": "parents",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "label": "Parents emailed by MOE",
+      "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps"
+    },
+    {
+      "value": 22000,
+      "unit": "school staff",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "label": "School staff emailed by MOE",
+      "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240507-probe-into-mobile-guardian-data-breach-incident-and-impact-on-cybersecurity-measures-for-schools-apps"
+    }
+  ]
 }

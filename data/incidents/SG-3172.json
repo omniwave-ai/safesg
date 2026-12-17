@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "Employee disclosed customer information",
-  "summary": "The logistics provider’s handling of customer records allowed a staff member to disclose personal information without authorisation.",
+  "summary": "An Avant employee sent an Ezbuy customer information from two collection lists for Bukit Panjang and Bishan. The PDPC identified nine people whose mobile numbers were disclosed.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -16,7 +16,7 @@
     "value": 9,
     "unit": "people",
     "qualifier": "exact",
-    "scope": "Unknown"
+    "scope": "Singapore service"
   },
   "disclosed": null,
   "occurred": "2017-11-09",
@@ -121,13 +121,31 @@
       "field": "geography",
       "reason": "Distinguished the affected group from any estimate of Singapore residents.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "summary",
+      "reason": "The decision links the disclosure to Ezbuy deliveries in Singapore and identifies the affected people by their mobile numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "impact",
+      "reason": "The nine people used a Singapore delivery service. The decision does not give their places of residence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "geography",
+      "reason": "Paragraphs 2 to 6 tie the collection lists to a Singapore delivery service.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service",
-    "basis": "The PDPC identified nine people by their mobile numbers. The two delivery lists cannot be added together. The decision gives no breakdown by residence.",
+    "basis": "Ezbuy engaged Avant for deliveries in Singapore. The lists covered Bukit Panjang and Bishan collection points. The count refers to nine people identified by their phone numbers. Residence is unknown.",
     "comparisons": [],
-    "scope": "Unknown",
-    "population_scope": "Unknown"
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
   }
 }

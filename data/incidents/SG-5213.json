@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "Logistics testing data left in public storage",
-  "summary": "A retailer supplied customer information for testing a delivery service. The files were stored without the intended access restrictions.",
+  "summary": "Merchants supplied customer details to test Honestbee’s delivery platform. Files containing about 8,000 people’s names, email addresses, home addresses and mobile numbers were publicly accessible. Honestbee said it removed the data and tightened access controls.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -41,6 +41,13 @@
       "url": "https://www.straitstimes.com/singapore/software-company-that-works-with-schools-here-fined-60000-after-hackers-stole-data-of-more",
       "published": "2019-12-06",
       "publisher": "The Straits Times"
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/startups-tech/startups/it-vendor-schools-learnaholic-and-startup-honestbee-among-5-firms-fined",
+      "published": "2019-12-06",
+      "role": "Original investigation",
+      "scope": "Honestbee told the newspaper it removed the test data and tightened access controls."
     }
   ],
   "updates": [],
@@ -110,6 +117,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-honestbee",
       "reason": "Retail customers in the delivery test data. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "summary",
+      "reason": "The PDPC identifies multiple merchants. Honestbee confirmed the remedial steps directly to The Business Times.",
+      "source": "https://www.businesstimes.com.sg/startups-tech/startups/it-vendor-schools-learnaholic-and-startup-honestbee-among-5-firms-fined"
     }
   ],
   "geography": {

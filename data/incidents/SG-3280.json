@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Customer relationship database accessed without authorisation",
-  "summary": "The system held information on about 12,000 individuals and 8,000 companies, including company representatives. The fields varied and could include identification numbers, contact details, age, race, marital status, salary and compensation. The decision does not establish how many distinct people were affected.",
+  "summary": "Ransomware disrupted a system that held records for about 12,000 individuals and 8,000 companies, including details of company representatives. The personal data varied and could include identification numbers, contact details, age, race, marital status, salary and compensation. The PDPC found no evidence of data theft.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -142,6 +142,18 @@
       "field": "profile",
       "reason": "The database contained employment and identity information. The fields varied by individual and data theft was not established.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "summary",
+      "reason": "The decision describes a ransomware incident and separates individual records from companies. It found no evidence that data was stolen.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
+    },
+    {
+      "edition": "2026-12-16.14",
+      "field": "geography",
+      "reason": "A company count cannot be treated as an additional headcount.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance"
     }
   ],
   "figures": [
@@ -164,8 +176,14 @@
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tripartite-alliance",
-    "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
-    "comparisons": [],
+    "basis": "The system held information about individuals and companies. Company representatives may also appear in the individual records. The PDPC gave no geographic breakdown.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/tech/tech-news/organisation-that-oversees-tafep-fined-29000-after-data-of-20000-people-hacked",
+        "relation": "Different measure",
+        "note": "The article’s headline refers to 20,000 people. Its text and the decision distinguish 12,000 individuals from 8,000 companies."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

@@ -352,3 +352,57 @@ test("The PDPC evidence corrections preserve chronology and separate affected gr
     "SG-3298": "Very high",
   });
 });
+
+test("Reported groups, notification recipients and people remain distinct", () => {
+  const before = edition(13);
+  const after = edition(14);
+  const changed = [];
+  for (const [id, record] of after) {
+    const old = before.get(id);
+    assert.equal(record.disclosed, old.disclosed);
+    assert.equal(record.uuid, old.uuid);
+    assert.equal(record.profile.severity, old.profile.severity);
+    if (JSON.stringify(record) !== JSON.stringify(old)) changed.push(id);
+  }
+  assert.deepEqual(changed.sort(), [
+    "SG-2001",
+    "SG-2027",
+    "SG-3172",
+    "SG-3247",
+    "SG-3280",
+    "SG-5213",
+  ]);
+  const april = after.get("SG-2027");
+  assert.equal(april.notified, "2024-04-19");
+  assert.match(
+    april.citations.notified,
+    /moe\.gov\.sg\/news\/parliamentary-replies/,
+  );
+  assert.equal(april.impact, null);
+  assert.equal(april.profile.scale.people, null);
+  assert.deepEqual(
+    april.figures.map((f) => [f.value, f.unit, f.qualifier, f.scope]),
+    [
+      [67000, "parents", "about", "Singapore service"],
+      [22000, "school staff", "about", "Singapore service"],
+    ],
+  );
+  assert.deepEqual(after.get("SG-2033"), before.get("SG-2033"));
+  const cruise = after.get("SG-3247");
+  assert.equal(cruise.impact.value, 6004);
+  assert.deepEqual(
+    cruise.figures.map((f) => f.value),
+    [25, 440],
+  );
+  assert.match(cruise.summary, /notified 440 of those customers/);
+  assert(cruise.information.includes("Password data"));
+  assert.equal(cruise.profile.severity, "Unassessed");
+  assert.equal(
+    after.get("SG-3172").geography.population_scope,
+    "Singapore service",
+  );
+  assert.equal(after.get("SG-3172").impact.value, 9);
+  assert.equal(after.get("SG-3280").profile.scale.people, null);
+  assert.equal(after.get("SG-2001").impact.value, 647);
+  assert.equal(after.get("SG-5213").impact.qualifier, "about");
+});
