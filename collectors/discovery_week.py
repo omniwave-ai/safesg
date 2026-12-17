@@ -8,6 +8,7 @@ import re
 import tempfile
 from urllib.parse import urlsplit
 
+import benchmark
 import crosscheck
 import direct
 import discovery_review as audit
@@ -303,18 +304,20 @@ def update(local, db, review, sample):
     start = end - timedelta(days=6)
     target = folder / f"week-{start}.json"
     if target.exists():
-        return read(target, {})["summary"]
-    result = validation(
-        local,
-        db,
-        review,
-        start,
-        end,
-        crosscheck.sources(),
-        local.parent / "data/editions",
-    )
-    save(target, result)
-    return result["summary"]
+        result = read(target, {})
+    else:
+        result = validation(
+            local,
+            db,
+            review,
+            start,
+            end,
+            crosscheck.sources(),
+            local.parent / "data/editions",
+        )
+        result["search_receipt"] = benchmark.receipt_for(folder, result)
+        save(target, result)
+    return {**result["summary"], "benchmark": benchmark.refresh(folder)}
 
 
 def preview(local):
@@ -348,4 +351,9 @@ if __name__ == "__main__":
     local = Path(__file__).resolve().parents[1] / ".local"
     result = preview(local)
     save(local / "discovery-preview.json", result)
-    print(json.dumps(dict(provisional=True, **result["summary"]), indent=2))
+    metrics = benchmark.refresh(local / "discovery-weeks", result)
+    print(
+        json.dumps(
+            dict(provisional=True, benchmark=metrics, **result["summary"]), indent=2
+        )
+    )
