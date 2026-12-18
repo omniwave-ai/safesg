@@ -5,10 +5,11 @@
   "related": [],
   "sector": "Finance",
   "title": "Website replies included files about other people",
-  "summary": "Automated acknowledgements sent to 123 users contained attachments with personal information belonging to 17 individuals.",
+  "summary": "A coding error on NTUC Income’s website attached documents uploaded by 17 people to automated replies sent to 123 other users. The files included names, policy numbers, premiums, coverage details, email addresses and mailing addresses.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
+    "Names",
     "Financial data",
     "Email addresses",
     "Addresses"
@@ -34,7 +35,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income",
-      "published": "2020-02-11"
+      "published": "2020-02-11",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–4 explain the coding error and list the fields in the attachments. Paragraph 3 separates the 17 uploaders from the 123 recipients."
     },
     {
       "url": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
@@ -45,7 +48,7 @@
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Error",
     "asset": "Application",
     "attributes": [
       "Confidentiality"
@@ -58,7 +61,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The affected group is the 17 people whose files went to others. The 123 users received the files.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -120,6 +128,36 @@
       "field": "regulatory",
       "reason": "The decision dates NTUC Income’s PDPC report to 17 July.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "summary",
+      "reason": "The decision lists names and policy information in the files. It identifies a coding error and distinguishes 17 people whose data was disclosed from the 123 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "information",
+      "reason": "The decision lists names and policy information in the files. It identifies a coding error and distinguishes 17 people whose data was disclosed from the 123 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "assessment",
+      "reason": "The decision lists names and policy information in the files. It identifies a coding error and distinguishes 17 people whose data was disclosed from the 123 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "profile",
+      "reason": "The decision lists names and policy information in the files. It identifies a coding error and distinguishes 17 people whose data was disclosed from the 123 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "figures",
+      "reason": "The decision lists names and policy information in the files. It identifies a coding error and distinguishes 17 people whose data was disclosed from the 123 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
     }
   ],
   "geography": {
@@ -135,5 +173,15 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "People named in attachments sent to others"
-  }
+  },
+  "figures": [
+    {
+      "value": 123,
+      "unit": "recipients",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Other users who received the attachments in error",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income"
+    }
+  ]
 }

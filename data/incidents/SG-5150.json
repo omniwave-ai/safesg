@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Education",
   "title": "Parents’ association member information appeared in search results",
-  "summary": "A member searching for her own name found a public result containing her details from the association’s website.",
+  "summary": "A parent found her details in a Google search. Google had indexed a page on the association’s website. Member records included parents’ names and phone numbers and children’s names and classes. The PDPC received the complaint on 15 March 2019. The association later took the site offline.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -29,7 +29,14 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-henry-park-primary-school-parents-association",
-      "published": "2020-02-11"
+      "published": "2020-02-11",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–4 describe the parent and child information collected and the indexed page. Paragraph 7 confirms the association took the site offline."
+    },
+    {
+      "publisher": "The Business Times",
+      "published": "2020-02-12",
+      "url": "https://www.businesstimes.com.sg/companies-markets/singtel-sph-magazines-and-others-fined-s66000-data-protection-breaches"
     }
   ],
   "updates": [],
@@ -47,7 +54,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The PDPC described one complaint and gave no total for the parents or children whose details appeared in search results.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-henry-park-primary-school-parents-association"
+      }
     },
     "scale": {
       "band": "Unknown",
@@ -92,12 +103,36 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-henry-park-primary-school-parents-association"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "summary",
+      "reason": "The PDPC distinguishes the records collected about parents and children from the single complaint. It provides no total for the exposure. The complaint date is separate from public reporting.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-henry-park-primary-school-parents-association"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "profile",
+      "reason": "The PDPC distinguishes the records collected about parents and children from the single complaint. It provides no total for the exposure. The complaint date is separate from public reporting.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-henry-park-primary-school-parents-association"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "geography",
+      "reason": "The Business Times reports the directions to the association. Its account gives no population count.",
+      "source": "https://www.businesstimes.com.sg/companies-markets/singtel-sph-magazines-and-others-fined-s66000-data-protection-breaches"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-henry-park-primary-school-parents-association",
     "basis": "No affected population figure was established from the reviewed evidence.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.businesstimes.com.sg/companies-markets/singtel-sph-magazines-and-others-fined-s66000-data-protection-breaches",
+        "relation": "Context",
+        "note": "The Business Times reported the directions to the parents’ association without giving a headcount. The fines in its headline concerned other organisations."
+      }
+    ],
     "scope": "Undisclosed",
     "population_scope": "Undisclosed"
   }

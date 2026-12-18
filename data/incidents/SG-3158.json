@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "Past applicants’ information used in sample forms",
-  "summary": "Recruitment staff used completed forms from 13 past applicants as examples for 74 others. An internal review traced the practice back to 2016.",
+  "summary": "Recruitment staff emailed completed forms from 13 past applicants to 74 other applicants as examples. The forms included signatures, health information, salary details and criminal record declarations. One email went out on 25 November 2020. A review found that the practice dated back to 2016.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -28,7 +28,7 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": "2020-11-25",
+  "occurred": null,
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -42,7 +42,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
-      "published": "2021-06-10"
+      "published": "2021-06-10",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 and 4–8 describe the email on 25 November 2020, the four-year practice, the data in the forms and the response. Paragraphs 3 and 6 cover a separate reminder."
     },
     {
       "url": "https://www.straitstimes.com/tech/tech-news/firms-fined-75k-for-personal-data-lapses-affecting-630000-people",
@@ -52,22 +54,26 @@
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Internal",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Email",
     "attributes": [
       "Confidentiality"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
   },
   "citations": {
-    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The company notified affected applicants and asked recipients to delete the emails. The decision gives no notification date. A separate reminder email exposed 54 applicants’ contact details.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -120,6 +126,30 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/tech/tech-news/firms-fined-75k-for-personal-data-lapses-affecting-630000-people",
       "reason": "The report also identifies 13 past applicants whose forms went to 74 applicants. It does not establish the size of the separate reminder mailing."
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "summary",
+      "reason": "The PDPC identifies recruitment staff and email, signatures and criminal record declarations, and the request to delete the emails. The 13 past applicants are distinct from the 74 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "occurred",
+      "reason": "25 November 2020 dates one email. The PDPC found a four-year practice, also reported by The Straits Times. The exact start date is unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "assessment",
+      "reason": "The PDPC identifies recruitment staff and email, signatures and criminal record declarations, and the request to delete the emails. The 13 past applicants are distinct from the 74 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "profile",
+      "reason": "The PDPC identifies recruitment staff and email, signatures and criminal record declarations, and the request to delete the emails. The 13 past applicants are distinct from the 74 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
     }
   ],
   "geography": {

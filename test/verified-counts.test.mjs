@@ -873,3 +873,65 @@ test("Drinkies is one reported event with a possible count on the Singapore serv
     "Contact confirmed",
   );
 });
+
+test("Staff, applicants and email recipients retain separate denominators", () => {
+  const load = (version) => {
+    const { files } = unpack(
+      "data/editions/2026-12-18." + version + ".json.gz",
+    );
+    return new Map(
+      JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]),
+    );
+  };
+  const before = load(1),
+    after = load(2);
+  const changed = [3158, 3220, 3236, 3259, 3336, 5150].map((n) => "SG-" + n);
+  assert.equal(after.size, before.size);
+  for (const [id, r] of after) {
+    const old = before.get(id);
+    if (!changed.includes(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.equal(r.uuid, old.uuid);
+    assert.equal(r.disclosed, null);
+    assert.deepEqual(r.regulatory, old.regulatory);
+    assert.deepEqual(r.impact, old.impact);
+    assert.deepEqual(r.profile.scale, old.profile.scale);
+    assert.equal(r.profile.severity, old.profile.severity);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.geography.population_scope, old.geography.population_scope);
+    if (id !== "SG-3158") assert.equal(r.occurred, old.occurred);
+  }
+  const forms = after.get("SG-3158");
+  assert.equal(before.get(forms.id).occurred, "2020-11-25");
+  assert.equal(forms.occurred, null);
+  assert.equal(forms.citations.occurred, undefined);
+  assert.match(forms.summary, /25 November 2020/);
+  assert.match(forms.summary, /2016/);
+  assert.equal(forms.profile.scale.people, 13);
+  assert.equal(after.get("SG-4158").profile.scale.people, 54);
+  assert.equal(after.get("SG-3220").assessment.action, "Error");
+  assert.equal(after.get("SG-3220").profile.exposure, "Access or sharing");
+  assert.ok(after.get("SG-3236").information.includes("Names"));
+  for (const [id, people, value, unit] of [
+    ["SG-3236", 17, 123, "recipients"],
+    ["SG-3259", 68, 137, "emails"],
+  ]) {
+    const r = after.get(id);
+    assert.equal(r.profile.scale.people, people);
+    assert.equal(r.figures.length, 1);
+    assert.equal(r.figures[0].value, value);
+    assert.equal(r.figures[0].unit, unit);
+    assert.equal(r.figures[0].source, r.regulatory.publication_url);
+  }
+  const servers = after.get("SG-3336");
+  assert.equal(servers.assessment.asset, "Server");
+  assert.equal(servers.profile.exposure, "Loss of access");
+  assert.equal(servers.profile.scale.people, 10000);
+  assert.equal(servers.geography.population_scope, "Unknown");
+  const association = after.get("SG-5150");
+  assert.equal(association.profile.scale.people, null);
+  assert.equal(association.sources.at(-1).publisher, "The Business Times");
+  assert.equal(association.regulatory.notified_pdpc, null);
+});

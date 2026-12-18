@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Messages forwarded to an outside account without permission",
-  "summary": "The forwarding of email to an external address exposed personal information about 68 individuals.",
+  "summary": "Someone set up an unauthorised rule in the association’s mailbox. From 28 to 30 January 2020 it forwarded 137 emails containing personal data about 68 people to an external address. The information included NRIC numbers, dates of birth, indemnity coverage, education and financial transactions.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -35,7 +35,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association",
-      "published": "2020-09-10"
+      "published": "2020-09-10",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–2 distinguish the people from the messages, date the forwarding and list the data involved. The initial access method was unconfirmed."
     }
   ],
   "updates": [],
@@ -55,7 +57,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The association counted 68 people across 137 emails. It could not confirm how the person gained access to the mailbox.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -119,6 +126,24 @@
       "field": "occurred",
       "reason": "The PDPC dates the unauthorised forwarding to 28–30 January. The first day of that period is recorded.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "summary",
+      "reason": "The PDPC counts 137 forwarded emails and 68 people. It also identifies indemnity cover and the forwarding period, while leaving the initial access method unresolved.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "profile",
+      "reason": "The PDPC counts 137 forwarded emails and 68 people. It also identifies indemnity cover and the forwarding period, while leaving the initial access method unresolved.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "figures",
+      "reason": "The PDPC counts 137 forwarded emails and 68 people. It also identifies indemnity cover and the forwarding period, while leaving the initial access method unresolved.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
     }
   ],
   "geography": {
@@ -127,5 +152,15 @@
     "comparisons": [],
     "scope": "Singapore service",
     "population_scope": "Singapore service"
-  }
+  },
+  "figures": [
+    {
+      "value": 137,
+      "unit": "emails",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "label": "Emails forwarded from the association’s mailbox",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-medical-association"
+    }
+  ]
 }

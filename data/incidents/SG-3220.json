@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Retail",
   "title": "Staff information accessible online",
-  "summary": "The salon’s handling of employee records made personal information about 28 people publicly accessible.",
+  "summary": "When Jean Yip Salon put its booking system online, it also exposed an internal staff system on the same server. A complainant used a default login to access it. The system held personal data about 28 people, including NRIC numbers, birth dates, nationality, mobile numbers and job titles.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -36,7 +36,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon",
-      "published": "2020-08-03"
+      "published": "2020-08-03",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–2 distinguish the internal system from the customer booking service. They describe the mistake, the login requirement and the affected employee data."
     },
     {
       "url": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
@@ -47,7 +49,7 @@
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Error",
     "asset": "Application",
     "attributes": [
       "Confidentiality"
@@ -60,7 +62,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The public could reach the login page. The complainant gained access to staff records using default credentials. The PDPC did not identify a breach of customer bookings.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -123,11 +130,35 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
       "reason": "The report distinguishes Jean Yip Salon’s warning from unrelated financial penalties. The PDPC gives the number of employees."
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "summary",
+      "reason": "The PDPC found that the salon unintentionally made the staff system reachable online. Access to information about 28 people required a login. The figure covers the staff system.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "assessment",
+      "reason": "The PDPC found that the salon unintentionally made the staff system reachable online. Access to information about 28 people required a login. The figure covers the staff system.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "profile",
+      "reason": "The PDPC found that the salon unintentionally made the staff system reachable online. Access to information about 28 people required a login. The figure covers the staff system.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "geography",
+      "reason": "The PDPC found that the salon unintentionally made the staff system reachable online. Access to information about 28 people required a login. The figure covers the staff system.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-jean-yip-salon",
-    "basis": "Staff whose information was accessible online. The source gives no country breakdown for this group.",
+    "basis": "The PDPC counted 28 people in the staff system and gave no country breakdown.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
@@ -137,6 +168,6 @@
     ],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Staff whose information was accessible online"
+    "population_group": "People whose details were in the exposed staff system"
   }
 }

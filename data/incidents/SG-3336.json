@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Engineering",
   "title": "Ransomware affected payroll records",
-  "summary": "Ransomware encrypted records for 10,000 current and former employees and contractors. The data varied by person and included contact details, dates of birth, photos, identity numbers and bank information.",
+  "summary": "Ransomware encrypted files on Hiap Seng Engineering’s servers. The affected data covered 10,000 people, including current and former employees and contractors. The company held most of the data in payroll software. The fields varied by person and included identity numbers, contact details, photographs and bank details.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -39,14 +39,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd",
-      "published": "2024-10-23"
+      "published": "2024-10-23",
+      "role": "Official finding",
+      "scope": "The background to the undertaking identifies the servers, the overall count of 10,000 people and the share of data held in payroll software."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Availability"
     ],
@@ -59,7 +61,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The PDPC documented encryption of files. It did not establish that someone took the personal data.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+      }
+    },
     "scale": {
       "band": "Very large",
       "basis": "Reported population",
@@ -130,14 +137,38 @@
       "field": "profile",
       "reason": "The PDPC lists names, addresses, identification and work permit numbers, birth dates, photographs, bank details, phone numbers and passport numbers.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "summary",
+      "reason": "The PDPC describes ransomware on servers and says most of the data was in payroll software. The 10,000 figure covers the incident as a whole. No separate payroll headcount is available.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "assessment",
+      "reason": "The PDPC describes ransomware on servers and says most of the data was in payroll software. The 10,000 figure covers the incident as a whole. No separate payroll headcount is available.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "profile",
+      "reason": "The PDPC describes ransomware on servers and says most of the data was in payroll software. The 10,000 figure covers the incident as a whole. No separate payroll headcount is available.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
+    },
+    {
+      "edition": "2026-12-18.2",
+      "field": "geography",
+      "reason": "The PDPC describes ransomware on servers and says most of the data was in payroll software. The 10,000 figure covers the incident as a whole. No separate payroll headcount is available.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd",
-    "basis": "People in the affected payroll records. The source gives no country breakdown for this group.",
+    "basis": "The PDPC gave one total for the affected people. It did not break the figure down by country or give a separate payroll count.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "People in the affected payroll records"
+    "population_group": "People whose personal data the ransomware affected"
   }
 }
