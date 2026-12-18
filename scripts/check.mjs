@@ -690,10 +690,17 @@ try {
         .count(),
       0,
     );
-    await p.locator(".day:not([disabled])").last().press("Enter");
-    await p.waitForSelector("#clear");
-    await count(list(1, "news").length);
-    assert.equal(await p.inputValue("#basis"), "news");
+    // The cutoff can be a quiet day. Select the latest populated bar.
+    const dailyNews = buckets(list(28, "news"), release.through, "news", 28);
+    const latestNews = dailyNews.findLast((day) => day.n);
+    const enabledDays = p.locator(".day:enabled");
+    assert.equal(await enabledDays.count(), dailyNews.filter((day) => day.n).length);
+    if (latestNews) {
+      await enabledDays.last().press("Enter");
+      await p.waitForSelector("#clear");
+      await count(latestNews.n);
+      assert.equal(await p.inputValue("#basis"), "news");
+    }
     await p.click("#reset");
     await p.click('[data-h="0"]');
     await count(list(0).length);

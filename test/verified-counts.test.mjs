@@ -840,3 +840,36 @@ test("Edition 20 distinguishes personal data from document types and recovered l
   assert.equal(hospital.profile.scale.people, 85);
   assert.equal(hospital.regulatory.notified_pdpc, "2019-02-14");
 });
+
+test("Drinkies is one reported event with a possible count on the Singapore service", () => {
+  const before = edition(20);
+  const { files } = unpack("data/editions/2026-12-18.1.json.gz");
+  const { release, records } = JSON.parse(files["incidents.json"]);
+  assert.equal(release.through, "2026-12-18");
+  assert.equal(records.length, before.size + 1);
+  for (const row of records)
+    if (row.id !== "SG-0048") assert.deepEqual(row, before.get(row.id));
+  const incident = records.find((row) => row.id === "SG-0048");
+  assert.equal(incident.organisation, "Drinkies.sg");
+  assert.equal(incident.status, "Reported");
+  assert.equal(incident.disclosed, "2026-12-17T14:44:00+08:00");
+  assert.equal(incident.discovered, "2026-12-04");
+  assert.equal(incident.notified, null);
+  assert.equal(incident.occurred, null);
+  assert.equal(incident.sources.length, 3);
+  assert.deepEqual(incident.impact, {
+    unit: "people",
+    value: 38000,
+    qualifier: "possibly about",
+    scope: "Singapore service",
+  });
+  assert.deepEqual(incident.profile, derive(incident, incident.profile.facts));
+  assert.equal(incident.profile.exposure, "Possible exposure");
+  assert.equal(incident.profile.scale.people, null);
+  assert.equal(incident.profile.severity, "Unassessed");
+  assert.equal(
+    JSON.parse(files["notices.json"]).find((row) => row.id === incident.id)
+      .review.stage,
+    "Contact confirmed",
+  );
+});

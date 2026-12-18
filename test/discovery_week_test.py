@@ -67,6 +67,22 @@ class CompletedWeek(unittest.TestCase):
             self.assertEqual(week.update(self.local, self.db, review(), {}), new)
             self.assertEqual(grouped.call_count, 2)
 
+    def test_unattended_scan_preserves_poll_until_independent_searches(self):
+        with patch.object(week.crosscheck, "sources", return_value={}):
+            sample = {"cna": (MONDAY, {NEWS}, {NEWS})}
+            pending = week.update(self.local, self.db, review(), sample, wait_for_searches=True)
+            self.assertTrue(pending["awaiting_searches"])
+            self.assertIsNone(pending["benchmark"])
+            self.assertFalse((self.folder / "week-2026-12-07.json").exists())
+            self.assertTrue((self.folder / "poll-2026-12-14.json").exists())
+            week.benchmark.record_searches(
+                self.local, START, {k: "blocked" for k in week.benchmark.PUBLISHERS},
+                week.local_stamp(MONDAY),
+            )
+            closed = week.update(self.local, self.db, review(), {}, wait_for_searches=True)
+            self.assertFalse(closed["benchmark"]["comparable"])
+            self.assertTrue((self.folder / "week-2026-12-07.json").exists())
+
     def test_daily_examples_are_bounded_independent_of_candidate_selection(self):
         prefix = "https://www.channelnewsasia.com/singapore/"
         links = [

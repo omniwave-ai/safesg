@@ -294,7 +294,7 @@ def validation(local, db, review, start, end, grouped, editions):
     return data
 
 
-def update(local, db, review, sample):
+def update(local, db, review, sample, *, wait_for_searches=False):
     """Write each closed Monday–Sunday period once. Retry missing output next run."""
     folder = local / "discovery-weeks"
     folder.mkdir(mode=0o700, exist_ok=True)
@@ -305,6 +305,10 @@ def update(local, db, review, sample):
     target = folder / f"week-{start}.json"
     if target.exists():
         result = read(target, {})
+    elif wait_for_searches and not (folder / f"search-{start}.json").exists():
+        # Retain feed observations while the independent comparison is pending.
+        # Never close a week or reuse a previous week's rate for this period.
+        return dict(start=str(start), end=str(end), awaiting_searches=True, benchmark=None)
     else:
         result = validation(
             local,

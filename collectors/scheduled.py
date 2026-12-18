@@ -1,0 +1,99 @@
+"""Run the full pipeline once in each four-hour Singapore slot on the scanner host."""
+import fcntl
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SGT = timezone(timedelta(hours=8))
+
+
+def slot(now):
+    # Centre each run in its four-hour discovery window, before editorial checks.
+    local = now.astimezone(SGT)
+    return local.replace(minute=0, second=0, microsecond=0) - timedelta(
+        hours=(local.hour - 2) % 4
+    )
+
+
+def read(path):
+    return json.loads(path.read_bytes()) if path.is_file() else {}
+
+
+def write(path, data):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False) + "\n")
+    tmp.replace(path)
+
+
+def delivered(local, finished):
+    receipt = read(local / "status-receipt.json")
+    return bool(finished) and receipt.get("completed") == finished and receipt.get(
+        "result"
+    ) in ("stored", "duplicate")
+
+
+def step(local, now):
+    current = read(local / "review.json").get("run", {})
+    if not current or datetime.fromisoformat(current["started"]) < slot(now):
+        return "scan"
+    finished = current["finished"]
+    if read(local / "health.json").get("completed") != finished:
+        return "incomplete"
+    return "done" if delivered(local, finished) else "deliver"
+
+
+def run(local, now, execute):
+    # The pipeline also holds cycle.lock. This outer lock covers the due check.
+    with (local / "schedule.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return 0
+        action = step(local, now)
+        if action == "done":
+            return 0
+        if action == "incomplete":
+            return 1
+        if action == "scan":
+            code = execute("pipeline.py", "--fetch", "12", "--codex", "10", "--wait-for-searches")
+        else:
+            code = execute("status_sync.py")
+        report = read(local / "review.json")
+        run_data = report.get("run", {})
+        finished = run_data.get("finished")
+        if not finished or step(local, now) in ("incomplete", "scan"):
+            return 1
+        if action == "scan":
+            # Preserve intermediate reports when the editorial machine is asleep.
+            history = local / "scanner-cycles"
+            history.mkdir(mode=0o700, exist_ok=True)
+            name = datetime.fromisoformat(finished).astimezone(SGT).strftime("%Y%m%d-%H%M%S")
+            write(history / (name + ".json"), report)
+            for old in sorted(history.glob("????????-??????.json"))[:-84]:
+                old.unlink()
+        ok = delivered(local, finished)
+        write(local / "scheduler.json", dict(
+            action=action, scheduled=slot(now).isoformat(), checked=now.isoformat(),
+            finished=finished, delivered=ok, exit=code,
+            edition=read(ROOT / "data/release.json").get("version"),
+        ))
+        return int(bool(code or not ok or run_data.get("errors")))
+
+
+def execute(script, *args):
+    return subprocess.run(
+        [sys.executable, "-B", "collectors/" + script, *args], cwd=ROOT,
+        timeout=1200, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    ).returncode
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    private = ROOT / ".local"
+    if not (private / "status-secrets.json").is_file():
+        sys.exit("Configure the private scanner before scheduling.")
+    sys.exit(run(private, datetime.now(SGT), execute))

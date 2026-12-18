@@ -291,6 +291,10 @@ def main():
         metavar="0..12",
         help="Recheck cached notices daily, plus recent changes and weekly news. Zero disables all rechecks.",
     )
+    parser.add_argument(
+        "--wait-for-searches", action="store_true",
+        help="Keep a new comparison week open until its six search outcomes arrive.",
+    )
     args = parser.parse_args()
     os.umask(0o077)
     target = discover.ROOT / ".local"
@@ -314,7 +318,8 @@ def main():
         # A private measurement failure cannot suppress the queue or signed status.
         try:
             report["discovery_week"] = discovery_week.update(
-                target, db, dict(run=report, items=review), sample
+                target, db, dict(run=report, items=review), sample,
+                wait_for_searches=args.wait_for_searches,
             )
         except Exception as exc:
             report["discovery_week"] = {"error": type(exc).__name__}

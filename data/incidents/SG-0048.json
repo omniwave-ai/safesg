@@ -1,0 +1,124 @@
+{
+  "id": "SG-0048",
+  "uuid": "08c3597f-6709-4940-a8d2-c05a5fe2968f",
+  "organisation": "Drinkies.sg",
+  "related": [
+    "Asia Pacific Breweries (Singapore)",
+    "APBS",
+    "Drinkies Singapore"
+  ],
+  "sector": "Retail",
+  "title": "Drinkies.sg breach may affect about 38,000 people",
+  "summary": "Asia Pacific Breweries Singapore detected unauthorised access to cloud storage on 4 December. Someone downloaded data, but the company could not confirm whether the download included personal information. It contacted potentially affected customers and notified the PDPC.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Email addresses",
+    "Contact details",
+    "Addresses",
+    "Dates of birth",
+    "Membership details",
+    "Orders and bookings",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 38000,
+    "unit": "people",
+    "qualifier": "possibly about",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2026-12-17T14:44:00+08:00",
+  "discovered": "2026-12-04",
+  "occurred": null,
+  "notified": null,
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
+      "published": "2026-12-17",
+      "role": "Original investigation",
+      "scope": "The operator confirmed a download and gave a preliminary estimate. It could not confirm whether personal data was included. The PDPC said it had asked for more information."
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261217-10170893",
+      "published": "2026-12-17",
+      "role": "Original investigation",
+      "scope": "The operator confirmed when it detected the incident and described the potentially affected data in a reply to Lianhe Zaobao."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/personal-data-of-about-38000-drinkies-sg-customers-possibly-exposed-after-data-breach",
+      "published": "2026-12-18",
+      "role": "Original investigation",
+      "scope": "The report identifies the Singapore delivery service. The operator described the possible exposure and confirmed it had contacted customers."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421"
+  },
+  "citations": {
+    "impact": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
+    "disclosed": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
+    "discovered": "https://www.zaobao.com.sg/news/singapore/story20261217-10170893"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "scope_note": {
+        "label": "About 38,000 people may have been affected. The operator has not established how many people had information downloaded. Possible card details were limited to the last four digits.",
+        "source": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
+    "information_source": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  },
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/personal-data-of-about-38000-drinkies-sg-customers-possibly-exposed-after-data-breach",
+    "basis": "The estimate covers users of the Singapore delivery service. The operator gave no breakdown by country of residence.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
+        "relation": "Same figure",
+        "note": "CNA reported the operator’s preliminary estimate. The three reports rely on the same operator for the count."
+      },
+      {
+        "source": "https://www.zaobao.com.sg/news/singapore/story20261217-10170893",
+        "relation": "Same figure",
+        "note": "The operator also gave Lianhe Zaobao an estimate of about 38,000 potentially affected users."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  }
+}

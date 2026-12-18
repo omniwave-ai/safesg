@@ -226,5 +226,18 @@
     "sources": [
       "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf"
     ]
+  },
+  "SG-0048": {
+    "reviewed": "2026-12-18",
+    "stage": "Contact confirmed",
+    "who": "Drinkies.sg said it contacted people who may be affected. The date of the first customer notice is unknown.",
+    "what": "Possible details include names, partial NRIC numbers, contact details, addresses, birth dates, gender, membership IDs, orders, vouchers and the last four digits of a card number. The storage held no bank account details, passport information or Drinkies passwords.",
+    "action": "Be wary of unexpected messages about deliveries, vouchers or refunds. Check the order directly in the Drinkies app or on its website before acting on a request.",
+    "help": "Use the customer support channel in the Drinkies app or on its website.",
+    "sources": [
+      "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
+      "https://www.zaobao.com.sg/news/singapore/story20261217-10170893",
+      "https://www.straitstimes.com/singapore/personal-data-of-about-38000-drinkies-sg-customers-possibly-exposed-after-data-breach"
+    ]
   }
 }
