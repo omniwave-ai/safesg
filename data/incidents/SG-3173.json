@@ -4,14 +4,14 @@
   "organisation": "AXA Insurance",
   "related": [],
   "sector": "Finance",
-  "title": "Policyholder information sent to the wrong recipient",
-  "summary": "An email contained personal information about 87 people. This case concerns an incorrect recipient, separate from the insurer’s health portal incident.",
+  "title": "AXA emailed a customer an internal document about 87 other policyholders",
+  "summary": "An AXA employee attached a scan of internal correspondence to a customer email. It listed 87 other policyholders’ names, NRIC numbers, insurance policy numbers and details of their servicing agents.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
     "Names",
     "Identity documents",
-    "Financial data"
+    "Account information"
   ],
   "impact": {
     "value": 87,
@@ -34,7 +34,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance",
-      "published": "2020-02-11"
+      "published": "2020-02-11",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–4 describe the email, the scanned attachment and the missing check before the employee sent it."
     },
     {
       "url": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
@@ -44,9 +46,9 @@
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Internal",
     "action": "Error",
-    "asset": "Unknown",
+    "asset": "Email",
     "attributes": [
       "Confidentiality"
     ],
@@ -69,7 +71,7 @@
     },
     "groups": [
       "Identity documents",
-      "Finance",
+      "Account access",
       "Contact & identity"
     ],
     "exposure": "Access or sharing",
@@ -77,8 +79,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance",
     "severity": "High",
-    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
-    "possible": "Financial impersonation or targeted scams"
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
   },
   "revisions": [
     {
@@ -122,11 +124,47 @@
       "field": "occurred",
       "reason": "Paragraph 1 dates the email with the unintended attachment.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "title",
+      "reason": "The PDPC identifies policy numbers and agent details in an attachment sent by an employee. Policy numbers are account identifiers. No financial amounts or bank details were identified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "summary",
+      "reason": "The PDPC identifies policy numbers and agent details in an attachment sent by an employee. Policy numbers are account identifiers. No financial amounts or bank details were identified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "information",
+      "reason": "The PDPC identifies policy numbers and agent details in an attachment sent by an employee. Policy numbers are account identifiers. No financial amounts or bank details were identified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "assessment",
+      "reason": "The PDPC identifies policy numbers and agent details in an attachment sent by an employee. Policy numbers are account identifiers. No financial amounts or bank details were identified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "profile",
+      "reason": "The PDPC identifies policy numbers and agent details in an attachment sent by an employee. Policy numbers are account identifiers. No financial amounts or bank details were identified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "geography",
+      "reason": "The PDPC identifies policy numbers and agent details in an attachment sent by an employee. Policy numbers are account identifiers. No financial amounts or bank details were identified.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-axa-insurance",
-    "basis": "Policyholders in the misdirected files. The source gives no country breakdown for this group.",
+    "basis": "The count excludes the customer who received the email. The PDPC gave no country breakdown for the 87 policyholders.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches",
@@ -136,6 +174,6 @@
     ],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Policyholders in the misdirected files"
+    "population_group": "Other policyholders listed in the attachment"
   }
 }

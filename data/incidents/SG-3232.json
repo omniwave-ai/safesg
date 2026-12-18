@@ -7,7 +7,7 @@
   ],
   "sector": "Healthcare",
   "title": "List of partner doctors and members of the public visible online",
-  "summary": "The exposed list contained personal information about 134 people. The PDPC identified 129 general practitioners and five other people who were not GPs.",
+  "summary": "A doctor found the list through a Google search. It contained details of 129 GPs and five people who had submitted feedback. The list included NRIC numbers for 111 GPs, birth dates for 112 and photographs for 41. NHG took the site offline on 8 February 2018.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -15,7 +15,9 @@
     "Identity documents",
     "Dates of birth",
     "Email addresses",
-    "Images and video"
+    "Images and video",
+    "Contact details",
+    "Addresses"
   ],
   "impact": {
     "value": 134,
@@ -38,7 +40,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group",
-      "published": "2020-01-09"
+      "published": "2020-01-09",
+      "role": "Official finding",
+      "scope": "Paragraphs 4–6 cover the public list, contact details, field counts and notices to GPs. Paragraphs 8–11 distinguish business contacts and registration numbers from the protected information."
     },
     {
       "publisher": "The Straits Times",
@@ -66,9 +70,10 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "SafeSG calculated 134 from two distinct groups in paragraphs 4 and 5. The dated notification covers the GPs only.",
+        "label": "The groups of doctors with each type of data overlap. The PDPC excluded business contacts and registration numbers from its protection finding. NHG contacted the GPs from 19 February to 6 March 2018.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
-      }
+      },
+      "distribution": "Publicly disclosed"
     },
     "scale": {
       "band": "Moderate",
@@ -82,7 +87,7 @@
       "Contact & identity",
       "Personal activity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group",
@@ -173,6 +178,24 @@
       "edition": "2026-12-16.11",
       "field": "discovered",
       "reason": "Paragraphs 4 and 6 date the discovery and alert to National Healthcare Group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "summary",
+      "reason": "The list was searchable online. It included phone numbers and addresses, with different fields for different people. The notification period applies to doctors. The total of 134 counts everyone on the list once.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "information",
+      "reason": "The list was searchable online. It included phone numbers and addresses, with different fields for different people. The notification period applies to doctors. The total of 134 counts everyone on the list once.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "profile",
+      "reason": "The list was searchable online. It included phone numbers and addresses, with different fields for different people. The notification period applies to doctors. The total of 134 counts everyone on the list once.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-national-healthcare-group"
     }
   ],

@@ -7,7 +7,7 @@
   ],
   "sector": "Healthcare",
   "title": "Appointment notices sent to the wrong addresses",
-  "summary": "The hospital sent rescheduling letters for 85 patients to incorrect addresses. The letters included names, identity numbers and appointment details.",
+  "summary": "On 12 February 2019, hospital staff sorted only the address column of a spreadsheet while preparing appointment letters. The hospital sent 85 letters to the wrong addresses. They contained patients’ names, NRIC numbers and appointment details.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -22,7 +22,7 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2019-02-12",
   "discovered": "2019-02-12",
   "notified": null,
   "regulatory": {
@@ -36,12 +36,14 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital",
-      "published": "2019-11-04"
+      "published": "2019-11-04",
+      "role": "Official finding",
+      "scope": "The PDPC summary counts 85 letters. Paragraphs 1–2 of the decision identify 85 patients, date the staff error and discovery, and describe the missing checks."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Internal",
     "action": "Error",
     "asset": "Paper",
     "attributes": [
@@ -51,14 +53,15 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital",
-    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital"
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "The decision explicitly identifies 85 patients. That statement supports a population count independently of the letter count.",
+        "label": "The PDPC counted 85 patients and 85 letters. The incident date marks the staff error during preparation. The decision gives no separate posting date.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital"
       }
     },
@@ -153,6 +156,30 @@
       "edition": "2026-12-16.7",
       "field": "discovered",
       "reason": "Paragraph 1 dates the hospital’s discovery of the mailing error to 12 February.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "summary",
+      "reason": "Paragraph 1 dates the staff sorting error and discovery to 12 February 2019. The hospital notified the PDPC two days later. The decision does not separately date dispatch.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "occurred",
+      "reason": "Paragraph 1 dates the staff sorting error and discovery to 12 February 2019. The hospital notified the PDPC two days later. The decision does not separately date dispatch.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "assessment",
+      "reason": "Paragraph 1 dates the staff sorting error and discovery to 12 February 2019. The hospital notified the PDPC two days later. The decision does not separately date dispatch.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "profile",
+      "reason": "Paragraph 1 dates the staff sorting error and discovery to 12 February 2019. The hospital notified the PDPC two days later. The decision does not separately date dispatch.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tan-tock-seng-hospital"
     }
   ],

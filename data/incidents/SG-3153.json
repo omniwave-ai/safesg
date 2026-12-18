@@ -7,8 +7,8 @@
     "Marina Bay Residences"
   ],
   "sector": "Housing",
-  "title": "Security camera footage from Marina Bay Residences shared",
-  "summary": "Footage from a common area was disclosed without authorisation. The management corporation received the fine and the security provider received directions.",
+  "title": "Security contractor shared Marina Bay Residences lobby footage",
+  "summary": "On 1 February 2019, a New-E Security supervisor copied lobby footage onto a phone and sent it to a resident without permission. The residence manager learnt of a Facebook post containing the footage on 9 February. The managing agent informed MCST 3593 on 13 February.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -30,14 +30,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security",
-      "published": "2020-03-19"
+      "published": "2020-03-19",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–5 identify the contractor, the phone copy, the transfer to a resident and when the manager and management corporation learnt of the disclosure."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Partner",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "User device",
     "attributes": [
       "Confidentiality"
     ],
@@ -50,7 +52,13 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The PDPC identified people visible in the footage as the affected group. It gave no headcount, publication date for the post or audience size.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "No total reported",
@@ -61,7 +69,7 @@
     "groups": [
       "Personal activity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security",
@@ -98,6 +106,30 @@
       "edition": "2026-12-16.11",
       "field": "discovered",
       "reason": "Paragraph 5 dates the alert to the management corporation. The residence manager and vendor knew earlier.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "title",
+      "reason": "The security contractor’s supervisor recorded and shared a copy. The later discovery of a Facebook post does not establish when it appeared or who could see it.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "summary",
+      "reason": "The security contractor’s supervisor recorded and shared a copy. The later discovery of a Facebook post does not establish when it appeared or who could see it.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "assessment",
+      "reason": "The security contractor’s supervisor recorded and shared a copy. The later discovery of a Facebook post does not establish when it appeared or who could see it.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "profile",
+      "reason": "The security contractor’s supervisor recorded and shared a copy. The later discovery of a Facebook post does not establish when it appeared or who could see it.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-mcst-3593-and-breach-of-the-protection-obligation-by-new-e-security"
     }
   ],

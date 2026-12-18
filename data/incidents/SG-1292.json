@@ -2,10 +2,19 @@
   "id": "SG-1292",
   "uuid": "b4d207df-8abc-5d83-bfa1-b8e6f9b23002",
   "organisation": "D’League",
-  "related": [],
+  "related": [
+    "Richard Mille Asia",
+    "Henry Jacques Asia",
+    "The Value of Time (Asia)",
+    "Surrender",
+    "Three Pleasures",
+    "Inca Holdings",
+    "Le Mondo Ryori",
+    "Shinsetsu"
+  ],
   "sector": "Retail",
-  "title": "Group systems incident involves several subsidiaries",
-  "summary": "Data was taken before systems were encrypted. Affected files held customer and personnel information, including identity details.",
+  "title": "Data theft at D’League affected 17,626 people",
+  "summary": "Around 15 July 2025, an intruder stole data before encrypting D’League’s systems. The files included identity documents, bank account numbers, transaction histories and employees’ medical certificates and hospital records. D’League notified those affected.",
   "status": "Confirmed",
   "category": "Data encryption",
   "information": [
@@ -14,7 +23,11 @@
     "Employment",
     "Addresses",
     "Dates of birth",
-    "Contact details"
+    "Contact details",
+    "Email addresses",
+    "Bank details",
+    "Financial data",
+    "Health context"
   ],
   "impact": {
     "value": 17626,
@@ -37,7 +50,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries",
-      "published": "2026-06-05"
+      "published": "2026-06-05",
+      "role": "Official finding",
+      "scope": "The undertaking’s background and footnote identify the affected companies, groups of people, types of data, approximate timing, theft before encryption and notification of those affected."
     }
   ],
   "updates": [],
@@ -57,7 +72,13 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The PDPC named eight subsidiaries whose data was on the systems, including Surrender, which had been struck off in 2023. The data varied by person. No breakdown by company or date of individual notices was given.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries"
+      }
+    },
     "scale": {
       "band": "Very large",
       "basis": "Reported population",
@@ -67,16 +88,18 @@
     },
     "groups": [
       "Identity documents",
+      "Finance",
+      "Health",
       "Contact & identity",
       "Work & education"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries",
-    "severity": "High",
-    "reason": "The reported fields include identity documents, which could be linked to individuals.",
-    "possible": "Identity misuse"
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents, bank details, financial data and health context, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Disclosure of private health information"
   },
   "revisions": [
     {
@@ -96,14 +119,50 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries",
       "reason": "Customers and staff of the affected group companies. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "related",
+      "reason": "The PDPC confirmed data theft before encryption and included financial and employee health records. The group total includes customers, current and former staff and other individuals, with no country breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "title",
+      "reason": "The PDPC confirmed data theft before encryption and included financial and employee health records. The group total includes customers, current and former staff and other individuals, with no country breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "summary",
+      "reason": "The PDPC confirmed data theft before encryption and included financial and employee health records. The group total includes customers, current and former staff and other individuals, with no country breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "information",
+      "reason": "The PDPC confirmed data theft before encryption and included financial and employee health records. The group total includes customers, current and former staff and other individuals, with no country breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "profile",
+      "reason": "The PDPC confirmed data theft before encryption and included financial and employee health records. The group total includes customers, current and former staff and other individuals, with no country breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "geography",
+      "reason": "The PDPC confirmed data theft before encryption and included financial and employee health records. The group total includes customers, current and former staff and other individuals, with no country breakdown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries",
-    "basis": "Customers and staff of the affected group companies. The source gives no country breakdown for this group.",
+    "basis": "The PDPC gave a single total for D’League and its subsidiaries without a country breakdown.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Customers and staff of the affected group companies"
+    "population_group": "Current and former employees, customers and other individuals across the group"
   }
 }

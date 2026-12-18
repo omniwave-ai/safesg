@@ -4,12 +4,11 @@
   "organisation": "FWD Singapore",
   "related": [],
   "sector": "Finance",
-  "title": "Payment advice letters delivered to unintended recipients",
-  "summary": "The insurer’s letters contained personal information about 71 people and were sent to incorrect recipients.",
+  "title": "FWD sent 42 letters about 71 people to the wrong addresses",
+  "summary": "A software change caused FWD to use incorrect mailing addresses between 20 June and 17 July 2019. The 42 payment advice letters contained names and identification numbers for 71 people. FWD recovered letters covering 67 of them.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
-    "Financial data",
     "Names",
     "Identity documents"
   ],
@@ -34,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore",
-      "published": "2020-08-03"
+      "published": "2020-08-03",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–4 distinguish 42 letters from 71 people, list the data fields and describe the letters recovered for 67 people."
     },
     {
       "url": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
@@ -59,7 +60,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The recovery figure counts people whose details were in the letters. The decision does not say how many letters were recovered or who read them.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -69,7 +75,6 @@
     },
     "groups": [
       "Identity documents",
-      "Finance",
       "Contact & identity"
     ],
     "exposure": "Access or sharing",
@@ -77,8 +82,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore",
     "severity": "High",
-    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
-    "possible": "Financial impersonation or targeted scams"
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
   },
   "revisions": [
     {
@@ -134,6 +139,36 @@
       "field": "occurred",
       "reason": "Paragraph 1 dates the misdirected letters from 20 June to 17 July 2019.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "title",
+      "reason": "The decision identifies names and identification numbers. The type of letter alone cannot establish financial data exposure. Recovery covered 67 of the 71 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "summary",
+      "reason": "The decision identifies names and identification numbers. The type of letter alone cannot establish financial data exposure. Recovery covered 67 of the 71 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "information",
+      "reason": "The decision identifies names and identification numbers. The type of letter alone cannot establish financial data exposure. Recovery covered 67 of the 71 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "profile",
+      "reason": "The decision identifies names and identification numbers. The type of letter alone cannot establish financial data exposure. Recovery covered 67 of the 71 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+    },
+    {
+      "edition": "2026-12-16.20",
+      "field": "figures",
+      "reason": "The decision identifies names and identification numbers. The type of letter alone cannot establish financial data exposure. Recovery covered 67 of the 71 people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
     }
   ],
   "geography": {
@@ -149,5 +184,23 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "People named in misdirected payment letters"
-  }
+  },
+  "figures": [
+    {
+      "value": 42,
+      "unit": "letters",
+      "label": "Payment advice letters sent to incorrect addresses",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+    },
+    {
+      "value": 67,
+      "unit": "people",
+      "label": "People whose information was in recovered letters, included in the 71",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-fwd-singapore"
+    }
+  ]
 }

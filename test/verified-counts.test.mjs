@@ -752,3 +752,91 @@ test("Edition 19 separates discovery from disclosure and people from letters and
   assert(!spize.information.includes("Orders and bookings"));
   assert.equal(spize.occurred, null);
 });
+
+test("Edition 20 distinguishes personal data from document types and recovered letters from people", () => {
+  const before = edition(19),
+    after = edition(20);
+  assert.deepEqual([...after.keys()].sort(), [...before.keys()].sort());
+  const changed = [];
+  for (const [id, row] of after) {
+    const old = before.get(id);
+    if (JSON.stringify(row) === JSON.stringify(old)) continue;
+    changed.push(id);
+    for (const key of [
+      "uuid",
+      "impact",
+      "disclosed",
+      "discovered",
+      "notified",
+      "regulatory",
+    ])
+      assert.deepEqual(row[key], old[key], id + " " + key);
+    if (id !== "SG-3270") assert.equal(row.occurred, old.occurred, id);
+    assert.deepEqual(row.profile, derive(row, row.profile.facts), id);
+    assert.deepEqual(row.profile.scale, old.profile.scale, id);
+    assert.deepEqual(footprint(row), footprint(old), id);
+    if (id !== "SG-1292")
+      assert.equal(row.profile.severity, old.profile.severity, id);
+  }
+  assert.deepEqual(changed.sort(), [
+    "SG-1292",
+    "SG-3153",
+    "SG-3173",
+    "SG-3206",
+    "SG-3232",
+    "SG-3270",
+  ]);
+  const group = after.get("SG-1292");
+  assert.equal(group.profile.scale.people, 17626);
+  assert.equal(group.geography.population_scope, "Unknown");
+  assert.equal(group.occurred, null);
+  assert.equal(group.notified, null);
+  assert.equal(group.related.length, 8);
+  assert.equal(group.profile.exposure, "Copied or taken");
+  for (const field of [
+    "Health context",
+    "Financial data",
+    "Bank details",
+    "Email addresses",
+  ])
+    assert(group.information.includes(field));
+  assert.equal(group.profile.severity, "Very high");
+  const footage = after.get("SG-3153");
+  assert.equal(footage.profile.scale.people, null);
+  assert.equal(footage.assessment.actor, "Partner");
+  assert.equal(footage.profile.exposure, "Copied or taken");
+  assert.equal(footage.disclosed, null);
+  const scan = after.get("SG-3173");
+  assert.equal(scan.assessment.asset, "Email");
+  assert.equal(scan.assessment.actor, "Internal");
+  assert.equal(scan.profile.scale.people, 87);
+  assert(scan.information.includes("Account information"));
+  assert(!scan.information.includes("Financial data"));
+  const letters = after.get("SG-3206");
+  assert.equal(letters.profile.scale.people, 71);
+  assert.deepEqual(
+    letters.figures.map((f) => [f.value, f.unit]),
+    [
+      [42, "letters"],
+      [67, "people"],
+    ],
+  );
+  assert.deepEqual(letters.information, ["Names", "Identity documents"]);
+  const doctors = after.get("SG-3232");
+  assert.equal(doctors.profile.exposure, "Publicly disclosed");
+  assert.equal(doctors.profile.scale.people, 134);
+  assert.deepEqual(
+    doctors.figures.map((f) => f.value),
+    [129, 5],
+  );
+  assert.equal(doctors.notified, "2018-02-19");
+  const hospital = after.get("SG-3270");
+  assert.equal(hospital.occurred, "2019-02-12");
+  assert.equal(
+    hospital.citations.occurred,
+    hospital.regulatory.publication_url,
+  );
+  assert.equal(hospital.assessment.actor, "Internal");
+  assert.equal(hospital.profile.scale.people, 85);
+  assert.equal(hospital.regulatory.notified_pdpc, "2019-02-14");
+});
