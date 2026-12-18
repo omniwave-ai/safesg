@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Retail",
   "title": "Customer purchase information taken in ransomware attack",
-  "summary": "The attacker copied and encrypted data for 8,561 customers and nine employees. It included contact details and dates of birth, with purchase information for customers and payroll information for employees.",
+  "summary": "An attacker copied and encrypted Moncler Singapore’s database. The data covered 8,561 customers and nine employees. Customer records included email addresses, phone numbers and purchase details. Employee payroll data included health information and bank account details.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -14,7 +14,10 @@
     "Contact details",
     "Orders and bookings",
     "Employment",
-    "Financial data"
+    "Financial data",
+    "Email addresses",
+    "Health context",
+    "Bank details"
   ],
   "impact": {
     "value": 8570,
@@ -37,14 +40,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd",
-      "published": "2024-03-21"
+      "published": "2024-03-21",
+      "role": "Official finding",
+      "scope": "Schedule A, paragraphs 1–2 of the signed undertaking identify the database and distinguish the customer contact and purchase details from employee payroll, health and bank data."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Database",
     "attributes": [
       "Confidentiality",
       "Availability"
@@ -60,7 +65,7 @@
     "facts": {
       "distribution": "Copied or taken",
       "scope_note": {
-        "label": "Purchase information concerned customers. Only the nine employees had payroll information involved.",
+        "label": "The health and bank details were in payroll data for the nine employees. The customer data included purchase history. Both groups had names, dates of birth and contact details involved.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
       }
     },
@@ -73,6 +78,7 @@
     },
     "groups": [
       "Finance",
+      "Health",
       "Contact & identity",
       "Work & education",
       "Personal activity"
@@ -81,9 +87,9 @@
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd",
-    "severity": "High",
-    "reason": "The reported fields include financial data, which could be linked to individuals.",
-    "possible": "Financial impersonation or targeted scams"
+    "severity": "Very high",
+    "reason": "The reported fields include bank details, financial data and health context, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Disclosure of private health information"
   },
   "revisions": [
     {
@@ -127,14 +133,68 @@
       "field": "profile",
       "reason": "The undertaking distinguishes the customer and employee groups and confirms copying.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "summary",
+      "reason": "Schedule A identifies the database and separates 8,561 customers from nine employees. It confirms customer email addresses and employee health and bank data, which affect the provisional harm rating.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "information",
+      "reason": "Schedule A identifies the database and separates 8,561 customers from nine employees. It confirms customer email addresses and employee health and bank data, which affect the provisional harm rating.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "assessment",
+      "reason": "Schedule A identifies the database and separates 8,561 customers from nine employees. It confirms customer email addresses and employee health and bank data, which affect the provisional harm rating.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "profile",
+      "reason": "Schedule A identifies the database and separates 8,561 customers from nine employees. It confirms customer email addresses and employee health and bank data, which affect the provisional harm rating.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "geography",
+      "reason": "Schedule A identifies the database and separates 8,561 customers from nine employees. It confirms customer email addresses and employee health and bank data, which affect the provisional harm rating.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "figures",
+      "reason": "Schedule A identifies the database and separates 8,561 customers from nine employees. It confirms customer email addresses and employee health and bank data, which affect the provisional harm rating.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd",
-    "basis": "Customers and others in Moncler’s affected files. The source gives no country breakdown for this group.",
+    "basis": "The PDPC counted 8,561 customers and nine employees. It gave no country breakdown for either group.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Customers and others in Moncler’s affected files"
-  }
+    "population_group": "Customers and employees in Moncler Singapore’s affected database"
+  },
+  "figures": [
+    {
+      "label": "Customers included in the total of 8,570 people",
+      "value": 8561,
+      "unit": "customers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "label": "Employees included in the same total",
+      "value": 9,
+      "unit": "employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    }
+  ]
 }

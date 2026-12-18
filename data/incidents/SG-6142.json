@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "An attachment identified two unrelated clients",
-  "summary": "An email from the managing partner included a document naming two other clients. This disclosure shared a regulatory decision with the earlier addressing errors.",
+  "summary": "On 29 September 2017, the firm emailed two clients a letter from the CPF Board. The attachment included a page with the full names of two other clients who had no connection to the transaction.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -32,7 +32,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
-      "published": "2019-06-03"
+      "published": "2019-06-03",
+      "role": "Official finding",
+      "scope": "Paragraphs 5–6 identify the two individuals named in the attachment and distinguish them from the recipients of the email."
     },
     {
       "publisher": "The Straits Times",
@@ -57,12 +59,19 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "people": {
+        "value": 2,
+        "label": "Two individuals named in the attachment",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
+        "scope": "Unknown"
+      }
+    },
     "scale": {
-      "band": "Unknown",
-      "basis": "No distinct people count",
-      "people": null,
-      "qualifier": null,
+      "band": "Small",
+      "basis": "Two individuals named in the attachment",
+      "people": 2,
+      "qualifier": "exact",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
     },
     "groups": [
@@ -94,19 +103,38 @@
       "field": "geography",
       "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
       "source": "https://www.straitstimes.com/singapore/law-firm-fined-8000-for-data-protection-breaches"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "summary",
+      "reason": "Paragraph 5 explicitly describes two other individuals. The client count therefore supports a headcount of two, separate from the clients affected by the earlier emails. Residence remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "profile",
+      "reason": "Paragraph 5 explicitly describes two other individuals. The client count therefore supports a headcount of two, separate from the clients affected by the earlier emails. Residence remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "geography",
+      "reason": "Paragraph 5 explicitly describes two other individuals. The client count therefore supports a headcount of two, separate from the clients affected by the earlier emails. Residence remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
-    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "basis": "The PDPC described two individuals unrelated to the recipients’ transaction. It gave no breakdown by residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/law-firm-fined-8000-for-data-protection-breaches",
-        "relation": "Context",
-        "note": "The report identifies two other clients in the attachment, a separate incident covered by the same decision."
+        "relation": "Same figure",
+        "note": "The Straits Times also reported that the attachment named two unrelated clients. Its report draws on the PDPC decision."
       }
     ],
     "scope": "Unknown",
-    "population_scope": "Other figures only"
+    "population_scope": "Unknown",
+    "population_group": "Two other clients named in the attachment"
   }
 }

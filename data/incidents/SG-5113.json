@@ -7,7 +7,7 @@
   ],
   "sector": "Education",
   "title": "Preschool attendance sheet shared with a class group",
-  "summary": "A teacher shared a photograph of a trip attendance list. It contained information on 15 children and 30 parents, including identity numbers for five parents.",
+  "summary": "A preschool teacher sent a photograph of a trip attendance list to the class parents’ WhatsApp group. It contained information about 15 children and 30 parents, including contact and NRIC numbers for five parents. The teacher deleted the image after a parent alerted them.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -35,7 +35,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-pap-community-foundation",
-      "published": "2019-04-23"
+      "published": "2019-04-23",
+      "role": "Official finding",
+      "scope": "Paragraphs 3–4 describe the class chat, the five parents’ details and removal of the image. Paragraph 15 counts 15 students and 30 parents."
     }
   ],
   "updates": [],
@@ -54,7 +56,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The photograph went to the class parents’ group. Five of the 30 parents had contact and NRIC numbers on the list.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-pap-community-foundation"
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -92,6 +99,24 @@
       "field": "geography",
       "reason": "The figure covers PAP Community Foundation’s local programme. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-pap-community-foundation"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "summary",
+      "reason": "The PDPC counted 15 children and 30 parents in a class chat disclosure. The five parents with contact and NRIC numbers on the list form part of the 30.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-pap-community-foundation"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "profile",
+      "reason": "The PDPC counted 15 children and 30 parents in a class chat disclosure. The five parents with contact and NRIC numbers on the list form part of the 30.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-pap-community-foundation"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "figures",
+      "reason": "The PDPC counted 15 children and 30 parents in a class chat disclosure. The five parents with contact and NRIC numbers on the list form part of the 30.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-pap-community-foundation"
     }
   ],
   "geography": {
@@ -100,5 +125,31 @@
     "comparisons": [],
     "scope": "Singapore service",
     "population_scope": "Singapore service"
-  }
+  },
+  "figures": [
+    {
+      "label": "Children in the class, included in the 45 people",
+      "value": 15,
+      "unit": "students",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-pap-community-foundation"
+    },
+    {
+      "label": "Parents included in the same total of 45 people",
+      "value": 30,
+      "unit": "parents",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-pap-community-foundation"
+    },
+    {
+      "label": "Parents whose contact and NRIC numbers appeared on the list, included in the 30 parents",
+      "value": 5,
+      "unit": "parents",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-pap-community-foundation"
+    }
+  ]
 }

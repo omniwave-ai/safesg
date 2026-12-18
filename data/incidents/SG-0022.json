@@ -7,7 +7,7 @@
   ],
   "sector": "Healthcare",
   "title": "Alliance Medinet breach affects about 110,000 members",
-  "summary": "Affected fields could include ID numbers, policy and employment details. The company also identified possible exposure of bank information for seven members and a diagnosis for one.",
+  "summary": "A third party used valid credentials to access Alliance Medinet’s membership system. Potentially exposed information included identity numbers, policy and employment details. The company identified possible exposure of bank account details for seven members and a diagnosis for one.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -17,7 +17,8 @@
     "Contact details",
     "Employment",
     "Health context",
-    "Financial data"
+    "Financial data",
+    "Bank details"
   ],
   "impact": {
     "value": 110000,
@@ -50,7 +51,7 @@
       "publisher": "Alliance Healthcare Group",
       "url": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072",
       "published": "2026-10-24",
-      "scope": "The issuer identifies the membership database held by its subsidiary Alliance Medinet.",
+      "scope": "The initial filing reports access to the membership system, the estimate of about 110,000 members and notification to the PDPC on 21 October 2026.",
       "role": "Issuer filing"
     },
     {
@@ -86,24 +87,24 @@
       "url": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf",
       "published": "2026-12-11",
       "role": "Issuer filing",
-      "scope": "The group reported the outcome of KPMG’s review of the October incident and the status of the PDPC investigation."
+      "scope": "Alliance Healthcare Group reported KPMG’s findings on access to the membership system and the status of the PDPC investigation."
     }
   ],
   "updates": [
     {
       "date": "2026-12-11",
       "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf",
-      "text": "Alliance Healthcare Group said KPMG had completed its investigation and found no evidence that the data had been published online. The PDPC was still investigating as of 11 December."
+      "text": "Alliance Healthcare Group said KPMG confirmed access to the membership system using valid credentials. KPMG found no evidence of direct access to the underlying network, servers or databases, or of publication online. The PDPC investigation was ongoing."
     }
   ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Database",
+    "asset": "Unknown",
     "attributes": [
       "Confidentiality"
     ],
-    "source": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072"
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf"
   },
   "citations": {
     "disclosed": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072",
@@ -164,7 +165,11 @@
     "review": "Pending independent review",
     "facts": {
       "uncertain": true,
-      "information_source": "https://www.straitstimes.com/singapore/personal-data-of-110000-members-of-healthcare-services-provider-alliance-medinet-compromised"
+      "information_source": "https://www.straitstimes.com/singapore/personal-data-of-110000-members-of-healthcare-services-provider-alliance-medinet-compromised",
+      "scope_note": {
+        "label": "The company reported the incident to the PDPC on 21 October 2026. Its estimates for bank details and the diagnosis concern small groups within the wider membership total.",
+        "source": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072"
+      }
     },
     "scale": {
       "band": "Major",
@@ -182,7 +187,7 @@
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
-    "source": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072",
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf",
     "information_source": "https://www.straitstimes.com/singapore/personal-data-of-110000-members-of-healthcare-services-provider-alliance-medinet-compromised",
     "severity": "Unassessed",
     "reason": "The particular fields accessed remain uncertain.",
@@ -218,11 +223,47 @@
       "field": "updates",
       "reason": "Added the 11 December investigation update. The initial estimate of about 110,000 members is unchanged.",
       "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "summary",
+      "reason": "The 11 December investigation update confirms access to the membership system. KPMG found no evidence of direct database access. The filing does not specify which component the third party reached.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "information",
+      "reason": "The initial filing identified possible bank account exposure for seven members. The exact fields accessed remain uncertain.",
+      "source": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "updates",
+      "reason": "The 11 December investigation update confirms access to the membership system. KPMG found no evidence of direct database access. The filing does not specify which component the third party reached.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "assessment",
+      "reason": "The 11 December investigation update confirms access to the membership system. KPMG found no evidence of direct database access. The filing does not specify which component the third party reached.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "profile",
+      "reason": "The first filing dates the PDPC report and limits the possible bank data exposure to seven members. The 11 December filing clarifies the access findings.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/DX80GQJPTD8K6YHT/915020_AHG_Ann_Cyber%20Incident_Update_2026.12.11_Final.pdf"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "geography",
+      "reason": "The provider estimate and insurer figures measure overlapping populations. The available disclosures do not establish how many of the members live in Singapore.",
+      "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076"
     }
   ],
   "geography": {
     "source": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076",
-    "basis": "The provider counted around 110,000 members. Three Singapore insurers reported narrower groups. These figures cannot establish a Singapore total or be added to the provider estimate.",
+    "basis": "The provider estimated about 110,000 members. Individual insurers reported smaller groups that may overlap. They cannot establish a Singapore total or be added to the provider estimate.",
     "comparisons": [
       {
         "source": "https://links.sgx.com/FileOpen/AHG_Ann_Cyber%20Incident_2026.10.24_Final%20SGX.ashx?App=Announcement&FileID=909072",

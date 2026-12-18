@@ -935,3 +935,90 @@ test("Staff, applicants and email recipients retain separate denominators", () =
   assert.equal(association.sources.at(-1).publisher, "The Business Times");
   assert.equal(association.regulatory.notified_pdpc, null);
 });
+
+test("Moncler payroll fields, Medinet access and the two distinct client pairs", () => {
+  const load = (version) => {
+    const { files } = unpack(
+      "data/editions/2026-12-18." + version + ".json.gz",
+    );
+    return new Map(
+      JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]),
+    );
+  };
+  const before = load(2),
+    after = load(3);
+  const revised = [
+    "SG-0022",
+    "SG-3100",
+    "SG-3149",
+    "SG-3362",
+    "SG-5113",
+    "SG-5142",
+    "SG-6142",
+  ];
+  assert.equal(after.size, before.size);
+  for (const [id, r] of after) {
+    const old = before.get(id);
+    if (!revised.includes(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    for (const key of [
+      "uuid",
+      "regulatory",
+      "impact",
+      "disclosed",
+      "occurred",
+      "discovered",
+      "notified",
+    ])
+      assert.deepEqual(r[key], old[key]);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    if (id !== "SG-6142") assert.deepEqual(r.profile.scale, old.profile.scale);
+    if (id !== "SG-3362")
+      assert.equal(r.profile.severity, old.profile.severity);
+    assert.equal(r.geography.population_scope, footprint(r).population_scope);
+  }
+  const moncler = after.get("SG-3362");
+  assert.equal(moncler.assessment.asset, "Database");
+  assert.deepEqual(
+    moncler.figures.map((x) => [x.value, x.unit]),
+    [
+      [8561, "customers"],
+      [9, "employees"],
+    ],
+  );
+  assert.equal(moncler.profile.scale.people, 8570);
+  assert.equal(moncler.geography.population_scope, "Unknown");
+  for (const field of ["Email addresses", "Health context", "Bank details"])
+    assert.ok(moncler.information.includes(field));
+  assert.equal(moncler.profile.severity, "Very high");
+  assert.match(moncler.profile.facts.scope_note.label, /nine employees/);
+  const medinet = after.get("SG-0022");
+  assert.equal(medinet.assessment.asset, "Unknown");
+  assert.equal(medinet.assessment.source, medinet.updates[0].source);
+  assert.equal(medinet.updates[0].date, "2026-12-11");
+  assert.match(medinet.updates[0].text, /no evidence of direct access/);
+  assert.equal(medinet.profile.severity, "Unassessed");
+  assert.equal(after.get("SG-3149").profile.scale.people, null);
+  assert.equal(after.get("SG-3149").category, "Unauthorised disclosure");
+  const school = after.get("SG-5113");
+  assert.equal(school.profile.scale.people, 45);
+  assert.deepEqual(
+    school.figures.map((f) => f.value),
+    [15, 30, 5],
+  );
+  const ride = after.get("SG-3100");
+  assert.ok(ride.information.includes("Images and video"));
+  assert.match(ride.summary, /closed group/);
+  const pair = after.get("SG-5142"),
+    others = after.get("SG-6142");
+  assert.equal(pair.profile.scale.people, 2);
+  assert.equal(pair.figures[0].unit, "emails");
+  assert.equal(pair.occurred, "2017-08-28");
+  assert.equal(others.occurred, "2017-09-29");
+  assert.equal(before.get(others.id).profile.scale.people, null);
+  assert.equal(others.impact.unit, "clients");
+  assert.equal(others.profile.scale.people, 2);
+  assert.equal(others.geography.population_scope, "Unknown");
+});

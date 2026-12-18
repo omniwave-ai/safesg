@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "Property correspondence went to an incorrect address",
-  "summary": "Two emails about property refinancing went to an incorrect address. They exposed details of the same two clients, including their names, identity numbers and mortgage information. A separate attachment affected two other clients.",
+  "summary": "On 28 August 2017, the firm sent a refinancing email to a wrong address. It disclosed an email address, a home address and the bank’s name. On 15 September it sent another email to the same address, this time with names, NRIC numbers and mortgage account details for the same two clients.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -36,7 +36,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership",
-      "published": "2019-06-03"
+      "published": "2019-06-03",
+      "role": "Official finding",
+      "scope": "Paragraphs 3–6 date the two emails, distinguish the information in each and separate the 29 September attachment."
     },
     {
       "publisher": "The Straits Times",
@@ -61,7 +63,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The two messages concerned the same clients. The firm’s separate attachment error on 29 September exposed the names of two other clients.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -130,6 +137,24 @@
       "field": "geography",
       "reason": "Distinguished the affected group from any estimate of Singapore residents.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "summary",
+      "reason": "The emails of 28 August and 15 September 2017 differed in content. The second disclosed the NRIC numbers and mortgage account details. Both concerned the same two people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "profile",
+      "reason": "The emails of 28 August and 15 September 2017 differed in content. The second disclosed the NRIC numbers and mortgage account details. Both concerned the same two people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "figures",
+      "reason": "The emails of 28 August and 15 September 2017 differed in content. The second disclosed the NRIC numbers and mortgage account details. Both concerned the same two people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
     }
   ],
   "geography": {
@@ -144,5 +169,15 @@
     ],
     "scope": "Unknown",
     "population_scope": "Unknown"
-  }
+  },
+  "figures": [
+    {
+      "label": "Emails sent to the same incorrect address about the same two clients",
+      "value": 2,
+      "unit": "emails",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-openness-and-protection-obligations-by-matthew-chiong-partnership"
+    }
+  ]
 }

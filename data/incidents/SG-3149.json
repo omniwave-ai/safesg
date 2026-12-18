@@ -5,9 +5,9 @@
   "related": [],
   "sector": "Professional services",
   "title": "Warranty registration portal exposed customer details",
-  "summary": "The website collected postal and contact information for warranty registrations. A page on the portal disclosed customer data to other users.",
+  "summary": "A customer could see another person’s details on a warranty registration summary page. The site collected names, contact information, addresses and purchase details. Global Outsource Solutions confirmed the incident but could not establish its cause.",
   "status": "Confirmed",
-  "category": "Public exposure",
+  "category": "Unauthorised disclosure",
   "information": [
     "Names",
     "Email addresses",
@@ -31,7 +31,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-global-outsource-solutions",
-      "published": "2019-12-05"
+      "published": "2019-12-05",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–3 describe the information collected, one customer’s access to another registration and the unresolved cause."
     }
   ],
   "updates": [],
@@ -48,7 +50,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The PDPC received a complaint on 23 September 2018. Its decision describes one instance of access and gives no total for the people affected.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-global-outsource-solutions"
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "No total reported",
@@ -97,6 +104,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-global-outsource-solutions"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "summary",
+      "reason": "The PDPC documented one customer seeing another person’s registration. The evidence does not establish open public access, multiple recipients or the total number of people affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-global-outsource-solutions"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "category",
+      "reason": "The PDPC documented one customer seeing another person’s registration. The evidence does not establish open public access, multiple recipients or the total number of people affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-global-outsource-solutions"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "profile",
+      "reason": "The PDPC documented one customer seeing another person’s registration. The evidence does not establish open public access, multiple recipients or the total number of people affected.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-global-outsource-solutions"
     }
   ],

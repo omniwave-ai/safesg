@@ -7,13 +7,15 @@
   ],
   "sector": "Technology",
   "title": "GrabHitch drivers shared passenger details on social media",
-  "summary": "Two GrabHitch drivers shared passengers’ details on social media without permission. The PDPC directed GrabCar to improve safeguards for passenger information.",
+  "summary": "Two GrabHitch passengers complained about separate Facebook posts by drivers. One driver shared messages and a passenger’s name in a public group. The other posted in a closed group. The second complaint described screenshots showing a phone number, trip locations, a photograph and a workplace.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Names",
     "Contact details",
-    "Location data"
+    "Location data",
+    "Images and video",
+    "Employment"
   ],
   "impact": {
     "value": 2,
@@ -38,7 +40,7 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions",
       "published": "2019-06-11",
       "role": "Official finding",
-      "scope": "Paragraphs 2–3 describe the two rides, paragraphs 12–13 cover the Singapore driver terms and paragraph 36 counts the passengers affected."
+      "scope": "Paragraphs 2–3 describe the two complaints and the audience and data in each. Paragraphs 12–13 cover the Singapore driver terms. Paragraph 36 counts the affected passengers."
     },
     {
       "publisher": "The Straits Times",
@@ -63,7 +65,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The public group and the closed group concerned different passengers. The report of a photograph and workplace relates to the closed group alone.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+      }
     },
     "scale": {
       "band": "Small",
@@ -74,14 +80,16 @@
     },
     "groups": [
       "Contact & identity",
-      "Travel & location"
+      "Work & education",
+      "Travel & location",
+      "Personal activity"
     ],
     "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions",
     "severity": "Moderate",
-    "reason": "The reported fields include names, contact details and location data. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include names, contact details, location data, images and video and employment. They may identify someone or reveal personal activity.",
     "possible": "Inference of movements or routines"
   },
   "revisions": [
@@ -149,6 +157,24 @@
       "edition": "2026-12-16.16",
       "field": "geography",
       "reason": "The decision identifies the Singapore carpool service and two directly affected passengers. Their countries of residence remain unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "summary",
+      "reason": "Paragraph 3 distinguishes the two audiences. The second complaint described a photograph and workplace as well as a phone number and trip locations. The two passengers remain separate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "information",
+      "reason": "Paragraph 3 distinguishes the two audiences. The second complaint described a photograph and workplace as well as a phone number and trip locations. The two passengers remain separate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
+    },
+    {
+      "edition": "2026-12-18.3",
+      "field": "profile",
+      "reason": "Paragraph 3 distinguishes the two audiences. The second complaint described a photograph and workplace as well as a phone number and trip locations. The two passengers remain separate.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar-directions"
     }
   ],
