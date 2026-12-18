@@ -6,8 +6,8 @@
     "XDel"
   ],
   "sector": "Telecommunications",
-  "title": "SIM card delivery process disclosed subscriber data",
-  "summary": "The incident involved delivery arrangements for subscribers. The PDPC imposed S$4,000 on Zero1 and S$7,000 on XDel.",
+  "title": "SIM delivery links exposed subscribers’ and recipients’ details",
+  "summary": "On 12 and 13 March 2018, 175 of the 333 tracking links for Zero1 SIM deliveries were accessed without permission. The PDPC said about 292 people were affected, including those authorised to accept deliveries for subscribers. It fined Zero1 S$4,000 and XDel S$7,000.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -19,7 +19,7 @@
   ],
   "impact": {
     "value": 292,
-    "qualifier": "exact",
+    "qualifier": "about",
     "unit": "people",
     "scope": "Singapore service"
   },
@@ -38,7 +38,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel",
-      "published": "2019-10-10"
+      "published": "2019-10-10",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–5 describe the delivery pages and count links. Paragraph 25 estimates the number of affected people, including authorised recipients."
     },
     {
       "url": "https://www.straitstimes.com/singapore/zero1-fined-4000-for-not-securing-personal-data-first-telco-to-breach-privacy-laws",
@@ -50,7 +52,7 @@
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
@@ -68,7 +70,7 @@
       "band": "Moderate",
       "basis": "Reported population",
       "people": 292,
-      "qualifier": "exact",
+      "qualifier": "about",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
     },
     "groups": [
@@ -114,11 +116,53 @@
       "field": "occurred",
       "reason": "Paragraph 4 records unauthorised access on 12 and 13 March. This is the first observed day.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "title",
+      "reason": "Paragraph 4 counts 333 links sent and 175 accessed. Paragraph 25 describes approximately 292 people affected. This includes both subscribers and authorised recipients of SIM cards.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "summary",
+      "reason": "Paragraph 4 counts 333 links sent and 175 accessed. Paragraph 25 describes approximately 292 people affected. This includes both subscribers and authorised recipients of SIM cards.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "impact",
+      "reason": "Paragraph 4 counts 333 links sent and 175 accessed. Paragraph 25 describes approximately 292 people affected. This includes both subscribers and authorised recipients of SIM cards.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "assessment",
+      "reason": "Paragraph 4 counts 333 links sent and 175 accessed. Paragraph 25 describes approximately 292 people affected. This includes both subscribers and authorised recipients of SIM cards.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "profile",
+      "reason": "Paragraph 4 counts 333 links sent and 175 accessed. Paragraph 25 describes approximately 292 people affected. This includes both subscribers and authorised recipients of SIM cards.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "geography",
+      "reason": "Paragraph 4 counts 333 links sent and 175 accessed. Paragraph 25 describes approximately 292 people affected. This includes both subscribers and authorised recipients of SIM cards.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "figures",
+      "reason": "Paragraph 4 counts 333 links sent and 175 accessed. Paragraph 25 describes approximately 292 people affected. This includes both subscribers and authorised recipients of SIM cards.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel",
-    "basis": "Subscribers in the Singapore SIM delivery service. The service is based in Singapore. Residence was not reported.",
+    "basis": "The figure covers the Singapore SIM delivery service, including people authorised to receive a SIM on a subscriber’s behalf. The PDPC gave no breakdown by residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/zero1-fined-4000-for-not-securing-personal-data-first-telco-to-breach-privacy-laws",
@@ -128,6 +172,24 @@
     ],
     "scope": "Singapore service",
     "population_scope": "Singapore service",
-    "population_group": "Subscribers in the Singapore SIM delivery service"
-  }
+    "population_group": "Zero1 subscribers and authorised SIM recipients"
+  },
+  "figures": [
+    {
+      "value": 333,
+      "unit": "links",
+      "label": "Delivery links sent for the first batch of SIM cards",
+      "scope": "Singapore service",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    },
+    {
+      "value": 175,
+      "unit": "links",
+      "label": "Links accessed without permission, included in the 333",
+      "scope": "Singapore service",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-zero1-and-xdel"
+    }
+  ]
 }

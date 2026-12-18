@@ -5,11 +5,10 @@
   "related": [],
   "sector": "Food services",
   "title": "Customer information exposed through a public link",
-  "summary": "An ordering link exposed contact details for about 148 customers. Spize learnt about it on 14 August 2017 and asked its provider to fix the problem. Public access ended on 16 August.",
+  "summary": "A link on Spize’s ordering site made about 148 customers’ names, phone numbers, email addresses and home addresses public from around 9 February 2017. Spize learnt of the exposure on 14 August. Public access ended on 16 August.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
-    "Orders and bookings",
     "Names",
     "Contact details",
     "Email addresses",
@@ -36,7 +35,14 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts",
-      "published": "2019-07-04"
+      "published": "2019-07-04",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–3 of the decision identify the four fields visible to the public and give the approximate start and confirmed end of public access."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/spize-fined-20000-by-privacy-watchdog-for-leak-of-customer-data-on-online-ordering-portal",
+      "published": "2019-07-05"
     }
   ],
   "updates": [],
@@ -56,7 +62,9 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Publicly disclosed"
+    },
     "scale": {
       "band": "Moderate",
       "basis": "Reported population",
@@ -65,15 +73,14 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
     },
     "groups": [
-      "Contact & identity",
-      "Personal activity"
+      "Contact & identity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts",
     "severity": "Moderate",
-    "reason": "The reported fields include orders and bookings, names, contact details, email addresses and addresses. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include names, contact details, email addresses and addresses. They may identify someone or reveal personal activity.",
     "possible": "Unwanted contact or targeted impersonation"
   },
   "revisions": [
@@ -117,6 +124,24 @@
       "edition": "2026-12-16.13",
       "field": "discovered",
       "reason": "Paragraph 3 records when Spize learnt of the exposure. The complaint on 12 August and closure of the link on 16 August were separate events.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "summary",
+      "reason": "The PDPC found that the public link exposed names and contact details. It described an ordering dashboard without identifying order or booking details among the fields disclosed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "information",
+      "reason": "The PDPC found that the public link exposed names and contact details. It described an ordering dashboard without identifying order or booking details among the fields disclosed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "profile",
+      "reason": "The PDPC found that the public link exposed names and contact details. It described an ordering dashboard without identifying order or booking details among the fields disclosed.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-openness-and-transfer-limitation-obligations-by-spize-concepts"
     }
   ],

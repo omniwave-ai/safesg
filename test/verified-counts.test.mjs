@@ -671,3 +671,84 @@ test("Edition 18 separates messages, people and repeated access to the same reco
   assert.equal(event.assessment.action, "Error");
   assert.equal(event.profile.scale.people, 214);
 });
+
+test("Edition 19 separates discovery from disclosure and people from letters and links", () => {
+  const before = edition(18),
+    after = edition(19);
+  assert.deepEqual([...after.keys()].sort(), [...before.keys()].sort());
+  const changed = [];
+  for (const [id, row] of after) {
+    const old = before.get(id);
+    if (JSON.stringify(row) === JSON.stringify(old)) continue;
+    changed.push(id);
+    for (const field of ["uuid", "occurred", "notified", "regulatory"])
+      assert.deepEqual(row[field], old[field], id);
+    if (id !== "SG-1284") assert.equal(row.discovered, old.discovered, id);
+    if (id !== "SG-2014") assert.equal(row.disclosed, old.disclosed, id);
+    if (id !== "SG-5288") assert.deepEqual(row.impact, old.impact, id);
+    assert.equal(row.profile.scale.people, old.profile.scale.people, id);
+    assert.deepEqual(row.profile, derive(row, row.profile.facts), id);
+    assert.deepEqual(footprint(row), footprint(old), id);
+    if (id !== "SG-1284")
+      assert.equal(row.profile.severity, old.profile.severity, id);
+    for (const s of old.sources)
+      assert(
+        row.sources.some((x) => x.url === s.url && x.published === s.published),
+        id,
+      );
+  }
+  assert.deepEqual(changed.sort(), [
+    "SG-1284",
+    "SG-2014",
+    "SG-3180",
+    "SG-5168",
+    "SG-5288",
+    "SG-5289",
+  ]);
+  const dcs = after.get("SG-1284");
+  assert.equal(dcs.discovered, "2026-02-19");
+  assert.equal(dcs.citations.discovered, dcs.regulatory.publication_url);
+  assert.equal(dcs.notified, null);
+  assert.equal(dcs.regulatory.notified_pdpc, "2026-02-20");
+  assert.equal(dcs.profile.severity, "Very high");
+  assert.equal(dcs.profile.exposure, "Copied or taken");
+  assert.equal(dcs.profile.scale.people, 22076);
+  assert.equal(dcs.geography.population_scope, "Unknown");
+  assert.match(dcs.summary, /smaller group/);
+  const telco = after.get("SG-2014");
+  assert.equal(telco.disclosed, "2020-08-26");
+  assert.equal(
+    telco.sources.find((x) => x.url === telco.citations.disclosed).published,
+    telco.disclosed,
+  );
+  assert.deepEqual(telco.information, ["Contact details"]);
+  assert.equal(telco.profile.scale.people, null);
+  const cdp = after.get("SG-3180");
+  assert.equal(cdp.profile.scale.people, 211);
+  assert.match(cdp.geography.comparisons[0].note, /presented for payment/);
+  const aia = after.get("SG-5168");
+  assert.equal(aia.impact.value, 244);
+  assert.equal(aia.profile.scale.people, null);
+  assert.deepEqual(
+    aia.figures.map((f) => [f.value, f.unit]),
+    [
+      [245, "letters"],
+      [243, "letters"],
+      [1, "letters"],
+    ],
+  );
+  const sim = after.get("SG-5288");
+  assert.equal(sim.profile.scale.people, 292);
+  assert.equal(sim.profile.scale.qualifier, "about");
+  assert.deepEqual(
+    sim.figures.map((f) => [f.value, f.unit]),
+    [
+      [333, "links"],
+      [175, "links"],
+    ],
+  );
+  const spize = after.get("SG-5289");
+  assert.equal(spize.profile.exposure, "Publicly disclosed");
+  assert(!spize.information.includes("Orders and bookings"));
+  assert.equal(spize.occurred, null);
+});

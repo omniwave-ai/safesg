@@ -6,8 +6,8 @@
     "CDP"
   ],
   "sector": "Finance",
-  "title": "Correspondence addressed to the wrong recipients",
-  "summary": "Mail prepared for account holders was addressed incorrectly, disclosing personal information to others.",
+  "title": "CDP sent dividend cheques to outdated addresses",
+  "summary": "CDP identified 542 account holders at risk. Of those, 331 presented their dividend cheques for payment. The PDPC inferred that mail for the remaining 211 went to old addresses. It did not establish who read the letters.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp",
-      "published": "2020-08-03"
+      "published": "2020-08-03",
+      "role": "Official finding",
+      "scope": "Paragraphs 9–10 explain how the cheque presentation figures were used to estimate misdelivery and list the contents of each mailer."
     },
     {
       "url": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
@@ -49,7 +51,7 @@
   "assessment": {
     "actor": "Unknown",
     "action": "Error",
-    "asset": "Unknown",
+    "asset": "Paper",
     "attributes": [
       "Confidentiality"
     ],
@@ -64,7 +66,7 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "Paragraph 9 gives 211 holders whose mailers went to outdated addresses, after excluding 331 from the initial 542 at risk.",
+        "label": "The mailers contained names, identity and account numbers, securities holdings and dividend amounts. The 211 account holders are part of the 542 initially at risk.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
       }
     },
@@ -149,6 +151,36 @@
       "field": "discovered",
       "reason": "Paragraph 6 records the complaint that triggered the investigation. The full scope emerged later.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "title",
+      "reason": "The PDPC inferred misdelivery from cheques that had not been presented for payment. The earlier comparison incorrectly referred to returned mail. Receipt or reading by a third party was not established.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "summary",
+      "reason": "The PDPC inferred misdelivery from cheques that had not been presented for payment. The earlier comparison incorrectly referred to returned mail. Receipt or reading by a third party was not established.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "assessment",
+      "reason": "The PDPC inferred misdelivery from cheques that had not been presented for payment. The earlier comparison incorrectly referred to returned mail. Receipt or reading by a third party was not established.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "profile",
+      "reason": "The PDPC inferred misdelivery from cheques that had not been presented for payment. The earlier comparison incorrectly referred to returned mail. Receipt or reading by a third party was not established.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "geography",
+      "reason": "The PDPC inferred misdelivery from cheques that had not been presented for payment. The earlier comparison incorrectly referred to returned mail. Receipt or reading by a third party was not established.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cdp"
     }
   ],
   "geography": {
@@ -158,7 +190,7 @@
       {
         "source": "https://www.straitstimes.com/singapore/cdp-and-two-other-organisations-fined-for-data-privacy-breach",
         "relation": "Same figure",
-        "note": "The regulator and The Straits Times describe the 211 mailers sent to outdated addresses. This count was deduced from the mailers returned."
+        "note": "The Straits Times and the PDPC inferred the figure of 211 from cheques that had not been presented for payment. Neither counted returned mail."
       }
     ],
     "scope": "Singapore service",

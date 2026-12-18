@@ -4,8 +4,8 @@
   "organisation": "AIA Singapore",
   "related": [],
   "sector": "Finance",
-  "title": "Insurer sent letters to unintended recipients",
-  "summary": "AIA dispatched 245 letters to two customers. Of these, 244 arrived and one went missing. The letter count cannot establish the number of policyholders whose details were read.",
+  "title": "AIA sent 244 insurance letters to the wrong addresses",
+  "summary": "AIA sent 245 letters to two customers. Only one was correctly addressed. AIA recovered 243 of the 244 misdirected letters unopened. One went missing in transit. The letters contained names, policy numbers and premium amounts.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -33,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia",
-      "published": "2019-06-20"
+      "published": "2019-06-20",
+      "role": "Official finding",
+      "scope": "Paragraphs 1, 7–9 of the decision distinguish the letters sent, the intended recipient, the fields involved and the recovery of unopened letters."
     },
     {
       "publisher": "The Straits Times",
@@ -61,7 +63,7 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "One letter had the right recipient. The counts of letters sent and delivered differ from the number of people exposed.",
+        "label": "The PDPC counted letters sent to the wrong addresses. It gave no count of people whose details someone else read.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
       }
     },
@@ -132,6 +134,30 @@
       "field": "occurred",
       "reason": "The first day of the dispatch period in paragraph 7. The letters were sent between 28 December 2017 and 2 January 2018.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "title",
+      "reason": "The PDPC counted 244 misdirected letters. The same number arrived only because one correctly addressed letter arrived and one misdirected letter went missing. AIA recovered 243 unopened.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "summary",
+      "reason": "The PDPC counted 244 misdirected letters. The same number arrived only because one correctly addressed letter arrived and one misdirected letter went missing. AIA recovered 243 unopened.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "profile",
+      "reason": "The PDPC counted 244 misdirected letters. The same number arrived only because one correctly addressed letter arrived and one misdirected letter went missing. AIA recovered 243 unopened.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "figures",
+      "reason": "The PDPC counted 244 misdirected letters. The same number arrived only because one correctly addressed letter arrived and one misdirected letter went missing. AIA recovered 243 unopened.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
     }
   ],
   "geography": {
@@ -140,5 +166,31 @@
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Other figures only"
-  }
+  },
+  "figures": [
+    {
+      "value": 245,
+      "unit": "letters",
+      "label": "All letters sent to the two customers, including one correctly addressed letter",
+      "scope": "Unknown",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
+    },
+    {
+      "value": 243,
+      "unit": "letters",
+      "label": "Misdirected letters recovered unopened",
+      "scope": "Unknown",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
+    },
+    {
+      "value": 1,
+      "unit": "letters",
+      "label": "Misdirected letter lost in transit",
+      "scope": "Unknown",
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-aia"
+    }
+  ]
 }

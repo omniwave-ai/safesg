@@ -6,15 +6,15 @@
     "Sudong"
   ],
   "sector": "Telecommunications",
-  "title": "Support employee sold customers’ billing information",
-  "summary": "A court report described a call-centre employee at a Malaysian subsidiary who obtained Singtel customers’ billing data and sold it to others.",
+  "title": "Call centre employees accessed Singtel business customers’ phone records",
+  "summary": "Two employees at a Malaysian call centre accessed Singtel business customers’ bills without permission. One sold copies that included call logs. Singtel confirmed that phone numbers were accessed and said it had informed the affected businesses.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
-    "Financial data"
+    "Contact details"
   ],
   "impact": null,
-  "disclosed": "2020-08-27",
+  "disclosed": "2020-08-26",
   "occurred": null,
   "discovered": null,
   "notified": null,
@@ -24,20 +24,30 @@
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896",
       "published": "2020-08-27"
+    },
+    {
+      "publisher": "CNA",
+      "published": "2020-08-26",
+      "url": "https://www.channelnewsasia.com/singapore/former-tech-support-malaysia-call-centre-singtel-jail-sell-data-631996"
+    },
+    {
+      "publisher": "CNA",
+      "published": "2021-03-18",
+      "url": "https://www.channelnewsasia.com/singapore/singtel-call-centre-worker-customer-data-loan-sharks-264446"
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Internal",
     "action": "Misuse",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
-    "source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896"
+    "source": "https://www.channelnewsasia.com/singapore/former-tech-support-malaysia-call-centre-singtel-jail-sell-data-631996"
   },
   "citations": {
-    "disclosed": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896"
+    "disclosed": "https://www.channelnewsasia.com/singapore/former-tech-support-malaysia-call-centre-singtel-jail-sell-data-631996"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -53,15 +63,15 @@
       "source": null
     },
     "groups": [
-      "Finance"
+      "Contact & identity"
     ],
     "exposure": "Copied or taken",
     "confidence": "Attributed report",
-    "source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896",
-    "information_source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896",
+    "source": "https://www.channelnewsasia.com/singapore/former-tech-support-malaysia-call-centre-singtel-jail-sell-data-631996",
+    "information_source": "https://www.channelnewsasia.com/singapore/former-tech-support-malaysia-call-centre-singtel-jail-sell-data-631996",
     "severity": "Moderate",
-    "reason": "The reported fields include financial data. They may identify someone or reveal personal activity.",
-    "possible": "Financial impersonation or targeted scams"
+    "reason": "The reported fields include contact details. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
   },
   "revisions": [
     {
@@ -75,6 +85,42 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.channelnewsasia.com/singapore/former-tech-support-employee-in-malaysia-call-centre-jailed-over-sale-singtel-customer-details-5668896"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "title",
+      "reason": "The second sentencing report links both employees to the same unauthorised access to billing records.",
+      "source": "https://www.channelnewsasia.com/singapore/singtel-call-centre-worker-customer-data-loan-sharks-264446"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "summary",
+      "reason": "The second sentencing report confirms the two employees’ roles. Singtel said it notified affected enterprise customers without specifying the day.",
+      "source": "https://www.channelnewsasia.com/singapore/singtel-call-centre-worker-customer-data-loan-sharks-264446"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "information",
+      "reason": "CNA’s original court report describes the billing system, call logs and Singtel’s confirmation that phone numbers were accessed. Access to billing records alone did not establish exposure of financial details.",
+      "source": "https://www.channelnewsasia.com/singapore/former-tech-support-malaysia-call-centre-singtel-jail-sell-data-631996"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "disclosed",
+      "reason": "CNA first published the report at 10.36 pm Singapore time on 26 August 2020. The previous citation was a copy dated 27 August.",
+      "source": "https://www.channelnewsasia.com/singapore/former-tech-support-malaysia-call-centre-singtel-jail-sell-data-631996"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "assessment",
+      "reason": "CNA’s original court report describes the billing system, call logs and Singtel’s confirmation that phone numbers were accessed. Access to billing records alone did not establish exposure of financial details.",
+      "source": "https://www.channelnewsasia.com/singapore/former-tech-support-malaysia-call-centre-singtel-jail-sell-data-631996"
+    },
+    {
+      "edition": "2026-12-16.19",
+      "field": "profile",
+      "reason": "CNA’s original court report describes the billing system, call logs and Singtel’s confirmation that phone numbers were accessed. Access to billing records alone did not establish exposure of financial details.",
+      "source": "https://www.channelnewsasia.com/singapore/former-tech-support-malaysia-call-centre-singtel-jail-sell-data-631996"
     }
   ],
   "geography": {
