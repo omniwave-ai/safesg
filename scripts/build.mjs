@@ -3,7 +3,7 @@ import { snapshot, briefCSV, briefHTML, briefPath } from "./quarterly.mjs";
 import { buildChanges } from "./changes.mjs";
 import { organisations } from "../src/public-data.js";
 import { historyPage } from "../src/organisation.js";
-import { organisationSlug } from "../src/pages.js";
+import { organisationSlug, personalHarmPath } from "../src/pages.js";
 import {
   canonicalIncident,
   metadata,
@@ -111,6 +111,21 @@ for (const name of fs.readdirSync(dir + "incidents")) {
 }
 const write = (p, t) => fs.writeFileSync(dir + p, t);
 const logos = JSON.parse(read("src/brands.json"));
+// The research pilot is a standalone article. Its case links cite a fixed edition.
+fs.mkdirSync(dir + "methodology", { recursive: true });
+write(
+  personalHarmPath + ".html",
+  read("src/personal-harm.html")
+    .replace("__METADATA__", () => metadata(personalHarmPath))
+    .replace("__STYLE__", () =>
+      read("src/personal-harm.css").replace(
+        "INTERFILE",
+        font("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"),
+      ),
+    )
+    .replace(/ICON_(\w+)/g, (_, name) => markup(name))
+    .replace(/MARK\[([^\]]+)\]/g, (_, name) => logos[name].icon),
+);
 const marks = {};
 fs.mkdirSync(dir + "marks", { recursive: true });
 for (const [name, { icon, dark }] of Object.entries(logos)) {

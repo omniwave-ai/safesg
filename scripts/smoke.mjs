@@ -68,10 +68,11 @@ try {
       payload.records.every((r) => ids.has(r.id)),
     "Incomplete index",
   );
-  const [robots, sitemap, guide] = await Promise.all([
+  const [robots, sitemap, guide, pilot] = await Promise.all([
     get("robots.txt"),
     get("sitemap.xml"),
     get("guide"),
+    get("methodology/personal-harm"),
   ]);
   const base = "https://breaches.01-digital.com/";
   check(
@@ -91,6 +92,7 @@ try {
         "data",
         "newsroom",
         "methodology",
+        "methodology/personal-harm",
         "research",
         "contribute",
       ].every((page) => listed.has(base + page)),
@@ -100,6 +102,14 @@ try {
     guide.includes('rel="canonical" href="' + base + 'guide"') &&
       guide.includes("ScamShield"),
     "Breach guide incomplete",
+  );
+  check(
+    pilot.includes(
+      'rel="canonical" href="' + base + 'methodology/personal-harm"',
+    ) &&
+      pilot.includes("Research pilot") &&
+      pilot.toString().match(/class="factor"/g)?.length === 5,
+    "Personal harm research pilot incomplete",
   );
   const sample = index.records[0]?.id;
   if (!/^SG-\d+$/.test(sample)) throw Error("Invalid sample ID");

@@ -11,7 +11,12 @@ export const organisationSlug = (name) =>
     .replace(/^-|-$/g, "");
 export const canonicalOrganisation = (name) =>
   origin + "organisations/" + organisationSlug(name);
+export const personalHarmPath = "methodology/personal-harm";
 export const pagesMeta = {
+  [personalHarmPath]: [
+    "How we assess personal harm · Research pilot",
+    "See how SafeSG’s five factors apply to Singapore’s HIV Registry disclosure and why a breach can affect people differently.",
+  ],
   newsroom: [
     "Singapore Data Breaches for Journalists",
     "Trace Singapore incident reports to their sources, interpret the dates and cite the exact SafeSG edition used in a story.",

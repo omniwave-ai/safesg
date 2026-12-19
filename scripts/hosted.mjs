@@ -382,6 +382,12 @@ try {
     }
     assert.equal(await p.locator(".followups").count(), 0);
     assert(await p.isVisible("#chart + .tools #q"));
+    const pilot = "https://breaches.01-digital.com/methodology/personal-harm";
+    await go("method", ".harm-pilot");
+    assert.equal(await p.getAttribute(".harm-pilot a", "href"), pilot);
+    await go("impact", ".ip-matrix summary");
+    await p.click(".ip-matrix details.explain summary");
+    assert(await p.isVisible('.ip-matrix a[href="' + pilot + '"]'));
     await p.close();
     console.log("Hosted", width, "passed. Compressed HTML", bytes);
   }

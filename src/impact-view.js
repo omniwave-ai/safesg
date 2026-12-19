@@ -1,3 +1,4 @@
+import { origin, personalHarmPath } from "./pages.js";
 import { brand } from "./reading.js";
 import {
   groupLabels,
@@ -109,6 +110,7 @@ export const methodology = `<h1>Methodology</h1>
 <li><b>Low</b> requires an explicitly limited audience and only a name or contact field.</li>
 <li><b>Moderate</b> covers other documented exposure with identifying, sensitive, location, image or account information. Other cases remain unassessed.</li></ul>
 <p>Identifying fields are names, identity documents, email addresses and contact details. Sensitive categories here are identity documents, financial data, bank details, health context and password data. Bank details and financial data count as one category. These are broad proxies. Different fields may concern different subsets. Protections, ease of identification, audience and subsequent misuse need editorial review.</p>
+<aside class="harm-pilot"><strong>Research pilot</strong><p>We’re testing five factors to understand how a breach can affect one person. See how they apply to Singapore’s HIV Registry disclosure.</p><a href="${origin + personalHarmPath}">Explore the five factors →</a></aside>
 <h2>How we use VERIS</h2><p>The <a href="https://github.com/vz-risk/veris">VERIS schema</a> guides our questions about the actor, action, asset and effect. SafeSG uses independent categories. These records are not validated VERIS exports. VERIS and Verizon do not endorse this project.</p>
 <details class="explain"><summary>How to read the categories</summary><p><b>Possession</b> indicates possible exposure. It cannot establish that anyone read the data. <b>Confidentiality</b> means actual access or disclosure. <b>Availability</b> covers lost access. <b>Integrity</b> covers unauthorised changes. An unknown value means the review could not establish that fact.</p></details>
 <h2>What the evidence supports</h2><p><a href="https://verisframework.org/attributes.html">VERIS</a> informs how we distinguish access or disclosure, loss of control, alteration and loss of use. Publicly disclosed means personal data appeared in public. A public listing for sale does not establish that a sale took place. The harm rating is provisional. We show one principal exposure in the chart. The record retains all assessed effects.</p>
@@ -274,7 +276,7 @@ export function impactPage(root, records, params, pack, download) {
    <table id="impact-grid" aria-label="Incidents by number of people and potential privacy harm"><thead><tr><th scope=col>People</th>${levels.map((l) => `<th scope=col>${l === "Unassessed" ? "No rating" : l}</th>`).join("")}</tr></thead>
    <tbody>${bands.map(([k, , range], i) => `<tr><th scope=row><span>${i === 7 ? "No count" : k}</span><small>${range}</small></th>${grid[i].map((n, j) => tile(n, i, j)).join("")}</tr>`).join("")}</tbody></table>
    <div class="ip-key"><span>Fewer <i></i> More incidents</span><span><em></em> Missing count or rating</span></div>
-   <details class="explain"><summary>How to read the ratings</summary><p>Scale includes people affected by disruption alone. A missing rating means the evidence was insufficient to assess privacy harm. People in the reported group can face different risks. <a href="#method">See the rating rules →</a></p></details><div data-result="m"></div></section>`;
+   <details class="explain"><summary>How to read the ratings</summary><p>Scale includes people affected by disruption alone. A missing rating means the evidence was insufficient to assess privacy harm. People in the reported group can face different risks. <a href="#method">See the rating rules →</a></p><p><a href="${origin + personalHarmPath}">Research pilot · How the five factors work →</a></p></details><div data-result="m"></div></section>`;
     body.innerHTML =
       matrix +
       geo +

@@ -8,6 +8,7 @@ import { organisations } from "../src/public-data.js";
 import { canonicalOrganisation, organisationSlug } from "../src/pages.js";
 import {
   pagesMeta,
+  personalHarmPath,
   incidentTitle,
   origin,
   canonicalIncident,
@@ -29,6 +30,7 @@ const indexPages = [
   "about",
   "newsroom",
   "methodology",
+  personalHarmPath,
   "research",
   "contribute",
 ];

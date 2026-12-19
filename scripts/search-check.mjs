@@ -34,6 +34,7 @@ const expected = [
   "about",
   "newsroom",
   "methodology",
+  "methodology/personal-harm",
   "research",
   "contribute",
   "guide",
@@ -58,6 +59,32 @@ assert.deepEqual(
   ]),
 );
 assert(read("robots.txt").includes("Sitemap: " + origin + "sitemap.xml"));
+const pilotPath = "methodology/personal-harm";
+const pilot = read(pilotPath + ".html");
+assert(read("methodology.html").includes('href="' + origin + pilotPath + '"'));
+assert.equal(pilot.match(/class="factor"/g)?.length, 5);
+assert(pilot.includes("Research pilot v0.1") && pilot.includes("90–100"));
+assert(pilot.includes("14,200") && pilot.includes("2,400 contacts separately"));
+assert.doesNotMatch(
+  pilot,
+  /<script(?! type="application\/ld\+json")|(?:ICON_|MARK\[|INTERFILE|__STYLE__|__METADATA__)/i,
+);
+assert.doesNotMatch(
+  pilot.split("<body")[1],
+  /\b\d+%|calculator\.html|\.csv\b|internal\//i,
+);
+const examples = [
+  ...pilot.matchAll(/href="[^"]*\/(releases\/[\d.-]+\/incidents\/SG-\d+)"/g),
+];
+assert.equal(examples.length, 5);
+// The Worker resolves archived incident links through the per-ID index.
+for (const [, path] of examples) {
+  const [, version, , id] = path.split("/");
+  const { variants, editions } = JSON.parse(
+    read("releases/by-id/" + id + ".json"),
+  );
+  assert.equal(variants[editions[version]]?.id, id);
+}
 const names = new Set();
 for (const url of urls) {
   const name = url.slice(origin.length) || "index";

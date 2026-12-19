@@ -144,3 +144,30 @@ article .example-box p {
     align-items: start;
   }
 }
+
+.harm-pilot {
+  background: #f0f5ff;
+  color: #23477d;
+  border-radius: 12px;
+  margin: 22px 0 0;
+  padding: 18px 20px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.harm-pilot strong {
+  font-weight: 620;
+}
+.harm-pilot p {
+  margin: 4px 0 10px;
+  color: #253d64;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.harm-pilot a {
+  font-weight: 555;
+  color: #1749a8;
+  text-decoration: none;
+}
+.harm-pilot a:hover {
+  text-decoration: underline;
+}
