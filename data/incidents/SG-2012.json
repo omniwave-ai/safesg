@@ -5,19 +5,20 @@
   "related": [],
   "sector": "Retail",
   "title": "Sephora alerts online shoppers in Singapore and other markets",
-  "summary": "The retailer told customers that a third party had accessed information from online accounts. Singapore was among several markets covered by the notice.",
+  "summary": "Sephora emailed online customers on 29 July 2019 about a breach of a database serving several markets, including Singapore. Names, birth dates, gender, email addresses, encrypted passwords and beauty preferences may have been exposed. Sephora said no credit card information was accessed.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Email addresses",
-    "Password data"
+    "Password data",
+    "Dates of birth"
   ],
   "impact": null,
   "disclosed": "2019-07-29",
   "occurred": null,
   "discovered": null,
-  "notified": null,
+  "notified": "2019-07-29",
   "regulatory": null,
   "sources": [
     {
@@ -35,14 +36,15 @@
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Application",
+    "asset": "Database",
     "attributes": [
       "Confidentiality"
     ],
     "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
   },
   "citations": {
-    "disclosed": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
+    "disclosed": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096",
+    "notified": "https://www.straitstimes.com/tech/sephora-customers-data-breached-names-email-addresses-and-passwords-exposed"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -89,6 +91,30 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The retailer notified customers in several markets including Singapore. No verified total or Singapore figure was found.",
+      "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "summary",
+      "reason": "Sephora identified a customer database serving online and mobile shoppers. Its notice included birth dates, described the passwords as encrypted and excluded credit card information.",
+      "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "information",
+      "reason": "Sephora identified a customer database serving online and mobile shoppers. Its notice included birth dates, described the passwords as encrypted and excluded credit card information.",
+      "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "notified",
+      "reason": "The Straits Times and CNA both date Sephora’s customer email to 29 July 2019. Detection was earlier, with no exact date given.",
+      "source": "https://www.straitstimes.com/tech/sephora-customers-data-breached-names-email-addresses-and-passwords-exposed"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "assessment",
+      "reason": "Sephora identified a customer database serving online and mobile shoppers. Its notice included birth dates, described the passwords as encrypted and excluded credit card information.",
       "source": "https://www.channelnewsasia.com/singapore/sephoras-online-customers-in-se-asia-told-change-passwords-after-data-breach-5702096"
     }
   ],

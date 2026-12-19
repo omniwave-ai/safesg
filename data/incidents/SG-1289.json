@@ -4,14 +4,15 @@
   "organisation": "Ascentis",
   "related": [],
   "sector": "Technology",
-  "title": "Three organisations involved in a customer database incident",
-  "summary": "Customer information on a shared CRM service was encrypted. The PDPC found no evidence of public exposure or misuse.",
+  "title": "Customer records encrypted on database servers",
+  "summary": "An intruder encrypted data on Ascentis servers holding customer databases for three organisations. The incident affected 9,886 customers. The data included names, email addresses, mobile numbers and dates of birth. The PDPC found no evidence of public exposure or misuse.",
   "status": "Confirmed",
   "category": "Data encryption",
   "information": [
     "Names",
     "Contact details",
-    "Dates of birth"
+    "Dates of birth",
+    "Email addresses"
   ],
   "impact": {
     "value": 9886,
@@ -34,14 +35,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd",
-      "published": "2026-07-07"
+      "published": "2026-07-07",
+      "role": "Official finding",
+      "scope": "The undertaking’s background identifies the affected servers, the customer data they held and the three organisations Ascentis notified. It reports no evidence of public exposure or misuse."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Application",
+    "asset": "Server",
     "attributes": [
       "Availability"
     ],
@@ -53,7 +56,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "Ascentis notified the three organisations. The PDPC did not say whether individual customers received notices or give a customer count for each organisation.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd"
+      }
+    },
     "scale": {
       "band": "Large",
       "basis": "Reported population",
@@ -90,6 +98,36 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd",
       "reason": "Customers of three organisations using the same service. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "title",
+      "reason": "The PDPC identifies servers storing customer databases as the affected systems and explicitly lists email addresses. It confirms notification to the three organisations and does not establish theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "summary",
+      "reason": "The PDPC identifies servers storing customer databases as the affected systems and explicitly lists email addresses. It confirms notification to the three organisations and does not establish theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "information",
+      "reason": "The PDPC identifies servers storing customer databases as the affected systems and explicitly lists email addresses. It confirms notification to the three organisations and does not establish theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "assessment",
+      "reason": "The PDPC identifies servers storing customer databases as the affected systems and explicitly lists email addresses. It confirms notification to the three organisations and does not establish theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "profile",
+      "reason": "The PDPC identifies servers storing customer databases as the affected systems and explicitly lists email addresses. It confirms notification to the three organisations and does not establish theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd"
     }
   ],
   "geography": {

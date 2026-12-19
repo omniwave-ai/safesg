@@ -1082,3 +1082,94 @@ test("MyRepublic document groups overlap and JP Pepperdine membership measures r
   assert.equal(members.profile.scale.people, null);
   assert.equal(members.geography.population_scope, "Other figures only");
 });
+
+test("Keep risk subsets, notice dates and original disclosure sources separate", () => {
+  const records = (version) => {
+    const { files } = unpack(
+      "data/editions/2026-12-18." + version + ".json.gz",
+    );
+    return new Map(
+      JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]),
+    );
+  };
+  const before = records(4);
+  const after = records(5);
+  assert.equal(before.size, after.size);
+  for (const [id, r] of after) {
+    const old = before.get(id);
+    if (!["SG-0006", "SG-1285", "SG-1289", "SG-2012", "SG-3316"].includes(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    for (const key of ["uuid", "disclosed", "impact", "regulatory"]) {
+      assert.deepEqual(r[key], old[key]);
+    }
+    if (id !== "SG-2012") assert.equal(r.notified, old.notified);
+    if (id !== "SG-3316") assert.equal(r.discovered, old.discovered);
+    assert.deepEqual(r.profile.scale, old.profile.scale);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.geography.population_scope, old.geography.population_scope);
+  }
+  const staff = after.get("SG-1285");
+  assert.equal(staff.occurred, "2025-06-23");
+  assert.equal(staff.citations.occurred, staff.regulatory.publication_url);
+  assert.equal(staff.regulatory.notified_pdpc, "2025-08-27");
+  assert.equal(staff.profile.scale.people, 21421);
+  assert.deepEqual(
+    staff.figures.map((f) => [f.value, f.qualifier, f.unit, f.scope]),
+    [[2514, "about", "people", "Unknown"]],
+  );
+  assert.match(staff.figures[0].label, /included in the total/);
+  for (const field of [
+    "Health context",
+    "Identity documents",
+    "Financial data",
+    "Dates of birth",
+    "Images and video",
+  ])
+    assert.ok(staff.information.includes(field));
+  assert.equal(staff.profile.exposure, "Copied or taken");
+  assert.equal(staff.profile.severity, "Very high");
+  const crm = after.get("SG-1289");
+  assert.equal(crm.profile.scale.people, 9886);
+  assert.equal(crm.assessment.asset, "Server");
+  assert.ok(crm.information.includes("Email addresses"));
+  assert.equal(crm.profile.exposure, "Loss of access");
+  assert.equal(crm.profile.severity, "Unassessed");
+  assert.equal(crm.occurred, null);
+  assert.match(
+    crm.profile.facts.scope_note.label,
+    /notified the three organisations/,
+  );
+  const membership = after.get("SG-3316");
+  assert.equal(membership.occurred, null);
+  assert.equal(membership.discovered, "2024-04-25");
+  assert.equal(membership.notified, null);
+  assert.equal(membership.profile.exposure, "Copied or taken");
+  assert.equal(membership.profile.severity, "Very high");
+  assert.equal(membership.profile.scale.people, 8126);
+  const shop = after.get("SG-2012");
+  assert.equal(shop.notified, "2019-07-29");
+  assert.equal(shop.assessment.asset, "Database");
+  assert.ok(shop.information.includes("Dates of birth"));
+  assert.equal(shop.profile.scale.people, null);
+  const diners = after.get("SG-0006");
+  assert.equal(
+    diners.citations.disclosed,
+    diners.sources.find(
+      (s) =>
+        s.publisher === "The Straits Times" && s.published === "2026-12-09",
+    ).url,
+  );
+  assert.ok(diners.information.includes("Email addresses"));
+  assert.equal(diners.notified, "2026-12-09");
+  assert.equal(diners.profile.scale.people, 340000);
+  assert.deepEqual(
+    diners.figures.map((f) => [f.value, f.unit]),
+    [
+      [74, "accounts"],
+      [1700, "diners"],
+    ],
+  );
+  assert.match(diners.summary, /confirmed on 1 December/);
+});

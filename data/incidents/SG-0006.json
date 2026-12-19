@@ -10,13 +10,14 @@
   ],
   "sector": "Food services",
   "title": "Atlas Kitchen reports order data accessed across 74 merchant accounts",
-  "summary": "The restaurant platform said about 340,000 diners were affected. Information included contact details and card brands. The company reported scam messages using the data.",
+  "summary": "Atlas Kitchen detected suspicious activity on 27 November 2026 and confirmed on 1 December that someone had accessed diner data. About 340,000 diners were affected. The records included email addresses, order notes and card brands. Scammers used genuine order details in messages to diners.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Contact details",
-    "Orders and bookings"
+    "Orders and bookings",
+    "Email addresses"
   ],
   "impact": {
     "value": 340000,
@@ -75,7 +76,7 @@
   "citations": {
     "occurred": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
     "notified": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
-    "disclosed": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
+    "disclosed": "https://www.straitstimes.com/singapore/diner-data-exposed-in-cyber-attack-on-restaurant-platform-atlas-kitchen",
     "impact": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
   },
   "figures": [
@@ -84,6 +85,14 @@
       "value": 74,
       "unit": "accounts",
       "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    {
+      "label": "Diners with upcoming orders who received early scam warnings, included in the wider estimate",
+      "value": 1700,
+      "unit": "diners",
+      "qualifier": "about",
       "scope": "Singapore service",
       "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
     }
@@ -104,7 +113,12 @@
           "service": "74 merchant accounts",
           "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
         }
-      ]
+      ],
+      "information_source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886",
+      "scope_note": {
+        "label": "On 2 December, Atlas sent scam warnings to about 1,700 diners with upcoming orders. It sent formal breach notices on 9 December on behalf of merchants that requested them. Some diners had overseas contact details.",
+        "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+      }
     },
     "scale": {
       "band": "Major",
@@ -120,9 +134,9 @@
     "exposure": "Access or sharing",
     "confidence": "Attributed report",
     "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
-    "information_source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301",
+    "information_source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886",
     "severity": "Moderate",
-    "reason": "The reported fields include names, contact details and orders and bookings. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include names, contact details, orders and bookings and email addresses. They may identify someone or reveal personal activity.",
     "possible": "Unwanted contact or targeted impersonation"
   },
   "revisions": [
@@ -148,6 +162,36 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers diners across 74 merchant accounts whose businesses operate in Singapore. It does not establish where each person lives.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "summary",
+      "reason": "Atlas distinguished the initial alert from confirmation of access to customer data. Its follow-up also specifies email addresses, order notes and the difference between early scam warnings and formal notices.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "information",
+      "reason": "Atlas distinguished the initial alert from confirmation of access to customer data. Its follow-up also specifies email addresses, order notes and the difference between early scam warnings and formal notices.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "citations",
+      "reason": "The Straits Times published at 09:10 Singapore time on 9 December. The previously cited CNA report followed at 11:36. The disclosure time stays the same.",
+      "source": "https://www.straitstimes.com/singapore/diner-data-exposed-in-cyber-attack-on-restaurant-platform-atlas-kitchen"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "figures",
+      "reason": "About 1,700 diners received early scam warnings. This group overlaps the estimated 340,000 diners and is separate from the count of 74 merchant accounts.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    {
+      "edition": "2026-12-18.5",
+      "field": "profile",
+      "reason": "Atlas described warnings to diners with upcoming orders on 2 December and formal notices on 9 December. Overseas contact details do not establish residence.",
       "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
     }
   ],
