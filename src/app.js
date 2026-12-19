@@ -86,7 +86,7 @@ const names = ["news", "occurred", "pdpc"];
 const dateViews = {
   listed: "All incidents",
   news: "Disclosures",
-  pdpc: "PDPC dates",
+  pdpc: "PDPC publications",
   occurred: "Incident dates",
 };
 const dateLabels = {
@@ -578,7 +578,7 @@ function present(page, p, r) {
   else {
     title("Page unavailable");
     content.innerHTML =
-      '<article><h1>Page unavailable</h1><p>Search the register for a company or incident ID.</p><form class="filter-row" id="find-record">' +
+      '<article><h1>Page unavailable</h1><p>Search by organisation or incident ID.</p><form class="filter-row" id="find-record">' +
       searchBox("missing") +
       '<button>Search</button></form><a href="#register">Return to the register</a></article>';
     $("find-record").onsubmit = (e) => {
@@ -628,6 +628,8 @@ function present(page, p, r) {
   }
   if (page === "register" && p.bin && !$("clear").hidden)
     $("summary").scrollIntoView({ block: "center" });
+  else if (page === "register" && p.q?.trim())
+    $("q").scrollIntoView({ block: "center" });
   else if (
     page === "impact" &&
     p.section === "geography" &&
@@ -669,6 +671,7 @@ function directory(page, p, resume) {
   title(patterns ? "Patterns in the data" : "Singapore’s breach timeline");
   content.innerHTML = `${heading(records, end, latest, patterns)}
  <div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
+ <div id="chart"></div>
  <div class="tools filter-row">${searchBox()}
  <button id=filters aria-expanded="false" aria-controls="timeline-filters" aria-label="More filters">ICON_FilterLines</button>
  <div id=timeline-filters>
@@ -683,7 +686,6 @@ function directory(page, p, resume) {
  <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select></div>${resetButton()}</div>
  <div id="active-filters"></div>
  <div id="earlier" aria-live="polite" hidden></div>
- <div id="chart"></div>
  <div id=summary class=split><span id=count aria-live=polite></span><button id=clear hidden></button>${
    patterns
      ? `<button type="button" id="chart-export" aria-label="Download chart data as CSV">ICON_Download01 Chart CSV</button>`
@@ -705,14 +707,9 @@ function directory(page, p, resume) {
     rows = $("rows"),
     chart = $("chart");
   const intro = content.querySelector(".intro");
-  const tools = content.querySelector(".tools");
-  const updates = content.querySelector(".followups");
   const chips = $("active-filters");
-  (updates || intro).insertAdjacentElement(
-    updates ? "beforebegin" : "beforeend",
-    tools,
-  );
-  tools.after(chips, $("earlier"));
+  if (patterns)
+    intro.append(content.querySelector(".tools"), chips, $("earlier"));
   q.value = p.q || "";
   const toggle = (open) => {
     $("filters").setAttribute("aria-expanded", open);
@@ -791,8 +788,6 @@ function directory(page, p, resume) {
         label +
         '. <a href="#method">How we count</a>';
     }
-    const searching = !!q.value.trim();
-    if (updates) updates.hidden = searching;
     chips.replaceChildren();
     for (const select of [basis, sector, state, field]) {
       if (!select.selectedIndex) continue;
@@ -845,7 +840,7 @@ function directory(page, p, resume) {
         : [];
     earlier.hidden = !outside.length && !more.length;
     earlier.innerHTML = outside.length
-      ? `<a href="${esc(pack(page, { ...params(), days: 0, bin: null }))}">Show all dates · ${outside.length + visible.length} ${outside.length + visible.length === 1 ? "match" : "matches"} →</a>`
+      ? `<a href="${esc(pack(page, { ...params(), days: 0, bin: null }))}">Search all dates · ${outside.length + visible.length} ${outside.length + visible.length === 1 ? "match" : "matches"} →</a>`
       : "";
     for (const { other, count } of more) {
       const moreURL = pack(page, {
@@ -863,16 +858,15 @@ function directory(page, p, resume) {
     }
     $("count").textContent =
       countLabel(visible.length, mode === "news" ? "disclosure" : "incident") +
-      " · " +
       (pdpc
-        ? countLabel(publications(visible), "PDPC publication")
+        ? " · " + countLabel(publications(visible), "PDPC publication")
         : occurred
-          ? "by incident date"
+          ? " by incident date"
           : bin
-            ? "selected dates"
+            ? ""
             : period
-              ? "in " + periodsText[periods.indexOf(period)]
-              : "all dates");
+              ? " in " + periodsText[periods.indexOf(period)]
+              : " · all dates");
     $("clear").hidden = !bin;
     if (bin) $("clear").textContent = dateLabel(...bin) + " ×";
     $("clear").onclick = () => {
@@ -922,7 +916,7 @@ function directory(page, p, resume) {
       rows.innerHTML =
         outside.length || more.length
           ? ""
-          : '<p>No entries match these filters. <button class="clear-empty">Reset filters</button></p>';
+          : '<p>No incidents match your search or filters. <button class="clear-empty">Reset filters</button></p>';
       const empty = rows.querySelector(".clear-empty");
       if (empty)
         empty.onclick = () => {
@@ -1041,8 +1035,8 @@ function directory(page, p, resume) {
           ? month
           : sort === "largest"
             ? r.profile.scale.people
-              ? "Reported people across all locations"
-              : "No headcount"
+              ? "Reported headcounts"
+              : "Headcount unknown"
             : orders[sort];
         if (last !== group) {
           section = document.createElement("section");

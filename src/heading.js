@@ -5,6 +5,7 @@ import {
   caption,
   rankedCount,
   marketFigures,
+  recentDays,
 } from "./reading.js";
 import { reviews } from "./notices.js";
 
@@ -13,8 +14,7 @@ export function heading(records, end, latest, patterns = false, library) {
   return `<section class=intro>
  <h1>${patterns ? "Patterns in the data" : "Singapore’s breach timeline"}</h1>
  <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `${records.length} incidents as of ${end} <a class="guide-link" href="${library ? "guide" : "#guide"}">What to do after a breach →</a>`}</p>
- ${library ? '<div class="first-load"><a href="read.html#register">Browse the full register →</a></div>' : ""}
- ${!patterns && latest.length ? `<div class="followups" role="region" aria-label="Breaches disclosed in the last 5 days">${latest.map(({ record: r, text, date }) => `<a href="#${r.id}" data-day="${date}">${brand(r, { eager: true, library })}<span><b>${format(date, false)}</b> · ${esc(text)} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>`;
+ ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><h2 id="recent-heading">Disclosed in the past ${recentDays} days</h2>${latest.map(({ record: r, text, date }) => `<a href="#${r.id}" data-day="${date}">${brand(r, { eager: true, library })}<span><b>${format(date, false)}</b> · ${esc(text)}&nbsp;<span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>`;
 }
 
 export function story(
@@ -45,23 +45,25 @@ export function story(
       ? "Updated " +
         format(changed, !period || changed.slice(0, 4) !== d.slice(0, 4))
       : r.notified
-        ? "Notice " +
+        ? "Notices began " +
           format(
             r.notified,
             !period || r.notified.slice(0, 4) !== d.slice(0, 4),
           )
         : status;
   const markets = marketFigures(r);
-  const amount =
+  const figure =
     sort === "largest" && r.profile.scale.people
       ? rankedCount(r)
-      : r.impact
-        ? impact(r)
-        : "";
+      : r.impact?.qualifier === "possibly about" && r.impact.unit === "people"
+        ? `About ${r.impact.value.toLocaleString("en-SG")} people may be affected`
+        : r.impact
+          ? impact(r)
+          : "";
   const meta = [
     listed && !r.disclosed ? "PDPC publication" : "",
     r.sector,
-    ...(markets.length ? markets.map((m) => m.text) : [amount]),
+    ...(markets.length ? markets.map((m) => m.text) : [figure]),
     hint || number(r.sourceCount ?? r.sources.length, "source"),
   ].filter(Boolean);
   return `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>

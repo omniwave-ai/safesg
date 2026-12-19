@@ -1,9 +1,17 @@
 import icons from "./brands.json" with { type: "json" };
-import { newestFirst, dayOf, format, esc, shift, impact } from "./model.js";
+import {
+  newestFirst,
+  dayOf,
+  format,
+  esc,
+  shift,
+  impact,
+  timelineWording,
+} from "./model.js";
 import { populationText, scopeLabel } from "./geography.js";
 
 export function searchBox(id = "q", subject = "incidents") {
-  return `<label class=query>ICON_SearchMd<input id="${esc(id)}" type=search maxlength=180 aria-label="Search ${esc(subject)}" placeholder="Name or ID"></label>`;
+  return `<label class=query>ICON_SearchMd<input id="${esc(id)}" type=search maxlength=180 aria-label="Search ${esc(subject)}" placeholder="${subject === "organisations" ? "Name or ID" : "Name, ID, topic"}"></label>`;
 }
 export function resetButton(id = "reset") {
   return `<button id="${esc(id)}" class=filter-reset aria-label="Reset filters" title="Reset filters">ICON_RefreshCcw01</button>`;
@@ -30,19 +38,16 @@ export function readerSummary({ summary }) {
   return summary;
 }
 
-// Use the full published title when its opening words aren't the organisation name.
-export function caption(r) {
-  const title = r.title.trim();
-  if (!title.startsWith(r.organisation + " ")) return title;
-  const rest = title.slice(r.organisation.length + 1);
-  return rest.charAt(0).toUpperCase() + rest.slice(1);
+// Avoid dropping the subject of headlines that start with an organisation.
+export function caption(record) {
+  return timelineWording(record)?.caption ?? record.title;
 }
 
 export const orders = {
   newest: "Newest first",
   updated: "Latest activity",
-  largest: "Most people",
-  name: "Company A–Z",
+  largest: "People affected",
+  name: "Name A–Z",
   oldest: "Oldest first",
 };
 export function activity(r, mode) {
@@ -106,7 +111,8 @@ export function highlights(records, today) {
     })
     .sort((a, b) => newestFirst(a, b, "news"))
     .map((record) => {
-      const { organisation, title } = record;
+      const { organisation } = record;
+      const title = timelineWording(record)?.headline ?? record.title;
       const named =
         title.includes(organisation) ||
         title.includes(organisation.split(" ").slice(0, 2).join(" "));

@@ -1,3 +1,4 @@
+import timelineCopy from "./timeline-copy.json" with { type: "json" };
 import { measures, scopeReason, overviewScope } from "./geography.js";
 import { claims, intervals, timings } from "./claims.js";
 export const countLabel = (n, unit) => n + " " + unit + (n === 1 ? "" : "s");
@@ -71,6 +72,11 @@ export const providerNames = (r) =>
 // PDPC decision. Keep this search synonym local to the incident.
 export const serviceNames = (r) => (r.id === "SG-5132" ? ["LingoAce"] : []);
 
+// The callout needs a full headline. The row already names the organisation.
+// Match the reviewed title exactly so a revision retires both short versions.
+export const timelineWording = ({ title }) =>
+  Object.hasOwn(timelineCopy, title) ? timelineCopy[title] : null;
+
 export function searchRecords(q) {
   const compact = compactName;
   const brand = compact(q || "");
@@ -82,9 +88,12 @@ export function searchRecords(q) {
       ...providerNames(r),
       ...serviceNames(r),
     ];
+    const copy = timelineWording(r);
     const text = [
       ...names,
       r.title,
+      copy?.headline,
+      copy?.caption,
       r.summary,
       r.sector,
       r.category,

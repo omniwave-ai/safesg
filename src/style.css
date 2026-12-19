@@ -2476,6 +2476,15 @@ td {
   padding: 4px 7px;
   margin-top: 14px;
 }
+#recent-heading {
+  margin: 0;
+  padding: 9px 7px 2px;
+  color: #194eac;
+  font:
+    640 var(--label-size) / 1.4 Inter,
+    sans-serif;
+  letter-spacing: normal;
+}
 .followups a {
   display: flex;
   align-items: center;
@@ -3822,6 +3831,7 @@ article.library {
 }
 /* Shared timeline controls */
 .intro .tools,
+#chart + .tools,
 #starter .first-load {
   margin: 16px 0 0;
 }

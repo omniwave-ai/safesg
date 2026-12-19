@@ -143,7 +143,7 @@ function retireAdvice() {
     for (const block of document.querySelectorAll(".followups")) {
       for (const link of block.querySelectorAll("a[data-day]"))
         if (link.dataset.day < first || link.dataset.day > day) link.remove();
-      if (!block.childElementCount) block.remove();
+      if (!block.querySelector("a[data-day]")) block.remove();
     }
   }
   for (const card of document.querySelectorAll(".safety-note[data-until]")) {

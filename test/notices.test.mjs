@@ -4,13 +4,34 @@ import { records, release, health } from "../scripts/load.mjs";
 import { scannerFooter, scanStatus, scanWarning } from "../src/scanner.js";
 import { validateNotices } from "../scripts/notices.mjs";
 import { guidance, noticesPage, noticeData, reviews } from "../src/notices.js";
-import { orderRows, activity, highlights, brand } from "../src/reading.js";
-import { select, timingCSV } from "../src/model.js";
+import {
+  orderRows,
+  activity,
+  highlights,
+  brand,
+  caption,
+} from "../src/reading.js";
+import { select, timingCSV, searchRecords } from "../src/model.js";
 import { singaporeDay } from "../src/advisories.js";
 import { claims } from "../src/claims.js";
 import icons from "../src/brands.json" with { type: "json" };
 const row = (id) => records.find((r) => r.id === "SG-" + id);
 const news = select(records, release.through, { mode: "news", period: 28 });
+test("Timeline captions preserve units, uncertainty and revised headlines", () => {
+  assert.match(caption(row("0001")), /47,820 parking sessions/);
+  assert.match(caption(row("0051")), /may have exposed/);
+  assert.match(caption(row("0052")), /Singapore shoppers/);
+  const display = (r) => highlights([r], r.disclosed.slice(0, 10))[0].text;
+  assert.match(display(row("0051")), /may have been exposed/);
+  assert(searchRecords(caption(row("0052")))(row("0052")));
+  assert(searchRecords(display(row("0051")))(row("0051")));
+  const revision = {
+    ...row("0052"),
+    title: "Beyond The Vines says it has more information",
+  };
+  assert.equal(caption(revision), revision.title);
+  assert.equal(display(revision), revision.title);
+});
 test("Home ordering keeps the disclosure axis intact and respects people counts", () => {
   const orig = news.map((r) => r.id);
   const ranked = orderRows(news, "news", "largest");

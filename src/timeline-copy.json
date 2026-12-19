@@ -1,0 +1,55 @@
+{
+  "Beyond The Vines confirms customer data downloaded from Yotpo": {
+    "headline": "Beyond The Vines says customer data was downloaded from Yotpo",
+    "caption": "The download from Yotpo included Singapore shoppers’ email addresses"
+  },
+  "MyRepublic mobile customer support breach exposes identity and contact details": {
+    "headline": "MyRepublic breach exposed some mobile customers’ ID and contact details",
+    "caption": "The exposed records included mobile customers’ NRIC or FIN numbers"
+  },
+  "Seedly breach exposes financial records for some former expense tracker users": {
+    "headline": "Seedly breach exposed financial records of some former expense tracker users",
+    "caption": "The breach exposed balances and transactions for some users who linked accounts"
+  },
+  "Robinsons warns loyalty customers about possible exposure at Yotpo": {
+    "headline": "Robinsons warns loyalty members their data may have been exposed at Yotpo",
+    "caption": "The breach at Yotpo may have exposed members’ contact and order details"
+  },
+  "Drinkies.sg breach may affect about 38,000 people": {
+    "caption": "The company could not confirm whether the download included personal data"
+  },
+  "Booking system breach affects about 80,000 Chan Brothers customers": {
+    "caption": "Customer data was taken from a provider’s booking system"
+  },
+  "Swee Lee customer details downloaded from a service provider": {
+    "headline": "Swee Lee customer details were downloaded from a service provider",
+    "caption": "Customer details were downloaded from a service provider"
+  },
+  "Parking.sg reports access to 47,820 parking sessions": {
+    "caption": "Records of 47,820 parking sessions were accessed without permission"
+  },
+  "Sgcarmart resets passwords for accounts shared with MyCarForum": {
+    "caption": "The site reset passwords for accounts shared with MyCarForum"
+  },
+  "Changi Airport Group says booking data for about 1.7 million passengers was taken": {
+    "caption": "The group says booking data for about 1.7 million passengers was taken"
+  },
+  "Atlas Kitchen reports order data accessed across 74 merchant accounts": {
+    "caption": "The company reported access to order data across 74 merchant accounts"
+  },
+  "Secura Group supplier breach affects 1,506 shareholders": {
+    "caption": "A supplier breach exposed the shareholder register"
+  },
+  "Zero1 tells subscribers that identity and contact details were exposed": {
+    "caption": "Subscribers were told their identity and contact details were exposed"
+  },
+  "UOB Kay Hian reports client data taken from two services": {
+    "caption": "The firm says client data was taken from its account opening and e-statement services"
+  },
+  "Ng Teng Fong General Hospital employee made 2,341 unauthorised searches of patient records": {
+    "caption": "An employee made 2,341 unauthorised searches of patient records"
+  },
+  "Recruitment agency undertaking covers candidate and employee records": {
+    "caption": "Ransomware affected candidate and employee records"
+  }
+}

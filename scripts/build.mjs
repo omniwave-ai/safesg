@@ -432,7 +432,8 @@ const groups = Map.groupBy(recent.slice(0, 25), (r) =>
 const starter = `<div id="starter">${first}
 <div class="switch"><div class="static-period">4 weeks</div></div>
 <div id="chart">${timelineChart(daily, { through: release.through, mode: "listed", period: fourWeeks, interactive: false })}</div>
-<div class="static-summary">${recent.length} incidents in 4 weeks</div>
+<div class="first-load"><a href="read.html#register">Browse all incidents →</a></div>
+<div class="static-summary">${recent.length} ${recent.length === 1 ? "incident" : "incidents"} in 4 weeks</div>
 <div class="initial-list">${
   [...groups]
     .map(([month, rows]) => {

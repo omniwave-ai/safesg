@@ -311,6 +311,43 @@ try {
     await p.goto(origin);
     await p.waitForSelector("#rows .item");
     const links = p.locator(".followups a");
+    const search = p.getByRole("searchbox", { name: "Search incidents" });
+    const inputTop = () =>
+      search.evaluate((el) => el.getBoundingClientRect().top + scrollY);
+    assert.equal(await search.count(), 1);
+    assert.equal(await p.locator(".intro input").count(), 0);
+    assert(
+      await search.evaluate((el) => {
+        const chart = document.querySelector("#chart");
+        const list = document.querySelector("#summary");
+        return (
+          chart.getBoundingClientRect().bottom <=
+            el.getBoundingClientRect().top &&
+          el.getBoundingClientRect().bottom <=
+            list.getBoundingClientRect().top &&
+          chart.compareDocumentPosition(el) &
+            Node.DOCUMENT_POSITION_FOLLOWING &&
+          el.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING
+        );
+      }),
+      "Search should follow the chart and precede results in reading and tab order",
+    );
+    await search.scrollIntoViewIfNeeded();
+    const top = await inputTop();
+    const highlightsBefore = await links.allTextContents();
+    await search.fill("no-such-incident-xyz");
+    assert.equal(await p.locator("#rows .item").count(), 0);
+    assert.equal(await p.locator("#chart .day:enabled").count(), 0);
+    assert.deepEqual(await links.allTextContents(), highlightsBefore);
+    assert.equal(
+      await p.locator(".followups a:visible").count(),
+      highlightsBefore.length,
+    );
+    assert.equal(await inputTop(), top);
+    assert(await search.evaluate((el) => el === document.activeElement));
+    await p.click(".clear-empty");
+    assert.equal(await search.inputValue(), "");
+    assert(await p.isVisible("#rows .item"));
     for (let offset = 0; offset <= recentDays; offset++) {
       const date = shift(release.through, offset);
       if (offset) {
@@ -327,6 +364,7 @@ try {
       assert.equal(await p.locator("#trend").count(), 0);
     }
     assert.equal(await p.locator(".followups").count(), 0);
+    assert(await p.isVisible("#chart + .tools #q"));
     await p.close();
     console.log("Hosted", width, "passed. Compressed HTML", bytes);
   }
@@ -363,6 +401,7 @@ try {
       `First incident moved at ${width}px from ${starter.top} to ${live.top}`,
     );
   }
+  assert(await p.isVisible("#starter #chart + .first-load"));
   await p.click('.first-load [href="read.html#register"]');
   assert.equal(
     await p.locator('#register a[href^="incidents/"]').count(),
