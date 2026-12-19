@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "Geolancer user information taken and advertised for sale",
-  "summary": "Someone took data on about 75,087 Geolancer users worldwide and offered it for sale. The records included user IDs, contact details, cities and cryptocurrency addresses. Quadrant notified those affected. Quadrant notified those affected.",
+  "summary": "Someone took data on about 75,087 Geolancer users worldwide and offered it for sale. The records included user IDs, phone numbers, email addresses, cities and cryptocurrency addresses. Quadrant notified those affected.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd",
-      "published": "2024-11-29"
+      "published": "2024-11-29",
+      "role": "Official finding",
+      "scope": "The background describes a worldwide group of Geolancer users, the information offered for sale and notification of affected individuals."
     }
   ],
   "updates": [],
@@ -136,6 +138,12 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "The PDPC lists user IDs and telephone numbers alongside email addresses, city locations and cryptocurrency addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The PDPC confirms that Quadrant notified affected users. Removed a repeated sentence and clarified that the affected group was worldwide.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quadrant-global-pte-ltd"
     }
   ],

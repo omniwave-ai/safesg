@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "Ransomware made law firm files inaccessible",
-  "summary": "Ransomware made information for about 4,000 people inaccessible. The records included identity and passport numbers, photographs, email addresses and dates of birth. The PDPC found no evidence of data theft.",
+  "summary": "SC Wong Law Chambers discovered the attack on 31 July 2024 and warned clients about possible fraud. Ransomware made files covering about 4,000 people inaccessible, including identity and passport numbers, photos, email addresses and dates of birth. The PDPC found no evidence of data theft.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -25,7 +25,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2024-07-31",
   "notified": null,
   "regulatory": {
     "published": "2024-11-29",
@@ -38,21 +38,32 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc",
-      "published": "2024-11-29"
+      "published": "2024-11-29",
+      "role": "Official finding",
+      "scope": "Background, paragraphs 1–3. The PDPC reports the encrypted servers, approximate headcount and absence of evidence of theft."
+    },
+    {
+      "publisher": "SC Wong Law Chambers",
+      "url": "https://scwlaw.com.sg/announcements/",
+      "published": "2024-11-21",
+      "date_basis": "Page updated",
+      "role": "Organisation notice",
+      "scope": "The firm says it discovered the attack on 31 July 2024 and warns clients about fraud. The date shown comes from the page’s last modification. The first publication date remains unknown."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Availability"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc",
+    "discovered": "https://scwlaw.com.sg/announcements/"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -120,6 +131,24 @@
       "field": "profile",
       "reason": "The PDPC lists email addresses and photographs among the encrypted records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "source": "https://scwlaw.com.sg/announcements/",
+      "reason": "The firm dates discovery to 31 July 2024. Its announcements page has a November update date. The first public notice date remains unknown."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "discovered",
+      "source": "https://scwlaw.com.sg/announcements/",
+      "reason": "The firm dates discovery to 31 July 2024. Its announcements page has a November update date. The first public notice date remains unknown."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "assessment",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc",
+      "reason": "The PDPC identifies the firm’s servers as the systems encrypted by ransomware."
     }
   ],
   "geography": {

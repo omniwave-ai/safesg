@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "Customer data exposed on merchant checkout pages",
-  "summary": "A fake payment form on merchant checkout pages affected 7,358 people across Singapore, Taiwan, Malaysia and Hong Kong. The data included full credit card details. Oddle notified everyone affected.",
+  "summary": "A fake payment form appeared in mobile browsers on some merchants’ checkout pages. The incident affected 7,358 people across Singapore, Taiwan, Malaysia and Hong Kong. The data involved varied and included full credit card details. Oddle notified everyone affected.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd",
-      "published": "2025-07-31"
+      "published": "2025-07-31",
+      "role": "Official finding",
+      "scope": "Background, paragraphs 1–4. The PDPC identifies the mobile browser condition, the markets, the data fields and notification of affected individuals."
     }
   ],
   "updates": [],
@@ -129,6 +131,12 @@
       "edition": "2026-12-16.13",
       "field": "summary",
       "reason": "The PDPC names four markets, identifies full card information and confirms the notices without giving a day.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The PDPC specifies that the fake form appeared on some merchants’ checkout pages in mobile browsers. The affected fields varied.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-the-oddle-company-pte-ltd"
     }
   ],

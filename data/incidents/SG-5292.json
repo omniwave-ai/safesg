@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "Old auction participant files became publicly accessible",
-  "summary": "The files remained available after the auction. The PDPC warned the company over retaining the information longer than necessary.",
+  "summary": "A server configuration error made old auction files accessible online in April 2019. The logs showed access only by the telecommunications provider. Interauct! deleted the files within three hours of the provider alerting it. The PDPC warned Interauct! for keeping the files too long.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -37,14 +37,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-retention-obligation-by-interauct",
-      "published": "2020-10-16"
+      "published": "2020-10-16",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 2–5. Paragraph 3 distinguishes potential exposure from logged access and explains how the customer subset was identified."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "action": "Error",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -56,7 +58,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The files held personal data for about 8,750 people. The provider identified 3,380 as its customers. The logs showed no third-party access.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-retention-obligation-by-interauct"
+      }
+    },
     "scale": {
       "band": "Large",
       "basis": "Reported population",
@@ -94,6 +101,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-retention-obligation-by-interauct",
       "reason": "People in the old auction files. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The PDPC distinguishes about 8,750 people in the files from 3,380 matched customers. Only the telco appeared in the access logs. The finding concerned retention.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-retention-obligation-by-interauct"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "assessment",
+      "reason": "The PDPC distinguishes about 8,750 people in the files from 3,380 matched customers. Only the telco appeared in the access logs. The finding concerned retention.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-retention-obligation-by-interauct"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "profile",
+      "reason": "The PDPC distinguishes about 8,750 people in the files from 3,380 matched customers. Only the telco appeared in the access logs. The finding concerned retention.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-retention-obligation-by-interauct"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "figures",
+      "reason": "The PDPC distinguishes about 8,750 people in the files from 3,380 matched customers. Only the telco appeared in the access logs. The finding concerned retention.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-retention-obligation-by-interauct"
     }
   ],
   "geography": {
@@ -103,5 +134,15 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "People in the old auction files"
-  }
+  },
+  "figures": [
+    {
+      "label": "People in the files matched to the provider’s customer records, included in the total",
+      "value": 3380,
+      "unit": "customers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-retention-obligation-by-interauct"
+    }
+  ]
 }

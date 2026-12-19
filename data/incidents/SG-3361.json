@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Retail",
   "title": "Customer transaction information exposed",
-  "summary": "The regulator described customer records offered for sale. Details included contact information, payment methods and purchase amounts.",
+  "summary": "Someone offered the online ordering database for sale. It contained data on about 97,659 people, including names, phone numbers, addresses, email addresses, payment methods and purchase amounts.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -37,14 +37,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-misc-group-pte-ltd",
-      "published": "2024-09-25"
+      "published": "2024-09-25",
+      "role": "Official finding",
+      "scope": "Background, paragraphs 1–3. The PDPC describes the ordering database, the sale offer and the types of transaction data exposed."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Database",
     "attributes": [
       "Confidentiality"
     ],
@@ -115,6 +117,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-misc-group-pte-ltd",
       "reason": "Customers in the exposed transaction records. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The PDPC identifies the online ordering database and lists payment methods and amounts. It does not identify card numbers among the exposed data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-misc-group-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "assessment",
+      "reason": "The PDPC identifies the online ordering database and lists payment methods and amounts. It does not identify card numbers among the exposed data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-misc-group-pte-ltd"
     }
   ],
   "geography": {

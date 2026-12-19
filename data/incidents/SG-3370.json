@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Travel",
   "title": "Hotel records encrypted in a ransomware attack",
-  "summary": "Ransomware encrypted files covering 680,000 people. Identity numbers, passport scans and the last four card digits already had encryption protection in storage. Investigators found no evidence of data theft.",
+  "summary": "Ransomware encrypted files on Orchid Hotel’s servers containing personal data for 680,000 people. The hotel had already encrypted identity numbers, passport scans and the last four credit card digits. Its firewall logs showed no evidence that anyone took the data.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -37,14 +37,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-orchid-hotel-pte-ltd",
-      "published": "2024-10-23"
+      "published": "2024-10-23",
+      "role": "Official finding",
+      "scope": "Background, first two paragraphs. The PDPC lists affected information and describes what the hotel’s firewall logs showed."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Availability"
     ],
@@ -100,6 +102,18 @@
       "edition": "2026-12-16.13",
       "field": "summary",
       "reason": "The undertaking identifies the card digits involved and distinguishes safeguards already in place from the effects of the attack.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-orchid-hotel-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The undertaking identifies the hotel’s servers and distinguishes the ransomware from existing protection for sensitive fields. The logs showed no evidence of data theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-orchid-hotel-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "assessment",
+      "reason": "The undertaking identifies the hotel’s servers and distinguishes the ransomware from existing protection for sensitive fields. The logs showed no evidence of data theft.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-orchid-hotel-pte-ltd"
     }
   ],

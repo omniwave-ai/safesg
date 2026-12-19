@@ -7,7 +7,7 @@
   ],
   "sector": "Professional services",
   "title": "Logistics data taken in a ransomware attack",
-  "summary": "The PDPC reported 6,337 people affected. The stolen material included 6,287 proof-of-delivery images with signatures and order details. It also included identity and bank information for directors and employees.",
+  "summary": "The PDPC reported 6,337 people affected. The stolen material included 6,287 proof-of-delivery images with signatures and order details, as well as identity and bank information for 64 directors and 26 employees.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -41,7 +41,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd",
-      "published": "2024-08-02"
+      "published": "2024-08-02",
+      "role": "Official finding",
+      "scope": "Background, first three paragraphs. The PDPC gives an overall count of people and describes the delivery images and two groups with identity and bank details."
     },
     {
       "publisher": "PDPC",
@@ -75,7 +77,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Copied or taken"
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "One person may appear in several images. The PDPC did not give a separate count of parcel recipients.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+      }
     },
     "scale": {
       "band": "Large",
@@ -164,6 +170,24 @@
       "field": "profile",
       "reason": "The PDPC lists 6,287 delivery images containing product details, signatures, order numbers and sales bill numbers. The image count is separate from the number of people.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The PDPC counted people and proof-of-delivery images separately. Its figures for directors and employees do not establish how many distinct recipients appear in the images.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "profile",
+      "reason": "The PDPC counted people and proof-of-delivery images separately. Its figures for directors and employees do not establish how many distinct recipients appear in the images.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "figures",
+      "reason": "The PDPC counted people and proof-of-delivery images separately. Its figures for directors and employees do not establish how many distinct recipients appear in the images.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
     }
   ],
   "geography": {
@@ -173,5 +197,31 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "People in delivery and employee records"
-  }
+  },
+  "figures": [
+    {
+      "label": "Proof-of-delivery images",
+      "value": 6287,
+      "unit": "images",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "label": "Directors whose information was taken",
+      "value": 64,
+      "unit": "directors",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "label": "Employees whose information was taken",
+      "value": 26,
+      "unit": "employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    }
+  ]
 }

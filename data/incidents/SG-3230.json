@@ -3,11 +3,12 @@
   "uuid": "83503ad1-b348-52b7-8fcb-bd2e8253cf1b",
   "organisation": "MRI Diagnostics",
   "related": [
-    "Clarity Radiology"
+    "Clarity Radiology",
+    "NovenaMRI"
   ],
   "sector": "Healthcare",
   "title": "Medical imaging provider exposed personal information online",
-  "summary": "The regulator issued MRI Diagnostics a warning over the online disclosure. Clarity Radiology received separate directions on governance.",
+  "summary": "A patient reported an online spreadsheet containing personal data. The PDPC found two more spreadsheets, bringing the total to about 4,099 people. It warned MRI Diagnostics, also known as NovenaMRI, and issued separate directions to Clarity Radiology.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -36,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mri-diagnostics-and-breach-of-the-accountability-obligation-by-clarity-radiology",
-      "published": "2020-10-16"
+      "published": "2020-10-16",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1–3. The PDPC identifies NovenaMRI and Clarity Radiology and distinguishes the first spreadsheet from the full investigation."
     }
   ],
   "updates": [],
@@ -114,6 +117,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mri-diagnostics-and-breach-of-the-accountability-obligation-by-clarity-radiology",
       "reason": "People in the exposed medical imaging records. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "related",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mri-diagnostics-and-breach-of-the-accountability-obligation-by-clarity-radiology",
+      "reason": "The decision calls MRI Diagnostics NovenaMRI. Investigators found three spreadsheets in total."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-mri-diagnostics-and-breach-of-the-accountability-obligation-by-clarity-radiology",
+      "reason": "The decision calls MRI Diagnostics NovenaMRI. Investigators found three spreadsheets in total."
     }
   ],
   "geography": {

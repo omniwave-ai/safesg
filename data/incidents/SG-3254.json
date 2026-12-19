@@ -4,7 +4,7 @@
   "organisation": "Sendtech",
   "related": [],
   "sector": "Technology",
-  "title": "Cloud account incident affected customers and delivery contractors",
+  "title": "Cloud account incident affected customers, contractors and their staff",
   "summary": "An intruder accessed contact details and the last four card digits for 64,196 customers. For 3,401 contractors and their employees, the data included photos and copies of identity cards or work permits. The PDPC found no evidence that the intruder took copies.",
   "status": "Confirmed",
   "category": "Unauthorised access",
@@ -32,7 +32,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech",
-      "published": "2021-09-21"
+      "published": "2021-09-21",
+      "role": "Official finding",
+      "scope": "Decision, paragraph 3. Sendtech’s customers and the contractors and their employees had different information accessed. The PDPC found no evidence of extraction."
     }
   ],
   "updates": [],
@@ -155,6 +157,12 @@
       "edition": "2026-12-16.12",
       "field": "profile",
       "reason": "Paragraph 3 distinguishes partial card numbers for customers from identification documents for contractors and staff. It confirms access without evidence of extraction.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "title",
+      "reason": "Paragraph 3 identifies contractors and their employees without specifying the contractors’ line of work. The decision distinguishes access from data theft.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sendtech"
     }
   ],

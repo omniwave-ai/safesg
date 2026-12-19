@@ -4,8 +4,8 @@
   "organisation": "Kumon Asia & Oceania",
   "related": [],
   "sector": "Education",
-  "title": "Unauthorised access affected files held by the education company",
-  "summary": "The regulator described information taken from company systems and files encrypted by the intruder.",
+  "title": "Intruder took data and encrypted files at Kumon",
+  "summary": "An intruder encrypted files containing personal data for 5,136 people. The PDPC also reported data theft but did not say how many people had information taken.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -38,7 +38,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kumon-asia-oceania-pte-ltd",
-      "published": "2024-07-04"
+      "published": "2024-07-04",
+      "role": "Official finding",
+      "scope": "Background, paragraphs 1–3. The regulator mentions extraction in the first paragraph and gives a population for encryption in the third."
     }
   ],
   "updates": [],
@@ -122,14 +124,32 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kumon-asia-oceania-pte-ltd",
       "reason": "People in files taken from the education provider. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "title",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kumon-asia-oceania-pte-ltd",
+      "reason": "The figure of 5,136 applies to encrypted files. The PDPC also reported data theft without quantifying the group whose information was taken."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kumon-asia-oceania-pte-ltd",
+      "reason": "The figure of 5,136 applies to encrypted files. The PDPC also reported data theft without quantifying the group whose information was taken."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "geography",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kumon-asia-oceania-pte-ltd",
+      "reason": "The figure of 5,136 applies to encrypted files. The PDPC also reported data theft without quantifying the group whose information was taken."
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kumon-asia-oceania-pte-ltd",
-    "basis": "People in files taken from the education provider. The source gives no country breakdown for this group.",
+    "basis": "People whose information was in the encrypted files. The source gives no country breakdown for this group.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "People in files taken from the education provider"
+    "population_group": "People whose information was in the encrypted files"
   }
 }

@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "Fleet partners received information about drivers outside their fleets",
-  "summary": "GrabCar sent nine fleet partners a report containing names, NRIC numbers, phone numbers and vehicle rental details for 110,931 drivers. All nine confirmed deletion within 40 minutes.",
+  "summary": "A filtering error sent nine fleet partners an email report covering 110,931 drivers. Each partner should have received only its own drivers’ details. The report included names, NRIC numbers, phone numbers and rental details. All nine confirmed deletion within 40 minutes.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -35,14 +35,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grabcar-pte-ltd",
-      "published": "2020-09-10"
+      "published": "2020-09-10",
+      "role": "Official finding",
+      "scope": "The background describes the report sent to nine partners. Remedial Actions records the partners’ confirmation of deletion."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "action": "Error",
+    "asset": "Email",
     "attributes": [
       "Confidentiality"
     ],
@@ -111,6 +113,18 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "The PDPC says the report included vehicle rental details for 110,931 drivers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grabcar-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The PDPC identifies an email filtering error. The partners were meant to receive details of drivers in their own fleets only.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grabcar-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "assessment",
+      "reason": "The PDPC identifies an email filtering error. The partners were meant to receive details of drivers in their own fleets only.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grabcar-pte-ltd"
     }
   ],

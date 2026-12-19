@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "Customer order information taken from Shopify systems",
-  "summary": "The stolen customer data included names, contact details, billing and shipping addresses, purchase histories and the last four card digits. The PDPC examined how Supernova and Shopify Commerce Singapore transferred data to Canada. Shopify informed Supernova on 18 September 2020.",
+  "summary": "Two contractors took data on 23,928 Singapore-based customers. It included names, contact details, billing and shipping addresses, IP addresses, purchase histories, bank identification numbers and the last four card digits. Shopify told Supernova on 18 September 2020. The PDPC examined transfers to Canada.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -39,7 +39,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova",
-      "published": "2022-11-18"
+      "published": "2022-11-18",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1 and 5–6. These identify the Singapore-based customers, the data taken and the notice to Supernova."
     }
   ],
   "updates": [],
@@ -135,6 +137,12 @@
       "edition": "2026-12-16.13",
       "field": "summary",
       "reason": "Paragraph 5 dates the communication to the merchant. It does not establish the date of any customer notification.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The PDPC also lists IP addresses and bank identification numbers. Its finding separates Shopify’s notice to Supernova from the public regulatory outcome.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
     }
   ],

@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "KitchenPal user data deleted from a staging server",
-  "summary": "The affected data included user names, photos, email addresses and dates of birth. The incident concerned the meal planning app’s pre-production environment.",
+  "summary": "Someone deleted personal data for 95,713 people from a KitchenPal server used for testing. The information included names, email addresses, photos, gender and dates of birth.",
   "status": "Confirmed",
   "category": "Data loss",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd",
-      "published": "2024-08-02"
+      "published": "2024-08-02",
+      "role": "Official finding",
+      "scope": "The first paragraph of the background describes the deletion, the KitchenPal service, the affected population and five types of information."
     }
   ],
   "updates": [],
@@ -111,6 +113,12 @@
       "edition": "2026-12-16.12",
       "field": "profile",
       "reason": "The undertaking includes photographs among data deleted from the staging server.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The PDPC includes gender among the affected fields and identifies deletion from a staging server. The finding does not establish data theft.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd"
     }
   ],

@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Food services",
   "title": "Order spreadsheets became publicly accessible",
-  "summary": "Five files exposed customer contact details and postal codes together with purchases, costs and shipping information.",
+  "summary": "A member of the public found a misconfigured web directory through a search engine. Five spreadsheets exposed names, email addresses, postal codes and order details for 32,925 people. Giveback removed the files.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -35,13 +35,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-giveback-coffee-co-pte-ltd",
-      "published": "2024-09-25"
+      "published": "2024-09-25",
+      "role": "Official finding",
+      "scope": "The background explains how the spreadsheets became accessible. Remedial Actions confirms their removal."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Error",
     "asset": "Unknown",
     "attributes": [
       "Confidentiality"
@@ -112,6 +114,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-giveback-coffee-co-pte-ltd",
       "reason": "Customers in five purchase and delivery files. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "summary",
+      "reason": "The PDPC describes a misconfigured web directory and files found through search results. The complaint date does not establish public disclosure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-giveback-coffee-co-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.6",
+      "field": "assessment",
+      "reason": "The PDPC describes a misconfigured web directory and files found through search results. The complaint date does not establish public disclosure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-giveback-coffee-co-pte-ltd"
     }
   ],
   "geography": {

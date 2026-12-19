@@ -1173,3 +1173,44 @@ test("Keep risk subsets, notice dates and original disclosure sources separate",
   );
   assert.match(diners.summary, /confirmed on 1 December/);
 });
+
+test("Separate first-party discovery, exposure scope and public dates in the 2019–25 review", () => {
+  const lookup = (version) => {
+    const { files } = unpack("data/editions/2026-12-18." + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = lookup(5), after = lookup(6);
+  const revised = [];
+  assert.equal(after.size, before.size);
+  for (const [id, row] of after) {
+    const old = before.get(id);
+    if (row.revisions?.at(-1)?.edition !== "2026-12-18.6") {
+      assert.deepEqual(row, old);
+      continue;
+    }
+    revised.push(id);
+    assert.deepEqual(row.profile, derive(row, row.profile.facts));
+    assert.deepEqual(row.profile.scale, old.profile.scale);
+    assert.equal(row.profile.severity, old.profile.severity);
+    for (const key of ["uuid","disclosed","regulatory","impact","notified","occurred"])
+      assert.deepEqual(row[key], old[key]);
+    if (id !== "SG-3384") assert.equal(row.discovered,old.discovered);
+  }
+  assert.equal(revised.length,17);
+  const law = after.get("SG-3384");
+  assert.equal(law.discovered, "2024-07-31");
+  assert.equal(law.disclosed, null);
+  assert.equal(law.citations.discovered,"https://scwlaw.com.sg/announcements/");
+  assert.equal(law.sources.at(-1).date_basis,"Page updated");
+  assert.equal(law.sources.at(-1).published,"2024-11-21");
+  const courier = after.get("SG-3332");
+  assert.equal(courier.figures[0].unit,"images");
+  assert.equal(courier.profile.scale.people,6337);
+  const auction = after.get("SG-5292");
+  assert.equal(auction.figures[0].value,3380);
+  assert.equal(auction.profile.scale.people,8750);
+  assert.match(after.get("SG-3349").geography.population_group,/encrypted/);
+  assert(after.get("SG-3230").related.includes("NovenaMRI"));
+  assert.doesNotMatch(after.get("SG-3254").title,/delivery/);
+  assert.equal(after.get("SG-3378").summary.split("Quadrant notified").length,2);
+});
