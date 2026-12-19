@@ -1,0 +1,113 @@
+{
+  "id": "SG-0051",
+  "uuid": "8ab20b43-51c9-43b2-807f-4f861af22f33",
+  "organisation": "Robinsons",
+  "related": [
+    "Robinsons Singapore",
+    "R List",
+    "Yotpo"
+  ],
+  "sector": "Retail",
+  "title": "Robinsons warns loyalty customers about possible exposure at Yotpo",
+  "summary": "Robinsons emailed customers on 17 December about a breach at Yotpo, its loyalty programme provider. Names, email addresses, mobile numbers and order details may have been exposed. Robinsons said its own systems were unaffected and the incident did not involve payment information.",
+  "status": "Reported",
+  "impact": null,
+  "category": "Unauthorised access",
+  "occurred": null,
+  "discovered": null,
+  "regulatory": null,
+  "updates": [],
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Orders and bookings"
+  ],
+  "disclosed": "2026-12-17T16:16:21+08:00",
+  "notified": "2026-12-17",
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576",
+      "published": "2026-12-17",
+      "role": "Original investigation",
+      "scope": "The retailer’s email describes Yotpo’s warning on 11 December, confirmation on 13 December and possible exposure of Robinsons customer data."
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261217-10168504",
+      "published": "2026-12-17",
+      "role": "Original investigation",
+      "scope": "Zaobao reviewed the same customer email and describes the affected loyalty service and the information at risk."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/data-breach-at-robinsons-loyalty-vendor-yotpo-hits-customer-details-no-payment-data-affected",
+      "published": "2026-12-17",
+      "role": "Original investigation",
+      "scope": "The PDPC told the newspaper it was seeking information. The field list comes from Robinsons’ customer notice."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576",
+    "notified": "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576"
+  },
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576",
+    "basis": "The reports concern Robinsons’ Singapore shopping service. No customer count or residence breakdown was published.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/data-breach-at-robinsons-loyalty-vendor-yotpo-hits-customer-details-no-payment-data-affected",
+        "relation": "Context",
+        "note": "The PDPC referred to an overseas provider. The provider’s location does not establish where customers live."
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "suppliers": [
+        {
+          "provider": "Yotpo",
+          "service": "Robinsons loyalty programme",
+          "source": "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576"
+        }
+      ],
+      "scope_note": {
+        "label": "Yotpo confirmed a breach on 13 December. Robinsons described possible exposure and reported no evidence of misuse when it wrote to customers.",
+        "source": "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576",
+    "information_source": "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

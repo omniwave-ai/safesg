@@ -4,7 +4,7 @@ SafeSG tracks selected data breaches affecting Singapore. Public reporting and r
 
 ## Reproduce a count
 
-[Download the research CSV](https://breaches.01-digital.com/research.csv) or [open the Excel workbook](https://breaches.01-digital.com/research.xlsx). Each row represents one incident. The files at these links follow the current edition. Save the [research manifest](https://breaches.01-digital.com/research-manifest.json) with your copy and check that the edition matches.
+[Download the research CSV](https://breaches.01-digital.com/research.csv) or [open the Excel workbook](https://breaches.01-digital.com/research.xlsx). Each row has one stable incident ID. Follow-up reports stay with that ID. Distinct retailers can have separate entries for the same supplier breach when their customer notices differ. Count listings separately from underlying attacks and avoid summing overlapping populations. The files at these links follow the current edition. Save the [research manifest](https://breaches.01-digital.com/research-manifest.json) with your copy and check that the edition matches.
 
 The [Python example](https://breaches.01-digital.com/research.py) and [R example](https://breaches.01-digital.com/research.R) both count incidents with a documented public disclosure and those listed by PDPC publication. Each script downloads the original UTF-8 CSV for its saved edition, checks the exact bytes against a SHA-256 digest pinned in the script and verifies unique IDs. Python also checks the edition manifest. Save the script with your work so a new release cannot change the result.
 

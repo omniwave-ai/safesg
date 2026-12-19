@@ -5,7 +5,7 @@ export function researchPage(release, briefs, base = "") {
   const v = esc(release.version);
   return `<div class="resource-page">
   <h1>Research and downloads</h1>
-  <p>Use these files to study public reporting on Singapore-linked data breaches. Each row is one incident. The register covers selected public records through ${format(release.through)}.</p>
+  <p>Use these files to study public reporting on Singapore-linked data breaches. Each row has one incident ID. Several retailers can report the same supplier breach, so listing totals can exceed the number of attacks. The register covers selected public records through ${format(release.through)}.</p>
   <div class="resource-links"><a href="${base}research.xlsx" download>Excel workbook ↓</a><a href="${base}research.csv" download>Research CSV ↓</a><a href="#data">Explore the data →</a></div>
   <p class="note">Edition ${v} · Dates in Singapore time · Original data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG contributors, link to the edition and licence, and describe any changes. Third-party sources retain their own terms.</p>
   ${datasetCitation(release)}

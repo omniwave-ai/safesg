@@ -1,0 +1,112 @@
+{
+  "id": "SG-0050",
+  "uuid": "c52d5b26-e85c-4d2e-b335-fb4091cee048",
+  "organisation": "Seedly",
+  "related": [
+    "Seedly expense tracker"
+  ],
+  "sector": "Finance",
+  "title": "Seedly breach exposes financial records for some former expense tracker users",
+  "summary": "Seedly detected unauthorised access on 15 December. The records included names, email addresses and phone numbers. For some users who had linked bank or insurance accounts, the data also included balances, transactions and, in some cases, account numbers or masked card details.",
+  "status": "Confirmed",
+  "impact": null,
+  "category": "Unauthorised access",
+  "occurred": null,
+  "discovered": "2026-12-15",
+  "regulatory": null,
+  "updates": [],
+  "information": [
+    "Names",
+    "Email addresses",
+    "Contact details",
+    "Bank details",
+    "Financial data"
+  ],
+  "disclosed": "2026-12-18",
+  "notified": "2026-12-18",
+  "sources": [
+    {
+      "publisher": "Seedly",
+      "url": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/",
+      "published": "2026-12-18",
+      "role": "Organisation notice",
+      "scope": "Seedly describes the 15 December discovery, the affected fields and the financial information linked to its former expense tracker. It reported no evidence of password access."
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261219-10177427",
+      "published": "2026-12-19",
+      "role": "Original investigation",
+      "scope": "The report dates Seedly’s website statement and customer emails to 18 December."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886",
+      "published": "2026-12-19",
+      "role": "Original investigation",
+      "scope": "CNA confirms the date of Seedly’s public statement and distinguishes expense tracker users from the wider group."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/seedly-hit-by-data-breach-some-users-financial-account-details-personal-information-exposed",
+      "published": "2026-12-19",
+      "role": "Original investigation",
+      "scope": "The report dates the public statement to 18 December and says the number of affected users was unclear."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886",
+    "discovered": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/",
+    "notified": "https://www.zaobao.com.sg/news/singapore/story20261219-10177427"
+  },
+  "geography": {
+    "source": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/",
+    "basis": "The notice covers users of the Singapore personal finance platform. It gives no total or location breakdown.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886",
+        "relation": "Context",
+        "note": "Financial records were involved for some users of the former expense tracker. No separate count was given."
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The financial details varied by user. Seedly found no evidence that anyone accessed Seedly passwords.",
+        "source": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/",
+    "information_source": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/",
+    "severity": "High",
+    "reason": "The reported fields include bank details and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  }
+}

@@ -1272,3 +1272,43 @@ test("Separate private warnings, public dates and overlapping jobseeker groups",
   assert.equal(after.get("SG-5240").assessment.asset, "Server");
   assert.equal(after.get("SG-5295").occurred, null);
 });
+
+test("December notices separate retailers and recurring brands while updating JCU in place", () => {
+  function snapshot(version) {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  }
+  const before = snapshot("2026-12-18.7");
+  const after = snapshot("2026-12-19.1");
+  assert.equal(after.size, before.size + 4);
+  for (const [id, old] of before) {
+    if (id !== "SG-0005") assert.deepEqual(after.get(id), old);
+  }
+  const jcu = after.get("SG-0005");
+  for (const field of ["uuid", "disclosed", "discovered", "notified"])
+    assert.equal(jcu[field], before.get(jcu.id)[field]);
+  assert.equal(jcu.disclosed, "2026-12-10");
+  assert(jcu.updates.some(u => u.date === "2026-12-18" && /staff/.test(u.text)));
+  for (const [id, org, day, status] of [
+    ["SG-0049", "MyRepublic", "18", "Confirmed"],
+    ["SG-0050", "Seedly", "18", "Confirmed"],
+    ["SG-0051", "Robinsons", "17", "Reported"],
+    ["SG-0052", "Beyond The Vines", "18", "Confirmed"],
+  ]) {
+    assert(!before.has(id));
+    const r = after.get(id);
+    assert.equal(r.organisation, org);
+    assert.equal(r.disclosed.slice(0, 10), "2026-12-" + day);
+    assert.equal(r.status, status);
+    assert.equal(r.impact, null);
+    assert.equal(r.profile.scale.people, null);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+  }
+  assert.equal(after.get("SG-2022").impact.value, 79388);
+  assert.equal(after.get("SG-0049").discovered, "2026-12-14");
+  for (const id of ["SG-0051", "SG-0052"])
+    assert.equal(after.get(id).profile.facts.suppliers[0].provider, "Yotpo");
+  const vines = after.get("SG-0052");
+  assert.notEqual(vines.citations.disclosed, vines.citations.notified);
+  assert.equal(vines.sources.find(s => s.url === vines.citations.disclosed).publisher, "SG Kopitiam");
+});

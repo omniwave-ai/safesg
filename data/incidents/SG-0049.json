@@ -1,0 +1,104 @@
+{
+  "id": "SG-0049",
+  "uuid": "c343d1cc-b120-44ec-901a-9a337d86b9ee",
+  "organisation": "MyRepublic",
+  "related": [
+    "MyRepublic Mobile"
+  ],
+  "sector": "Telecommunications",
+  "title": "MyRepublic mobile customer support breach exposes identity and contact details",
+  "summary": "MyRepublic detected unauthorised access to its customer support system on 14 December. Records of some current and former mobile customers included names, NRIC or FIN numbers, phone numbers and email addresses. Fewer than 20 customers also had uploaded documents leaked. The total number affected is unknown.",
+  "status": "Confirmed",
+  "impact": null,
+  "category": "Unauthorised access",
+  "occurred": "2026-12-14",
+  "discovered": "2026-12-14",
+  "regulatory": null,
+  "updates": [],
+  "information": [
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Email addresses"
+  ],
+  "disclosed": "2026-12-18",
+  "notified": null,
+  "sources": [
+    {
+      "publisher": "MyRepublic",
+      "url": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
+      "published": "2026-12-18",
+      "role": "Organisation notice",
+      "scope": "MyRepublic’s 18 December statement dates the incident and identifies the affected mobile service. The figure below 20 applies only to customers with uploaded documents exposed."
+    },
+    {
+      "publisher": "AsiaOne",
+      "url": "https://www.asiaone.com/singapore/myrepublic-security-data-breach",
+      "published": "2026-12-18",
+      "role": "Original investigation",
+      "scope": "AsiaOne published MyRepublic’s response on 18 December. The company distinguished the smaller document group from customers whose contact details were exposed."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
+      "published": "2026-12-19",
+      "role": "Original investigation",
+      "scope": "MyRepublic said it detected access on 14 December and notified the PDPC on 17 December. The regulator confirmed that it was investigating. The 2021 incident involved a different system."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/"
+  },
+  "citations": {
+    "occurred": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
+    "discovered": "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
+    "disclosed": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/"
+  },
+  "geography": {
+    "source": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
+    "basis": "The statement covers MyRepublic’s Singapore mobile service. No overall count or country of residence breakdown was given.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
+        "relation": "Context",
+        "note": "The report also mentions a 2021 incident. Its subscriber count belongs to that earlier case."
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Fewer than 20 customers had uploaded documents exposed. MyRepublic said broadband customers without mobile lines were unaffected.",
+        "source": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
+    "information_source": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  }
+}

@@ -76,7 +76,7 @@ export function profileDetail(r, cite) {
 </section>`;
 }
 export const methodology = `<h1>Methodology</h1>
-<p>Each entry describes one incident with a documented Singapore link. We keep the original sources, dates and units so you can check what a figure means.</p>
+<p>We follow each Singapore-linked case over time. Updates keep the same ID. Retailers with separate customer notices can share a supplier breach. We keep the original sources, dates and units so you can check what a figure means.</p>
 <h2>What counts as an incident?</h2>
 <p>We include documented loss of access, alteration, loss or exposure of personal data and credible reports of possible exposure involving people in Singapore, a Singapore organisation or a local service. General warnings, unsupported claims and outages alone are excluded.</p>
 <details class="explain"><summary>Evidence labels and examples</summary>

@@ -7,8 +7,8 @@
     "James Cook University"
   ],
   "sector": "Education",
-  "title": "James Cook University confirms access to current and former students’ data",
-  "summary": "JCU said its Singapore systems were among those affected. The information could include passport or identity numbers, addresses and other contact details. The university sent individual notices on 10 December.",
+  "title": "JCU Singapore confirms access to student and staff records",
+  "summary": "James Cook University Singapore confirmed access to records of some current and former students and staff. The information may include names, addresses, contact details and identification numbers. The university found no evidence of a bulk download.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -32,12 +32,19 @@
     {
       "publisher": "JCU Singapore",
       "url": "https://www.jcu.edu.sg/personal-data-breach-notice",
-      "published": "2026-12-11",
-      "scope": "Confirms access to Singapore systems and distinguishes unauthorised access from an unproven bulk download.",
-      "role": "Organisation notice"
+      "published": "2026-12-18",
+      "scope": "The 18 December notice confirms access to historical staff records. It distinguishes the 10 December student and alumni notices from later staff notifications.",
+      "role": "Organisation notice",
+      "date_basis": "Page updated"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-12-18",
+      "source": "https://www.jcu.edu.sg/personal-data-breach-notice",
+      "text": "JCU Singapore confirmed that the breach also affected some current and former staff. The investigation ended on 16 December. JCU said it sent notices to affected staff after those findings."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -88,6 +95,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The university confirmed access to its Singapore systems. The reporting also mentions Australia. There is no verified local count.",
+      "source": "https://www.jcu.edu.sg/personal-data-breach-notice"
+    },
+    {
+      "edition": "2026-12-19.1",
+      "field": "title",
+      "reason": "JCU’s 18 December update adds staff records to the same incident first reported on 10 December. The university did not give a staff notification date or headcount.",
+      "source": "https://www.jcu.edu.sg/personal-data-breach-notice"
+    },
+    {
+      "edition": "2026-12-19.1",
+      "field": "summary",
+      "reason": "JCU’s 18 December update adds staff records to the same incident first reported on 10 December. The university did not give a staff notification date or headcount.",
+      "source": "https://www.jcu.edu.sg/personal-data-breach-notice"
+    },
+    {
+      "edition": "2026-12-19.1",
+      "field": "updates",
+      "reason": "JCU’s 18 December update adds staff records to the same incident first reported on 10 December. The university did not give a staff notification date or headcount.",
       "source": "https://www.jcu.edu.sg/personal-data-breach-notice"
     }
   ],

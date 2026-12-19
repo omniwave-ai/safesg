@@ -90,3 +90,119 @@ test("Fast intake recognises indirect headlines and keeps leads private", async 
     }
   }
 });
+
+test("Singapore section pages use headline text, strip trackers and ignore unrelated markup", async () => {
+  const story = "/news/singapore/story20261219-10177427";
+  const finance = "/finance/singapore/story20261219-10178154";
+  const fake = '<a href="/news/singapore/story20261219-10177111">资料外泄</a>';
+  const markup = `<!doctype html>
+    <script>${fake}</script><!--${fake}-->
+    <a data-href="${story}5">顾客资料外泄</a>
+    <a href="//wrong.test${story}">资料外泄</a>
+    <a href="/ignored/..${story}1">资料外泄</a>
+    <a href="${story}2">网络安全讲座</a>
+    <a href="${story}#top" aria-label="系统遭入侵"></a>
+    <a href="${story}?utm=1"><h3>系统遭入侵</h3></a>
+    <a href="${finance}"><h3>个资是否外泄</h3></a>`;
+  const news = await parseLinks("zaobao", markup);
+  assert.deepEqual(
+    news.map((x) => x.url),
+    ["https://www.zaobao.com.sg" + story],
+  );
+  assert.equal(JSON.stringify(news).includes("系统"), false);
+  assert.deepEqual(
+    (await parseLinks("zaobao_finance", markup)).map((x) => x.url),
+    ["https://www.zaobao.com.sg" + finance],
+  );
+  const update = await parseLinks(
+    "zaobao",
+    markup.replaceAll("系统遭入侵", "发生网安事故"),
+  );
+  assert.notEqual(news[0].fingerprint, update[0].fingerprint);
+  const asia = await parseLinks(
+    "asiaone",
+    '<a href="/world/breach">Data breach</a><a href="/singapore/report">Personal data leaked</a>',
+  );
+  assert.deepEqual(
+    asia.map((x) => x.url),
+    ["https://www.asiaone.com/singapore/report"],
+  );
+});
+
+test("Companies & Markets admits known business sections only", async () => {
+  const base = "https://www.businesstimes.com.sg/companies-markets/";
+  const approved = [
+    "data-breach",
+    "telcos-media-tech/seedly",
+    "banking-finance/news",
+  ];
+  const paths = [
+    ...approved,
+    "unknown/seedly",
+    "telcos-media-tech/a/b",
+    "%2e%2e/news",
+  ];
+  const feed = paths
+    .map((path) => body("Security breach", base + path))
+    .join("");
+  const found = await parseLinks("bt_companies", feed);
+  assert.deepEqual(
+    found.map((x) => x.url),
+    approved.map((p) => base + p),
+  );
+  assert.deepEqual(
+    (await parseLinks("business_times", feed)).map((x) => x.url),
+    found.map((x) => x.url),
+  );
+  await assert.rejects(
+    parseLinks(
+      "bt_companies",
+      body("data breach", base.replace(".sg/", ".sg.invalid/") + "news"),
+    ),
+  );
+  await assert.rejects(parseLinks("unknown", feed));
+});
+
+test("A failed supplemental publisher leaves other private leads available", async () => {
+  const storage = new Map();
+  storage.put = storage.set;
+  const result = await collect(storage, 1000, async (request) => {
+    if (request.includes("www.asiaone.com"))
+      return new Response('<a href="/singapore/story">Bank data breach</a>');
+    if (request.includes("/finance/singapore"))
+      return new Response("<!doctype html><html>Access restricted</html>");
+    return new Response(null, { status: 403 });
+  });
+  const batch = privateBatch(result);
+  assert.equal(Object.keys(batch.checks).length, 13);
+  assert.equal(batch.checks.zaobao, 403);
+  assert.equal(batch.checks.zaobao_finance, 0);
+  assert.equal(batch.checks.asiaone, 200);
+  assert.deepEqual(
+    batch.entries.map((x) => x.key),
+    ["asiaone"],
+  );
+});
+
+test("SG Kopitiam admits dated, single-slug news leads only", async () => {
+  const url =
+    "https://sgkopitiam.com/beyond-the-vines-yotpo-singapore-order-details/";
+  const headline =
+    "Beyond The Vines says Yotpo breach exposed some Singapore shoppers’ order details";
+  const dated = (href) =>
+    body(headline, href).replace(
+      "</item>",
+      "<pubDate>Fri, 18 Dec 2026 20:14:40 +0800</pubDate></item>",
+    );
+  const found = await parseLinks(
+    "sgkopitiam",
+    dated(url) +
+      dated(url + "extra/") +
+      dated("https://sgkopitiam.com.invalid/fake-post/") +
+      body("Data breach", "https://sgkopitiam.com/old-article/"),
+  );
+  assert.deepEqual(
+    found.map((item) => item.url),
+    [url],
+  );
+});

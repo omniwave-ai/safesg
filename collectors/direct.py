@@ -111,9 +111,16 @@ PUBLISHERS = {
     ),
     "www.businesstimes.com.sg": (
         "The Business Times", "news",
-        r"/(?:singapore/[\w/-]+|companies-markets/goldheart-discovers-data-breach-affecting-almost-42000-customers)",
+        r"/(?:singapore/(?:(?:economy-policy|smes)/)?|companies-markets/"
+        r"(?:(?:banking-finance|capital-markets-currencies|consumer-healthcare|"
+        r"energy-commodities|reits-property|telcos-media-tech|transport-logistics)/)?)"
+        r"[a-z0-9][a-z0-9-]*",
     ),
-    "www.zaobao.com.sg": ("Lianhe Zaobao", "news", r"/news/singapore/story[\d-]+"),
+    "www.zaobao.com.sg": (
+        "Lianhe Zaobao", "news", r"/(?:news|finance)/singapore/story20[0-9]{6}-[0-9]{5,10}"
+    ),
+    "www.asiaone.com": ("AsiaOne", "news", r"/singapore/[a-z0-9][a-z0-9-]*"),
+    "sgkopitiam.com": ("SG Kopitiam", "independent", r"/[a-z0-9]+(?:-[a-z0-9]+)+/?"),
     "mustsharenews.com": ("MS News", "independent", r"/[\w-]+/?"),
     "mothership.sg": ("Mothership", "independent", r"/20\d\d/\d\d/[\w-]+/?"),
     "theindependent.sg": ("The Independent Singapore", "independent", r"/[\w-]+/?"),
@@ -137,6 +144,7 @@ PUBLISHERS = {
 }
 SGT = timezone(timedelta(hours=8))
 TERMS = re.compile(
+    r"\bbreach expos(?:ed|es)\b|"
     r"(?:customer|member|user|client|passenger)s? (?:warned|told|notified|urged).{0,45}(?:breach|leak|reset.{0,12}password)|personal (?:information|data) (?:accessed|obtained|taken)|data security incident|improper handling of personal information|passport data|passenger.{0,12} data|data (?:breach|leak|theft|expos|stolen|compromis)|cyber ?(?:attack|security incident|incident|breach)|ransomware|unauthori[sz]ed (?:access|disclosure|possession)|breach of two universities|mobile guardian|hiv registry|personal (?:information|data) (?:of|expos|leak|stolen|compromis)|(?:passport|customer|patient) (?:details|information|data) (?:stolen|expos|leak)|service disruption|service outage",
     re.I,
 )
@@ -148,9 +156,19 @@ EXTRA_TERMS = re.compile(
 )
 
 
+CHINESE_NEWS = re.compile(
+    r"(?:资料|个资|数据|个人信息|账户|系统|网络|网站|服务器|数据库).{0,14}"
+    r"(?:外泄|泄漏|泄露|被盗|遭窃|遭入侵|被入侵|被窃|被黑|遭攻击|遭骇|被非法访问)"
+    r"|(?:泄露|泄漏|盗取|窃取).{0,12}(?:资料|个资|数据|个人信息)"
+    r"|(?:网安|网络安全)(?:事故|事件)|网络攻击|勒索软件|黑客入侵"
+)
+
+
 def news_hint(path, title):
     text = re.sub("[-_]+", " ", path + " " + title)
-    return bool(TERMS.search(text) or EXTRA_TERMS.search(text))
+    return bool(
+        TERMS.search(text) or EXTRA_TERMS.search(text) or CHINESE_NEWS.search(title)
+    )
 
 
 def publisher(url):
@@ -309,6 +327,46 @@ def changi_release(soup):
     raise ValueError("missing newsroom release")
 
 
+# Exclude links to other incidents in recommendation rails and rotating ads.
+STORY_BODY = {
+    "Lianhe Zaobao": "article .articleBody p",
+    "AsiaOne": "main .article-content .body p",
+    "The Business Times": "article .typo-article-body > p",
+    "SG Kopitiam": "article .article-body p",
+}
+
+
+def story_day(url, soup):
+    """Only accept publication metadata bound to the requested article."""
+    canonical = soup.select_one('link[rel="canonical"]')
+    if not canonical or canonical.get("href", "").rstrip("/") != url.rstrip("/"):
+        raise ValueError("unverified publisher page")
+    dates = {
+        sgt_day(meta["content"])
+        for meta in soup.select('meta[property="article:published_time"][content]')
+    }
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            item = json.loads(script.string or "")
+        except json.JSONDecodeError:
+            continue
+        if (
+            isinstance(item, dict)
+            and item.get("@type") in ("NewsArticle", "Article")
+            and item.get("url") == url
+            and item.get("datePublished")
+        ):
+            value = item["datePublished"]
+            if urlsplit(url).hostname == "sgkopitiam.com" and re.fullmatch(r"20\d{2}-\d{2}-\d{2}", value):
+                # Older SG Kopitiam articles explicitly give only a local date.
+                dates.add(datetime.strptime(value, "%Y-%m-%d").date().isoformat())
+            else:
+                dates.add(sgt_day(value))
+    if len(dates) != 1:
+        raise ValueError("missing or conflicting article dates")
+    return dates.pop()
+
+
 def article(url, body, *, previous_title=None, previous_digest=None):
     info = publisher(url)
     if not info:
@@ -357,7 +415,7 @@ def article(url, body, *, previous_title=None, previous_digest=None):
         if info[1] == "primary" or info[0] in ("Mothership", "Lianhe Zaobao")
         else soup.select_one("article") or soup.select_one("main")
     ) or soup.select_one("article")
-    notice_date = None
+    notice_date = story_day(url, soup) if info[0] in STORY_BODY else None
     if info[0] == "Mothership" and node is None:
         # Older articles keep the publication date in a separate header.
         node = soup.select_one(".content.home > .main-item > .content-article-wrap")
@@ -430,8 +488,17 @@ def article(url, body, *, previous_title=None, previous_digest=None):
     if info[0] == "The Business Times":
         # The recommendations rail changes throughout the day, independently of the story.
         text = text.partition(" TRENDING NOW ")[0].strip()
+    if info[0] in STORY_BODY:
+        for item in node.select(".bff-recommend-article, .related, .recommendations"):
+            item.decompose()
+        paragraphs = node.select(STORY_BODY[info[0]])
+        story = " ".join(" ".join(p.stripped_strings) for p in paragraphs)
+        # Preserve an exact match against an existing full-page fingerprint.
+        # For new or changed articles, compare only the publisher's story body.
+        if not previous_digest or hashlib.sha256(text.encode()).hexdigest() != previous_digest:
+            text = " ".join(story.split())
     if (
-        len(text) < 160
+        len(text) < (100 if info[0] == "Lianhe Zaobao" else 160)
         or not title
         or re.search(
             "access denied|just a moment|verify you are human|page not found",

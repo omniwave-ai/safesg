@@ -57,7 +57,7 @@ The reviewed entry points live in [direct.py](direct.py) and [discover.py](disco
 
 | Channel | Collection | Editorial use |
 | --- | --- | --- |
-| News | CNA Singapore RSS and data breach topic, The Straits Times and The Business Times Singapore feeds | Locate reports, attribution and earlier notices. |
+| News | CNA Singapore RSS and data breach topic, The Straits Times and The Business Times Singapore feeds. The fast inbox also checks AsiaOne Singapore, Zaobao Singapore news and finance, The Business Times Companies & Markets and dated SG Kopitiam RSS articles | Locate reports, attribution and earlier notices. |
 | Independent publications | Mothership XML listing, MS News general and topic feeds, The Independent Singapore | Look for local reporting and different perspectives. Check for republication of the same statement. |
 | Public authorities | HSA, MDDI, MOE, MOH and CSA sitemaps, Singapore Police Force newsroom, [PDPC decisions](https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions) | Read official notices, parliamentary responses and original decisions. A question in Parliament can contain an allegation that the reply disputes. |
 | Direct citations | Reviewed article paths including YMCA of Singapore, SPH Media, M1, Instructure, StarHub, GovTech, MINDEF, Income Insurance, Singlife, Lianhe Zaobao and Computer Weekly | Check original article metadata when already cited. These extra sites do not all have discovery feeds. |
@@ -207,15 +207,38 @@ The frozen download is separate. For a new edition, `.local/venv/bin/python -B c
 
 ## Editorial review
 
-Read the evidence, check Singapore relevance and distinguish incident, notice, article and regulatory dates. Look for an original notice and corrections. Established sources can disagree. Hold unresolved claims and record a reason. A separate release step can apply verified corrections to existing records. Adding a publisher requires review of its host in [publishers.json](../data/publishers.json), with separate path and parser tests if automated. See the [contribution guide](../CONTRIBUTING.md). No collection command can publish a record.
+Read the evidence, check Singapore relevance and distinguish incident, notice, article and regulatory dates. Look for an original notice and corrections. Established sources can disagree. Hold unresolved claims and record a reason. A separate release step can add confirmed cases and apply verified corrections. Adding a publisher requires review of its host in [publishers.json](../data/publishers.json), with separate path and parser tests if automated. See the [contribution guide](../CONTRIBUTING.md). No collection command can publish a record.
 
 ## Verified corrections
 
-The collector and fast news feed only gather evidence. The operator's scheduled Codex task can separately release verified corrections under the [contribution rules](../CONTRIBUTING.md#release-verified-corrections). Reopen sources, resolve event identity, record each fact and link in the existing record, and keep unresolved findings in the queue. No receipt in the discovery benchmark counts as human review. Research drafts and advisories stay separate.
+The collector and fast news feed only gather evidence. The operator's scheduled Codex task can separately release confirmed new cases and corrections under the [contribution rules](../CONTRIBUTING.md#release-verified-corrections). Reopen originals even when the queue suggests a matching ID. Separate organisations in roundups. Compare aliases, suppliers, services, dates and populations against existing and proposed records. Put follow-ups on the original ID. Never infer a new event from an article date or an old event from a name alone. Keep unresolved matches and possible exposures in the private queue for human review. No receipt in the discovery benchmark counts as human review. Research drafts and advisories stay separate.
+
+For each new ID, save the evidence comparison in ignored `.local/verified-release.json`. Use the full base commit and exact new edition. The following example illustrates the fields. The comparison stays private.
+
+```json
+{
+  "base": "<full SHA>",
+  "edition": "<new version>",
+  "additions": {
+    "SG-0049": {
+      "singapore": "The notice covers Singapore mobile subscribers.",
+      "event": "Customer support system accessed on 14 December 2026.",
+      "evidence": [
+        {"url": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/", "origin": "MyRepublic statement"}
+      ],
+      "compared": {
+        "SG-2022": "The 2021 case concerned document storage. The December event affected support records."
+      }
+    }
+  }
+}
+```
+
+Record the actual origin behind each cited URL. Copies of one release share an origin. Include a direct confirmation or two independent original reports. Describe every relevant overlap, including other additions with a shared service provider, alias or source. A repeat organisation with overlapping or unknown event dates or a reused source needs human review. A different date alone cannot establish a new event. Include cited guidance in `data/notices.json` for each new listing. The check compares the supplied facts and cannot verify the underlying sources.
 
 1. Start on a clean main branch synchronised with the remote. Record the base SHA and check the live edition. If a prior release is partially complete, reconcile its commit, archive and live exports before doing new work. Protect unrelated edits. Skip release work if there are no verified changes.
-2. After preparing the new edition and a regression test, run `node scripts/review.mjs BASE_SHA --corrections-only` with the full base SHA. Check the changed IDs, claims, source dates, ratings and listing buckets. Inspect the generated exports after `npm run build`. Freeze the checked files with `npm run freeze` and rebuild to include the new archive.
-3. Run the offline Python tests, `npm test`, `npm run check`, `npm run check:hosted` and `npm run check:mobile`. Inspect affected records and citation links. Stage only the changed existing records, release metadata, new edition archive and accounting test. Repeat the comparison and check the staged diff and base before pushing. Never stage the queue, logs, evidence copies or secrets.
+2. After preparing the new edition and a regression test, run `node scripts/review.mjs BASE_SHA --verified-release` with the full base SHA. Use `--corrections-only` for a narrower review without additions or supporting files. Check the changed IDs, claims, source dates, ratings and listing buckets. Inspect the generated exports after `npm run build`. Freeze the checked files with `npm run freeze` and rebuild to include the new archive.
+3. Run the offline Python tests, `npm test`, `npm run check`, `npm run check:hosted` and `npm run check:mobile`. Inspect affected records and citation links. Stage only the reviewed records, supporting notices, new publisher hosts and icons, release metadata, new edition archive and accounting test. Repeat the comparison and check the staged diff and base before pushing. Never stage the queue, logs, evidence copies or secrets.
 4. Publish using the existing authorised GitHub and Cloudflare targets. Confirm the remote SHA and production edition, then compare the live manifest, incident export and corrected record endpoints with the approved build. Run `npm run check:live`. Report scanner health separately from any deployment discrepancy. Retain a private release receipt. No external messages.
 
 ## Review a historical batch with Codex

@@ -52,10 +52,10 @@
     ]
   },
   "SG-0005": {
-    "reviewed": "2026-12-15",
-    "stage": "Direct notice",
-    "who": "Mainly current and former students identified by JCU Singapore.",
-    "what": "Identification numbers, addresses and contact details could be involved.",
+    "reviewed": "2026-12-19",
+    "stage": "Contact in stages",
+    "who": "JCU Singapore notified affected students and alumni on 10 December. It later notified affected current and former staff after the investigation ended on 16 December.",
+    "what": "Names, addresses, phone numbers and NRIC or FIN numbers may have been involved. Student records may also include passport numbers.",
     "action": "Check your individual notice. Be cautious if someone claiming to represent JCU or a government agency requests identification details.",
     "help": "The university lists a contact for individual questions under “Further information and assistance”.",
     "sources": [
@@ -238,6 +238,57 @@
       "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
       "https://www.zaobao.com.sg/news/singapore/story20261217-10170893",
       "https://www.straitstimes.com/singapore/personal-data-of-about-38000-drinkies-sg-customers-possibly-exposed-after-data-breach"
+    ]
+  },
+  "SG-0049": {
+    "reviewed": "2026-12-19",
+    "stage": "Contact confirmed",
+    "who": "Current and former MyRepublic mobile customers. MyRepublic began emailing affected customers. Broadband-only customers were unaffected.",
+    "what": "Names, NRIC or FIN numbers, phone numbers and email addresses. Some uploaded documents also leaked. MyRepublic said banking information, card details and passwords were unaffected.",
+    "action": "If a message refers to this incident, check it through MyRepublic’s usual support channel before giving anyone details. Check your account for unfamiliar activity.",
+    "help": "Use the FAQ linked in MyRepublic’s mobile breach notice or contact its support team directly.",
+    "sources": [
+      "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
+      "https://www.asiaone.com/singapore/myrepublic-security-data-breach",
+      "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach"
+    ]
+  },
+  "SG-0050": {
+    "reviewed": "2026-12-19",
+    "stage": "Direct notice",
+    "who": "Seedly users, including some who linked accounts to the former expense tracker. Seedly emailed affected users on 18 December.",
+    "what": "Names, email addresses and phone numbers. Some linked accounts also exposed balances, transaction records, account numbers, masked card numbers or expiry dates.",
+    "action": "Seedly recommends changing your Seedly password and any reused passwords. Do not give login details or one-time passwords to anyone who contacts you about this incident.",
+    "help": "Use the contact listed in Seedly’s statement to ask which details were involved.",
+    "sources": [
+      "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/",
+      "https://www.zaobao.com.sg/news/singapore/story20261219-10177427",
+      "https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886"
+    ]
+  },
+  "SG-0051": {
+    "reviewed": "2026-12-19",
+    "stage": "Direct notice",
+    "who": "Customers of Robinsons’ R List loyalty programme. Robinsons emailed customers on 17 December.",
+    "what": "Possible exposure of names, email addresses, mobile numbers, orders and products purchased. Robinsons said no payment or financial information was involved.",
+    "action": "Check points and rewards directly with Robinsons. Be cautious of unexpected links asking you to redeem a reward, pay a delivery fee or update account details.",
+    "help": "Use the customer service channel on Robinsons’ website for questions about your membership.",
+    "sources": [
+      "https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576",
+      "https://www.straitstimes.com/singapore/data-breach-at-robinsons-loyalty-vendor-yotpo-hits-customer-details-no-payment-data-affected",
+      "https://www.zaobao.com.sg/news/singapore/story20261217-10168504"
+    ]
+  },
+  "SG-0052": {
+    "reviewed": "2026-12-19",
+    "stage": "Direct notice",
+    "who": "People who shopped with Beyond The Vines in Singapore. This may include online customers based abroad. The company emailed customers on 18 December.",
+    "what": "Email addresses and, for some customers, names, phone numbers, order numbers, order dates and products purchased. Payment and identification details were unaffected.",
+    "action": "A message quoting an actual purchase can still be a scam. Verify delivery, refund or rewards requests through the store’s usual channels.",
+    "help": "Use the data protection contact in Beyond The Vines’ security notice to check your information, even if you did not receive an email.",
+    "sources": [
+      "https://www.beyondthevines.com/pages/security-notice",
+      "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696"
     ]
   }
 }

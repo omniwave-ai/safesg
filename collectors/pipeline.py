@@ -27,7 +27,8 @@ import population
 
 def export(db):
     entries = []
-    hints = crosscheck.hints(db)
+    by_id = {r["id"]: r for r in population.records()}
+    hints = crosscheck.hints(db, by_id)
     for row in db.execute(
         """SELECT c.url, c.source, c.first_seen, c.disposition, e.checked,
                             e.published, e.title, e.digest, e.excerpt, e.error
@@ -42,7 +43,16 @@ def export(db):
         pub = direct.publisher(row["url"])
         pdpc = result["source"] == verify.HOST
         result["source_class"] = "regulator" if pdpc else pub[1] if pub else "manual"
-        result["possible_ids"] = " ".join(hints.get(row["url"], []))
+        names = hints.get(row["url"], [])
+        result["possible_ids"] = " ".join(names)
+        result["event_review"] = ""
+        if names:
+            result["event_review"] = (
+                f"Source published {row['published'] or 'unknown'}. Name matches only. "
+                "Check each service, event date and affected group for a separate incident "
+                "or follow-up before comparing figures. "
+                + " | ".join(crosscheck.event_context(by_id[k]) for k in names)
+            )
         result["triage"] = None
         result["impact_review"] = None
         if row["digest"] and not row["error"]:
@@ -70,7 +80,7 @@ def export(db):
         ):
             task = "Check regulatory context"
         elif result["possible_ids"]:
-            task = "Check existing incident"
+            task = "Verify event identity"
         elif not pdpc and result["triage"] == "other":
             task = "Check context"
         elif not pdpc and result["triage"] == "exposure":
@@ -86,7 +96,7 @@ def export(db):
     order = [
         "Review new source",
         "Check possible incident",
-        "Check existing incident",
+        "Verify event identity",
         "Resolve uncertainty",
         "Recover source",
         "Read full decision",
@@ -116,6 +126,7 @@ def write_queue(path, rows, fields=None):
         "source",
         "source_class",
         "possible_ids",
+        "event_review",
         "disposition",
         "publication_type",
         "triage",
@@ -363,6 +374,7 @@ def main():
                 dict(
                     url=row["url"],
                     possible_ids=row["possible_ids"],
+                    event_review=row["event_review"],
                     fields=" | ".join(row["impact_review"]["fields"]),
                     checks=" | ".join(row["impact_review"]["checks"]),
                     count_candidates=" | ".join(
@@ -377,6 +389,7 @@ def main():
             (
                 "url",
                 "possible_ids",
+                "event_review",
                 "fields",
                 "count_candidates",
                 "checks",

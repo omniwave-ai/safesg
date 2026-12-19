@@ -57,15 +57,45 @@ def terms(record):
                 # Written Chinese typically has no word separators.
                 yield re.compile(re.escape(value), re.I)
             else:
-                yield re.compile(r"(?<!\w)" + re.escape(value) + r"(?!\w)", re.I)
+                # CASE is an association. Lowercase "case" is common in reporting.
+                flags = 0 if value == "CASE" else re.I
+                yield re.compile(r"(?<!\w)" + re.escape(value) + r"(?!\w)", flags)
 
 
-def hints(db):
+def review_text(title, excerpt):
+    """Use the headline and story before a recommendation rail for name hints only."""
+    body = re.split(
+        r"\b(?:more on this topic|related (?:stories|articles)|you may also like"
+        r"|recommended for you|trending now)\b|\b(?:related|read also|also read)\s*:|延伸阅读",
+        excerpt, maxsplit=1, flags=re.I,
+    )[0]
+    return title + " " + body
+
+
+def event_context(record):
+    """Only register fields. A publication can refer to several distinct events."""
+    services = [
+        supplier["service"]
+        for supplier in record.get("profile", {}).get("facts", {}).get("suppliers", [])
+        if supplier.get("service")
+    ]
+    parts = [record["id"], record["organisation"], record.get("title"), *services]
+    parts.append("occurred " + (record.get("occurred") or "unknown"))
+    for field in ("discovered", "disclosed"):
+        if record.get(field):
+            parts.append(field + " " + record[field])
+    if (record.get("regulatory") or {}).get("published"):
+        parts.append("PDPC publication " + record["regulatory"]["published"])
+    return " · ".join(filter(None, parts))
+
+
+def hints(db, by_id=None):
     # An organisation may have multiple events. Surface all, never merge by name.
-    by_id = {}
-    for file in (discover.ROOT / "data/incidents").glob("*.json"):
-        r = json.loads(file.read_text())
-        by_id[r["id"]] = r
+    if by_id is None:
+        by_id = {}
+        for file in (discover.ROOT / "data/incidents").glob("*.json"):
+            r = json.loads(file.read_text())
+            by_id[r["id"]] = r
     terms_by_id = {k: list(terms(v)) for k, v in by_id.items()}
     links = {}
     for row in db.execute(
@@ -75,7 +105,7 @@ def hints(db):
         url, title, excerpt = row
         if not direct.publisher(url):
             continue
-        text = title + " " + excerpt
+        text = review_text(title, excerpt)
         links[url] = sorted(
             k
             for k, patterns in terms_by_id.items()

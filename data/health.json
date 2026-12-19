@@ -1,140 +1,140 @@
 {
-  "completed": "2026-12-18T08:20:13.133494+00:00",
+  "completed": "2026-12-19T06:00:57.679193+00:00",
   "interval_hours": 4,
   "cycle_ok": true,
   "checks": [
     {
       "source": "PDPC decisions",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:53.592212+00:00",
-      "last_success": "2026-12-18T08:19:53.592212+00:00",
+      "checked": "2026-12-19T06:00:09.057768+00:00",
+      "last_success": "2026-12-19T06:00:09.057768+00:00",
       "ok": true
     },
     {
       "source": "CNA Singapore",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:53.658093+00:00",
-      "last_success": "2026-12-18T08:19:53.658093+00:00",
+      "checked": "2026-12-19T06:00:09.206052+00:00",
+      "last_success": "2026-12-19T06:00:09.206052+00:00",
       "ok": true
     },
     {
       "source": "CNA data breach topic",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:53.729332+00:00",
-      "last_success": "2026-12-18T08:19:53.729332+00:00",
+      "checked": "2026-12-19T06:00:09.303720+00:00",
+      "last_success": "2026-12-19T06:00:09.303720+00:00",
       "ok": true
     },
     {
       "source": "The Straits Times",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:53.936950+00:00",
-      "last_success": "2026-12-18T08:19:53.936950+00:00",
+      "checked": "2026-12-19T06:00:09.598645+00:00",
+      "last_success": "2026-12-19T06:00:09.598645+00:00",
       "ok": true
     },
     {
       "source": "The Business Times",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:54.012080+00:00",
-      "last_success": "2026-12-18T08:19:54.012080+00:00",
+      "checked": "2026-12-19T06:00:09.722212+00:00",
+      "last_success": "2026-12-19T06:00:09.722212+00:00",
       "ok": true
     },
     {
       "source": "Mothership",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:54.107740+00:00",
-      "last_success": "2026-12-18T08:19:54.107740+00:00",
+      "checked": "2026-12-19T06:00:09.831082+00:00",
+      "last_success": "2026-12-19T06:00:09.831082+00:00",
       "ok": true
     },
     {
       "source": "MS News",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:54.155233+00:00",
-      "last_success": "2026-12-18T08:19:54.155233+00:00",
+      "checked": "2026-12-19T06:00:09.908640+00:00",
+      "last_success": "2026-12-19T06:00:09.908640+00:00",
       "ok": true
     },
     {
       "source": "MS News search",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:54.216222+00:00",
-      "last_success": "2026-12-18T08:19:54.216222+00:00",
+      "checked": "2026-12-19T06:00:10.020971+00:00",
+      "last_success": "2026-12-19T06:00:10.020971+00:00",
       "ok": true
     },
     {
       "source": "The Independent Singapore",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:54.313020+00:00",
-      "last_success": "2026-12-18T08:19:54.313020+00:00",
+      "checked": "2026-12-19T06:00:10.094830+00:00",
+      "last_success": "2026-12-19T06:00:10.094830+00:00",
       "ok": true
     },
     {
       "source": "Health Sciences Authority",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:54.417242+00:00",
-      "last_success": "2026-12-18T08:19:54.417242+00:00",
+      "checked": "2026-12-19T06:00:10.233053+00:00",
+      "last_success": "2026-12-19T06:00:10.233053+00:00",
       "ok": true
     },
     {
       "source": "MDDI",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:54.656609+00:00",
-      "last_success": "2026-12-18T08:19:54.656609+00:00",
+      "checked": "2026-12-19T06:00:10.703321+00:00",
+      "last_success": "2026-12-19T06:00:10.703321+00:00",
       "ok": true
     },
     {
       "source": "Ministry of Education",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:54.808009+00:00",
-      "last_success": "2026-12-18T08:19:54.808009+00:00",
+      "checked": "2026-12-19T06:00:11.004893+00:00",
+      "last_success": "2026-12-19T06:00:11.004893+00:00",
       "ok": true
     },
     {
       "source": "Ministry of Health",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:55.083638+00:00",
-      "last_success": "2026-12-18T08:19:55.083638+00:00",
+      "checked": "2026-12-19T06:00:11.523831+00:00",
+      "last_success": "2026-12-19T06:00:11.523831+00:00",
       "ok": true
     },
     {
       "source": "Cyber Security Agency",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:55.744319+00:00",
-      "last_success": "2026-12-18T08:19:55.744319+00:00",
+      "checked": "2026-12-19T06:00:13.000797+00:00",
+      "last_success": "2026-12-19T06:00:13.000797+00:00",
       "ok": true
     },
     {
       "source": "Singapore Police Force",
       "kind": "Publisher",
-      "checked": "2026-12-18T08:19:55.875616+00:00",
-      "last_success": "2026-12-18T08:19:55.875616+00:00",
+      "checked": "2026-12-19T06:00:13.572700+00:00",
+      "last_success": "2026-12-19T06:00:13.572700+00:00",
       "ok": true
     },
     {
       "source": "Honk Radar Singapore",
       "kind": "Availability",
-      "checked": "2026-12-18T08:19:56.024420+00:00",
-      "last_success": "2026-12-18T08:19:56.024420+00:00",
+      "checked": "2026-12-19T06:00:13.999230+00:00",
+      "last_success": "2026-12-19T06:00:13.999230+00:00",
       "ok": true
     },
     {
       "source": "Cloudflare",
       "kind": "Availability",
-      "checked": "2026-12-18T08:19:56.127451+00:00",
-      "last_success": "2026-12-18T08:19:56.127451+00:00",
+      "checked": "2026-12-19T06:00:15.903444+00:00",
+      "last_success": "2026-12-19T06:00:15.903444+00:00",
       "ok": true
     },
     {
       "source": "Google Cloud",
       "kind": "Availability",
-      "checked": "2026-12-18T08:19:56.691805+00:00",
-      "last_success": "2026-12-18T08:19:56.691805+00:00",
+      "checked": "2026-12-19T06:00:16.514950+00:00",
+      "last_success": "2026-12-19T06:00:16.514950+00:00",
       "ok": true
     }
   ],
   "citations": {
     "date matches": 204,
-    "manual": 86,
+    "manual": 88,
     "unavailable": 4,
-    "pending": 40,
+    "pending": 41,
     "date conflict": 0
   }
 }

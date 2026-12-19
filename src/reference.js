@@ -4,10 +4,11 @@ import { origin } from "./pages.js";
 export const contact =
   '<a href="mailto:hello@01-digital.com?subject=SafeSG%20editorial%20enquiry">hello@01-digital.com</a>';
 export const editorial = `<h2>Who is responsible?</h2>
-<p>The SafeSG maintainers oversee the register and decide whether to add incidents. 01 Digital supports the project. SafeSG has no government affiliation.</p>
-<p>Codex can publish corrections to existing entries after checking original public sources. A direct official correction can settle a fact. Two independent accounts that establish the same fact are enough. Reports based on a single statement share one origin. We hold unresolved claims for further checks.</p>
+<p>The SafeSG maintainers set the publication rules and review disputed cases. 01 Digital supports the project. SafeSG has no government affiliation.</p>
+<p>Codex can add confirmed cases and correct existing ones after checking public evidence. We look for direct confirmation from the organisation or an authority, or two independent reports that establish the same fact. Copies of one statement count once.</p>
+<p>We compare the organisation, affected service and dates. A later report about the same event updates the original entry. Retailers with separate customer notices can have separate entries for a shared supplier breach. Listing totals can therefore exceed the number of attacks.</p>
 <details class="explain"><summary>Review, conflicts and corrections</summary>
-<p>New incidents, submissions from outside the project, changes to the rating method and original research require human review. Impact ratings are provisional. A rating describes possible harm and does not establish harm to an individual.</p>
+<p>Uncertain matches, possible exposures, external submissions, merges, changes to the rating method and original research need human review. Impact ratings are provisional. A rating describes possible harm and does not establish harm to an individual.</p>
 <p>Tell us if you have a connection to an organisation in your submission. Anyone with a conflict should step aside from reviewing that claim. The maintainers can request a separate check. A sponsor or source does not get to approve the outcome.</p>
 <p><a href="#contribute">Request a correction</a> with the incident ID, public evidence and the specific fact in question. You can also email ${contact}, 01 Digital’s general inbox. Send only public material. Do not send personal data, leaked documents or confidential tips.</p>
 <p>Where a correction changes a record, we keep the old edition available and give the reason and evidence in the new version. <a href="#releases">Compare editions →</a></p></details>`;
@@ -28,7 +29,7 @@ export function aboutPage(downloads = true) {
   <h2>What the register covers</h2>
   <p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. Some incidents never become public. Our <a href="#sources">sources and coverage</a> explain why the register cannot give a national total.</p>
   <h2>How we work</h2>
-  <p>We check company notices, filings, reporting and regulatory decisions. AI helps us find leads. A person reviews new incidents and contributions before publication. Codex can correct existing records after checking original sources. You can <a href="#releases">compare saved editions</a> and see the evidence for each correction.</p>
+  <p>We check company notices, filings, reporting and regulatory decisions. Codex checks original sources and earlier cases before publishing confirmed incidents or corrections. A person reviews outside contributions and uncertain cases. You can <a href="#releases">compare saved editions</a> and see the evidence for each correction.</p>
   <p>Our <a href="#method">methodology</a> draws on <a href="https://verisframework.org/incident-desc.html">VERIS</a> to describe who did what, which systems were involved and what was affected. Its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired our approach to contributions. SafeSG uses its own format.</p>
   <p>SafeSG is independent and supported by 01 Digital. We have no government affiliation. The full register still awaits independent review.</p>
   <p><a href="https://github.com/omniwave-ai/safesg">Open-source code on GitHub</a> · <a href="#data">Open data and licences</a>${downloads ? ' · <a href="offline.html" download>Offline edition</a> · <a href="THIRD-PARTY.txt">Credits</a>' : ""}</p>

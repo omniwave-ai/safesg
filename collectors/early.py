@@ -24,6 +24,34 @@ NEWS = {
 }
 
 
+# Supplemental sections only poll on the Worker. NEWS stays the full collector's
+# original eight feeds, used by the six-publisher weekly comparison.
+FAST_SECTIONS = {
+    "zaobao": ("www.zaobao.com.sg", "/news/singapore/"),
+    "zaobao_finance": ("www.zaobao.com.sg", "/finance/singapore/"),
+    "asiaone": ("www.asiaone.com", "/singapore/"),
+    "bt_companies": ("www.businesstimes.com.sg", "/companies-markets/"),
+    "sgkopitiam": ("sgkopitiam.com", "/"),
+}
+FAST_NEWS = NEWS | set(FAST_SECTIONS)
+PREVIOUS_FAST_NEWS = FAST_NEWS - {"sgkopitiam"}
+
+
+def approved_link(key, url):
+    if not isinstance(url, str) or len(url) > 700 or not url.startswith("https://"):
+        return False
+    try:
+        if not direct.publisher(url):
+            return False
+        parsed = urlsplit(url)
+    except ValueError:
+        return False
+    if key in FAST_SECTIONS:
+        host, section = FAST_SECTIONS[key]
+        return parsed.netloc == host and parsed.path.startswith(section)
+    return key in NEWS and parsed.netloc == urlsplit(direct.FEEDS[key]).netloc
+
+
 def read(settings, operation="read"):
     if settings.is_symlink() or settings.stat().st_mode & 0o077:
         raise ValueError("Signing file requires owner-only permissions")
@@ -71,7 +99,12 @@ def process(db, batch, known, indexed, now):
     completed = batch["completed"]
     if type(completed) is not int or completed > now + 60000:
         raise ValueError("Invalid batch time")
-    if set(batch["checks"]) != NEWS:
+    checks = batch.get("checks")
+    if (
+        not isinstance(checks, dict)
+        or set(checks) not in (NEWS, PREVIOUS_FAST_NEWS, FAST_NEWS)
+        or any(type(code) is not int for code in checks.values())
+    ):
         raise ValueError("Unexpected fast source list")
     db.execute(
         """create table if not exists early_news(
@@ -82,19 +115,18 @@ def process(db, batch, known, indexed, now):
     rejected = 0
     with db:
         for row in batch["entries"]:
-            k, url = row["key"], row["url"]
-            host = (
-                "theindependent.sg"
-                if k == "independent"
-                else urlsplit(direct.FEEDS[k]).hostname
-                if k in NEWS
-                else None
-            )
+            if not isinstance(row, dict):
+                rejected += 1
+                continue
+            k, url = row.get("key"), row.get("url")
             if (
-                not host
-                or not direct.publisher(url)
-                or urlsplit(url).hostname != host
+                not isinstance(k, str)
+                or k not in checks
+                or not approved_link(k, url)
+                or not isinstance(row.get("fingerprint"), str)
                 or not re.fullmatch(r"[0-9a-f]{64}", row["fingerprint"])
+                or type(row.get("seen")) is not int
+                or type(row.get("changed")) is not int
                 or not 0 < row["seen"] <= row["changed"] <= completed
             ):
                 rejected += 1

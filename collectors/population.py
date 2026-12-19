@@ -20,7 +20,7 @@ CUES = {
 }
 # Capture a few words around the amount only from a closed vocabulary.
 AMOUNT = re.compile(
-    r"(?<![\d,.\w])(?:(?P<q>up to|about|approximately|at least|around|nearly|over|more than|possibly|as many as)\s+)?"
+    r"(?<![\d,.\w])(?:(?P<q>up to|about|approximately|at least|around|nearly|over|more than|fewer than|less than|possibly|as many as)\s+)?"
     r"(?P<n>\d{1,3}(?:,\d{3})+|\d{1,7}(?:\.\d+)?)(?:\s+(?P<m>million|thousand))?"
     r"\s+(?:(?:affected|local|potentially|Singapore(?:-based)?|registered|former|current|worldwide|global|active|inactive|merchant|bank|student|user|customer|flight|patient|booking|personal|data|school|of the)\s+){0,4}"
     r"(?P<u>people|persons?|individuals?|customers?|residents?|Singaporeans?|users?|employees?|staff|members?|workers?|students?|patients?|diners?|applicants?|parents?|clients?|guests?|passengers?|subscribers?|drivers?|policyholders?|donors?|accounts?|records?|profiles?|bookings?|addresses|sessions?|letters?|devices?|datasets?|entries|schools?)\b",
@@ -56,6 +56,8 @@ LEAD_FIELDS = (
     "url",
     "counts",
     "location_cues",
+    "event_review",
+    "unverified_source_cues",
     "compare",
     "match_count",
     "version",
@@ -152,14 +154,7 @@ def comparison_status(r):
 
 
 def new_material(db, rows, report):
-    # CASE is a Singapore association. A reference to "the case" is not an alias match.
-    patterns = {
-        r["id"]: [
-            re.compile(p.pattern) if "CASE" in p.pattern else p
-            for p in crosscheck.terms(r)
-        ]
-        for r in rows
-    }
+    patterns = {r["id"]: list(crosscheck.terms(r)) for r in rows}
 
     def ids_for(text):
         return [id for id, ps in patterns.items() if any(p.search(text) for p in ps)]
@@ -176,7 +171,7 @@ def new_material(db, rows, report):
     ):
         if not verify.allowed(url):
             continue
-        text = title + " " + excerpt
+        text = crosscheck.review_text(title, excerpt)
         found = signals(text)
         if not found["amounts"] and not found["places"]:
             continue
@@ -217,6 +212,9 @@ def report_for(db, rows, report):
     by_id = {r["id"]: r for r in rows}
     leads = {}
     for ids, url, day, version, kind, f in new_material(db, rows, report):
+        name_only = kind in ("Unlinked source", "Rolling headline")
+        counts = " | ".join(k for k, _ in f["amounts"])
+        places = " | ".join(f["places"])
         for id in ids:
             if id not in by_id:
                 continue
@@ -224,7 +222,18 @@ def report_for(db, rows, report):
             existing = {x["value"] for x in amounts(r)}
             values = {v for label, v in f["amounts"]}
             action = "Read full publication"
-            if values:
+            if name_only:
+                # Keep the article's cues separate until the event has been verified.
+                action = "Resolve event identity. "
+                if len({by_id[k]["organisation"] for k in ids}) > 1:
+                    action += "Separate organisations and their figures."
+                elif values & existing:
+                    action += "Check unit and group even when a number repeats."
+                elif values and existing:
+                    action += "Different figures may describe separate events or subgroups."
+                else:
+                    action += "Check the service and affected group before comparing."
+            elif values:
                 action = (
                     "Check first figure"
                     if not existing
@@ -232,7 +241,7 @@ def report_for(db, rows, report):
                     if values - existing
                     else "Number repeats. Check unit and source lineage"
                 )
-            if len(ids) > 1:
+            if not name_only and len(ids) > 1:
                 action = "Resolve event identity. " + action
             leads[id, url, version] = dict(
                 id=id,
@@ -241,8 +250,12 @@ def report_for(db, rows, report):
                 source_day=day,
                 url=url,
                 version=version,
-                counts=" | ".join(k for k, _ in f["amounts"]),
-                location_cues=" | ".join(f["places"]),
+                counts="" if name_only else counts,
+                location_cues="" if name_only else places,
+                event_review=crosscheck.event_context(r) if name_only else "",
+                unverified_source_cues=(
+                    " | ".join(filter(None, (counts, places))) if name_only else ""
+                ),
                 compare=action,
                 match_count=len(ids),
             )

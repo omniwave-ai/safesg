@@ -1,0 +1,113 @@
+{
+  "id": "SG-0052",
+  "uuid": "b984ad2d-200f-41dc-a65b-0251e5dd6adb",
+  "organisation": "Beyond The Vines",
+  "related": [
+    "Beyond The Vines Singapore",
+    "Yotpo"
+  ],
+  "sector": "Retail",
+  "title": "Beyond The Vines confirms customer data downloaded from Yotpo",
+  "summary": "Beyond The Vines said someone downloaded Singapore shoppers’ information from Yotpo, its loyalty, referral and reviews provider. It included email addresses and, for some customers, names, phone numbers and order details. The retailer contacted customers on 18 December.",
+  "status": "Confirmed",
+  "impact": null,
+  "category": "Data theft",
+  "occurred": null,
+  "discovered": null,
+  "regulatory": null,
+  "updates": [],
+  "information": [
+    "Email addresses",
+    "Names",
+    "Contact details",
+    "Orders and bookings"
+  ],
+  "disclosed": "2026-12-18T20:14:40+08:00",
+  "notified": "2026-12-18",
+  "sources": [
+    {
+      "publisher": "Beyond The Vines",
+      "url": "https://www.beyondthevines.com/pages/security-notice",
+      "published": "2026-12-18",
+      "role": "Organisation notice",
+      "scope": "Yotpo confirmed the download on 13 December and reported containment on 15 December. The retailer’s notice shows a revision date only.",
+      "date_basis": "Page updated"
+    },
+    {
+      "publisher": "SG Kopitiam",
+      "url": "https://sgkopitiam.com/beyond-the-vines-yotpo-singapore-order-details/",
+      "published": "2026-12-18",
+      "role": "Listing metadata",
+      "scope": "This dated article describes the retailer’s public notice on 18 December. It establishes public reporting by that day and repeats the retailer’s account."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696",
+      "published": "2026-12-19",
+      "role": "Original investigation",
+      "scope": "CNA reported the 18 December customer email. Its article also covers unrelated incidents at other businesses."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.beyondthevines.com/pages/security-notice"
+  },
+  "citations": {
+    "disclosed": "https://sgkopitiam.com/beyond-the-vines-yotpo-singapore-order-details/",
+    "notified": "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696"
+  },
+  "geography": {
+    "source": "https://www.beyondthevines.com/pages/security-notice",
+    "basis": "The notice covers purchases in Singapore, which may include online orders from customers based abroad. No total or residence breakdown was provided.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696",
+        "relation": "Context",
+        "note": "CNA reports the retailer’s customer email. The report gives no count of affected shoppers."
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "suppliers": [
+        {
+          "provider": "Yotpo",
+          "service": "Beyond The Vines loyalty, referral and reviews programmes",
+          "source": "https://www.beyondthevines.com/pages/security-notice"
+        }
+      ],
+      "scope_note": {
+        "label": "Some orders included product details, order dates and order numbers. The retailer said passwords, identification numbers, payment details and postal addresses were unaffected.",
+        "source": "https://www.beyondthevines.com/pages/security-notice"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.beyondthevines.com/pages/security-notice",
+    "information_source": "https://www.beyondthevines.com/pages/security-notice",
+    "severity": "Moderate",
+    "reason": "The reported fields include email addresses, names, contact details and orders and bookings. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  }
+}

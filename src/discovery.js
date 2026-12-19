@@ -6,21 +6,33 @@ export const feeds = {
   cna_topic: "https://www.channelnewsasia.com/topic/data-breach",
   straits_times: "https://www.straitstimes.com/news/singapore/rss.xml",
   business_times: "https://www.businesstimes.com.sg/rss/singapore",
+  bt_companies: "https://www.businesstimes.com.sg/rss/companies-markets",
+  zaobao: "https://www.zaobao.com.sg/news/singapore",
+  zaobao_finance: "https://www.zaobao.com.sg/finance/singapore",
+  asiaone: "https://www.asiaone.com/singapore",
   mothership: "https://mothership.sg/feed/",
   ms_news: "https://mustsharenews.com/feed/",
   ms_news_search: "https://mustsharenews.com/?s=data+breach&feed=rss2",
   independent: "https://theindependent.sg/feed.xml",
+  sgkopitiam: "https://sgkopitiam.com/feed.xml",
 };
 const patterns = {
   cna: /^\/singapore\/[\w-]+-\d+$/,
   straits_times: /^\/(?:singapore|tech)\/[\w/-]+$/,
-  business_times: /^\/(?:singapore|companies-markets)\/[\w-]+$/,
+  business_times:
+    /^\/(?:singapore\/(?:(?:economy-policy|smes)\/)?|companies-markets\/(?:(?:banking-finance|capital-markets-currencies|consumer-healthcare|energy-commodities|reits-property|telcos-media-tech|transport-logistics)\/)?)[a-z0-9][a-z0-9-]*$/,
+  zaobao: /^\/news\/singapore\/story20\d{6}-\d{5,10}$/,
+  zaobao_finance: /^\/finance\/singapore\/story20\d{6}-\d{5,10}$/,
+  asiaone: /^\/singapore\/[a-z0-9][a-z0-9-]*$/,
   mothership: /^\/20\d\d\/\d\d\/[\w-]+\/?$/,
   ms_news: /^\/[\w-]+\/?$/,
   independent: /^\/[\w-]+\/?$/,
+  sgkopitiam: /^\/[a-z0-9]+(?:-[a-z0-9]+)+\/?$/,
 };
 const relevant =
-  /data (?:breach|security|leak|theft|expos|stolen|compromis|accessed)|cyber ?(?:attack|security incident|incident|breach)|personal (?:data|information(?! sessions?\b))|passport (?:data|details)|ransomware|unauthori[sz]ed (?:access|disclosure)|customer (?:information|details)/i;
+  /\bbreach expos(?:ed|es)\b|data (?:breach|security|leak|theft|expos|stolen|compromis|accessed)|cyber ?(?:attack|security incident|incident|breach)|personal (?:data|information(?! sessions?\b))|passport (?:data|details)|ransomware|unauthori[sz]ed (?:access|disclosure)|customer (?:information|details)/i;
+const chinese =
+  /(?:资料|个资|数据|个人信息|账户|系统|网络|网站|服务器|数据库).{0,14}(?:外泄|泄漏|泄露|被盗|遭窃|遭入侵|被入侵|被窃|被黑|遭攻击|遭骇|被非法访问)|(?:泄露|泄漏|盗取|窃取).{0,12}(?:资料|个资|数据|个人信息)|(?:网安|网络安全)(?:事故|事件)|网络攻击|勒索软件|黑客入侵/;
 const unbox = (s) =>
   s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -33,15 +45,46 @@ async function digest(s) {
     n.toString(16).padStart(2, "0"),
   ).join("");
 }
+// Only retain links and visible headline text. No page script or image URL is used.
+function sectionLinks(text) {
+  const links = [];
+  const markup = text.replace(
+    /<!--[\s\S]*?-->|<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+    "",
+  );
+  for (const match of markup.matchAll(
+    /<a(\s[^<>]{1,1800})>([\s\S]{0,1800}?)<\/a\s*>/gi,
+  )) {
+    const attrs = new Map();
+    for (const [, name, value] of match[1].matchAll(
+      /\s+([\w:-]+)\s*=\s*("[^"]*"|'[^']*')/g,
+    ))
+      attrs.set(name.toLowerCase(), value.slice(1, -1));
+    const href = attrs.get("href");
+    if (!href) continue;
+    const title =
+      match[2].replace(/<[^>]*>/g, "").trim() || attrs.get("aria-label");
+    if (title) links.push([href, title]);
+    if (links.length >= 1000) break;
+  }
+  return links;
+}
 export async function parseLinks(key, text) {
+  if (!Object.hasOwn(feeds, key)) throw Error("Unknown source");
   const base = new URL(feeds[key]);
   const kind =
-    key === "cna_topic" ? "cna" : key === "ms_news_search" ? "ms_news" : key;
+    {
+      cna_topic: "cna",
+      ms_news_search: "ms_news",
+      bt_companies: "business_times",
+    }[key] ?? key;
+  const section = ["zaobao", "zaobao_finance", "asiaone"].includes(key);
   const host = key === "independent" ? "theindependent.sg" : base.host;
-  if (key !== "cna_topic" && /<!DOCTYPE|<!ENTITY/i.test(text))
+  if (!section && key !== "cna_topic" && /<!DOCTYPE|<!ENTITY/i.test(text))
     throw Error("Unexpected XML");
-  const candidates =
-    key === "cna_topic"
+  const candidates = section
+    ? sectionLinks(text)
+    : key === "cna_topic"
       ? Array.from(
           text.matchAll(/<a\s[^>]*?href=["']([^"']+)["'][^>]*>/gi),
           (m) => [m[1], ""],
@@ -53,15 +96,26 @@ export async function parseLinks(key, text) {
             (m) => [
               m[1].match(/<link>([\s\S]*?)<\/link>/i)?.[1] || "",
               m[1].match(/<title>([\s\S]*?)<\/title>/i)?.[1] || "",
+              m[1].match(/<pubDate>([^<]{1,80})<\/pubDate>/i)?.[1],
             ],
           );
   let recognized = 0;
   const entries = new Map();
-  for (const [href, raw] of candidates.slice(0, 1000)) {
+  for (const [href, raw, published] of candidates.slice(0, 1000)) {
+    // This RSS feed also includes undated archive entries. Article dates are
+    // verified separately on the publisher page by the private collector.
+    if (key === "sgkopitiam" && !Number.isFinite(Date.parse(published)))
+      continue;
     if (href.length > 700 || !href || /[\x00-\x1f\\]/.test(href)) continue;
+    const target = unbox(href);
+    if (
+      !/^(?:https:\/\/|\/(?!\/))/.test(target) ||
+      /\s|%|\/\.{1,2}(?:\/|$)/.test(target.split(/[?#]/, 1)[0])
+    )
+      continue;
     let u;
     try {
-      u = new URL(unbox(href), base);
+      u = new URL(target, base);
     } catch {
       continue;
     }
@@ -71,6 +125,8 @@ export async function parseLinks(key, text) {
       u.username ||
       u.password ||
       u.pathname.includes("//") ||
+      (key === "bt_companies" &&
+        !u.pathname.startsWith("/companies-markets/")) ||
       !patterns[kind].test(u.pathname)
     )
       continue;
@@ -84,7 +140,8 @@ export async function parseLinks(key, text) {
     )
       continue;
     const hint = (u.pathname + " " + title).replace(/[-_]+/g, " ");
-    if (!relevant.test(hint) && !additional.test(hint)) continue;
+    if (!relevant.test(hint) && !additional.test(hint) && !chinese.test(title))
+      continue;
     entries.set(url, { key, url, fingerprint: await digest(title || url) });
     if (entries.size === 60) break;
   }
@@ -113,6 +170,7 @@ export async function poll(
   previous = {},
   get = (url, init) => fetch(url, init),
 ) {
+  if (!Object.hasOwn(feeds, key)) throw Error("Unknown source");
   const headers = { "User-Agent": "SafeSG/1.0 (public news review)" };
   if (previous.etag) headers["If-None-Match"] = previous.etag;
   if (previous.modified) headers["If-Modified-Since"] = previous.modified;

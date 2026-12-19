@@ -1,12 +1,14 @@
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { records, release, mergedRecords, merges } from "./load.mjs";
-import { compare, checkCorrections } from "./compare.mjs";
+import { readFileSync } from "node:fs";
+import { compare, checkCorrections, checkVerifiedRelease } from "./compare.mjs";
 const base = process.argv[2];
 assert(/^[a-f0-9]{40}$/.test(base), "Provide the full base commit SHA");
 assert(
   process.argv.length === 3 ||
-    (process.argv.length === 4 && process.argv[3] === "--corrections-only"),
+    (process.argv.length === 4 &&
+      ["--corrections-only", "--verified-release"].includes(process.argv[3])),
   "Unknown review option",
 );
 const git = (...args) =>
@@ -72,7 +74,7 @@ for (const [index, old] of mergedRecords.entries()) {
     );
   }
 }
-if (process.argv[3] === "--corrections-only") {
+if (["--corrections-only", "--verified-release"].includes(process.argv[3])) {
   assert.equal(
     git("rev-parse", "HEAD").trim(),
     base,
@@ -81,12 +83,71 @@ if (process.argv[3] === "--corrections-only") {
   assert.deepEqual(merges, formerMerges, "Merges need separate review");
   const changed = git("diff", "--no-renames", "--name-only", "-z", base, "--");
   const untracked = git("ls-files", "--others", "--exclude-standard", "-z");
-  checkCorrections(
-    previous,
-    records,
-    release.version,
-    (changed + untracked).split("\0").filter(Boolean),
-  );
+  const files = (changed + untracked).split("\0").filter(Boolean);
+  if (process.argv[3] === "--verified-release") {
+    const read = (file) => JSON.parse(readFileSync(file, "utf8"));
+    const originalIds = new Set(previous.map((r) => r.id));
+    const added = records.filter((r) => !originalIds.has(r.id));
+    let reviews = {};
+    if (added.length) {
+      const receipt = read(".local/verified-release.json");
+      assert.equal(receipt.base, base, "Stale event comparison");
+      assert.equal(receipt.edition, release.version, "Wrong review edition");
+      reviews = receipt.additions;
+      assert.deepEqual(
+        Object.keys(reviews).sort(),
+        added.map((r) => r.id).sort(),
+        "Check every addition",
+      );
+    }
+    const notices = read("data/notices.json");
+    checkVerifiedRelease(
+      previous,
+      records,
+      release.version,
+      files,
+      reviews,
+      notices,
+    );
+    const hosts = read("data/publishers.json");
+    const brands = read("src/brands.json");
+    const oldHosts = prior("data/publishers.json", []);
+    const oldBrands = prior("src/brands.json", {});
+    const touched = records.filter((r) =>
+      files.includes("data/incidents/" + r.id + ".json"),
+    );
+    const oldNotices = prior("data/notices.json", {});
+    for (const host of oldHosts)
+      assert(hosts.includes(host), "Removed publisher");
+    for (const host of hosts)
+      assert(
+        oldHosts.includes(host) ||
+          touched.some((r) =>
+            r.sources.some((s) => new URL(s.url).hostname === host),
+          ),
+        "Unrelated publisher " + host,
+      );
+    for (const [name, brand] of Object.entries(oldBrands))
+      assert.deepEqual(brands[name], brand, "Changed icon " + name);
+    for (const name of Object.keys(brands))
+      assert(
+        Object.hasOwn(oldBrands, name) ||
+          touched.some((r) => r.organisation === name),
+        "Unrelated icon " + name,
+      );
+    for (const key of new Set([
+      ...Object.keys(oldNotices),
+      ...Object.keys(notices),
+    ])) {
+      assert(Object.hasOwn(notices, key), "Removed guidance " + key);
+      if (!touched.some((r) => r.id === key))
+        assert.deepEqual(
+          notices[key],
+          oldNotices[key],
+          "Unrelated notice " + key,
+        );
+    }
+  } else checkCorrections(previous, records, release.version, files);
 }
 const stillActive = previous.filter(
   (old) => !merges.some((m) => m.id === old.id),
