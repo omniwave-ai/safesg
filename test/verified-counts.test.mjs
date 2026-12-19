@@ -1347,3 +1347,73 @@ test("Four-week review separates search counts, address changes and later report
   for (const [a, b] of [["SG-3332", "SG-5221"], ["SG-5221", "SG-3332"]])
     assert(after.get(a).related.includes(after.get(b).organisation));
 });
+
+test("Customer emails, public disclosures and the scope of employee data theft stay separate", () => {
+  const snapshot = (n) => {
+    const { files } = unpack("data/editions/2026-12-19." + n + ".json.gz");
+    return new Map(
+      JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]),
+    );
+  };
+  const before = snapshot(2);
+  const after = snapshot(3);
+  const changed = ["SG-0037", "SG-0049", "SG-3187", "SG-3345", "SG-5296"];
+  assert.deepEqual([...after.keys()].sort(), [...before.keys()].sort());
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!changed.includes(id)) assert.deepEqual(r, old);
+    else {
+      assert.notDeepEqual(r, old);
+      assert.deepEqual(r.profile, derive(r, r.profile.facts));
+      assert.equal(r.profile.severity, old.profile.severity);
+      assert.deepEqual(r.profile.scale, old.profile.scale);
+      assert.equal(
+        r.geography.population_scope,
+        old.geography.population_scope,
+      );
+    }
+    for (const field of [
+      "uuid",
+      "disclosed",
+      "occurred",
+      "discovered",
+      "regulatory",
+      "impact",
+    ])
+      assert.deepEqual(r[field], old[field]);
+    if (id !== "SG-0049") assert.equal(r.notified, old.notified);
+  }
+  const mobile = after.get("SG-0049");
+  assert.equal(before.get(mobile.id).notified, null);
+  assert.equal(mobile.notified, "2026-12-17");
+  assert.equal(mobile.disclosed, "2026-12-18");
+  assert.equal(
+    mobile.citations.notified,
+    "https://myrepublic.net/sg/data-breach-faq/",
+  );
+  assert.equal(
+    mobile.sources.find((s) => s.url === mobile.citations.notified).date_basis,
+    "Page updated",
+  );
+  assert.equal(mobile.profile.scale.people, null);
+  const toll = after.get("SG-5296");
+  assert.match(toll.summary, /less than 2%/);
+  assert.match(
+    toll.summary,
+    /no evidence that the attacker took those employee records/,
+  );
+  assert.equal(toll.profile.scale.people, 1748);
+  assert.equal(toll.profile.exposure, "Loss of access");
+  assert.match(toll.geography.basis, /no breakdown by residence/);
+  assert.equal(after.get("SG-3187").discovered, null);
+  assert(!after.get("SG-3345").information.includes("Dates of birth"));
+  const lian = after.get("SG-0037");
+  assert.equal(lian.occurred, null);
+  for (const field of [
+    "Bank details",
+    "Dates of birth",
+    "Email addresses",
+    "Education",
+  ])
+    assert(lian.information.includes(field));
+});

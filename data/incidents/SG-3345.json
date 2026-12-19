@@ -7,7 +7,7 @@
   ],
   "sector": "Retail",
   "title": "Warranty registration responses visible online",
-  "summary": "A registration form for TCL products made submitted details publicly accessible. The regulator’s later estimate was higher than the initial complaint suggested.",
+  "summary": "A TCL warranty form exposed names, phone numbers, email addresses and age ranges. A complainant first alerted the company on 19 December 2022. The form remained open until the PDPC intervened. The regulator estimated that about 1,337 people were affected.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -36,7 +36,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jw-premium-and-exclusive-pte-ltd",
-      "published": "2024-07-04"
+      "published": "2024-07-04",
+      "role": "Official finding",
+      "scope": "The complaint mentioned over 900 responses. The PDPC later estimated that about 1,337 people were affected. The form collected age ranges."
     }
   ],
   "updates": [],
@@ -112,6 +114,12 @@
       "edition": "2026-12-16.11",
       "field": "discovered",
       "reason": "The customer first alerted the organisation on 19 December. The complaint to the PDPC followed in March.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jw-premium-and-exclusive-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.3",
+      "field": "summary",
+      "reason": "The PDPC identifies the exposed fields and distinguishes the initial complaint from its later estimate. Age ranges do not establish dates of birth.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jw-premium-and-exclusive-pte-ltd"
     }
   ],

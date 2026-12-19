@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Public directory linked member photos to identity numbers",
-  "summary": "A collection of members’ profile images could be viewed online together with their NRIC or FIN numbers.",
+  "summary": "A vendor left a directory open on 24 June 2019. Anyone with the link could see members’ photos and the NRIC or FIN numbers in the filenames. A member found the directory and reported it to the PDPC on 2 July.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -33,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-civil-service-club",
-      "published": "2020-09-10"
+      "published": "2020-09-10",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 and 8 distinguish the day the vendor left access open from the day a member found the photos. The decision gives no date for a public announcement by the club."
     }
   ],
   "updates": [],
@@ -108,6 +110,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers Civil Service Club membership. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-civil-service-club"
+    },
+    {
+      "edition": "2026-12-19.3",
+      "field": "summary",
+      "reason": "The decision dates a member’s discovery and complaint to 2 July 2019. It does not say when the club first learned of the exposure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-civil-service-club"
     }
   ],

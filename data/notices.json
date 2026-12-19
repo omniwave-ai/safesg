@@ -242,15 +242,16 @@
   },
   "SG-0049": {
     "reviewed": "2026-12-19",
-    "stage": "Contact confirmed",
-    "who": "Current and former MyRepublic mobile customers. MyRepublic began emailing affected customers. Broadband-only customers were unaffected.",
+    "stage": "Direct notice",
+    "who": "MyRepublic says it emailed affected current and former mobile customers on 17 December. Customers with broadband only were unaffected.",
     "what": "Names, NRIC or FIN numbers, phone numbers and email addresses. Some uploaded documents also leaked. MyRepublic said banking information, card details and passwords were unaffected.",
     "action": "If a message refers to this incident, check it through MyRepublic’s usual support channel before giving anyone details. Check your account for unfamiliar activity.",
     "help": "Use the FAQ linked in MyRepublic’s mobile breach notice or contact its support team directly.",
     "sources": [
       "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
       "https://www.asiaone.com/singapore/myrepublic-security-data-breach",
-      "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach"
+      "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
+      "https://myrepublic.net/sg/data-breach-faq/"
     ]
   },
   "SG-0050": {

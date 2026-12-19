@@ -9,7 +9,7 @@
   ],
   "sector": "Professional services",
   "title": "Group ransomware attack affected Singapore personnel files",
-  "summary": "The encrypted server held records of 1,748 current and former employees. Seven had extra information on file, including identity, emergency contact and medical details. The companies found no evidence of theft from this server.",
+  "summary": "On 3 May 2020, an attacker took less than 2% of the data on an Australian server and encrypted files. The server held records of 1,748 current and former employees. The companies found no evidence that the attacker took those employee records. Seven employees had extra details on file, including identity, emergency contact and medical information.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others",
-      "published": "2022-05-19"
+      "published": "2022-05-19",
+      "role": "Official finding",
+      "scope": "Paragraphs 9–11 describe the employee records. Paragraphs 14–16 confirm data theft from the Australian server and explain why the companies found no evidence that the stolen files included those employee records."
     }
   ],
   "updates": [],
@@ -162,11 +164,23 @@
       "field": "profile",
       "reason": "Paragraphs 10–11 distinguish seven employees with extra information, including identity documents, emergency contacts and medical details.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
+    },
+    {
+      "edition": "2026-12-19.3",
+      "field": "summary",
+      "reason": "The previous wording ruled out evidence of theft from the whole server. The PDPC decision confirms theft of some server data. The finding of no evidence applies to the employee records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
+    },
+    {
+      "edition": "2026-12-19.3",
+      "field": "geography",
+      "reason": "The previous wording ruled out evidence of theft from the whole server. The PDPC decision confirms theft of some server data. The finding of no evidence applies to the employee records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others",
-    "basis": "The count covers staff records from four Singapore operations held on a server in Australia. The count measures disruption to the companies’ personnel records. Investigators found no evidence of theft.",
+    "basis": "The server in Australia held records for 1,748 current and former employees of four Singapore companies. That figure counts people whose records were encrypted. The decision gives no breakdown by residence.",
     "comparisons": [],
     "scope": "Singapore service",
     "population_scope": "Singapore service",

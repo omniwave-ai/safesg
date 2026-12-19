@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Construction",
   "title": "Ransomware encrypted files holding employee details",
-  "summary": "The PDPC recorded one incident across several subsidiaries. The files held information about 1,384 current and 3,617 former employees.",
+  "summary": "Around 26 December 2024, ransomware encrypted employee files at several Lian Beng Group subsidiaries. The records covered 1,384 current employees and 3,617 former employees.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -14,7 +14,11 @@
     "Contact details",
     "Employment",
     "Addresses",
-    "Identity documents"
+    "Identity documents",
+    "Bank details",
+    "Email addresses",
+    "Dates of birth",
+    "Education"
   ],
   "impact": {
     "value": 5001,
@@ -37,7 +41,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-lian-beng-group-pte-ltd-and-subsidiaries",
-      "published": "2026-02-26"
+      "published": "2026-02-26",
+      "role": "Official finding",
+      "scope": "The PDPC dates the attack to around 26 December 2024 and the report to the regulator to 27 December. The encrypted files included bank account numbers, email addresses, dates of birth and education certificates."
     }
   ],
   "updates": [],
@@ -96,6 +102,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-lian-beng-group-pte-ltd-and-subsidiaries",
       "reason": "Employees across the affected subsidiaries. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-19.3",
+      "field": "summary",
+      "reason": "The PDPC lists additional fields in the encrypted records and gives an approximate incident date. Encryption alone does not establish that anyone copied the files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-lian-beng-group-pte-ltd-and-subsidiaries"
+    },
+    {
+      "edition": "2026-12-19.3",
+      "field": "information",
+      "reason": "The PDPC lists additional fields in the encrypted records and gives an approximate incident date. Encryption alone does not establish that anyone copied the files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-lian-beng-group-pte-ltd-and-subsidiaries"
     }
   ],
   "geography": {

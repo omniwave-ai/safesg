@@ -22,7 +22,7 @@
     "Email addresses"
   ],
   "disclosed": "2026-12-18",
-  "notified": null,
+  "notified": "2026-12-17",
   "sources": [
     {
       "publisher": "MyRepublic",
@@ -44,6 +44,14 @@
       "published": "2026-12-19",
       "role": "Original investigation",
       "scope": "MyRepublic said it detected access on 14 December and notified the PDPC on 17 December. The regulator confirmed that it was investigating. The 2021 incident involved a different system."
+    },
+    {
+      "publisher": "MyRepublic",
+      "url": "https://myrepublic.net/sg/data-breach-faq/",
+      "published": "2026-12-19",
+      "role": "Organisation notice",
+      "scope": "The customer FAQ says MyRepublic emailed affected mobile customers on 17 December. The date shown here is the FAQ update in Singapore time. The company dated its public statement 18 December.",
+      "date_basis": "Page updated"
     }
   ],
   "assessment": {
@@ -58,7 +66,8 @@
   "citations": {
     "occurred": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
     "discovered": "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
-    "disclosed": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/"
+    "disclosed": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
+    "notified": "https://myrepublic.net/sg/data-breach-faq/"
   },
   "geography": {
     "source": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
@@ -100,5 +109,13 @@
     "severity": "High",
     "reason": "The reported fields include identity documents, which could be linked to individuals.",
     "possible": "Identity misuse"
-  }
+  },
+  "revisions": [
+    {
+      "edition": "2026-12-19.3",
+      "field": "notified",
+      "reason": "The updated FAQ dates customer emails to 17 December. The public statement dated 18 December described plans to email customers without giving a send date.",
+      "source": "https://myrepublic.net/sg/data-breach-faq/"
+    }
+  ]
 }
