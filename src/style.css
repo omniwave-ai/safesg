@@ -287,6 +287,17 @@ article .lead {
   margin: 0;
   max-width: 720px;
 }
+.overview .guide-link {
+  display: inline-block;
+  margin-inline-start: 0.5em;
+}
+@media (max-width: 760px) {
+  .overview .guide-link {
+    display: block;
+    width: fit-content;
+    margin: 2px 0 0;
+  }
+}
 h1:first-child {
   margin-top: 0;
 }
@@ -3865,7 +3876,7 @@ article.library {
   margin: 14px 0;
   display: grid;
 }
-#notice-matches a {
+:is(#notice-matches, #evidence-matches) a {
   display: flex;
   gap: 12px;
   padding: 12px 0;
@@ -3873,7 +3884,7 @@ article.library {
   font-weight: 600;
   color: #214d9d;
 }
-#notice-matches a small {
+:is(#notice-matches, #evidence-matches) a small {
   display: block;
   font-family: Inter, sans-serif;
   font-size: var(--label-size);

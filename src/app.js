@@ -1,4 +1,9 @@
-import { newsroom, editorial, datasetCitation } from "./reference.js";
+import {
+  aboutPage,
+  newsroom,
+  editorial,
+  datasetCitation,
+} from "./reference.js";
 import { researchPage } from "./research.js";
 import briefs from "../data/briefs.json" with { type: "json" };
 import { chartCSV } from "./chart-export.js";
@@ -221,14 +226,7 @@ const pages = {
  <p>People can appear in more than one incident. A Singapore service may include overseas users. Never add subsets to totals or combine counts of people with accounts, bookings or records. <a href="#method">Read the assessment rules →</a></p></details>
  <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details>`;
   },
-  about: `<h1>About SafeSG</h1><p>SafeSG helps people understand data breaches affecting Singapore, check the evidence and decide what to do next.</p>
- <p><a href="#newsroom">For journalists</a> · <a href="#research">For researchers</a> · <a href="#worklists">Help verify a fact</a></p>
- <h2>What belongs here?</h2><p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. We link to the <a href="#sources">original evidence</a> and welcome <a href="#contribute">corrections</a>.</p>
- <h2>How SafeSG works</h2><p>We check public notices, filings, reporting and regulatory publications. AI helps identify leads for a private review queue. New incidents need human review. Codex can update existing records from verified sources. Each correction has a citation and a revision history.</p>
- <p>We publish a research edition. Independent review of the full register is still pending. Each record links to its evidence, and <a href="#releases">saved editions</a> preserve earlier findings.</p>
- <p><a href="https://verisframework.org/veris-overview.html">VERIS</a> and its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired how we describe incidents and review contributions. SafeSG uses its own Singapore-focused format. <a href="#method">Read our methodology →</a></p>
- <p>01 Digital supports SafeSG. We have no government affiliation. <a href="https://github.com/omniwave-ai/safesg">Explore the open-source project →</a></p>
- <p>${payload.compact ? '<a href="offline.html" download>Download the offline edition</a> · <a href="THIRD-PARTY.txt">Credits</a>' : ""}</p>`,
+  about: aboutPage(payload.compact === true),
   get contribute() {
     return contributionPage(records, requests, parsed()[1], pack);
   },

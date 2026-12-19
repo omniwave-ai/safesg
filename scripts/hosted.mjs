@@ -107,6 +107,7 @@ try {
       0,
     );
     assert.equal(await p.locator("header nav a[href='#notices']").count(), 1);
+    assert.equal(await p.locator('header a[href="#contribute"]').count(), 1);
     for (const path of [
       "sources",
       "data",
@@ -219,6 +220,30 @@ try {
         assert.match(text, /PDPC published the outcome/i);
       }
     }
+    // A nested two-column grid used to squeeze the first description into
+    // a few letters on desktop even though the page itself did not overflow.
+    for (const section of ["about", "newsroom", "research"]) {
+      await go(section, ".metric-lines dd");
+      const readable = await p
+        .locator(".metric-lines")
+        .first()
+        .evaluate((list) =>
+          Array.from(list.querySelectorAll("dd")).every(
+            (dd) => dd.clientWidth >= list.clientWidth / 2,
+          ),
+        );
+      assert(readable, section + " descriptions at " + width);
+    }
+    await go("contribute?new=1", "#evidence-finder");
+    await p.fill("#evidence-finder", "lovebonito");
+    await p.click('#evidence-matches a[href="#contribute?id=SG-3225"]');
+    await p.waitForSelector(".task-help");
+    assert.match(await p.innerText(".task-help"), /SG-3225/);
+    assert.doesNotMatch(p.url(), /lovebonito/i);
+    const form = new URL(
+      await p.getAttribute(".contribution-actions a", "href"),
+    );
+    assert.match(form.searchParams.get("record"), /SG-3225$/);
     await go("sources", ".sourceList");
     assert.match(await p.innerText("main"), /How we count/);
     await go("archive", "#reports .publication");
@@ -306,12 +331,28 @@ try {
     console.log("Hosted", width, "passed. Compressed HTML", bytes);
   }
   const p = await b.newPage({ javaScriptEnabled: false });
-  await p.route("**/*", (r) =>
-    r.fulfill({
-      path: "dist/" + (r.request().url().slice(origin.length) || "index.html"),
-    }),
-  );
+  p.setDefaultTimeout(5000);
+  // Match the standalone page routes served by the live host.
+  const fileFor = (url) => {
+    assert(url.startsWith(origin));
+    const name = new URL(url).pathname.slice(1) || "index";
+    return "dist/" + (name.includes(".") ? name : name + ".html");
+  };
+  await p.route("**/*", (r) => r.fulfill({ path: fileFor(r.request().url()) }));
+  const checkNavigation = async () => {
+    const links = await p
+      .locator("header a, footer a")
+      .evaluateAll((items) => items.map((a) => a.href));
+    for (const href of links) {
+      if (!href.startsWith(origin)) continue;
+      assert(fs.existsSync(fileFor(href)), href);
+      const target = new URL(href);
+      if (target.hash && target.pathname === new URL(p.url()).pathname)
+        assert.equal(await p.locator(target.hash).count(), 1, href);
+    }
+  };
   await p.goto(origin);
+  await checkNavigation();
   // Layout-shift observers can miss a jump when the whole list is replaced.
   for (const [width, live] of enhanced) {
     await p.setViewportSize({ width, height: 900 });
@@ -327,6 +368,24 @@ try {
     await p.locator('#register a[href^="incidents/"]').count(),
     records.length,
   );
+  await checkNavigation();
+  await p.click('footer a[href="#archive"]');
+  assert.equal(await p.locator("#archive:target li a").count(), archive.length);
+  await p.click('header a[href="about.html"]');
+  await checkNavigation();
+  await p.click('header a[href="contribute"]');
+  assert.equal(new URL(p.url()).pathname, "/contribute");
+  await p.click('footer a[href="newsroom"]');
+  assert.equal(new URL(p.url()).pathname, "/newsroom");
+  await p.click('footer a[href="research"]');
+  assert.equal(new URL(p.url()).pathname, "/research");
+  await p.click('footer a[href="api"]');
+  assert.equal(
+    await p.locator('main a[href="api/v1/incidents.json"]').count(),
+    1,
+  );
+  await p.click('footer a[href="read.html#archive"]');
+  assert.equal(await p.locator("#archive:target li a").count(), archive.length);
   await p.close();
   assert.deepEqual(errors, []);
 } finally {

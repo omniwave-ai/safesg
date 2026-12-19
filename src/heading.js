@@ -13,7 +13,7 @@ import { reviews } from "./notices.js";
 export function heading(records, end, latest, patterns = false, library) {
   return `<section class=intro>
  <h1>${patterns ? "Patterns in the data" : "Singapore’s breach timeline"}</h1>
- <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : records.length + " incidents as of " + end}</p>
+ <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `${records.length} incidents as of ${end} <a class="guide-link" href="${library ? "guide" : "#guide"}">What to do after a breach →</a>`}</p>
  ${patterns ? "" : featuredGuidance()}
  ${library ? '<div class="first-load"><a href="read.html#register">Browse the full register →</a></div>' : ""}
  ${!patterns && latest.length ? `<div class="followups" role="region" aria-label="Recent updates">${latest.map(({ record: r, text, date, label }) => `<a href="#${r.id}" data-day="${date}">${brand(r, { eager: true, library })}<span><b>${format(date, false)}${label ? " " + label : ""}</b> · ${esc(text)} <span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>`;

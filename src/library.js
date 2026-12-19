@@ -68,7 +68,7 @@ function archivePage(editions, release, merges) {
    .join("")}
  <h2>Reproduce a result</h2><p>Save the edition number and filters with your analysis. Compare your file’s SHA-256 with the manifest for that edition. The <a href="releases/index.json">release index</a> lists each directory and its manifest checksum.</p>`;
 }
-function apiPage(records, release) {
+export function apiPage(records, release, offline = false) {
   const example = records[0].id;
   const links = [
     ["index.json", "Current edition, coverage and links"],
@@ -81,7 +81,7 @@ function apiPage(records, release) {
     ["worklists.json", "Contributor tasks and incident IDs"],
   ];
   return `<h1>Read-only API</h1><p>Download the register and its supporting evidence as JSON. Edition ${esc(release.version)} contains ${entryCount(records.length)}. <a href="#research">Research downloads →</a></p>
- <p class=note>${location.protocol === "file:" ? "You’re viewing a local copy. Open the files below or serve the site locally to try the example." : "Use GET requests from this site’s origin. No key is required."}</p>
+ <p class=note>${offline ? "You’re viewing a local copy. Open the files below or serve the site locally to try the example." : "Use GET requests from this site’s origin. No key is required."}</p>
  ${links.map(([path, label]) => `<div class=resource-row><a href="api/v1/${path}"><code>api/v1/${path}</code></a><span>${label}</span></div>`).join("")}
  <h2>Read an incident</h2><p>With the site served over HTTP, run this JavaScript on the site. Each summary has a record path relative to the API directory.</p>
  <pre class=api-code><code>const api = new URL("./api/v1/", location.href)
@@ -117,7 +117,8 @@ export function mountLibrary(
   const target = group && records.find((r) => r.id === p.id);
   let html = "";
   if (page === "releases") html = archivePage(editions, release, merges);
-  else if (page === "api") html = apiPage(records, release);
+  else if (page === "api")
+    html = apiPage(records, release, location.protocol === "file:");
   else if (target) {
     const state = { q: p.q, group: p.group, page: p.page };
     html = historyPage(groups, groups.get(target.organisation), {

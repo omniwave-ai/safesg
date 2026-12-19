@@ -1,5 +1,5 @@
-import { esc, format } from "./model.js";
-import { brand } from "./reading.js";
+import { esc, format, listingDate, searchRecords } from "./model.js";
+import { brand, searchBox, caption } from "./reading.js";
 import { populationText } from "./geography.js";
 import { byLatest, workTypes } from "./public-data.js";
 
@@ -134,13 +134,16 @@ const reference = (s, label) =>
   s
     ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
     : "";
-function starters(records, pack) {
+export function starters(records, pack) {
   return starterTasks
     .map((t) => {
       const r = records.find((x) => x.id === t.id);
       if (!r) return "";
       const source = sourceFor(r, t);
-      return `<li><a class=starter-link href="${esc(pack("contribute", { task: "starter", id: r.id }))}">${brand(r)}<b>${esc(r.organisation)}</b> · ${esc(t.title)} →</a>
+      const href = pack
+        ? pack("contribute", { task: "starter", id: r.id })
+        : "incidents/" + r.id + ".html";
+      return `<li><a class=starter-link href="${esc(href)}">${pack ? brand(r) : ""}<b>${esc(r.organisation)}</b> · ${esc(t.title)} →</a>
       <p>${esc(t.guide)}</p>${reference(source, t.publisher + " · " + format(t.day))}</li>`;
     })
     .join("");
@@ -186,6 +189,31 @@ function example(records) {
     <p>One useful finding would be “Use 19 June 2024 for the public disclosure. The first SGX filing names the same Singapore membership service.” Include the filing link.</p></details>`;
 }
 
+// Search the full edition locally. Only the chosen public ID travels to the form.
+function findIncident() {
+  return `<h2>Is the incident already here?</h2>
+    <p>Search all years by organisation, service or incident ID. Choose a match to correct it, or continue below to suggest a new incident.</p>
+    <div class="filter-row notice-search">${searchBox("evidence-finder", "all incidents for a correction")}</div>
+    <div id="evidence-matches" aria-live="polite"></div>`;
+}
+
+export function correctionMatches(records, query) {
+  if (!query.trim()) return "";
+  const rows = records.filter(searchRecords(query)).sort(byLatest);
+  if (!rows.length)
+    return "<p>No matches. Try a different name or share the public source below.</p>";
+  const links = rows
+    .slice(0, 5)
+    .map(
+      (r) =>
+        `<a href="#contribute?id=${esc(r.id)}">${brand(r)}<span>${esc(r.organisation)} · ${r.id}<small>${r.disclosed ? "Disclosed" : "PDPC publication"} ${format(listingDate(r))} · ${esc(caption(r))}</small></span></a>`,
+    )
+    .join("");
+  return rows.length > 5
+    ? `<p>Showing the latest 5 of ${rows.length} matches. Add a name or ID to narrow the results.</p>${links}`
+    : links;
+}
+
 export function contributionPage(records, requests, p, pack) {
   const selection = contributionData(records, p);
   const { record, issue, email } = selection;
@@ -204,8 +232,8 @@ export function contributionPage(records, requests, p, pack) {
     <p><a href="#worklists">Browse all contributor tasks →</a></p>`;
   return `<div class=contribution>
     <h1>Help improve SafeSG</h1>
-    <p>One public source and one sentence can help verify a date, a figure or a missing incident. No coding required.${!record && !p.new ? ' <a href="#contribute?new=1">Already have a source? Share it →</a>' : ""}</p>
-    ${focus(selection, p, pack)}
+    <p>A public source and one sentence can help correct the record. You don’t need to write code or have a GitHub account.${!record && !p.new ? ' <a href="#contribute?new=1">Already have a source? Start here →</a>' : ""}</p>
+    ${p.new && !record ? findIncident() : focus(selection, p, pack)}
     ${record || p.new ? "" : start}
     <h2>Share one finding</h2>
     <p>Give the source link, publication date and Singapore connection. Point to the passage and explain what it establishes. For a count, specify the unit, location and any uncertainty.</p>
@@ -232,6 +260,13 @@ export function contributionPage(records, requests, p, pack) {
 
 export function bindContribution(root, records, version, p, download) {
   const template = evidenceTemplate(contributionData(records, p), version);
+  const finder = root.querySelector("#evidence-finder");
+  if (finder) {
+    const matches = root.querySelector("#evidence-matches");
+    finder.oninput = () => {
+      matches.innerHTML = correctionMatches(records, finder.value);
+    };
+  }
   const copy = root.querySelector("#copy-note");
   const result = root.querySelector("#copy-result");
   root.querySelector("#suggest").onclick = () =>

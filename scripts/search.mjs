@@ -1,7 +1,9 @@
 import briefs from "../data/briefs.json" with { type: "json" };
+import { starters, contributionData } from "../src/contribute.js";
+import { apiPage } from "../src/library.js";
 import { researchPage } from "../src/research.js";
 import { methodology } from "../src/impact-view.js";
-import { newsroom, editorial } from "../src/reference.js";
+import { aboutPage, newsroom, editorial } from "../src/reference.js";
 import { organisations } from "../src/public-data.js";
 import { canonicalOrganisation, organisationSlug } from "../src/pages.js";
 import {
@@ -176,18 +178,31 @@ export function sectionPreview(key, records, release) {
     html
       .replace(/href="#(SG-\d+)"/g, 'href="incidents/$1"')
       .replace(
-        /href="#(newsroom|research|worklists|data|api|contribute|releases|organisations|sources|method)"/g,
+        /href="#(newsroom|research|worklists|data|api|contribute|releases|organisations|sources|method|notices|guide)"/g,
         (_, p) => 'href="' + (p === "method" ? "methodology" : p) + '"',
       )
       .replace(
         /href="#(register|archive|impact|patterns)/g,
         'href="index.html#$1',
       );
+  if (key === "about") return routes(aboutPage());
+  if (key === "api") return routes(apiPage(records, release));
   if (key === "methodology") return routes(methodology + editorial);
   if (key === "newsroom") return routes(newsroom(records, release));
   if (key === "research") return routes(researchPage(release, briefs));
-  if (key === "contribute")
-    return '<h1>Help improve SafeSG</h1><p>Send a public source, incident ID and the specific fact it supports. Leave out personal data, leaked files and confidential material.</p><p><a href="https://github.com/omniwave-ai/safesg/issues/new?template=evidence.yml">Submit public evidence on GitHub</a> or email <a href="mailto:hello@01-digital.com?subject=SafeSG%20evidence">01 Digital’s general inbox</a>.</p>';
+  if (key === "contribute" || key === "worklists") {
+    const { issue, email } = contributionData(records, {});
+    return `<div class="contribution">
+      <h1>${key === "contribute" ? "Help improve SafeSG" : "Contributor tasks"}</h1>
+      <p>Start with one public source. <a href="read.html#register">Check all years</a> for the same incident and include its ID if you find it.</p>
+      <h2>Try one small check</h2>
+      <ul class="starter-list">${starters(records)}</ul>
+      <h2>Share one finding</h2>
+      <p>Give the public link, publication date, Singapore connection and the fact you can verify. Leave out personal data, private messages and leaked files.</p>
+      <p><a href="${esc(issue)}">Open the public GitHub form</a> or email <a href="${esc(email)}">01 Digital’s general inbox</a>. No coding required. An editor checks contributions before publication.</p>
+      <p><a href="api/v1/worklists.json">All contributor tasks (JSON)</a></p>
+    </div>`;
+  }
   if (key === "guide")
     return guide
       .replace('href="#notices"', 'href="notices"')
@@ -217,9 +232,6 @@ export function sectionPreview(key, records, release) {
       " incidents have dated disclosures and " +
       count +
       ' have a PDPC publication. A record can have both.</p><p><a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> · <a href="https://www.channelnewsasia.com/topic/data-breach">CNA reports</a></p>';
-  else if (key === "about")
-    content =
-      '<p>SafeSG is an independent open project supported by 01 Digital. It uses <a href="https://verisframework.org/">VERIS</a> concepts for incident classification.</p><p><a href="newsroom">For journalists</a> · <a href="research">For researchers</a> · <a href="methodology">Methodology</a> · <a href="contribute">Contribute</a></p>';
   else if (key === "patterns") {
     const counts = new Map();
     for (const r of news)

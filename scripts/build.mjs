@@ -134,19 +134,30 @@ const clock = (
     minify: true,
   })
 ).outputFiles[0].text;
+// Serve usable links even when the app never starts. Only the hosted app
+// promotes these destinations to its existing in-page routes.
+const hostedRoute = (_, route) => {
+  const href =
+    {
+      register: "./",
+      method: "methodology",
+      archive: "read.html#archive",
+    }[route] || route;
+  return `href="${href}" data-route="${route}"`;
+};
 const footer = (id, view = "offline") => {
   let html = scannerFooter(health, id, false, !!id || view === "organisation");
-  // The offline app uses fragments. Static reader links to interactive tools
-  // need to leave the reader, while the website has standalone page routes.
   if (view === "web")
-    html = html.replace(
-      /<a href="#(guide|notices|sources|data|organisations)">/g,
-      '<a href="$1">',
-    );
+    html = html
+      .replace(
+        /<a href="#(guide|notices|sources|data|organisations)">/g,
+        '<a href="$1">',
+      )
+      .replace(/href="#([a-z]+)"/g, hostedRoute);
   if (view === "reader")
     html = html.replace(
-      /href="#(worklists|releases|organisations|archive|api|guide|newsroom|research)"/g,
-      'href="index.html#$1"',
+      /href="#(worklists|releases|organisations|api|guide|newsroom|research)"/g,
+      'href="$1.html"',
     );
   if (!id && view === "offline")
     html = html.replace(
@@ -475,18 +486,26 @@ write(
     read("dist/THIRD-PARTY.txt").replaceAll("--", "—") +
     " -->",
 );
+const publicationIndex = `<article id="archive"><h1>PDPC index</h1>
+<p>Dates show when the PDPC published each outcome. Some publications cover multiple incidents or findings of no breach. <a href="publications.json" download>Download the index (JSON)</a></p>
+<ul>${archive
+  .map(
+    (item) =>
+      `<li>${format(item.published)} · <a href="${esc(item.url)}">${esc(item.subject)}</a> · ${esc(item.type)}</li>`,
+  )
+  .join("")}</ul></article>`;
 write(
   "read.html",
   iconsIn(
     shell("reader")
       .split("<script id=payload")[0]
       .replace(/<title>.*?<\/title>/, () => metadata("read"))
-      .replace("FALLBACK", () =>
-        offline.replace(/^<noscript>|<\/noscript>$/g, ""),
+      .replace(
+        "FALLBACK",
+        () =>
+          offline.replace(/^<noscript>|<\/noscript>$/g, "") + publicationIndex,
       )
-      .replaceAll('href="#about"', 'href="index.html#about"')
-      .replaceAll('href="#patterns"', 'href="#register"')
-      .replaceAll('href="#impact"', 'href="#method"'),
+      .replace(/href="#(about|patterns|impact|releases)"/g, 'href="$1.html"'),
   ),
 );
 const web = {
@@ -500,7 +519,9 @@ const web = {
   compact: true,
   base: editions.find((e) => e.version === release.version)?.path || "",
 };
-const hostedJS = await script(marks);
+const hostedJS =
+  'for(const a of document.querySelectorAll("header [data-route], footer [data-route]"))a.href="#"+a.dataset.route;' +
+  (await script(marks));
 searchFiles(write, records, release, modified, [...reportFiles]);
 for (const page of [
   "index",
@@ -536,18 +557,7 @@ for (const page of [
     )
     .replace(
       /<header>.*?<\/header>/s,
-      (header) =>
-        init +
-        header.replace(
-          /href="#(register|about|patterns|impact|notices|data)"/g,
-          (_, route) =>
-            'href="' +
-            (route === "register" ? "./" : route) +
-            '" data-route="' +
-            route +
-            '"',
-        ) +
-        '<script>for(const a of document.querySelectorAll("header [data-route]"))a.href="#"+a.dataset.route</script>',
+      (header) => init + header.replace(/href="#([a-z]+)"/g, hostedRoute),
     );
   write(page + ".html", site);
 }

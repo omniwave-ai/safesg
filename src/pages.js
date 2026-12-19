@@ -62,7 +62,7 @@ export const pagesMeta = {
   ],
   about: [
     "About SafeSG and Its Open Data",
-    "Learn how SafeSG records data breaches affecting Singapore, checks original sources and uses VERIS concepts.",
+    "SafeSG is an open-source record of data breaches linked to Singapore. Check a notice, trace a source, reuse the data or help verify a fact.",
   ],
   guide: [
     "What to Do After a Data Breach in Singapore",

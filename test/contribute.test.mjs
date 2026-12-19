@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { records, release, requests } from "../scripts/load.mjs";
 import {
   starterTasks,
+  correctionMatches,
   contributionPage,
   contributionData,
   contributionLink,
@@ -11,6 +12,8 @@ import {
   evidenceTemplate,
   bindContribution,
 } from "../src/contribute.js";
+import { sectionPreview } from "../scripts/search.mjs";
+import { aboutPage } from "../src/reference.js";
 import { taskCount } from "../src/library.js";
 import { workCSV, workTypes } from "../src/public-data.js";
 
@@ -191,4 +194,48 @@ test("Task counts and CSV preserve non-person units, qualifiers and unknowns", (
     }),
     /up to 125 people · Possible extent only/,
   );
+});
+
+test("The correction finder searches across years and only links public incident IDs", () => {
+  const html = contributionPage(records, requests, { new: "1" }, pack);
+  assert.match(html, /id="evidence-finder"/);
+  assert.doesNotMatch(
+    contributionPage(records, requests, { id: "SG-3225" }, pack),
+    /id="evidence-finder"/,
+  );
+  assert.equal(correctionMatches(records, " "), "");
+  const rejected = correctionMatches(records, "<img src=x>");
+  assert.match(rejected, /No matches/);
+  assert.doesNotMatch(rejected, /<img/);
+  const matches = correctionMatches(records, "lovebonito");
+  assert.deepEqual(
+    [...matches.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
+    ["#contribute?id=SG-0026", "#contribute?id=SG-3225"],
+  );
+  assert.match(correctionMatches(records, "LingoAce"), /id=SG-5132/);
+  assert.match(correctionMatches(records, "SG-3225"), /2019/);
+  const many = correctionMatches(records, "SG-");
+  assert.match(many, /latest 5/);
+  assert.equal(many.match(/href=/g).length, 5);
+});
+
+test("The public mission and real starter sources are available before the app loads", () => {
+  const about = sectionPreview("about", records, release);
+  assert.equal(
+    about.replace(
+      /href="(guide|notices|newsroom|research|contribute|methodology|data|sources|releases)"/g,
+      (_, key) => 'href="#' + (key === "methodology" ? "method" : key) + '"',
+    ),
+    aboutPage(),
+  );
+  assert.doesNotMatch(about, /href="#/);
+  assert.doesNotMatch(aboutPage(false), /offline.html/);
+  for (const route of ["contribute", "worklists"]) {
+    const section = sectionPreview(route, records, release);
+    for (const { id } of starterTasks)
+      assert(section.includes("incidents/" + id + ".html"));
+    assert.match(section, /read.html#register/);
+    assert.match(section, /mailto:/);
+    assert.doesNotMatch(section, /data:image/);
+  }
 });

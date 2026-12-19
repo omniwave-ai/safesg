@@ -16,15 +16,21 @@
   font-weight: 550;
 }
 .metric-lines {
+  /* Grouped terms and descriptions lay out each row inside its own div. */
+  display: block;
+  padding-block: 4px;
   margin: 10px 0 22px;
   font-size: var(--text-size);
 }
 .metric-lines > div {
   display: grid;
-  grid-template-columns: minmax(150px, 30%) 1fr;
+  grid-template-columns: minmax(150px, 30%) minmax(0, 1fr);
   gap: 20px;
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
+}
+.metric-lines > div:last-child {
+  border-bottom: none;
 }
 .metric-lines dt {
   font-weight: 600;
