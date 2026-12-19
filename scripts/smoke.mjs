@@ -173,11 +173,26 @@ try {
   report.organisations = directory.organisations.length;
   report.editions = changes.length;
   report.updates = keys.length;
-  const brief = [...listed].find((u) => u.startsWith(base + "reports/"));
-  if (brief) {
+  const reports = [...listed].filter((u) => u.startsWith(base + "reports/"));
+  const notices = "reports/2026-12-19-notices";
+  check(listed.has(base + notices), "Notice review missing from sitemap");
+  for (const brief of reports) {
     const route = brief.slice(base.length);
+    if (route === notices) {
+      const [page, table] = await Promise.all([
+        get(route),
+        get(route + ".csv"),
+      ]);
+      check(
+        page.includes('href="/' + route + '.csv"') &&
+          table.includes('"review_sources"') &&
+          table.toString().trim().split("\n").length === 20,
+        "Notice review or evidence rows missing",
+      );
+      continue;
+    }
     if (!/^reports\/\d{4}-q[1-4]$/.test(route))
-      throw Error("Invalid quarterly path");
+      throw Error("Invalid report path");
     const [page, table] = await Promise.all([get(route), get(route + ".csv")]);
     check(
       page.includes('class="brief-entry"') &&
@@ -186,6 +201,7 @@ try {
       "Quarterly report or CSV missing",
     );
   }
+  report.reports = reports.length;
   const names = Object.keys(manifest.sha256);
   check(
     names.length > 0 &&
