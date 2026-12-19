@@ -67,6 +67,8 @@ assert(
   ),
 );
 const pilot = read(pilotPath + ".html");
+// WebKit applies script-src to the site's empty prefetch policy.
+assert(pilot.includes("script-src " + origin + "navigation.json;"));
 assert(read("methodology.html").includes('href="' + origin + pilotPath + '"'));
 assert.equal(pilot.match(/class="factor"/g)?.length, 5);
 assert(pilot.includes("Research pilot v0.1") && pilot.includes("90–100"));
