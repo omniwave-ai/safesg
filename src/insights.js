@@ -69,7 +69,7 @@ export function timingSection(list, metric, link, change) {
 }
 const effects = [
   ["Confidentiality", "Access or disclosure"],
-  ["Possession", "Loss of control"],
+  ["Possession", "Possible exposure"],
   ["Availability", "Loss of access"],
   ["Integrity", "Unauthorised changes"],
   ["Unknown", "Effect unknown"],
@@ -83,6 +83,6 @@ export function effectSection(list, link, mode) {
   ]);
   const peak = Math.max(...groups.map(([, rows]) => rows.length));
   section.innerHTML = `<h2>What was affected?</h2>
- <div class="drill effects">${groups.map(([label, rows]) => bar(label, rows.length, peak, rows.map((r) => `<li><a href="${esc(link(r.id))}">${esc(r.organisation)}</a>${stamp(dayOf(r, mode))}<span>${esc(r.title)}</span></li>`).join(""))).join("")}</div><details class="explain"><summary>What these categories mean</summary><p>An incident can affect several categories. Loss of control means exposure was possible. Access or disclosure means the evidence supports actual access or sharing. <a href="#method">See all definitions →</a></p></details>`;
+ <div class="drill effects">${groups.map(([label, rows]) => bar(label, rows.length, peak, rows.map((r) => `<li><a href="${esc(link(r.id))}">${esc(r.organisation)}</a>${stamp(dayOf(r, mode))}<span>${esc(r.title)}</span></li>`).join(""))).join("")}</div><details class="explain"><summary>What these categories mean</summary><p>An incident can affect several categories. Possible exposure means the data may have been accessible to someone else. Access or disclosure means the evidence supports actual access or sharing. <a href="#method">See all definitions →</a></p></details>`;
   return section;
 }

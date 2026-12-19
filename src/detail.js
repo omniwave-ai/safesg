@@ -1,3 +1,6 @@
+import { creditLine } from "./credit.js";
+import { relatedNotices } from "./suppliers.js";
+import { leadRevision, revisionSummary } from "./revision-summary.js";
 import { recordCitation } from "./record-citation.js";
 import { noticeDetail } from "./notices.js";
 import { readerSummary, brand, marketFigures } from "./reading.js";
@@ -45,6 +48,11 @@ export function sourceLink(s, evidence = [], regulatoryURL) {
 // preserving the citation for each individual change in the saved edition.
 function revisionHistory(r, cite) {
   if (!r.revisions?.length) return "";
+  const latest = r.revisions.at(-1).edition;
+  const lead = leadRevision(r.revisions.filter((c) => c.edition === latest));
+  const takeaway = lead
+    ? `<p class="latest-change"><strong>What changed</strong> · ${esc(revisionSummary(r.id, lead))}${cite(lead.source, "Revision")}</p>`
+    : "";
   const groups = new Map();
   for (const change of [...r.revisions].reverse()) {
     const { edition, reason, field, source } = change;
@@ -58,10 +66,12 @@ function revisionHistory(r, cite) {
     ({ edition, reason, links }) =>
       `<li><b>Edition ${esc(edition)}</b><br>${esc(reason)}<div class="revision-links">${links.join("")}</div></li>`,
   );
-  return `<details class="revisions"><summary>Changes to this record (${r.revisions.length})</summary><ul>${entries.join("")}</ul></details>`;
+  return `${takeaway}<details class="revisions"><summary>Changes to this record (${r.revisions.length})</summary><ul>${entries.join("")}</ul></details>`;
 }
-export function detail(r, edition) {
+export function detail(r, edition, records = []) {
   const g = r.regulatory;
+  const possible =
+    r.status === "Reported" && r.profile?.exposure === "Possible exposure";
   const cite = (url, field, showField = false) => {
     const n = r.sources.findIndex((s) => s.url === url);
     const publisher = esc(r.sources[n].publisher);
@@ -88,7 +98,7 @@ export function detail(r, edition) {
   ]
     .filter((x) => x[0])
     .sort(([a], [b]) => a.localeCompare(b));
-  return `<div class="identity"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}">${brand(r)}${esc(r.organisation)} →</a><span>${g ? "PDPC record" : r.status}</span></div>
+  return `<div class="identity"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}">${brand(r)}${esc(r.organisation)} →</a><span>${esc(r.status)}</span></div>
  <h1>${esc(r.title)}</h1>
  <div class="record-tools" role="group" aria-label="Incident tools">
  <button type="button" aria-controls="record-citation">Cite</button>
@@ -109,6 +119,7 @@ export function detail(r, edition) {
  }
  <p class=lead>${esc(readerSummary(r))}</p>
  ${noticeDetail(r, cite)}
+ ${relatedNotices(r, records)}
  ${profileDetail(r, cite)}
  <dl>${[
    ["Incident ID", r.id],
@@ -127,6 +138,8 @@ export function detail(r, edition) {
      "PDPC outcome",
      g &&
        g.outcome +
+         " · " +
+         format(g.published) +
          (g.penalty_sgd
            ? " · S$" + g.penalty_sgd.toLocaleString("en-SG")
            : g.outcome === "Financial penalty"
@@ -149,11 +162,14 @@ export function detail(r, edition) {
    ["Actor", r.assessment.actor],
    ["Action", r.assessment.action],
    ["Asset", r.assessment.asset],
-   ["What was affected", r.assessment.attributes.join(" · ")],
+   [
+     "What was affected",
+     possible ? "Possible exposure" : r.assessment.attributes.join(" · "),
+   ],
  ]
    .map(([k, v]) => "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>")
    .join("")}</dl>
- <p class="note">${r.assessment.attributes.includes("Possession") ? "The information was outside the intended controls. Further reading or copying is unconfirmed. " : ""}${r.assessment.attributes.includes("Availability") && !r.assessment.attributes.includes("Confidentiality") ? "Loss of access alone does not establish theft. " : ""}<a href="${esc(r.assessment.source)}" rel="noopener noreferrer" target="_blank">Read the evidence ↗</a></p>`
+ <p class="note">${possible ? "It remains unclear whether anyone accessed the personal data. " : r.assessment.attributes.includes("Possession") ? "The information was outside the intended controls. Further reading or copying is unconfirmed. " : ""}${r.assessment.attributes.includes("Availability") && !r.assessment.attributes.includes("Confidentiality") ? "Loss of access alone does not establish theft. " : ""}<a href="${esc(r.assessment.source)}" rel="noopener noreferrer" target="_blank">Read the evidence ↗</a></p>`
      : ""
  }
  <h2>What happened when</h2>
@@ -164,7 +180,8 @@ export function detail(r, edition) {
  </section>
  ${recordCitation(r, edition)}
  <section id="record-corrections"><h2 tabindex="-1">Corrections</h2>
- <p><a href="#contribute?id=${r.id}">Suggest a correction</a> for ${esc(r.id)} with a public source.</p>
  ${revisionHistory(r, cite)}
+ ${creditLine(r)}
+ <p><a href="#contribute?id=${r.id}">Suggest a correction</a> for ${esc(r.id)} with a public source.</p>
  </section>`;
 }

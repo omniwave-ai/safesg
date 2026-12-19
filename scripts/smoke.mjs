@@ -47,7 +47,7 @@ try {
   );
   check(
     html.includes('id="starter"') &&
-      html.includes("Singapore’s breach timeline") &&
+      html.includes("Data breaches linked to Singapore") &&
       html.includes('href="read.html#register"'),
     "Missing static timeline",
   );

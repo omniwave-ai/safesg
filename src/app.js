@@ -12,7 +12,7 @@ import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
 import { batches, cancelPreload } from "./batches.js";
 import { dateLabel, statuses, timelineChart } from "./timeline-chart.js";
-import { heading, story } from "./heading.js";
+import { heading, registerSize, story } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
 import {
   bindContribution,
@@ -387,7 +387,7 @@ function showDetail(r, p) {
       x.id !== r.id &&
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
-  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
+  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version, records)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
  <div class=downloads><button id=single>ICON_Download01 Download record</button></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(incidentTitle(r));
@@ -668,7 +668,7 @@ function directory(page, p, resume) {
       ? 3
       : 0;
   const latest = patterns ? [] : highlights(records, recentDay());
-  title(patterns ? "Patterns in the data" : "Singapore’s breach timeline");
+  title(patterns ? "Patterns in the data" : "Data breaches linked to Singapore");
   content.innerHTML = `${heading(records, end, latest, patterns)}
  <div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
  <div id="chart"></div>
@@ -698,6 +698,7 @@ function directory(page, p, resume) {
          )
          .join("")}</select></label>`
  }</div>
+ ${patterns ? "" : registerSize(records.length, end)}
  <div id=rows tabindex="-1"></div>`;
   const q = $("q"),
     basis = $("basis"),
@@ -916,7 +917,7 @@ function directory(page, p, resume) {
       rows.innerHTML =
         outside.length || more.length
           ? ""
-          : '<p>No incidents match your search or filters. <button class="clear-empty">Reset filters</button></p>';
+          : `<p>${q.value.trim() ? 'We couldn’t find a public report matching this search and its filters. Try another name or <a href="#contribute">share a public source</a>.' : "No incidents match your filters."} <button class="clear-empty">Reset filters</button></p>`;
       const empty = rows.querySelector(".clear-empty");
       if (empty)
         empty.onclick = () => {

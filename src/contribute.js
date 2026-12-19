@@ -48,7 +48,7 @@ export const starterTasks = [
     publisher: "PDPC",
     day: "2020-09-10",
     guide:
-      "Look for public reporting before the PDPC decision about a report sent to nine fleet partners. Other Grab cases are separate. If nothing turns up, share where you looked.",
+      "Look for public reporting before the PDPC decision about a report sent to nine fleet partners. Other Grab cases are separate. If you find an earlier public report, share its date and link.",
   },
 ];
 const workKey = (key) => Object.hasOwn(workTypes, key);
@@ -91,8 +91,24 @@ export function contributionData(records, p) {
     issue.searchParams.set("record", `${record.organisation} · ${record.id}`);
   }
   const subject = "SafeSG evidence" + (record ? " " + record.id : "");
+  // Only the chosen published record and an editorial question may leave the site.
+  const body = [
+    record
+      ? record.organisation + " · " + record.id
+      : "Organisation and service",
+    task?.guide,
+    "Public source and date",
+    "Page or paragraph",
+    "What it confirms or corrects, and the Singapore connection",
+    "Please leave my name off the site unless I ask otherwise.",
+  ]
+    .filter(Boolean)
+    .join("\r\n\r\n");
   const email =
-    "mailto:hello@01-digital.com?subject=" + encodeURIComponent(subject);
+    "mailto:hello@01-digital.com?subject=" +
+    encodeURIComponent(subject) +
+    "&body=" +
+    encodeURIComponent(body);
   return { record, task, issue: issue.href, email };
 }
 
@@ -134,8 +150,20 @@ const reference = (s, label) =>
   s
     ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
     : "";
-export function starters(records, pack) {
+const openStarter = (task, row) =>
+  task?.id === "SG-3550" && row && !row.disclosed;
+export function starters(records, pack, group = "all") {
   return starterTasks
+    .filter(
+      (t) =>
+        group === "all" ||
+        openStarter(
+          t,
+          records.find((r) => r.id === t.id),
+        ) ===
+          (group === "open"),
+    )
+    .sort((a, b) => Number(b.id === "SG-3550") - Number(a.id === "SG-3550"))
     .map((t) => {
       const r = records.find((x) => x.id === t.id);
       if (!r) return "";
@@ -151,6 +179,7 @@ export function starters(records, pack) {
 
 function focus({ record: r, task }, p, pack) {
   if (!r) return "";
+  const practice = p.task === "starter" && task && !openStarter(task, r);
   const fromList = task && workKey(p.task);
   const state = fromList
     ? { q: p.q, task: p.task === "notice" ? null : p.task, page: p.page }
@@ -170,7 +199,8 @@ function focus({ record: r, task }, p, pack) {
   );
   return `<section class=task-help>
     <a href="${esc(back)}">← ${fromList ? "Back to tasks" : "All contributions"}</a>
-    <h2>${esc(task?.title || "Check this record")}</h2>
+    <h2>${practice ? "Practice · " : ""}${esc(task?.title || "Check this record")}</h2>
+    ${practice ? "<p>This example has an answer in the register. Send a note only if you find a correction or new evidence.</p>" : ""}
     <a class=starter-link href="${esc(recordLink)}">${brand(r)}<b>${esc(r.organisation)}</b> · ${r.id} →</a>
     <p>${esc(task?.guide || r.title)}</p>
     <div class=task-sources>${sources.join("")}</div>
@@ -226,10 +256,14 @@ export function contributionPage(records, requests, p, pack) {
         a.id.localeCompare(b.id),
     )
     .slice(0, 10);
-  const start = `<h2>Try one small check</h2>
-    <p>Pick a question, read the source and tell us what it confirms or leaves open.</p>
-    <ul class=starter-list>${starters(records, pack)}</ul>
+  const open = starters(records, pack, "open");
+  const start = `<h2>Open questions</h2>
+    ${open ? '<ul class="starter-list">' + open + "</ul>" : ""}
     <p><a href="#worklists">Browse all contributor tasks →</a></p>`;
+  const practice = `<details class="practice"><summary>Practise checking a source</summary>
+    <p>These questions already have answers. Use the linked sources to check them yourself.</p>
+    <ul class="starter-list">${starters(records, pack, "practice")}</ul>
+    ${example(records)}</details>`;
   return `<div class=contribution>
     <h1>Help improve SafeSG</h1>
     <p>A public source and one sentence can help correct the record. You don’t need to write code or have a GitHub account.${!record && !p.new ? ' <a href="#contribute?new=1">Already have a source? Start here →</a>' : ""}</p>
@@ -237,21 +271,23 @@ export function contributionPage(records, requests, p, pack) {
     ${record || p.new ? "" : start}
     <h2>Share one finding</h2>
     <p>Give the source link, publication date and Singapore connection. Point to the passage and explain what it establishes. For a count, specify the unit, location and any uncertainty.</p>
-    ${example(records)}
     <p class=contribution-privacy><strong>Public evidence only.</strong> Leave out personal details, private messages, screenshots, credentials and leaked files. Report security vulnerabilities directly to the service through its security channel.</p>
+    <div class="contribution-actions share-source">
+      <a class="btn dark" href="${esc(email)}">Email a source</a>
+      <a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(issue)}">Use GitHub (public) ↗</a>
+    </div>
+    <p class=contribution-meta>Email opens a draft to hello@01-digital.com, our sponsor 01 Digital’s general inbox. Your address is visible to the team. GitHub displays submissions publicly and requires an account.</p>
+    <p>An editor checks your source. We explain accepted changes under Corrections on each record. We credit you only if you ask. <a href="https://github.com/omniwave-ai/safesg/blob/main/CONTRIBUTING.md" rel=noreferrer>Review process and licences ↗</a></p>
     <div class=contribution-actions>
-      <a class="btn dark" target="_blank" rel="noopener noreferrer" href="${esc(issue)}">Open public GitHub form ↗</a>
       <button id=copy-note type=button>Copy template</button>
       <button id=suggest type=button>ICON_Download01 Download ${record ? "correction for " + record.id : "template"} (JSON)</button>
     </div>
     <div id=copy-result role=status></div>
-    <p class=contribution-meta>GitHub requires an account and shows your submission publicly. Copying or downloading a template sends nothing.</p>
-    <p><strong>Without GitHub</strong>, paste your completed note into an email to <a href="${esc(email)}">hello@01-digital.com</a>. This is our sponsor 01 Digital’s general inbox. Your sender address will be visible. Keep confidential material out.</p>
-    <p>An editor checks the source before publication. We credit you on SafeSG only if you ask. <a href="https://github.com/omniwave-ai/safesg/blob/main/CONTRIBUTING.md" rel=noreferrer>Review process and licences ↗</a></p>
+    ${!record && !p.new ? practice : ""}
     ${p.new ? '<p><a href="#contribute">Browse starter tasks →</a></p>' : ""}
     <h2>Find an original notice</h2>
     <p>Look for a dated company statement or official filing about the same service. Keep private customer emails private.</p>
-    <ul id=notice-requests>${notices.map((r) => `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${format(r.disclosed)}</li>`).join("")}</ul>
+    <ul id=notice-requests>${notices.map((r) => `<li><a href="#contribute?task=notice&amp;id=${r.id}">${esc(r.organisation)}</a> · ${format(r.disclosed)}</li>`).join("")}</ul>
     <details id=second-source><summary>Find a second source for the largest groups</summary>
     <ol>${largest.map((r) => `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${esc(populationText(r, true))} · ${esc(r.profile.exposure)}</li>`).join("")}</ol></details>
     <p><a href="#worklists?task=disclosure">Trace an earlier disclosure</a> · <a href="#worklists?task=geography">Check a Singapore figure</a> · <a href="#archive?state=unlinked">Unlinked PDPC decisions</a></p>

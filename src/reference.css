@@ -130,3 +130,17 @@ article .example-box p {
     display: none;
   }
 }
+
+.comparison-row .change-summary {
+  font-size: var(--text-size);
+  color: #374358;
+  margin: 5px 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+@media (min-width: 651px) {
+  .edition-comparison .comparison-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

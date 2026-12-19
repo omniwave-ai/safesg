@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { esc, listingDate } from "../src/model.js";
+import { leadRevision, revisionSummary } from "../src/revision-summary.js";
 import { canonicalIncident, origin } from "../src/pages.js";
 
 const hash = (value) =>
@@ -51,7 +52,15 @@ export function updatesRSS(records, versions, firstSeen) {
     for (const v of r.revisions || []) {
       if (!corrections.has(v.field)) continue;
       const key = hash([r.id, v.edition, v.reason, v.source]);
-      item(r, "revision", key, v.edition, null, v.reason, v.source);
+      item(
+        r,
+        "revision",
+        key,
+        v.edition,
+        null,
+        revisionSummary(r.id, v),
+        v.source,
+      );
     }
   }
   const ordered = [...items.values()].sort(
@@ -85,6 +94,16 @@ export function buildChanges(editions, output = "dist") {
     const { records } = JSON.parse(
       fs.readFileSync(path.join(output, e.path, "incidents.json"), "utf8"),
     );
+    const noticeFile = path.join(output, e.path, "notices.json");
+    // Earlier editions did not publish notice reviews. Missing files are
+    // different from a published edition with no review for a given record.
+    const reviews = fs.existsSync(noticeFile)
+      ? new Map(
+          JSON.parse(fs.readFileSync(noticeFile, "utf8")).map(
+            ({ id, review }) => [id, review],
+          ),
+        )
+      : null;
     latest = records;
     versions.set(e.version, { compiled: e.compiled, order: versions.size });
     const rows = {},
@@ -95,8 +114,22 @@ export function buildChanges(editions, output = "dist") {
         if (!firstSeen.has(key)) firstSeen.set(key, e.version);
       }
       const fingerprint = token(r);
-      current.set(r.id, fingerprint);
-      if (previous.get(r.id) === fingerprint) continue;
+      const { reviewed, ...review } = reviews?.get(r.id) || {};
+      const notice = reviews ? token(review) : undefined;
+      const prior = previous.get(r.id);
+      current.set(r.id, { fingerprint, notice });
+      if (prior?.fingerprint === fingerprint && prior.notice === notice)
+        continue;
+      const lead =
+        prior &&
+        leadRevision(
+          (r.revisions || []).filter((v) => v.edition === e.version),
+        );
+      const evidence = review.help?.includes("The Straits Times")
+        ? review.sources?.find((url) =>
+            url.startsWith("https://www.straitstimes.com/"),
+          )
+        : undefined;
       const fields = {};
       for (const [key, value] of Object.entries(r)) {
         if (!["id", "uuid", "revisions"].includes(key))
@@ -111,6 +144,15 @@ export function buildChanges(editions, output = "dist") {
       }
       rows[r.id] = {
         fingerprint,
+        notice,
+        ...(review.help && { help: review.help, helpSource: evidence }),
+        ...(lead && {
+          highlight: {
+            field: lead.field,
+            text: revisionSummary(r.id, lead),
+            source: lead.source,
+          },
+        }),
         organisation: r.organisation,
         date: listingDate(r),
         basis: r.disclosed ? "Disclosure" : "PDPC publication",

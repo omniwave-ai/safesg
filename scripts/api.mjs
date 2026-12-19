@@ -1,4 +1,5 @@
 import { canonicalOrganisation } from "../src/pages.js";
+import { supplierLinks } from "../src/suppliers.js";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -34,6 +35,7 @@ export function buildApi({ records, release, merges, requests }, dir = "dist") {
       incidents: "incidents.json",
       organisations: "organisations.json",
       worklists: "worklists.json",
+      suppliers: "suppliers.json",
       editions: "../../releases/index.json",
       full_register: "../../incidents.json",
       manifest: "../../manifest.json",
@@ -64,6 +66,11 @@ export function buildApi({ records, release, merges, requests }, dir = "dist") {
       url: canonicalOrganisation(organisation),
       incidents: rows.map((r) => r.id),
     })),
+  });
+  write("suppliers.json", {
+    ...common,
+    relationship: "Named provider and service. Shared providers do not establish a common event.",
+    links: supplierLinks(records),
   });
   write("worklists.json", {
     ...common,

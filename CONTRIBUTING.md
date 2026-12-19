@@ -30,6 +30,8 @@ A human editor checks external submissions against the original source and exist
 
 SafeSG credits contributors on the site only with explicit consent. Tick the optional box on GitHub or request credit under a public handle in your email. Editors should leave the handle off the site by default and never publish an email address or infer consent from a public post. GitHub discussions remain public either way. See [reuse](#reuse) for licence terms.
 
+For an accepted revision, record permission privately. Add only the incident `id`, revision `edition`, approved public `handle` (without @) and `optIn: true` to `data/credits.json`. The Corrections section shows the handle for that record. Leave out names, email addresses, messages and consent receipts.
+
 ## Review and edit
 
 The remaining instructions are for people editing the dataset or code. Contributors can stop after sharing evidence. For code changes, follow [Run locally](README.md#run-locally) and describe the behaviour you tested.

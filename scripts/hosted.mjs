@@ -222,7 +222,21 @@ try {
     }
     // A nested two-column grid used to squeeze the first description into
     // a few letters on desktop even though the page itself did not overflow.
-    for (const section of ["about", "newsroom", "research"]) {
+    await go("newsroom", 'a[href="#data?basis=pdpc"]');
+    for (const [basis, n] of [
+      ["pdpc", records.filter((r) => !r.disclosed).length],
+      ["disclosure", records.filter((r) => r.disclosed).length],
+    ]) {
+      const link = p.locator('a[href="#data?basis=' + basis + '"]');
+      assert.equal(await link.locator("b").innerText(), String(n));
+      await link.click();
+      await p
+        .getByText(n + " of " + records.length + " incidents", { exact: true })
+        .first()
+        .waitFor();
+      await go("newsroom", 'a[href="#data?basis=pdpc"]');
+    }
+    for (const section of ["about", "research"]) {
       await go(section, ".metric-lines dd");
       const readable = await p
         .locator(".metric-lines")
@@ -241,7 +255,10 @@ try {
     assert.match(await p.innerText(".task-help"), /SG-3225/);
     assert.doesNotMatch(p.url(), /lovebonito/i);
     const form = new URL(
-      await p.getAttribute(".contribution-actions a", "href"),
+      await p.getAttribute(
+        '.contribution-actions a[href^="https://github.com/"]',
+        "href",
+      ),
     );
     assert.match(form.searchParams.get("record"), /SG-3225$/);
     await go("sources", ".sourceList");

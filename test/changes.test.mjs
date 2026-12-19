@@ -49,6 +49,43 @@ test("All adjacent comparisons agree with the archive. Listing year shifts use s
   assert(guids.some((g) => g.startsWith("urn:safesg:update:")));
   assert(guids.some((g) => g.startsWith("urn:safesg:revision:")));
   assert.equal(updates, buildChanges(editions, dir).updates);
+  const change = (before, after, id) =>
+    compareEditions(editionChanges, before, after).rows.find(
+      (row) => row.id === id,
+    );
+  const myRepublic = change("2026-12-19.2", "2026-12-19.3", "SG-0049");
+  assert.match(
+    myRepublic.highlight.text,
+    /emailed affected mobile customers on 17 December/,
+  );
+  assert.ok(updates.includes(myRepublic.highlight.text));
+  assert.ok(
+    updates.includes(
+      "urn:safesg:revision:93816f0a1f2a7b261104b952a281867de087d798ca33744e614e5c8f6df53c12",
+    ),
+  );
+  assert.equal(
+    myRepublic.highlight.source,
+    "https://myrepublic.net/sg/data-breach-faq/",
+  );
+  const chicha = change("2026-12-16.8", "2026-12-19.3", "SG-2029");
+  assert.match(chicha.highlight.text, /19 June 2024/);
+  assert.match(chicha.highlight.source, /^https:\/\/links\.sgx\.com\//);
+  const notices = compareEditions(
+    editionChanges,
+    "2026-12-19.3",
+    "2026-12-19.4",
+  );
+  assert.deepEqual([notices.revised, notices.guidance], [0, 2]);
+  assert.deepEqual(notices.rows.map((r) => r.id).sort(), [
+    "SG-0006",
+    "SG-0048",
+  ]);
+  for (const row of notices.rows) {
+    assert.deepEqual(row.fields, ["notice"]);
+    assert.match(row.highlight.source, /^https:\/\/www\.straitstimes\.com\//);
+    assert.ok(changesCSV(notices).includes(row.highlight.text));
+  }
 });
 
 test("Reverted changes disappear, and dated updates stay distinct from edition dates", (t) => {
@@ -112,4 +149,59 @@ test("Reverted changes disappear, and dated updates stay distinct from edition d
   assert.match(updates, /a=1&amp;b=2/);
   assert.doesNotMatch(updates, /Scoring only|Missing evidence/);
   assert.equal(updates.match(/<item>/g).length, 1);
+});
+
+test("Rechecking a notice alone changes nothing and an obsolete revision never explains a later comparison", (t) => {
+  const dir = directory(t);
+  const source = "https://example.org/update";
+  const snapshots = ["Old", "Old", "Interim", "Final"].map((summary, i) => {
+    const version = "2026-01-01." + (i + 1);
+    const id = "SG-1234";
+    const revisions =
+      i < 2
+        ? []
+        : [
+            {
+              edition: "2026-01-01.3",
+              field: "summary",
+              reason: "Interim announcement.",
+              source,
+            },
+          ];
+    fs.mkdirSync(path.join(dir, version));
+    fs.writeFileSync(
+      path.join(dir, version, "incidents.json"),
+      JSON.stringify({
+        records: [
+          {
+            id,
+            organisation: "Example",
+            disclosed: "2025-03-01",
+            summary,
+            revisions,
+          },
+        ],
+      }),
+    );
+    fs.writeFileSync(
+      path.join(dir, version, "notices.json"),
+      JSON.stringify([
+        {
+          id,
+          review: {
+            help: "Call the organisation.",
+            reviewed: "2026-01-0" + (i + 1),
+          },
+        },
+      ]),
+    );
+    return { version, path: version, compiled: "2026-01-01" };
+  });
+  const { editionChanges: index } = buildChanges([...snapshots].reverse(), dir);
+  const diff = (a, b) =>
+    compareEditions(index, snapshots[a].version, snapshots[b].version);
+  assert.deepEqual(diff(0, 1).rows, []);
+  assert.equal(diff(0, 2).rows[0].highlight.text, "Interim announcement.");
+  assert.equal(diff(0, 3).rows[0].highlight, undefined);
+  assert.equal(diff(2, 3).rows[0].highlight, undefined);
 });

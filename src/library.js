@@ -78,6 +78,7 @@ export function apiPage(records, release, offline = false) {
       "Example record with evidence and updates",
     ],
     ["organisations.json", "Organisation names and incident IDs"],
+    ["suppliers.json", "Named service providers, incident IDs and sources"],
     ["worklists.json", "Contributor tasks and incident IDs"],
   ];
   return `<h1>Read-only API</h1><p>Download the register and its supporting evidence as JSON. Edition ${esc(release.version)} contains ${entryCount(records.length)}. <a href="#research">Research downloads →</a></p>
@@ -209,7 +210,7 @@ export function mountLibrary(
    ${via?.name ? `<span>${via.label} · ${esc(via.name)}</span>` : ""}<span>${work || via?.row ? (via?.row || r).id + " · " : ""}${stamp(via?.row || r)}</span>
    ${work ? `<p>${esc(r.title)}</p><small>${esc(taskCount(r))} · ${esc(r.profile.severity)} impact</small>` : ""}</div>${
      work
-       ? `<a class=prepare aria-label="Prepare correction for ${esc(r.organisation)} · ${r.id}" href="${esc(pack("contribute", { ...state, task: key, id: r.id }))}">Prepare correction →</a>`
+       ? `<a class=prepare aria-label="Share a source for ${esc(r.organisation)} · ${r.id}" href="${esc(pack("contribute", { ...state, task: key, id: r.id }))}">Share a source →</a>`
        : `<span>${entryCount(item.length)}${via?.row && item.length > 1 ? " total" : ""} →</span>`
    }</div>`;
         })

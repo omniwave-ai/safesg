@@ -1,3 +1,4 @@
+import { noticeBriefPath } from "./notice-brief.mjs";
 import briefs from "../data/briefs.json" with { type: "json" };
 import { briefPath } from "./quarterly.mjs";
 import { organisations } from "../src/public-data.js";
@@ -48,6 +49,7 @@ assert.deepEqual(
   new Set(urls),
   new Set([
     ...expected,
+    origin + noticeBriefPath,
     ...briefs.map((b) => origin + briefPath(b.quarter)),
     ...records.map(canonicalIncident),
     ...[...groups]

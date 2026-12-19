@@ -807,7 +807,11 @@ try {
       (
         await p
           .locator("#notice-requests a")
-          .evaluateAll((links) => links.map((a) => a.hash.slice(1)))
+          .evaluateAll((links) =>
+            links.map(
+              (a) => /^#contribute\?task=notice&id=(SG-\d+)$/.exec(a.hash)?.[1],
+            ),
+          )
       ).sort(),
       [...requests].sort(),
     );

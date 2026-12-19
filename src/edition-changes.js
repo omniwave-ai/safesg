@@ -1,6 +1,8 @@
 import { esc, format, tableCSV } from "./model.js";
+import { origin } from "./pages.js";
 
 const fieldNames = {
+  notice: "Customer guidance",
   disclosed: "Disclosure date",
   discovered: "Detection date",
   notified: "Notification date",
@@ -35,11 +37,20 @@ export function compareEditions(index, before, after) {
   const last = index.findIndex((e) => e.version === after);
   if (first < 0 || first >= last) throw new Error("Invalid edition range");
   const current = new Map();
+  const highlights = new Map();
   let previous;
   for (let i = 0; i <= last; i++) {
     for (const [id, r] of Object.entries(index[i].rows)) {
-      if (r) current.set(id, r);
-      else current.delete(id);
+      if (r) {
+        current.set(id, r);
+        if (i > first && r.highlight) {
+          if (!highlights.has(id)) highlights.set(id, []);
+          highlights.get(id).push(r);
+        }
+      } else {
+        current.delete(id);
+        highlights.delete(id);
+      }
     }
     if (i === first) previous = new Map(current);
   }
@@ -51,14 +62,39 @@ export function compareEditions(index, before, after) {
     const from = previous.get(id),
       to = current.get(id);
     if (from && to) shared++;
-    if (from?.fingerprint === to?.fingerprint) continue;
-    const change = !from ? "Added" : !to ? "Retired" : "Revised";
+    const noticeChanged =
+      from?.notice !== undefined &&
+      to?.notice !== undefined &&
+      from.notice !== to.notice;
+    const sameRecord = from?.fingerprint === to?.fingerprint;
+    if (sameRecord && !noticeChanged) continue;
+    const change = !from
+      ? "Added"
+      : !to
+        ? "Retired"
+        : sameRecord
+          ? "Guidance updated"
+          : "Revised";
     const moved =
       change === "Revised" && to.date.slice(0, 4) < from.date.slice(0, 4);
     if (change === "Revised") revised++;
     if (moved) earlier++;
-    const fields = from && to ? changedFields(from, to) : [];
-    rows.push({ id, change, from, to, moved, fields });
+    const fields = change === "Revised" ? changedFields(from, to) : [];
+    // A later change can supersede an explanation. Only show a revision
+    // if its field still has that value and differs from the starting value.
+    let highlight = highlights
+      .get(id)
+      ?.findLast(
+        (r) =>
+          fields.includes(r.highlight.field) &&
+          r.fields[r.highlight.field] === to.fields[r.highlight.field],
+      )?.highlight;
+    if (noticeChanged) {
+      fields.push("notice");
+      if (!highlight && to.help && to.help !== from.help)
+        highlight = { text: to.help, source: to.helpSource };
+    }
+    rows.push({ id, change, from, to, moved, fields, highlight });
   }
   rows.sort(
     (a, b) =>
@@ -71,6 +107,7 @@ export function compareEditions(index, before, after) {
     shared,
     earlier,
     revised,
+    guidance: rows.filter((r) => r.change === "Guidance updated").length,
     added: current.size - shared,
     retired: previous.size - shared,
     rows,
@@ -92,8 +129,10 @@ export function changesCSV({ before, after, rows }) {
       "basis_after",
       "earlier_listing_year",
       "changed_fields",
+      "summary",
+      "source",
     ],
-    ...rows.map(({ id, change, from, to, moved, fields }) => [
+    ...rows.map(({ id, change, from, to, moved, fields, highlight }) => [
       before,
       after,
       id,
@@ -106,11 +145,13 @@ export function changesCSV({ before, after, rows }) {
       to?.basis,
       from && to ? moved : "",
       fields.join(" | "),
+      highlight?.text,
+      highlight?.source,
     ]),
   ]);
 }
 
-function rowHTML({ id, change, from, to, fields }, state, pack) {
+function rowHTML({ id, change, from, to, fields, highlight }, state, pack) {
   const name = esc((to || from).organisation);
   const label = fields
     .map((k) => fieldNames[k] || k[0].toUpperCase() + k.slice(1))
@@ -125,7 +166,20 @@ function rowHTML({ id, change, from, to, fields }, state, pack) {
   const link = to
     ? `<a class="history-link" href="${esc(pack(id, { from: "releases", ...state }))}">${name}</a>`
     : `<b>${name}</b>`;
-  return `<div class="comparison-row"><div>${link}<small>${esc(id)}${label ? " · " + esc(label) : ""}</small></div><span>${esc(detail)}</span></div>`;
+  const before = origin + "releases/" + esc(state.before) + "/";
+  const previous =
+    change === "Guidance updated"
+      ? ` · <a href="${before}notices.json" download>Previous notices (JSON)</a>`
+      : from
+        ? ` · <a href="${before}incidents/${esc(id)}">Previous record</a>`
+        : "";
+  const source = highlight?.source?.startsWith("https://")
+    ? ` · <a href="${esc(highlight.source)}" target="_blank" rel="noreferrer">Evidence ↗</a>`
+    : "";
+  const summary = highlight
+    ? `<div class="change-summary">${esc(highlight.text)}</div>`
+    : "";
+  return `<div class="comparison-row"><div>${link}${summary}<small>${esc(id)}${label ? " · " + esc(label) : ""}${previous}${source}</small></div><span>${esc(detail)}</span></div>`;
 }
 
 // Keep a mounted catalogue synchronous on return so the router can restore
@@ -204,13 +258,19 @@ export async function mountChanges(
   function compare() {
     diff = compareEditions(index, from.value, to.value);
     csv.disabled = !diff.rows.length;
-    const { added, revised, retired, earlier, shared } = diff;
-    root.querySelector(".comparison-counts").textContent = !diff.rows.length
-      ? "No incident records changed between these editions."
-      : `${added} added · ${revised} revised · ${retired} retired. ` +
-        (earlier
-          ? `${earlier} of ${shared} shared records moved to an earlier listing year.`
-          : "");
+    const { added, revised, retired, earlier, shared, guidance } = diff;
+    const recordCounts =
+      added || revised || retired
+        ? `${added} added · ${revised} revised · ${retired} retired. `
+        : "No incident records changed between these editions. ";
+    root.querySelector(".comparison-counts").textContent =
+      (guidance
+        ? `SafeSG updated customer guidance for ${guidance} ${guidance === 1 ? "record" : "records"}. `
+        : "") +
+      recordCounts +
+      (earlier
+        ? `${earlier} of ${shared} shared records moved to an earlier listing year.`
+        : "");
     render();
   }
   from.onchange = to.onchange = (e) => {

@@ -9,11 +9,15 @@ import {
 } from "./reading.js";
 import { reviews } from "./notices.js";
 
+export function registerSize(n, end) {
+  return `<span class="register-size">${n} records in the register · ${esc(end)}</span>`;
+}
+
 // The first response and the interactive timeline share the same heading and updates.
-export function heading(records, end, latest, patterns = false, library) {
+export function heading(_records, _end, latest, patterns = false, library) {
   return `<section class=intro>
- <h1>${patterns ? "Patterns in the data" : "Singapore’s breach timeline"}</h1>
- <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `${records.length} incidents as of ${end} <a class="guide-link" href="${library ? "guide" : "#guide"}">What to do after a breach →</a>`}</p>
+ <h1>${patterns ? "Patterns in the data" : "Data breaches linked to Singapore"}</h1>
+ <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register. Check the sources or suggest a correction. <a class="guide-link" href="${library ? "guide" : "#guide"}">What to do after a breach →</a>`}</p>
  ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><h2 id="recent-heading">Disclosed in the past ${recentDays} days</h2>${latest.map(({ record: r, text, date }) => `<a href="#${r.id}" data-day="${date}">${brand(r, { eager: true, library })}<span><b>${format(date, false)}</b> · ${esc(text)}&nbsp;<span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>`;
 }
 

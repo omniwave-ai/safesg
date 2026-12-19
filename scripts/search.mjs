@@ -195,11 +195,13 @@ export function sectionPreview(key, records, release) {
     return `<div class="contribution">
       <h1>${key === "contribute" ? "Help improve SafeSG" : "Contributor tasks"}</h1>
       <p>Start with one public source. <a href="read.html#register">Check all years</a> for the same incident and include its ID if you find it.</p>
-      <h2>Try one small check</h2>
-      <ul class="starter-list">${starters(records)}</ul>
+      <h2>Open questions</h2>
+      <ul class="starter-list">${starters(records,null,"open")}</ul>
+      <a href="worklists">Browse all contributor tasks →</a>
+      <details><summary>Practise checking a source</summary><ul class="starter-list">${starters(records,null,"practice")}</ul></details>
       <h2>Share one finding</h2>
       <p>Give the public link, publication date, Singapore connection and the fact you can verify. Leave out personal data, private messages and leaked files.</p>
-      <p><a href="${esc(issue)}">Open the public GitHub form</a> or email <a href="${esc(email)}">01 Digital’s general inbox</a>. No coding required. An editor checks contributions before publication.</p>
+      <p><a href="${esc(email)}">Email a source</a> to 01 Digital’s general inbox or <a href="${esc(issue)}">use GitHub (public)</a>. No coding required. An editor checks contributions before publication.</p>
       <p><a href="api/v1/worklists.json">All contributor tasks (JSON)</a></p>
     </div>`;
   }

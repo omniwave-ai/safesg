@@ -46,14 +46,12 @@ export function newsroom(records, release, base = "") {
   <p>Check a Singapore breach, trace a claim to the original source and cite the version you used.</p>
   <div class="resource-links"><a href="#register?days=0">Find an incident →</a><a href="#organisations">Check an organisation →</a></div>
   <h2>Which number can I report?</h2>
-  <p>SafeSG lists ${records.length} Singapore-linked incidents through ${format(release.through)}. These selected reports cannot tell us how many breaches occurred nationally.</p>
-  <dl class="metric-lines">
-  <div><dt><a href="#patterns?mode=news&amp;days=0">Public disclosures</a></dt><dd><b>${disclosures}</b> have a known public disclosure date. Use the earliest public report we could verify. An earlier notice may still surface.</dd></div>
-  <div><dt><a href="#patterns?mode=occurred&amp;days=0">Incident dates</a></dt><dd><b>${occurred}</b> have a recorded start date. A later disclosure can describe a much earlier incident.</dd></div>
-  <div><dt><a href="#archive">Regulatory publications</a></dt><dd><b>${records.length - disclosures}</b> listings use a PDPC publication date because the public disclosure date is unknown. One decision can cover several incidents.</dd></div></dl>
+  <p>Of the ${records.length} listings through ${format(release.through)}, <a href="#data?basis=disclosure"><b>${disclosures}</b> use the first public report we could verify</a>. For the <a href="#data?basis=pdpc">other <b>${records.length - disclosures}</b></a>, we use the date the PDPC published its findings.</p>
+  <p>Across both groups, we know <a href="#patterns?mode=occurred&amp;days=0">when <b>${occurred}</b> incidents began</a>. A disclosure can come years later.</p>
+  <p>These figures cover selected public records. Several organisations can issue separate notices about the same supplier. The register cannot tell us how many breaches occurred nationally.</p>
   ${
     example
-      ? `<aside class="example-box"><h2>Check the denominator</h2>
+      ? `<aside class="example-box"><h2>Which figure covers Singapore?</h2>
   <p>In the <a href="${origin}releases/2026-12-16.14/incidents/SG-3225">2019 Love, Bonito record</a>, the company reported 4,474 people in Singapore. The PDPC counted 5,561 customers overall. Adding those numbers would count the Singapore group twice.</p>
   <p>Both figures come from the <a href="https://www.pdpc.gov.sg/assets/81ce50b8-f865-4160-a079-e92df41fe111#page=13">same decision, paragraphs 38–39 (PDF)</a>.</p>
   <a href="#register?days=0&amp;q=lovebonito">Compare the separate incidents →</a></aside>`
@@ -64,6 +62,8 @@ export function newsroom(records, release, base = "") {
   <li>Choose <b>Cite</b> to copy the incident ID and a link to the saved edition. Keep that link with your story. The current record may change.</li>
   <li>For a chart, name the edition, filters and date used. Download the chart CSV from <a href="#patterns">Patterns</a> so an editor can check the calculation.</li></ol>
   ${datasetCitation(release)}
+  <h2>Could another reporter check your figure?</h2>
+  <p>Try finding the <a href="#organisations">2019 Love, Bonito case by organisation</a>. Save a citation and reopen it. If a figure is hard to trace, send us the record ID and the part you found unclear.</p>
   <h2>Sources and contacts</h2>
   <p><a href="#method">Methodology</a> · <a href="#research">Research files</a> · <a href="${base}disclosures.xml">Disclosure RSS</a> · <a href="${base}updates.xml">Updates RSS</a></p>
   <p>For a question, correction or a published use of our data, send the public URL and incident ID to ${contact}. This is 01 Digital’s general inbox. Keep confidential material out of email.</p>

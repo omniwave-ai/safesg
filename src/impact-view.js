@@ -46,10 +46,10 @@ export function profileDetail(r, cite) {
     ? `${s.band} · ${s.qualifier === "exact" ? "" : s.qualifier + " "}${number(s.people)} ${s.people === 1 ? "person" : "people"}`
     : s.basis === "Lower bound only"
       ? impact(r)
-      : "Unclassified";
+      : s.basis === "No total reported" ? "No total reported" : "Unknown";
   const secondary = g.population_group
     ? `<small>${esc(g.population_group)}</small>`
-    : s.basis === "Reported population"
+    : s.basis === "Reported population" || s.basis === people
       ? ""
       : `<small>${esc(s.basis)}</small>`;
   const reported = (f.consequences || [])
@@ -63,8 +63,8 @@ export function profileDetail(r, cite) {
     .join("");
   return `<section class="ip-card"><div class="ip-title"><h2>Scope and impact</h2><a href="#method">How we assess harm ↗</a></div>
  <div class="ip-scale"><div><span>People affected</span><strong>${esc(people)}</strong>${secondary}${s.people ? `<small>${esc(scopeLabel(g.population_scope))}</small>` : ""}${s.source ? cite(s.source, "Scale") : ""}</div>
- <div><span>Exposure</span><strong>${esc(p.exposure)}</strong><small>${esc(p.confidence)}</small>${cite(p.source, "Exposure")}</div>
- <div><span>Potential privacy harm</span><strong>${esc(p.severity)}</strong><small>Provisional · Pending review</small></div></div>
+ <div><span>Exposure</span><strong>${esc(p.exposure)}</strong>${p.exposure === "Possible exposure" && p.confidence === "Possible" ? "" : "<small>" + esc(p.confidence) + "</small>"}${cite(p.source, "Exposure")}</div>
+ <div><span>Potential privacy harm</span><strong>${esc(p.severity)}</strong>${p.severity === "Unassessed" ? "" : "<small>Provisional SafeSG rating</small>"}</div></div>
  <div class="geo-evidence"><h3>Who was affected?</h3>
  <p>${esc(g.basis)}${cite(g.source, "Geographic evidence")}</p>
  ${g.comparisons.length ? `<details><summary>Compare sources (${g.comparisons.length})</summary>${g.comparisons.map((c) => `<p><b>${esc(c.relation)}</b> · ${esc(c.note)}${cite(c.source, "Comparison")}</p>`).join("")}</details>` : ""}</div>
@@ -110,7 +110,7 @@ export const methodology = `<h1>Methodology</h1>
 <li><b>Moderate</b> covers other documented exposure with identifying, sensitive, location, image or account information. Other cases remain unassessed.</li></ul>
 <p>Identifying fields are names, identity documents, email addresses and contact details. Sensitive categories here are identity documents, financial data, bank details, health context and password data. Bank details and financial data count as one category. These are broad proxies. Different fields may concern different subsets. Protections, ease of identification, audience and subsequent misuse need editorial review.</p>
 <h2>How we use VERIS</h2><p>The <a href="https://github.com/vz-risk/veris">VERIS schema</a> guides our questions about the actor, action, asset and effect. SafeSG uses independent categories. These records are not validated VERIS exports. VERIS and Verizon do not endorse this project.</p>
-<details class="explain"><summary>How to read the categories</summary><p><b>Possession</b> means loss of control. <b>Confidentiality</b> means actual access or disclosure. <b>Availability</b> covers lost access. <b>Integrity</b> covers unauthorised changes. An unknown value means the review could not establish that fact.</p></details>
+<details class="explain"><summary>How to read the categories</summary><p><b>Possession</b> indicates possible exposure. It cannot establish that anyone read the data. <b>Confidentiality</b> means actual access or disclosure. <b>Availability</b> covers lost access. <b>Integrity</b> covers unauthorised changes. An unknown value means the review could not establish that fact.</p></details>
 <h2>What the evidence supports</h2><p><a href="https://verisframework.org/attributes.html">VERIS</a> informs how we distinguish access or disclosure, loss of control, alteration and loss of use. Publicly disclosed means personal data appeared in public. A public listing for sale does not establish that a sale took place. The harm rating is provisional. We show one principal exposure in the chart. The record retains all assessed effects.</p>
 <p>Direct source and attributed report describe the source used for exposure. Possible and undetermined flag uncertainty about the exposure itself. A source may support one claim while leaving other questions open. Coverage shows what has been coded so far. A missing supplier link or consequence means we have no coded finding.</p>
 <h2>Singapore context</h2><p>Singapore’s <a href="https://sso.agc.gov.sg/Act/PDPA2012?ProvIds=pr26B-">PDPA section 26B</a> treats significant harm and significant scale as separate tests. The <a href="https://sso.agc.gov.sg/SL/PDPA2012-S64-2021?DocDate=20241014">notification regulations</a> prescribe 500 affected individuals for significant scale. Our bands make no finding about notification obligations or compliance.</p>

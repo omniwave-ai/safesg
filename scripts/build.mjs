@@ -1,3 +1,4 @@
+import { buildNoticeBrief, noticeBriefPath } from "./notice-brief.mjs";
 import { snapshot, briefCSV, briefHTML, briefPath } from "./quarterly.mjs";
 import { buildChanges } from "./changes.mjs";
 import { organisations } from "../src/public-data.js";
@@ -51,7 +52,7 @@ import {
 import { singaporeDay } from "../src/advisories.js";
 import { highlights } from "../src/reading.js";
 import { timelineChart } from "../src/timeline-chart.js";
-import { heading, story } from "../src/heading.js";
+import { heading, registerSize, story } from "../src/heading.js";
 import { detail } from "../src/detail.js";
 const read = (f) => fs.readFileSync(f, "utf8");
 const icons = createRequire(import.meta.url)("@untitled-ui/icons-react");
@@ -276,8 +277,9 @@ const fallback = select(records, release.through, { mode: "listed" })
   )
   .join("");
 const briefs = JSON.parse(read("data/briefs.json"));
-const reportFiles = new Set();
+const reportFiles = new Set([noticeBriefPath]);
 fs.mkdirSync(dir + "reports", { recursive: true });
+buildNoticeBrief(write, footer("", "organisation"));
 for (const copy of briefs) {
   const report = snapshot(copy.edition, copy.quarter);
   const route = briefPath(report.quarter);
@@ -346,7 +348,9 @@ for (const r of records)
     `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG</a>${detail(
       r,
       release.version,
+      records,
     )
+      .replace(/href="#(SG-\d+)"/g, 'href="../incidents/$1.html"')
       .replace(
         `href="#organisations?id=${r.id}"`,
         `href="../organisations/${organisationSlug(r.organisation)}.html"`,
@@ -403,7 +407,7 @@ const staticLinks = (markup) =>
       'href="#register"',
     );
 const offline = `<noscript>
-<section id="register"><h1>Singapore’s breach timeline</h1><p>${records.length} recorded incidents · Through ${format(release.through)}</p>${scanWarning(health)}${fallback}</section>
+<section id="register"><h1>Data breaches linked to Singapore</h1><p>${records.length} recorded incidents · Through ${format(release.through)}</p>${scanWarning(health)}${fallback}</section>
 <article id="notices">${staticLinks(noticesPage(records, release.through))}</article>
 <article id="sources"><h1>Sources &amp; coverage</h1><p>${records.length} incidents · Through ${format(release.through)}</p><h2>How we count</h2><p>The timeline uses the public disclosure date for ${records.filter((r) => r.disclosed).length} incidents and the PDPC publication date for the rest.</p>${healthHTML(health, null)}<p><a href="#register">Find an incident →</a></p></article>
 <article id="method">${staticLinks(methodology)}</article>
@@ -434,6 +438,7 @@ const starter = `<div id="starter">${first}
 <div id="chart">${timelineChart(daily, { through: release.through, mode: "listed", period: fourWeeks, interactive: false })}</div>
 <div class="first-load"><a href="read.html#register">Browse all incidents →</a></div>
 <div class="static-summary">${recent.length} ${recent.length === 1 ? "incident" : "incidents"} in 4 weeks</div>
+${registerSize(records.length, format(release.through))}
 <div class="initial-list">${
   [...groups]
     .map(([month, rows]) => {

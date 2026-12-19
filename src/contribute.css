@@ -104,3 +104,23 @@
     text-align: center;
   }
 }
+.contribution .share-source .btn {
+  justify-content: center;
+  text-align: center;
+  padding-inline: 14px;
+}
+.contribution .share-source .btn:not(.dark) {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+@media (min-width: 380px) and (max-width: 540px) {
+  .contribution .share-source {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .contribution .share-source .btn {
+    padding-inline: 5px;
+    flex-basis: auto;
+    flex-grow: 1;
+  }
+}

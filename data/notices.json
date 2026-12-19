@@ -63,12 +63,12 @@
     ]
   },
   "SG-0006": {
-    "reviewed": "2026-12-15",
+    "reviewed": "2026-12-19",
     "stage": "Direct notice",
     "who": "Diners at a subset of merchants using Atlas Kitchen.",
     "what": "Contact details, order notes and payment method labels such as the card brand.",
     "action": "Watch for scam messages that refer to real orders. Contact your bank immediately if you shared banking details with a scammer.",
-    "help": null,
+    "help": "Atlas directed diners with questions to its data protection officer. The Straits Times published the contact address.",
     "sources": [
       "https://www.straitstimes.com/singapore/atlas-kitchens-november-cyberattack-exposed-data-of-340000-diners",
       "https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301"
@@ -228,12 +228,12 @@
     ]
   },
   "SG-0048": {
-    "reviewed": "2026-12-18",
+    "reviewed": "2026-12-19",
     "stage": "Contact confirmed",
     "who": "Drinkies.sg said it contacted people who may be affected. The date of the first customer notice is unknown.",
     "what": "Possible details include names, partial NRIC numbers, contact details, addresses, birth dates, gender, membership IDs, orders, vouchers and the last four digits of a card number. The storage held no bank account details, passport information or Drinkies passwords.",
     "action": "Be wary of unexpected messages about deliveries, vouchers or refunds. Check the order directly in the Drinkies app or on its website before acting on a request.",
-    "help": "Use the customer support channel in the Drinkies app or on its website.",
+    "help": "Drinkies.sg gave customers an email address for questions. The Straits Times published it in its report.",
     "sources": [
       "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
       "https://www.zaobao.com.sg/news/singapore/story20261217-10170893",

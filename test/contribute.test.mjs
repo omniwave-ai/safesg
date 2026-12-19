@@ -108,10 +108,10 @@ test("Filters survive the incident round trip and stay out of external destinati
   assert(issue.searchParams.get("title").includes(workTypes.disclosure.title));
   assert.equal(mail.protocol, "mailto:");
   assert.equal(mail.pathname, "hello@01-digital.com");
-  assert.deepEqual(
-    [...mail.searchParams],
-    [["subject", "SafeSG evidence " + r.id]],
-  );
+  assert.deepEqual([...mail.searchParams.keys()], ["subject", "body"]);
+  assert.equal(mail.searchParams.get("subject"), "SafeSG evidence " + r.id);
+  assert.ok(mail.searchParams.get("body").includes(workTypes.disclosure.guide));
+  assert.doesNotMatch(mail.searchParams.get("body"), /private & search/);
   assert(!data.issue.includes("private"));
   assert(
     !evidenceText(evidenceTemplate(data, release.version)).includes(
@@ -238,4 +238,16 @@ test("The public mission and real starter sources are available before the app l
     assert.match(section, /mailto:/);
     assert.doesNotMatch(section, /data:image/);
   }
+});
+
+test("The first question is open, worked examples are labelled and mail needs no copied template", () => {
+  const html = contributionPage(records, requests, {}, pack);
+  assert.ok(html.indexOf("SG-3550") < html.indexOf("Practise checking"));
+  assert.ok(html.indexOf("Practise checking") < html.indexOf("SG-2029"));
+  assert.ok(html.indexOf("Email a source") < html.indexOf("Download template"));
+  const params = { task: "starter", id: "SG-3550", q: "local query" };
+  const data = contributionData(records, params);
+  const body = new URL(data.email).searchParams.get("body");
+  assert.ok(body.includes(params.id) && body.includes(data.task.guide));
+  assert(!body.includes(params.q));
 });

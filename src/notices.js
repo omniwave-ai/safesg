@@ -106,7 +106,7 @@ export function noticeDetail(r, cite) {
   ];
   return `<section class="reader"><h2>If this affects you</h2>
  ${latest ? `<p class="reader-update"><b>${format(latest.date, false)} update</b> · ${esc(latest.text)}${cite(latest.source, "Latest update")}</p>` : ""}
- ${n ? `<p><b>${esc(n.stage)}</b>${latest ? "" : " · " + esc(n.who || "The affected group is unclear.")}</p>${n.action ? `<p>${esc(n.action)}</p>` : ""}${n.help ? "<p>" + esc(n.help) + "</p>" : ""}<div class="refs">Reviewed ${format(n.reviewed)} ${n.sources.map((url) => cite(url, "Notice review")).join(" ")}</div>` : ""}
+ ${n ? `<p><b>${esc(n.stage)}</b>${latest ? "" : " · " + esc(n.who || "The affected group is unclear.")}</p>${n.action || n.help ? '<p class="note">SafeSG guidance based on public sources</p>' : ""}${n.action ? `<p>${esc(n.action)}</p>` : ""}${n.help ? "<p>" + esc(n.help) + "</p>" : ""}<div class="refs">Reviewed ${format(n.reviewed)} ${n.sources.map((url) => cite(url, "Notice review")).join(" ")}</div>` : ""}
  <div class="steps"><b>SafeSG precautions</b><ul>${guidance(r)
    .map((x) => `<li>${esc(x)}</li>`)
    .join("")}</ul></div>
@@ -117,7 +117,7 @@ export function noticeDetail(r, cite) {
  <p class="note">${r.notified ? "This date covers the first documented group. Delivery to everyone is unverified." : n?.stage === "Contact confirmed" ? "Contact was confirmed, but the date remains unknown." : "No individual notice date is verified here. People may still have been contacted."}</p>
  ${
    n
-     ? `<details><summary>What the sources explain</summary>${Object.entries(
+     ? `<details><summary>What SafeSG recorded</summary>${Object.entries(
          dimensions,
        )
          .map(
@@ -160,7 +160,7 @@ export function noticesPage(records, through) {
  <p class=lead>Find out what a company reported and what you can do.</p>
  <div class="filter-row notice-search">${searchBox("notice-finder", "all incidents by company or ID")}</div><div id="notice-matches" aria-live="polite"></div>${help}
  ${guidanceList()}
- <h2>What did the notices explain?</h2>
+ <h2>What can you find in SafeSG’s entries?</h2>
  <p>We reviewed ${assessed.length} of ${recent.length} disclosures from ${format(shift(through, 1 - fourWeeks), false)} to ${format(through)}.</p>
  ${Object.entries(dimensions)
    .map(([key, label]) => {
@@ -168,7 +168,7 @@ export function noticesPage(records, through) {
      return `<details class="quality"><summary><span>${label}</span><span class="rail"><i style="width:${(100 * rows.length) / Math.max(assessed.length, 1)}%"></i></span><b>${rows.length} / ${assessed.length}</b></summary>${rows.length ? rows.map((r) => `<p><a href="#${r.id}?from=notices">${esc(r.organisation)}</a> · ${esc(reviews[r.id][key])}</p>`).join("") : "<p>No verified examples.</p>"}</details>`;
    })
    .join("")}
- <details class="explain"><summary>How we counted</summary><p>We count each incident once per question, using the notice or original reporting. A gap may reflect incomplete reporting. The review cannot establish compliance or who received a message.</p></details>
+ <details class="explain"><summary>How we counted</summary><p>We count each entry once per question. Steps and help include SafeSG suggestions. A gap in our records cannot tell us what people received privately. <a href="https://breaches.01-digital.com/reports/2026-12-19-notices">See the four-week review →</a></p></details>
  <h2>When did contact begin?</h2>
  <p>${dated.length} of ${records.length} incidents have a verified date for individual notices. ${lag.measured.length ? `For the ${lag.measured.length} with a comparable detection date, the median gap was ${lag.median} calendar days.` : ""} <a href="#patterns?days=0&amp;interval=1">Explore the dates →</a></p>
  ${showcase.map((r) => `<a class="notice-row" href="#${r.id}?from=notices">${brand(r)}<span><b>${esc(r.organisation)}</b><small>${r.disclosed ? "Disclosed" : "PDPC"} ${format(dateOf(r))} · ${esc(noticeStatus(r))}</small></span><span>${r.notified ? "First notice · " + format(r.notified) : "Notice date unknown"} →</span></a>`).join("")}</div>`;

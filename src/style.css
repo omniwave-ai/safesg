@@ -288,15 +288,15 @@ article .lead {
   max-width: 720px;
 }
 .overview .guide-link {
-  display: inline-block;
-  margin-inline-start: 0.5em;
+  display: block;
+  width: fit-content;
+  margin: 2px 0 0;
 }
-@media (max-width: 760px) {
-  .overview .guide-link {
-    display: block;
-    width: fit-content;
-    margin: 2px 0 0;
-  }
+.register-size {
+  display: block;
+  color: var(--muted);
+  font-size: var(--meta-size);
+  font-weight: 400;
 }
 h1:first-child {
   margin-top: 0;
