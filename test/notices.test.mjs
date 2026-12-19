@@ -35,7 +35,7 @@ test("Home ordering keeps the disclosure axis intact and respects people counts"
     highlights([row("0003"), row("0004")], "2026-12-15").map(
       (x) => x.record.id,
     ),
-    ["SG-0003", "SG-0004"],
+    ["SG-0003"],
   );
 });
 test("A review cannot imply a notification, reference another incident or cite an unreviewed date", () => {
@@ -140,7 +140,7 @@ test("An absent scan time never implies success", () => {
   }
 });
 
-test("Recent activity follows five Singapore dates across midnight and year-end", () => {
+test("Only first disclosures appear over five Singapore dates across midnight and year-end", () => {
   const rec = (id, disclosed, changes = [], published) => ({
     id,
     organisation: "Company",
@@ -153,7 +153,7 @@ test("Recent activity follows five Singapore dates across midnight and year-end"
     regulatory: published ? { published } : null,
   });
   const records = [
-    rec("old", "2026-12-27"),
+    rec("old", "2026-12-27", ["2027-01-01"], "2027-01-01"),
     rec("first", "2026-12-28"),
     rec("filing", null, [], "2026-12-29"),
     rec(
@@ -170,13 +170,13 @@ test("Recent activity follows five Singapore dates across midnight and year-end"
   const list = highlights(records, singaporeDay(at - 1));
   assert.deepEqual(
     list.map((x) => x.record.id),
-    ["late", "early", "both", "filing", "first"],
+    ["late", "early", "both", "first"],
   );
-  assert.equal(list[2].text, "Company issued a correction.");
-  assert.equal(list[3].label, "PDPC");
+  assert.equal(list[2].text, "Company disclosure");
+  assert.equal(list[2].date, "2026-12-28");
   assert.deepEqual(
     highlights(records, singaporeDay(at)).map((x) => x.record.id),
-    ["future", "both", "late", "early", "filing"],
+    ["future", "late", "early"],
   );
   assert.deepEqual(highlights(records, "2027-01-07"), []);
 });

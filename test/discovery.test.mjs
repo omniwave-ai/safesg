@@ -184,7 +184,7 @@ test("A failed supplemental publisher leaves other private leads available", asy
   );
 });
 
-test("SG Kopitiam admits dated, single-slug news leads only", async () => {
+test("Undated SG Kopitiam leads retain a URL and fingerprint, never a disclosure date", async () => {
   const url =
     "https://sgkopitiam.com/beyond-the-vines-yotpo-singapore-order-details/";
   const headline =
@@ -199,10 +199,15 @@ test("SG Kopitiam admits dated, single-slug news leads only", async () => {
     dated(url) +
       dated(url + "extra/") +
       dated("https://sgkopitiam.com.invalid/fake-post/") +
-      body("Data breach", "https://sgkopitiam.com/old-article/"),
+      body(
+        "Hospital executive made unauthorised searches of patient records",
+        "https://sgkopitiam.com/hospital-executive/",
+      ) +
+      body("Crime news", "https://sgkopitiam.com/local-news/"),
   );
   assert.deepEqual(
     found.map((item) => item.url),
-    [url],
+    [url, "https://sgkopitiam.com/hospital-executive/"],
   );
+  assert.deepEqual(Object.keys(found[1]).sort(), ["fingerprint", "key", "url"]);
 });

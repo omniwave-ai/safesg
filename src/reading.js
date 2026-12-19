@@ -95,42 +95,25 @@ export const rankedCount = (r) =>
   r.profile.scale.people
     ? populationText(r) + " · " + scopeLabel(r.geography.population_scope)
     : "No headcount";
-// Include today in Singapore and the preceding four days. Each incident
-// contributes its most recent activity, independently of the chart date.
+// An update or a regulatory publication never restarts the disclosure window.
 export const recentDays = 5;
 export function highlights(records, today) {
   const first = shift(today, 1 - recentDays);
-  const rows = [];
-  for (const record of records) {
-    let selected;
-    function consider(stamp, label, text) {
-      const date = stamp?.slice(0, 10);
-      if (
-        !date ||
-        date < first ||
-        date > today ||
-        (selected && date <= selected.date)
-      )
-        return;
-      selected = { record, date, stamp, label, text };
-    }
-    for (const update of record.updates)
-      consider(update.date, "update", update.text.split(/(?<=\.) /)[0]);
-    const title =
-      record.title.includes(record.organisation) ||
-      record.title.includes(
-        record.organisation.split(" ").slice(0, 2).join(" "),
-      )
-        ? record.title
-        : record.organisation + " · " + record.title;
-    consider(record.disclosed, "", title);
-    consider(record.regulatory?.published, "PDPC", title);
-    if (selected) rows.push(selected);
-  }
-  return rows.sort(
-    (a, b) =>
-      b.stamp.localeCompare(a.stamp) ||
-      (b.record.disclosed || "").localeCompare(a.record.disclosed || "") ||
-      a.record.id.localeCompare(b.record.id),
-  );
+  return records
+    .filter((r) => {
+      const day = dayOf(r, "news");
+      return day && day >= first && day <= today;
+    })
+    .sort((a, b) => newestFirst(a, b, "news"))
+    .map((record) => {
+      const { organisation, title } = record;
+      const named =
+        title.includes(organisation) ||
+        title.includes(organisation.split(" ").slice(0, 2).join(" "));
+      return {
+        record,
+        date: dayOf(record, "news"),
+        text: named ? title : organisation + " · " + title,
+      };
+    });
 }

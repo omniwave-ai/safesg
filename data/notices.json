@@ -290,5 +290,29 @@
       "https://www.beyondthevines.com/pages/security-notice",
       "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696"
     ]
+  },
+  "SG-0053": {
+    "reviewed": "2026-12-19",
+    "stage": "Public statement",
+    "who": "Patients whose records the employee looked up outside his duties. The reporting does not identify everyone affected.",
+    "what": "The employee viewed clinical notes and next-of-kin information. The prosecution found no evidence of onward disclosure.",
+    "action": "If you are concerned about access to your medical records, contact the hospital directly to ask how to request a review.",
+    "help": "Use the contact details on the hospital’s own website.",
+    "sources": [
+      "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771",
+      "https://www.straitstimes.com/singapore/courts-crime/ex-ng-teng-fong-hospital-staff-jailed-over-2341-unauthorised-computer-searches-for-patients-info"
+    ]
+  },
+  "SG-0054": {
+    "reviewed": "2026-12-19",
+    "stage": "Contact confirmed",
+    "who": "ICA contacted all 99 people targeted by the time of the parliamentary reply in February 2025.",
+    "what": "The changes redirected correspondence and allowed some Singpass accounts to be taken over.",
+    "action": "Check your registered address directly through ICA. Report an unfamiliar change to ICA immediately and contact Singpass if you suspect unauthorised account activity.",
+    "help": "ICA’s public statement links to its reporting service.",
+    "sources": [
+      "https://www.ica.gov.sg/about-ica/news-and-publications/media-room/suspension-of-ica-s-electronic-change-of-address-service",
+      "https://www.mha.gov.sg/media-room/newsroom/impact-and-follow-up-actions-following-the-unauthorised-address-changes-made-on-ica-ecoa-service/"
+    ]
   }
 }

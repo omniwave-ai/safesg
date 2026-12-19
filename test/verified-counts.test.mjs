@@ -1312,3 +1312,38 @@ test("December notices separate retailers and recurring brands while updating JC
   assert.notEqual(vines.citations.disclosed, vines.citations.notified);
   assert.equal(vines.sources.find(s => s.url === vines.citations.disclosed).publisher, "SG Kopitiam");
 });
+
+test("Four-week review separates search counts, address changes and later reports", () => {
+  const snapshot = (n) => {
+    const { files } = unpack("data/editions/2026-12-19." + n + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map(r => [r.id, r]));
+  };
+  const before = snapshot(1);
+  const after = snapshot(2);
+  assert.deepEqual([...after.keys()].filter(id => !before.has(id)).sort(), ["SG-0053", "SG-0054"]);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    assert.equal(r.uuid, old.uuid);
+    assert.deepEqual(r.impact, old.impact);
+    if (id !== "SG-5520") assert.equal(r.disclosed, old.disclosed);
+    assert.deepEqual(r.regulatory, old.regulatory);
+  }
+  const h = after.get("SG-0053"), ica = after.get("SG-0054");
+  assert.equal(h.occurred, "2023-04-11");
+  assert.equal(h.disclosed, "2026-12-03T12:57:00+08:00");
+  assert.deepEqual([h.impact.value, h.impact.unit, h.profile.scale.people], [2341, "searches", null]);
+  assert.equal(ica.disclosed, "2025-01-11");
+  assert.equal(ica.profile.scale.people, 71);
+  assert(ica.updates.some(u => u.date === "2026-12-17" && /55/.test(u.text)));
+  assert.equal(after.get("SG-5520").occurred, "2022-08-30");
+  assert.equal(after.get("SG-5520").disclosed, "2024-08-05T13:49:00+08:00");
+  assert.equal(after.get("SG-1453").occurred, null);
+  assert(after.get("SG-1453").updates.some(u => u.date === "2026-03-30"));
+  const rajah = after.get("SG-0033");
+  assert.deepEqual(rajah.figures.map(f => [f.value, f.qualifier]), [[21000, "up to"], [6, "up to"]]);
+  assert.equal(rajah.profile.scale.people, null);
+  assert.equal(rajah.profile.severity, "Very high");
+  assert(!after.get("SG-0003").updates.some(u => u.date === "2026-12-15"));
+  for (const [a, b] of [["SG-3332", "SG-5221"], ["SG-5221", "SG-3332"]])
+    assert(after.get(a).related.includes(after.get(b).organisation));
+});

@@ -60,7 +60,7 @@ After deployment, `npm run check:live` checks the public register, static eviden
 
 ## Find an incident or check a message
 
-Recent updates shows each incident once, using its newest public disclosure, follow-up or PDPC publication from today and the previous four days in Singapore. The online window rolls forward even between releases. Offline copies use the edition date. The chart stays open and its range is independent of these updates.
+The homepage highlights breaches first publicly disclosed today or in the previous four Singapore calendar days. A later article, follow-up or PDPC ruling does not restart this window. Safety reminders appear on the Notices page. The online window rolls forward even between releases. Offline copies use the edition date. The chart stays open and its range is independent of these highlights.
 
 Search the [timeline](https://breaches.01-digital.com/index.html) by company, product or related name. **All incidents** shows each incident once, using its public disclosure date when known and its principal PDPC publication date otherwise. The chart shows how many records use each date. A search can lead to earlier dates or matches under another date. The default order is newest first. Latest activity compares the listing date with any later dated update, while the chart keeps its original date axis. Most people compares reported headcounts across locations and leaves incidents with only sessions, accounts or other units unranked.
 

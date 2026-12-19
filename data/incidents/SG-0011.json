@@ -40,6 +40,13 @@
       "published": "2026-11-21",
       "scope": "The investigation confirmed access to the portal. It could not determine whether anyone copied the personal data.",
       "role": "Organisation notice"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "published": "2026-11-22",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261122-10039122",
+      "role": "Original investigation",
+      "scope": "The YMCA, PDPC and CSA responded to the newspaper. CSA said it had offered help. The article refers to the earlier YMCA statement."
     }
   ],
   "updates": [
@@ -112,6 +119,12 @@
       "field": "updates",
       "source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
       "reason": "The organisation added a dated follow-up for people it could not reach by email."
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "sources",
+      "reason": "Added the authorities’ responses to the 21 November disclosure. The extent of personal data access remains uncertain.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261122-10039122"
     }
   ],
   "geography": {

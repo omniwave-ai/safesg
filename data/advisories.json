@@ -8,8 +8,7 @@
     "source": "https://www.straitstimes.com/singapore/swee-lee-hit-by-data-breach-says-no-indication-customers-payment-details-were-compromised",
     "published": "2026-12-16",
     "reviewed": "2026-12-16",
-    "until": "2026-12-23",
-    "featured": true
+    "until": "2026-12-23"
   },
   {
     "audience": "Chan Brothers and Chan’s World Holidays customers",
@@ -20,8 +19,7 @@
     "source": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
     "published": "2026-12-16",
     "reviewed": "2026-12-16",
-    "until": "2026-12-23",
-    "featured": false
+    "until": "2026-12-23"
   },
   {
     "audience": "Microsoft software users",
@@ -32,7 +30,6 @@
     "source": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-177/",
     "published": "2026-12-09",
     "reviewed": "2026-12-16",
-    "until": "2026-12-23",
-    "featured": false
+    "until": "2026-12-23"
   }
 ]

@@ -57,7 +57,7 @@ The reviewed entry points live in [direct.py](direct.py) and [discover.py](disco
 
 | Channel | Collection | Editorial use |
 | --- | --- | --- |
-| News | CNA Singapore RSS and data breach topic, The Straits Times and The Business Times Singapore feeds. The fast inbox also checks AsiaOne Singapore, Zaobao Singapore news and finance, The Business Times Companies & Markets and dated SG Kopitiam RSS articles | Locate reports, attribution and earlier notices. |
+| News | CNA Singapore RSS and data breach topic, The Straits Times and The Business Times Singapore feeds. The fast inbox also checks AsiaOne Singapore, Zaobao Singapore news and finance, The Business Times Companies & Markets and SG Kopitiam RSS headlines | Locate reports, attribution and earlier notices. Undated headlines are private leads only. Verify each article date at the publisher before using it. |
 | Independent publications | Mothership XML listing, MS News general and topic feeds, The Independent Singapore | Look for local reporting and different perspectives. Check for republication of the same statement. |
 | Public authorities | HSA, MDDI, MOE, MOH and CSA sitemaps, Singapore Police Force newsroom, [PDPC decisions](https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions) | Read official notices, parliamentary responses and original decisions. A question in Parliament can contain an allegation that the reply disputes. |
 | Direct citations | Reviewed article paths including YMCA of Singapore, SPH Media, M1, Instructure, StarHub, GovTech, MINDEF, Income Insurance, Singlife, Lianhe Zaobao and Computer Weekly | Check original article metadata when already cited. These extra sites do not all have discovery feeds. |

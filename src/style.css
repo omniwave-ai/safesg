@@ -4041,7 +4041,7 @@ article.library {
   }
 }
 
-/* Short, dated precautions. Keep the recent-update list visually distinct. */
+/* Dated precautions on the notices page. */
 .safety-note {
   padding: 0;
   margin-top: 10px;
@@ -4051,11 +4051,6 @@ article.library {
   color: var(--ink);
   font-size: var(--label-size);
   line-height: 1.5;
-}
-.safety-note.compact {
-  color: #713c13;
-  background: #fff8eb;
-  border-color: #f5e4c6;
 }
 .safety-note summary {
   min-height: var(--control-size);

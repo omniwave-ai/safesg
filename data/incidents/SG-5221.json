@@ -2,10 +2,12 @@
   "id": "SG-5221",
   "uuid": "c96ebc1f-a587-5082-940e-28c5b410fe08",
   "organisation": "Keppel Telecommunications & Transportation",
-  "related": [],
+  "related": [
+    "Geodis Logistics Singapore"
+  ],
   "sector": "Technology",
   "title": "Intrusion affected employee and shareholder records",
-  "summary": "The PDPC identified about 22,659 people at risk. Up to 7,184 people’s data may have been taken, with no definitive count established.",
+  "summary": "The same intrusion at Geodis Logistics Singapore affected Keppel files that remained on a server. The PDPC identified about 22,659 people at risk. Data on up to 7,184 people may have been taken.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -139,6 +141,18 @@
       "edition": "2026-12-16.6",
       "field": "regulatory",
       "reason": "Paragraph 1 separates Keppel’s 28 October notification from the earlier report about Geodis.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "related",
+      "reason": "Paragraph 1 links this event to Geodis. The two organisations reported different groups of people and received separate regulatory outcomes.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "summary",
+      "reason": "Paragraph 1 links this event to Geodis. The two organisations reported different groups of people and received separate regulatory outcomes.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-keppel-telecommunications-transportation"
     }
   ],

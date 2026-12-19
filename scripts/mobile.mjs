@@ -44,19 +44,16 @@ async function check(browser, width, height) {
     await p.goto(base + "#register?days=7");
     await p.waitForSelector(".day", { state: "attached" });
     await p.evaluate(() => document.fonts.ready);
-    if (release.through === "2026-12-16") {
-      for (const [id, copy] of [
-        ["SG-0003", "April 2022"],
-        ["SG-0004", "before 1 August 2026"],
-      ]) {
-        const a = p.locator(`.followups a[href^="#${id}"]`);
-        assert((await a.innerText()).includes(copy));
-        await a.locator("img").evaluate((el) => el.decode());
-        await a.tap();
-        await p.locator(".return").tap();
-        await p.waitForSelector(".followups a:focus");
-        assert.match(p.url(), /days=7/);
-      }
+    assert.equal(await p.locator(".intro .safety-note").count(), 0);
+    const latest = p.locator(".followups a").first();
+    if (await latest.count()) {
+      const id = (await latest.getAttribute("href")).split("?")[0];
+      await latest.tap();
+      await p.waitForSelector(".detail");
+      assert(p.url().includes(id));
+      await p.locator(".return").tap();
+      await p.waitForSelector(".followups a:focus");
+      assert.match(p.url(), /days=7/);
     }
     await p.fill("#q", "LingoAce");
     await p.tap("#earlier a");

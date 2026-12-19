@@ -142,7 +142,7 @@ function retireAdvice() {
     const first = shift(day, 1 - recentDays);
     for (const block of document.querySelectorAll(".followups")) {
       for (const link of block.querySelectorAll("a[data-day]"))
-        if (link.dataset.day < first) link.remove();
+        if (link.dataset.day < first || link.dataset.day > day) link.remove();
       if (!block.childElementCount) block.remove();
     }
   }

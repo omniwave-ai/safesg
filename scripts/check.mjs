@@ -420,34 +420,24 @@ try {
     assert.equal(await p.locator(".day").count(), 28);
     const ticks = await p.locator(".day span:visible").allTextContents();
     assert(ticks.filter(Boolean).length >= 5, "Four-week date labels");
-    if (release.through === "2026-12-16") {
-      const updates = p.getByRole("region", { name: "Recent updates" });
-      assert.match(await updates.innerText(), /April 2022/);
-      assert.match(await updates.innerText(), /before 1 August 2026/);
-      assert.deepEqual(
-        await updates
-          .locator("a")
-          .evaluateAll((as) => as.map((a) => a.hash.split("?")[0])),
-        [
-          "#SG-0046",
-          "#SG-0045",
-          "#SG-0001",
-          "#SG-0003",
-          "#SG-0004",
-          "#SG-0002",
-        ],
-      );
-      assert.equal(await updates.locator("a img").count(), 6);
-    }
+    assert.equal(await p.locator(".intro .safety-note").count(), 0);
+    const recent = select(records, release.updates_through || release.through, {
+      mode: "news",
+      period: 5,
+    });
+    assert.deepEqual(
+      await p
+        .locator(".followups a")
+        .evaluateAll((as) => as.map((a) => a.hash.split("?")[0])),
+      recent.map((r) => "#" + r.id),
+    );
     await p.waitForSelector(".item");
     await count(list(28).length);
     await fit();
-    if (["2026-12-14", "2026-12-16"].includes(release.through)) {
-      await p.click('.followups a[href^="#SG-0004"]');
+    if (recent.length) {
+      await p.click('.followups a[href^="#' + recent[0].id + '"]');
       await p.waitForSelector(".detail");
-      const text = await p.innerText(".detail");
-      for (const fact of ["1 August 2026", "15 Dec 2026", "10 Dec 2026"])
-        assert(text.includes(fact), fact);
+      assert((await p.innerText(".detail")).includes(recent[0].organisation));
       await fit();
       await p.click(".return");
       await p.waitForSelector("#q");
@@ -694,7 +684,10 @@ try {
     const dailyNews = buckets(list(28, "news"), release.through, "news", 28);
     const latestNews = dailyNews.findLast((day) => day.n);
     const enabledDays = p.locator(".day:enabled");
-    assert.equal(await enabledDays.count(), dailyNews.filter((day) => day.n).length);
+    assert.equal(
+      await enabledDays.count(),
+      dailyNews.filter((day) => day.n).length,
+    );
     if (latestNews) {
       await enabledDays.last().press("Enter");
       await p.waitForSelector("#clear");

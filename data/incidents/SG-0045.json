@@ -31,6 +31,13 @@
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/swee-lee-hit-by-data-breach-says-no-indication-customers-payment-details-were-compromised",
       "published": "2026-12-16"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "published": "2026-12-16",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261216-10162625",
+      "role": "Original investigation",
+      "scope": "A separate section on Swee Lee confirms the type of customer information downloaded. The travel booking details discussed in the same article relate to Chan Brothers."
     }
   ],
   "assessment": {
@@ -93,5 +100,13 @@
     ],
     "scope": "Undisclosed",
     "population_scope": "Undisclosed"
-  }
+  },
+  "revisions": [
+    {
+      "edition": "2026-12-19.2",
+      "field": "sources",
+      "reason": "The report covers two organisations separately. Only the section on Swee Lee concerns this entry.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261216-10162625"
+    }
+  ]
 }

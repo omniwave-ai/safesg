@@ -8,7 +8,7 @@
   ],
   "sector": "Food services",
   "title": "Koufu traces exposure to an old app backup held by a former vendor",
-  "summary": "A former service provider retained a backup containing names, email addresses, phone numbers and encrypted passwords. Koufu confirmed the exposure and said card data was unaffected.",
+  "summary": "A former service provider kept a backup of app records through April 2022, including names, email addresses, phone numbers and encrypted passwords. Koufu confirmed the exposure and said card data was unaffected.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -49,11 +49,6 @@
       "date": "2026-09-30",
       "text": "Koufu retired the app and confirmed deletion of the backup.",
       "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
-    },
-    {
-      "date": "2026-12-15",
-      "source": "https://www.straitstimes.com/singapore/koufu-confirms-may-data-breach-exposing-customer-records-says-incident-fully-contained",
-      "text": "Koufu said the backup contained records only up to April 2022. It excluded data created after that month."
     }
   ],
   "assessment": {
@@ -128,6 +123,18 @@
       "field": "updates",
       "reason": "Koufu clarified the cutoff for records on the old server in a response reported on 15 December.",
       "source": "https://www.straitstimes.com/singapore/koufu-confirms-may-data-breach-exposing-customer-records-says-incident-fully-contained"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "summary",
+      "reason": "The 14 December report already specified the April 2022 cutoff. The next day’s coverage repeated that detail.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "updates",
+      "reason": "The 14 December report already specified the April 2022 cutoff. The next day’s coverage repeated that detail.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261214-10153850"
     }
   ],
   "geography": {

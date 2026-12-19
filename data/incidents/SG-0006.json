@@ -50,6 +50,11 @@
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/diner-data-exposed-in-cyber-attack-on-restaurant-platform-atlas-kitchen",
       "published": "2026-12-09"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "published": "2026-12-10",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261210-10136752"
     }
   ],
   "updates": [
@@ -60,8 +65,11 @@
     },
     {
       "date": "2026-12-10",
-      "text": "Atlas gave CNA the estimate of diners and merchant accounts affected.",
-      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+      "text": "Atlas estimated that the incident affected about 340,000 diners across 74 merchant accounts. It distinguished the early scam warning from the later breach notices.",
+      "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886",
+      "reporting": [
+        "https://www.zaobao.com.sg/news/singapore/story20261210-10136752"
+      ]
     }
   ],
   "assessment": {
@@ -193,6 +201,12 @@
       "field": "profile",
       "reason": "Atlas described warnings to diners with upcoming orders on 2 December and formal notices on 9 December. Overseas contact details do not establish residence.",
       "source": "https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "updates",
+      "reason": "Atlas explained that it sent a warning on 2 December and wider notices on 9 December. Both concerned the same access to order records.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261210-10136752"
     }
   ],
   "geography": {

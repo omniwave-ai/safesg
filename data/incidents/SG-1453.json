@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Recruitment",
   "title": "Recruitment agency undertaking covers candidate and employee records",
-  "summary": "The PDPC described encrypted files and likely data theft. The information included identity documents and bank details. The number affected is broader than a confirmed count of stolen files.",
+  "summary": "Ransomware affected records of 2,889 candidates and employees. Files included identity documents, bank details, salary information and educational certificates. The PDPC considered data theft likely but did not confirm the number of people whose data was taken.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -14,7 +14,9 @@
     "Dates of birth",
     "Financial data",
     "Addresses",
-    "Employment"
+    "Employment",
+    "Bank details",
+    "Education"
   ],
   "impact": {
     "value": 2889,
@@ -23,7 +25,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": "2026-03-30",
+  "occurred": null,
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -40,7 +42,13 @@
       "published": "2026-11-25"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-03-30",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd",
+      "text": "Ransomware encrypted the agency’s server and backups. The intruder had obtained access earlier."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
@@ -52,7 +60,6 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
   },
   "citations": {
-    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd",
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
   },
   "profile": {
@@ -91,6 +98,30 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "summary",
+      "reason": "The undertaking identifies bank details and qualifications. It dates the encryption to 30 March, after initial access had already occurred.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "information",
+      "reason": "The undertaking identifies bank details and qualifications. It dates the encryption to 30 March, after initial access had already occurred.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "occurred",
+      "reason": "The undertaking identifies bank details and qualifications. It dates the encryption to 30 March, after initial access had already occurred.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "updates",
+      "reason": "The undertaking identifies bank details and qualifications. It dates the encryption to 30 March, after initial access had already occurred.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
     }
   ],

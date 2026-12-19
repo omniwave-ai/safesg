@@ -1,0 +1,108 @@
+{
+  "id": "SG-0053",
+  "uuid": "7d1c595f-56e0-4411-8857-a4afc50faf73",
+  "status": "Confirmed",
+  "notified": null,
+  "discovered": null,
+  "regulatory": null,
+  "organisation": "Ng Teng Fong General Hospital",
+  "related": [
+    "NTFGH"
+  ],
+  "sector": "Healthcare",
+  "title": "Ng Teng Fong General Hospital employee made 2,341 unauthorised searches of patient records",
+  "summary": "A hospital employee used his work access to look up patient records for personal reasons between 11 April 2023 and 7 May 2024. He read clinical notes and used next-of-kin details to find other records. The hospital dismissed him. Prosecutors found no evidence he shared the information with others.",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Health context"
+  ],
+  "impact": {
+    "value": 2341,
+    "unit": "searches",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2026-12-03T12:57:00+08:00",
+  "occurred": "2023-04-11",
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/ex-ng-teng-fong-hospital-staff-jailed-over-2341-unauthorised-computer-searches-for-patients-info",
+      "published": "2026-12-03",
+      "role": "Original investigation",
+      "scope": "Court reporting dates the public disclosure and distinguishes the searches covered by the two charges. The prosecutor addressed onward disclosure."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771",
+      "published": "2026-12-03",
+      "role": "Original investigation",
+      "scope": "Court documents establish the search period and the information viewed. The hospital confirmed that it investigated and dismissed the employee."
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261203-10098819",
+      "published": "2026-12-03",
+      "role": "Original investigation",
+      "scope": "The report distinguishes permitted work access from personal searches. The hospital confirmed its disciplinary action."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Internal",
+    "action": "Misuse",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771"
+  },
+  "citations": {
+    "occurred": "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771",
+    "disclosed": "https://www.straitstimes.com/singapore/courts-crime/ex-ng-teng-fong-hospital-staff-jailed-over-2341-unauthorised-computer-searches-for-patients-info",
+    "impact": "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771"
+  },
+  "geography": {
+    "source": "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771",
+    "basis": "The searches involved a Singapore hospital’s medical records. The number of distinct patients and their places of residence were not disclosed.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/courts-crime/ex-ng-teng-fong-hospital-staff-jailed-over-2341-unauthorised-computer-searches-for-patients-info",
+        "relation": "Same figure",
+        "note": "The two charges covered 1,807 and 534 searches. A patient could have been searched more than once."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The count measures searches. It cannot establish how many patients had their records viewed.",
+        "source": "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No distinct people count",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771"
+    },
+    "groups": [
+      "Health",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771",
+    "information_source": "https://www.channelnewsasia.com/singapore/hospital-exec-search-patient-data-2300-times-jail-6601771",
+    "severity": "High",
+    "reason": "The reported fields include health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "SG-0054",
+  "uuid": "385e70bb-b14a-477d-864d-09801f9f46bf",
+  "status": "Confirmed",
+  "notified": null,
+  "discovered": null,
+  "regulatory": null,
+  "organisation": "Immigration & Checkpoints Authority",
+  "related": [
+    "ICA",
+    "eCOA",
+    "Electronic Change of Address",
+    "Singpass account takeovers"
+  ],
+  "sector": "Public services",
+  "title": "Unauthorised changes to registered addresses through ICA’s online service",
+  "summary": "Criminals used compromised Singpass accounts to change other people’s registered addresses through ICA’s proxy service. Some changes allowed them to intercept mail and take over accounts. The Ministry of Home Affairs reported that 71 of 99 people targeted had their addresses changed.",
+  "category": "Unauthorised access",
+  "information": [
+    "Addresses",
+    "Account information"
+  ],
+  "impact": {
+    "value": 71,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "disclosed": "2025-01-11",
+  "occurred": null,
+  "sources": [
+    {
+      "publisher": "Immigration & Checkpoints Authority",
+      "url": "https://www.ica.gov.sg/about-ica/news-and-publications/media-room/suspension-of-ica-s-electronic-change-of-address-service",
+      "published": "2025-01-11",
+      "role": "Authority statement",
+      "scope": "ICA announced the unauthorised changes and temporary suspension of its online service. Investigations began in September 2024. The notice gives no exact date of first access."
+    },
+    {
+      "publisher": "Ministry of Home Affairs",
+      "url": "https://www.mha.gov.sg/media-room/newsroom/impact-and-follow-up-actions-following-the-unauthorised-address-changes-made-on-ica-ecoa-service/",
+      "published": "2025-02-04",
+      "role": "Authority statement",
+      "scope": "The parliamentary reply distinguishes the 99 people targeted from the 71 whose addresses were changed. ICA contacted all 99."
+    },
+    {
+      "publisher": "Singapore Police Force",
+      "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261217_mastermind_behind_series_of_unauthorised_changes_to_registered_residential_addresses_convicted_and_sentenced_to_eight_years_and_nine_months_imprisonment",
+      "published": "2026-12-17",
+      "role": "Authority statement",
+      "scope": "The joint police and ICA statement confirms the January 2025 public disclosure. It describes one defendant’s involvement from August 2024 to January 2025."
+    },
+    {
+      "publisher": "AsiaOne",
+      "url": "https://www.asiaone.com/singapore/mastermind-unauthorised-address-changes-charged",
+      "published": "2026-12-17",
+      "role": "Original investigation",
+      "scope": "The sentencing report follows the joint statement and identifies the earlier incident. The number of address changes attributed to this defendant covers only part of the case."
+    }
+  ],
+  "updates": [
+    {
+      "date": "2025-02-04",
+      "source": "https://www.mha.gov.sg/media-room/newsroom/impact-and-follow-up-actions-following-the-unauthorised-address-changes-made-on-ica-ecoa-service/",
+      "text": "The Ministry of Home Affairs confirmed that ICA had contacted all 99 people targeted and that 71 registered addresses had been changed."
+    },
+    {
+      "date": "2026-12-17",
+      "source": "https://www.police.gov.sg/media-hub/news/2026/12/20261217_mastermind_behind_series_of_unauthorised_changes_to_registered_residential_addresses_convicted_and_sentenced_to_eight_years_and_nine_months_imprisonment",
+      "reporting": [
+        "https://www.asiaone.com/singapore/mastermind-unauthorised-address-changes-charged"
+      ],
+      "text": "A man was sentenced to eight years and nine months in prison. The authorities attributed 55 of the address changes to him. Those victims are part of the earlier case."
+    }
+  ],
+  "assessment": {
+    "actor": "External",
+    "action": "Misuse",
+    "asset": "Application",
+    "attributes": [
+      "Integrity"
+    ],
+    "source": "https://www.ica.gov.sg/about-ica/news-and-publications/media-room/suspension-of-ica-s-electronic-change-of-address-service"
+  },
+  "citations": {
+    "disclosed": "https://www.ica.gov.sg/about-ica/news-and-publications/media-room/suspension-of-ica-s-electronic-change-of-address-service",
+    "impact": "https://www.mha.gov.sg/media-room/newsroom/impact-and-follow-up-actions-following-the-unauthorised-address-changes-made-on-ica-ecoa-service/"
+  },
+  "geography": {
+    "source": "https://www.mha.gov.sg/media-room/newsroom/impact-and-follow-up-actions-following-the-unauthorised-address-changes-made-on-ica-ecoa-service/",
+    "basis": "The count covers changes to addresses registered with ICA. Singapore citizens and permanent residents living abroad can also use this service.",
+    "population_group": "People whose registered addresses were changed",
+    "comparisons": [
+      {
+        "source": "https://www.ica.gov.sg/about-ica/news-and-publications/media-room/suspension-of-ica-s-electronic-change-of-address-service",
+        "relation": "Different measure",
+        "note": "ICA’s initial estimate described attempted changes. The ministry later distinguished attempts from successful changes."
+      },
+      {
+        "source": "https://www.police.gov.sg/media-hub/news/2026/12/20261217_mastermind_behind_series_of_unauthorised_changes_to_registered_residential_addresses_convicted_and_sentenced_to_eight_years_and_nine_months_imprisonment",
+        "relation": "Different measure",
+        "note": "The 55 victims in the sentencing statement relate to one defendant. They must not be added to the wider total."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The 71 people had their addresses changed. Account takeovers affected a smaller group. The February count covers the wider investigation.",
+        "source": "https://www.mha.gov.sg/media-room/newsroom/impact-and-follow-up-actions-following-the-unauthorised-address-changes-made-on-ica-ecoa-service/"
+      }
+    },
+    "scale": {
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 71,
+      "qualifier": "exact",
+      "source": "https://www.mha.gov.sg/media-room/newsroom/impact-and-follow-up-actions-following-the-unauthorised-address-changes-made-on-ica-ecoa-service/"
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Alteration",
+    "confidence": "Direct source",
+    "source": "https://www.ica.gov.sg/about-ica/news-and-publications/media-room/suspension-of-ica-s-electronic-change-of-address-service",
+    "information_source": "https://www.ica.gov.sg/about-ica/news-and-publications/media-room/suspension-of-ica-s-electronic-change-of-address-service",
+    "severity": "Unassessed",
+    "reason": "The record describes changes to data. Disclosure is unresolved.",
+    "possible": null
+  }
+}

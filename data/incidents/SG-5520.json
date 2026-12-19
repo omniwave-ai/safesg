@@ -18,8 +18,8 @@
     "unit": "complainant",
     "scope": "Singapore service"
   },
-  "disclosed": "2024-11-25",
-  "occurred": null,
+  "disclosed": "2024-08-05T13:49:00+08:00",
+  "occurred": "2022-08-30",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -51,6 +51,27 @@
       "url": "https://www.channelnewsasia.com/singapore/personal-data-protection-pdpa-breach-singapore-kindness-movement-5322331",
       "published": "2025-08-29",
       "publisher": "CNA"
+    },
+    {
+      "publisher": "CNA",
+      "published": "2024-08-05",
+      "url": "https://www.channelnewsasia.com/singapore/whistleblower-sues-singapore-kindness-movement-breach-pdpa-pdpc-4526636",
+      "role": "Original investigation",
+      "scope": "CNA reported the first day of trial and the disputed sharing of a complainant’s name and email address."
+    },
+    {
+      "publisher": "The Straits Times",
+      "published": "2024-08-05",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/man-sues-singapore-kindness-movement-over-alleged-breach-of-privacy-emotional-distress",
+      "role": "Original investigation",
+      "scope": "The report identifies the original complaint and the specific email at issue."
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "published": "2024-08-05",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20240805-4429487",
+      "role": "Original investigation",
+      "scope": "The court report describes the same claim on the opening day of trial."
     }
   ],
   "updates": [
@@ -74,7 +95,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
-    "disclosed": "https://www.channelnewsasia.com/singapore/martin-piper-singapore-kindness-movement-carol-loi-sg-families-4769161"
+    "disclosed": "https://www.channelnewsasia.com/singapore/whistleblower-sues-singapore-kindness-movement-breach-pdpa-pdpc-4526636",
+    "occurred": "https://www.elitigation.sg/gd/s/2025_SGHC_173"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -140,6 +162,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-and-purpose-limitation-obligation-by-singapore-kindness-movement",
       "reason": "The complaint concerned the charity’s local programme. The court and the PDPC describe a disclosure to another person. The complainant’s residence was not part of the finding."
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "disclosed",
+      "reason": "Court reporting on 5 August 2024 described the disclosure before the November ruling.",
+      "source": "https://www.channelnewsasia.com/singapore/whistleblower-sues-singapore-kindness-movement-breach-pdpa-pdpc-4526636"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "occurred",
+      "reason": "The High Court dates the first disclosure of the complainant’s identity to 30 August 2022.",
+      "source": "https://www.elitigation.sg/gd/s/2025_SGHC_173"
     }
   ],
   "geography": {

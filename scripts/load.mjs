@@ -103,7 +103,8 @@ export function validate(rows, edition = release) {
       if (r.sources.find((s) => s.url === revision.source)?.published === null)
         assert(
           ["summary", "sources"].includes(revision.field),
-          r.id + " undated document cannot support a dated or quantitative revision",
+          r.id +
+            " undated document cannot support a dated or quantitative revision",
         );
     }
     if (r.figures)
@@ -412,9 +413,8 @@ import { validateNotices } from "./notices.mjs";
 validateNotices(records, json("data/notices.json"), release);
 
 // Guidance is curated independently of the incident dataset. A CSA bulletin
-// alone never creates a record or justifies a featured consumer warning.
+// alone never creates an incident record.
 const advice = json("data/advisories.json");
-assert(advice.filter((a) => a.featured).length <= 1);
 for (const a of advice) {
   assert([a.published, a.reviewed, a.until].every(validDay));
   assert(
@@ -436,10 +436,9 @@ for (const a of advice) {
     );
   } else {
     assert(
-      !a.featured &&
-        /^https:\/\/www\.csa\.gov\.sg\/alerts-and-advisories\/(?:alerts|advisories)\/[a-z0-9-]+\/$/.test(
-          a.source,
-        ),
+      /^https:\/\/www\.csa\.gov\.sg\/alerts-and-advisories\/(?:alerts|advisories)\/[a-z0-9-]+\/$/.test(
+        a.source,
+      ),
     );
   }
 }

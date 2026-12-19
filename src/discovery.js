@@ -96,16 +96,12 @@ export async function parseLinks(key, text) {
             (m) => [
               m[1].match(/<link>([\s\S]*?)<\/link>/i)?.[1] || "",
               m[1].match(/<title>([\s\S]*?)<\/title>/i)?.[1] || "",
-              m[1].match(/<pubDate>([^<]{1,80})<\/pubDate>/i)?.[1],
             ],
           );
   let recognized = 0;
   const entries = new Map();
-  for (const [href, raw, published] of candidates.slice(0, 1000)) {
-    // This RSS feed also includes undated archive entries. Article dates are
-    // verified separately on the publisher page by the private collector.
-    if (key === "sgkopitiam" && !Number.isFinite(Date.parse(published)))
-      continue;
+  for (const [href, raw] of candidates.slice(0, 1000)) {
+    // Undated headlines can be private leads. Only the verified article can date a case.
     if (href.length > 700 || !href || /[\x00-\x1f\\]/.test(href)) continue;
     const target = unbox(href);
     if (

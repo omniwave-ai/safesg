@@ -16,5 +16,9 @@
   "\\b(?:hack(?:ed|ers?|ing)|stolen|leak\\w*|expos\\w*)\\b.{0,48}\\b(?:(?:NRIC|IC|identity card|passport) (?:scans?|copies|numbers?|details)|salary records)\\b",
   "\\b(?:PDPC|(?:privacy )?watchdog)\\b.{0,12}\\b(?:prob\\w*|investigat\\w*)\\b.{0,66}\\b(?:data access|access to (?:personal|customer|patient) records)\\b",
   "\\b(?:warned|fined|penalised)\\b.{0,24}\\b(?:reveal\\w*|disclos\\w*) (?:personal )?data\\b.{0,30}\\b(?:blacklist\\w*|online|to outsiders)\\b",
-  "\\b(?:giving away|shared?|sharing|posted|posting|disclos\\w*) (?:too much |other people['’]s |someone else['’]s )personal info(?:rmation)?\\b"
+  "\\b(?:giving away|shared?|sharing|posted|posting|disclos\\w*) (?:too much |other people['’]s |someone else['’]s )personal info(?:rmation)?\\b",
+  "\\b(?:unauthori[sz]ed|improper|illicit) (?:computer )?(?:search(?:es)?|lookups?|checks?|queries)\\b.{0,55}\\b(?:patients?|customer|medical|health|records?|personal|database)\\b",
+  "\\b(?:misus\\w*|snoop\\w*|pry\\w*|illegally (?:search\\w*|view\\w*|read|look\\w*))\\b.{0,60}\\b(?:patients?|medical|customer|personal)\\b.{0,18}\\b(?:records?|data|details|info(?:rmation)?)\\b",
+  "\\b(?:unauthori[sz]ed|fraudulent|illegal) (?:changes? to (?:registered )?(?:residential |home |mailing )?address(?:es)?|(?:residential |home |mailing )?address changes?)\\b",
+  "(?:擅查|擅自(?:查阅|查询|查看)|违规查阅|非法查阅|未经授权查阅).{0,18}(?:病历|资料|信息|记录|个人档案)|(?:擅自|冒用|非法|未经授权).{0,15}(?:更改|更换|修改).{0,8}(?:住址|住家地址|注册地址)"
 ]

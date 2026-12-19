@@ -59,6 +59,13 @@
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121",
       "published": "2026-12-15"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "published": "2026-12-16",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261216-10164689",
+      "role": "Original investigation",
+      "scope": "Open Government Products described its plans for tighter access controls and automated checks in response to questions about the same incident."
     }
   ],
   "updates": [
@@ -66,6 +73,11 @@
       "date": "2026-12-15",
       "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
       "text": "Parking.sg confirmed that 47,820 sessions involved 38,679 vehicle numbers. A vehicle can appear in more than one session."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261216-10164689",
+      "text": "Open Government Products said it would tighten access to the government portal and expand automated checks across its products."
     }
   ],
   "assessment": {
@@ -167,6 +179,12 @@
       "field": "updates",
       "reason": "The 15 December report separates the session count from vehicle numbers.",
       "source": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "updates",
+      "reason": "Added the operator’s account of the planned safeguards following the 12 December incident.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261216-10164689"
     }
   ],
   "profile": {

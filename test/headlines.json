@@ -28,7 +28,14 @@
     "Retailer fined for disclosing data to outsiders",
     "Data breach during personal information session for staff",
     "Shop accused of giving away too much personal info",
-    "Portal posted someone else’s personal information"
+    "Portal posted someone else’s personal information",
+    "Hospital employee jailed over 2,341 unauthorised computer searches for patients’ info",
+    "Ex-employee misused computer system to search for patient data",
+    "Unauthorized searches of patient records",
+    "Unauthorised changes to residential address via ICA e-service",
+    "Unauthorised address changes lead to account takeovers",
+    "医院职员一年多内2341次擅查亲友资料",
+    "冒用账号更改他人住址"
   ],
   "exclude": [
     "Airline expands its routes",
@@ -52,6 +59,10 @@
     "Researchers warned against revealing data before peer review",
     "Personal information session for staff",
     "Travel advisory on passport copies and identity cards",
-    "Members warned over disclosing company data to a competitor"
+    "Members warned over disclosing company data to a competitor",
+    "Court considers unauthorised searches of private cars",
+    "Hospital changes address of outpatient clinic",
+    "医院推出新系统方便民众查阅病历",
+    "ICA updates online home address service"
   ]
 }

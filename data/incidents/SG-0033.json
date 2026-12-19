@@ -5,14 +5,21 @@
   "related": [],
   "sector": "Professional services",
   "title": "Law firm notified PDPC after discovering data theft in July 2023",
-  "summary": "The decision described data taken from a network server, including identification and contact details. The firm’s upper estimate of people affected was 143,756.",
+  "summary": "Attackers took files containing personal information about up to 143,756 people. The data varied by person. It included identity and contact details, photographs and, for some people, bank details, salary, debt or insurance information.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Identity documents",
     "Contact details",
-    "Addresses"
+    "Addresses",
+    "Email addresses",
+    "Dates of birth",
+    "Bank details",
+    "Financial data",
+    "Health context",
+    "Images and video",
+    "Membership details"
   ],
   "impact": {
     "value": 143756,
@@ -41,6 +48,13 @@
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/top-law-firm-rajah-tann-fined-247k-for-data-breach-cybersecurity-staff-brushed-off-warnings",
       "published": "2026-11-26"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "published": "2026-11-27",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261127-10064559",
+      "role": "Original investigation",
+      "scope": "The firm responded to the decision. The report distinguishes financial information from details held about the wider group."
     }
   ],
   "updates": [],
@@ -62,7 +76,7 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "The PDPC describes 143,756 as a ceiling. The actual number may be lower. No single population band follows from this limit.",
+        "label": "The PDPC estimated that up to 21,000 people were at risk of significant harm. At most six had health or health insurance information affected. These groups fall within the overall upper limit of 143,756.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
       },
       "distribution": "Copied or taken"
@@ -76,15 +90,18 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Finance",
+      "Health",
+      "Contact & identity",
+      "Personal activity"
     ],
     "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp",
-    "severity": "High",
-    "reason": "The reported fields include identity documents, which could be linked to individuals.",
-    "possible": "Identity misuse"
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents, bank details, financial data and health context, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Disclosure of private health information"
   },
   "revisions": [
     {
@@ -104,6 +121,30 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "summary",
+      "reason": "Paragraphs 11, 42 and 49 of the decision identify additional types of data and smaller groups. The reported limits overlap and the overall estimate is unchanged.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "information",
+      "reason": "Paragraphs 11, 42 and 49 of the decision identify additional types of data and smaller groups. The reported limits overlap and the overall estimate is unchanged.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "profile",
+      "reason": "Paragraphs 11, 42 and 49 of the decision identify additional types of data and smaller groups. The reported limits overlap and the overall estimate is unchanged.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "figures",
+      "reason": "Paragraphs 11, 42 and 49 of the decision identify additional types of data and smaller groups. The reported limits overlap and the overall estimate is unchanged.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
     }
   ],
   "geography": {
@@ -118,5 +159,23 @@
     ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
-  }
+  },
+  "figures": [
+    {
+      "label": "People at risk of significant harm",
+      "value": 21000,
+      "qualifier": "up to",
+      "unit": "people at risk",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
+    },
+    {
+      "label": "Health or health insurance information affected",
+      "value": 6,
+      "qualifier": "up to",
+      "unit": "people",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
+    }
+  ]
 }

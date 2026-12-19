@@ -6,7 +6,7 @@ export const singaporeDay = (now = Date.now()) =>
 export function activeGuidance(day = singaporeDay()) {
   return cards.filter((c) => c.reviewed <= day && day <= c.until);
 }
-function advice(c, compact) {
+function advice(c) {
   const source =
     '<a href="' +
     esc(c.source) +
@@ -17,9 +17,7 @@ function advice(c, compact) {
     ? '<a href="#' + esc(c.incident) + '">View incident →</a>'
     : "";
   return (
-    '<details class="safety-note' +
-    (compact ? " compact" : "") +
-    '" data-until="' +
+    '<details class="safety-note" data-until="' +
     esc(c.until) +
     '"><summary><span><b>' +
     esc(c.audience) +
@@ -36,16 +34,10 @@ function advice(c, compact) {
     "</div></details>"
   );
 }
-export function featuredGuidance(day) {
-  const card = activeGuidance(day).find((c) => c.featured);
-  return card ? advice(card, true) : "";
-}
 export function guidanceList(day) {
   return (
     '<section class="guidance-list"><h2>Security advisories</h2>' +
-    activeGuidance(day)
-      .map((c) => advice(c, false))
-      .join("") +
+    activeGuidance(day).map(advice).join("") +
     '<div class="guidance-links"><a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/">CSA advisories ↗</a><a href="https://www.csa.gov.sg/alerts-and-advisories/alerts/">Technical alerts ↗</a></div></section>'
   );
 }

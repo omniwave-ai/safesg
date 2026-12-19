@@ -7,7 +7,7 @@
   ],
   "sector": "Professional services",
   "title": "Logistics data taken in a ransomware attack",
-  "summary": "The PDPC reported 6,337 people affected. The stolen material included 6,287 proof-of-delivery images with signatures and order details, as well as identity and bank information for 64 directors and 26 employees.",
+  "summary": "The PDPC reported 6,337 people affected at Geodis. Stolen material included 6,287 proof-of-delivery images and identity and bank information for 64 directors and 26 employees. The same intrusion affected separate Keppel records on a Geodis server.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -187,6 +187,12 @@
       "edition": "2026-12-18.6",
       "field": "figures",
       "reason": "The PDPC counted people and proof-of-delivery images separately. Its figures for directors and employees do not establish how many distinct recipients appear in the images.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.2",
+      "field": "summary",
+      "reason": "The undertaking and the Keppel decision concern the same intrusion. The delivery records belong to the Geodis entry.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
     }
   ],
