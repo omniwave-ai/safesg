@@ -7,7 +7,7 @@
   ],
   "sector": "Security services",
   "title": "Secura Group supplier breach affects 1,506 shareholders",
-  "summary": "Secura said documents were taken from Reliance Advisory Services, which checked votes at its general meetings. The affected files included Secura’s 27 April 2023 shareholder register. Names, identification numbers, addresses, contact details and shareholdings may have been exposed. Secura said its own systems were unaffected.",
+  "summary": "Reliance Advisory Services, which checked votes at Secura’s general meetings, reported that some documents were taken from its Microsoft 365 environment and published. The affected files included Secura’s 27 April 2023 register of 1,506 shareholders. Names, identification numbers, addresses, contact details and shareholdings may have been exposed. Secura said its own systems were unaffected.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -42,12 +42,12 @@
       "url": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf",
       "published": "2026-12-04",
       "role": "Issuer filing",
-      "scope": "The attached statement names the service provider and describes the register, the fields at risk and plans to notify shareholders."
+      "scope": "Secura reports publication of some supplier documents and plans to notify shareholders. The filing does not say which shareholder details appeared publicly."
     }
   ],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Hacking",
     "asset": "Unknown",
     "attributes": [
       "Confidentiality"
@@ -107,5 +107,19 @@
     ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
-  }
+  },
+  "revisions": [
+    {
+      "edition": "2026-12-18.7",
+      "field": "summary",
+      "reason": "Secura’s 4 December filing confirms unauthorised access to its supplier’s systems and publication of some documents. The filing does not establish which shareholder details were published.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "assessment",
+      "reason": "Secura’s 4 December filing confirms unauthorised access to its supplier’s systems and publication of some documents. The filing does not establish which shareholder details were published.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/W071AB7NRLN10DJU/913524_SGL%20Gen%20Annc%20Cybersecurity.pdf"
+    }
+  ]
 }

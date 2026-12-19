@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "Payroll records appeared online after ransomware attack",
-  "summary": "Payroll files for 5,640 employees of one client were taken and posted online. They included NRIC numbers, addresses, dates of birth, email addresses, bank account numbers and salary information.",
+  "summary": "An intruder accessed five Payroll2U servers through one compromised account between 29 December 2022 and 16 January 2023. The intruder took and published payroll data for 5,640 employees of one client, including NRIC numbers, addresses, birth dates, email addresses, bank account numbers and salaries.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -39,14 +39,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u",
-      "published": "2024-04-22"
+      "published": "2024-04-22",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–4 identify the affected servers, the period of unauthorised activity and the employees of a single client. No country breakdown is given."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -137,6 +139,18 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "Paragraph 3 lists NRIC numbers, addresses, birth dates and email addresses alongside names, bank account numbers and salary information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "summary",
+      "reason": "Paragraph 4 confirms access to five servers between 29 December 2022 and 16 January 2023. Paragraph 3 ties the published payroll data to 5,640 employees of one client.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "assessment",
+      "reason": "Paragraph 4 confirms access to five servers between 29 December 2022 and 16 January 2023. Paragraph 3 ties the published payroll data to 5,640 employees of one client.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-payroll2u"
     }
   ],

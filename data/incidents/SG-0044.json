@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "June 2024 incident also put health information at risk",
-  "summary": "The second incident likely involved data from the April incident as well as health information about another 9,122 people. The same PDPC decision and single financial penalty cover both incidents.",
+  "summary": "On 14 June 2024, an intruder accessed a different Singapore Data Hub server. The information at risk likely included the April dataset and details of another 9,122 people, including gender, skin conditions, treatments and prescribed medicines. One PDPC penalty covers both incidents.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -14,7 +14,8 @@
     "Addresses",
     "Contact details",
     "Dates of birth",
-    "Identity documents"
+    "Identity documents",
+    "Email addresses"
   ],
   "impact": null,
   "disclosed": null,
@@ -32,14 +33,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
-      "published": "2026-01-08"
+      "published": "2026-01-08",
+      "role": "Official finding",
+      "scope": "Paragraphs 3 and 7–8 distinguish the June server intrusion from April. The additional 9,122 people are a group at risk. The decision gives no separate June total."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "action": "Hacking",
+    "asset": "Server",
     "attributes": [
       "Possession"
     ],
@@ -113,6 +116,24 @@
       "edition": "2026-12-16.9",
       "field": "discovered",
       "reason": "Paragraph 7 dates the first warning about the second incident to 14 June. The April incident has its own record.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "summary",
+      "reason": "Paragraphs 5 and 7–8 describe access to a different web server. The data at risk likely included the April dataset, which included email addresses, and additional gender and medical information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "information",
+      "reason": "Paragraphs 5 and 7–8 describe access to a different web server. The data at risk likely included the April dataset, which included email addresses, and additional gender and medical information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "assessment",
+      "reason": "Paragraphs 5 and 7–8 describe access to a different web server. The data at risk likely included the April dataset, which included email addresses, and additional gender and medical information.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
     }
   ],

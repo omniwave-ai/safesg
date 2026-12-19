@@ -1214,3 +1214,61 @@ test("Separate first-party discovery, exposure scope and public dates in the 201
   assert.doesNotMatch(after.get("SG-3254").title,/delivery/);
   assert.equal(after.get("SG-3378").summary.split("Quadrant notified").length,2);
 });
+
+test("Separate private warnings, public dates and overlapping jobseeker groups", () => {
+  const saved = (version) => {
+    const { files } = unpack("data/editions/2026-12-18." + version + ".json.gz");
+    return new Map(
+      JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]),
+    );
+  };
+  const before = saved(6), after = saved(7);
+  const revised = [];
+  assert.equal(before.size, after.size);
+  for (const [id, row] of after) {
+    const old = before.get(id);
+    if (row.revisions?.at(-1)?.edition !== "2026-12-18.7") {
+      assert.deepEqual(row, old);
+      continue;
+    }
+    revised.push(id);
+    for (const key of ["uuid", "occurred", "disclosed", "notified", "regulatory", "impact"])
+      assert.deepEqual(row[key], old[key]);
+    if (id !== "SG-3126") assert.equal(row.discovered, old.discovered);
+    assert.deepEqual(row.profile, derive(row, row.profile.facts));
+    assert.deepEqual(row.profile.scale, old.profile.scale);
+    assert.equal(row.profile.severity, old.profile.severity);
+    assert.deepEqual(footprint(row), footprint(old));
+  }
+  assert.deepEqual(revised.sort(), [
+    "SG-0043", "SG-0044", "SG-0047", "SG-3126", "SG-3137",
+    "SG-3343", "SG-5141", "SG-5176", "SG-5240", "SG-5295",
+  ]);
+  const aviva = after.get("SG-3126");
+  assert.equal(aviva.discovered, "2016-03-08");
+  assert.equal(aviva.citations.discovered, aviva.regulatory.publication_url);
+  assert.equal(aviva.notified, "2016-03-11");
+  assert.equal(aviva.disclosed, null);
+  assert.equal(aviva.impact.value, 8022);
+  assert.equal(aviva.figures[0].value, 7794);
+  const applicants = after.get("SG-3343");
+  assert.equal(applicants.profile.scale.people, 1798);
+  assert.deepEqual(
+    applicants.figures.map((f) => f.value),
+    [1685, 715, 1551, 176, 8, 453, 219, 501],
+  );
+  assert.ok(applicants.figures.every((f) =>
+    f.source === applicants.citations.impact && f.scope === "Unknown",
+  ));
+  assert.equal(after.get("SG-0043").assessment.action, "Hacking");
+  const june = after.get("SG-0044");
+  assert.equal(june.assessment.asset, "Server");
+  assert.equal(june.figures[0].value, 9122);
+  assert.equal(june.profile.scale.people, null);
+  assert.equal(after.get("SG-0047").profile.exposure, "Copied or taken");
+  assert.equal(after.get("SG-3137").impact, null);
+  assert.equal(after.get("SG-5141").notified, null);
+  assert.equal(after.get("SG-5176").discovered, null);
+  assert.equal(after.get("SG-5240").assessment.asset, "Server");
+  assert.equal(after.get("SG-5295").occurred, null);
+});

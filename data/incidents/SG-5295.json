@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "Customer order information taken from Shopify systems",
-  "summary": "Two contractors took data on 23,928 Singapore-based customers. It included names, contact details, billing and shipping addresses, IP addresses, purchase histories, bank identification numbers and the last four card digits. Shopify told Supernova on 18 September 2020. The PDPC examined transfers to Canada.",
+  "summary": "Between June and September 2020, two contractors took data on 23,928 Singapore-based customers from Shopify’s systems in Canada. It included names, contact details, billing and shipping addresses, IP addresses, purchase histories, bank identification numbers and the last four card digits. Shopify discovered the incident on 15 September and told Supernova on 18 September.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -41,7 +41,7 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova",
       "published": "2022-11-18",
       "role": "Official finding",
-      "scope": "Decision, paragraphs 1 and 5–6. These identify the Singapore-based customers, the data taken and the notice to Supernova."
+      "scope": "Paragraphs 1 and 5–7 describe the Singapore customer group, the Canadian systems and the access period. Shopify notified Supernova, a merchant, on 18 September."
     }
   ],
   "updates": [],
@@ -143,6 +143,12 @@
       "edition": "2026-12-18.6",
       "field": "summary",
       "reason": "The PDPC also lists IP addresses and bank identification numbers. Its finding separates Shopify’s notice to Supernova from the public regulatory outcome.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "summary",
+      "reason": "The PDPC dates the incident to June–September 2020. Paragraphs 5–7 distinguish the affected systems in Canada from the Singapore organisations’ obligations when transferring data.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
     }
   ],

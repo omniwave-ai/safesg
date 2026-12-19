@@ -4,8 +4,8 @@
   "organisation": "Bud Cosmetics",
   "related": [],
   "sector": "Retail",
-  "title": "Marketing archive exposed customer mailing lists",
-  "summary": "Customer information stored alongside past email newsletters remained accessible to the public. The number of members changed over the period.",
+  "title": "Search results exposed a list of about 2,300 members",
+  "summary": "Around 6 April 2017, a member found a link in search results to a list of about 2,300 Bud Cosmetics members. It included names, birth dates, phone numbers, email addresses and home addresses. Bud Cosmetics removed the list from a public folder used for newsletter images.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics",
-      "published": "2019-01-03"
+      "published": "2019-01-03",
+      "role": "Official finding",
+      "scope": "Paragraphs 4–10 distinguish the membership list found through a search engine from the newsletter mailing lists and membership databases. The date the file became accessible is unknown."
     }
   ],
   "updates": [],
@@ -132,14 +134,32 @@
       "field": "profile",
       "reason": "Paragraph 6 lists residential addresses in the membership list that appeared in online searches.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "title",
+      "reason": "Paragraphs 4–10 identify one membership list in a public image folder. Separate newsletter mailing lists contained only email addresses. The year on the folder does not date the exposure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "summary",
+      "reason": "Paragraphs 4–10 identify one membership list in a public image folder. Separate newsletter mailing lists contained only email addresses. The year on the folder does not date the exposure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "geography",
+      "reason": "Paragraphs 4–10 identify one membership list in a public image folder. Separate newsletter mailing lists contained only email addresses. The year on the folder does not date the exposure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-bud-cosmetics",
-    "basis": "Members in Bud Cosmetics’ mailing list. The source gives no country breakdown for this group.",
+    "basis": "The PDPC counted members on one exposed list. It gave no breakdown by country.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Members in Bud Cosmetics’ mailing list"
+    "population_group": "Members on the publicly accessible list"
   }
 }

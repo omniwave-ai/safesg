@@ -7,7 +7,7 @@
   ],
   "sector": "Professional services",
   "title": "Printing process exposed information held for Aviva",
-  "summary": "Incorrect statements went to 7,794 Aviva policyholders. The disclosure affected 8,022 people including dependants.",
+  "summary": "Toh-Shi sent 7,794 Aviva policyholders statements showing other customers’ insurance details. Aviva alerted Toh-Shi on 8 March 2016, the day the statements went out. The disclosure affected 8,022 people including dependants. Toh-Shi mailed corrections on 11 March.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -22,7 +22,7 @@
   },
   "disclosed": null,
   "occurred": "2016-03-08",
-  "discovered": null,
+  "discovered": "2016-03-08",
   "notified": "2016-03-11",
   "regulatory": {
     "published": "2016-09-21",
@@ -35,7 +35,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep",
-      "published": "2016-09-21"
+      "published": "2016-09-21",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–2 and 8–12 separate the affected people from statement recipients and date Aviva’s first warning to Toh-Shi and the corrected mailing."
     },
     {
       "publisher": "The Straits Times",
@@ -56,7 +58,8 @@
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep",
     "notified": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep",
-    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -158,6 +161,18 @@
       "edition": "2026-12-16.8",
       "field": "figures",
       "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "summary",
+      "reason": "Paragraphs 8–9 confirm Aviva alerted Toh-Shi to the error on the mailing date, 8 March 2016. Paragraph 11 dates the corrected mailing to 11 March.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "discovered",
+      "reason": "Paragraphs 8–9 confirm Aviva alerted Toh-Shi to the error on the mailing date, 8 March 2016. Paragraph 11 dates the corrected mailing to 11 March.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-toh-shi-printing-singapore-sep"
     }
   ],

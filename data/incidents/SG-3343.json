@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Recruitment",
   "title": "Jobseeker files accessed and deleted",
-  "summary": "JLegal recovered the deleted files for 1,798 jobseekers. They included salary details for 501 people, photos for 453 and dates of birth for 219. Investigators could not establish whether anyone copied the data.",
+  "summary": "JLegal recovered files that an intruder deleted from a storage server. The files covered 1,798 jobseekers. They included salary details for 501 people, photos for 453, birth dates for 219, identification numbers for 176 and passport numbers for eight. These groups may overlap. Investigators could not tell whether the intruder copied the files.",
   "status": "Confirmed",
   "category": "Data loss",
   "information": [
@@ -40,14 +40,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd",
-      "published": "2024-08-28"
+      "published": "2024-08-28",
+      "role": "Official finding",
+      "scope": "The background and data table list the affected fields for 1,798 jobseekers. The files were recovered. The investigation could not establish whether any files were copied."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "action": "Hacking",
+    "asset": "Server",
     "attributes": [
       "Confidentiality",
       "Availability"
@@ -131,6 +133,24 @@
       "field": "profile",
       "reason": "The PDPC’s table records salaries for 501 jobseekers, photographs for 453 and birth dates for 219. The groups may overlap.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "summary",
+      "reason": "The PDPC identifies a storage server and confirms unauthorised access and deletion. Its table gives separate, overlapping counts by data type within the 1,798 jobseekers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "assessment",
+      "reason": "The PDPC identifies a storage server and confirms unauthorised access and deletion. Its table gives separate, overlapping counts by data type within the 1,798 jobseekers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "figures",
+      "reason": "The PDPC identifies a storage server and confirms unauthorised access and deletion. Its table gives separate, overlapping counts by data type within the 1,798 jobseekers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
     }
   ],
   "geography": {
@@ -140,5 +160,71 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "Jobseekers in the recruitment files"
-  }
+  },
+  "figures": [
+    {
+      "value": 1685,
+      "unit": "jobseekers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Jobseekers whose files included email addresses (groups may overlap)",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "value": 715,
+      "unit": "jobseekers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Jobseekers whose files included mailing addresses (groups may overlap)",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "value": 1551,
+      "unit": "jobseekers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Jobseekers whose files included telephone numbers (groups may overlap)",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "value": 176,
+      "unit": "jobseekers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Jobseekers whose files included identification numbers (groups may overlap)",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "value": 8,
+      "unit": "jobseekers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Jobseekers whose files included passport numbers (groups may overlap)",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "value": 453,
+      "unit": "jobseekers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Jobseekers whose files included photographs (groups may overlap)",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "value": 219,
+      "unit": "jobseekers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Jobseekers whose files included dates of birth (groups may overlap)",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    },
+    {
+      "value": 501,
+      "unit": "jobseekers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Jobseekers whose files included salary details (groups may overlap)",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jlegal-pte-ltd"
+    }
+  ]
 }

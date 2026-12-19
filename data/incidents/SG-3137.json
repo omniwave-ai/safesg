@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Food services",
   "title": "CCTV recordings replayed in the lounge",
-  "summary": "Patrons’ images appeared on a public screen without consent. The venue had also failed to explain how the recordings would be used.",
+  "summary": "After the live camera feed failed, Skinny’s Lounge replayed recordings from its karaoke room on a public screen. The bar had told patrons they were being recorded but had not explained the replay or obtained consent for it.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -27,7 +27,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge",
-      "published": "2019-06-11"
+      "published": "2019-06-11",
+      "role": "Official finding",
+      "scope": "Paragraphs 3–4 and the consent finding distinguish the live feed from later replay. The decision gives no total number of patrons affected."
     }
   ],
   "updates": [],
@@ -74,6 +76,12 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "summary",
+      "reason": "The PDPC found that the bar failed to obtain consent to replay the footage. The recording notice did not explain this use.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge"
     }
   ],

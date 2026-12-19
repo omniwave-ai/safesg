@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "April 2024 incident put customer information at risk",
-  "summary": "The first incident involved a database with about 689,000 people’s details at risk. One PDPC decision covered this incident and the June incident. The populations may overlap.",
+  "summary": "On 28 April 2024, an intruder accessed Singapore Data Hub’s customer database and exported data. The PDPC estimated that about 689,000 people’s details were at risk. It did not establish how many people had information copied. A second incident in June likely involved some of the same data.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -13,7 +13,8 @@
     "Addresses",
     "Contact details",
     "Dates of birth",
-    "Identity documents"
+    "Identity documents",
+    "Email addresses"
   ],
   "impact": {
     "value": 689000,
@@ -36,13 +37,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
-      "published": "2026-01-08"
+      "published": "2026-01-08",
+      "role": "Official finding",
+      "scope": "Paragraphs 3–5 describe the April database intrusion and list email addresses among the fields at risk. The decision covers a second incident in June."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Hacking",
     "asset": "Database",
     "attributes": [
       "Possession"
@@ -98,6 +101,24 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "summary",
+      "reason": "Paragraphs 4–5 distinguish confirmed database access and a data export from the estimated population at risk. The affected fields included personal email addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "information",
+      "reason": "Paragraphs 4–5 distinguish confirmed database access and a data export from the estimated population at risk. The affected fields included personal email addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "edition": "2026-12-18.7",
+      "field": "assessment",
+      "reason": "Paragraphs 4–5 distinguish confirmed database access and a data export from the estimated population at risk. The affected fields included personal email addresses.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
     }
   ],
