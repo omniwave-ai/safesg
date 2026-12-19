@@ -5,10 +5,11 @@
   "related": [],
   "sector": "Food services",
   "title": "Restaurant membership details were accessible online",
-  "summary": "The PDPC confirmed that the membership programme’s web pages allowed the public to see members’ information.",
+  "summary": "The PDPC verified that anyone could view members’ personal details on a restaurant promotion page. The page exposed names, identity numbers, birth dates and contact details. JP Pepperdine restricted access on 29 October 2015.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
+    "Names",
     "Membership details",
     "Identity documents",
     "Dates of birth",
@@ -19,7 +20,7 @@
   "impact": {
     "value": 30000,
     "qualifier": "about",
-    "unit": "members",
+    "unit": "members at risk",
     "scope": "Unknown"
   },
   "disclosed": null,
@@ -37,7 +38,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine",
-      "published": "2017-01-25"
+      "published": "2017-01-25",
+      "role": "Official finding",
+      "scope": "Paragraphs 4–8 give the membership estimate, verify public access to personal details and describe the restriction introduced on 29 October 2015."
     }
   ],
   "updates": [],
@@ -46,7 +49,7 @@
     "action": "Unknown",
     "asset": "Application",
     "attributes": [
-      "Possession"
+      "Confidentiality"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine"
   },
@@ -56,10 +59,16 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The programme had about 30,000 members when the PDPC investigated. The decision does not say how many members’ details outsiders viewed.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine"
+      }
+    },
     "scale": {
       "band": "Unknown",
-      "basis": "Extent unconfirmed",
+      "basis": "Possible number or upper bound",
       "people": null,
       "qualifier": null,
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine"
@@ -69,13 +78,13 @@
       "Contact & identity",
       "Personal activity"
     ],
-    "exposure": "Possible exposure",
-    "confidence": "Possible",
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine",
-    "severity": "Unassessed",
-    "reason": "The record does not establish access to the personal data with enough certainty.",
-    "possible": null
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
   },
   "revisions": [
     {
@@ -88,6 +97,36 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "summary",
+      "reason": "The PDPC directly verified that the public could retrieve member details, including names and identity numbers. The previous profile treated access as uncertain.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "information",
+      "reason": "The PDPC directly verified that the public could retrieve member details, including names and identity numbers. The previous profile treated access as uncertain.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "impact",
+      "reason": "The PDPC counted about 30,000 programme members at risk. It did not report how many records outsiders viewed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "assessment",
+      "reason": "The PDPC directly verified that the public could retrieve member details, including names and identity numbers. The previous profile treated access as uncertain.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "profile",
+      "reason": "The PDPC directly verified that the public could retrieve member details, including names and identity numbers. The previous profile treated access as uncertain.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jp-pepperdine"
     }
   ],

@@ -1022,3 +1022,63 @@ test("Moncler payroll fields, Medinet access and the two distinct client pairs",
   assert.equal(others.profile.scale.people, 2);
   assert.equal(others.geography.population_scope, "Unknown");
 });
+
+test("MyRepublic document groups overlap and JP Pepperdine membership measures risk", () => {
+  const records = (version) => {
+    const { files } = unpack(
+      "data/editions/2026-12-18." + version + ".json.gz",
+    );
+    return new Map(
+      JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]),
+    );
+  };
+  const before = records(3);
+  const after = records(4);
+  assert.equal(after.size, before.size);
+  for (const [id, r] of after) {
+    const old = before.get(id);
+    if (!["SG-2022", "SG-5108"].includes(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    for (const key of [
+      "uuid",
+      "disclosed",
+      "occurred",
+      "discovered",
+      "notified",
+      "geography",
+    ]) {
+      assert.deepEqual(r[key], old[key]);
+    }
+    assert.equal(r.profile.scale.people, old.profile.scale.people);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.profile.severity, "High");
+  }
+
+  const telco = after.get("SG-2022");
+  assert.equal(telco.disclosed, "2021-09-10");
+  assert.equal(telco.regulatory.notified_pdpc, "2021-09-01");
+  assert.equal(
+    claims(telco).find((c) => c.key === "notified_pdpc").url,
+    telco.regulatory.publication_url,
+  );
+  assert.equal(telco.assessment.actor, "External");
+  assert.equal(telco.profile.exposure, "Copied or taken");
+  assert.equal(telco.profile.scale.people, 79388);
+  assert.equal(telco.geography.population_scope, "Singapore-specific");
+  assert.deepEqual(
+    telco.figures.map((f) => f.value),
+    [75026, 4362, 3631],
+  );
+  assert.match(telco.figures[2].label, /included in the total/);
+
+  const members = after.get("SG-5108");
+  assert.equal(members.disclosed, null);
+  assert.equal(members.regulatory.published, "2017-01-25");
+  assert.equal(members.profile.exposure, "Publicly disclosed");
+  assert.equal(members.impact.value, 30000);
+  assert.equal(members.impact.unit, "members at risk");
+  assert.equal(members.profile.scale.people, null);
+  assert.equal(members.geography.population_scope, "Other figures only");
+});

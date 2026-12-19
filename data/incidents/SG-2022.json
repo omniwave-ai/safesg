@@ -4,14 +4,17 @@
   "organisation": "MyRepublic",
   "related": [],
   "sector": "Telecommunications",
-  "title": "Mobile subscriber data accessed on a third-party storage service",
-  "summary": "MyRepublic reported unauthorised access involving 79,388 customers. Some customers had supplied identity documents during registration.",
+  "title": "Mobile subscribers’ identity documents stolen from cloud storage",
+  "summary": "In 2021, an attacker downloaded personal data belonging to 79,388 MyRepublic mobile subscribers based in Singapore. The stolen files included scans of identity cards and proof of address. Some identity scans showed photographs, thumbprints and dates of birth.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Identity documents",
-    "Contact details"
+    "Contact details",
+    "Addresses",
+    "Dates of birth",
+    "Images and video"
   ],
   "impact": {
     "value": 79388,
@@ -27,7 +30,7 @@
     "published": "2022-09-15",
     "outcome": "Financial penalty",
     "penalty_sgd": 60000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2021-09-01",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
   },
   "sources": [
@@ -39,17 +42,24 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic",
-      "published": "2022-09-15"
+      "published": "2022-09-15",
+      "role": "Official finding",
+      "scope": "Paragraph 1 dates MyRepublic’s report to the PDPC. Paragraphs 6–9 confirm the download and identify the documents taken from each group of mobile subscribers."
     },
     {
       "publisher": "MS News",
       "url": "https://mustsharenews.com/myrepublic-data-breach/",
       "published": "2021-09-11"
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/myrepublic-data-breach-cyber-attack-fine-60000-2943016",
+      "published": "2022-09-16"
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "External",
     "action": "Unknown",
     "asset": "Unknown",
     "attributes": [
@@ -65,7 +75,13 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The 3,631 customers who were transferring their mobile numbers are part of the total. Their forms contained names and phone numbers.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+      }
+    },
     "scale": {
       "band": "Very large",
       "basis": "Reported population",
@@ -75,9 +91,10 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Contact & identity",
+      "Personal activity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic",
@@ -103,6 +120,48 @@
       "field": "geography",
       "reason": "The operator identified the affected group as mobile subscribers based in Singapore.",
       "source": "https://www.channelnewsasia.com/singapore/myrepublic-data-breach-nric-personal-information-2168531"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "title",
+      "reason": "The PDPC established that an external attacker downloaded the documents. The earlier account described access alone. The decision lists identity scans, address documents and mobile number transfer forms.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "summary",
+      "reason": "The PDPC established that an external attacker downloaded the documents. The earlier account described access alone. The decision lists identity scans, address documents and mobile number transfer forms.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "information",
+      "reason": "The PDPC established that an external attacker downloaded the documents. The earlier account described access alone. The decision lists identity scans, address documents and mobile number transfer forms.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "regulatory",
+      "reason": "MyRepublic reported the theft to the PDPC on 1 September 2021. The Commission had first received information about the incident on 29 August.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "assessment",
+      "reason": "The PDPC established that an external attacker downloaded the documents. The earlier account described access alone. The decision lists identity scans, address documents and mobile number transfer forms.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "profile",
+      "reason": "The PDPC established that an external attacker downloaded the documents. The earlier account described access alone. The decision lists identity scans, address documents and mobile number transfer forms.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+    },
+    {
+      "edition": "2026-12-18.4",
+      "field": "figures",
+      "reason": "Paragraph 9 breaks down the 79,388 subscribers by document type. People transferring a number were already included in the total.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
     }
   ],
   "geography": {
@@ -117,5 +176,31 @@
     ],
     "scope": "Singapore-specific",
     "population_scope": "Singapore-specific"
-  }
+  },
+  "figures": [
+    {
+      "value": 75026,
+      "label": "Singapore citizens and permanent residents whose identity documents were taken",
+      "qualifier": "exact",
+      "unit": "customers",
+      "scope": "Singapore-specific",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+    },
+    {
+      "value": 4362,
+      "label": "Foreign customers whose proof of address was taken",
+      "qualifier": "exact",
+      "unit": "customers",
+      "scope": "Singapore-specific",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+    },
+    {
+      "value": 3631,
+      "label": "Customers with number transfer forms, included in the total",
+      "qualifier": "exact",
+      "unit": "customers",
+      "scope": "Singapore-specific",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-myrepublic"
+    }
+  ]
 }
