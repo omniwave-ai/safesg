@@ -208,6 +208,8 @@ write(
   Content-Type: text/markdown; charset=utf-8
 /status.json
   Cache-Control: no-store
+/${personalHarmPath}*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /offline
   X-Robots-Tag: noindex
 /offline.html

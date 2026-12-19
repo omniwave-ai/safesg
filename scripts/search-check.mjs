@@ -60,6 +60,12 @@ assert.deepEqual(
 );
 assert(read("robots.txt").includes("Sitemap: " + origin + "sitemap.xml"));
 const pilotPath = "methodology/personal-harm";
+// Keep edge analytics scripts out of the standalone article.
+assert(
+  read("_headers").includes(
+    "/" + pilotPath + "*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform",
+  ),
+);
 const pilot = read(pilotPath + ".html");
 assert(read("methodology.html").includes('href="' + origin + pilotPath + '"'));
 assert.equal(pilot.match(/class="factor"/g)?.length, 5);
