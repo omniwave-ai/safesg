@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Internal membership list appeared online",
-  "summary": "A staff member uploaded an internal file in November 2019. The church discovered the exposure in September 2020.",
+  "summary": "A church employee accidentally published a file with 815 members’ details in November 2019. A member found it in search results in September 2020. Website analytics showed one other visit to the file. The PDPC found no evidence of misuse.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer",
-      "published": "2021-04-15"
+      "published": "2021-04-15",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–4 distinguish the upload, discovery and two recorded visits. Paragraph 7 says the PDPC found no evidence of misuse."
     }
   ],
   "updates": [],
@@ -115,6 +117,12 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "Paragraph 1 dates the chapel’s report about the file that appeared in search results.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "summary",
+      "reason": "The PDPC distinguished the 815 people on the membership list from the two visits recorded in the website analytics. Those visits cannot establish the number of readers.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer"
     }
   ],

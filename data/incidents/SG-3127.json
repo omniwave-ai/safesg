@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Automotive",
   "title": "Vehicle repair customer records found through a web search",
-  "summary": "The exposed databases contained details of 2,472 Kaki Bukit customers and 2,223 Gul Circle customers. A separate database contained 3,764 vehicle records.",
+  "summary": "A web search led a member of the public to records for 2,472 Kaki Bukit customers. Investigators found two more publicly accessible databases covering 2,223 Gul Circle customers and 3,764 vehicle records.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services",
-      "published": "2018-12-13"
+      "published": "2018-12-13",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–7 cover three publicly accessible databases. A complaint reached the PDPC on 9 June 2017. The PDPC alerted WTS on 15 June. Neither date establishes when WTS made a public announcement."
     }
   ],
   "updates": [],
@@ -60,7 +62,8 @@
       "scope_note": {
         "label": "The Kaki Bukit figure is one documented group. The decision gives no combined count of distinct customers.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
-      }
+      },
+      "distribution": "Publicly disclosed"
     },
     "scale": {
       "band": "Large",
@@ -74,7 +77,7 @@
       "Contact & identity",
       "Travel & location"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services",
@@ -147,6 +150,18 @@
       "edition": "2026-12-16.8",
       "field": "figures",
       "reason": "Preserved the separate counts and their units for comparison.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "summary",
+      "reason": "The PDPC found that three databases were publicly accessible. The workshop figures count customers and the vehicle database counts records. The groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "profile",
+      "reason": "The PDPC found that three databases were publicly accessible. The workshop figures count customers and the vehicle database counts records. The groups may overlap.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-wts-automotive-services"
     }
   ],

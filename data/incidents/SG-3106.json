@@ -4,13 +4,14 @@
   "organisation": "Institution of Engineers, Singapore",
   "related": [],
   "sector": "Community",
-  "title": "Membership information disclosed after a security lapse",
-  "summary": "The regulator found that weaknesses in protection of the institution’s IT system led to disclosure of members’ personal information.",
+  "title": "Member IDs, passwords and phone numbers posted online",
+  "summary": "Two public posts exposed member IDs, passwords and phone numbers. The PDPC reported more than 4,000 members affected. The institution reset passwords. On 2 October 2014, it emailed members about the incident.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
     "Account information",
-    "Password data"
+    "Password data",
+    "Contact details"
   ],
   "impact": {
     "value": 4000,
@@ -33,6 +34,13 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore",
+      "published": "2016-04-21",
+      "role": "Official finding",
+      "scope": "Paragraphs 5–8 and 17–20 describe the public posts. Paragraph 13 leaves the exact total open. The PDPC’s media release of 21 April 2016 (page 5) also lists phone numbers, as reported by The Business Times."
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/international/first-batch-personal-data-offenders-slapped-fines-warnings",
       "published": "2016-04-21"
     }
   ],
@@ -40,7 +48,7 @@
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -58,7 +66,9 @@
       "scope_note": {
         "label": "The PDPC summary refers to more than 4,000 members. The decision confirms member IDs and passwords but describes uncertainty about the total. Figures from online posting titles are excluded.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
-      }
+      },
+      "distribution": "Publicly disclosed",
+      "information_source": "https://www.businesstimes.com.sg/international/first-batch-personal-data-offenders-slapped-fines-warnings"
     },
     "scale": {
       "band": "Unknown",
@@ -68,14 +78,15 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
     },
     "groups": [
-      "Account access"
+      "Account access",
+      "Contact & identity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore",
-    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore",
-    "severity": "Moderate",
-    "reason": "The reported fields include account information and password data. They may identify someone or reveal personal activity.",
+    "information_source": "https://www.businesstimes.com.sg/international/first-batch-personal-data-offenders-slapped-fines-warnings",
+    "severity": "High",
+    "reason": "The reported fields include password data, which could be linked to individuals.",
     "possible": "Account misuse if credentials can be used"
   },
   "revisions": [
@@ -114,6 +125,36 @@
       "field": "notified",
       "reason": "Paragraph 39(b)(iii) confirms the institution emailed its members on 2 October.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "title",
+      "reason": "The Business Times reported the PDPC’s finding that the posts included contact numbers alongside member IDs and passwords. Including contact details raises the provisional rating from Moderate to High.",
+      "source": "https://www.businesstimes.com.sg/international/first-batch-personal-data-offenders-slapped-fines-warnings"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "summary",
+      "reason": "The Business Times reported the PDPC’s finding that the posts included contact numbers alongside member IDs and passwords. Including contact details raises the provisional rating from Moderate to High.",
+      "source": "https://www.businesstimes.com.sg/international/first-batch-personal-data-offenders-slapped-fines-warnings"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "information",
+      "reason": "The Business Times reported the PDPC’s finding that the posts included contact numbers alongside member IDs and passwords. Including contact details raises the provisional rating from Moderate to High.",
+      "source": "https://www.businesstimes.com.sg/international/first-batch-personal-data-offenders-slapped-fines-warnings"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "assessment",
+      "reason": "The decision identifies the web server that held the membership data in paragraphs 18 and 24–26.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institution-of-engineers-singapore"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "profile",
+      "reason": "The Business Times reported the PDPC’s finding that the posts included contact numbers alongside member IDs and passwords. Including contact details raises the provisional rating from Moderate to High.",
+      "source": "https://www.businesstimes.com.sg/international/first-batch-personal-data-offenders-slapped-fines-warnings"
     }
   ],
   "geography": {

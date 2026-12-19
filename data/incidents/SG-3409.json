@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "Ransomware affected files and internal backups",
-  "summary": "The company reported that files and backup data were encrypted. Personal data included contact details, identification numbers and financial information.",
+  "summary": "Ransomware encrypted files and internal backups on Wizvision’s file servers. The files held personal data for 795 people. Investigators could not tell whether the data sent out of the network included personal information.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -39,14 +39,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-wizvision-pte-ltd",
-      "published": "2024-07-04"
+      "published": "2024-07-04",
+      "role": "Official finding",
+      "scope": "The PDPC describes encrypted file servers and backups. Investigators could not establish the source or contents of outbound traffic recorded on 20 June 2023."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Availability"
     ],
@@ -109,6 +111,18 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "The PDPC lists employment history among the details affected when ransomware encrypted the files and backups.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-wizvision-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "summary",
+      "reason": "The undertaking identifies the file servers and distinguishes the encrypted records from network traffic whose contents investigators could not establish.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-wizvision-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "assessment",
+      "reason": "The undertaking identifies the file servers and distinguishes the encrypted records from network traffic whose contents investigators could not establish.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-wizvision-pte-ltd"
     }
   ],

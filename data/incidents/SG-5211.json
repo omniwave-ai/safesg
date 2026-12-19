@@ -4,8 +4,8 @@
   "organisation": "HMI Institute of Health Science",
   "related": [],
   "sector": "Education",
-  "title": "Former student spreadsheet became publicly available",
-  "summary": "A former student found an online spreadsheet containing personal information. The institute had inadvertently made the file public.",
+  "title": "Former students’ details exposed in a searchable spreadsheet",
+  "summary": "A former student found a spreadsheet on the institute’s website with personal data from 761 users of its old career portal. The institute removed it and asked search engines to remove the links.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -38,14 +38,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-science",
-      "published": "2024-11-29"
+      "published": "2024-11-29",
+      "role": "Official finding",
+      "scope": "Paragraphs 1–6 describe the Students’ Career Portal and a spreadsheet left on the website. The institute decided to close the portal in December 2019 and notified the PDPC on 2 May 2024."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Internal",
     "action": "Error",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
@@ -121,6 +123,24 @@
       "edition": "2026-12-16.7",
       "field": "regulatory",
       "reason": "HMI Institute of Health Science notified the PDPC on 2 May after receiving a complaint.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-science"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "title",
+      "reason": "The PDPC identified the spreadsheet on the institute’s website and its connection to the old career portal. It did not establish when the file first appeared in search results.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-science"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "summary",
+      "reason": "The PDPC identified the spreadsheet on the institute’s website and its connection to the old career portal. It did not establish when the file first appeared in search results.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-science"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "assessment",
+      "reason": "The PDPC identified the spreadsheet on the institute’s website and its connection to the old career portal. It did not establish when the file first appeared in search results.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-science"
     }
   ],

@@ -1417,3 +1417,55 @@ test("Customer emails, public disclosures and the scope of employee data theft s
   ])
     assert(lian.information.includes(field));
 });
+
+test("Public access, affected people and evidence of misuse stay distinct in the 19 December review", () => {
+  const read = (n) => {
+    const { files } = unpack("data/editions/2026-12-19." + n + ".json.gz");
+    return new Map(
+      JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]),
+    );
+  };
+  const before = read(4);
+  const after = read(5);
+  assert.deepEqual([...after.keys()].sort(), [...before.keys()].sort());
+  const changed = [
+    "SG-3106", "SG-3127", "SG-3332", "SG-3409", "SG-5146", "SG-5211",
+  ];
+  for (const [id, r] of after) {
+    const old = before.get(id);
+    if (!changed.includes(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const field of [
+      "uuid", "impact", "figures", "geography", "status", "occurred",
+      "discovered", "notified", "disclosed", "regulatory", "citations",
+    ]) {
+      assert.deepEqual(r[field], old[field], id + " " + field);
+    }
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.deepEqual(r.profile.scale, old.profile.scale);
+    if (id !== "SG-3106") assert.equal(r.profile.severity, old.profile.severity);
+  }
+  const ies = after.get("SG-3106");
+  const statement = ies.sources.find((s) => s.url === ies.profile.information_source);
+  assert.equal(statement.published, "2016-04-21");
+  assert.equal(statement.publisher, "The Business Times");
+  assert.ok(ies.information.includes("Contact details"));
+  assert.equal(ies.profile.exposure, "Publicly disclosed");
+  assert.equal(ies.profile.severity, "High");
+  assert.equal(ies.profile.scale.people, null);
+  const wts = after.get("SG-3127");
+  assert.equal(wts.profile.exposure, "Publicly disclosed");
+  assert.equal(wts.impact.value, 2472);
+  assert.deepEqual(wts.figures.map((f) => f.value), [2223, 3764]);
+  for (const id of ["SG-3106", "SG-3332", "SG-3409"]) {
+    assert.equal(after.get(id).assessment.asset, "Server");
+  }
+  assert.equal(after.get("SG-3409").profile.exposure, "Loss of access");
+  assert.equal(after.get("SG-5146").impact.value, 815);
+  assert.match(after.get("SG-5146").summary, /no evidence of misuse/);
+  assert.equal(after.get("SG-5211").assessment.asset, "Application");
+  assert.deepEqual(after.get("SG-5212"), before.get("SG-5212"));
+});

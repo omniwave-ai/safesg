@@ -43,7 +43,7 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd",
       "published": "2024-08-02",
       "role": "Official finding",
-      "scope": "Background, first three paragraphs. The PDPC gives an overall count of people and describes the delivery images and two groups with identity and bank details."
+      "scope": "The first three paragraphs describe two Geodis servers, the overall number of people, proof-of-delivery images and two groups with identity and bank details."
     },
     {
       "publisher": "PDPC",
@@ -63,7 +63,7 @@
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -193,6 +193,12 @@
       "edition": "2026-12-19.2",
       "field": "summary",
       "reason": "The undertaking and the Keppel decision concern the same intrusion. The delivery records belong to the Geodis entry.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.5",
+      "field": "assessment",
+      "reason": "The PDPC identifies two Geodis servers. Its figure of 6,337 people covers Geodis data. Keppel’s historical records on one of those servers have a separate count.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
     }
   ],
