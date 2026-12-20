@@ -4,8 +4,8 @@
   "organisation": "Singapore Computer Society",
   "related": [],
   "sector": "Community",
-  "title": "Event confirmation email included the registration list",
-  "summary": "A Singapore Computer Society employee accidentally forwarded the registration list to event registrants. It included identity numbers, contact details and employment information for 214 people. The society tried to recall the email about 40 minutes later.",
+  "title": "Singapore Computer Society emailed the registration list to everyone who signed up",
+  "summary": "On 16 March 2015, a Singapore Computer Society employee forwarded a confirmation email for IDEAS on Security Analytics with the registration list still attached. It contained 214 registrants’ names, NRIC numbers, phone numbers, email addresses, organisations and job titles. The society tried to recall the email about 40 minutes later.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -38,7 +38,14 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society",
       "published": "2016-04-21",
       "role": "Official finding",
-      "scope": "The PDPC summary gives the number of registrants. Paragraphs 2–5 of the decision describe the attachment, the attempted recall and the apologies to 11 registrants."
+      "scope": "The PDPC summary counts 214 registrants. Paragraphs 2 to 5 of the decision identify the event, describe the attachment and record the attempted recall and apologies."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/singapore-privacy-watchdog-fines-and-warns-11-organisations-for-data-breaches",
+      "published": "2016-04-21",
+      "role": "Original investigation",
+      "scope": "The newspaper named the Singapore Computer Society among the organisations the PDPC warned on 21 April 2016."
     }
   ],
   "updates": [],
@@ -157,12 +164,36 @@
       "field": "profile",
       "reason": "The decision identifies an accidental attachment forwarded by an employee. The 11 people who raised concerns were a subset of the registrants. The email recall was an attempt, with no confirmed success count.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC decision names the event and lists the personal and employment details included in the attachment.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC decision names the event and lists the personal and employment details included in the attachment.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.5",
+      "reason": "The additional report confirms the warning without changing the number affected.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-computer-society",
     "basis": "The figure covers the Singapore Computer Society. It does not establish where each person lives.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/singapore-privacy-watchdog-fines-and-warns-11-organisations-for-data-breaches",
+        "relation": "Context",
+        "note": "The report covers the warning and gives no additional count or geographic breakdown."
+      }
+    ],
     "scope": "Singapore service",
     "population_scope": "Singapore service"
   }

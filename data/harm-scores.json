@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.4",
+  "basis_edition": "2026-12-20.5",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -966,10 +966,18 @@
       ]
     },
     "SG-1288": {
-      "revision": "2aea21b5817ce245cc6ed02993a58e95c9fdae17dbd69e625237748a984f6ffb",
+      "revision": "15e8b8539e30b77cd2032660251075364735fb2e349fe85c77d25f43e39a127d",
       "groups": [
         {
-          "group": "People in the affected files",
+          "group": "People whose identity numbers and contact details were on the compromised server",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "People whose signatures and identity card copies were on the compromised server",
           "score": null,
           "sources": [
             0
@@ -1739,11 +1747,18 @@
       ]
     },
     "SG-3076": {
-      "revision": "5a9fe56e6bdb29a3c817ace138b13ce8ab022885b4b03531b7d6df0c8e45b99e",
+      "revision": "e1f9936d7dc8e68170753b846984ee189ff29b96eda14d1b1b7d0dece29f9e14",
       "groups": [
         {
-          "group": "Students in the college’s Facebook post",
+          "group": "Students whose individual results and partial identity numbers were posted publicly",
           "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Students whose names, photos and education details were posted publicly as a group",
+          "score": 71,
           "sources": [
             0
           ]
@@ -1951,11 +1966,11 @@
       ]
     },
     "SG-3098": {
-      "revision": "01b5c278a3078ccc6ee9e18b3708bd5217f085f981de9339bea6c214c1ec888a",
+      "revision": "e45d37e763b856ed22d488fe9190719767a86f5c0d7c2d2bf4b0960bbfc85787",
       "groups": [
         {
-          "group": "Online shoppers",
-          "score": 57,
+          "group": "Warranty customers whose names, email addresses, mobile numbers and home addresses were publicly displayed",
+          "score": 62,
           "sources": [
             0
           ]
@@ -2096,10 +2111,10 @@
       ]
     },
     "SG-3115": {
-      "revision": "2e1b5109e119e0ea22dc7e13ec09f6454e877487b87fe3c18841e573a53b0390",
+      "revision": "79b936d141ab09fe88a7e95f568481c53443f35906a61eea8d356994d70b2ede",
       "groups": [
         {
-          "group": "Event registrants on the forwarded list",
+          "group": "Event registrants whose identity numbers, contact and employment details were shared by email",
           "score": 74,
           "sources": [
             0
@@ -4641,17 +4656,17 @@
       ]
     },
     "SG-3549": {
-      "revision": "f1ce96423c92a0d69e4f13f56e20cd122fb94a3df85c9b474f72062f0328da80",
+      "revision": "21c33070313edd468803730c42e36453030c156751dcb5da86fae5446059054a",
       "groups": [
         {
-          "group": "Applicants with expected salary figures",
-          "score": 74,
+          "group": "Jobseekers whose identity details and salary expectations were emailed to an outside recipient",
+          "score": 84,
           "sources": [
             0
           ]
         },
         {
-          "group": "Applicants with current salary figures",
+          "group": "Jobseekers whose identity details and actual salaries were emailed to an outside recipient",
           "score": 84,
           "sources": [
             0
@@ -5084,11 +5099,11 @@
       ]
     },
     "SG-5145": {
-      "revision": "259aeabedf05190f77d9ba013fcfe8eb298810cde65ef3d72d93a040f7855131",
+      "revision": "8009bb376e053647592dee8a8e484078c32a41efbb0ca402c734735ad3357bcb",
       "groups": [
         {
-          "group": "Tutors with identity information on public certificates",
-          "score": 85,
+          "group": "Tutors whose educational certificates were made public without consent",
+          "score": 90,
           "sources": [
             0
           ]
@@ -5096,11 +5111,11 @@
       ]
     },
     "SG-5146": {
-      "revision": "35e2173de088b52bbced1ce430badcf14b3174ad50472d4034bc0b44f8611a0f",
+      "revision": "62b7fa8f19a1779c1af4aff6da51a00df9a8bf3ec0d0c630a76a48ee5da18afd",
       "groups": [
         {
-          "group": "Members on the indexed church list",
-          "score": 85,
+          "group": "Church members whose identity numbers and personal details were published online",
+          "score": 90,
           "sources": [
             0
           ]
@@ -6216,24 +6231,10 @@
       ]
     },
     "SG-5293": {
-      "revision": "738dfe75eacaaebe3e0c69c67c37364cb03234f362cddc6145dcc895afe00275",
+      "revision": "f7a8c6b50da9b1bb2cf9861d338828fcc54bd7817ef3ebbd0feafab9476d2528",
       "groups": [
         {
-          "group": "Staff and vendors with contact information in the copied files",
-          "score": 46,
-          "sources": [
-            0
-          ]
-        },
-        {
-          "group": "People with copied identity numbers",
-          "score": 85,
-          "sources": [
-            0
-          ]
-        },
-        {
-          "group": "People with salary or tax data in copied records",
+          "group": "Employees, former employees, suppliers and others whose personal records were stolen",
           "score": null,
           "sources": [
             0

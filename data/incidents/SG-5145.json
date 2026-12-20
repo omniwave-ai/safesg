@@ -4,8 +4,8 @@
   "organisation": "Advance Home Tutors",
   "related": [],
   "sector": "Education",
-  "title": "Tutors’ certificates appeared on public profiles",
-  "summary": "Of the tutors who uploaded educational certificates, 152 had not consented to displaying the documents publicly.",
+  "title": "Tutors’ certificates appeared in Google searches and on public profiles",
+  "summary": "Advance Home Tutors made certificates public for 152 tutors who had not agreed to share them. The documents included names, NRIC numbers, schools attended and subject grades. The agency deleted the certificates and asked Google to remove cached copies.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -34,7 +34,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-advance-home-tutors",
-      "published": "2019-10-10"
+      "published": "2019-10-10",
+      "role": "Official finding",
+      "scope": "Paragraphs 4 to 9 describe how Google indexed the certificates and how the website displayed them without checking consent. Paragraph 11 lists the steps the agency took."
     }
   ],
   "updates": [],
@@ -54,7 +56,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The PDPC identified 152 tutors whose certificates appeared without consent. The agency had 834 registered tutors in total.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-advance-home-tutors"
+      }
     },
     "scale": {
       "band": "Moderate",
@@ -106,6 +112,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-advance-home-tutors",
       "reason": "Tutors whose certificates were visible on their profiles. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.5",
+      "reason": "The decision identifies the information on the certificates and confirms that people could find them in search results as well as on public profiles.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-advance-home-tutors"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.5",
+      "reason": "The decision identifies the information on the certificates and confirms that people could find them in search results as well as on public profiles.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-advance-home-tutors"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.5",
+      "reason": "The decision identifies the information on the certificates and confirms that people could find them in search results as well as on public profiles.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-advance-home-tutors"
     }
   ],
   "geography": {

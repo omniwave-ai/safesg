@@ -1831,3 +1831,66 @@ test("December 20 historical update separates exposure windows, encrypted files 
   assert.equal(backup.profile.exposure, "Access or sharing");
   assert.match(backup.profile.facts.scope_note.label, /last four characters/);
 });
+
+test("December 20 fifth edition distinguishes children, posts, salary entries and separate employers", () => {
+  const read = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = read("2026-12-20.4");
+  const after = read("2026-12-20.5");
+  const reviewed = new Set([
+    "SG-1288", "SG-3076", "SG-3098", "SG-3115",
+    "SG-3549", "SG-5145", "SG-5146", "SG-5293",
+  ]);
+  assert.equal(before.size, 413);
+  assert.equal(after.size, before.size);
+  for (const [id, old] of before) {
+    const record = after.get(id);
+    if (!reviewed.has(id)) {
+      assert.deepEqual(record, old);
+      continue;
+    }
+    assert.notDeepEqual(record, old);
+    if (id !== "SG-3076") assert.deepEqual(record.impact, old.impact);
+    assert.equal(record.disclosed, old.disclosed);
+    assert.deepEqual(record.regulatory, old.regulatory);
+    assert.deepEqual(record.profile, derive(record, record.profile.facts));
+    for (const url of Object.values(record.citations))
+      assert(record.sources.some((s) => s.url === url && s.published));
+  }
+  const studio = after.get("SG-1288");
+  assert.equal(studio.category, "Ransomware");
+  assert.equal(studio.profile.exposure, "Possible exposure");
+  assert.equal(studio.figures[0].value, 2);
+  assert.equal(studio.impact.value, 252);
+  const school = after.get("SG-3076");
+  assert.equal(school.occurred, "2016-04-24");
+  assert.equal(school.disclosed, null);
+  assert.deepEqual(school.impact, {
+    value: 3, unit: "people", qualifier: "at least", scope: "Unknown",
+  });
+  assert.equal(school.profile.scale.people, null);
+  assert.equal(school.profile.scale.basis, "Lower bound only");
+  const warranty = after.get("SG-3098");
+  assert(warranty.related.includes("DiCAPac"));
+  assert(warranty.information.includes("Addresses"));
+  assert.equal(warranty.impact.value, 190);
+  const event = after.get("SG-3115");
+  assert.equal(event.impact.value, 214);
+  assert(event.sources.some((s) => s.publisher === "The Straits Times" &&
+    s.published === "2016-04-21"));
+  const jobs = after.get("SG-3549");
+  assert.equal(jobs.impact.value, 101);
+  assert.deepEqual(jobs.figures.map((f) => f.value), [24, 77]);
+  assert(jobs.figures.every((f) => f.unit === "salary entries"));
+  assert.equal(jobs.assessment.asset, "Email");
+  assert.equal(after.get("SG-5145").impact.value, 152);
+  assert.match(after.get("SG-5146").profile.facts.scope_note.label, /marital status/);
+  const belden = after.get("SG-5293");
+  assert.equal(belden.impact, null);
+  assert.equal(belden.assessment.action, "Malware");
+  assert.deepEqual(belden.figures.map((f) => f.value), [126, 63]);
+  assert.match(belden.figures[1].label, /employees/);
+  assert.doesNotMatch(belden.figures[1].label, /suppliers|contacts/);
+});

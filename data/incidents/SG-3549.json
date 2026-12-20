@@ -6,8 +6,8 @@
     "e2i"
   ],
   "sector": "Recruitment",
-  "title": "Spreadsheet of jobseeker details sent outside the organisation",
-  "summary": "An employee sent a spreadsheet about 101 jobseekers to an outside recipient by mistake. It included identity numbers and qualifications, along with 24 current salaries and 77 expected salaries.",
+  "title": "e2i sent a spreadsheet of 101 jobseekers’ details to the wrong person",
+  "summary": "An e2i employee selected an outside contact who shared a colleague’s first name. The attached spreadsheet included 24 actual salaries and 77 salary expectations. e2i asked the recipient to delete the email and file.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -40,14 +40,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd",
-      "published": "2020-09-10"
+      "published": "2020-09-10",
+      "role": "Official finding",
+      "scope": "The PDPC received e2i’s notification on 24 July 2019. The undertaking confirms the request to delete the email and spreadsheet. It does not say whether the recipient did so."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "actor": "Internal",
+    "action": "Error",
+    "asset": "Email",
     "attributes": [
       "Confidentiality"
     ],
@@ -59,7 +61,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The spreadsheet listed the jobseekers’ names, NRIC numbers, email addresses, birth dates, citizenship, race, gender, qualifications and employers. The salary figures covered the same 101 people.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
+      }
+    },
     "scale": {
       "band": "Moderate",
       "basis": "Reported population",
@@ -117,6 +124,36 @@
       "field": "information",
       "reason": "The PDPC lists jobseekers’ qualifications in the spreadsheet sent to the wrong recipient.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified a recipient selection error and confirmed which personal and employment details the spreadsheet contained.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified a recipient selection error and confirmed which personal and employment details the spreadsheet contained.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified a recipient selection error and confirmed which personal and employment details the spreadsheet contained.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified a recipient selection error and confirmed which personal and employment details the spreadsheet contained.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC distinguished 24 actual salary entries from 77 desired salary entries for the 101 jobseekers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
     }
   ],
   "geography": {
@@ -126,5 +163,23 @@
     "scope": "Singapore service",
     "population_scope": "Singapore service",
     "population_group": "Jobseekers on the e2i spreadsheet"
-  }
+  },
+  "figures": [
+    {
+      "value": 24,
+      "unit": "salary entries",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "label": "Actual salaries in the jobseekers’ spreadsheet",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
+    },
+    {
+      "value": 77,
+      "unit": "salary entries",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "label": "Desired salaries in the jobseekers’ spreadsheet",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-employment-employability-institute-pte-ltd"
+    }
+  ]
 }

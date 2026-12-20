@@ -4,8 +4,8 @@
   "organisation": "Spring College International",
   "related": [],
   "sector": "Education",
-  "title": "Student information appeared in online marketing",
-  "summary": "The college used student information on a public Facebook page without first telling parents and seeking consent.",
+  "title": "Spring College published children’s details on Facebook to advertise its courses",
+  "summary": "Spring College posted student results on its public Facebook page without valid consent. The first documented post appeared on 24 April 2016. Google search results showed a child’s name, birth date and part of a passport number.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -15,9 +15,14 @@
     "Education",
     "Images and video"
   ],
-  "impact": null,
+  "impact": {
+    "value": 3,
+    "unit": "people",
+    "qualifier": "at least",
+    "scope": "Unknown"
+  },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2016-04-24",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -31,32 +36,41 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international",
-      "published": "2018-05-23"
+      "published": "2018-05-23",
+      "role": "Official finding",
+      "scope": "Paragraphs 3 to 8 describe four posts. Three featured individual students. A fourth showed a group. The college removed the first post after a parent objected. The PDPC ordered it to remove the other three."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
   },
-  "citations": {},
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "Individual posts included birth dates, school placements and partially masked passport or FIN numbers. Some included photos. The group post showed names, photos, schools, study levels and course lengths.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+      }
     },
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "Lower bound only",
       "people": null,
       "qualifier": null,
-      "source": null
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
     },
     "groups": [
       "Identity documents",
@@ -96,13 +110,55 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC describes four public Facebook posts promoting the college’s courses and the different information in each.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC describes four public Facebook posts promoting the college’s courses and the different information in each.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-20.5",
+      "reason": "Paragraphs 3, 7 and 11 identify three distinct children. The group post leaves the full number unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-20.5",
+      "reason": "Paragraph 3 dates the first documented post to 24 April 2016.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC describes four public Facebook posts promoting the college’s courses and the different information in each.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC describes four public Facebook posts promoting the college’s courses and the different information in each.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified at least three students and provided no breakdown by residence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The PDPC distinguished three children in individual posts. It did not say how many students appeared in the group post, whether they overlapped or where they lived.",
     "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
   }
 }

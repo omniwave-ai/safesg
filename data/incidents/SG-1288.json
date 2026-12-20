@@ -4,15 +4,16 @@
   "organisation": "Bud Studio",
   "related": [],
   "sector": "Professional services",
-  "title": "Unauthorised access to storage holding identity information",
-  "summary": "The affected files included contact and identity details. Investigators found no evidence that the data had been taken or published.",
+  "title": "Ransomware attack on Bud Studio’s file server",
+  "summary": "An attacker accessed and modified Bud Studio’s storage server on 27 October 2025. It held personal information about approximately 252 people. Investigators found no evidence that the attacker took the files or made them public.",
   "status": "Confirmed",
-  "category": "Unauthorised access",
+  "category": "Ransomware",
   "information": [
     "Names",
     "Contact details",
     "Identity documents",
-    "Addresses"
+    "Addresses",
+    "Email addresses"
   ],
   "impact": {
     "value": 252,
@@ -35,16 +36,19 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd",
-      "published": "2026-08-05"
+      "published": "2026-08-05",
+      "role": "Official finding",
+      "scope": "Bud Studio reported the attack to the PDPC on 30 October 2025. The undertaking confirms changes to the server but does not establish which personal records the attacker read."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
     "attributes": [
-      "Possession"
+      "Possession",
+      "Integrity"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
   },
@@ -55,7 +59,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The files included names, NRIC numbers, phone numbers, addresses and personal email addresses. They also contained signatures and NRIC copies for two people.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Extent unconfirmed",
@@ -93,6 +102,48 @@
       "field": "occurred",
       "reason": "The undertaking gives this date for the attack on the storage server.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified ransomware and confirmed that an attacker accessed and modified the storage server. The files included personal email addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified ransomware and confirmed that an attacker accessed and modified the storage server. The files included personal email addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
+    },
+    {
+      "field": "category",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified ransomware and confirmed that an attacker accessed and modified the storage server. The files included personal email addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified ransomware and confirmed that an attacker accessed and modified the storage server. The files included personal email addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified ransomware and confirmed that an attacker accessed and modified the storage server. The files included personal email addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC identified ransomware and confirmed that an attacker accessed and modified the storage server. The files included personal email addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC specifies that signatures and NRIC copies were on file for two people in the wider group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
     }
   ],
   "geography": {
@@ -101,5 +152,15 @@
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Other figures only"
-  }
+  },
+  "figures": [
+    {
+      "value": 2,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "People whose signatures and NRIC copies were among the files, included in the total",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
+    }
+  ]
 }

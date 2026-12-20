@@ -2,16 +2,19 @@
   "id": "SG-3098",
   "uuid": "b98e55eb-eef8-5653-8e3a-a2b1a5ceedeb",
   "organisation": "GMM Technoworld",
-  "related": [],
+  "related": [
+    "DiCAPac"
+  ],
   "sector": "Retail",
-  "title": "Online shop exposed customer information",
-  "summary": "The PDPC found that about 190 customers had personal information publicly disclosed through the retailer’s website.",
+  "title": "DiCAPac warranty registrations exposed customers’ home addresses",
+  "summary": "GMM Technoworld’s warranty form for DiCAPac waterproof cases displayed customers’ details on a public web page. About 190 people had their names, email addresses, mobile numbers and home addresses exposed.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Names",
     "Email addresses",
-    "Contact details"
+    "Contact details",
+    "Addresses"
   ],
   "impact": {
     "value": 190,
@@ -34,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld",
-      "published": "2016-10-05"
+      "published": "2016-10-05",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 and 4 to 7 describe the warranty form and the information it displayed. The PDPC received a complaint on 3 March 2016. The decision does not date the start of the exposure."
     },
     {
       "url": "https://www.straitstimes.com/singapore/fined-for-leaking-8000-peoples-personal-data",
@@ -45,7 +50,7 @@
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Error",
     "asset": "Application",
     "attributes": [
       "Confidentiality"
@@ -59,7 +64,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The information came from customers who registered a DiCAPac product warranty. GMM thought only the website administrator could see the entries.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+      }
     },
     "scale": {
       "band": "Moderate",
@@ -76,7 +85,7 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld",
     "severity": "Moderate",
-    "reason": "The reported fields include names, email addresses and contact details. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include names, email addresses, contact details and addresses. They may identify someone or reveal personal activity.",
     "possible": "Unwanted contact or targeted impersonation"
   },
   "revisions": [
@@ -121,11 +130,53 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/singapore/fined-for-leaking-8000-peoples-personal-data",
       "reason": "The article identifies GMM’s online shop and corrective action. Its headline figure of 8,000 belongs to another case in the story."
+    },
+    {
+      "field": "related",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the disclosure to a warranty form on the DiCAPac website and explicitly included home addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the disclosure to a warranty form on the DiCAPac website and explicitly included home addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the disclosure to a warranty form on the DiCAPac website and explicitly included home addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the disclosure to a warranty form on the DiCAPac website and explicitly included home addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the disclosure to a warranty form on the DiCAPac website and explicitly included home addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the disclosure to a warranty form on the DiCAPac website and explicitly included home addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC counted people whose warranty registration details appeared online.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-gmm-technoworld",
-    "basis": "Customers of the online shop. The source gives no country breakdown for this group.",
+    "basis": "The estimate covers people who registered their product warranty. The decision gives no breakdown by residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/fined-for-leaking-8000-peoples-personal-data",
@@ -135,6 +186,6 @@
     ],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Customers of the online shop"
+    "population_group": "Customers who registered a DiCAPac warranty"
   }
 }

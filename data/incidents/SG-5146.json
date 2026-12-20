@@ -4,8 +4,8 @@
   "organisation": "Chapel of Christ the Redeemer",
   "related": [],
   "sector": "Community",
-  "title": "Internal membership list appeared online",
-  "summary": "A church employee accidentally published a file with 815 members’ details in November 2019. A member found it in search results in September 2020. Website analytics showed one other visit to the file. The PDPC found no evidence of misuse.",
+  "title": "Church member found an internal list of 815 members in Google results",
+  "summary": "A staff member accidentally published a file with 815 church members’ details on 24 November 2019. A member found it in Google search results on 8 September 2020. Website analytics recorded one other visit to the file. The PDPC found no evidence of misuse.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -39,7 +39,7 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer",
       "published": "2021-04-15",
       "role": "Official finding",
-      "scope": "Paragraphs 1–4 distinguish the upload, discovery and two recorded visits. Paragraph 7 says the PDPC found no evidence of misuse."
+      "scope": "Paragraphs 1 to 4 distinguish the member’s discovery from a visit on 9 December 2019 that lasted about a minute. Paragraph 7 reports no evidence of misuse."
     }
   ],
   "updates": [],
@@ -61,7 +61,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The file listed members’ names, NRIC numbers, home addresses, birth dates, marital status, email addresses, mobile numbers and home phone numbers.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer"
+      }
     },
     "scale": {
       "band": "Large",
@@ -123,6 +127,24 @@
       "edition": "2026-12-19.5",
       "field": "summary",
       "reason": "The PDPC distinguished the 815 people on the membership list from the two visits recorded in the website analytics. Those visits cannot establish the number of readers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC listed marital status among the personal details in the file and distinguished the two recorded visits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC listed marital status among the personal details in the file and distinguished the two recorded visits.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC listed marital status among the personal details in the file and distinguished the two recorded visits.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-chapel-of-christ-the-redeemer"
     }
   ],

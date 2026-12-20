@@ -6,8 +6,8 @@
     "Grass Valley Singapore"
   ],
   "sector": "Engineering",
-  "title": "Information on two Singapore companies’ staff and vendors was taken",
-  "summary": "An intruder copied data relating to 126 people linked to Belden Singapore and 63 linked to Grass Valley Singapore. The records included contact details, identity numbers, photographs, salary and tax information.",
+  "title": "Data on Belden and Grass Valley staff was stolen from Belden’s servers",
+  "summary": "An intruder used malware to access Belden’s servers between September and November 2020. The stolen records covered 126 people linked to Belden Singapore, including suppliers, and 63 current or former Grass Valley Singapore employees. Belden still managed systems for Grass Valley after its sale.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -37,14 +37,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore",
-      "published": "2021-12-09"
+      "published": "2021-12-09",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 and 5 to 7 describe the intrusion on Belden’s servers and reports on 19 and 20 November 2020. The PDPC lists types of data across both companies without identifying which fields went together. It warned Belden Singapore over its transfer arrangements and found that Grass Valley Singapore met its transfer obligation."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -65,7 +67,7 @@
         "scope": "Singapore service"
       },
       "scope_note": {
-        "label": "Paragraph 7 distinguishes the 126 people linked to Belden from the 63 linked to Grass Valley. We show the Belden group and avoid assuming the groups are disjoint.",
+        "label": "The PDPC lists identity numbers, photos, dates of birth and marital status. It also lists names, addresses, emails and phone numbers. Financial records included salary and tax information. The decision does not say whether the same people had both identity numbers and pay details exposed.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
       }
     },
@@ -163,13 +165,49 @@
       "field": "information",
       "reason": "Paragraph 7 of the PDPC decision identifies names and addresses among the data taken from the two companies.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the theft to malware on Belden’s servers. Belden still held Grass Valley employee records under a transition agreement.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the theft to malware on Belden’s servers. Belden still held Grass Valley employee records under a transition agreement.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the theft to malware on Belden’s servers. Belden still held Grass Valley employee records under a transition agreement.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.5",
+      "reason": "The PDPC traced the theft to malware on Belden’s servers. Belden still held Grass Valley employee records under a transition agreement.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.5",
+      "reason": "Paragraph 7 includes suppliers in the Belden figure and only current and former employees in the Grass Valley figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.5",
+      "reason": "The earlier description incorrectly included business contacts in the Grass Valley group. The two figures remain separate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
     }
   ],
   "figures": [
     {
       "value": 126,
       "unit": "people",
-      "label": "Belden Singapore group",
+      "label": "Belden Singapore staff, former staff and others including suppliers",
       "qualifier": "exact",
       "scope": "Singapore service",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
@@ -177,7 +215,7 @@
     {
       "value": 63,
       "unit": "people",
-      "label": "Grass Valley Singapore group",
+      "label": "Current and former Grass Valley Singapore employees",
       "qualifier": "exact",
       "scope": "Singapore service",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore"
@@ -185,7 +223,7 @@
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-belden-singapore",
-    "basis": "The chart uses the group connected to Belden Singapore. The separate Grass Valley Singapore group includes another company’s employees and business contacts. The groups may overlap.",
+    "basis": "The PDPC counted staff and other contacts such as suppliers for Belden Singapore. Its Grass Valley Singapore figure covers only current and former employees. The decision does not establish overlap or residence.",
     "comparisons": [],
     "scope": "Singapore service",
     "population_scope": "Singapore service",
