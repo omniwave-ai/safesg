@@ -59,6 +59,10 @@ The maintainer authorises publication of scores under the [SafeSG harm score v0.
 
 Check which details the source links to the same group, how they identify someone and who could access them. Use separate groups for different exposures. Record a missing score when the evidence is insufficient. Reassess a group when its evidence changes. Keep group size, observed harm and any extra support needs separate from the score.
 
+The editorial release check runs the [harm review](scripts/harm-review.mjs) automatically for additions and corrections. A date correction can keep the existing result when the evidence and references are unchanged. For other changes, Codex reads the verified record and checks its proposed groups and evidence in a separate pass. The local calculator applies the scoring method. An automated check does not count as independent human review.
+
+Contributors can preview changes without access to the private calibration. Submit the evidence and identify the groups it affects. A maintainer runs the release check before merging. Never copy an old assessment onto a changed record.
+
 ## Review the impact profile
 
 Check the source of every number. Identify the people whose information was affected, viewers, recipients, accounts, records, estimates, limits and separate populations. Preserve the source’s unit and geography. Avoid adding possibly overlapping groups. See [SG-3122](data/incidents/SG-3122.json) for an account count that differs from the number of people exposed, [SG-1297](data/incidents/SG-1297.json) for a published sample and [SG-2031](data/incidents/SG-2031.json) for separate providers’ customers.

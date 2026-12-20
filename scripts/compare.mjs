@@ -131,6 +131,7 @@ function checkRelease(previous, current, edition, files, verified) {
   const before = new Map(previous.map((row) => [row.id, row]));
   const allowed = new Set([
     "data/release.json",
+    "data/harm-scores.json",
     "data/editions/" + edition + ".json.gz",
     "data/assessment-editions/" + edition + ".json.gz",
     "test/verified-counts.test.mjs",

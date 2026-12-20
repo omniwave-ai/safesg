@@ -16,6 +16,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "review:harm": "node scripts/harm-review.mjs",
     "freeze": "node scripts/freeze.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "node scripts/check.mjs && node scripts/status.mjs",

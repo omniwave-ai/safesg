@@ -1,6 +1,17 @@
 import { freeze, readExports, inspectEdition } from "./editions.mjs";
 import { prepareSupplement } from "./assessment-editions.mjs";
+import assert from "node:assert/strict";
+import { records, release, merges } from "./load.mjs";
+import { validateHarmRelease } from "./harm-release.mjs";
+import { fingerprint } from "./harm-scores.mjs";
+
+validateHarmRelease(records, release.version);
 const files = readExports("dist");
+assert.equal(
+  fingerprint(JSON.parse(files["incidents.json"])),
+  fingerprint({ release, records, merges }),
+  "Rebuild dist/incidents.json from the current register before freezing",
+);
 const saveSupplement = prepareSupplement(files);
 const result = freeze(files);
 const saved = saveSupplement();

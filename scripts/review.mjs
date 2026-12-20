@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { records, release, mergedRecords, merges } from "./load.mjs";
 import { readFileSync } from "node:fs";
 import { compare, checkCorrections, checkVerifiedRelease } from "./compare.mjs";
+import { checkHarmChange } from "./harm-release.mjs";
 const base = process.argv[2];
 assert(/^[a-f0-9]{40}$/.test(base), "Provide the full base commit SHA");
 assert(
@@ -75,7 +76,11 @@ for (const [index, old] of mergedRecords.entries()) {
     );
   }
 }
-if (["--corrections-only", "--verified-release"].includes(process.argv[3])) {
+const strict = ["--corrections-only", "--verified-release"].includes(
+  process.argv[3],
+);
+const priorData = prior("data/harm-scores.json", null);
+if (strict) {
   assert.equal(
     git("rev-parse", "HEAD").trim(),
     base,
@@ -149,7 +154,22 @@ if (["--corrections-only", "--verified-release"].includes(process.argv[3])) {
         );
     }
   } else checkCorrections(previous, records, release.version, files);
+  // Validate evidence receipts and the release scope before any model call.
+  if (!process.env.CI) {
+    const { reviewChanges } = await import("./harm-review.mjs");
+    const ids = reviewChanges(records, release, previous, priorData);
+    console.log("Severity review complete", ids);
+  }
 }
+checkHarmChange({
+  previous,
+  records,
+  priorEdition: prior("data/release.json", {})?.version,
+  edition: release.version,
+  priorData,
+  strict,
+});
+
 const stillActive = previous.filter(
   (old) => !merges.some((m) => m.id === old.id),
 );

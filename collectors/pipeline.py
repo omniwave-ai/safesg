@@ -173,6 +173,31 @@ def latest_signals(db, checks):
     return rows
 
 
+def harm_audit():
+    result = subprocess.run(
+        ["node", "scripts/harm-audit.mjs"],
+        cwd=discover.ROOT,
+        text=True,
+        capture_output=True,
+        timeout=20,
+    )
+    checks = json.loads(result.stdout)
+    expected = len(list((discover.ROOT / "data/incidents").glob("*.json")))
+    if (
+        not expected
+        or checks["checked"] != expected
+        or checks["reviewed"] + len(checks["pending"]) + len(checks["invalid"]) != expected
+        or result.returncode != (0 if checks["ok"] else 1)
+    ):
+        raise ValueError("Incomplete harm audit")
+    if not checks["ok"]:
+        checks["next_step"] = (
+            "Run npm run review:harm on the editorial host. "
+            "Check the affected IDs and edition before release."
+        )
+    return checks
+
+
 def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
     report = {"started": verify.now(), "errors": []}
     grouped = crosscheck.sources()
@@ -281,6 +306,19 @@ def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
             report["errors"].append("Incomplete population coverage")
     except Exception as e:
         report["errors"].append("Population audit incomplete: " + type(e).__name__)
+    # Review the local edition on quiet cycles too. Publication issues and
+    # unavailable audit tools belong in the private queue, outside scan health.
+    try:
+        report["harm_audit"] = harm_audit()
+    except Exception as exc:
+        report["harm_audit"] = {
+            "ok": False,
+            "error": type(exc).__name__,
+            "next_step": (
+                "Run node scripts/harm-audit.mjs in the scanner checkout. "
+                "If the edition needs regeneration, run npm run review:harm on the editorial host."
+            ),
+        }
     try:
         tasks = notices.followups(grouped, report)
         report["notice_audit"] = {"followups": len(tasks), "next": [r["id"] for r in tasks[:3]]}

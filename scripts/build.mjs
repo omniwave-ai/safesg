@@ -1,3 +1,4 @@
+import { validateHarmRelease } from "./harm-release.mjs";
 import { publishHarm } from "./harm-scores.mjs";
 import { buildNoticeBrief, noticeBriefPath } from "./notice-brief.mjs";
 import { snapshot, briefCSV, briefHTML, briefPath } from "./quarterly.mjs";
@@ -106,6 +107,9 @@ const markup = (name) =>
   renderToStaticMarkup(
     createElement(icons[name], { width: 18, height: 18, "aria-hidden": true }),
   );
+// A contributor can preview unfinished work. The editorial build must be complete.
+if (fs.existsSync(".local/harm-review.json") || process.env.CI)
+  validateHarmRelease(records, release.version);
 const data = { release, records, merges };
 const dir = "dist/";
 fs.mkdirSync(dir + "incidents", { recursive: true });
