@@ -14,7 +14,7 @@ import {
   marketFigures,
   recentDays,
 } from "./reading.js";
-import { timelineScore } from "./harm-label.js";
+import { levelKey, timelineScore } from "./harm-label.js";
 import { origin, personalHarmPath } from "./pages.js";
 
 // Permanent links also work before the app starts and when copied or opened in a new tab.
@@ -27,7 +27,7 @@ function recentItem({ record: r, date }, library, hosted) {
     ${brand(r, { eager: true, library })}
     <span class="recent-copy"><span class="recent-line"><b>${esc(r.organisation)}</b><time datetime="${date}">${format(date, false)}${r.status === "Reported" ? " · Reported" : ""}</time></span>
       <span class="recent-effect">${esc(label)}</span></span>
-    ${level ? `<span class="recent-rating"><span>Harm score</span> ${esc(level)}</span>` : ""}
+    ${level ? `<span class="recent-rating" data-level="${level.includes(" to ") ? "range" : levelKey(level)}"><span>Potential harm</span> ${esc(level)}</span>` : ""}
     <span class="recent-arrow" aria-hidden="true">→</span>
   </a>`;
 }
@@ -44,7 +44,7 @@ export function heading(
  <h1>${patterns ? "Patterns in the data" : "Data breaches linked to Singapore"}</h1>
  <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register of incidents and their impact. <a href="${hosted ? "/guide" : "#guide"}">What to do after a breach →</a>`}</p>
  ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><div class="recent-head"><h2 id="recent-heading">Disclosed in the past ${recentDays} days</h2></div>${latest.map((item) => recentItem(item, library, hosted)).join("")}</div>` : ""}
- ${patterns ? "" : `<p class="rating-key">A range means the harm score depends on which details were exposed. <a href="${origin + personalHarmPath}">How the 1–100 score works →</a></p>`}
+ ${patterns ? "" : `<p class="rating-key">Potential harm depends on which personal details were exposed. <a href="${origin + personalHarmPath}">How we rate harm →</a></p>`}
  </section>`;
 }
 
@@ -95,7 +95,7 @@ export function story(
     listed && !r.disclosed ? "PDPC publication" : "",
     r.sector,
     ...(markets.length ? markets.map((m) => m.text) : [figure]),
-    level && "Harm score · " + level,
+    level && "Potential harm · " + level,
     hint || number(r.sourceCount ?? r.sources.length, "source"),
   ].filter(Boolean);
   return `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>

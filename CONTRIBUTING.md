@@ -154,7 +154,7 @@ On [Contributor tasks](https://breaches.01-digital.com/worklists.html), choose a
 After a change to any released export, use the next edition number in `data/release.json` and follow the existing evidence review. Maintainers can save an approved edition after all checks pass.
 
 1. Run `npm test`, `npm run build` and `npm run check`. Check the public files in `dist/manifest.json`.
-2. Run `npm run freeze` against that build. Only approved public export names are accepted. The command validates the hashes and saves one compressed snapshot in `data/editions/`. A repeat with the same manifest is safe.
+2. Run `npm run freeze` against that build. Only approved public export names are accepted. The command validates the hashes and saves the edition in `data/editions/`. It saves the public harm CSV and JSON separately in `data/assessment-editions/`, tied to the same manifest. Keep both files. A repeat with identical exports is safe. Use a new edition for changes to published assessments.
 3. Run `npm run build` again and verify the new release in `dist/releases.html`. Check API paths, current and retired record IDs, and the manifest. Keep the new snapshot in the source package. Publication is a separate step.
 
 Earlier archives are byte-preserved copies of their original exports. Correct factual errors through a later edition and a sourced revision. The review workflow checks that prior snapshots have been preserved.

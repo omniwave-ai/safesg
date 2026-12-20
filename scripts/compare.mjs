@@ -132,6 +132,7 @@ function checkRelease(previous, current, edition, files, verified) {
   const allowed = new Set([
     "data/release.json",
     "data/editions/" + edition + ".json.gz",
+    "data/assessment-editions/" + edition + ".json.gz",
     "test/verified-counts.test.mjs",
   ]);
   if (verified) {

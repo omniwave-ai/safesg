@@ -14,7 +14,7 @@ function advice(c) {
     esc(c.publisher) +
     " ↗</a>";
   const record = c.incident
-    ? '<a href="#' + esc(c.incident) + '">View incident →</a>'
+    ? '<a href="#' + esc(c.incident) + '?from=notices">View incident →</a>'
     : "";
   return (
     '<details class="safety-note" data-until="' +

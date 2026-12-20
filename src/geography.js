@@ -63,7 +63,13 @@ export const groupLabels = [
   ["Undisclosed", "No figure found"],
 ];
 export const scopeLabel = (v) => groupLabels.find(([k]) => k === v)?.[1] || v;
-export const localFigures = (r) => measures(r).filter((f) => local(f.scope));
+// The Singapore drill-down shows one amount per incident. Prefer a
+// documented Singapore subset to a service total that can include visitors.
+// Keep the original order within each scope and in the complete export.
+export const localFigures = (r) =>
+  measures(r)
+    .filter((f) => local(f.scope))
+    .sort((a, b) => scopes.indexOf(a.scope) - scopes.indexOf(b.scope));
 export const scopeReason = (r) => {
   const p = r.geography.population_scope;
   if (p === "Undisclosed") return "Look for a later count";

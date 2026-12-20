@@ -53,10 +53,8 @@ export function prepareHarm(
   installHarm(rows);
   return { rows, pending };
 }
-export function publishHarm(write, records, release) {
+export function harmExports(records, release) {
   const { rows, pending } = prepareHarm(records);
-  if (pending.length)
-    console.warn("Harm score review needed for", pending.join(", "));
   const method = origin + personalHarmPath;
   const groups = records.flatMap((r) =>
     harmGroups(r).map((g) => ({
@@ -103,7 +101,19 @@ export function publishHarm(write, records, release) {
       method,
     ]),
   ]);
-  write("harm.csv", csv);
-  write("api/v2/harm.json", JSON.stringify(data, null, 2) + "\n");
+  return {
+    rows,
+    pending,
+    files: {
+      "harm.csv": csv,
+      "api/v2/harm.json": JSON.stringify(data, null, 2) + "\n",
+    },
+  };
+}
+export function publishHarm(write, records, release) {
+  const { rows, pending, files } = harmExports(records, release);
+  if (pending.length)
+    console.warn("Harm score review needed for", pending.join(", "));
+  for (const [name, bytes] of Object.entries(files)) write(name, bytes);
   return rows;
 }

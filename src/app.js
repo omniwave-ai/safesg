@@ -1,9 +1,4 @@
-import {
-  aboutPage,
-  newsroom,
-  editorial,
-  datasetCitation,
-} from "./reference.js";
+import { aboutPage, newsroom, editorial } from "./reference.js";
 import { researchPage } from "./research.js";
 import briefs from "../data/briefs.json" with { type: "json" };
 import { chartCSV } from "./chart-export.js";
@@ -21,6 +16,7 @@ import {
   contributionPage,
 } from "./contribute.js";
 import { mountExplorer } from "./explorer.js";
+import { matchNames } from "./organisation.js";
 import { noticesPage, noticeData } from "./notices.js";
 import {
   brand,
@@ -188,6 +184,7 @@ const pages = {
       release,
       briefs,
       location.protocol === "file:" ? "https://breaches.01-digital.com/" : "",
+      records,
     );
   },
   get sources() {
@@ -214,10 +211,9 @@ const pages = {
  <h2>What is missing?</h2><p>Some breaches surface years later or stay private. Some <a href="#archive">PDPC publications</a> have no linked incident. <a href="#contribute">Help fill the gaps →</a></p>`;
   },
   get data() {
-    return `<h2>All files</h2><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
+    return `<details class="explain all-files"><summary>All files and download options</summary><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
  <p><a href="#research">Research downloads</a> · <a href="#newsroom">For journalists</a> · <a href="#releases">Compare editions</a> · <a href="#method">Methodology</a></p>
  <p><b>Personal harm scores</b> · <a href="${origin}harm.csv" download>CSV ↓</a> · <a href="${origin}api/v2/harm.json">JSON</a><br>Count distinct incident IDs. One incident can have several groups. The original incident ratings remain in the v1 files.</p>
- ${datasetCitation(release)}
  ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}.html">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV (v1)", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
@@ -226,7 +222,7 @@ const pages = {
  <p>${all("news").length} incidents have public disclosure dates. The RSS feed covers these only. ${all("pdpc").length} incidents use ${publications(records)} principal PDPC publications. Join by publication URL to the <a href="#archive">PDPC publication index</a>. Group by principal URL to count shared decisions. Some later outcomes appear only in updates.</p>
  <p>Times are in Singapore time. Dates alone imply no specific time. The intervals CSV links both dates to evidence. The evidence CSV links each claim to a publication, which may be later than the event. The notice file combines <a href="#notices">reviewed notices</a> and precautions.</p>
  <p>People can appear in more than one incident. A Singapore service may include overseas users. Never add subsets to totals or combine counts of people with accounts, bookings or records. <a href="#method">Read the assessment rules →</a></p></details>
- <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details>`;
+ <details class="explain"><summary>Licences and attribution</summary><p>Original SafeSG data and documentation are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit SafeSG, link to the edition and licence, and indicate changes. <a href="https://github.com/omniwave-ai/safesg">Original code</a> uses the MIT licence. Third-party material, including marks and linked publications, stays with its owners.</p></details></details>`;
   },
   about: aboutPage(payload.compact === true),
   get contribute() {
@@ -275,6 +271,13 @@ function renderCoverage() {
   if (focused) panel.querySelector("summary")?.focus({ preventScroll: true });
 }
 window.addEventListener("safesg-scan", renderCoverage);
+function relatedMatch(r, query) {
+  if (!query.trim()) return "";
+  const match = matchNames([r], query);
+  return match?.name
+    ? `<span class="match-name">${esc(match.label)} · ${esc(match.name)}</span>`
+    : "";
+}
 function article(page, p) {
   content.innerHTML =
     (page === "data"
@@ -288,6 +291,9 @@ function article(page, p) {
     finder.oninput = () => {
       const q = finder.value.trim();
       results.replaceChildren();
+      $("notice-browser").hidden = !!q;
+      const url = pack("notices", { q });
+      if (location.hash !== url) history.replaceState(null, "", url);
       if (!q) return;
       const list = all("listed").filter(searchRecords(q));
       results.innerHTML =
@@ -295,7 +301,7 @@ function article(page, p) {
           .slice(0, 5)
           .map(
             (r) =>
-              `<a href="#${r.id}?from=notices">${brand(r)}<span>${esc(r.organisation)} · ${format(dayOf(r, "listed"))}<small>${esc(caption(r))}</small></span></a>`,
+              `<a href="${esc(pack(r.id, { from: "notices", q }))}">${brand(r)}<span>${esc(r.organisation)} · ${r.disclosed ? "Disclosed" : "PDPC"} ${format(dayOf(r, "listed"))}<small>${relatedMatch(r, q)}${esc(caption(r))}</small></span></a>`,
           )
           .join("") +
         (list.length > 5
@@ -304,6 +310,10 @@ function article(page, p) {
             ? ""
             : "<p>No published matches. Try another name or ID.</p>");
     };
+    if (p.q) {
+      finder.value = p.q;
+      finder.oninput();
+    }
   }
   if (page === "data")
     mountExplorer($("explorer"), { records, release, p, pack, download });
@@ -366,22 +376,24 @@ function showDetail(r, p) {
           : p.from === "data"
             ? pack("data", { ...p, from: null })
             : p.from === "notices"
-              ? "#notices"
-              : pack(
-                  p.from === "impact"
-                    ? "impact"
-                    : p.from === "patterns"
-                      ? "patterns"
-                      : "register",
-                  p.mode ? p : { mode: "listed", days: 0 },
-                );
+              ? pack("notices", { q: p.q })
+              : p.from === "research"
+                ? "#research"
+                : pack(
+                    p.from === "impact"
+                      ? "impact"
+                      : p.from === "patterns"
+                        ? "patterns"
+                        : "register",
+                    p.mode ? p : { mode: "listed", days: 0 },
+                  );
   const others = records.filter(
     (x) =>
       r.regulatory &&
       x.id !== r.id &&
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
-  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version, records)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
+  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "research" ? "research" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version, records)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
  <div class=downloads><button id=single>ICON_Download01 Download record</button></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(incidentTitle(r));
@@ -489,7 +501,7 @@ function showArchive(p, resume) {
 }
 
 const returnLinks =
-  ".publication a[href^='#SG-'], a.item, a.notice-row, a.data-link, a.library-link, a.history-link, a.prepare";
+  "#notice-matches a[href^='#SG-'], .safety-note a[href^='#SG-'], .quality a[href^='#SG-'], .publication a[href^='#SG-'], a.item, a.notice-row, a.data-link, a.library-link, a.history-link, a.prepare";
 let returnTo, resultTarget;
 content.addEventListener("click", (event) => {
   const more = event.target.closest("#earlier a");
@@ -506,7 +518,15 @@ content.addEventListener("click", (event) => {
     returnTo = {
       url: location.hash,
       id: row.getAttribute("href"),
-      selector: row.closest(".followups") ? ".followups a" : returnLinks,
+      selector: row.closest(".followups")
+        ? ".followups a"
+        : row.matches(".notice-row")
+          ? ".notice-row"
+          : row.closest(".safety-note")
+            ? ".safety-note a"
+            : row.closest("#notice-matches")
+              ? "#notice-matches a"
+              : returnLinks,
       offset: row.closest(".data-scroll")?.scrollLeft,
       shown: Number(row.closest("[data-shown]")?.dataset.shown) || 0,
     };
@@ -564,7 +584,7 @@ function present(page, p, r) {
     else title(content.querySelector("h1").textContent);
   } else if (page === "impact") {
     title("Scope and impact");
-    impactPage(content, records, p, pack, saveFile);
+    impactPage(content, records, p, pack, saveFile, { release, download });
   } else if (page === "archive") showArchive(p, resume);
   else if (r) showDetail(r, p);
   else if (Object.hasOwn(pages, page)) article(page, p);
@@ -596,6 +616,12 @@ function present(page, p, r) {
     const offset = returnTo.offset;
     returnTo = null;
     if (previous) {
+      for (
+        let parent = previous.closest("details");
+        parent;
+        parent = parent.parentElement?.closest("details")
+      )
+        parent.open = true;
       previous.focus({ preventScroll: true });
       previous.scrollIntoView({ block: "center" });
       // Scroll snapping can move a field when bringing its sticky row link into view.
@@ -939,8 +965,6 @@ function directory(page, p, resume) {
       if (period >= fourWeeks || !period) {
         const calendar = document.createElement("section");
         calendar.className = "calendar";
-        calendar.innerHTML =
-          "<h2>Recent calendar</h2><p>Select a day to see its incidents.</p>";
         const weeks = document.createElement("div");
         weeks.className = "weeks";
         const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -953,6 +977,15 @@ function directory(page, p, resume) {
           Math.round(
             (Date.parse(monday(through)) - Date.parse(first)) / 604800000,
           );
+        const firstDay = period
+          ? [first, shift(through, 1 - period)].sort().at(-1)
+          : first;
+        const event = pdpc
+          ? "Incidents by PDPC publication date"
+          : occurred
+            ? "Incidents"
+            : "Public disclosures";
+        calendar.innerHTML = `<h2>${event}${pdpc ? "" : " by day"}</h2><p>${dateLabel(firstDay, through)} · Select a day to see its incidents.</p>`;
         weeks.style.setProperty("--weeks", numWeeks);
         for (let w = -1; w < numWeeks; w++) {
           let col = document.createElement("div"),
@@ -1086,6 +1119,10 @@ function directory(page, p, resume) {
         link.href =
           payload.compact && plain ? incidentPath(r) : pack(r.id, params());
         link.innerHTML = story(r, { mode, sort, period });
+        if (q.value.trim())
+          link
+            .querySelector(".story-title")
+            .insertAdjacentHTML("beforebegin", relatedMatch(r, q.value));
         return { parent: section, node: link, target: link };
       },
       initial,
@@ -1164,6 +1201,7 @@ const fullPages = new Set([
   "notices",
   "impact",
   "sources",
+  "research",
   "archive",
   "worklists",
   "organisations",

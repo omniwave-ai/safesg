@@ -255,6 +255,7 @@ try {
     mode = "";
     await go("data", ".data-scroll");
     assert.equal(await p.locator("#data-note").count(), 0);
+    await p.click(".all-files>summary");
     const [saved] = await Promise.all([
       p.waitForEvent("download"),
       p.click('[data-file="incidents.csv"]'),

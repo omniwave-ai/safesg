@@ -4,7 +4,7 @@ import { canonicalIncident, origin } from "./pages.js";
 
 export const snapshotPath =
   /^\/releases\/(\d{4}-\d{2}-\d{2}\.[1-9]\d*)\/incidents\/(SG-\d{4,})(\.json)?$/;
-export function snapshotHTML(r, version) {
+export function snapshotHTML(r, version, assessment) {
   const reference = (url) => {
     const n = r.sources.findIndex((s) => s.url === url);
     return n < 0
@@ -32,6 +32,7 @@ export function snapshotHTML(r, version) {
     ...(r.figures || []),
   ];
   const url = editionIncident(r, version);
+  const supplement = origin + "releases/" + version + "/";
   const safeLink = (link, label) =>
     /^https:\/\//i.test(link)
       ? `<a href="${esc(link)}" rel="noreferrer">${esc(label)}</a>`
@@ -45,6 +46,14 @@ export function snapshotHTML(r, version) {
   <h1>${esc(r.organisation)}</h1><p class="lead">${esc(r.title)}</p>
   <p>${esc(r.summary)}</p>
   ${recordCitation(r, version).replace("<details ", "<details open ")}
+  ${
+    assessment
+      ? `<section id="harm"><h2>Potential harm to one person</h2>
+   ${assessment.groups.length ? `<ul>${assessment.groups.map((g) => `<li>${esc(g.group)} · ${g.score == null ? esc(g.missing_reason) : `<strong>${esc(g.band)}</strong> · ${esc(g.score)}/100`} ${g.sources.map(reference).join(" ")}</li>`).join("")}</ul>` : "<p>SafeSG did not publish a rating for this record in this edition.</p>"}
+   <p class="note">SafeSG method v${esc(assessment.method_version)} · Edition compiled ${format(assessment.edition_compiled)}</p>
+   <div class="resource-links"><a href="${supplement}harm.csv">Ratings CSV</a><a href="${supplement}harm.json">Ratings JSON</a><a href="${supplement}harm-manifest.json">Ratings checksums</a></div></section>`
+      : ""
+  }
   <h2>Dates in this edition</h2><dl class="metric-lines">${dates.map(([label, day, source]) => `<div><dt>${label}</dt><dd>${format(day)}${day.includes("T") ? " · " + esc(day.slice(11, 16)) + " SGT" : ""}${reference(source)}</dd></div>`).join("")}</dl>
   ${!r.disclosed ? "<p>Public disclosure date unknown. The listing uses the PDPC publication date.</p>" : ""}
   ${figures.length ? `<h2>Reported figures</h2><ul>${figures.map((f) => `<li>${f.label ? esc(f.label) + " · " : ""}${esc(impact({ impact: f }))}${f.scope ? " · " + esc(f.scope) : ""}${reference(f.source)}</li>`).join("")}</ul>` : ""}
@@ -79,9 +88,20 @@ export async function snapshotResponse(request, assets, match) {
   if (!Object.hasOwn(data.editions, version)) return missing();
   const r = data.variants[data.editions[version]];
   if (r?.id !== id) return missing();
+  const point = data.assessments?.[version];
+  const rating = point && data.ratings?.[point.index];
+  if (
+    point &&
+    (!Array.isArray(rating?.groups) ||
+      rating.groups.some((g) => g.incident_id !== id))
+  )
+    return missing();
+  const assessment = point
+    ? { edition_compiled: point.edition_compiled, ...rating }
+    : undefined;
   const body = json
-    ? JSON.stringify({ edition: version, record: r })
-    : snapshotHTML(r, version);
+    ? JSON.stringify({ edition: version, record: r, assessment })
+    : snapshotHTML(r, version, assessment);
   return new Response(request.method === "HEAD" ? null : body, {
     headers: {
       ...headers,

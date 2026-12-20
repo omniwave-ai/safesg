@@ -87,7 +87,7 @@ export function effectSection(list, link, mode) {
     list.filter((r) => r.assessment.attributes.includes(value)),
   ]);
   const peak = Math.max(...groups.map(([, rows]) => rows.length));
-  section.innerHTML = `<h2>What was affected?</h2>
- <div class="drill effects">${groups.map(([label, rows]) => bar(label, rows.length, peak, rows.map((r) => `<li><a href="${esc(link(r.id))}">${esc(r.organisation)}</a>${stamp(dayOf(r, mode))}<span>${esc(r.title)}</span></li>`).join(""))).join("")}</div><details class="explain"><summary>What these categories mean</summary><p>An incident can affect several categories. Possible exposure means the data may have been accessible to someone else. Access or disclosure means the evidence supports actual access or sharing. <a href="#method">See all definitions →</a></p></details>`;
+  section.innerHTML = `<h2>Incidents by effect on data</h2><p>Each bar counts incidents. One incident can have several effects.</p>
+ <div class="drill effects">${groups.map(([label, rows]) => bar(label, rows.length, peak, rows.map((r) => `<li><a href="${esc(link(r.id))}">${esc(r.organisation)}</a>${stamp(dayOf(r, mode))}<span>${esc(r.title)}</span></li>`).join(""))).join("")}</div><details class="explain"><summary>What these categories mean</summary><p>Possible exposure means the data may have been accessible to someone else. Access or disclosure means the evidence supports actual access or sharing. <a href="#method">See all definitions →</a></p></details>`;
   return section;
 }

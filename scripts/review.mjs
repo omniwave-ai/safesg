@@ -38,6 +38,7 @@ const snapshots = git(
   base,
   "--",
   "data/editions/",
+  "data/assessment-editions/",
 )
   .trim()
   .split("\n")

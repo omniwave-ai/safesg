@@ -54,6 +54,10 @@ test("Every incident is covered once in each scope distribution and every figure
 test("A second incident, country of storage and number of accounts do not inherit people counts", () => {
   if (release.version !== "2026-12-14.15") return;
   assert.equal(localFigures(record("3225"))[0].value, 4474);
+  const registry = record("2010");
+  assert.equal(localFigures(registry)[0].value, 5400);
+  assert.equal(localFigures(registry)[0].scope, "Singapore-specific");
+  assert.equal(measures(registry)[0].value, 14200);
   assert.equal(record("3225").profile.scale.people, 5561);
   assert.equal(record("0026").geography.scope, "Undisclosed");
   assert.equal(record("0021").geography.scope, "Undisclosed");

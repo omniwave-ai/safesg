@@ -60,7 +60,14 @@ const icons = createRequire(import.meta.url)("@untitled-ui/icons-react");
 const font = (f) =>
   "data:font/woff2;base64," +
   fs.readFileSync("node_modules/" + f).toString("base64");
-const css = ["style", "citation", "reference", "contribute"]
+const css = [
+  "style",
+  "citation",
+  "reference",
+  "contribute",
+  "incident",
+  "secondary",
+]
   .map((n) => read("src/" + n + ".css"))
   .join("\n")
   .replace(
@@ -362,10 +369,18 @@ for (const file of fs.readdirSync(dir + "organisations")) {
   if (/^[a-z0-9-]+\.html$/.test(file) && !paths.has(file.slice(0, -5)))
     fs.unlinkSync(dir + "organisations/" + file);
 }
+const recordNav = read("src/shell.html")
+  .match(/<header>[\s\S]*?<\/header>/)[0]
+  .replace(/ICON_(\w+)/g, (_, name) => markup(name))
+  .replace(
+    /href="#([a-z]+)"/g,
+    (_, path) =>
+      `href="../${path === "register" ? "index.html" : path + ".html"}"`,
+  );
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a class="return" href="../index.html">← Back to SafeSG timeline</a>${detail(
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css">${recordNav}<article class="wrap detail"><a class="return" href="../index.html">← Back to SafeSG timeline</a>${detail(
       r,
       release.version,
       records,

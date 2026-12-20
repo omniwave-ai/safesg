@@ -11,7 +11,7 @@ import {
 import { populationText, scopeLabel } from "./geography.js";
 
 export function searchBox(id = "q", subject = "incidents") {
-  return `<label class=query>ICON_SearchMd<input id="${esc(id)}" type=search maxlength=180 aria-label="Search ${esc(subject)}" placeholder="${subject === "organisations" ? "Name or ID" : "Name, ID, topic"}"></label>`;
+  return `<label class=query>ICON_SearchMd<input id="${esc(id)}" type=search maxlength=180 aria-label="Search ${esc(subject)}" placeholder="${id === "notice-finder" ? "Organisation, service or ID" : "Name or ID"}"></label>`;
 }
 export function resetButton(id = "reset") {
   return `<button id="${esc(id)}" class=filter-reset aria-label="Reset filters" title="Reset filters">ICON_RefreshCcw01</button>`;

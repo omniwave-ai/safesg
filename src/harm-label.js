@@ -58,8 +58,15 @@ export function harmLabel(r) {
   return values.length < groups.length ? score + " (some people only)" : score;
 }
 
-// A partial assessment can only be interpreted alongside the named exposures.
+// Compact summaries never generalise a score to people we could not assess.
 export function timelineScore(r) {
-  const coverage = harmCoverage(r);
-  return coverage === "single" || coverage === "all" ? harmLabel(r) : "";
+  const scores = (index[r.id] || []).map(([, n]) => n);
+  if (!scores.length || scores.some((n) => !scoreBand(n))) return "";
+  const low = scoreBand(Math.min(...scores));
+  const high = scoreBand(Math.max(...scores));
+  return low === high ? low : low + " to " + high.toLowerCase();
+}
+
+export function levelKey(label) {
+  return label ? label.split(" to ")[0].toLowerCase().replace(" ", "-") : "";
 }

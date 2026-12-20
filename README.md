@@ -122,6 +122,8 @@ The [SafeSG harm score](https://breaches.01-digital.com/methodology/personal-har
 
 Download the group scores in [CSV](https://breaches.01-digital.com/harm.csv) or [JSON](https://breaches.01-digital.com/api/v2/harm.json). Join by incident ID and edition. Keep the group name and method version when citing a score. A blank or null score has a reason. The [original incident ratings](src/impact.js) remain in v1 data and earlier editions for compatibility.
 
+From edition 2026-12-19.8, each [saved incident](https://breaches.01-digital.com/releases/2026-12-19.8/incidents/SG-0050) and its [JSON](https://breaches.01-digital.com/releases/2026-12-19.8/incidents/SG-0050.json) preserve the harm assessment available for that edition. The `assessment` object gives the edition compilation date, method version and groups, including source URLs. An empty group list means no assessment was published for that record. Earlier editions omit this object. In `releases/<edition>/`, the separate `harm-manifest.json` records checksums for `harm.csv`, `harm.json` and the original edition manifest.
+
 The [published assessments](data/harm-scores.json) contain group descriptions, scores or reasons for a gap, and zero-based positions in the incident’s source list. The [build](scripts/harm-scores.mjs) checks the method version and a SHA-256 fingerprint of each record against the current edition. New and changed records stay on the timeline. Their scores wait for a matching assessment. See [how to check an assessment](REVIEWING.md).
 
 ### Which people does the figure cover?

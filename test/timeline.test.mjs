@@ -1,8 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { timelineChart } from "../src/timeline-chart.js";
 import { records, release } from "../scripts/load.mjs";
 import { select, yearlyCoverage, dayOf, buckets } from "../src/model.js";
 
+test("PDPC chart labels count incidents even when one decision covers several", () => {
+  const html = timelineChart(
+    [{ from: "2024-02-22", to: "2024-02-22", primary: 0, n: 2 }],
+    { through: "2024-02-22", mode: "pdpc", period: 7 },
+  );
+  assert.match(
+    html,
+    /aria-label="22 Feb 2024, 0 incidents linked to undertakings, 2 incidents linked to decisions"/,
+  );
+  assert.doesNotMatch(html, /2 decisions/);
+});
 test("All incidents uses disclosure first and counts each ID once", () => {
   const filter = { mode: "listed" };
   const list = select(records, release.through, filter);

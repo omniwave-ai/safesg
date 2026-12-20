@@ -5,7 +5,12 @@ import { timelineRow } from "../src/catalogue.js";
 import { highlights } from "../src/reading.js";
 import { heading, incidentPath, story } from "../src/heading.js";
 import { prepareHarm } from "../scripts/harm-scores.mjs";
-import { harmCoverage, harmLabel, timelineScore } from "../src/harm-label.js";
+import {
+  harmCoverage,
+  harmLabel,
+  harmGroups,
+  timelineScore,
+} from "../src/harm-label.js";
 import { canonicalIncident, origin } from "../src/pages.js";
 
 prepareHarm(records);
@@ -37,10 +42,17 @@ test("First paint, compact timeline and full records show the same harm score an
     assert.equal(harmLabel(row), harmLabel(record));
     const score = timelineScore(record);
     const complete = ["all", "single"].includes(harmCoverage(record));
-    assert.equal(score, complete ? harmLabel(record) : "");
+    const sorted = harmGroups(record).sort((a, b) => a.score - b.score);
+    const lo = sorted[0]?.band,
+      hi = sorted.at(-1)?.band;
+    assert.equal(
+      score,
+      !complete ? "" : lo === hi ? lo : lo + " to " + hi.toLowerCase(),
+    );
+    assert.doesNotMatch(score, /\d/);
     const item = story(row, { library: {} });
-    assert.equal(item.includes("Harm score · "), complete);
-    if (complete) assert(item.includes("Harm score · " + score));
+    assert.equal(item.includes("Potential harm · "), complete);
+    if (complete) assert(item.includes("Potential harm · " + score));
     if (!record.disclosed) continue;
     const render = (r) =>
       heading(
@@ -54,8 +66,8 @@ test("First paint, compact timeline and full records show the same harm score an
     const html = render(row);
     assert.equal(html, render(record));
     assert(html.includes('href="' + incidentPath(record) + '"'));
-    assert.equal(html.includes("<span>Harm score</span>"), complete);
-    if (complete) assert(html.includes("<span>Harm score</span> " + score));
+    assert.equal(html.includes("<span>Potential harm</span>"), complete);
+    if (complete) assert(html.includes("<span>Potential harm</span> " + score));
     assert.equal(html.includes(" · Reported"), record.status === "Reported");
     assert.doesNotMatch(
       html,

@@ -43,7 +43,7 @@ export function newsroom(records, release, base = "") {
   const example = records.find((r) => r.id === "SG-3225");
   return `<div class="resource-page">
   <h1>For journalists</h1>
-  <p>Check a Singapore breach, trace a claim to the original source and cite the version you used.</p>
+  <p>Follow a claim to its original source and cite the version your editor can check.</p>
   <div class="resource-links"><a href="#register?days=0">Find an incident →</a><a href="#organisations">Check an organisation →</a></div>
   <h2>Which number can I report?</h2>
   <p>Of the ${records.length} listings through ${format(release.through)}, <a href="#data?basis=disclosure"><b>${disclosures}</b> use the first public report we could verify</a>. For the <a href="#data?basis=pdpc">other <b>${records.length - disclosures}</b></a>, we use the date the PDPC published its findings.</p>
@@ -54,7 +54,7 @@ export function newsroom(records, release, base = "") {
       ? `<aside class="example-box"><h2>Which figure covers Singapore?</h2>
   <p>In the <a href="${origin}releases/2026-12-16.14/incidents/SG-3225">2019 Love, Bonito record</a>, the company reported 4,474 people in Singapore. The PDPC counted 5,561 customers overall. Adding those numbers would count the Singapore group twice.</p>
   <p>Both figures come from the <a href="https://www.pdpc.gov.sg/assets/81ce50b8-f865-4160-a079-e92df41fe111#page=13">same decision, paragraphs 38–39 (PDF)</a>.</p>
-  <a href="#register?days=0&amp;q=lovebonito">Compare the separate incidents →</a></aside>`
+  <div class="resource-links"><a href="#register?days=0&amp;q=lovebonito">Compare the separate incidents →</a><a href="${origin}organisations/love-bonito">Love, Bonito’s history →</a></div></aside>`
       : ""
   }
   <h2>How to cite a record</h2>
@@ -62,15 +62,17 @@ export function newsroom(records, release, base = "") {
   <li>Choose <b>Cite</b> to copy the incident ID and a link to the saved edition. Keep that link with your story. The current record may change.</li>
   <li>For a chart, name the edition, filters and date used. Download the chart CSV from <a href="#patterns">Patterns</a> so an editor can check the calculation.</li></ol>
   ${datasetCitation(release)}
-  <h2>Could another reporter check your figure?</h2>
-  <p>Try finding the <a href="#organisations">2019 Love, Bonito case by organisation</a>. Save a citation and reopen it. If a figure is hard to trace, send us the record ID and the part you found unclear.</p>
   <h2>Sources and contacts</h2>
   <p><a href="#method">Methodology</a> · <a href="#research">Research files</a> · <a href="${base}disclosures.xml">Disclosure RSS</a> · <a href="${base}updates.xml">Updates RSS</a></p>
-  <p>For a question, correction or a published use of our data, send the public URL and incident ID to ${contact}. This is 01 Digital’s general inbox. Keep confidential material out of email.</p>
+  <p>For questions and corrections, email ${contact} with the incident ID and public source link. This is 01 Digital’s general inbox. Keep confidential material out of email.</p>
   <p class="note">Research edition ${edition} · Original data and writing under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Third-party material is excluded.</p></div>`;
 }
 
-export function datasetCitation(release) {
+export function citationSource(release) {
   const url = origin + "releases/" + release.version + "/manifest.json";
-  return `<details class="explain record-citation"><summary>Cite this dataset</summary><p class="citation-text">SafeSG contributors. Singapore breach register. Research edition ${esc(release.version)}, through ${format(release.through)}. <a href="${url}">${url}</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><button type="button" class="copy-record">Copy citation</button><span role="status"></span></details>`;
+  return `SafeSG contributors. Singapore breach register. Research edition ${esc(release.version)}, through ${format(release.through)}. <a href="${url}">${url}</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.`;
+}
+
+export function datasetCitation(release) {
+  return `<details class="explain record-citation"><summary>Cite this dataset</summary><p class="citation-text">${citationSource(release)}</p><button type="button" class="copy-record">Copy citation</button><span role="status"></span></details>`;
 }

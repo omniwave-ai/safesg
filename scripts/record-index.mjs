@@ -1,17 +1,18 @@
 import fs from "node:fs";
+import { indexSupplement } from "./assessment-editions.mjs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 
 // Never reconstruct history from today's records. Index the validated archive
 // per ID so a citation takes one small read, regardless of edition count.
-export function indexEditions(editions, root = "dist") {
+export function indexEditions(editions, root = "dist", supplements) {
   const byId = new Map();
-  for (const { version, path: folder } of editions) {
+  for (const edition of editions) {
+    const { version, path: folder } = edition;
     const dir = path.join(root, folder);
     const bytes = fs.readFileSync(path.join(dir, "incidents.json"));
-    const manifest = JSON.parse(
-      fs.readFileSync(path.join(dir, "manifest.json")),
-    );
+    const original = fs.readFileSync(path.join(dir, "manifest.json"));
+    const manifest = JSON.parse(original);
     const { records, release } = JSON.parse(bytes);
     if (
       version !== release.version ||
@@ -19,6 +20,13 @@ export function indexEditions(editions, root = "dist") {
         manifest.sha256["incidents.json"]
     )
       throw Error("Archive changed while indexing");
+    const assessment = indexSupplement(
+      edition,
+      original,
+      records,
+      root,
+      supplements,
+    );
     for (const r of records) {
       if (!/^SG-\d{4,}$/.test(r.id)) throw Error("Invalid archive ID");
       if (!byId.has(r.id))
@@ -30,14 +38,31 @@ export function indexEditions(editions, root = "dist") {
         entry.variants.push(r);
       }
       entry.editions[version] = entry.lookup.get(raw);
+      // A score can change without a change to the event. Use independent
+      // indices and keep each saved page to a single Worker asset request.
+      if (assessment) {
+        entry.assessments ??= {};
+        entry.ratings ??= [];
+        entry.ratingLookup ??= new Map();
+        const { edition_compiled, ...rating } = assessment(r.id);
+        const key = JSON.stringify(rating);
+        if (!entry.ratingLookup.has(key)) {
+          entry.ratingLookup.set(key, entry.ratings.length);
+          entry.ratings.push(rating);
+        }
+        entry.assessments[version] = {
+          edition_compiled,
+          index: entry.ratingLookup.get(key),
+        };
+      }
     }
   }
   const target = path.join(root, "releases/by-id");
   fs.mkdirSync(target, { recursive: true });
-  for (const [id, { editions, variants }] of byId)
+  for (const [id, { editions, variants, assessments, ratings }] of byId)
     fs.writeFileSync(
       path.join(target, id + ".json"),
-      JSON.stringify({ editions, variants }),
+      JSON.stringify({ editions, variants, assessments, ratings }),
     );
   for (const name of fs.readdirSync(target)) {
     if (/^SG-\d+\.json$/.test(name) && !byId.has(name.slice(0, -5)))

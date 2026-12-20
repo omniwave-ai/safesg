@@ -25,6 +25,20 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.record-tools .link-result:empty {
+  display: none;
+}
+.record-tools .link-result {
+  flex: 1 0 100%;
+  min-width: 0;
+  font-size: var(--meta-size);
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+.record-tools .link-result input {
+  width: 100%;
+  min-width: 0;
+}
 .record-tools + .lead {
   margin-top: 0;
 }

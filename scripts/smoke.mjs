@@ -34,12 +34,13 @@ const get = async (path) => {
 const json = async (path) => JSON.parse(await get(path));
 const report = { checked: new Date().toISOString(), findings };
 try {
-  const [home, manifest, index, status] = await Promise.all([
+  const [home, manifestBytes, index, status] = await Promise.all([
     get(""),
-    json("manifest.json"),
+    get("manifest.json"),
     json("api/v1/incidents.json"),
     json("status.json"),
   ]);
+  const manifest = JSON.parse(manifestBytes);
   const html = home.toString();
   const payload = JSON.parse(
     html.match(
@@ -113,10 +114,11 @@ try {
       harmPage.toString().match(/class="factor"/g)?.length === 4,
     "SafeSG harm score method incomplete",
   );
-  const [scores, csv] = await Promise.all([
-    json("api/v2/harm.json"),
+  const [scoreBytes, csv] = await Promise.all([
+    get("api/v2/harm.json"),
     get("harm.csv"),
   ]);
+  const scores = JSON.parse(scoreBytes);
   const groupIds = new Set(scores.groups.map((g) => g.incident_id));
   check(
     scores.method_version === harmVersion &&
@@ -157,6 +159,29 @@ try {
       files.records === ids.size &&
       files.source_sha256 === manifest.sha256["incidents.csv"],
     "Research downloads or archived citation out of sync",
+  );
+  const dir = "releases/" + manifest.version + "/";
+  const [supplement, archivedScores, archivedCSV] = await Promise.all([
+    json(dir + "harm-manifest.json"),
+    get(dir + "harm.json"),
+    get(dir + "harm.csv"),
+  ]);
+  const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+  check(
+    archivedScores.equals(scoreBytes) &&
+      archivedCSV.equals(csv) &&
+      supplement.edition === manifest.version &&
+      supplement.compiled === manifest.compiled &&
+      supplement.method_version === scores.method_version &&
+      supplement.manifest_sha256 === hash(manifestBytes) &&
+      supplement.sha256["harm.json"] === hash(scoreBytes) &&
+      supplement.sha256["harm.csv"] === hash(csv) &&
+      saved.assessment?.edition_compiled === manifest.compiled &&
+      saved.assessment?.method_version === scores.method_version &&
+      JSON.stringify(saved.assessment?.groups) ===
+        JSON.stringify(scores.groups.filter((g) => g.incident_id === sample)) &&
+      savedPage.includes(dir + "harm-manifest.json"),
+    "Saved assessment or evidence mismatch",
   );
   const [staticPage, record] = await Promise.all([
     get("incidents/" + sample),
@@ -253,11 +278,10 @@ try {
       names.slice(pos, pos + 3).map(async (name) => {
         if (!/^[a-z]+\.(csv|json|xml)$/.test(name))
           throw Error("Unexpected filename");
-        const hash = createHash("sha256")
-          .update(await get(name))
-          .digest("hex");
+        const checksum = hash(await get(name));
         check(
-          hash === manifest.sha256[name] && payload?.checksums[name] === hash,
+          checksum === manifest.sha256[name] &&
+            payload?.checksums[name] === checksum,
           "Checksum mismatch for " + name,
         );
       }),

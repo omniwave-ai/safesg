@@ -14,7 +14,7 @@ export function recordCitation(r, edition) {
  <p class="citation-text">SafeSG. ${esc(r.organisation)} · ${esc(title)} ${esc(r.id)}. Research edition ${esc(edition)}. <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="${pinned}">${pinned}</a></p>
  <button type="button" class="copy-record">Copy citation</button>
  <span role="status"></span>
- <a class="citation-file" href="${file}">Edition JSON ↓</a>
+ <a class="citation-file" href="${file}">All incidents (JSON) ↓</a>
  <a class="citation-current" href="${esc(canonicalIncident(r))}">Current record</a>
  </details>`;
 }

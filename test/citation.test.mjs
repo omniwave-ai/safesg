@@ -58,6 +58,8 @@ test("Incident tools point to focusable local sections and preserve the record I
       ],
     );
     assert.doesNotMatch(tools, /href=/);
+    assert.match(tools, /class="copy-link">Copy link/);
+    assert.match(tools, /class="link-result" role="status"/);
     assert.match(html, /id="record-citation"><summary>/);
     assert.match(html, /id="record-evidence"><h2 tabindex="-1">/);
     assert.match(html, /id="record-corrections"><h2 tabindex="-1">/);
@@ -71,7 +73,17 @@ test("Published roles take precedence and claim labels follow exact source URLs"
     changi,
     /Organisation notice[\s\S]*No Singapore-only figure is given/,
   );
-  assert.match(changi, /Several reports can draw on the same statement/);
+  const evidence = changi
+    .split('id="record-evidence"')[1]
+    .split("</section>")[0];
+  assert.equal(
+    (evidence.match(/<li>/g) || []).length,
+    record("SG-0004").sources.length,
+  );
+  assert.doesNotMatch(
+    evidence,
+    /Several reports can draw on the same statement/,
+  );
   assert.match(render("SG-0001"), /Updated 14 Dec 2026/);
   const r = record("SG-3225");
   const text = sourceLink(r.sources[0], [
@@ -105,5 +117,10 @@ test("Corrections retain every field citation while grouping identical explanati
     html,
     /The three data categories in paragraph 9 are mutually exclusive/,
   );
-  assert.match(render("SG-3342"), /Reported effects/);
+  const [effect] = record("SG-3342").profile.facts.consequences;
+  assert(
+    render("SG-3342").includes(
+      effect.label + ' <a class="cite" href="' + effect.source + '"',
+    ),
+  );
 });

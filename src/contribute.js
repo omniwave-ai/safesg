@@ -221,8 +221,8 @@ function example(records) {
 
 // Search the full edition locally. Only the chosen public ID travels to the form.
 function findIncident() {
-  return `<h2>Is the incident already here?</h2>
-    <p>Search all years by organisation, service or incident ID. Choose a match to correct it, or continue below to suggest a new incident.</p>
+  return `<h2>Suggest a correction</h2>
+    <p>Search all years by organisation, service or incident ID. Choose the record you want to correct.</p>
     <div class="filter-row notice-search">${searchBox("evidence-finder", "all incidents for a correction")}</div>
     <div id="evidence-matches" aria-live="polite"></div>`;
 }
@@ -257,7 +257,7 @@ export function contributionPage(records, requests, p, pack) {
     )
     .slice(0, 10);
   const open = starters(records, pack, "open");
-  const start = `<h2>Open questions</h2>
+  const start = `<h2>Contributor tasks</h2>
     ${open ? '<ul class="starter-list">' + open + "</ul>" : ""}
     <p><a href="#worklists">Browse all contributor tasks →</a></p>`;
   const practice = `<details class="practice"><summary>Practise checking a source</summary>
@@ -266,11 +266,10 @@ export function contributionPage(records, requests, p, pack) {
     ${example(records)}</details>`;
   return `<div class=contribution>
     <h1>Help improve SafeSG</h1>
-    <p>A public source and one sentence can help correct the record. You don’t need to write code or have a GitHub account.${!record && !p.new ? ' <a href="#contribute?new=1">Already have a source? Start here →</a>' : ""}</p>
-    ${p.new && !record ? findIncident() : focus(selection, p, pack)}
-    ${record || p.new ? "" : start}
-    <h2>Share one finding</h2>
-    <p>Give the source link, publication date and Singapore connection. Point to the passage and explain what it establishes. For a count, specify the unit, location and any uncertainty.</p>
+    <p>Send us a public source. You can contribute without writing code or joining GitHub.</p>
+    ${record ? focus(selection, p, pack) : findIncident()}
+    <h2>${record ? "Share your finding" : "Share a source"}</h2>
+    <p>Include the link, publication date and Singapore connection. Point to the passage that supports your finding. For a figure, say what it counts and where it applies.</p>
     <p class=contribution-privacy><strong>Public evidence only.</strong> Leave out personal details, private messages, screenshots, credentials and leaked files. Report security vulnerabilities directly to the service through its security channel.</p>
     <div class="contribution-actions share-source">
       <a class="btn dark" href="${esc(email)}">Email a source</a>
@@ -278,16 +277,19 @@ export function contributionPage(records, requests, p, pack) {
     </div>
     <p class=contribution-meta>Email opens a draft to hello@01-digital.com, our sponsor 01 Digital’s general inbox. Your address is visible to the team. GitHub displays submissions publicly and requires an account.</p>
     <p>An editor checks your source. We explain accepted changes under Corrections on each record. We credit you only if you ask. <a href="https://github.com/omniwave-ai/safesg/blob/main/CONTRIBUTING.md" rel=noreferrer>Review process and licences ↗</a></p>
+    ${record || p.new ? "" : start}
+    ${record ? "" : '<details class="contributor-template"><summary>Use a contribution template</summary>'}
     <div class=contribution-actions>
       <button id=copy-note type=button>Copy template</button>
       <button id=suggest type=button>ICON_Download01 Download ${record ? "correction for " + record.id : "template"} (JSON)</button>
     </div>
     <div id=copy-result role=status></div>
+    ${record ? "" : "</details>"}
     ${!record && !p.new ? practice : ""}
     ${p.new ? '<p><a href="#contribute">Browse starter tasks →</a></p>' : ""}
-    <h2>Find an original notice</h2>
+    <details class="notice-tasks"><summary>Find an original notice</summary>
     <p>Look for a dated company statement or official filing about the same service. Keep private customer emails private.</p>
-    <ul id=notice-requests>${notices.map((r) => `<li><a href="#contribute?task=notice&amp;id=${r.id}">${esc(r.organisation)}</a> · ${format(r.disclosed)}</li>`).join("")}</ul>
+    <ul id=notice-requests>${notices.map((r) => `<li><a href="#contribute?task=notice&amp;id=${r.id}">${esc(r.organisation)}</a> · ${format(r.disclosed)}</li>`).join("")}</ul></details>
     <details id=second-source><summary>Find a second source for the largest groups</summary>
     <ol>${largest.map((r) => `<li><a href="#${r.id}">${esc(r.organisation)}</a> · ${esc(populationText(r, true))} · ${esc(r.profile.exposure)}</li>`).join("")}</ol></details>
     <p><a href="#worklists?task=disclosure">Trace an earlier disclosure</a> · <a href="#worklists?task=geography">Check a Singapore figure</a> · <a href="#archive?state=unlinked">Unlinked PDPC decisions</a></p>

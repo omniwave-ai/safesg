@@ -178,7 +178,10 @@ export function sectionPreview(key, records, release) {
   let content = "";
   const routes = (html) =>
     html
-      .replace(/href="#(SG-\d+)"/g, 'href="incidents/$1"')
+      .replace(
+        /href="#(SG-\d+)(?:\?from=(?:research|notices))?"/g,
+        'href="incidents/$1"',
+      )
       .replace(
         /href="#(newsroom|research|worklists|data|api|contribute|releases|organisations|sources|method|notices|guide)"/g,
         (_, p) => 'href="' + (p === "method" ? "methodology" : p) + '"',
@@ -191,19 +194,20 @@ export function sectionPreview(key, records, release) {
   if (key === "api") return routes(apiPage(records, release));
   if (key === "methodology") return routes(methodology + editorial);
   if (key === "newsroom") return routes(newsroom(records, release));
-  if (key === "research") return routes(researchPage(release, briefs));
+  if (key === "research")
+    return routes(researchPage(release, briefs, "", records));
   if (key === "contribute" || key === "worklists") {
     const { issue, email } = contributionData(records, {});
     return `<div class="contribution">
       <h1>${key === "contribute" ? "Help improve SafeSG" : "Contributor tasks"}</h1>
-      <p>Start with one public source. <a href="read.html#register">Check all years</a> for the same incident and include its ID if you find it.</p>
+      <p><a href="read.html#register">Find a record to correct</a> or tell us about a new incident.</p>
+      <h2>Share a source</h2>
+      <p>Include the public link, publication date, Singapore connection and the fact you can verify. Leave out personal data, private messages and leaked files.</p>
+      <p><a href="${esc(email)}">Email a source</a> to 01 Digital’s general inbox or <a href="${esc(issue)}">use GitHub (public)</a>. An editor checks contributions before publication.</p>
       <h2>Open questions</h2>
-      <ul class="starter-list">${starters(records,null,"open")}</ul>
+      <ul class="starter-list">${starters(records, null, "open")}</ul>
       <a href="worklists">Browse all contributor tasks →</a>
-      <details><summary>Practise checking a source</summary><ul class="starter-list">${starters(records,null,"practice")}</ul></details>
-      <h2>Share one finding</h2>
-      <p>Give the public link, publication date, Singapore connection and the fact you can verify. Leave out personal data, private messages and leaked files.</p>
-      <p><a href="${esc(email)}">Email a source</a> to 01 Digital’s general inbox or <a href="${esc(issue)}">use GitHub (public)</a>. No coding required. An editor checks contributions before publication.</p>
+      <details><summary>Practise checking a source</summary><ul class="starter-list">${starters(records, null, "practice")}</ul></details>
       <p><a href="api/v1/worklists.json">All contributor tasks (JSON)</a></p>
     </div>`;
   }
@@ -214,7 +218,7 @@ export function sectionPreview(key, records, release) {
   if (key === "notices")
     content =
       guidanceList(release.through).replace(
-        /href="#(SG-\d+)"/g,
+        /href="#(SG-\d+)(?:\?from=(?:research|notices))?"/g,
         'href="incidents/$1.html"',
       ) +
       '<p><a href="guide">What to do after a breach</a></p>' +

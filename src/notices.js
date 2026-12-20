@@ -2,6 +2,7 @@ import { guidanceList } from "./advisories.js";
 import reviews from "../data/notices.json" with { type: "json" };
 import { esc, format, shift, fourWeeks } from "./model.js";
 import { brand, searchBox } from "./reading.js";
+import { remainingNotice } from "./reader-copy.js";
 import { timings } from "./claims.js";
 export { reviews };
 export const links = {
@@ -94,40 +95,43 @@ export function noticeStatus(r) {
   const n = reviews[r.id];
   return n ? n.stage : r.notified ? "Dated notice" : "Date unknown";
 }
+function helpLink(r, notice, cite) {
+  const options = notice.sources
+    .map((url) => r.sources.find((s) => s.url === url))
+    .filter(Boolean);
+  const preferred = notice.help?.includes("The Straits Times")
+    ? options.find((s) => new URL(s.url).hostname === "www.straitstimes.com")
+    : notice.help?.includes("FAQ")
+      ? options.find((s) => s.url.includes("faq"))
+      : null;
+  const source =
+    preferred ??
+    options.find((s) => s.role === "Organisation notice") ??
+    options[0];
+  return source ? cite(source.url, "Notice") : "";
+}
+export function noticeInformation(r, cite) {
+  const n = reviews[r.id];
+  if (!n?.what) return "";
+  return `<details class="notice-information"><summary>Which details were involved?</summary><p>${esc(n.what)}</p><div class="refs">${n.sources.map((url) => cite(url, "Information involved")).join("")}</div></details>`;
+}
 export function noticeDetail(r, cite) {
   const n = reviews[r.id];
-  const latest = r.updates
-    .filter((u) => r.disclosed && u.date > r.disclosed.slice(0, 10))
-    .sort((a, b) => b.date.localeCompare(a.date))[0];
-  const dates = [
-    ["Detected", r.discovered, r.citations.discovered],
-    ["Public disclosure", r.disclosed, r.citations.disclosed],
-    ["Individual notice", r.notified, r.citations.notified],
-  ];
-  return `<section class="reader"><h2>If this affects you</h2>
- ${latest ? `<p class="reader-update"><b>${format(latest.date, false)} update</b> · ${esc(latest.text)}${cite(latest.source, "Latest update")}</p>` : ""}
- ${n ? `<p><b>${esc(n.stage)}</b>${latest ? "" : " · " + esc(n.who || "The affected group is unclear.")}</p>${n.action || n.help ? '<p class="note">SafeSG guidance based on public sources</p>' : ""}${n.action ? `<p>${esc(n.action)}</p>` : ""}${n.help ? "<p>" + esc(n.help) + "</p>" : ""}<div class="refs">Reviewed ${format(n.reviewed)} ${n.sources.map((url) => cite(url, "Notice review")).join(" ")}</div>` : ""}
- <div class="steps"><b>SafeSG precautions</b><ul>${guidance(r)
-   .map((x) => `<li>${esc(x)}</li>`)
-   .join("")}</ul></div>
- ${help}
- <p class="note">SafeSG cannot check your personal details. <a href="#guide">Read the breach guide</a> · ${link("csa", "Read CSA’s advice")}</p></section>
- <section class="notice-evidence"><h2>When were people told?</h2>
- <div class="notice-dates">${dates.map(([name, date, url]) => `<div>${name}<strong>${date ? format(date) : "Unknown"}</strong>${url ? cite(url, name) : ""}</div>`).join("")}</div>
- <p class="note">${r.notified ? "This date covers the first documented group. Delivery to everyone is unverified." : n?.stage === "Contact confirmed" ? "Contact was confirmed, but the date remains unknown." : "No individual notice date is verified here. People may still have been contacted."}</p>
- ${
-   n
-     ? `<details><summary>What SafeSG recorded</summary>${Object.entries(
-         dimensions,
-       )
-         .map(
-           ([key, name]) =>
-             `<p><b>${name}</b><br>${esc(n[key] || "Not established in the reviewed material.")}</p>`,
-         )
-         .join("")}</details>`
-     : ""
- }
- <a class="notice-more" href="#notices">Compare notices and find help →</a></section>`;
+  const who = remainingNotice(r, n?.who);
+  const steps = guidance(r);
+  const list = `<ul>${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  // The incident may have several notices. Choose from the sources for
+  // this particular advice, so a later update can point to its own help page.
+  const refs = n && (who || n.action || n.help) ? helpLink(r, n, cite) : "";
+  return `<section class="reader"><h2>What you can do</h2>
+   ${who ? `<p>${esc(who)}</p>` : ""}
+   ${n?.action ? `<p>${esc(n.action)}</p>` : ""}
+   ${n?.help ? `<p>${esc(n.help)}</p>` : ""}
+   ${refs ? `<div class="refs">Check the source ${refs}</div>` : ""}
+   ${n?.action ? `<details class="extra-steps"><summary>More precautions from SafeSG</summary>${list}</details>` : `<div class="steps"><strong>SafeSG’s advice</strong>${list}</div>`}
+   ${help}
+   <p class="note"><a href="#guide">Breach guide</a> · ${link("csa", "CSA advice")}</p>
+  </section>`;
 }
 export function noticeData(records) {
   return records.map((r) => ({
@@ -139,7 +143,7 @@ export function noticeData(records) {
   }));
 }
 const dateOf = (r) => r.disclosed?.slice(0, 10) || r.regulatory.published;
-export function noticesPage(records, through) {
+export function noticeAnalysis(records, through) {
   const recent = records.filter(
     (r) =>
       r.disclosed &&
@@ -149,6 +153,20 @@ export function noticesPage(records, through) {
   const assessed = recent.filter((r) => reviews[r.id]);
   const dated = records.filter((r) => r.notified);
   const lag = timings(records, 1);
+  return ` <h3>What the notices cover</h3>
+ <p>We reviewed ${assessed.length} of ${recent.length} disclosures from ${format(shift(through, 1 - fourWeeks), false)} to ${format(through)}.</p>
+ ${Object.entries(dimensions)
+   .map(([key, label]) => {
+     const rows = assessed.filter((r) => reviews[r.id][key]);
+     return `<details class="quality"><summary><span>${label}</span><span class="rail"><i style="width:${(100 * rows.length) / Math.max(assessed.length, 1)}%"></i></span><b>${rows.length} / ${assessed.length}</b></summary>${rows.length ? rows.map((r) => `<p><a href="#${r.id}?from=research">${esc(r.organisation)}</a> · ${esc(reviews[r.id][key])}</p>`).join("") : "<p>No verified examples.</p>"}</details>`;
+   })
+   .join("")}
+ <details class="explain"><summary>How we counted</summary><p>We count each entry once per question. Steps and help include SafeSG suggestions. A gap in our records cannot tell us what people received privately. <a href="https://breaches.01-digital.com/reports/2026-12-19-notices">See the four-week review →</a></p></details>
+ <h3>When did contact begin?</h3>
+ <p>${dated.length} of ${records.length} incidents have a verified date for individual notices. ${lag.measured.length ? `For the ${lag.measured.length} with a comparable detection date, the median gap was ${lag.median} calendar days.` : ""} <a href="#patterns?days=0&amp;interval=1">Explore the dates →</a></p>
+`;
+}
+export function noticesPage(records) {
   const showcase = records
     .filter((r) => reviews[r.id] || r.notified)
     .sort(
@@ -157,19 +175,12 @@ export function noticesPage(records, through) {
         a.id.localeCompare(b.id),
     );
   return `<div class="notice-page"><h1>Advice &amp; notices</h1>
- <p class=lead>Find out what a company reported and what you can do.</p>
- <div class="filter-row notice-search">${searchBox("notice-finder", "all incidents by company or ID")}</div><div id="notice-matches" aria-live="polite"></div>${help}
+ <p class=lead>Find a company notice and see what you can do.</p>
+ <div class="filter-row notice-search">${searchBox("notice-finder", "by organisation, service or incident ID")}</div>
+ ${help}
+ <div id="notice-matches" aria-live="polite"></div>
+ <div id="notice-browser">
  ${guidanceList()}
- <h2>What can you find in SafeSG’s entries?</h2>
- <p>We reviewed ${assessed.length} of ${recent.length} disclosures from ${format(shift(through, 1 - fourWeeks), false)} to ${format(through)}.</p>
- ${Object.entries(dimensions)
-   .map(([key, label]) => {
-     const rows = assessed.filter((r) => reviews[r.id][key]);
-     return `<details class="quality"><summary><span>${label}</span><span class="rail"><i style="width:${(100 * rows.length) / Math.max(assessed.length, 1)}%"></i></span><b>${rows.length} / ${assessed.length}</b></summary>${rows.length ? rows.map((r) => `<p><a href="#${r.id}?from=notices">${esc(r.organisation)}</a> · ${esc(reviews[r.id][key])}</p>`).join("") : "<p>No verified examples.</p>"}</details>`;
-   })
-   .join("")}
- <details class="explain"><summary>How we counted</summary><p>We count each entry once per question. Steps and help include SafeSG suggestions. A gap in our records cannot tell us what people received privately. <a href="https://breaches.01-digital.com/reports/2026-12-19-notices">See the four-week review →</a></p></details>
- <h2>When did contact begin?</h2>
- <p>${dated.length} of ${records.length} incidents have a verified date for individual notices. ${lag.measured.length ? `For the ${lag.measured.length} with a comparable detection date, the median gap was ${lag.median} calendar days.` : ""} <a href="#patterns?days=0&amp;interval=1">Explore the dates →</a></p>
- ${showcase.map((r) => `<a class="notice-row" href="#${r.id}?from=notices">${brand(r)}<span><b>${esc(r.organisation)}</b><small>${r.disclosed ? "Disclosed" : "PDPC"} ${format(dateOf(r))} · ${esc(noticeStatus(r))}</small></span><span>${r.notified ? "First notice · " + format(r.notified) : "Notice date unknown"} →</span></a>`).join("")}</div>`;
+ <h2>Incident notices</h2>
+ ${showcase.map((r) => `<a class="notice-row" href="#${r.id}?from=notices">${brand(r)}<span><b>${esc(r.organisation)}</b><small>${r.disclosed ? "Disclosed" : "PDPC"} ${format(dateOf(r))}</small></span><span>${r.notified ? "First notice · " + format(r.notified) : "View incident"} →</span></a>`).join("")}</div></div>`;
 }

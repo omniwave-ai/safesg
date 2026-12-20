@@ -1,5 +1,5 @@
 import briefs from "../data/briefs.json" with { type: "json" };
-import { harmLabel } from "./harm-label.js";
+import { timelineScore } from "./harm-label.js";
 import { origin } from "./pages.js";
 import { mountChanges } from "./edition-changes.js";
 import { esc, impact, searchRecords } from "./model.js";
@@ -44,7 +44,7 @@ const changesText = (c) => {
 };
 function archivePage(editions, release, merges) {
   return `<h1>Dataset releases</h1>
- <p>Compare ${editions.length} saved editions or subscribe to <a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}updates.xml">updates and corrections via RSS</a>.</p>
+ <p>${editions[0]?.changes ? `<b>Edition ${esc(editions[0].version)}</b> · ${changesText(editions[0].changes)}. ` : ""}Compare ${editions.length} editions or subscribe to <a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}updates.xml">updates and corrections via RSS</a>.</p>
  <div id="edition-changes"></div>
  ${briefs.length ? "<h2>Quarterly briefs</h2>" + briefs.map((b) => `<p><a href="${location.protocol === "file:" ? origin : ""}reports/${b.quarter.toLowerCase()}.html">${esc(b.quarter.replace("-", " "))} · ${esc(b.headline)} →</a></p>`).join("") : ""}
  <h2>Download an edition</h2>
@@ -86,6 +86,7 @@ export function apiPage(records, release, offline = false) {
  <p class=note>${offline ? "You’re viewing a local copy. Open the files below or serve the site locally to try the example." : "Use GET requests from this site’s origin. No key is required."}</p>
  ${links.map(([path, label]) => `<div class=resource-row><a href="api/v1/${path}"><code>api/v1/${path}</code></a><span>${label}</span></div>`).join("")}
  <h2>Personal harm scores</h2><p><a href="${origin}api/v2/harm.json"><code>api/v2/harm.json</code></a> includes each group’s score, band and sources. Join <code>incident_id</code> to the v1 record ID for the same edition. A null score includes a reason. The v1 rating covers the whole incident.</p>
+ <p>For this edition, save the <a href="${origin}releases/${esc(release.version)}/harm.json">ratings file</a> and <a href="${origin}releases/${esc(release.version)}/harm-manifest.json">checksums</a>. The <a href="${origin}releases/${esc(release.version)}/incidents/${esc(example)}.json">archived incident JSON</a> includes an <code>assessment</code> when available. The compilation date applies to the edition.</p>
  <h2>Read an incident</h2><p>With the site served over HTTP, run this JavaScript on the site. Each summary has a record path relative to the API directory.</p>
  <pre class=api-code><code>const api = new URL("./api/v1/", location.href)
 const get = async path =&gt; {
@@ -133,7 +134,7 @@ export function mountLibrary(
     });
   } else
     html = `<h1>${work ? "Contributor tasks" : "Organisation histories"}</h1>
-  <p>${work ? 'Pick one fact to check against a public source. <a href="#contribute">Try a starter task →</a>' : "Search " + groups.size + " organisations across " + records.length + " incidents."}</p>
+  <p>${work ? 'Pick a fact to check against a public source. <a href="#contribute">Suggest a correction or share a source →</a>' : "Search " + groups.size + " organisations across " + records.length + " incidents."}</p>
   <div class="library-filter filter-row">${searchBox("library-q", work ? "incidents" : "organisations")}
   <select id=library-mode aria-label="${work ? "Task" : "Incidents per organisation"}">${
     work
@@ -210,7 +211,7 @@ export function mountLibrary(
             : pack("organisations", { ...state, id: r.id });
           return `<div class=library-entry><div><a class=library-link href="${esc(href)}">${brand(r)}<b>${esc(r.organisation)}</b></a>
    ${via?.name ? `<span>${via.label} · ${esc(via.name)}</span>` : ""}<span>${work || via?.row ? (via?.row || r).id + " · " : ""}${stamp(via?.row || r)}</span>
-   ${work ? `<p>${esc(r.title)}</p><small>${esc(taskCount(r))} · Harm score · ${esc(harmLabel(r))}</small>` : ""}</div>${
+   ${work ? `<p>${esc(r.title)}</p><small>${esc(taskCount(r))}${timelineScore(r) ? " · " + esc(timelineScore(r)) + " potential harm" : ""}</small>` : ""}</div>${
      work
        ? `<a class=prepare aria-label="Share a source for ${esc(r.organisation)} · ${r.id}" href="${esc(pack("contribute", { ...state, task: key, id: r.id }))}">Share a source →</a>`
        : `<span>${entryCount(item.length)}${via?.row && item.length > 1 ? " total" : ""} →</span>`

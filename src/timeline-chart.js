@@ -18,8 +18,8 @@ export function timelineChart(
       ? [primary + " by disclosure date", n - primary + " by PDPC date"]
       : pdpc
         ? [
-            countLabel(primary, "undertaking"),
-            countLabel(n - primary, "decision"),
+            countLabel(primary, "incident") + " linked to undertakings",
+            countLabel(n - primary, "incident") + " linked to decisions",
           ]
         : [primary + " confirmed", n - primary + " reported"];
   const unit = !period

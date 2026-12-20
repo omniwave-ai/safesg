@@ -23,6 +23,28 @@ try {
   p.on("request", (r) => {
     if (/^https?:/.test(r.url())) errors.push(r.url());
   });
+  // Check actual downloads independently of the in-memory export helpers.
+  const downloadedIDs = async (selector) => {
+    const [download] = await Promise.all([
+      p.waitForEvent("download"),
+      p.click(selector),
+    ]);
+    const [header, ...rows] = fs
+      .readFileSync(await download.path(), "utf8")
+      .trimEnd()
+      .split("\r\n");
+    assert.match(header, /"edition_record"/);
+    assert.match(header, /"view_url"/);
+    return rows.map((row) => {
+      const id = row.split('"')[1];
+      assert.match(id, /^SG-\d+$/);
+      assert(
+        row.includes("/releases/" + release.version + "/incidents/" + id + '"'),
+        id,
+      );
+      return id;
+    });
+  };
   const chooseBasis = async (mode) => {
     if (!(await p.isVisible("#basis"))) await p.click("#filters");
     await p.selectOption("#basis", mode);
@@ -185,12 +207,28 @@ try {
         .filter(
           (r) =>
             r.profile.scale.band === "Large" &&
-            harmCoverage(r) === "single" &&
-            harmGroups(r)[0].band === "High",
+            ["single", "all"].includes(harmCoverage(r)) &&
+            harmGroups(r).every((g) => g.band === "High"),
         )
         .map((r) => [r.disclosed?.slice(0, 10) || r.regulatory.published, r.id])
         .sort(([a, i], [b, j]) => b.localeCompare(a) || i.localeCompare(j)),
     );
+    const verifySelection = async () => {
+      const ids = await chosen
+        .locator("a")
+        .evaluateAll((links) =>
+          links.map((a) => a.hash.slice(1).split("?")[0]),
+        );
+      assert.deepEqual(await downloadedIDs("#impact-export"), ids);
+      assert.deepEqual(
+        await downloadedIDs("#impact-ratings"),
+        ids.flatMap((id) => {
+          const r = records.find((record) => record.id === id);
+          return Array(Math.max(1, harmGroups(r).length)).fill(id);
+        }),
+      );
+    };
+    if (width === 390 || width === 1440) await verifySelection();
     await chosen.first().locator("a").click();
     await p.waitForSelector(".ip-card");
     // Compare across wrappers, including their padding and margins.
@@ -247,9 +285,15 @@ try {
           0,
         );
         await sg.locator("a").click();
+        await p.locator(".research-detail>summary").click();
         await p.waitForSelector(".geo-evidence");
         await p.locator(".geo-evidence summary").click();
-        assert.match(await p.innerText(".geo-evidence"), /4,474/);
+        assert.match(await p.innerText(".research-detail"), /4,474/);
+        assert.match(
+          await p.innerText(".market-summary"),
+          /4,474 people in Singapore/,
+        );
+        assert((await p.locator(".geo-evidence details[open] a").count()) > 0);
         await fit();
         await p.click(".return");
         await p.waitForSelector(".ip-results");
@@ -284,8 +328,9 @@ try {
           .sort((a, b) => b - a),
       );
       await fit();
+      await verifySelection();
       await chosen.first().locator("a").click();
-      await p.waitForSelector(".geo-evidence");
+      await p.waitForSelector(".research-detail");
       await p.click(".return");
       await p.waitForSelector(".geo-order select");
       assert.equal(await p.inputValue(".geo-order select"), "largest");
@@ -396,8 +441,27 @@ try {
     );
     await p.locator("footer .foot-links a[href='#notices']").press("Enter");
     await p.waitForSelector(".notice-page");
-    await p.locator(".notice-page .explain summary").press("Enter");
-    assert(await p.locator(".notice-page .explain p").isVisible());
+    assert.equal(await p.locator(".notice-page .quality").count(), 0);
+    await p.fill("#notice-finder", "MyRepublic");
+    assert.equal(await p.locator("#notice-matches a").count(), 2);
+    assert.equal(await p.locator(".notice-row:visible").count(), 0);
+    await p.locator("#notice-matches a").first().press("Enter");
+    await p.waitForSelector(".detail");
+    await p.locator(".return").press("Enter");
+    await p.waitForSelector("#notice-matches a:focus");
+    assert.equal(await p.inputValue("#notice-finder"), "MyRepublic");
+    await p.fill("#notice-finder", "DBS");
+    assert.match(await p.innerText("#notice-matches"), /Related name · DBS/);
+    await p.fill("#notice-finder", "");
+    if (await p.locator(".safety-note a[href*='from=notices']").count()) {
+      const link = p.locator(".safety-note a[href*='from=notices']").first();
+      await link.evaluate((el) => (el.closest("details").open = true));
+      await link.press("Enter");
+      await p.waitForSelector(".detail");
+      assert.equal(await p.getAttribute(".return", "href"), "#notices");
+      await p.goBack();
+      await p.waitForSelector(".safety-note[open] a:focus");
+    }
     await p.locator("footer .scan-result").press("Enter");
     await p.waitForSelector("#health summary");
     assert(
@@ -565,18 +629,20 @@ try {
       assert.equal(await p.inputValue("#q"), pending.id);
       assert.equal(await p.inputValue("#sort"), "largest");
       await fit();
-      await p.goto(file + "#notices");
+      await p.goto(file + "#research");
+      await p.locator(".notice-analysis>summary").press("Enter");
       await p.waitForSelector(".quality");
       await p.locator(".quality summary").first().press("Enter");
       assert((await p.locator(".quality[open] a").count()) > 0);
       await fit();
+      await p.goto(file + "#notices");
       await p.locator('.notice-row[href^="#SG-0001"]').press("Enter");
-      await p.waitForSelector(".notice-dates");
+      await p.waitForSelector(".notice-evidence .milestone");
       assert.match(await p.innerText(".reader"), /Yellow means affected/);
-      await p.locator(".notice-evidence summary").press("Enter");
+      assert.equal(await p.locator(".notice-dates").count(), 0);
       await fit();
       await p.locator(".return").press("Enter");
-      await p.waitForSelector(".quality");
+      await p.waitForSelector(".notice-row:focus");
       assert.equal(await p.locator(".notice-row:focus").count(), 1);
       await p.goto(file + "#register?days=0");
       await p.waitForSelector(".item");
@@ -751,10 +817,12 @@ try {
     );
     await fit();
     await p.goto(file + "#SG-5144");
+    await p.locator(".research-detail>summary").press("Enter");
     await p.getByText("What the evidence shows").waitFor();
     assert((await p.locator(".detail").textContent()).includes("Availability"));
     await fit();
     await p.goto(file + "#SG-2031");
+    await p.locator(".research-detail>summary").press("Enter");
     await p.getByText("Figures in the sources").waitFor();
     const toppan = records.find((r) => r.id === "SG-2031");
     assert.deepEqual(
@@ -796,7 +864,7 @@ try {
       2,
     );
     await p.locator('.detail a[href^="#contribute"]').click();
-    await p.waitForSelector("#notice-requests");
+    await p.waitForSelector("#notice-requests", { state: "attached" });
     assert.match(await p.innerText("#suggest"), /SG-0004/);
     if (width === 390) {
       const [file] = await Promise.all([
@@ -885,7 +953,7 @@ try {
     await compareType();
     await fit();
     await p.click('nav a[href="#data"]');
-    await p.waitForSelector("[data-file]");
+    await p.waitForSelector("[data-file]", { state: "attached" });
     await fit();
     await p.waitForSelector(".data-scroll");
     await compareType();
@@ -905,6 +973,22 @@ try {
       .locator(".data-link img")
       .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
     if ([320, 390, 1440].includes(width)) {
+      await p.locator("#dq").fill("SG-0050");
+      assert.deepEqual(await downloadedIDs("#export-view"), ["SG-0050"]);
+      await p.click("#cite-view");
+      assert.deepEqual(await downloadedIDs("#dexport-ratings"), [
+        "SG-0050",
+        "SG-0050",
+      ]);
+      const citation = await p.innerText("#selection-citation .citation-text");
+      for (const expected of [
+        release.version,
+        "CC BY 4.0",
+        "SG-0050",
+        "1 incident",
+      ])
+        assert(citation.includes(expected), expected);
+      await p.click("#cite-view");
       await p.locator("#dq").fill("lovebonito");
       assert.equal(await p.locator(".data-link").count(), 2);
       await p.locator('[data-view="fields"]').press("Enter");
@@ -918,6 +1002,8 @@ try {
       assert.equal(await p.locator("#explorer img").count(), 0);
       assert(await p.locator("#export-view").isDisabled());
       await p.click("#dreset");
+      if (await p.isVisible('#dtoggle[aria-expanded="false"]'))
+        await p.click("#dtoggle");
       for (const [key, match] of [
         ["both", (r) => r.disclosed && r.regulatory],
         ["disclosure", (r) => r.disclosed],
@@ -989,6 +1075,8 @@ try {
       assert.equal(p.url(), before);
       assert.equal(await p.locator(".data-link:focus").count(), 1);
       await p.click("#dreset");
+      if (await p.isVisible('#dtoggle[aria-expanded="false"]'))
+        await p.click("#dtoggle");
       await p.selectOption("#dyear", "2026");
       await p.selectOption("#dsector", "Travel");
       assert.equal(
@@ -1012,6 +1100,7 @@ try {
       JSON.parse(fs.readFileSync("dist/manifest.json", "utf8")).sha256,
     ).length + 1,
   );
+  await p.click(".all-files>summary");
   for (const button of await p.locator("[data-file]").all()) {
     const name = await button.getAttribute("data-file");
     // Space out the bulk QA pass. Chrome can drop a burst of automated downloads.
@@ -1157,11 +1246,19 @@ try {
         ) &&
         html.includes('href="../api/v1/incidents/' + r.id + '.json"'),
     );
-    const panel = html.split('class="ip-card"')[1].split("</section>")[0];
+    const overview = html.split('class="ip-card"')[1].split("</section>")[0];
+    assert.doesNotMatch(
+      overview,
+      /\d+\/100|>Unknown<|Insufficient information/,
+    );
+    const panel = html
+      .split('class="explain research-detail"')[1]
+      .split('<section id="record-corrections"')[0];
     for (const group of harmGroups(r)) {
       assert(panel.includes(esc(group.group)), r.id);
       assert(panel.includes(scoreLabel(group.score)), r.id);
       if (group.reason) assert(panel.includes(esc(group.reason)), r.id);
+      if (group.band) assert(overview.includes(">" + group.band + "<"), r.id);
       for (const url of group.urls) assert(panel.includes(esc(url)), r.id);
     }
     if (r.assessment) assert(html.includes("What the evidence shows"));

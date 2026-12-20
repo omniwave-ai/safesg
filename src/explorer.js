@@ -1,9 +1,11 @@
 import { copy } from "./copy.js";
 import { listingDate } from "./public-data.js";
-import { esc, format, searchRecords, tableCSV } from "./model.js";
+import { esc, format, searchRecords } from "./model.js";
+import { citationSource } from "./reference.js";
+import { level, selectedIncidents, selectedHarm } from "./selection.js";
 import { brand, searchBox, resetButton } from "./reading.js";
 import { scopeLabel } from "./geography.js";
-import { harmCoverage, harmGroups, harmLabel } from "./harm-label.js";
+import { harmCoverage, harmGroups } from "./harm-label.js";
 
 // Labels, sort keys, field coverage and selected CSVs use the same projection.
 export const listed = listingDate;
@@ -59,10 +61,10 @@ const columns = [
   ],
   [
     "severity",
-    "Harm score",
+    "Potential harm",
     "Text",
-    (r) => (harmCoverage(r) === "none" ? null : harmLabel(r)),
-    "Potential harm to a person, from 1 to 100. The filter matches any affected group. Sorting uses the highest matching score. Open the incident for each group’s score.",
+    level,
+    "Potential harm to one person. Filtering includes incidents with any matching exposure. Sorting uses the highest matching score. Open an incident to see who each rating covers.",
   ],
   [
     "id",
@@ -165,7 +167,7 @@ export function sortData(rows, key, desc, band = "") {
     return order || a.id.localeCompare(b.id);
   });
 }
-export function selectionCSV(rows, keys) {
+export function selectionCSV(rows, keys, context) {
   const fields = new Set(["id", ...keys]);
   if (fields.has("listed")) fields.add("basis");
   if (fields.has("people")) {
@@ -173,13 +175,9 @@ export function selectionCSV(rows, keys) {
     fields.add("scope");
   }
   const selected = [...fields].map((k) => byKey.get(k)).filter(Boolean);
-  return tableCSV([
-    selected.map((c) => c.key),
-    ...rows.map((r) => selected.map((c) => c.value(r))),
-  ]);
+  return selectedIncidents(rows, selected, context);
 }
 function display(c, r) {
-  if (c.key === "severity") return esc(harmLabel(r));
   const val = c.value(r);
   if (missing(val))
     return '<span class=empty-value aria-label="Unknown">—</span>';
@@ -228,7 +226,6 @@ const pageSize = 10;
 export function mountExplorer(root, { records, release, p, pack, download }) {
   const el = (id) => root.querySelector("#" + id);
   const years = unique(records.map((r) => listed(r).slice(0, 4))).reverse();
-  const citation = `SafeSG. Singapore breach register. Research edition ${release.version}, compiled ${format(release.compiled)}. Coverage through ${format(release.through)} (SGT).`;
   root.innerHTML = `<header class=dataset>
  <h1>Singapore breach register</h1>
  <p class="overview">${records.length} incidents · ${years.at(-1)} to ${format(release.through)}</p></header>
@@ -239,16 +236,26 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
  ]
    .map(([key, label]) => `<button data-view="${key}">${label}</button>`)
    .join("")}</div>
- <div class=data-actions><button id=share-view>ICON_Link01 ${location.protocol === "file:" ? "Copy view ID" : "Copy link"}</button><button id=export-view>ICON_Download01 Filtered CSV</button></div></div>
+ <div class=data-actions><button id=share-view>ICON_Link01 ${location.protocol === "file:" ? "Copy view ID" : "Copy link"}</button><button id=cite-view aria-expanded="false" aria-controls="selection-citation">Cite</button><button id=export-view>ICON_Download01 Filtered CSV</button></div></div>
  <div id=share-result role=status></div>
+ <div id=selection-citation class=dataset-citation hidden>
+ <p class=citation-text>${citationSource(release)}<span id=selection-description></span></p>
+ <button id=copy-citation>Copy citation</button><span id=cite-result role=status></span>
+ <p>Each incident can affect several groups. The ratings file includes every group in the matching incidents, even if you filter by one level. A blank score means we have no rating for that group.</p>
+ <button id=dexport-ratings>Harm ratings (CSV) ↓</button>
+ </div>
  <div class="data-filters filter-row">
  ${searchBox("dq")}
+ <button id="dtoggle" aria-controls="dchoices" aria-expanded="false" type="button">Filters</button>
+ ${resetButton("dreset")}
+ <div id="dchoices">
  <select aria-label="Listed year" id=dyear><option value="">All years</option>${options(years)}</select>
  <select aria-label="Sector" id=dsector><option value="">All sectors</option>${options(unique(records.map((r) => r.sector)))}</select>
  <select aria-label="Date basis" id=dbasis><option value="">All records</option><option value="disclosure">Has disclosure</option><option value="pdpc">PDPC date used</option><option value="both">Both dates</option></select>
- <select aria-label="Harm score" id=dseverity><option value="">All scores</option>${options(["Very high", "High", "Moderate", "Limited"])}<option value="none">No score</option></select>
+ <select aria-label="Potential harm" id=dseverity><option value="">All ratings</option>${options(["Very high", "High", "Moderate", "Limited"])}<option value="none">No rating</option></select>
  <select aria-label="Population scope" id=dscope><option value="">All populations</option>${options(unique(records.map((r) => r.geography.population_scope)), scopeLabel)}</select>
- ${resetButton("dreset")}</div>
+ </div></div>
+ <div id="dactive"></div>
  <div class="data-tools split"><span id=dcount role=status></span>
  <div id=column-menu>
  <button id=dcolumns aria-haspopup="dialog" aria-controls="column-picker">Columns <span id=column-count></span> ICON_ChevronDown</button>
@@ -261,8 +268,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
  <select id=visible-field aria-label="Visible column"></select><button id=dright aria-label="Next column">ICON_ChevronRight</button>
  </div></div></div>
  <div id=data-result></div>
- <div class="data-pager split"><span id=drange></span><div><button id=dprev aria-label="Previous page">←</button><span id=dpage></span><button id=dnext aria-label="Next page">→</button></div></div>
- <details class=dataset-citation><summary>Cite this dataset</summary><p>${esc(citation)}</p><button id=copy-citation>Copy citation</button><span id=cite-result role=status></span></details>`;
+ <div class="data-pager split"><span id=drange></span><div><button id=dprev aria-label="Previous page">←</button><span id=dpage></span><button id=dnext aria-label="Next page">→</button></div></div>`;
   const controls = {
     q: el("dq"),
     year: el("dyear"),
@@ -270,6 +276,37 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
     sector: el("dsector"),
     severity: el("dseverity"),
     scope: el("dscope"),
+  };
+  const toggle = el("dtoggle");
+  const filterState = () => {
+    const filters = Object.values(controls).filter(
+      (c) => c !== controls.q && c.value,
+    );
+    toggle.textContent = filters.length
+      ? "Filters (" + filters.length + ")"
+      : "Filters";
+    const active = el("dactive");
+    active.replaceChildren();
+    if (toggle.getAttribute("aria-expanded") === "true") return;
+    for (const filter of filters) {
+      const chip = document.createElement("button");
+      const label = filter.selectedOptions[0].text;
+      chip.textContent = label + " ×";
+      chip.setAttribute("aria-label", "Remove " + label);
+      chip.onclick = () => {
+        filter.value = "";
+        refresh();
+        toggle.focus({ preventScroll: true });
+      };
+      active.append(chip);
+    }
+  };
+  toggle.onclick = () => {
+    toggle.setAttribute(
+      "aria-expanded",
+      String(toggle.getAttribute("aria-expanded") !== "true"),
+    );
+    filterState();
   };
   const checks = [...root.querySelectorAll("#column-menu input")];
   const chosen = () => checks.filter((c) => c.checked).map((c) => c.value);
@@ -356,6 +393,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
   }
 
   function paint() {
+    filterState();
     const keys = chosen();
     if (!keys.includes(sort)) {
       sort = keys.includes("listed") ? "listed" : "organisation";
@@ -430,6 +468,23 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
     el("column-steps").hidden = !total || keys.length <= 2;
     el("export-view").disabled = !filtered.length;
     el("export-view").hidden = view !== "table";
+    el("dexport-ratings").disabled = !filtered.length;
+    const filters = Object.values(controls)
+      .filter((c) => c.value)
+      .map((c) =>
+        c === controls.q
+          ? "Search for “" + c.value + "”"
+          : c.selectedOptions[0].text,
+      );
+    el("selection-description").textContent = filters.length
+      ? " Selection of " +
+        filtered.length +
+        (filtered.length === 1 ? " incident" : " incidents") +
+        " (" +
+        filters.join(", ") +
+        ")."
+      : "";
+    el("cite-result").replaceChildren();
     root.querySelector(".data-pager").hidden = view === "fields" || !total;
     el("drange").textContent =
       `${start + 1}–${end} of ${total} ${view === "history" ? "changes" : "rows"}`;
@@ -520,7 +575,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
   el("export-view").onclick = () =>
     download(
       "safesg-" + release.version + "-selection.csv",
-      selectionCSV(filtered, chosen()),
+      selectionCSV(filtered, chosen(), { release, hash }),
     );
   el("share-view").onclick = () =>
     copy(
@@ -530,7 +585,21 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
         ? "View ID copied. Append it to the SafeSG file address to reopen this view."
         : "Link copied.",
     );
+  el("dexport-ratings").onclick = () =>
+    download(
+      "safesg-" + release.version + "-ratings.csv",
+      selectedHarm(filtered, { release, hash }),
+    );
+  el("cite-view").onclick = () => {
+    const panel = el("selection-citation");
+    panel.hidden = !panel.hidden;
+    el("cite-view").setAttribute("aria-expanded", String(!panel.hidden));
+  };
   el("copy-citation").onclick = () =>
-    copy(citation, el("cite-result"), "Citation copied.");
+    copy(
+      el("selection-citation").querySelector(".citation-text").textContent,
+      el("cite-result"),
+      "Citation copied.",
+    );
   paint();
 }
