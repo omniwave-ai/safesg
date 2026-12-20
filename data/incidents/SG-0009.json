@@ -7,7 +7,7 @@
   ],
   "sector": "Finance",
   "title": "UOB Kay Hian reports client data taken from two services",
-  "summary": "Account opening and electronic statement services were affected. The information varied by client and could include identification and trading details. MAS said customers’ assets were safe.",
+  "summary": "UOB Kay Hian found that someone took personal data from two services. For e-Statement clients, the data may include balances, holdings and transactions. For account applicants, it may include names, identity numbers and contact details. MAS said clients’ assets were safe.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -38,7 +38,9 @@
     {
       "publisher": "UOB Kay Hian filing (PDF)",
       "url": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf",
-      "published": "2026-12-03"
+      "published": "2026-12-03",
+      "role": "Issuer filing",
+      "scope": "Page 1 gives separate preliminary estimates for e-Statement clients and people who applied for accounts. It lists the information at risk for each group."
     },
     {
       "publisher": "CNA",
@@ -118,6 +120,24 @@
       "field": "geography",
       "reason": "The preliminary estimate is for two services. It does not identify the Singapore share.",
       "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "summary",
+      "reason": "UOB Kay Hian’s filing breaks down the estimate of 85,000 potentially affected people by service. Both figures are preliminary and neither has a country breakdown.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "geography",
+      "reason": "UOB Kay Hian’s filing breaks down the estimate of 85,000 potentially affected people by service. Both figures are preliminary and neither has a country breakdown.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "figures",
+      "reason": "UOB Kay Hian’s filing breaks down the estimate of 85,000 potentially affected people by service. Both figures are preliminary and neither has a country breakdown.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf"
     }
   ],
   "geography": {
@@ -126,11 +146,29 @@
     "comparisons": [
       {
         "source": "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616",
-        "note": "CNA covers two separate financial firms. The other firm’s investors are outside this estimate.",
+        "note": "CNA repeats the firm’s estimates for the two services. Its report also covers Azalea, whose investors fall outside these figures.",
         "relation": "Context"
       }
     ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
-  }
+  },
+  "figures": [
+    {
+      "value": 82600,
+      "unit": "customers",
+      "label": "e-Statement clients within the estimate",
+      "qualifier": "possibly about",
+      "scope": "Unknown",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf"
+    },
+    {
+      "value": 2400,
+      "unit": "applicants",
+      "label": "Account applicants within the estimate",
+      "qualifier": "possibly about",
+      "scope": "Unknown",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf"
+    }
+  ]
 }

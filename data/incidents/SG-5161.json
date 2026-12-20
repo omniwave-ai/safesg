@@ -4,11 +4,13 @@
   "organisation": "Times Software",
   "related": [
     "Dentons Rodyk & Davidson",
-    "TMF"
+    "TMF",
+    "Red Hat Asia Pacific",
+    "Liberty Specialty Markets Singapore"
   ],
   "sector": "Technology",
   "title": "Employee records appeared online and in search results",
-  "summary": "Employee records appeared online from December 2017 to February 2018. The files for Red Hat and Liberty Specialty Markets included birth dates and bank account details. Times Software was fined. Dentons and TMF received warnings.",
+  "summary": "After a disk failure, Times Software restored a file server without password protection. Search engines indexed payroll records for 616 employees. Red Hat and Liberty Specialty Markets records included birth dates and bank details. The PDPC fined Times Software and warned Dentons and TMF.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -42,14 +44,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf",
-      "published": "2020-11-24"
+      "published": "2020-11-24",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 and 6–8 identify the file server, the employees of each company and the notices their employers sent. The decision gives no exact date for those notices."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -140,6 +144,30 @@
       "field": "profile",
       "reason": "Paragraph 7(b) specifically lists birth dates and bank account information for Red Hat and Liberty Specialty Markets employees.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "related",
+      "reason": "The PDPC identifies three groups within the 616 employees. Their employers notified staff, but the decision gives no delivery dates.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "summary",
+      "reason": "The PDPC identifies three groups within the 616 employees. Their employers notified staff, but the decision gives no delivery dates.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "assessment",
+      "reason": "Paragraph 6 describes the file server that Times Software restored after a disk failure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "figures",
+      "reason": "Paragraph 7 breaks the 616 employees down by employer. All three groups belong to the same incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
     }
   ],
   "geography": {
@@ -149,5 +177,31 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "Employees at several payroll clients"
-  }
+  },
+  "figures": [
+    {
+      "value": 400,
+      "unit": "employees",
+      "label": "Dentons (included in the total)",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    },
+    {
+      "value": 162,
+      "unit": "employees",
+      "label": "Red Hat (included in the total)",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    },
+    {
+      "value": 54,
+      "unit": "employees",
+      "label": "Liberty Specialty Markets (included in the total)",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    }
+  ]
 }

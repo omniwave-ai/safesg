@@ -4,15 +4,20 @@
   "organisation": "PSGourmet",
   "related": [],
   "sector": "Food services",
-  "title": "Ransomware incident involves staff and customer information",
-  "summary": "Files relating to individual customers and present and former employees were taken. The regulator gave an estimated number of people affected.",
+  "title": "Intruder took staff and customer data from PSGourmet",
+  "summary": "An intruder copied personal data concerning an estimated 3,122 current and former employees and individual customers. The files included NRIC numbers, bank account numbers and information about salaries or CPF payments. The PDPC found no evidence that anyone published the data.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Names",
     "Employment",
     "Addresses",
-    "Contact details"
+    "Contact details",
+    "Email addresses",
+    "Dates of birth",
+    "Identity documents",
+    "Bank details",
+    "Financial data"
   ],
   "impact": {
     "value": 3122,
@@ -35,14 +40,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd",
-      "published": "2026-06-05"
+      "published": "2026-06-05",
+      "role": "Official finding",
+      "scope": "The PDPC confirms that an intruder took personal data and that PSGourmet notified affected people. It gives no date for individual notices and found no evidence of publication."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -54,7 +61,9 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Copied or taken"
+    },
     "scale": {
       "band": "Large",
       "basis": "Reported population",
@@ -63,16 +72,18 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd"
     },
     "groups": [
+      "Identity documents",
+      "Finance",
       "Contact & identity",
       "Work & education"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd",
-    "severity": "Moderate",
-    "reason": "The reported fields include names, employment, addresses and contact details. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents, bank details and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -92,6 +103,36 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd",
       "reason": "Customers and current and former employees. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "title",
+      "reason": "The PDPC lists NRIC numbers, dates of birth, email addresses, bank accounts and salary or CPF payments among the data taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "summary",
+      "reason": "The PDPC lists NRIC numbers, dates of birth, email addresses, bank accounts and salary or CPF payments among the data taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "information",
+      "reason": "The PDPC lists NRIC numbers, dates of birth, email addresses, bank accounts and salary or CPF payments among the data taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "assessment",
+      "reason": "The PDPC identifies affected servers in its findings on the ransomware incident.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "profile",
+      "reason": "The PDPC confirmed copying of identity and financial information. These details raise the provisional rating under SafeSG 1.0.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd"
     }
   ],
   "geography": {

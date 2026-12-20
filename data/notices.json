@@ -315,5 +315,27 @@
       "https://www.ica.gov.sg/about-ica/news-and-publications/media-room/suspension-of-ica-s-electronic-change-of-address-service",
       "https://www.mha.gov.sg/media-room/newsroom/impact-and-follow-up-actions-following-the-unauthorised-address-changes-made-on-ica-ecoa-service/"
     ]
+  },
+  "SG-1290": {
+    "reviewed": "2026-12-20",
+    "stage": "Contact confirmed",
+    "who": "The PDPC says PSGourmet notified affected people. The incident involved current and former employees and individual customers.",
+    "what": "The files included contact details, dates of birth, NRIC numbers and financial information. The PDPC does not say which fields applied to each person.",
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd"
+    ]
+  },
+  "SG-5161": {
+    "reviewed": "2026-12-20",
+    "stage": "Contact confirmed",
+    "who": "Red Hat notified current and former employees. Liberty Specialty Markets notified current employees. Dentons also notified its employees.",
+    "what": "The exposed files included names, identification numbers and salaries. For Red Hat and Liberty Specialty Markets employees, they also included birth dates and bank details.",
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
+    ]
   }
 }

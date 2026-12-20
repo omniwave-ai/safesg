@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Construction",
   "title": "Staff records encrypted in a ransomware attack",
-  "summary": "The affected records included salary and medical information about current and former employees.",
+  "summary": "Ransomware encrypted three servers and a network storage device. Records for 758 current and former employees included family, salary and medical information. The PDPC found no evidence of data theft.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -37,14 +37,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hsl-constructor-pte-ltd",
-      "published": "2022-07-14"
+      "published": "2022-07-14",
+      "role": "Official finding",
+      "scope": "The PDPC describes three servers and a network storage device. The undertaking lists the employee information in the encrypted files and reports no evidence of copying."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Availability"
     ],
@@ -102,6 +104,18 @@
       "edition": "2026-12-16.13",
       "field": "information",
       "reason": "The PDPC lists email addresses in the encrypted employee files alongside salary and medical information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hsl-constructor-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "summary",
+      "reason": "The PDPC identifies the encrypted servers and storage device. It found no evidence that the attacker took employee data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hsl-constructor-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "assessment",
+      "reason": "The PDPC identifies the encrypted servers and storage device. It found no evidence that the attacker took employee data.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hsl-constructor-pte-ltd"
     }
   ],

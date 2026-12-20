@@ -1469,3 +1469,80 @@ test("Public access, affected people and evidence of misuse stay distinct in the
   assert.equal(after.get("SG-5211").assessment.asset, "Application");
   assert.deepEqual(after.get("SG-5212"), before.get("SG-5212"));
 });
+
+test("Service estimates, published samples and employee notices retain their scope", () => {
+  const load = (n) => {
+    const { files } = unpack("data/editions/2026-12-19." + n + ".json.gz");
+    return {
+      rows: new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r])),
+      notices: new Map(JSON.parse(files["notices.json"]).map((n) => [n.id, n])),
+    };
+  };
+  const before = load(5);
+  const after = load(6);
+  const changed = [
+    "SG-0009", "SG-1290", "SG-1297", "SG-1453", "SG-3337", "SG-5151", "SG-5161",
+  ];
+  assert.deepEqual([...after.rows.keys()].sort(), [...before.rows.keys()].sort());
+  for (const [id, r] of after.rows) {
+    const old = before.rows.get(id);
+    if (["SG-1290", "SG-5161"].includes(id)) {
+      assert.equal(after.notices.get(id).review.stage, "Contact confirmed");
+      assert.equal(r.notified, null);
+    } else {
+      assert.deepEqual(after.notices.get(id).review, before.notices.get(id).review);
+    }
+    if (["SG-1290", "SG-1297"].includes(id)) {
+      assert.match(after.notices.get(id).precautions.join(" "), /bank/);
+    } else {
+      assert.deepEqual(after.notices.get(id).precautions, before.notices.get(id).precautions);
+    }
+    if (!changed.includes(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const field of [
+      "uuid", "status", "occurred", "discovered", "notified", "disclosed",
+      "regulatory", "citations", "updates",
+    ]) {
+      assert.deepEqual(r[field], old[field], id + " " + field);
+    }
+    const impact = { ...old.impact };
+    if (id === "SG-1297") impact.qualifier = "possibly about";
+    assert.deepEqual(r.impact, impact);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.deepEqual(r.profile.scale, old.profile.scale);
+    assert.deepEqual(footprint(r), footprint(old));
+    if (id !== "SG-1290") assert.equal(r.profile.severity, old.profile.severity);
+  }
+  const broker = after.rows.get("SG-0009");
+  assert.equal(broker.impact.value, 85000);
+  assert.deepEqual(broker.figures.map((f) => [f.value, f.unit]), [
+    [82600, "customers"], [2400, "applicants"],
+  ]);
+  assert.ok(broker.figures.every((f) =>
+    f.qualifier === "possibly about" && f.scope === "Unknown" &&
+    broker.sources.some((s) => s.role === "Issuer filing" && s.url === f.source),
+  ));
+  const staff = after.rows.get("SG-1297");
+  assert.equal(staff.impact.value, 3000);
+  assert.equal(staff.profile.scale.people, 73);
+  assert.equal(staff.profile.severity, "Unassessed");
+  const cafe = after.rows.get("SG-1290");
+  assert.equal(cafe.profile.exposure, "Copied or taken");
+  assert.equal(cafe.profile.severity, "Very high");
+  assert.ok(cafe.information.includes("Bank details"));
+  assert.equal(after.rows.get("SG-1453").profile.exposure, "Possible exposure");
+  assert.equal(after.rows.get("SG-3337").profile.exposure, "Loss of access");
+  assert.equal(after.rows.get("SG-5151").impact.value, 671);
+  const payroll = after.rows.get("SG-5161");
+  assert.equal(payroll.impact.value, 616);
+  assert.deepEqual(payroll.figures.map((f) => f.value), [400, 162, 54]);
+  assert.ok(payroll.figures.every((f) =>
+    f.unit === "employees" && f.qualifier === "exact" && f.scope === "Unknown",
+  ));
+  for (const id of ["SG-1290", "SG-1297", "SG-1453", "SG-3337", "SG-5161"]) {
+    assert.equal(after.rows.get(id).assessment.asset, "Server");
+  }
+});

@@ -4,8 +4,8 @@
   "organisation": "GMP Recruitment Services",
   "related": [],
   "sector": "Recruitment",
-  "title": "Recruitment agency undertaking covers candidate and employee records",
-  "summary": "Ransomware affected records of 2,889 candidates and employees. Files included identity documents, bank details, salary information and educational certificates. The PDPC considered data theft likely but did not confirm the number of people whose data was taken.",
+  "title": "Ransomware encrypted recruitment records and backups",
+  "summary": "Ransomware encrypted a server and backups with records for 2,889 candidates and employees. The files included identity, bank and salary details and education certificates. The PDPC considered data theft likely. It did not report how many people had data taken.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -39,7 +39,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd",
-      "published": "2026-11-25"
+      "published": "2026-11-25",
+      "role": "Official finding",
+      "scope": "The PDPC confirms that ransomware encrypted the agency’s server and backups on 30 March 2026. It considers data theft likely."
     }
   ],
   "updates": [
@@ -52,7 +54,7 @@
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Availability",
       "Possession"
@@ -122,6 +124,24 @@
       "edition": "2026-12-19.2",
       "field": "updates",
       "reason": "The undertaking identifies bank details and qualifications. It dates the encryption to 30 March, after initial access had already occurred.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "title",
+      "reason": "The PDPC identifies the server and backup systems. The figure of 2,889 covers people affected by the incident. How many had data taken remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "summary",
+      "reason": "The PDPC identifies the server and backup systems. The figure of 2,889 covers people affected by the incident. How many had data taken remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "assessment",
+      "reason": "The PDPC identifies the server and backup systems. The figure of 2,889 covers people affected by the incident. How many had data taken remains unknown.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-pte-ltd"
     }
   ],

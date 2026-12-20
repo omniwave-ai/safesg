@@ -5,18 +5,25 @@
   "related": [],
   "sector": "Engineering",
   "title": "Meinhardt incident puts about 3,000 employees’ records at risk",
-  "summary": "The PDPC distinguished the wider population at risk from the 73 employees whose names and job titles appeared in a published sample.",
+  "summary": "An intruder encrypted data on Meinhardt’s servers and took files. A sample posted online showed the names and job titles of 73 employees. Records for about 3,000 current and former employees were at risk. Those records included identity, salary and bank details.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Employment",
     "Names",
-    "Identity documents"
+    "Identity documents",
+    "Email addresses",
+    "Contact details",
+    "Addresses",
+    "Dates of birth",
+    "Bank details",
+    "Financial data",
+    "Education"
   ],
   "impact": {
     "value": 3000,
     "unit": "people",
-    "qualifier": "about",
+    "qualifier": "possibly about",
     "scope": "Unknown"
   },
   "disclosed": null,
@@ -34,16 +41,19 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd",
-      "published": "2026-04-09"
+      "published": "2026-04-09",
+      "role": "Official finding",
+      "scope": "The PDPC describes a public sample with names and job titles for 73 employees. It lists additional fields in the wider set of records at risk."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
-      "Confidentiality"
+      "Confidentiality",
+      "Availability"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
   },
@@ -78,6 +88,7 @@
     },
     "groups": [
       "Identity documents",
+      "Finance",
       "Contact & identity",
       "Work & education"
     ],
@@ -113,11 +124,47 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd",
       "reason": "Employees whose names and job titles appeared online. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "summary",
+      "reason": "The PDPC says about 3,000 employees were at risk. The published sample identifies 73 employees. The extent of copying beyond that sample remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "information",
+      "reason": "The additional fields describe the wider group at risk. The PDPC confirms only names and job titles in the published sample.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "impact",
+      "reason": "The PDPC says about 3,000 employees were at risk. The published sample identifies 73 employees. The extent of copying beyond that sample remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "assessment",
+      "reason": "The PDPC confirms that the intruder accessed the servers, encrypted data and took files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "profile",
+      "reason": "The assessment still uses the 73 employees in the sample. It remains unclear which other fields the intruder took.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "geography",
+      "reason": "The PDPC says about 3,000 employees were at risk. The published sample identifies 73 employees. The extent of copying beyond that sample remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd",
-    "basis": "Employees whose names and job titles appeared online. The source gives no country breakdown for this group.",
+    "basis": "The sample identified 73 employees. About 3,000 employees were at risk. The PDPC gives no country breakdown for either group.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",

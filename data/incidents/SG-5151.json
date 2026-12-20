@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Professional services",
   "title": "Employee feedback reports were accessible online",
-  "summary": "Assessment reports covered employees of client organisations. The PDPC set the penalty at S$30,000 on reconsideration.",
+  "summary": "Three employees reported finding their own performance reviews in search results. Reports covering 671 employees of Jigyasa’s clients were accessible online. Some included colleagues’ comments and performance rankings. The PDPC set the penalty at S$30,000 on reconsideration.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -33,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-jigyasa",
-      "published": "2021-03-11"
+      "published": "2021-03-11",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–7 of the original decision describe the reports and the complaints. The reconsideration decision sets the final penalty at S$30,000."
     }
   ],
   "updates": [],
@@ -110,6 +112,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-jigyasa",
       "reason": "Employees of clients who used the assessment service. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-19.6",
+      "field": "summary",
+      "reason": "The PDPC confirms that employees could find private appraisals through search engines. It did not establish that anyone lost a job opportunity.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-jigyasa"
     }
   ],
   "geography": {
