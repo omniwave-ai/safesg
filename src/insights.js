@@ -12,7 +12,7 @@ export function healthHTML(h, now = Date.now(), live = false) {
     .map((kind) => {
       const rows = h.checks.filter((c) => c.kind === kind);
       return (
-        rows.filter((c) => c.ok).length +
+        rows.filter((c) => c.ok && c.checked).length +
         " of " +
         rows.length +
         " " +
@@ -20,11 +20,16 @@ export function healthHTML(h, now = Date.now(), live = false) {
       );
     })
     .join(" and ");
+  const note = state.sourceGaps
+    ? " Some sources could not be checked. Recent reports may be missing."
+    : state.incomplete
+      ? " Some verification checks need follow-up. A feed can respond even when an individual article is unavailable."
+      : "";
   return `<section class="health"><h2>Collection history</h2>
-  <p>${state.stamp ? `${live ? "Last scan" : "Snapshot"} · ${state.stamp}<br>` : ""}${summary} passed.${state.incomplete ? " Some checks or verification steps were incomplete." : ""}${!state.stamp ? " Scan time unavailable." : ""} <strong class="${live && state.older ? "stale" : "scan-age stale"}">The last full scan was over eight hours ago.</strong></p>
+  <p>${state.stamp ? `${live ? "Last scan" : "Snapshot"} · ${state.stamp}<br>` : ""}${summary} passed.${note}${!state.stamp ? " Scan time unavailable." : ""} <strong class="${live && state.older ? "stale" : "scan-age stale"}">The last full scan was over eight hours ago.</strong></p>
   <details><summary>Check each source</summary>
-  <table><thead><tr><th scope=col>Source</th><th scope=col>Result</th><th scope=col>Last success (SGT)</th></tr></thead><tbody>${h.checks.map((c) => `<tr><td>${esc(c.source)}${c.kind === "Availability" ? " · service" : ""}</td><td>${c.ok ? "Passed" : c.checked ? "Failed" : "Missed"}</td><td>${shortStamp(c.last_success)}</td></tr>`).join("")}</tbody></table>
-  <p>News feeds are checked every 15 minutes. Full verification runs every ${h.interval_hours} hours. A feed can pass even if the publisher restricts an article. We keep unreadable reports out of the verified results. A later report can update an existing case. We check the event and the source before adding a listing.</p>
+  <table><thead><tr><th scope=col>Source</th><th scope=col>Result</th><th scope=col>Last success (SGT)</th></tr></thead><tbody>${h.checks.map((c) => `<tr><td>${esc(c.source)}${c.kind === "Availability" ? " · service" : ""}</td><td>${!c.checked ? "Missed" : c.ok ? "Passed" : "Failed"}</td><td>${shortStamp(c.last_success)}</td></tr>`).join("")}</tbody></table>
+  <p>We check news feeds every 15 minutes and verify reports every ${h.interval_hours} hours. We exclude articles we can’t read from the verified results. When a report adds details to an existing case, we update that listing.</p>
   </details></section>`;
 }
 const stamp = (day) => `<time datetime="${day}">${format(day)}</time>`;

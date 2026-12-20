@@ -292,12 +292,6 @@ article .lead {
   width: fit-content;
   margin: 2px 0 0;
 }
-.register-size {
-  display: block;
-  color: var(--muted);
-  font-size: var(--meta-size);
-  font-weight: 400;
-}
 h1:first-child {
   margin-top: 0;
 }
@@ -762,21 +756,11 @@ footer.site-footer {
 .check-bars i.miss {
   background: #b65513;
 }
-.scan-warning,
 .scan-age {
   display: none;
 }
 .scan-old .scan-age {
   display: inline;
-}
-.scan-old .scan-warning,
-.scan-warning.scan-issue {
-  display: block;
-  width: fit-content;
-  margin-top: 8px;
-  color: #88440b;
-  font-size: 13px;
-  line-height: 1.55;
 }
 .scan-old .scan-row :is(b, a),
 .scan-issue :is(b, a) {
@@ -2547,6 +2531,7 @@ td {
   display: block;
 }
 .recent-arrow {
+  grid-column: 4;
   color: #2353a0;
   font-size: 16px;
 }
@@ -3811,7 +3796,6 @@ article.library {
 }
 
 /* A saved edition is never evidence of a current scanner failure. */
-.scan-pending .scan-warning,
 .scan-pending .scan-info b,
 .scan-pending .scan-result {
   display: none;
@@ -3912,9 +3896,20 @@ article.library {
   color: var(--muted);
 }
 .show-more,
+.show-older,
 .load-message button {
   min-height: 44px;
   color: var(--blue);
+}
+.batch-control button {
+  background: #f1f6ff;
+  border: 1px solid #d9e5fa;
+  padding: 9px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.batch-control button:hover {
+  background: #e7effe;
 }
 .load-message:not([hidden]) {
   position: fixed;

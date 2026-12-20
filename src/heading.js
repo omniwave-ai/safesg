@@ -14,26 +14,20 @@ import {
   marketFigures,
   recentDays,
 } from "./reading.js";
-import { recentSummary } from "./recent.js";
-import { harmLabel } from "./harm-label.js";
+import { timelineScore } from "./harm-label.js";
 import { origin, personalHarmPath } from "./pages.js";
-import { reviews } from "./notices.js";
-
-export function registerSize(n, end) {
-  return `<span class="register-size">${n} records in the register · ${esc(end)}</span>`;
-}
 
 // Permanent links also work before the app starts and when copied or opened in a new tab.
 export const incidentPath = (r) => "/incidents/" + r.id;
 
 function recentItem({ record: r, date }, library, hosted) {
   const label = timelineWording(r)?.recent || caption(r);
-  const level = harmLabel(r);
-  return `<a href="${hosted ? incidentPath(r) : "#" + r.id}" data-day="${date}" data-status="${esc(r.status)}">
+  const level = timelineScore(r);
+  return `<a href="${hosted ? incidentPath(r) : "#" + r.id}" data-day="${date}">
     ${brand(r, { eager: true, library })}
-    <span class="recent-copy"><span class="recent-line"><b>${esc(r.organisation)}</b><time datetime="${date}">${format(date, false)}</time></span>
+    <span class="recent-copy"><span class="recent-line"><b>${esc(r.organisation)}</b><time datetime="${date}">${format(date, false)}${r.status === "Reported" ? " · Reported" : ""}</time></span>
       <span class="recent-effect">${esc(label)}</span></span>
-    <span class="recent-rating"><span>Harm score</span> ${esc(level)}</span>
+    ${level ? `<span class="recent-rating"><span>Harm score</span> ${esc(level)}</span>` : ""}
     <span class="recent-arrow" aria-hidden="true">→</span>
   </a>`;
 }
@@ -46,12 +40,11 @@ export function heading(
   library,
   hosted = !!library,
 ) {
-  const summary = recentSummary(latest.map((x) => x.record.status));
   return `<section class=intro>
  <h1>${patterns ? "Patterns in the data" : "Data breaches linked to Singapore"}</h1>
- <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register. Check the sources or suggest a correction. <a href="${hosted ? "/guide" : "#guide"}">What to do after a breach →</a>`}</p>
- ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><div class="recent-head"><h2 id="recent-heading">Disclosed in the past ${recentDays} days</h2><span class="recent-summary">${summary}</span></div>${latest.map((item) => recentItem(item, library, hosted)).join("")}</div>` : ""}
- ${patterns ? "" : `<p class="rating-key">SafeSG scores the potential harm to one person. <a href="${origin + personalHarmPath}">How the 1–100 score works →</a></p>`}
+ <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register of incidents and their impact. <a href="${hosted ? "/guide" : "#guide"}">What to do after a breach →</a>`}</p>
+ ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><div class="recent-head"><h2 id="recent-heading">Disclosed in the past ${recentDays} days</h2></div>${latest.map((item) => recentItem(item, library, hosted)).join("")}</div>` : ""}
+ ${patterns ? "" : `<p class="rating-key">A range means the harm score depends on which details were exposed. <a href="${origin + personalHarmPath}">How the 1–100 score works →</a></p>`}
  </section>`;
 }
 
@@ -77,7 +70,7 @@ export function story(
       ? r.disclosed.slice(11, 16) + " SGT"
       : "";
   const changed = activity(r, mode);
-  const status = reviews[r.id]?.stage;
+  const level = timelineScore(r);
   const hint =
     changed > d
       ? "Updated " +
@@ -88,7 +81,7 @@ export function story(
             r.notified,
             !period || r.notified.slice(0, 4) !== d.slice(0, 4),
           )
-        : status;
+        : "";
   const markets = marketFigures(r);
   const figure =
     sort === "largest" && r.profile.scale.people
@@ -102,7 +95,7 @@ export function story(
     listed && !r.disclosed ? "PDPC publication" : "",
     r.sector,
     ...(markets.length ? markets.map((m) => m.text) : [figure]),
-    "Harm score · " + harmLabel(r),
+    level && "Harm score · " + level,
     hint || number(r.sourceCount ?? r.sources.length, "source"),
   ].filter(Boolean);
   return `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>

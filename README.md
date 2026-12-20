@@ -179,7 +179,7 @@ Open [Patterns](https://breaches.01-digital.com/#patterns?days=0) to change the 
 | notices.json | One entry per ID with the date and source when established, optional editorial review and general precautions. Null denotes missing evidence. |
 | health.json | A dated summary of publisher and service checks. The build reads an approved snapshot and never loads the private database. |
 
-The [source index](https://breaches.01-digital.com/#sources) and footer use the [latest scan](https://breaches.01-digital.com/status.json). Scanner online means the scanner completed successfully within eight hours. A partial run shows Incomplete scan. After two missed intervals the status changes to Scan delayed. Each bar represents a source check. Service disruptions and incident totals stay separate.
+The [source index](https://breaches.01-digital.com/#sources) and footer use the [latest scan](https://breaches.01-digital.com/status.json). Scanner online means a scan ran within eight hours and all expected source checks passed. The footer shows Some sources unavailable if a check failed or was missed, and Scan delayed after two missed intervals. The source index and operator monitor flag incomplete verification separately. Each bar represents a source check. Service disruptions and incident totals stay separate.
 
 ## Collect and screen evidence
 

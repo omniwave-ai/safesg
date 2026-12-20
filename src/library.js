@@ -85,7 +85,7 @@ export function apiPage(records, release, offline = false) {
   return `<h1>Read-only API</h1><p>Download the register and its supporting evidence as JSON. Edition ${esc(release.version)} contains ${entryCount(records.length)}. <a href="#research">Research downloads →</a></p>
  <p class=note>${offline ? "You’re viewing a local copy. Open the files below or serve the site locally to try the example." : "Use GET requests from this site’s origin. No key is required."}</p>
  ${links.map(([path, label]) => `<div class=resource-row><a href="api/v1/${path}"><code>api/v1/${path}</code></a><span>${label}</span></div>`).join("")}
- <h2>Harm scores by group</h2><p><a href="${origin}api/v2/harm.json"><code>api/v2/harm.json</code></a> includes each group’s score, band and sources. Join <code>incident_id</code> to the v1 record ID for the same edition. A null score includes a reason. The v1 rating covers the whole incident.</p>
+ <h2>Personal harm scores</h2><p><a href="${origin}api/v2/harm.json"><code>api/v2/harm.json</code></a> includes each group’s score, band and sources. Join <code>incident_id</code> to the v1 record ID for the same edition. A null score includes a reason. The v1 rating covers the whole incident.</p>
  <h2>Read an incident</h2><p>With the site served over HTTP, run this JavaScript on the site. Each summary has a record path relative to the API directory.</p>
  <pre class=api-code><code>const api = new URL("./api/v1/", location.href)
 const get = async path =&gt; {

@@ -1127,7 +1127,7 @@ try {
   await noJS.goto(file);
   assert.deepEqual(
     await noJS
-      .locator("noscript #register a:not(.scan-warning)")
+      .locator("noscript #register a")
       .evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
     list(0).map((r) => `incidents/${r.id}.html`),
   );
@@ -1167,7 +1167,7 @@ try {
     if (r.assessment) assert(html.includes("What the evidence shows"));
     for (const s of r.sources) if (s.role) assert(html.includes(s.role));
   }
-  await noJS.locator("noscript #register a:not(.scan-warning)").first().click();
+  await noJS.locator("noscript #register a").first().click();
   assert((await noJS.locator("article li").count()) > 0);
   assert.deepEqual(errors, []);
   console.log(

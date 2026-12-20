@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { records, release, health } from "../scripts/load.mjs";
-import { scannerFooter, scanStatus, scanWarning } from "../src/scanner.js";
+import { scannerFooter, scanStatus } from "../src/scanner.js";
+import { healthHTML } from "../src/insights.js";
 import { validateNotices } from "../scripts/notices.mjs";
 import { guidance, noticesPage, noticeData, reviews } from "../src/notices.js";
 import {
@@ -124,25 +125,40 @@ test("Scan age uses two intervals from completion, independent of site reachabil
   const ok = {
     ...health,
     cycle_ok: true,
-    checks: [{ ok: true, checked: health.completed }],
+    checks: [{ ...health.checks[0], ok: true, checked: health.completed }],
   };
   assert.equal(scanStatus(ok, t + 8 * 3600000).older, false);
   assert.equal(scanStatus(ok, t + 8 * 3600000 + 1).older, true);
   assert.match(scannerFooter(ok), /1 of 1 checks passed/);
-  assert.doesNotMatch(scanWarning(ok), /scan-issue/);
+  assert.doesNotMatch(scannerFooter(ok), /scan-issue/);
   assert.equal(
     scanStatus({ ...ok, interval_hours: 1 }, t + 7200001).older,
     true,
   );
-  assert.equal(scanStatus({ ...ok, cycle_ok: false }).incomplete, true);
+  const restricted = { ...ok, cycle_ok: false };
+  assert.equal(scanStatus(restricted).incomplete, true);
+  assert.equal(scanStatus(restricted).sourceGaps, false);
+  assert.match(scannerFooter(restricted), /Sources ↗/);
+  assert.doesNotMatch(
+    scannerFooter(restricted),
+    /scan-issue|Incomplete scan|checks passed|sources unavailable/,
+  );
+  assert.match(healthHTML(restricted), /verification checks need follow-up/);
+  assert.match(healthHTML(restricted), /individual article is unavailable/);
   for (const row of [
     { ok: false, checked: ok.completed },
     { ok: false, checked: null },
   ]) {
-    const failed = { ...ok, checks: [...ok.checks, row] };
-    assert.match(scannerFooter(failed), /Incomplete scan/);
-    assert.match(scanWarning(failed), /scan-issue/);
+    const failed = {
+      ...restricted,
+      checks: [...ok.checks, { ...health.checks[1], ...row }],
+    };
+    assert.equal(scanStatus(failed).sourceGaps, true);
+    assert.match(scannerFooter(failed), /Some sources unavailable/);
+    assert.match(scannerFooter(failed), /scan-issue/);
     assert.doesNotMatch(scannerFooter(failed), /checks passed/);
+    assert.match(healthHTML(failed), /Some sources could not be checked/);
+    assert.match(healthHTML(failed), row.checked ? /Failed/ : /Missed/);
     assert.equal(scanStatus(failed, t + 8 * 3600000 + 1).older, true);
   }
 });
@@ -157,7 +173,6 @@ test("An absent scan time never implies success", () => {
       scannerFooter(snapshot),
       /Invalid Date|data-deadline|checks passed/,
     );
-    assert.match(scanWarning(snapshot), /Scan time unavailable/);
   }
 });
 

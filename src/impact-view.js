@@ -50,7 +50,7 @@ export function profileDetail(r, cite) {
     group.urls.map((url) => cite(url, "Harm score")).join("");
   const breakdown =
     groups.length > 1
-      ? `<div class="harm-groups"><h3>Harm score by group</h3>
+      ? `<div class="harm-groups"><h3>Who each score applies to</h3>
        ${groups
          .map(
            (
@@ -96,7 +96,7 @@ export function profileDetail(r, cite) {
  <p class="harm-explainer"><a href="${origin + personalHarmPath}">How the 1–100 score works →</a></p>
  <div class="geo-evidence"><h3>Who was affected?</h3>
  <p>${esc(g.basis)}${cite(g.source, "Geographic evidence")}</p>
- ${g.comparisons.length ? `<details><summary>Compare sources (${g.comparisons.length})</summary>${g.comparisons.map((c) => `<p><b>${esc(c.relation)}</b> · ${esc(c.note)}${cite(c.source, "Comparison")}</p>`).join("")}</details>` : ""}</div>
+ ${g.comparisons.length ? `<details><summary>${g.comparisons.length === 1 ? "Source details" : `Compare sources (${g.comparisons.length})`}</summary>${g.comparisons.map((c) => `<p><b>${esc(c.relation)}</b> · ${esc(c.note)}${cite(c.source, "Comparison")}</p>`).join("")}</details>` : ""}</div>
  ${f.scope_note ? `<p class="scope-note"><b>What the source establishes</b> · ${esc(f.scope_note.label)}${cite(f.scope_note.source, "Scope")}</p>` : ""}
  ${p.possible ? `<p><b>Possible consequence</b> · ${esc(p.possible)}.</p>` : ""}
  ${reported ? `<h3>Reported effects</h3>${reported}` : ""}
@@ -129,7 +129,7 @@ export const methodology = `<h1>Methodology</h1>
 <table><thead><tr><th>Scale</th><th>People</th></tr></thead><tbody>${bands.map(([k, , range]) => `<tr><td>${k}</td><td>${range}</td></tr>`).join("")}</tbody></table>
 <p>Possible totals, upper bounds and figures for people at risk stay unclassified. When sources identify multiple groups, we may use one explicitly documented group for the chart. Its label and the other reported figures remain visible on the incident page. A lower bound can establish the top band if it already reaches one million. Estimates retain their qualifier. Counts may include other countries. A Singapore service does not establish residency. We never add overlapping groups or sum people across incidents.</p>
 <h2>How do we score potential harm?</h2>
-<p>We assess what the exposed details reveal, how easily someone could identify a person, who could access the information and how hard it would be to limit the consequences. We score each group separately. The number of people affected does not change the score.</p>
+<p>We assess what the exposed details reveal, how easily someone could identify a person, who could access the information and how hard it would be to limit the consequences. When different people had different details exposed, we assess them separately. The timeline shows the lowest and highest scores as a range. If we can only assess some people, we show the scores on the incident page. The number of people affected does not change the score.</p>
 <p>If we can’t establish what was exposed, who it identifies or how it reached others, we show <b>Insufficient information</b>. Losing access to files can have serious consequences even when there’s no evidence that anyone else saw them.</p>
 <aside class="harm-pilot"><strong>SafeSG harm score</strong><p>See how the four factors apply to Singapore’s HIV Registry disclosure.</p><a href="${origin + personalHarmPath}">How to read the 1–100 score →</a></aside>
 <h2>How we use VERIS</h2><p>The <a href="https://github.com/vz-risk/veris">VERIS schema</a> guides our questions about the actor, action, asset and effect. SafeSG uses independent categories. These records are not validated VERIS exports. VERIS and Verizon do not endorse this project.</p>
@@ -146,14 +146,14 @@ const columns = [
   ["1", "Moderate"],
   ["2", "High"],
   ["3", "Very high"],
-  ["group", "By group"],
+  ["group", "Mixed"],
   ["4", "No score"],
 ];
 function scoreColumn(r) {
   const coverage = harmCoverage(r);
   if (coverage === "none") return "No score";
   if (coverage === "single") return harmGroups(r)[0].band;
-  return "By group";
+  return "Mixed";
 }
 
 export function impactPage(root, records, params, pack, download) {
@@ -318,7 +318,7 @@ export function impactPage(root, records, params, pack, download) {
    <div class="ip-key"><span>Fewer <i></i> More incidents</span><span><em></em> Missing count or score</span></div>
    <details class="explain"><summary>How to read the scores</summary>
    <p>Each cell counts incidents. The row shows the estimated number of people affected. This can include people who lost access to their records. The column describes the potential harm to a person whose information was exposed.</p>
-   <p><b>By group</b> means an incident involved several groups and we could score at least one. Open the incident to see which score applies to which group. <b>No score</b> means we had too little evidence to score any group.</p>
+   <p><b>Mixed</b> means different people had different details exposed. Open the incident to see who each score applies to. <b>No score</b> means there was too little evidence to assess anyone’s exposure.</p>
    <p><a href="${origin + personalHarmPath}">How the SafeSG harm score works →</a></p></details><div data-result="m"></div></section>`;
     body.innerHTML =
       matrix +

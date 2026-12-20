@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { health } from "./load.mjs";
-import { scannerFooter, scanWarning } from "../src/scanner.js";
+import { scannerFooter } from "../src/scanner.js";
 const b = await chromium.launch(
   process.env.BROWSER_CHANNEL === "chromium" ? {} : { channel: "chrome" },
 );
@@ -81,10 +81,29 @@ try {
       assert(requests >= 3);
       await p.clock.fastForward(2 * health.interval_hours * 3600000);
       await wait("warning");
-      assert(await p.locator(".intro .scan-warning").isVisible());
+      assert.equal(await p.locator(".scan-warning").count(), 0);
       assert.equal(await status.innerText(), "Scan delayed");
-      assert.match(await p.locator(".scan-warning").innerText(), /Scan delayed/);
       const latest = new Date(start + 8 * 3600000).toISOString();
+      scan = {
+        ...complete,
+        completed: new Date(Date.parse(latest) - 60000).toISOString(),
+        cycle_ok: false,
+      };
+      await p.clock.fastForward(60001);
+      await wait("online");
+      assert.equal(await status.innerText(), "Scanner online");
+      assert.match(await p.locator(".scan-result").innerText(), /Sources/);
+      assert.equal(await p.locator(".check-bars .miss").count(), 0);
+      assert.doesNotMatch(
+        await p.locator("body").innerText(),
+        /Incomplete scan|Check sources|checks passed|verification checks need follow-up/,
+      );
+      await p.locator(".scan-result").click();
+      await p.waitForSelector("#health summary");
+      assert.match(
+        await p.locator("#health").innerText(),
+        /verification checks need follow-up/,
+      );
       scan = {
         ...complete,
         completed: latest,
@@ -95,15 +114,18 @@ try {
       await p.waitForFunction(
         () =>
           document.querySelector(".site-status").textContent ===
-          "Incomplete scan",
+          "Some sources unavailable",
       );
       assert.equal(await p.locator(".check-bars .miss").count(), 1);
       assert.equal(
         await p.locator("footer time").getAttribute("datetime"),
         latest,
       );
-      assert(await p.locator(".intro .scan-warning.scan-issue").isVisible());
-      await p.locator(".scan-result").click();
+      assert.equal(await p.locator(".scan-warning").count(), 0);
+      assert.match(
+        await p.locator("#health").innerText(),
+        /Some sources could not be checked/,
+      );
       await p.locator("#health summary").click();
       assert.match(await p.locator("#health").innerText(), /Failed/);
       scan = {
@@ -116,7 +138,7 @@ try {
       assert(await p.locator("#health details[open]").isVisible());
       assert.doesNotMatch(
         await p.locator("#health").innerText(),
-        /Failed|last full scan was over/,
+        /Failed|last full scan was over|verification checks need follow-up|Some sources could not be checked/,
       );
       assert.equal(
         await p.locator("footer time").getAttribute("datetime"),
@@ -144,13 +166,16 @@ try {
       { ...complete, cycle_ok: false, checks: [{ ok: false, checked: null }] },
       null,
     ]) {
-      body = `<!doctype html><style>${css}</style><main>${scanWarning(data)}</main>${scannerFooter(data)}<script>${clock}</script>`;
+      body = `<!doctype html><style>${css}</style>${scannerFooter(data)}<script>${clock}</script>`;
       await p.reload();
       const footer = await p.locator("footer").innerText();
       if (!data) assert.match(footer, /Scan time unavailable/);
-      else if (!data.cycle_ok && !javaScriptEnabled)
-        assert.match(footer, /Incomplete scan/);
-      else if (!javaScriptEnabled) assert.match(footer, /checks passed/);
+      else if (!data.cycle_ok && !javaScriptEnabled) {
+        assert.match(footer, /Sources/);
+        assert.doesNotMatch(footer, /Incomplete scan|checks passed/);
+        if (!data.checks[0].ok)
+          assert.match(footer, /Some sources unavailable/);
+      } else if (!javaScriptEnabled) assert.match(footer, /checks passed/);
       if (javaScriptEnabled) assert.doesNotMatch(footer, /Older scan/);
       assert.equal(
         await p.evaluate(

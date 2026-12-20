@@ -113,7 +113,7 @@ test("Preparation rejects invalid scores, ambiguous groups and references outsid
   });
 });
 
-test("Group labels count affected groups separately and sort distinct scores numerically", () => {
+test("Score ranges retain both extremes and distinguish partial evidence", () => {
   function show(scores, coverage, label) {
     const groups = scores.map((score, i) => ({
       ...group,
@@ -126,10 +126,12 @@ test("Group labels count affected groups separately and sort distinct scores num
     assert.equal(harmLabel(record), label);
   }
   show([38], "single", "Moderate · 38/100");
-  show([null, 95, 95], "partial", "95/100 · 2 of 3 groups");
-  show([100, 90], "all", "90/100, 100/100 · by group");
-  show([46, 85, 70], "all", "46/100, 70/100, 85/100 · by group");
-  show([4, 40, 70, 90], "all", "See scores · by group");
+  show([null, 95, 95], "partial", "Very high · 95/100 (some people only)");
+  show([null, 46, 66], "partial", "46–66/100 (some people only)");
+  show([71, 71], "all", "High · 71/100");
+  show([100, 90], "all", "90–100/100");
+  show([46, 85, 70], "all", "46–85/100");
+  show([4, 40, 70, 90], "all", "4–90/100");
 });
 
 test("Public CSV and JSON match the register's current groups, cited links, scores and gaps", () => {

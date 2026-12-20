@@ -17,14 +17,12 @@ export function scoreBand(n) {
         : "Very high";
 }
 export const gaps = {
-  exposure:
-    "The sources don’t confirm who had access to these details.",
+  exposure: "The sources don’t confirm who had access to these details.",
   disruption:
     "The records were unavailable or changed. The sources do not establish that anyone saw them.",
   details:
     "The sources don’t say which details appeared together or how they identified someone.",
-  scope:
-    "The sources don’t give enough detail about this group’s exposure.",
+  scope: "The sources don’t give enough detail about this group’s exposure.",
 };
 export function harmGroups(r) {
   return (index[r.id] || []).map(([group, score, refs, gap]) => ({
@@ -54,11 +52,14 @@ export function harmLabel(r) {
   const values = groups.map(([, n]) => n).filter((n) => n != null);
   if (!values.length) return missing;
   if (groups.length === 1) return scoreLabel(values[0]);
-  const scores = [...new Set(values)].sort((a, b) => a - b);
-  const scope =
-    values.length < groups.length
-      ? values.length + " of " + groups.length + " groups"
-      : "by group";
-  if (scores.length > 3) return "See scores · " + scope;
-  return scores.map((n) => n + "/100").join(", ") + " · " + scope;
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const score = low === high ? scoreLabel(low) : low + "–" + high + "/100";
+  return values.length < groups.length ? score + " (some people only)" : score;
+}
+
+// A partial assessment can only be interpreted alongside the named exposures.
+export function timelineScore(r) {
+  const coverage = harmCoverage(r);
+  return coverage === "single" || coverage === "all" ? harmLabel(r) : "";
 }

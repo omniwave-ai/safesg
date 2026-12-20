@@ -35,8 +35,8 @@ function refresh() {
     ageTimer = setTimeout(refresh, Math.min(until + 1, 2147483647));
   if (!reachable) return;
   if (until < 0) show("Scan delayed", "warning");
-  else if (scanStatus(window.safeSGScan).incomplete)
-    show("Incomplete scan", "warning");
+  else if (scanStatus(window.safeSGScan).sourceGaps)
+    show("Some sources unavailable", "warning");
   else show("Scanner online", "online");
 }
 function apply({ site, scan }) {

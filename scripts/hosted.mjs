@@ -6,8 +6,8 @@ import { gzipSync } from "node:zlib";
 import { records, archive, release, health } from "./load.mjs";
 import { select, fourWeeks, shift } from "../src/model.js";
 import { prepareHarm } from "./harm-scores.mjs";
-import { harmLabel } from "../src/harm-label.js";
-import { recentSummary } from "../src/recent.js";
+import { batchSize } from "../src/batches.js";
+import { timelineScore } from "../src/harm-label.js";
 import { orderRows, highlights, recentDays } from "../src/reading.js";
 
 prepareHarm(records);
@@ -87,6 +87,64 @@ try {
       await p.goto(origin);
       await p.waitForSelector("#rows .item");
       enhanced.set(width, await position(p, "#rows .item"));
+      // Never trap readers in a short four-week window, including when the
+      // period ends before the first 25-row batch fills up.
+      const recent = select(records, release.through, {
+        mode: "listed",
+        period: fourWeeks,
+      });
+      const total = select(records, release.through, { mode: "listed" });
+      if (recent.length < total.length) {
+        await p.locator("#rows").evaluate((root) => {
+          while (root.querySelector(".show-more:not([hidden])"))
+            root.querySelector(".show-more").click();
+        });
+        await p.locator(".show-older").press("Enter");
+        assert.equal(
+          await p.locator(".period[aria-pressed=true]").getAttribute("data-h"),
+          "0",
+        );
+        const link = p.locator("#rows .item:focus");
+        assert(
+          (await link.getAttribute("href")).startsWith(
+            "#" + total[recent.length].id + "?",
+          ),
+        );
+        const n = Math.min(total.length, recent.length + batchSize);
+        assert.equal(await p.locator("#rows .item").count(), n);
+        if (n < total.length) {
+          await p.locator(".show-more").scrollIntoViewIfNeeded();
+          const next = Math.min(n + batchSize, total.length);
+          await p.waitForSelector('#rows[data-shown="' + next + '"]');
+          assert.deepEqual(
+            await p
+              .locator("#rows .item")
+              .evaluateAll((xs) => xs.map((a) => a.hash.split("?")[0])),
+            total.slice(0, next).map((r) => "#" + r.id),
+          );
+          assert.equal(await link.count(), 1);
+        }
+        await p.click('.period[data-h="28"]');
+        await p.locator("#chart .day:enabled").first().click();
+        assert.equal(await p.locator(".show-older").count(), 0);
+        const pastOnly = total.find(
+          (x) => x.sector && !recent.some((r) => x.sector === r.sector),
+        );
+        if (pastOnly) {
+          await go(
+            "register?days=28&sector=" + encodeURIComponent(pastOnly.sector),
+            ".show-older",
+          );
+          assert.equal(await p.locator("#rows .item").count(), 0);
+          await p.locator(".show-older").press("Enter");
+          assert.equal(await p.inputValue("#sector"), pastOnly.sector);
+          assert(
+            (await link.getAttribute("href")).startsWith(
+              "#" + pastOnly.id + "?",
+            ),
+          );
+        }
+      }
     }
     await go("register?days=0", '[data-h="0"][aria-pressed="true"]');
     assert.equal(await p.locator(".scan-warning").isVisible(), false);
@@ -378,13 +436,15 @@ try {
     for (const [i, x] of highlights(records, release.through).entries()) {
       const a = links.nth(i);
       assert.equal(await a.getAttribute("href"), "/incidents/" + x.record.id);
-      assert.equal(await a.getAttribute("data-status"), x.record.status);
-      assert((await a.locator(".recent-effect").innerText()).trim());
-      assert(
-        (await a.locator(".recent-rating").innerText()).includes(
-          harmLabel(x.record),
-        ),
+      assert.equal(
+        (await a.innerText()).includes(" · Reported"),
+        x.record.status === "Reported",
       );
+      assert((await a.locator(".recent-effect").innerText()).trim());
+      const score = timelineScore(x.record);
+      assert.equal(await a.locator(".recent-rating").count(), score ? 1 : 0);
+      if (score)
+        assert((await a.locator(".recent-rating").innerText()).includes(score));
     }
     await search.fill("no-such-incident-xyz");
     assert.equal(await p.locator("#rows .item").count(), 0);
@@ -411,12 +471,10 @@ try {
         await links.evaluateAll((as) => as.map((a) => a.pathname)),
         highlights(records, date).map((x) => "/incidents/" + x.record.id),
       );
-      const active = highlights(records, date);
-      if (active.length)
-        assert.equal(
-          await p.innerText(".recent-summary"),
-          recentSummary(active.map((x) => x.record.status)),
-        );
+      assert.equal(
+        await p.locator(".recent-summary,.scan-warning,.register-size").count(),
+        0,
+      );
       assert(await p.isVisible("#chart"));
       assert.equal(await p.locator("#trend").count(), 0);
     }

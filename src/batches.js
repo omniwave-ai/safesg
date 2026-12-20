@@ -1,12 +1,20 @@
-const batchSize = 25;
+export const batchSize = 25;
 let observer;
 export function cancelPreload() {
   observer?.disconnect();
   observer = null;
 }
 // Appending keeps existing rows, month headings and keyboard position intact.
-// Prepare the next batch only as the reader approaches the end of the list.
-export function batches(root, list, makeRow, restore = 0) {
+// Keep date changes explicit. Pause after two automatic loads so the footer
+// stays reachable, and always offer a button without IntersectionObserver.
+export function batches(
+  root,
+  list,
+  makeRow,
+  restore = 0,
+  { automatic = false, older } = {},
+) {
+  let autoLoads = 0;
   cancelPreload();
   let shown = 0,
     prepared;
@@ -19,6 +27,15 @@ export function batches(root, list, makeRow, restore = 0) {
   more.setAttribute("aria-controls", root.id);
   more.className = "show-more";
   controls.append(progress, more);
+  const earlier = document.createElement("button");
+  if (older) {
+    earlier.type = "button";
+    earlier.className = "show-older";
+    earlier.setAttribute("aria-controls", root.id);
+    earlier.textContent = "See older incidents";
+    earlier.onclick = older;
+    controls.append(earlier);
+  }
   const prepare = (size = batchSize) => {
     prepared = list.slice(shown, shown + size).map(makeRow);
   };
@@ -35,21 +52,37 @@ export function batches(root, list, makeRow, restore = 0) {
     root.dataset.total = String(list.length);
     progress.textContent = "Showing " + shown + " of " + list.length;
     more.hidden = shown >= list.length;
-    if (list.length > batchSize) root.append(controls);
-    if (focus) target?.focus({ preventScroll: true });
+    progress.hidden = list.length <= batchSize;
+    earlier.hidden = !more.hidden;
+    if (!progress.hidden || older) root.append(controls);
+    if (focus && target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "nearest" });
+    }
     if (!more.hidden) {
       more.textContent =
-        "Show " + Math.min(batchSize, list.length - shown) + " more";
+        "See " + Math.min(batchSize, list.length - shown) + " more";
       if ("IntersectionObserver" in window) {
         observer = new IntersectionObserver(
-          (entries) => {
+          (entries, current) => {
             if (
+              observer !== current ||
               !entries.some((e) => e.isIntersecting) ||
               !more.isConnected ||
               more.hidden
             )
               return;
-            observer?.unobserve(more);
+            cancelPreload();
+            if (
+              automatic &&
+              autoLoads < 2 &&
+              !more.matches(":focus") &&
+              !document.activeElement?.closest("footer")
+            ) {
+              autoLoads++;
+              append(batchSize, false);
+              return;
+            }
             if (!prepared) {
               prepare();
               for (const { node } of prepared.slice(0, 3)) {
@@ -66,6 +99,7 @@ export function batches(root, list, makeRow, restore = 0) {
   }
   more.onclick = () => {
     cancelPreload();
+    autoLoads = 0;
     append(batchSize, true);
   };
   append(Math.max(batchSize, Math.min(restore, list.length)), false);

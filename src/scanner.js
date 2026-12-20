@@ -22,44 +22,34 @@ export function scanStatus(health, now = Date.now()) {
   const deadline = hasTime
     ? time + 2 * (health.interval_hours || 4) * 3600000
     : null;
+  // A feed can respond even when an individual article cannot be verified.
+  const sourceGaps = passed !== checks.length;
   const incomplete =
-    !!health &&
-    (!health.cycle_ok || !checks.length || passed !== checks.length);
+    !!health && (!health.cycle_ok || !checks.length || sourceGaps);
   return {
     passed,
     total: checks.length,
     incomplete,
+    sourceGaps,
     deadline,
     older: deadline !== null && now !== null && now > deadline,
     stamp: hasTime ? shortStamp(time) + " SGT" : null,
   };
 }
-function issue({ incomplete, stamp }) {
-  return [incomplete && "Incomplete scan", !stamp && "Scan time unavailable"]
-    .filter(Boolean)
-    .join(" · ");
-}
-// This warning belongs beside the results. A complete, recent scan needs no banner.
-export function scanWarning(health) {
-  const label = issue(scanStatus(health, null));
-  return `<a class="scan-warning${label ? " scan-issue" : ""}" href="#sources">${label}<span class="scan-age">${label ? " · " : ""}Scan delayed</span> · Check sources ↗</a>`;
-}
 export function scannerFooter(health, id = "", live = false, nested = !!id) {
   const state = scanStatus(health, null);
   const base = nested ? "../index.html" : "";
-  const label = issue(state);
   const ticks =
     state.stamp && state.total
       ? `<span class="check-bars" aria-hidden="true">${health.checks.map((c) => `<i${c.ok && c.checked ? "" : ' class="miss"'}></i>`).join("")}</span>`
       : "";
-  const result = state.incomplete
-    ? "Review incomplete scan"
-    : !state.stamp
-      ? "View source coverage"
+  const result =
+    state.incomplete || !state.stamp
+      ? "Sources"
       : `${state.passed} of ${state.total} checks passed`;
   return `<footer class="wrap site-footer"${nested ? " data-nested" : ""}>
-    <div class="scan-row${label ? " scan-issue" : ""}" aria-live="polite"${state.deadline === null ? "" : ` data-deadline="${state.deadline}"`}>
-    <div class="scan-info"><span class="site-status" role="status">Status unavailable</span>${live ? "" : `<b>Source scanner${state.incomplete ? " · Incomplete scan" : ""}</b>`}
+    <div class="scan-row${state.sourceGaps || !state.stamp ? " scan-issue" : ""}" aria-live="polite"${state.deadline === null ? "" : ` data-deadline="${state.deadline}"`}>
+    <div class="scan-info"><span class="site-status" role="status">Status unavailable</span>${live ? "" : `<b>${state.sourceGaps ? "Some sources unavailable" : "Source scanner"}</b>`}
     <span>${state.stamp ? `${live ? "Last scan" : "Snapshot"} · <time datetime="${new Date(health.completed).toISOString()}">${state.stamp}</time>` : "Scan time unavailable"}</span></div>
     <a class="scan-result" href="${base}#sources">${ticks}${result} ↗</a></div>
     ${state.deadline === null ? "" : `<noscript><p class="scan-limit">This snapshot does not refresh without JavaScript.</p></noscript>`}

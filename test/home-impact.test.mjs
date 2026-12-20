@@ -4,9 +4,8 @@ import { records } from "../scripts/load.mjs";
 import { timelineRow } from "../src/catalogue.js";
 import { highlights } from "../src/reading.js";
 import { heading, incidentPath, story } from "../src/heading.js";
-import { recentSummary } from "../src/recent.js";
 import { prepareHarm } from "../scripts/harm-scores.mjs";
-import { harmLabel } from "../src/harm-label.js";
+import { harmCoverage, harmLabel, timelineScore } from "../src/harm-label.js";
 import { canonicalIncident, origin } from "../src/pages.js";
 
 prepareHarm(records);
@@ -27,11 +26,6 @@ test("A new publication about an old case cannot restart the five-day window", (
     ["SG-7002", "SG-7001"],
   );
   assert(!heading(examples, "", [], false, {}).includes('class="followups"'));
-  assert.equal(
-    recentSummary(["Confirmed", "Confirmed", "Reported"]),
-    "3 disclosures · 2 confirmed · 1 reported",
-  );
-  assert.equal(recentSummary(["Reported"]), "1 disclosure · 1 reported");
 });
 test("First paint, compact timeline and full records show the same harm score and permanent destinations", () => {
   for (const record of records) {
@@ -41,9 +35,12 @@ test("First paint, compact timeline and full records show the same harm score an
       canonicalIncident(record),
     );
     assert.equal(harmLabel(row), harmLabel(record));
-    assert(
-      story(row, { library: {} }).includes("Harm score · " + harmLabel(record)),
-    );
+    const score = timelineScore(record);
+    const complete = ["all", "single"].includes(harmCoverage(record));
+    assert.equal(score, complete ? harmLabel(record) : "");
+    const item = story(row, { library: {} });
+    assert.equal(item.includes("Harm score · "), complete);
+    if (complete) assert(item.includes("Harm score · " + score));
     if (!record.disclosed) continue;
     const render = (r) =>
       heading(
@@ -57,8 +54,13 @@ test("First paint, compact timeline and full records show the same harm score an
     const html = render(row);
     assert.equal(html, render(record));
     assert(html.includes('href="' + incidentPath(record) + '"'));
-    assert(html.includes("<span>Harm score</span> " + harmLabel(record)));
-    assert.equal(html.includes("/100"), harmLabel(record).includes("/100"));
+    assert.equal(html.includes("<span>Harm score</span>"), complete);
+    if (complete) assert(html.includes("<span>Harm score</span> " + score));
+    assert.equal(html.includes(" · Reported"), record.status === "Reported");
+    assert.doesNotMatch(
+      html,
+      /by group|of \d+ groups|recent-summary|Insufficient information/,
+    );
   }
 });
 test("Insufficient information never becomes zero or a low rating", () => {
@@ -73,6 +75,6 @@ test("Insufficient information never becomes zero or a low rating", () => {
   const html = heading([r], "", highlights([r], "2026-12-19"), false, {}, true);
   assert.match(html, /A &lt;company&gt;/);
   assert.match(html, /A &amp; B &lt;report&gt;/);
-  assert.match(html, /Insufficient information/);
+  assert.doesNotMatch(html, /recent-rating|Insufficient information/);
   assert.doesNotMatch(html, /0\/100|>Low</);
 });

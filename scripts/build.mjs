@@ -17,7 +17,7 @@ import { buildEditions } from "./editions.mjs";
 import { researchFiles, briefBundle } from "./research-files.mjs";
 import { indexEditions } from "./record-index.mjs";
 import { buildApi } from "./api.mjs";
-import { scannerFooter, scanWarning } from "../src/scanner.js";
+import { scannerFooter } from "../src/scanner.js";
 import { healthHTML } from "../src/insights.js";
 import { methodology } from "../src/impact-view.js";
 import { noticeData, noticesPage } from "../src/notices.js";
@@ -53,7 +53,7 @@ import {
 import { singaporeDay } from "../src/advisories.js";
 import { highlights } from "../src/reading.js";
 import { timelineChart } from "../src/timeline-chart.js";
-import { heading, incidentPath, registerSize, story } from "../src/heading.js";
+import { heading, incidentPath, story } from "../src/heading.js";
 import { detail } from "../src/detail.js";
 const read = (f) => fs.readFileSync(f, "utf8");
 const icons = createRequire(import.meta.url)("@untitled-ui/icons-react");
@@ -428,11 +428,11 @@ const staticLinks = (markup) =>
       'href="#register"',
     );
 const offline = `<noscript>
-<section id="register"><h1>Data breaches linked to Singapore</h1><p>${records.length} recorded incidents · Through ${format(release.through)}</p>${scanWarning(health)}${fallback}</section>
+<section id="register"><h1>Data breaches linked to Singapore</h1><p>${records.length} recorded incidents · Through ${format(release.through)}</p>${fallback}</section>
 <article id="notices">${staticLinks(noticesPage(records, release.through))}</article>
 <article id="sources"><h1>Sources &amp; coverage</h1><p>${records.length} incidents · Through ${format(release.through)}</p><h2>How we count</h2><p>The timeline uses the public disclosure date for ${records.filter((r) => r.disclosed).length} incidents and the PDPC publication date for the rest.</p>${healthHTML(health, null)}<p><a href="#register">Find an incident →</a></p></article>
 <article id="method">${staticLinks(methodology)}</article>
-<article id="data"><h1>Open data</h1><p>Harm scores by group · <a href="harm.csv">CSV</a> · <a href="api/v2/harm.json">JSON</a></p><p>${records.length} incidents through ${release.through} SGT · <a href="incidents.csv">Download CSV</a> · <a href="incidents.json">Download JSON</a></p>
+<article id="data"><h1>Open data</h1><p>Personal harm scores · <a href="harm.csv">CSV</a> · <a href="api/v2/harm.json">JSON</a></p><p>${records.length} incidents through ${release.through} SGT · <a href="incidents.csv">Download CSV</a> · <a href="incidents.json">Download JSON</a></p>
 <p>Original data and documentation <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/omniwave-ai/safesg">Code and attribution</a></p></article>
 <article id="contribute"><h1>Suggest a correction</h1><p>Include the SG identifier, the change and a public source. Leave out personal information and leaked files. <a href="https://github.com/omniwave-ai/safesg/blob/main/CONTRIBUTING.md">Contribution guide →</a></p></article>
 </noscript>`;
@@ -453,7 +453,6 @@ const starter = `<div id="starter">${first}
 <div id="chart">${timelineChart(daily, { through: release.through, mode: "listed", period: fourWeeks, interactive: false })}</div>
 <div class="first-load"><a href="read.html#register">Browse all incidents →</a></div>
 <div class="static-summary">${recent.length} ${recent.length === 1 ? "incident" : "incidents"} in 4 weeks</div>
-${registerSize(records.length, format(release.through))}
 <div class="initial-list">${
   [...groups]
     .map(([month, rows]) => {

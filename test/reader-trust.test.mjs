@@ -1,19 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { records, release } from "../scripts/load.mjs";
-import { heading, registerSize } from "../src/heading.js";
+import { heading } from "../src/heading.js";
 import { detail } from "../src/detail.js";
 import { newsroom } from "../src/reference.js";
 import { researchPage } from "../src/research.js";
-test("The timeline explains the register and labels its size separately", () => {
+test("The timeline introduces the register without competing with the filtered count", () => {
   const intro = heading(records, release.through, []);
   assert.match(intro, /Data breaches linked to Singapore/);
   assert.match(intro, /SafeSG is an open register/);
   assert.doesNotMatch(intro, /incidents as of/);
-  assert.match(
-    registerSize(records.length, release.through),
-    new RegExp(records.length + " records in the register"),
-  );
+  assert.doesNotMatch(intro, /records in the register|recent-summary/);
 });
 test("Reader status stays separate from regulatory history and possible exposure", () => {
   for (const r of records) {

@@ -11,9 +11,9 @@ import { installHarm } from "./harm-label.js";
 import { origin, pagesMeta, guide, incidentTitle } from "./pages.js";
 import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
-import { batches, cancelPreload } from "./batches.js";
+import { batches, batchSize, cancelPreload } from "./batches.js";
 import { dateLabel, statuses, timelineChart } from "./timeline-chart.js";
-import { heading, incidentPath, registerSize, story } from "./heading.js";
+import { heading, incidentPath, story } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
 import {
   bindContribution,
@@ -33,7 +33,6 @@ import {
 } from "./reading.js";
 import { impactPage, methodology } from "./impact-view.js";
 import { healthHTML, timingSection, effectSection } from "./insights.js";
-import { scanWarning } from "./scanner.js";
 import { intervals } from "./claims.js";
 import { animate } from "motion/mini";
 import {
@@ -217,7 +216,7 @@ const pages = {
   get data() {
     return `<h2>All files</h2><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
  <p><a href="#research">Research downloads</a> · <a href="#newsroom">For journalists</a> · <a href="#releases">Compare editions</a> · <a href="#method">Methodology</a></p>
- <p><b>Harm scores by group</b> · <a href="${origin}harm.csv" download>CSV ↓</a> · <a href="${origin}api/v2/harm.json">JSON</a><br>Count distinct incident IDs. One incident can have several groups. The original incident ratings remain in the v1 files.</p>
+ <p><b>Personal harm scores</b> · <a href="${origin}harm.csv" download>CSV ↓</a> · <a href="${origin}api/v2/harm.json">JSON</a><br>Count distinct incident IDs. One incident can have several groups. The original incident ratings remain in the v1 files.</p>
  ${datasetCitation(release)}
  ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}.html">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV (v1)", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
@@ -275,15 +274,7 @@ function renderCoverage() {
     panel.querySelector("details").open = true;
   if (focused) panel.querySelector("summary")?.focus({ preventScroll: true });
 }
-window.addEventListener("safesg-scan", () => {
-  renderCoverage();
-  content.querySelector(".scan-warning")?.replaceWith(...warningNodes());
-});
-function warningNodes() {
-  const tmpl = document.createElement("template");
-  tmpl.innerHTML = scanWarning(window.safeSGScan ?? health);
-  return tmpl.content.childNodes;
-}
+window.addEventListener("safesg-scan", renderCoverage);
 function article(page, p) {
   content.innerHTML =
     (page === "data"
@@ -597,10 +588,6 @@ function present(page, p, r) {
     ))
       link.href = correction;
   }
-  const lead = content.querySelector(
-    ".intro .overview, .dataset .overview, .notice-page .lead, .archive-tools",
-  );
-  if (lead) lead.after(...warningNodes());
   if (returnTo?.url === location.hash) {
     const previous = [...content.querySelectorAll(returnTo.selector)].find(
       (a) => a.getAttribute("href") === returnTo.id,
@@ -703,7 +690,6 @@ function directory(page, p, resume) {
          )
          .join("")}</select></label>`
  }</div>
- ${patterns ? "" : registerSize(records.length, end)}
  <div id=rows tabindex="-1"></div>`;
   const q = $("q"),
     basis = $("basis"),
@@ -918,7 +904,25 @@ function directory(page, p, resume) {
     rows.innerHTML = "";
     rows.dataset.total = visible.length;
     rows.dataset.shown = "0";
-    if (!visible.length) {
+    // Only newest-first is a prefix of the wider list. Never silently
+    // extend a selected chart bar or mix differently sorted results.
+    const canExtend =
+      !patterns &&
+      !bin &&
+      period &&
+      sort === "newest" &&
+      (outside.length ||
+        select(records, through, { ...filters(), period: 0 }).length >
+          visible.length);
+    function seeOlder() {
+      period = 0;
+      resume = visible.length + batchSize;
+      filter();
+      const first = rows.querySelectorAll("a.item")[visible.length];
+      first?.focus({ preventScroll: true });
+      first?.scrollIntoView({ block: "center" });
+    }
+    if (!visible.length && (!canExtend || outside.length)) {
       rows.innerHTML =
         outside.length || more.length
           ? ""
@@ -1028,6 +1032,8 @@ function directory(page, p, resume) {
       }
       return;
     }
+    if (!visible.length)
+      rows.innerHTML = "<p>No matching incidents in this period.</p>";
     const ordered = orderRows(visible, mode, sort);
     const byMonth = ["newest", "oldest"].includes(sort);
     let last, section;
@@ -1083,6 +1089,7 @@ function directory(page, p, resume) {
         return { parent: section, node: link, target: link };
       },
       initial,
+      { automatic: true, older: canExtend ? seeOlder : null },
     );
     move(rows, { opacity: [0.55, 1] }, 0.14);
   }
