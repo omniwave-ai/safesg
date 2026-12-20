@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Healthcare",
   "title": "Ransomware encrypted a patient database",
-  "summary": "Ransomware encrypted a database of 373 patients. It held names, NRIC numbers, dates of birth, electrocardiogram data and treadmill stress test results.",
+  "summary": "Ransomware encrypted a database holding records for 373 patients. It contained their names, NRIC numbers, birth dates, gender, electrocardiogram data and treadmill stress test results.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -35,7 +35,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd",
-      "published": "2021-02-18"
+      "published": "2021-02-18",
+      "role": "Official finding",
+      "scope": "The PDPC lists the personal and medical details in the encrypted patient database. The centre notified the regulator on 7 February 2020."
     }
   ],
   "updates": [],
@@ -110,6 +112,12 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "The PDPC identifies names, NRIC numbers, birth dates, electrocardiogram data and treadmill stress test data in the encrypted patient database.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "summary",
+      "reason": "The PDPC also lists gender among the details in the encrypted patient records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd"
     }
   ],

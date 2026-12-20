@@ -8,11 +8,16 @@
   ],
   "sector": "Construction",
   "title": "Ransomware affected staff files and a backup",
-  "summary": "The August 2019 incident encrypted files shared by three related companies and left the physical backup unusable.",
+  "summary": "Ransomware encrypted payroll files for 384 employees of three companies and left the on-site backup unusable. Names, NRIC or FIN numbers, birth dates, bank details and salaries were at risk. Investigators found no evidence that anyone took the data.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
-    "Employment"
+    "Employment",
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Bank details",
+    "Financial data"
   ],
   "impact": {
     "value": 384,
@@ -35,7 +40,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects",
-      "published": "2020-12-18"
+      "published": "2020-12-18",
+      "role": "Official finding",
+      "scope": "Paragraphs 2–5 and 23 of the decision identify the three employers and the payroll information at risk. The PDPC found no evidence of data theft."
     }
   ],
   "updates": [],
@@ -55,7 +62,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The three companies shared a payroll system. The employer counts are already included in the total of 384 employees.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+      }
+    },
     "scale": {
       "band": "Moderate",
       "basis": "Reported population",
@@ -64,6 +76,9 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
     },
     "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
       "Work & education"
     ],
     "exposure": "Loss of access",
@@ -92,6 +107,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects",
       "reason": "Employees of three related companies. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "summary",
+      "reason": "The ruling breaks down the 384 employees by employer and identifies the payroll data at risk. Only loss of access was confirmed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "information",
+      "reason": "The ruling breaks down the 384 employees by employer and identifies the payroll data at risk. Only loss of access was confirmed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "profile",
+      "reason": "The ruling breaks down the 384 employees by employer and identifies the payroll data at risk. Only loss of access was confirmed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "figures",
+      "reason": "Paragraph 3 splits the 384 employees by employer. Each figure is part of the same total.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
     }
   ],
   "geography": {
@@ -101,5 +140,31 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "Employees of three related companies"
-  }
+  },
+  "figures": [
+    {
+      "value": 141,
+      "label": "Everlast Projects",
+      "unit": "employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+    },
+    {
+      "value": 239,
+      "label": "Everlast Industries (S)",
+      "unit": "employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+    },
+    {
+      "value": 4,
+      "label": "ELG Specialist",
+      "unit": "employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects"
+    }
+  ]
 }

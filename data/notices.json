@@ -359,5 +359,50 @@
     "sources": [
       "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
     ]
+  },
+  "SG-1286": {
+    "reviewed": "2026-12-20",
+    "stage": "Contact confirmed",
+    "who": "Grace Orchard School notified everyone affected. The PDPC did not give the date.",
+    "what": "Pupil records included names and NRIC numbers. The additional health and financial details were in staff files.",
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+    ]
+  },
+  "SG-3093": {
+    "reviewed": "2026-12-20",
+    "stage": "Contact confirmed",
+    "who": "Fei Fah told the PDPC it emailed everyone affected after learning about the incident.",
+    "what": "The email warned that a website intrusion could have exposed personal data. The PDPC did not give a sending date.",
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    ]
+  },
+  "SG-1283": {
+    "reviewed": "2026-12-20",
+    "stage": "Contact confirmed",
+    "who": "X Star notified the affected applicants it could reach. The PDPC did not give the date.",
+    "what": "The application records included identity, employment and vehicle details, along with the amounts and terms of financing.",
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd"
+    ]
+  },
+  "SG-2013": {
+    "reviewed": "2026-12-20",
+    "stage": "Contact confirmed",
+    "who": "IKEA told customers about the mailing error. The first notification date is unclear.",
+    "what": "The promotion exposed 410 email addresses. This figure counts addresses, so the number of distinct customers is unknown.",
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://mothership.sg/2019/08/ikea-email-leak-singapore/",
+      "https://www.straitstimes.com/singapore/ikea-singapore-apologises-after-more-than-400-e-mail-ids-revealed-to-customers"
+    ]
   }
 }

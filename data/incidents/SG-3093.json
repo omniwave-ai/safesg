@@ -6,14 +6,15 @@
     "Ripple Tea"
   ],
   "sector": "Retail",
-  "title": "Online store customer data published elsewhere",
-  "summary": "Information from the Ripple Tea website appeared on a public text-sharing site. The PDPC identified more than 900 affected customers.",
+  "title": "Ripple Tea customer contact and account details appeared online",
+  "summary": "Someone posted information from Fei Fah’s Ripple Tea website on a public text-sharing site. The lists contained email addresses, phone numbers and Ripple Club user IDs with password hashes. The PDPC reported that more than 900 customers were affected.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Account information",
     "Email addresses",
-    "Password data"
+    "Password data",
+    "Contact details"
   ],
   "impact": {
     "value": 900,
@@ -36,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing",
-      "published": "2016-04-21"
+      "published": "2016-04-21",
+      "role": "Official finding",
+      "scope": "Paragraphs 7–11 and 21–24 of the decision distinguish three kinds of entries and describe the company’s emails to affected people. The decision gives no date for those emails."
     }
   ],
   "updates": [],
@@ -57,7 +60,23 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "The three lists count entries. A person could appear on more than one list. The numbers give no reliable country breakdown.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+      },
+      "suppliers": [
+        {
+          "provider": "IT Factory",
+          "service": "Ripple Tea website development and maintenance",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+        },
+        {
+          "provider": "HKNet Company Limited",
+          "service": "Ripple Tea database hosting",
+          "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+        }
+      ]
     },
     "scale": {
       "band": "Unknown",
@@ -108,6 +127,36 @@
       "field": "discovered",
       "reason": "Paragraph 33(b) dates the organisation’s discovery to 1 October 2014. The regulator had received an earlier complaint.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "title",
+      "reason": "The PDPC identified phone numbers alongside email addresses and Ripple Club account details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "summary",
+      "reason": "The PDPC identified phone numbers alongside email addresses and Ripple Club account details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "information",
+      "reason": "The PDPC identified phone numbers alongside email addresses and Ripple Club account details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "profile",
+      "reason": "The decision identifies the website and hosting providers. It does not establish how the data left the site.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "figures",
+      "reason": "Paragraph 7 counts entries in three lists. The same person could appear in more than one list.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
     }
   ],
   "geography": {
@@ -116,5 +165,31 @@
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Other figures only"
-  }
+  },
+  "figures": [
+    {
+      "value": 1114,
+      "unit": "email entries",
+      "label": "Email address list",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    },
+    {
+      "value": 876,
+      "unit": "account entries",
+      "label": "Ripple Club user IDs with password hashes",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    },
+    {
+      "value": 836,
+      "unit": "phone entries",
+      "label": "Telephone number list",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-fei-fah-medical-manufacturing"
+    }
+  ]
 }

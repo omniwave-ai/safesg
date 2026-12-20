@@ -4,8 +4,8 @@
   "organisation": "X Star Financial Services",
   "related": [],
   "sector": "Finance",
-  "title": "Vehicle financing applications affected by ransomware",
-  "summary": "The incident involved application records held by the lender. They included identity numbers, dates of birth and residential addresses.",
+  "title": "Attacker took records of 894 vehicle finance applicants",
+  "summary": "An attacker took personal data from X Star’s database during a ransomware incident. The records included identity and contact details, employment history, vehicle information and financing terms such as loan amounts, interest rates and instalments.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -14,7 +14,10 @@
     "Addresses",
     "Dates of birth",
     "Contact details",
-    "Email addresses"
+    "Email addresses",
+    "Employment",
+    "Financial data",
+    "Vehicle data"
   ],
   "impact": {
     "value": 894,
@@ -37,14 +40,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd",
-      "published": "2026-10-26"
+      "published": "2026-10-26",
+      "role": "Official finding",
+      "scope": "The PDPC describes the theft of application records, including employment, vehicle and financing details. It places initial access around 9 November 2025 and gives no date for notices to applicants."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Database",
     "attributes": [
       "Confidentiality"
     ],
@@ -72,15 +77,18 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Finance",
+      "Contact & identity",
+      "Work & education",
+      "Travel & location"
     ],
     "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd",
-    "severity": "High",
-    "reason": "The reported fields include identity documents, which could be linked to individuals.",
-    "possible": "Identity misuse"
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -118,6 +126,36 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd",
       "reason": "People in the vehicle financing database. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "title",
+      "reason": "The PDPC identified employment history, financing amounts, instalments and vehicle details in the application records taken by the attacker.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "summary",
+      "reason": "The PDPC identified employment history, financing amounts, instalments and vehicle details in the application records taken by the attacker.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "information",
+      "reason": "The PDPC identified employment history, financing amounts, instalments and vehicle details in the application records taken by the attacker.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "assessment",
+      "reason": "The PDPC confirmed that the attacker took the personal data from the lender’s database.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "profile",
+      "reason": "The PDPC identified employment history, financing amounts, instalments and vehicle details in the application records taken by the attacker.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd"
     }
   ],
   "geography": {

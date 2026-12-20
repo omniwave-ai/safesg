@@ -1610,3 +1610,72 @@ test("December evidence review keeps discovery, contact and public dates separat
   assert.equal(after.rows.get("SG-3358").assessment.asset, "Server");
   assert.equal(after.rows.get("SG-3358").profile.exposure, "Loss of access");
 });
+
+
+test("December 19.8 separates the IKEA mailing from later incidents and preserves group boundaries", () => {
+  const edition = (version) => {
+    const { files } = unpack("data/editions/2026-12-19." + version + ".json.gz");
+    const rows = JSON.parse(files["incidents.json"]).records;
+    const notices = JSON.parse(files["notices.json"]);
+    return {
+      records: new Map(rows.map((r) => [r.id, r])),
+      notices: new Map(notices.map((r) => [r.id, r.review])),
+    };
+  };
+  const before = edition(7);
+  const after = edition(8);
+  const changes = ["SG-1283", "SG-1286", "SG-2013", "SG-3093", "SG-3395", "SG-5130"];
+  assert.deepEqual([...after.records.keys()].sort(), [...before.records.keys()].sort());
+  for (const [id, row] of after.records) {
+    const old = before.records.get(id);
+    if (["SG-1283", "SG-1286", "SG-2013", "SG-3093"].includes(id)) {
+      assert.equal(after.notices.get(id).stage, "Contact confirmed");
+      assert.equal(row.notified, null);
+    } else assert.deepEqual(after.notices.get(id), before.notices.get(id));
+    if (!changes.includes(id)) {
+      assert.deepEqual(row, old);
+      continue;
+    }
+    assert.notDeepEqual(row, old);
+    for (const key of ["uuid","status","notified","discovered","regulatory","impact","geography","updates"]) {
+      assert.deepEqual(row[key], old[key], id+" "+key);
+    }
+    assert.deepEqual(row.profile.scale,old.profile.scale);
+    assert.deepEqual(row.profile,derive(row,row.profile.facts));
+    assert.deepEqual(row.revisions.slice(0,old.revisions.length),old.revisions);
+    if (id !== "SG-2013") {
+      assert.equal(row.occurred, null);
+      assert.equal(row.disclosed, null);
+      assert.equal(row.sources[0].role, "Official finding");
+    }
+  }
+  const ikea = after.records.get("SG-2013");
+  assert.equal(ikea.disclosed,"2019-08-04");
+  assert.equal(ikea.occurred,"2019-08-01");
+  assert.equal(ikea.impact.unit,"email addresses");
+  assert.equal(ikea.impact.value,410);
+  assert.equal(ikea.profile.scale.people,null);
+  assert.equal(ikea.sources.filter(s=>s.published==="2019-08-04").length,2);
+  const grace=after.records.get("SG-1286");
+  assert(grace.information.includes("Health context"));
+  assert(grace.information.includes("Bank details"));
+  assert.equal(grace.profile.exposure,"Access or sharing");
+  assert.match(grace.summary,/Staff files also/);
+  const xstar=after.records.get("SG-1283");
+  assert.equal(xstar.profile.exposure,"Copied or taken");
+  assert.equal(xstar.profile.severity,"Very high");
+  assert(xstar.information.includes("Vehicle data"));
+  const ripple=after.records.get("SG-3093");
+  assert.equal(ripple.impact.qualifier,"over");
+  assert.equal(ripple.impact.value,900);
+  assert.deepEqual(ripple.figures.map(f=>f.value),[1114,876,836]);
+  assert(ripple.figures.every(f=>f.scope==="Unknown" && f.unit.endsWith("entries")));
+  assert(ripple.information.includes("Contact details"));
+  const everlast=after.records.get("SG-5130");
+  assert.deepEqual(everlast.figures.map(f=>f.value),[141,239,4]);
+  assert.equal(everlast.profile.scale.people,384);
+  assert.equal(everlast.profile.exposure,"Loss of access");
+  assert.equal(everlast.profile.severity,"Unassessed");
+  assert.match(after.records.get("SG-3395").summary,/gender/);
+  assert.equal(after.records.get("SG-3395").profile.exposure,"Loss of access");
+});

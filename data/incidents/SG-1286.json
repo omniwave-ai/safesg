@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Education",
   "title": "Student and staff files accessed at Grace Orchard School",
-  "summary": "Files included NRIC numbers for current and former pupils and employees. Investigators found no evidence that data was taken out of the system.",
+  "summary": "An intruder accessed files on 1,011 current and former pupils and staff. Pupil records included names and full NRIC numbers. Staff files also contained contact details, photos, birth dates, bank details, insurance information and medical records. Investigators found no evidence that the intruder took the data.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -13,7 +13,14 @@
     "Identity documents",
     "Education",
     "Employment",
-    "Addresses"
+    "Addresses",
+    "Email addresses",
+    "Contact details",
+    "Images and video",
+    "Dates of birth",
+    "Bank details",
+    "Financial data",
+    "Health context"
   ],
   "impact": {
     "value": 1011,
@@ -36,14 +43,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school",
-      "published": "2026-09-21"
+      "published": "2026-09-21",
+      "role": "Official finding",
+      "scope": "The PDPC distinguishes the pupil and staff records on the school’s file server. It dates the initial access to around 4 September 2025 and describes later notices to the people affected."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -55,7 +64,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The school’s staff files included insurance claim amounts and hospital discharge summaries. The PDPC did not list these details for pupils.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+      }
+    },
     "scale": {
       "band": "Large",
       "basis": "Reported population",
@@ -65,16 +79,19 @@
     },
     "groups": [
       "Identity documents",
+      "Finance",
+      "Health",
       "Contact & identity",
-      "Work & education"
+      "Work & education",
+      "Personal activity"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school",
     "severity": "High",
-    "reason": "The reported fields include identity documents, which could be linked to individuals.",
-    "possible": "Identity misuse"
+    "reason": "The reported fields include identity documents, bank details, financial data and health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
   },
   "revisions": [
     {
@@ -93,6 +110,30 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers current and former pupils and staff at Grace Orchard School. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "summary",
+      "reason": "The PDPC lists medical, insurance and bank information for staff separately from the names and NRIC numbers in pupil records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "information",
+      "reason": "The PDPC lists medical, insurance and bank information for staff separately from the names and NRIC numbers in pupil records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "assessment",
+      "reason": "The PDPC confirmed access to the school’s file server.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "profile",
+      "reason": "The PDPC lists medical, insurance and bank information for staff separately from the names and NRIC numbers in pupil records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
     }
   ],

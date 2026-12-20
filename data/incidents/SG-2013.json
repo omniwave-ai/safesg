@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Retail",
   "title": "Promotional email revealed 410 customer email addresses",
-  "summary": "A mailing error made recipients’ addresses visible to other people on the distribution list.",
+  "summary": "On 1 August 2019 at 4.57 pm, IKEA Singapore sent a promotional email with 410 customer email addresses in the “To” field. Recipients could see the other addresses. IKEA later sent an internal draft of its apology to half the recipients by mistake.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -17,8 +17,8 @@
     "unit": "email addresses",
     "scope": "Singapore-specific"
   },
-  "disclosed": "2019-08-05",
-  "occurred": null,
+  "disclosed": "2019-08-04",
+  "occurred": "2019-08-01",
   "discovered": null,
   "notified": null,
   "regulatory": null,
@@ -27,6 +27,16 @@
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach",
       "published": "2019-08-05"
+    },
+    {
+      "publisher": "Mothership",
+      "url": "https://mothership.sg/2019/08/ikea-email-leak-singapore/",
+      "published": "2019-08-04"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/ikea-singapore-apologises-after-more-than-400-e-mail-ids-revealed-to-customers",
+      "published": "2019-08-04"
     }
   ],
   "updates": [],
@@ -40,8 +50,9 @@
     "source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach"
   },
   "citations": {
-    "disclosed": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach",
-    "impact": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach"
+    "disclosed": "https://mothership.sg/2019/08/ikea-email-leak-singapore/",
+    "impact": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach",
+    "occurred": "https://mothership.sg/2019/08/ikea-email-leak-singapore/"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -85,6 +96,24 @@
       "field": "geography",
       "reason": "The mailing was sent to customers in Singapore. The measure counts addresses.",
       "source": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "summary",
+      "reason": "IKEA confirmed that the promotional email went to 410 addresses on 1 August 2019 at 4.57 pm Singapore time.",
+      "source": "https://mothership.sg/2019/08/ikea-email-leak-singapore/"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "disclosed",
+      "reason": "Mothership and The Straits Times reported the mailing error on 4 August 2019, a day before the article previously cited.",
+      "source": "https://mothership.sg/2019/08/ikea-email-leak-singapore/"
+    },
+    {
+      "edition": "2026-12-19.8",
+      "field": "occurred",
+      "reason": "IKEA confirmed that the promotional email went to 410 addresses on 1 August 2019 at 4.57 pm Singapore time.",
+      "source": "https://mothership.sg/2019/08/ikea-email-leak-singapore/"
     }
   ],
   "geography": {
