@@ -1,0 +1,111 @@
+{
+  "id": "SG-0055",
+  "uuid": "5815a15b-80c8-4beb-a227-e4145b06f5d1",
+  "organisation": "IKEA Singapore",
+  "related": [
+    "IKEA",
+    "Yotpo"
+  ],
+  "sector": "Retail",
+  "title": "IKEA Singapore customer reviews and order details stolen from Yotpo",
+  "summary": "IKEA Singapore said an intruder downloaded customer records from Yotpo, which handles its product reviews. The records included email addresses, first names, surname initials, country, reviews, ratings, order numbers and dates. IKEA learned of the breach on 14 December and contacted affected customers.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Email addresses",
+    "Orders and bookings"
+  ],
+  "impact": null,
+  "occurred": null,
+  "discovered": "2026-12-14",
+  "notified": null,
+  "disclosed": "2026-12-20T13:50:08+08:00",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261220-10180985",
+      "published": "2026-12-20",
+      "role": "Original investigation",
+      "scope": "The retailer’s email describes the download of review and order details. IKEA Singapore learned of the breach on 14 December. The date of the download remains unknown."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/ikea-customer-info-exposed-after-data-breach-at-third-party-vendor-yotpo",
+      "published": "2026-12-20",
+      "role": "Original investigation",
+      "scope": "IKEA Singapore confirmed the download and said it was contacting customers. A customer reported receiving an email by 18 December. The first mailing date is unknown. The PDPC said it was aware of the incident."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
+      "published": "2026-12-20",
+      "role": "Original investigation",
+      "scope": "IKEA confirmed the incident had been contained. The Cyber Security Agency of Singapore said it had sent advice to IKEA."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.zaobao.com.sg/news/singapore/story20261220-10180985"
+  },
+  "citations": {
+    "disclosed": "https://www.zaobao.com.sg/news/singapore/story20261220-10180985",
+    "discovered": "https://www.zaobao.com.sg/news/singapore/story20261220-10180985"
+  },
+  "geography": {
+    "source": "https://www.zaobao.com.sg/news/singapore/story20261220-10180985",
+    "basis": "The notice covers people who reviewed products through IKEA Singapore. The retailer did not give a customer count or a breakdown by residence.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/ikea-customer-info-exposed-after-data-breach-at-third-party-vendor-yotpo",
+        "relation": "Context",
+        "note": "IKEA Singapore did not specify the affected review dates. The date range in a Dutch notice applies to that market."
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "suppliers": [
+        {
+          "provider": "Yotpo",
+          "service": "Product reviews and ratings for IKEA Singapore",
+          "source": "https://www.zaobao.com.sg/news/singapore/story20261220-10180985"
+        }
+      ],
+      "scope_note": {
+        "label": "IKEA said it found no indication that passwords or payment details were exposed. The location information was the customer’s country.",
+        "source": "https://www.zaobao.com.sg/news/singapore/story20261220-10180985"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Attributed report",
+    "source": "https://www.zaobao.com.sg/news/singapore/story20261220-10180985",
+    "information_source": "https://www.zaobao.com.sg/news/singapore/story20261220-10180985",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, email addresses and orders and bookings. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  }
+}

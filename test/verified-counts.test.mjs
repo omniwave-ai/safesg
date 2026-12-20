@@ -1679,3 +1679,49 @@ test("December 19.8 separates the IKEA mailing from later incidents and preserve
   assert.match(after.records.get("SG-3395").summary,/gender/);
   assert.equal(after.records.get("SG-3395").profile.exposure,"Loss of access");
 });
+
+test("December 20 separates IKEA reviews from the earlier mailing and counts SLF's distinct people once", () => {
+  const archive = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    const rows = JSON.parse(files["incidents.json"]).records;
+    const notices = JSON.parse(files["notices.json"]);
+    return {
+      rows: new Map(rows.map((row) => [row.id, row])),
+      notices: new Map(notices.map((row) => [row.id, row.review])),
+    };
+  };
+  const before = archive("2026-12-19.9");
+  const after = archive("2026-12-20.1");
+  assert.equal(after.rows.size, before.rows.size + 1);
+  for (const [id, row] of before.rows) {
+    if (id !== "SG-3118") assert.deepEqual(after.rows.get(id), row);
+    assert.deepEqual(after.notices.get(id), before.notices.get(id));
+  }
+  const ikea = after.rows.get("SG-0055");
+  assert.equal(ikea.organisation, "IKEA Singapore");
+  assert.equal(ikea.disclosed, "2026-12-20T13:50:08+08:00");
+  assert.equal(ikea.discovered, "2026-12-14");
+  assert.equal(ikea.occurred, null);
+  assert.equal(ikea.impact, null);
+  assert.equal(ikea.notified, null);
+  assert.equal(after.notices.get(ikea.id).stage, "Contact confirmed");
+  assert.equal(ikea.profile.exposure, "Copied or taken");
+  assert.equal(ikea.profile.facts.suppliers[0].provider, "Yotpo");
+  assert.equal(after.rows.get("SG-2013").impact.value, 410);
+  assert.equal(new Set(ikea.sources.map((s) => new URL(s.url).hostname)).size, 3);
+  const agency = after.rows.get("SG-3118");
+  assert.equal(agency.occurred, "2018-04-08");
+  assert.equal(agency.discovered, "2018-04-08");
+  assert.equal(agency.disclosed, null);
+  assert.equal(agency.regulatory.published, "2018-12-13");
+  assert.deepEqual(agency.impact, {
+    value: 9, unit: "people", qualifier: "at least", scope: "Unknown",
+  });
+  assert.equal(agency.profile.scale.people, null);
+  assert.equal(agency.profile.scale.basis, "Lower bound only");
+  for (const row of [ikea, agency]) {
+    assert.deepEqual(row.profile, derive(row, row.profile.facts));
+    for (const url of Object.values(row.citations))
+      assert(row.sources.some((s) => s.url === url && s.published));
+  }
+});

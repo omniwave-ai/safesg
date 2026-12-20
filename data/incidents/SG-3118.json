@@ -4,18 +4,23 @@
   "organisation": "SLF Green Maid Agency",
   "related": [],
   "sector": "Recruitment",
-  "title": "Reused paper disclosed personal details",
-  "summary": "A visitor making enquiries at the agency received paper that still contained information about other people on the reverse.",
+  "title": "Reused paper exposed identity details of at least nine people",
+  "summary": "On 8 April 2018, an employee handed a visitor a sheet with a copy of someone’s NRIC on the back. On 24 April, the same visitor received papers with four people’s names, passport numbers and passport expiry dates. The papers included FINs for two of those four people, plus five other people’s names and NRIC numbers and some of their signatures.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
     "Names",
     "Identity documents"
   ],
-  "impact": null,
+  "impact": {
+    "value": 9,
+    "unit": "people",
+    "qualifier": "at least",
+    "scope": "Unknown"
+  },
   "disclosed": null,
-  "occurred": null,
-  "discovered": null,
+  "occurred": "2018-04-08",
+  "discovered": "2018-04-08",
   "notified": null,
   "regulatory": {
     "published": "2018-12-13",
@@ -28,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency",
-      "published": "2018-12-13"
+      "published": "2018-12-13",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 to 4 describe two disclosures to one visitor. The letter on 24 April described a family’s circumstances and included two FINs. Both belonged to people whose passport numbers appeared in the accompanying contract."
     }
   ],
   "updates": [],
@@ -41,17 +48,26 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
   },
-  "citations": {},
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The PDPC identifies four people and five others on the second visit. It does not say whether the person whose NRIC was copied on the first visit was among those nine.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+      }
+    },
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "Lower bound only",
       "people": null,
       "qualifier": null,
-      "source": null
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
     },
     "groups": [
       "Identity documents",
@@ -89,13 +105,55 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    },
+    {
+      "edition": "2026-12-20.1",
+      "field": "title",
+      "reason": "The PDPC identifies four people and five others on the second visit. It does not say whether the person whose NRIC was copied on the first visit was among those nine.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    },
+    {
+      "edition": "2026-12-20.1",
+      "field": "summary",
+      "reason": "The PDPC identifies four people and five others on the second visit. It does not say whether the person whose NRIC was copied on the first visit was among those nine.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    },
+    {
+      "edition": "2026-12-20.1",
+      "field": "occurred",
+      "reason": "The visitor spotted the information on the back of the paper and told the employee on 8 April 2018. The same thing happened again on 24 April.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    },
+    {
+      "edition": "2026-12-20.1",
+      "field": "discovered",
+      "reason": "The visitor spotted the information on the back of the paper and told the employee on 8 April 2018. The same thing happened again on 24 April.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    },
+    {
+      "edition": "2026-12-20.1",
+      "field": "impact",
+      "reason": "The PDPC identifies four people and five others on the second visit. It does not say whether the person whose NRIC was copied on the first visit was among those nine.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    },
+    {
+      "edition": "2026-12-20.1",
+      "field": "geography",
+      "reason": "The papers identified at least nine people. The PDPC did not report where they lived.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    },
+    {
+      "edition": "2026-12-20.1",
+      "field": "profile",
+      "reason": "The PDPC identifies four people and five others on the second visit. It does not say whether the person whose NRIC was copied on the first visit was among those nine.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The papers identified at least nine people. The PDPC did not report where they lived.",
     "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
   }
 }

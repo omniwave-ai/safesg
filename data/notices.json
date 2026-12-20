@@ -404,5 +404,18 @@
       "https://mothership.sg/2019/08/ikea-email-leak-singapore/",
       "https://www.straitstimes.com/singapore/ikea-singapore-apologises-after-more-than-400-e-mail-ids-revealed-to-customers"
     ]
+  },
+  "SG-0055": {
+    "reviewed": "2026-12-20",
+    "stage": "Contact confirmed",
+    "who": "Customers who posted product reviews through IKEA Singapore’s website or app. IKEA is contacting affected customers.",
+    "what": "The downloaded records included first names, surname initials, email addresses, country, reviews, ratings and order details. IKEA found no sign that payment details or passwords were exposed.",
+    "action": "A scammer could quote your real order number. If a message asks you to confirm a delivery or claim a refund, open IKEA’s app or website yourself. Leave links and attachments in the message unopened.",
+    "help": "Contact IKEA Singapore through its website to check whether a message or order request is genuine.",
+    "sources": [
+      "https://www.zaobao.com.sg/news/singapore/story20261220-10180985",
+      "https://www.straitstimes.com/singapore/ikea-customer-info-exposed-after-data-breach-at-third-party-vendor-yotpo",
+      "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826"
+    ]
   }
 }
