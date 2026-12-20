@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Residents’ vaccination records made inaccessible",
-  "summary": "Ransomware encrypted contact details and vaccination records for about 500 residents of Bethany Nursing Home in Choa Chu Kang. Invoices also contained names and addresses of family members.",
+  "summary": "Ransomware encrypted servers at Bethany Nursing Home in Choa Chu Kang. The home lost access to contact details and vaccination records for about 500 residents. Invoices also held relatives’ names and addresses. The PDPC gave no separate count for relatives.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -38,14 +38,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services",
-      "published": "2024-05-23"
+      "published": "2024-05-23",
+      "role": "Official finding",
+      "scope": "The PDPC confirms that ransomware encrypted the nursing home’s servers. Its estimate covers residents. It gives no separate count for relatives named on invoices."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Availability"
     ],
@@ -113,6 +115,18 @@
       "edition": "2026-12-16.13",
       "field": "information",
       "reason": "The PDPC specifically lists resident email addresses among the records encrypted at Bethany Nursing Home in Choa Chu Kang.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "summary",
+      "reason": "The PDPC identifies the nursing home’s servers and distinguishes the resident records from the family details on invoices.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "assessment",
+      "reason": "The PDPC identifies the nursing home’s servers and distinguishes the resident records from the family details on invoices.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services"
     }
   ],

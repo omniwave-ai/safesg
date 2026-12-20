@@ -337,5 +337,27 @@
     "sources": [
       "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-times-software-breach-of-the-protection-obligation-by-dentons-and-tmf"
     ]
+  },
+  "SG-1294": {
+    "reviewed": "2026-12-20",
+    "stage": "Contact confirmed",
+    "who": "The PDPC says Rotary Engineering notified affected people. The files concerned current and former employees.",
+    "what": "The records included identification documents, signatures, addresses and payroll information. The PDPC does not say which documents each person had on file.",
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd"
+    ]
+  },
+  "SG-3105": {
+    "reviewed": "2026-12-20",
+    "stage": "Direct notice",
+    "who": "ISCA notified all 1,906 examination candidates by email or text message on 29 November 2017.",
+    "what": "Depending on the candidate, the file included identification numbers, contact details, employment history, qualifications, exam results and appeal status.",
+    "action": null,
+    "help": null,
+    "sources": [
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    ]
   }
 }

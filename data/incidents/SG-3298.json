@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Telecommunications",
   "title": "Customer information taken in a ransomware incident",
-  "summary": "An attacker took data on about 578 people. The records included names, addresses, NRIC numbers, email addresses, phone numbers and credit card numbers with expiry dates.",
+  "summary": "An attacker took control of an administrator account on Absolute Telecom’s website and copied data about an estimated 578 people. The files included names, addresses, NRIC numbers, email addresses, phone numbers and credit card numbers with expiry dates.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -37,14 +37,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-absolute-telecom-pte-ltd",
-      "published": "2024-10-23"
+      "published": "2024-10-23",
+      "role": "Official finding",
+      "scope": "The PDPC describes an attack on the provider’s website on 12 May 2024. Absolute Telecom notified the PDPC on 15 May."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
@@ -115,6 +117,18 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "The undertaking confirms that an attacker took personal data including credit card numbers and expiry dates.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-absolute-telecom-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "summary",
+      "reason": "The PDPC identifies the website as the affected application and distinguishes the attack from notification to the regulator.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-absolute-telecom-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "assessment",
+      "reason": "The PDPC identifies the website as the affected application and distinguishes the attack from notification to the regulator.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-absolute-telecom-pte-ltd"
     }
   ],

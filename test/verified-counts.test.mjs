@@ -1546,3 +1546,67 @@ test("Service estimates, published samples and employee notices retain their sco
     assert.equal(after.rows.get(id).assessment.asset, "Server");
   }
 });
+
+test("December evidence review keeps discovery, contact and public dates separate", () => {
+  const snapshot = (n) => {
+    const { files } = unpack("data/editions/2026-12-19." + n + ".json.gz");
+    return {
+      rows: new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r])),
+      notices: new Map(JSON.parse(files["notices.json"]).map((r) => [r.id, r.review])),
+    };
+  };
+  const before = snapshot(6);
+  const after = snapshot(7);
+  const changed = [
+    "SG-1294", "SG-3105", "SG-3298", "SG-3323", "SG-3358", "SG-5114",
+  ];
+  assert.deepEqual([...after.rows.keys()].sort(), [...before.rows.keys()].sort());
+  for (const [id, row] of after.rows) {
+    const old = before.rows.get(id);
+    if (!["SG-1294", "SG-3105"].includes(id)) {
+      assert.deepEqual(after.notices.get(id), before.notices.get(id));
+    }
+    if (!changed.includes(id)) {
+      assert.deepEqual(row, old);
+      continue;
+    }
+    assert.notDeepEqual(row, old);
+    for (const key of [
+      "uuid", "impact", "figures", "regulatory", "disclosed", "notified",
+      "occurred", "status", "updates",
+    ]) {
+      assert.deepEqual(row[key], old[key], id + " " + key);
+    }
+    assert.equal(row.disclosed, null);
+    if (id !== "SG-5114") assert.equal(row.discovered, old.discovered);
+    assert.deepEqual(row.profile, derive(row, row.profile.facts));
+    assert.deepEqual(row.profile.scale, old.profile.scale);
+    assert.deepEqual(footprint(row), footprint(old));
+    if (id !== "SG-1294") assert.equal(row.profile.severity, old.profile.severity);
+  }
+  const employees = after.rows.get("SG-1294");
+  assert.equal(employees.profile.exposure, "Copied or taken");
+  assert.ok(employees.information.includes("Financial data"));
+  assert.equal(employees.profile.severity, "Very high");
+  assert.equal(employees.notified, null);
+  assert.equal(after.notices.get(employees.id).stage, "Contact confirmed");
+  const exams = after.rows.get("SG-3105");
+  assert.equal(exams.impact.value, 1906);
+  assert.equal(exams.notified, "2017-11-29");
+  assert.equal(after.notices.get(exams.id).stage, "Direct notice");
+  assert.ok(exams.information.includes("Education"));
+  assert.match(exams.geography.population_group, /candidates/);
+  const agency = after.rows.get("SG-5114");
+  assert.equal(agency.discovered, "2015-12-31");
+  assert.equal(agency.citations.discovered, agency.regulatory.publication_url);
+  assert.equal(agency.regulatory.published, "2017-01-25");
+  assert.equal(agency.impact.value, 1765);
+  assert.equal(agency.geography.comparisons[0].relation, "Same figure");
+  assert.equal(agency.sources.find((s) => s.role === "Issuer filing").published, "2018-06-25");
+  assert.ok(agency.information.includes("Email addresses"));
+  for (const id of ["SG-3298", "SG-3323"]) {
+    assert.equal(after.rows.get(id).assessment.asset, "Application");
+  }
+  assert.equal(after.rows.get("SG-3358").assessment.asset, "Server");
+  assert.equal(after.rows.get("SG-3358").profile.exposure, "Loss of access");
+});

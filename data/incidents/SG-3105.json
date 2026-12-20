@@ -6,14 +6,19 @@
     "ISCA"
   ],
   "sector": "Community",
-  "title": "Spreadsheet containing member details sent in error",
-  "summary": "A spreadsheet containing information about 1,906 people was attached to an email that disclosed member information.",
+  "title": "ISCA sent examination candidates’ details to the wrong person",
+  "summary": "An ISCA employee emailed a spreadsheet containing information about 1,906 examination candidates to an unintended recipient. Staff spotted the mistake within ten minutes. The recipient signed a declaration that nobody opened the file and that all copies had been deleted.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
     "Names",
     "Identity documents",
-    "Dates of birth"
+    "Dates of birth",
+    "Addresses",
+    "Email addresses",
+    "Contact details",
+    "Employment",
+    "Education"
   ],
   "impact": {
     "value": 1906,
@@ -36,7 +41,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants",
-      "published": "2018-12-13"
+      "published": "2018-12-13",
+      "role": "Official finding",
+      "scope": "Paragraphs 6–9 identify the examination candidates, the unintended recipient and the notices ISCA sent. Footnote 2 explains that the information varied by candidate."
     }
   ],
   "updates": [],
@@ -58,7 +65,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The file went to one unintended recipient. The information varied by candidate and included exam results and appeal status. The recipient declared that nobody opened the file.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+      }
+    },
     "scale": {
       "band": "Large",
       "basis": "Reported population",
@@ -68,7 +80,8 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Contact & identity",
+      "Work & education"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
@@ -132,13 +145,44 @@
       "field": "notified",
       "reason": "Paragraph 9(d) says ISCA notified all 1,906 candidates by email or SMS.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "title",
+      "reason": "The PDPC identified 1,906 candidates in ISCA’s Professional Examination programme. The spreadsheet went to one unintended recipient.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "summary",
+      "reason": "The PDPC identified 1,906 candidates in ISCA’s Professional Examination programme. The spreadsheet went to one unintended recipient.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "information",
+      "reason": "Paragraph 7 also lists postal and email addresses, phone numbers, employment, qualifications, examination results and appeal status.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "profile",
+      "reason": "The PDPC describes the fields in the file and the recipient’s statement that nobody opened it.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "geography",
+      "reason": "The count covers the examination programme. The PDPC gives no breakdown by residence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-institute-of-singapore-chartered-accountants",
-    "basis": "The figure covers the Institute of Singapore Chartered Accountants. It does not establish where each person lives.",
+    "basis": "The 1,906 candidates took part in ISCA’s Professional Examination programme. Their places of residence were not reported.",
     "comparisons": [],
     "scope": "Singapore service",
-    "population_scope": "Singapore service"
+    "population_scope": "Singapore service",
+    "population_group": "ISCA Professional Examination candidates"
   }
 }

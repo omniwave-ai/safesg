@@ -5,13 +5,14 @@
   "related": [],
   "sector": "Housing",
   "title": "Internal do-not-call list became publicly accessible",
-  "summary": "The agency’s telephone suppression list was accessible online. The PDPC counted 1,765 affected individuals.",
+  "summary": "A search engine indexed PropNex’s internal do-not-call list covering 1,765 people. The PDPC estimated that at least 96% of entries showed only a phone number, home address or email address. Some entries also included names. PropNex removed the file on 4 January 2016.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Contact details",
     "Names",
-    "Addresses"
+    "Addresses",
+    "Email addresses"
   ],
   "impact": {
     "value": 1765,
@@ -21,7 +22,7 @@
   },
   "disclosed": null,
   "occurred": null,
-  "discovered": null,
+  "discovered": "2015-12-31",
   "notified": null,
   "regulatory": {
     "published": "2017-01-25",
@@ -34,7 +35,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty",
-      "published": "2017-01-25"
+      "published": "2017-01-25",
+      "role": "Official finding",
+      "scope": "Paragraphs 6–9 distinguish the complaint on 28 December 2015 from the day PropNex learnt of the exposure. The company removed the file on 4 January 2016."
+    },
+    {
+      "url": "https://links.sgx.com/FileOpen/PropNex%20-%20Prospectus-Clean-20180625.ashx?App=IPO&FileID=5768",
+      "publisher": "PropNex prospectus (PDF)",
+      "role": "Issuer filing",
+      "published": "2018-06-25",
+      "scope": "Page 138 confirms the internal list covered 1,765 people and the PDPC told PropNex about the exposure on 31 December 2015."
     }
   ],
   "updates": [],
@@ -48,7 +58,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -71,7 +82,7 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty",
     "severity": "Moderate",
-    "reason": "The reported fields include contact details, names and addresses. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include contact details, names, addresses and email addresses. They may identify someone or reveal personal activity.",
     "possible": "Unwanted contact or targeted impersonation"
   },
   "revisions": [
@@ -110,12 +121,48 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty",
       "reason": "People on PropNex’s internal do-not-call list. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "summary",
+      "reason": "The PDPC lists email addresses and estimates that at least 96% of entries contained just one contact detail without other identifying information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "information",
+      "reason": "The PDPC lists email addresses and estimates that at least 96% of entries contained just one contact detail without other identifying information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "discovered",
+      "reason": "PropNex told the PDPC it first learnt of the exposure when the regulator contacted it on 31 December 2015.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "profile",
+      "reason": "The PDPC lists email addresses and estimates that at least 96% of entries contained just one contact detail without other identifying information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "geography",
+      "reason": "PropNex’s prospectus confirms the same 1,765 people on the internal list and gives no country breakdown.",
+      "source": "https://links.sgx.com/FileOpen/PropNex%20-%20Prospectus-Clean-20180625.ashx?App=IPO&FileID=5768"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-propnex-realty",
     "basis": "People on PropNex’s internal do-not-call list. The source gives no country breakdown for this group.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://links.sgx.com/FileOpen/PropNex%20-%20Prospectus-Clean-20180625.ashx?App=IPO&FileID=5768",
+        "relation": "Same figure",
+        "note": "PropNex’s later account refers to the same list of 1,765 people. It gives no country breakdown."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "People on PropNex’s internal do-not-call list"

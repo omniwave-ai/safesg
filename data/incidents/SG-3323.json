@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "Files containing staff and business contact data taken",
-  "summary": "The company reported unauthorised access to its cloud platform. The copied files included information about employees and business contacts.",
+  "summary": "An intruder used a compromised administrator account to copy files from DiMuto’s cloud platform. They contained data about 516 people, including employees, business partners, representatives and corporate customers. The PDPC identified one passport number among the data taken.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -37,14 +37,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dimuto-pte-ltd",
-      "published": "2025-01-23"
+      "published": "2025-01-23",
+      "role": "Official finding",
+      "scope": "The PDPC describes access to DiMuto’s cloud platform and identifies the groups in the copied files. It lists one passport number."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
@@ -113,6 +115,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dimuto-pte-ltd",
       "reason": "Employees and business contacts. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "summary",
+      "reason": "The PDPC identifies the cloud application and the groups whose information the intruder copied. Only one passport number appears in the finding.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dimuto-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "assessment",
+      "reason": "The PDPC identifies the cloud application and the groups whose information the intruder copied. Only one passport number appears in the finding.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dimuto-pte-ltd"
     }
   ],
   "geography": {

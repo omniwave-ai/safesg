@@ -4,8 +4,8 @@
   "organisation": "Rotary Engineering",
   "related": [],
   "sector": "Engineering",
-  "title": "Staff identification documents involved in ransomware incident",
-  "summary": "The PDPC described data theft affecting current and former employees. Files included copies of passports and other identity documents.",
+  "title": "Attacker took employee records from Rotary Engineering",
+  "summary": "An attacker took personal data about 2,209 current and former employees during a ransomware attack. The files included copies of identity documents, pay slips, tax forms and résumés. The information varied by person.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -13,7 +13,8 @@
     "Addresses",
     "Employment",
     "Dates of birth",
-    "Identity documents"
+    "Identity documents",
+    "Financial data"
   ],
   "impact": {
     "value": 2209,
@@ -36,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd",
-      "published": "2026-05-07"
+      "published": "2026-05-07",
+      "role": "Official finding",
+      "scope": "The PDPC confirms that the attacker took personal data from Rotary Engineering. The company notified affected people, but the undertaking gives no date for those notices."
     }
   ],
   "updates": [],
@@ -55,7 +58,9 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Copied or taken"
+    },
     "scale": {
       "band": "Large",
       "basis": "Reported population",
@@ -65,16 +70,17 @@
     },
     "groups": [
       "Identity documents",
+      "Finance",
       "Contact & identity",
       "Work & education"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd",
-    "severity": "High",
-    "reason": "The reported fields include identity documents, which could be linked to individuals.",
-    "possible": "Identity misuse"
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -94,6 +100,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd",
       "reason": "Current and former employees. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "title",
+      "reason": "The PDPC lists pay slips and tax forms among the employee files taken in the attack.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "summary",
+      "reason": "The PDPC lists pay slips and tax forms among the employee files taken in the attack.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "information",
+      "reason": "The PDPC lists pay slips and tax forms among the employee files taken in the attack.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd"
+    },
+    {
+      "edition": "2026-12-19.7",
+      "field": "profile",
+      "reason": "Confirmed copying of identity and financial information raises the provisional rating under SafeSG 1.0.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd"
     }
   ],
   "geography": {
