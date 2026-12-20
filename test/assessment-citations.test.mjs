@@ -164,3 +164,53 @@ test("Every saved record resolves its own exposures, ratings, gaps and sources i
   }
   assert.equal(requests, records.length * 2);
 });
+
+test("The six December reassessments change the saved ratings without rewriting incident evidence", (t) => {
+  const root = fs.mkdtempSync(join(os.tmpdir(), "safesg-ratings-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const list = ["2026-12-19.9", "2026-12-19.8"].map((version) => {
+    const path = "releases/" + version;
+    const bundle = JSON.parse(
+      gunzipSync(fs.readFileSync("data/editions/" + version + ".json.gz")),
+    );
+    fs.mkdirSync(join(root, path), { recursive: true });
+    for (const file of ["incidents.json", "manifest.json"])
+      fs.writeFileSync(join(root, path, file), bundle[file]);
+    return { version, path };
+  });
+  const [latest, earlier] = indexEditions(list, root);
+  assert.equal(latest.assessmentChanges, 6);
+  assert.equal(earlier.assessmentChanges, null);
+  const load = (entry, name) =>
+    JSON.parse(fs.readFileSync(join(root, entry.path, name + ".json")));
+  const before = load(earlier, "harm"),
+    after = load(latest, "harm");
+  assert.deepEqual(
+    load(latest, "incidents").records,
+    load(earlier, "incidents").records,
+  );
+  const ids = [
+    "SG-1283",
+    "SG-1286",
+    "SG-2013",
+    "SG-3093",
+    "SG-3395",
+    "SG-5130",
+  ];
+  assert.deepEqual([...before.unscored_records].sort(), ids);
+  assert.deepEqual(after.unscored_records, []);
+  assert.deepEqual(
+    after.groups.filter((g) => !ids.includes(g.incident_id)),
+    before.groups,
+  );
+  const ratings = (id) => after.groups.filter((g) => g.incident_id === id);
+  assert.deepEqual(
+    ids.map((id) => ratings(id).map((g) => g.score)),
+    [[95], [79, 89], [35], [52, 52, 67], [null], [null]],
+  );
+  assert.match(ratings("SG-1286")[0].group, /Pupils/);
+  assert.doesNotMatch(ratings("SG-1286")[0].group, /bank|medical/);
+  assert.match(ratings("SG-1286")[1].group, /Staff/);
+  for (const id of ids.slice(-2))
+    assert.match(ratings(id)[0].missing_reason, /no evidence|do not establish/);
+});

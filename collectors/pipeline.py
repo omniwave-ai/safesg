@@ -69,7 +69,9 @@ def export(db):
                     )
         kind = audit.kind(row["title"]) if pdpc and row["title"] else None
         result["publication_type"] = kind
-        if row["error"] or row["disposition"] == "retry":
+        if verify.date_dispute(row["error"]):
+            task = "Resolve date conflict"
+        elif row["error"] or row["disposition"] == "retry":
             task = "Recover source"
         elif row["disposition"] == "hold":
             task = "Resolve uncertainty"
@@ -98,6 +100,7 @@ def export(db):
         "Check possible incident",
         "Verify event identity",
         "Resolve uncertainty",
+        "Resolve date conflict",
         "Recover source",
         "Read full decision",
         "Check regulatory context",
@@ -181,7 +184,7 @@ def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
         if not report["discovery_ok"]:
             report["errors"].append("discovery incomplete, inspect checks table")
         report.update(verify.collect(db, limit))
-        if report["fetch_errors"] != report["blocked_articles"]:
+        if verify.retrieval_incomplete(report):
             report["errors"].append("fetch incomplete, inspect review queue")
         if citations:
             crosscheck.register(db, grouped)
@@ -189,34 +192,34 @@ def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
                 db, citations, True, citations_only=True
             )
             citation = report["citation_fetch"]
-            if citation["fetch_errors"] != citation["blocked_articles"]:
+            if verify.retrieval_incomplete(citation):
                 report["errors"].append("citation retrieval incomplete")
         report["rechecks"] = recheck.run(
             db, grouped, refresh, news_limit=2 if refresh else 0
         )
-        if report["rechecks"]["failed"] != report["rechecks"]["blocked_articles"]:
+        if verify.retrieval_incomplete(report["rechecks"], "failed"):
             report["errors"].append("source recheck incomplete")
         report["screened"] = verify.screen(db, batch, include_impact=True)
     except Exception as e:
         report["errors"].append(type(e).__name__ + " " + str(e)[:120])
     # Private backlog includes earlier denials even when no retry was due.
-    blocked = {
-        url for (url,) in db.execute(
-            """SELECT e.url FROM evidence e JOIN candidates c USING(url)
-               WHERE e.error=? AND c.disposition IN ('review','hold','retry','matched','indexed')""",
-            (verify.ARTICLE_DENIED,),
-        )
-        if verify.news_article(url)
-    }
-    blocked.update(
-        row["url"] for row in report.get("rechecks", {}).get("unavailable", [])
-        if row["error"] == verify.ARTICLE_DENIED and verify.news_article(row["url"])
-    )
+    pending = db.execute(
+        """SELECT e.url,e.error FROM evidence e JOIN candidates c USING(url)
+           WHERE e.error IS NOT NULL
+           AND c.disposition IN ('review','hold','retry','matched','indexed')"""
+    ).fetchall()
+    pending.extend(report.get("rechecks", {}).get("unavailable", []))
+    blocked, disputed = set(), set()
+    for row in pending:
+        if not verify.news_article(row["url"]):
+            continue
+        if row["error"] == verify.ARTICLE_DENIED:
+            blocked.add(row["url"])
+        elif verify.date_dispute(row["error"]):
+            disputed.add(row["url"])
+    retrievals = (report, report.get("citation_fetch", {}), report.get("rechecks", {}))
     report["article_access"] = {
-        "denied_this_cycle": sum(
-            part.get("blocked_articles", 0)
-            for part in (report, report.get("citation_fetch", {}), report.get("rechecks", {}))
-        ),
+        "denied_this_cycle": sum(part.get("blocked_articles", 0) for part in retrievals),
         "unresolved": len(blocked),
     }
     report["candidates_by_status"] = dict(
@@ -246,8 +249,18 @@ def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
     report["headline_cache_gaps"] = replay["cache_gaps"]
     report["articles"] = articles
     report["coverage"] = crosscheck.coverage(grouped, articles)
-    if any(i["conflicts"] for i in articles):
-        report["errors"].append("article dates disagree")
+    # A newsroom can also show a different day from a saved citation.
+    # Keep the original date and the affected IDs in the private citation audit.
+    for article in articles:
+        if article["conflicts"]:
+            if verify.news_article(article["url"]):
+                disputed.add(article["url"])
+            else:
+                report["errors"].append("article dates disagree")
+    report["article_dates"] = {
+        "conflicts_this_cycle": sum(part.get("date_conflicts", 0) for part in retrievals),
+        "unresolved": len(disputed),
+    }
     try:
         report["impact_audit"], report["impact_reviews"] = impact.audit(report)
         if report["impact_audit"]["failed"]:

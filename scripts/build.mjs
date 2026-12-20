@@ -280,7 +280,7 @@ const { editionChanges, updates } = buildChanges(editions);
 write("updates.xml", updates);
 write("releases/changes.json", JSON.stringify(editionChanges));
 buildApi({ ...data, requests });
-indexEditions(editions);
+const readerEditions = indexEditions(editions);
 researchFiles(write, records, release);
 write("check_brief.py", read("scripts/check_brief.py"));
 write(
@@ -486,7 +486,7 @@ const complete = {
   harm,
   editionChanges,
   ...data,
-  editions,
+  editions: readerEditions,
   archive,
   schema,
   requests,
@@ -549,7 +549,7 @@ const web = {
   release,
   merges,
   records: records.map(timelineRow),
-  editions,
+  editions: readerEditions,
   requests,
   health,
   checksums,

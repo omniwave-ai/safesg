@@ -44,3 +44,33 @@ class Schedule(unittest.TestCase):
             job.write(local / "health.json", {"completed":"different"})
             self.assertEqual(job.run(local, now, execute), 1)
             self.assertEqual(len(commands), 2)
+
+    def test_manual_retry_requires_exact_incomplete_receipt_and_a_new_scan(self):
+        with tempfile.TemporaryDirectory() as temp:
+            local = Path(temp)
+            now = datetime.fromisoformat("2026-12-20T08:30:00+00:00")
+            prior = "2026-12-20T06:00:42+00:00"
+            calls = []
+
+            def report(stamp, ok):
+                job.write(local / "review.json", {"run": {"started": stamp, "finished": stamp}})
+                job.write(local / "health.json", {"completed": stamp, "cycle_ok": ok})
+                job.write(local / "status-receipt.json", {"completed": stamp, "result": "stored"})
+
+            def execute(script, *args):
+                calls.append(script)
+                report(now.isoformat(), True)
+                return 0
+
+            report(prior, False)
+            self.assertEqual(job.run(local, now, execute), 0)
+            self.assertEqual(job.run(local, now, execute, retry_incomplete="wrong"), 1)
+            self.assertEqual(job.run(local, now, lambda *a: 1, retry_incomplete=prior), 1)
+            self.assertFalse((local / "scheduler.json").exists())
+            self.assertEqual(job.run(local, now, execute, retry_incomplete=prior), 0)
+            self.assertEqual(job.run(local, now, execute, retry_incomplete=prior), 1)
+            self.assertEqual(job.run(local, now, execute, retry_incomplete=now.isoformat()), 1)
+            self.assertEqual(job.run(local, now, execute), 0)
+            self.assertEqual(calls, ["pipeline.py"])
+            self.assertEqual(job.read(local / "scheduler.json")["finished"], now.isoformat())
+            self.assertEqual(job.step(local, datetime.fromisoformat("2026-12-20T10:00:00+00:00")), "scan")

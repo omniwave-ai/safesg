@@ -15,6 +15,14 @@ ARTICLE = "https://theindependent.sg/briefing-on-personal-data"
 OTHER = "https://www.straitstimes.com/singapore/service-data"
 PRIMARY = "https://www.instructure.com/incident_update"
 DAY = "2026-12-14"
+STORY = "https://sgkopitiam.com/public-incident-update"
+STORY_BODY = (
+    f'<link rel="canonical" href="{STORY}">'
+    '<meta property="article:published_time" content="2026-11-14T11:30:00+08:00">'
+    '<article><h1>Public incident update</h1><script type="application/ld+json">'
+    '{"@type":"Article","url":"' + STORY + '","datePublished":"2026-11-09"}</script>'
+    '<div class="article-body"><p>' + "Public news report. " * 15 + "</p></div></article>"
+)
 
 
 def forbidden(url):
@@ -64,6 +72,78 @@ class ArticleAccess(unittest.TestCase):
         ) as read:
             result = pipeline.cycle(self.db, 10, 0, citations)
         return result, health.snapshot(self.db, result), read.call_count
+
+    def test_disputed_dates_stay_private_until_the_source_agrees(self):
+        self.add(STORY, "sgkopitiam")
+        result, snapshot, _ = self.run_cycle(lambda url: STORY_BODY)
+        self.assertTrue(snapshot["cycle_ok"])
+        self.assertEqual((result["fetched"], result["fetch_errors"], result["date_conflicts"]), (0, 1, 1))
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["article_dates"], {"conflicts_this_cycle": 1, "unresolved": 1})
+        self.assertNotIn(STORY.encode(), status_sync.encode(snapshot))
+        self.assertNotIn("article_dates", snapshot)
+        work = pipeline.export(self.db)[0]
+        self.assertEqual(work["next_step"], "Resolve date conflict")
+        for key in ("triage", "digest", "published"):
+            self.assertIsNone(work[key])
+        self.assertIn("2026-11-09, 2026-11-14", work["error"])
+        again, _, n = self.run_cycle(lambda url: STORY_BODY)
+        self.assertEqual((n, again["deferred_articles"], again["article_dates"]["unresolved"]), (0, 1, 1))
+        self.db.execute("UPDATE evidence SET checked=?", ((datetime.now(timezone.utc) - timedelta(days=2)).isoformat(),))
+        clear, _, _ = self.run_cycle(lambda url: STORY_BODY.replace("11-09", "11-14"))
+        self.assertEqual((clear["fetched"], clear["article_dates"]["unresolved"]), (1, 0))
+        self.assertEqual(pipeline.export(self.db)[0]["published"], "2026-11-14")
+
+    def test_date_conflict_cannot_mask_broken_pages_or_failed_sources(self):
+        self.add(STORY, "sgkopitiam")
+        _, snapshot, _ = self.run_cycle(lambda url: STORY_BODY, feed_error=True)
+        self.assertFalse(snapshot["cycle_ok"])
+        for body in (
+            STORY_BODY.replace("2026-11-09", "2099-11-09"),
+            STORY_BODY.replace("2026-11-09", "invalid"),
+            STORY_BODY.replace(STORY, STORY + "-wrong"),
+            STORY_BODY.replace("Public news report. ", ""),
+            STORY_BODY.replace("article:published_time", "unrecognised").replace("datePublished", "dateModified"),
+        ):
+            self.db.execute("DELETE FROM evidence")
+            report, snapshot, _ = self.run_cycle(lambda url: body)
+            self.assertEqual(report["date_conflicts"], 0)
+            self.assertFalse(snapshot["cycle_ok"])
+        self.add(OTHER, "straits_times")
+        def mixed(url):
+            if url == STORY:
+                return STORY_BODY
+            raise TimeoutError("connection")
+        report, snapshot, _ = self.run_cycle(mixed)
+        self.assertEqual((report["fetch_errors"], report["date_conflicts"]), (2, 1))
+        self.assertFalse(snapshot["cycle_ok"])
+        self.assertIsNone(verify.retrieval_problem(PRIMARY, direct.ArticleDateConflict("conflict"))[0])
+
+    def test_citation_and_recheck_keep_the_last_sound_evidence(self):
+        self.add(STORY, "citation", "matched")
+        with patch.object(crosscheck, "register"):
+            report, snapshot, _ = self.run_cycle(lambda url: STORY_BODY, citations=2)
+        self.assertTrue(snapshot["cycle_ok"])
+        self.assertEqual(report["citation_fetch"]["date_conflicts"], 1)
+        verify.save(self.db, STORY, DAY, "Earlier page", "Verified wording from the earlier edition. " * 3)
+        before = dict(self.db.execute("SELECT * FROM evidence").fetchone())
+        grouped = {STORY: [({"url": STORY, "published": datetime.now(direct.SGT).date().isoformat()},)]}
+        with patch.object(direct, "read", return_value=STORY_BODY):
+            result = recheck.run(self.db, grouped, 4, news_limit=2)
+        self.assertEqual((result["failed"], result["date_conflicts"]), (1, 1))
+        self.assertFalse(verify.retrieval_incomplete(result, "failed"))
+        self.assertTrue(verify.date_dispute(result["unavailable"][0]["error"]))
+        self.assertEqual(before, dict(self.db.execute("SELECT * FROM evidence").fetchone()))
+
+    def test_saved_news_dates_stay_in_review_but_authority_conflicts_still_alert(self):
+        for url, ok in [(STORY, True), (PRIMARY, False)]:
+            audit_row = dict(url=url, conflicts=["SG-0001"], status="date conflict")
+            with patch.object(crosscheck, "report", return_value=[audit_row]):
+                report, snapshot, _ = self.run_cycle(lambda _: "")
+            self.assertEqual(snapshot["cycle_ok"], ok)
+            self.assertEqual(report["article_dates"]["unresolved"], int(ok))
+            self.assertEqual(report["articles"][0]["conflicts"], ["SG-0001"])
+            self.assertNotIn(url.encode(), status_sync.encode(snapshot))
 
     def test_403_private_no_screening_then_daily_retry_and_recovery(self):
         self.add(ARTICLE)

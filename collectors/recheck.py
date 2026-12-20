@@ -82,7 +82,8 @@ def run(db, grouped, limit, news_limit=0):
             (recent if fresh else reporting if news else eligible).append(
                 (checked or "", url, origin, digest, day, title)
             )
-    count = errors = blocked = 0
+    count = errors = 0
+    isolated = dict(blocked_articles=0, date_conflicts=0)
     priority = sorted(recent)[:min(limit, 4)]
     for _, url, origin, baseline, day, title in (
         priority + sorted(eligible)[:limit] + sorted(reporting)[:news_limit]
@@ -105,10 +106,9 @@ def run(db, grouped, limit, news_limit=0):
         except Exception as exc:
             errors += 1
             state = "unavailable"
-            error = type(exc).__name__ + " " + str(exc)[:100]
-            if verify.denied_article(url, exc):
-                blocked += 1
-                error = verify.ARTICLE_DENIED
+            kind, error = verify.retrieval_problem(url, exc)
+            if kind:
+                isolated[kind] += 1
         with db:
             db.execute(
                 "INSERT OR REPLACE INTO revisions VALUES(?,?,?,?,?,?,?)",
@@ -154,7 +154,7 @@ def run(db, grouped, limit, news_limit=0):
         recent_attempts=len(priority),
         news_attempts=min(len(reporting), news_limit) + sum(direct.publisher(r[2])[1] != "primary" for r in priority),
         failed=errors,
-        blocked_articles=blocked,
+        **isolated,
         unavailable=problems,
         changes=changes,
     )

@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-19.7",
+  "basis_edition": "2026-12-19.9",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -875,11 +875,11 @@
       ]
     },
     "SG-1283": {
-      "revision": "7f1cf4af91f039368624c1b8b6dc3396af1f9282697c8ae79b3c36192d40928e",
+      "revision": "c4509c0a247b64c8d757425cb8c7769d0be6b590be8ac097bffb44e7e3d20f8f",
       "groups": [
         {
-          "group": "Vehicle finance applicants",
-          "score": 85,
+          "group": "Applicants whose stolen records included identity and vehicle financing details",
+          "score": 95,
           "sources": [
             0
           ]
@@ -934,11 +934,18 @@
       ]
     },
     "SG-1286": {
-      "revision": "71642b46764574a4d6bbe9f3fdbf8b3cc29ec6a229dac6d529267d86964b2280",
+      "revision": "9221975c759163c804e3d6cbffe1ac5813a9e7d02c4078461eb13e68a67c4cf3",
       "groups": [
         {
-          "group": "Pupils and employees with NRIC records",
+          "group": "Pupils whose names and full NRIC numbers were accessed",
           "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Staff whose files included identity details and banking, insurance or medical information",
+          "score": 89,
           "sources": [
             0
           ]
@@ -1336,13 +1343,14 @@
       ]
     },
     "SG-2013": {
-      "revision": "ccb83c0b827598cd2aba91f28c874842043c489ecefdd5cbc218af7b0c993aee",
+      "revision": "053bf94f34b15642c3573ba7be3837949e8652d4d74b15862b3061cfd215caef",
       "groups": [
         {
-          "group": "People on the mailing list",
+          "group": "Customers whose email addresses were visible to other recipients",
           "score": 35,
           "sources": [
-            0
+            1,
+            2
           ]
         }
       ]
@@ -1869,11 +1877,25 @@
       ]
     },
     "SG-3093": {
-      "revision": "67944034429e48d7b492a0ec5716b1db7175c56c0e246298b54cc356dbb88f2b",
+      "revision": "9c8126fa38178be6c390aac20da753e55f55327dfa2cd2fb987f089576fe88e3",
       "groups": [
         {
-          "group": "Customers with exposed account details",
-          "score": 71,
+          "group": "People whose email addresses appeared online",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose phone numbers appeared online",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Ripple Club members whose user IDs and password hashes appeared online",
+          "score": 67,
           "sources": [
             0
           ]
@@ -4344,10 +4366,10 @@
       ]
     },
     "SG-3395": {
-      "revision": "9083b63bcc40118018a8eae5e60109e1fced5c7603cce899d869330e941ed9ff",
+      "revision": "42d3c0aea4ff963977877a616d08d551df8ee8e6ab9c10eff034cd03e3331c2c",
       "groups": [
         {
-          "group": "Patients in the encrypted test database",
+          "group": "Patients whose ECG and treadmill test records were encrypted",
           "score": null,
           "sources": [
             0
@@ -4891,10 +4913,10 @@
       ]
     },
     "SG-5130": {
-      "revision": "dc47c12b5396271eca41817d5130ae115505d47a0e45d89e6294ed151f264964",
+      "revision": "c1fc4c845703c569bc8db8b3af233494c0bab28d0c2f031c5254998031691a71",
       "groups": [
         {
-          "group": "Employees of the three related companies",
+          "group": "Employees whose payroll files were encrypted",
           "score": null,
           "sources": [
             0

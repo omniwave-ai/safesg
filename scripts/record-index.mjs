@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 // per ID so a citation takes one small read, regardless of edition count.
 export function indexEditions(editions, root = "dist", supplements) {
   const byId = new Map();
+  const rated = new Set();
   for (const edition of editions) {
     const { version, path: folder } = edition;
     const dir = path.join(root, folder);
@@ -27,6 +28,7 @@ export function indexEditions(editions, root = "dist", supplements) {
       root,
       supplements,
     );
+    if (assessment) rated.add(version);
     for (const r of records) {
       if (!/^SG-\d{4,}$/.test(r.id)) throw Error("Invalid archive ID");
       if (!byId.has(r.id))
@@ -68,4 +70,20 @@ export function indexEditions(editions, root = "dist", supplements) {
     if (/^SG-\d+\.json$/.test(name) && !byId.has(name.slice(0, -5)))
       fs.unlinkSync(path.join(target, name));
   }
+  // A new assessment can leave the incident itself unchanged. Compare only
+  // consecutive editions that both have a supplement, using each ID's index.
+  return editions.map((edition, i) => {
+    const before = editions[i + 1]?.version;
+    if (!rated.has(edition.version)) return edition;
+    let assessmentChanges = null;
+    if (rated.has(before)) {
+      assessmentChanges = 0;
+      for (const { assessments } of byId.values()) {
+        const a = assessments?.[before],
+          b = assessments?.[edition.version];
+        if (a && b && a.index !== b.index) assessmentChanges++;
+      }
+    }
+    return { ...edition, assessmentChanges };
+  });
 }

@@ -1,4 +1,5 @@
 """Run the full pipeline once in each four-hour Singapore slot on the scanner host."""
+import argparse
 import fcntl
 import json
 import os
@@ -46,7 +47,7 @@ def step(local, now):
     return "done" if delivered(local, finished) else "deliver"
 
 
-def run(local, now, execute):
+def run(local, now, execute, *, retry_incomplete=None):
     # The pipeline also holds cycle.lock. This outer lock covers the due check.
     with (local / "schedule.lock").open("a") as lock:
         try:
@@ -54,6 +55,17 @@ def run(local, now, execute):
         except BlockingIOError:
             return 0
         action = step(local, now)
+        if retry_incomplete is not None:
+            # A manual retry must name the exact incomplete run it replaces.
+            # Recheck under both the due guard and normal delivery rules.
+            previous = read(local / "review.json").get("run", {})
+            if (
+                action != "done"
+                or previous.get("finished") != retry_incomplete
+                or read(local / "health.json").get("cycle_ok") is not False
+            ):
+                return 1
+            action = "scan"
         if action == "done":
             return 0
         if action == "incomplete":
@@ -65,7 +77,7 @@ def run(local, now, execute):
         report = read(local / "review.json")
         run_data = report.get("run", {})
         finished = run_data.get("finished")
-        if not finished or step(local, now) in ("incomplete", "scan"):
+        if not finished or finished == retry_incomplete or step(local, now) in ("incomplete", "scan"):
             return 1
         if action == "scan":
             # Preserve intermediate reports when the editorial machine is asleep.
@@ -96,4 +108,10 @@ if __name__ == "__main__":
     private = ROOT / ".local"
     if not (private / "status-secrets.json").is_file():
         sys.exit("Configure the private scanner before scheduling.")
-    sys.exit(run(private, datetime.now(SGT), execute))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--retry-incomplete", metavar="FINISHED",
+        help="Run one fresh scan for the current slot after an incomplete signed result.",
+    )
+    args = parser.parse_args()
+    sys.exit(run(private, datetime.now(SGT), execute, retry_incomplete=args.retry_incomplete))

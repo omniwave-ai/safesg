@@ -30,13 +30,17 @@ export function taskCount(r) {
 const entryCount = (n) => n + " incident" + (n === 1 ? "" : "s");
 const source = (url, text) =>
   `<a href="${esc(url)}" target=_blank rel="noopener noreferrer">${esc(text)} ↗</a>`;
-const changesText = (c) => {
+const changesText = ({ changes: c, assessmentChanges }) => {
   if (!c) return "First saved edition";
   return (
     [
       c.added && c.added + " added",
       c.revised && c.revised + " revised",
       c.removed && c.removed + " retired",
+      assessmentChanges &&
+        (assessmentChanges === 1
+          ? "1 harm assessment updated"
+          : assessmentChanges + " harm assessments updated"),
     ]
       .filter(Boolean)
       .join(" · ") || "No incident changes"
@@ -44,7 +48,7 @@ const changesText = (c) => {
 };
 function archivePage(editions, release, merges) {
   return `<h1>Dataset releases</h1>
- <p>${editions[0]?.changes ? `<b>Edition ${esc(editions[0].version)}</b> · ${changesText(editions[0].changes)}. ` : ""}Compare ${editions.length} editions or subscribe to <a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}updates.xml">updates and corrections via RSS</a>.</p>
+ <p>${editions[0]?.changes ? `<b>Edition ${esc(editions[0].version)}</b> · ${changesText(editions[0])}. ` : ""}Compare ${editions.length} editions or subscribe to <a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}updates.xml">updates and corrections via RSS</a>.</p>
  <div id="edition-changes"></div>
  ${briefs.length ? "<h2>Quarterly briefs</h2>" + briefs.map((b) => `<p><a href="${location.protocol === "file:" ? origin : ""}reports/${b.quarter.toLowerCase()}.html">${esc(b.quarter.replace("-", " "))} · ${esc(b.headline)} →</a></p>`).join("") : ""}
  <h2>Download an edition</h2>
@@ -54,11 +58,14 @@ function archivePage(editions, release, merges) {
      (
        e,
      ) => `<section class=edition><div><h2>${esc(e.version)} ${e.version === release.version ? "<small>Current</small>" : ""}</h2>
- <p>${entryCount(e.records)} · ${changesText(e.changes)}</p></div>
+ <p>${entryCount(e.records)} · ${changesText(e)}</p></div>
  <div class=edition-downloads>${[
    ["incidents.csv", "CSV"],
    ["incidents.json", "JSON"],
    ["manifest.json", "Checksums"],
+   ...(e.assessmentChanges !== undefined
+     ? [["harm.csv", "Harm ratings (CSV)"]]
+     : []),
  ]
    .map(
      ([name, title]) =>

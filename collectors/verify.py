@@ -181,6 +181,7 @@ def save(db, url, published, title, text):
 
 
 ARTICLE_DENIED = "HTTPError HTTP Error 403: Forbidden"
+ARTICLE_DATES = "Conflicting publication dates (SGT): "
 
 
 def news_article(url):
@@ -190,14 +191,29 @@ def news_article(url):
     )
 
 
-def denied_article(url, exc):
-    # An individual story may be restricted even when its feed works.
-    # Never downgrade a feed, official notice, parser or network failure.
-    return isinstance(exc, HTTPError) and exc.code == 403 and news_article(url)
+def retrieval_problem(url, exc):
+    # Only a typed, article-specific exception can be isolated from run health.
+    # A parser, network, feed or official source failure still fails the scan.
+    if news_article(url):
+        if isinstance(exc, HTTPError) and exc.code == 403:
+            return "blocked_articles", ARTICLE_DENIED
+        if isinstance(exc, direct.ArticleDateConflict):
+            return "date_conflicts", ARTICLE_DATES + str(exc)[:100]
+    return None, type(exc).__name__ + " " + str(exc)[:100]
+
+
+def date_dispute(error):
+    return bool(error and error.startswith(ARTICLE_DATES))
+
+
+def retrieval_incomplete(stats, key="fetch_errors"):
+    return stats[key] != stats["blocked_articles"] + stats.get("date_conflicts", 0)
 
 
 def cooling_down(url, checked, error):
-    if error != ARTICLE_DENIED or not checked or not news_article(url):
+    if not checked or not news_article(url):
+        return False
+    if error != ARTICLE_DENIED and not date_dispute(error):
         return False
     try:
         last = datetime.fromisoformat(checked.replace("Z", "+00:00"))
@@ -215,7 +231,8 @@ def collect(db, limit, include_index=False, citations_only=False):
         ORDER BY e.checked, c.first_seen DESC, c.url""",
         (include_index,),
     ).fetchall()
-    count = failed = blocked = deferred = 0
+    count = failed = deferred = 0
+    isolated = dict(blocked_articles=0, date_conflicts=0)
     for url, origin, checked, error in pending:
         if citations_only and (
             not direct.publisher(url)
@@ -246,10 +263,9 @@ def collect(db, limit, include_index=False, citations_only=False):
                 save(db, url, *parse(get(url)))
         except Exception as exc:
             failed += 1
-            message = type(exc).__name__ + " " + str(exc)[:100]
-            if denied_article(url, exc):
-                blocked += 1
-                message = ARTICLE_DENIED
+            kind, message = retrieval_problem(url, exc)
+            if kind:
+                isolated[kind] += 1
             with db:
                 db.execute(
                     "INSERT OR REPLACE INTO evidence(url,checked,error) VALUES(?,?,?)",
@@ -259,8 +275,8 @@ def collect(db, limit, include_index=False, citations_only=False):
     return dict(
         fetched=count - failed,
         fetch_errors=failed,
-        blocked_articles=blocked,
         deferred_articles=deferred,
+        **isolated,
     )
 
 

@@ -336,7 +336,11 @@ STORY_BODY = {
 }
 
 
-def story_day(url, soup):
+class ArticleDateConflict(ValueError):
+    """A readable, verified news page gives different publication days in SGT."""
+
+
+def story_dates(url, soup):
     """Only accept publication metadata bound to the requested article."""
     canonical = soup.select_one('link[rel="canonical"]')
     if not canonical or canonical.get("href", "").rstrip("/") != url.rstrip("/"):
@@ -362,9 +366,11 @@ def story_day(url, soup):
                 dates.add(datetime.strptime(value, "%Y-%m-%d").date().isoformat())
             else:
                 dates.add(sgt_day(value))
-    if len(dates) != 1:
-        raise ValueError("missing or conflicting article dates")
-    return dates.pop()
+    if not dates:
+        raise ValueError("missing article date")
+    if max(dates) > datetime.now(SGT).date().isoformat():
+        raise ValueError("future publication date")
+    return dates
 
 
 def article(url, body, *, previous_title=None, previous_digest=None):
@@ -415,7 +421,10 @@ def article(url, body, *, previous_title=None, previous_digest=None):
         if info[1] == "primary" or info[0] in ("Mothership", "Lianhe Zaobao")
         else soup.select_one("article") or soup.select_one("main")
     ) or soup.select_one("article")
-    notice_date = story_day(url, soup) if info[0] in STORY_BODY else None
+    # Read JSON-LD before stripping scripts, but only classify the disagreement
+    # as editorial after the headline and article body have also passed validation.
+    dates = story_dates(url, soup) if info[0] in STORY_BODY else None
+    notice_date = None
     if info[0] == "Mothership" and node is None:
         # Older articles keep the publication date in a separate header.
         node = soup.select_one(".content.home > .main-item > .content-article-wrap")
@@ -509,7 +518,11 @@ def article(url, body, *, previous_title=None, previous_digest=None):
         raise ValueError("insufficient public text")
     meta = soup.select_one('meta[property="article:published_time"]')
     stamp = re.search(r'"datePublished"\s*:\s*"([^"]+)"', body)
-    if notice_date:
+    if dates:
+        if len(dates) > 1:
+            raise ArticleDateConflict(", ".join(sorted(dates)))
+        day = dates.pop()
+    elif notice_date:
         day = notice_date
     elif meta or stamp:
         day = sgt_day(meta["content"] if meta else stamp[1])
