@@ -4,8 +4,8 @@
   "organisation": "Friends Provident International",
   "related": [],
   "sector": "Finance",
-  "title": "Online mailbox exposed insurance reports",
-  "summary": "A policyholder spotted the problem on 12 December 2017. Policyholders or their advisers downloaded 42 reports about other customers. The insurer estimated that 240 people were affected, including 11 whose policy numbers were disclosed.",
+  "title": "Friends Provident customers and advisers downloaded other policyholders’ reports",
+  "summary": "A policyholder discovered the problem on 12 December 2017. In all, 21 policyholders or advisers downloaded 42 reports. Friends Provident estimated that the reports affected 240 people, including 11 whose policy numbers appeared in them.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -34,7 +34,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international",
-      "published": "2019-09-06"
+      "published": "2019-09-06",
+      "role": "Official finding",
+      "scope": "Paragraphs 5 and 6 confirm the downloads. The customer reported the problem to the Monetary Authority of Singapore, which alerted the insurer. The decision does not say when the insurer first learned of it."
     }
   ],
   "updates": [],
@@ -53,7 +55,13 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The reports showed policyholders’ names and regions of residence. Eleven people also had their policy numbers disclosed.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+      }
+    },
     "scale": {
       "band": "Moderate",
       "basis": "Reported population",
@@ -66,7 +74,7 @@
       "Contact & identity",
       "Travel & location"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international",
@@ -109,6 +117,24 @@
       "edition": "2026-12-16.13",
       "field": "summary",
       "reason": "Paragraphs 5 and 6 distinguish the policyholder’s discovery from the insurer learning of the problem through MAS. The insurer’s exact awareness date is unclear.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC confirms that 21 policyholders or advisers downloaded 42 reports. Only 11 of the estimated 240 people affected had policy numbers disclosed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC confirms that 21 policyholders or advisers downloaded 42 reports. Only 11 of the estimated 240 people affected had policy numbers disclosed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC confirms that 21 policyholders or advisers downloaded 42 reports. Only 11 of the estimated 240 people affected had policy numbers disclosed.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-friends-provident-international"
     }
   ],

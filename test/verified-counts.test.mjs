@@ -1725,3 +1725,56 @@ test("December 20 separates IKEA reviews from the earlier mailing and counts SLF
       assert(row.sources.some((s) => s.url === url && s.published));
   }
 });
+
+test("December 20 historical review separates public access, downloads and notification dates", () => {
+  const read = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return {
+      rows: new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r])),
+      notices: new Map(JSON.parse(files["notices.json"]).map((n) => [n.id, n.review])),
+    };
+  };
+  const before = read("2026-12-20.1");
+  const after = read("2026-12-20.2");
+  assert.equal(after.rows.size, 413);
+  assert.equal(before.rows.size, after.rows.size);
+  const changed = new Set(["SG-1296", "SG-5109", "SG-3237", "SG-5162", "SG-3204"]);
+  for (const [id, previous] of before.rows) {
+    const row = after.rows.get(id);
+    if (id !== "SG-1296")
+      assert.deepEqual(after.notices.get(id), before.notices.get(id));
+    if (!changed.has(id)) {
+      assert.deepEqual(row, previous);
+      continue;
+    }
+    assert.notDeepEqual(row, previous);
+    assert.deepEqual(row.impact, previous.impact);
+    assert.equal(row.disclosed, previous.disclosed);
+    assert.equal(row.regulatory.published, previous.regulatory.published);
+    assert.deepEqual(row.profile, derive(row, row.profile.facts));
+    for (const url of Object.values(row.citations))
+      assert(row.sources.some((s) => s.url === url && s.published));
+  }
+  const algas = after.rows.get("SG-1296");
+  assert.equal(algas.profile.exposure, "Copied or taken");
+  assert(algas.information.includes("Bank details"));
+  assert.equal(after.notices.get(algas.id).stage, "Contact confirmed");
+  assert.equal(algas.notified, null);
+  const metro = after.rows.get("SG-5109");
+  assert(metro.sources.some((s) => s.publisher === "The Straits Times" &&
+    s.published === "2016-04-21"));
+  const income = after.rows.get("SG-3237");
+  assert.equal(income.occurred, "2017-06-05");
+  assert.equal(income.regulatory.notified_pdpc, "2017-06-30");
+  assert.equal(income.notified, null);
+  assert.equal(income.impact.value, 214);
+  const payroll = after.rows.get("SG-5162");
+  assert.equal(payroll.profile.exposure, "Publicly disclosed");
+  assert.equal(payroll.impact.value, 308);
+  assert.match(payroll.geography.population_group, /employees and dependants/);
+  const reports = after.rows.get("SG-3204");
+  assert.equal(reports.profile.exposure, "Copied or taken");
+  assert.equal(reports.impact.qualifier, "about");
+  assert.equal(reports.impact.value, 240);
+  assert.equal(reports.discovered, null);
+});

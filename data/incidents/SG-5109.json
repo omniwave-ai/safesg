@@ -4,8 +4,8 @@
   "organisation": "Metro",
   "related": [],
   "sector": "Retail",
-  "title": "Retailer confirmed that customer details appeared online",
-  "summary": "Metro traced information posted online to its customer database. The PDPC placed the leak before July 2014 and considered the company’s later security arrangements separately.",
+  "title": "Metro customer details appeared online",
+  "summary": "Metro traced the published data to its customer database. The details included names, NRIC numbers, dates of birth, mobile numbers, email addresses and Facebook user IDs. Metro told the PDPC that 445 customers or website users were affected.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -37,7 +37,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-metro",
-      "published": "2016-04-21"
+      "published": "2016-04-21",
+      "role": "Official finding",
+      "scope": "Paragraphs 3 to 8 identify the source of the data and describe its discovery online in March 2015. The PDPC placed the leak before July 2014. It did not establish the exact day the data left Metro’s systems."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/singapore-privacy-watchdog-fines-and-warns-11-organisations-for-data-breaches",
+      "published": "2016-04-21",
+      "role": "Original investigation",
+      "scope": "The newspaper named Metro among the organisations the PDPC warned on 21 April 2016. Its report covers several separate cases."
     }
   ],
   "updates": [],
@@ -101,12 +110,36 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-metro"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.2",
+      "reason": "The decision identifies the exposed fields and distinguishes the leak from its later discovery online.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-metro"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.2",
+      "reason": "The decision identifies the exposed fields and distinguishes the leak from its later discovery online.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-metro"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.2",
+      "reason": "The additional report covers the warning. It provides no new population figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-metro"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-metro",
     "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/singapore-privacy-watchdog-fines-and-warns-11-organisations-for-data-breaches",
+        "relation": "Context",
+        "note": "The report confirms the warning and gives no breakdown of the affected users by country."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Other figures only"
   }

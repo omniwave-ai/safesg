@@ -4,14 +4,15 @@
   "organisation": "NTUC Income",
   "related": [],
   "sector": "Finance",
-  "title": "Printing errors exposed personal data",
-  "summary": "A printing error exposed the details of just over 200 people. Some clients received someone else’s policy letter on the back of their own.",
+  "title": "NTUC Income customers received other people’s policy letters",
+  "summary": "On 5 June 2017, NTUC Income printed letters for different customers on opposite sides of the same sheet. The PDPC’s detailed decision counts 214 affected clients in a print run of 426 letters. The insurer notified the PDPC on 30 June.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
     "Names",
     "Addresses",
-    "Financial data"
+    "Financial data",
+    "Account information"
   ],
   "impact": {
     "value": 214,
@@ -20,21 +21,23 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2017-06-05",
   "discovered": null,
   "notified": null,
   "regulatory": {
     "published": "2018-05-02",
     "outcome": "Financial penalty",
     "penalty_sgd": 10000,
-    "notified_pdpc": null,
+    "notified_pdpc": "2017-06-30",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
   },
   "sources": [
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
-      "published": "2018-05-02"
+      "published": "2018-05-02",
+      "role": "Authority statement",
+      "scope": "Paragraphs 3 and 4 distinguish the print run on 5 June 2017, a customer’s complaint to the PDPC on 21 June and the insurer’s report to the PDPC on 30 June. The website lists 2 May 2018 as the publication date. The decision itself is dated 3 May."
     },
     {
       "url": "https://www.straitstimes.com/tech/privacy-watchdog-fines-three-insurers-highlights-serious-lapses-in-new-advisory",
@@ -53,12 +56,19 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+    "notified_pdpc": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "All three kinds of letter showed the customer’s name, home address and policy type. Premium reminders also showed the policy number and premium. Cancellation letters included policy and endorsement numbers. Letters about policies customers chose not to take up listed only the first three details.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+      }
+    },
     "scale": {
       "band": "Moderate",
       "basis": "Reported population",
@@ -68,6 +78,7 @@
     },
     "groups": [
       "Finance",
+      "Account access",
       "Contact & identity"
     ],
     "exposure": "Access or sharing",
@@ -144,6 +155,42 @@
       "field": "figures",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05",
       "reason": "Separated components or earlier measures from the full population. 426 letters."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC describes a double-sided printing error and lists the information in each type of policy letter.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC describes a double-sided printing error and lists the information in each type of policy letter.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC describes a double-sided printing error and lists the information in each type of policy letter.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-20.2",
+      "reason": "Paragraphs 4 and 8 date the printing error to 5 June 2017.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "field": "regulatory",
+      "edition": "2026-12-20.2",
+      "reason": "Paragraph 3 dates the insurer’s voluntary notification to 30 June 2017. The customer’s complaint came nine days earlier.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC describes a double-sided printing error and lists the information in each type of policy letter.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ntuc-income-2018-05"
     }
   ],
   "geography": {

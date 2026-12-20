@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.1",
+  "basis_edition": "2026-12-20.2",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -1106,14 +1106,22 @@
       ]
     },
     "SG-1296": {
-      "revision": "0d6567eebe09e0e7b68c03e2dfe8f3b3d49dd7c89ca6561bfaa25c8ce88e1ce9",
+      "revision": "bd60e576d5321557f1c575046d853283c4fa5fec35d647fe32be8241d4f62f52",
       "groups": [
         {
-          "group": "Staff with identification copies",
-          "score": 85,
+          "group": "Employees whose identity documents and bank details were copied",
+          "score": 95,
           "sources": [
             0
           ]
+        },
+        {
+          "group": "Next of kin whose contact details were copied",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
         }
       ]
     },
@@ -2598,18 +2606,18 @@
       ]
     },
     "SG-3204": {
-      "revision": "190b6cb602e715b8cd79070876518200a60117e0098da4035d3a1eeae061f2a9",
+      "revision": "1767aae739a422ea7e492ee288f86abb544a10a39eff50b4685f0cb7e453da52",
       "groups": [
         {
-          "group": "People named in other customers’ insurance reports",
-          "score": 49,
+          "group": "Policyholders whose names and regions of residence were downloaded",
+          "score": 55,
           "sources": [
             0
           ]
         },
         {
-          "group": "Customers with policy numbers disclosed",
-          "score": 49,
+          "group": "Policyholders whose names, regions of residence and policy numbers were downloaded",
+          "score": 70,
           "sources": [
             0
           ]
@@ -2884,11 +2892,25 @@
       ]
     },
     "SG-3237": {
-      "revision": "355048e640948c967bd7c3e55f36c7613ea2db48232e711cf73cf8fda72048a6",
+      "revision": "2118190e5066288d3dff57bb6dc16fadcef75961800b64ef44b48987bbfd28ce",
       "groups": [
         {
-          "group": "Customers whose policy letters reached others",
+          "group": "Customers whose premium reminders were printed on the back of other customers' letters",
           "score": 64,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Customers whose cancellation letters were printed on the back of other customers' letters",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Customers whose letters about policies they declined were printed on the back of other customers' letters",
+          "score": 55,
           "sources": [
             0
           ]
@@ -4800,11 +4822,11 @@
       ]
     },
     "SG-5109": {
-      "revision": "ea70606539f7d282ecaa96e6f61cb285699145a3c80fe28c7c56c90b774d7e5d",
+      "revision": "e21ce7aeb30a8dddc4c16f7cad141193c475dba7123a86390281ecf6d5242caf",
       "groups": [
         {
-          "group": "Customers with identity data posted online",
-          "score": 85,
+          "group": "Customers and website users whose identity numbers and personal details were published online",
+          "score": 90,
           "sources": [
             0
           ]
@@ -5220,25 +5242,18 @@
       ]
     },
     "SG-5162": {
-      "revision": "8bca0f7aeecb0311a473ae1f42404d0aa506ce8180facaa4f76233019aa133ba",
+      "revision": "b5527781e098a68908987cd57015a9a18fd4aa1ab5a0df2ee79b5836a23f686c",
       "groups": [
         {
-          "group": "Employees whose bank details and salaries appeared in a payroll file",
-          "score": 81,
+          "group": "Employees whose identity numbers, salaries and bank details were made public",
+          "score": 100,
           "sources": [
             0
           ]
         },
         {
-          "group": "Dependants with contact numbers in the payroll file",
-          "score": 52,
-          "sources": [
-            0
-          ]
-        },
-        {
-          "group": "People with identity information in the payroll repository",
-          "score": 85,
+          "group": "Dependants whose identity numbers, birth dates and contact numbers were made public",
+          "score": 90,
           "sources": [
             0
           ]

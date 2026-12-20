@@ -6,8 +6,8 @@
     "Roche"
   ],
   "sector": "Technology",
-  "title": "Payroll information was placed in a public repository",
-  "summary": "The file covered 308 current and former Roche employees and their dependants. Employee records included salaries and bank accounts. Dependant records included contact numbers.",
+  "title": "Worksmartly made Roche payroll records public for five days",
+  "summary": "A Worksmartly employee accidentally made a payroll file public from 28 February to 3 March 2020. It covered 308 people in total, including current and former Roche employees and their dependants. The repository containing the file was downloaded 11 times.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -42,7 +42,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly",
-      "published": "2020-11-24"
+      "published": "2020-11-24",
+      "role": "Official finding",
+      "scope": "Paragraphs 4 to 7 say the file was publicly accessible. The repository logs show 23 accesses and 11 downloads. Those figures do not count distinct people."
     }
   ],
   "updates": [],
@@ -64,7 +66,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Copied or taken"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "Employees and dependants had names, identity numbers and dates of birth in the file. Employee records also included addresses, work emails, job details, salary and bank account numbers. Dependant records included contact numbers.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly"
+      }
     },
     "scale": {
       "band": "Moderate",
@@ -79,7 +85,7 @@
       "Contact & identity",
       "Work & education"
     ],
-    "exposure": "Copied or taken",
+    "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly",
@@ -153,14 +159,38 @@
       "field": "information",
       "reason": "Paragraph 5(b) lists contact numbers for dependants. The bank and salary details in paragraph 5(a) applied to employees.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC confirms five days of public access. Its decision distinguishes the details recorded for employees from those recorded for dependants.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC confirms five days of public access. Its decision distinguishes the details recorded for employees from those recorded for dependants.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.2",
+      "reason": "The PDPC confirms five days of public access. Its decision distinguishes the details recorded for employees from those recorded for dependants.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.2",
+      "reason": "Paragraph 5 counts 308 employees and dependants together.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-retention-limitation-obligations-by-worksmartly",
-    "basis": "Staff covered by the Roche Singapore payroll service. The service is based in Singapore. Residence was not reported.",
+    "basis": "The 308 people include current and former employees of Roche Singapore and their dependants. The decision gives no breakdown by residence.",
     "comparisons": [],
     "scope": "Singapore service",
     "population_scope": "Singapore service",
-    "population_group": "Staff covered by the Roche Singapore payroll service"
+    "population_group": "Roche employees and dependants in the payroll file"
   }
 }

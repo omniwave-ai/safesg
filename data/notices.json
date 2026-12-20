@@ -417,5 +417,16 @@
       "https://www.straitstimes.com/singapore/ikea-customer-info-exposed-after-data-breach-at-third-party-vendor-yotpo",
       "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826"
     ]
+  },
+  "SG-1296": {
+    "reviewed": "2026-12-20",
+    "stage": "Contact confirmed",
+    "who": "Algas Engineering notified affected employees. The files covered 70 current and 430 former staff.",
+    "what": "The files included identity documents, passport numbers, bank account numbers and contact details for employees and their next of kin.",
+    "action": "If someone asks you to confirm a salary payment or change your bank details, call your employer using a number you already know. Check your bank statements for unfamiliar transactions.",
+    "help": "Contact Algas Engineering to ask which records concerned you. Report unfamiliar transactions directly to your bank.",
+    "sources": [
+      "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-algas-engineering-pte-ltd"
+    ]
   }
 }
