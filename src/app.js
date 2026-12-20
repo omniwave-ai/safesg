@@ -12,7 +12,7 @@ import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
 import { batches, cancelPreload } from "./batches.js";
 import { dateLabel, statuses, timelineChart } from "./timeline-chart.js";
-import { heading, registerSize, story } from "./heading.js";
+import { heading, incidentPath, registerSize, story } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
 import {
   bindContribution,
@@ -511,7 +511,7 @@ content.addEventListener("click", (event) => {
   if (row && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
     returnTo = {
       url: location.hash,
-      id: row.hash,
+      id: row.getAttribute("href"),
       selector: row.closest(".followups") ? ".followups a" : returnLinks,
       offset: row.closest(".data-scroll")?.scrollLeft,
       shown: Number(row.closest("[data-shown]")?.dataset.shown) || 0,
@@ -600,7 +600,7 @@ function present(page, p, r) {
   if (lead) lead.after(...warningNodes());
   if (returnTo?.url === location.hash) {
     const previous = [...content.querySelectorAll(returnTo.selector)].find(
-      (a) => a.hash === returnTo.id,
+      (a) => a.getAttribute("href") === returnTo.id,
     );
     const scroller = previous?.closest(".data-scroll");
     const offset = returnTo.offset;
@@ -668,8 +668,10 @@ function directory(page, p, resume) {
       ? 3
       : 0;
   const latest = patterns ? [] : highlights(records, recentDay());
-  title(patterns ? "Patterns in the data" : "Data breaches linked to Singapore");
-  content.innerHTML = `${heading(records, end, latest, patterns)}
+  title(
+    patterns ? "Patterns in the data" : "Data breaches linked to Singapore",
+  );
+  content.innerHTML = `${heading(records, end, latest, patterns, undefined, !!payload.compact)}
  <div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
  <div id="chart"></div>
  <div class="tools filter-row">${searchBox()}
@@ -747,7 +749,7 @@ function directory(page, p, resume) {
     interval: patterns ? String(metric) : null,
   });
   function sync() {
-    content.querySelectorAll(".followups a").forEach((link) => {
+    content.querySelectorAll('.followups a[href^="#"]').forEach((link) => {
       link.href = pack(link.hash.slice(1).split("?")[0], params());
     });
     const url = pack(page, params());
@@ -1060,7 +1062,20 @@ function directory(page, p, resume) {
         }
         const link = document.createElement("a");
         link.className = "item";
-        link.href = pack(r.id, params());
+        // A filtered list keeps its context on return. The default timeline goes
+        // to the same permalink readers find in the sitemap.
+        const plain =
+          !patterns &&
+          listed &&
+          period === defaultPeriod &&
+          sort === "newest" &&
+          !bin &&
+          !sector.value &&
+          !state.value &&
+          !field.value &&
+          !q.value.trim();
+        link.href =
+          payload.compact && plain ? incidentPath(r) : pack(r.id, params());
         link.innerHTML = story(r, { mode, sort, period });
         return { parent: section, node: link, target: link };
       },

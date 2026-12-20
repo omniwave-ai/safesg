@@ -52,7 +52,7 @@ import {
 import { singaporeDay } from "../src/advisories.js";
 import { highlights } from "../src/reading.js";
 import { timelineChart } from "../src/timeline-chart.js";
-import { heading, registerSize, story } from "../src/heading.js";
+import { heading, incidentPath, registerSize, story } from "../src/heading.js";
 import { detail } from "../src/detail.js";
 const read = (f) => fs.readFileSync(f, "utf8");
 const icons = createRequire(import.meta.url)("@untitled-ui/icons-react");
@@ -362,7 +362,7 @@ for (const file of fs.readdirSync(dir + "organisations")) {
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a href="../index.html">← SafeSG</a>${detail(
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css"><article class="wrap detail"><a class="return" href="../index.html">← Back to SafeSG timeline</a>${detail(
       r,
       release.version,
       records,
@@ -372,11 +372,12 @@ for (const r of records)
         `href="#organisations?id=${r.id}"`,
         `href="../organisations/${organisationSlug(r.organisation)}.html"`,
       )
+      .replaceAll('href="#method"', 'href="../methodology"')
       .replaceAll('href="#guide"', 'href="../guide"')
       .replaceAll(
         'href="#',
         'href="../index.html#',
-      )}</article>${footer(r.id)}</html>`,
+      )}<div class="downloads"><a href="../api/v1/incidents/${r.id}.json" download>Download record (JSON)</a></div></article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
   write(
@@ -438,13 +439,7 @@ const recent = select(records, release.through, {
   period: fourWeeks,
 });
 const news = highlights(records, singaporeDay());
-const first = heading(records, format(release.through), news, false, marks)
-  .replace(/href="#(SG-\d+)"/g, 'href="incidents/$1.html"')
-  .replace(
-    /href="#(notices|sources|archive)"/g,
-    (_, page) =>
-      'href="' + (page === "archive" ? "read.html#sources" : page) + '"',
-  );
+const first = heading(records, format(release.through), news, false, marks);
 // The date summary and counts reserve the same space as the enhanced controls.
 const daily = buckets(recent, release.through, "listed", fourWeeks);
 const groups = Map.groupBy(recent.slice(0, 25), (r) =>
@@ -466,7 +461,7 @@ ${registerSize(records.length, format(release.through))}
       const count = recent.filter((r) =>
         listingDate(r).startsWith(month),
       ).length;
-      return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="incidents/${r.id}.html">${story(r, { eager: i < 2, library: marks })}</a>`).join("")}</section>`;
+      return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="${incidentPath(r)}">${story(r, { eager: i < 2, library: marks })}</a>`).join("")}</section>`;
     })
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div></div>`;

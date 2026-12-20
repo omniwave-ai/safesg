@@ -1,29 +1,36 @@
 {
   "Beyond The Vines confirms customer data downloaded from Yotpo": {
     "headline": "Beyond The Vines says customer data was downloaded from Yotpo",
-    "caption": "The download from Yotpo included Singapore shoppers’ email addresses"
+    "caption": "The download from Yotpo included Singapore shoppers’ email addresses",
+    "recent": "Shoppers’ email addresses and, for some, phone numbers and order details"
   },
   "MyRepublic mobile customer support breach exposes identity and contact details": {
     "headline": "MyRepublic breach exposed some mobile customers’ ID and contact details",
-    "caption": "The exposed records included mobile customers’ NRIC or FIN numbers"
+    "caption": "The exposed records included mobile customers’ NRIC or FIN numbers",
+    "recent": "Some mobile customers’ NRIC or FIN numbers and contact details"
   },
   "Seedly breach exposes financial records for some former expense tracker users": {
     "headline": "Seedly breach exposed financial records of some former expense tracker users",
-    "caption": "The breach exposed balances and transactions for some users who linked accounts"
+    "caption": "The breach exposed balances and transactions for some users who linked accounts",
+    "recent": "Balances and transactions for some customers with linked accounts"
   },
   "Robinsons warns loyalty customers about possible exposure at Yotpo": {
     "headline": "Robinsons warns loyalty members their data may have been exposed at Yotpo",
-    "caption": "The breach at Yotpo may have exposed members’ contact and order details"
+    "caption": "The breach at Yotpo may have exposed members’ contact and order details",
+    "recent": "Loyalty members’ contact and order details may have been exposed"
   },
   "Drinkies.sg breach may affect about 38,000 people": {
-    "caption": "The company could not confirm whether the download included personal data"
+    "caption": "The company could not confirm whether the download included personal data",
+    "recent": "About 38,000 people may be affected. Personal data exposure is unconfirmed."
   },
   "Booking system breach affects about 80,000 Chan Brothers customers": {
-    "caption": "Customer data was taken from a provider’s booking system"
+    "caption": "Customer data was taken from a provider’s booking system",
+    "recent": "Booking data was taken, affecting about 80,000 customers across two brands"
   },
   "Swee Lee customer details downloaded from a service provider": {
     "headline": "Swee Lee customer details were downloaded from a service provider",
-    "caption": "Customer details were downloaded from a service provider"
+    "caption": "Customer details were downloaded from a service provider",
+    "recent": "Customer names, email addresses or phone numbers were downloaded"
   },
   "Parking.sg reports access to 47,820 parking sessions": {
     "caption": "Records of 47,820 parking sessions were accessed without permission"

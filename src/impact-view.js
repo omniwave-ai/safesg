@@ -1,3 +1,4 @@
+import { harmLabel } from "./harm-label.js";
 import { origin, personalHarmPath } from "./pages.js";
 import { brand } from "./reading.js";
 import {
@@ -62,16 +63,17 @@ export function profileDetail(r, cite) {
         `<p>${esc(n.provider)} → ${esc(n.service)}${cite(n.source, "Provider link")}</p>`,
     )
     .join("");
-  return `<section class="ip-card"><div class="ip-title"><h2>Scope and impact</h2><a href="#method">How we assess harm ↗</a></div>
+  return `<section class="ip-card"><div class="ip-title"><h2>Scope and impact</h2><a href="#method">Rating rules ↗</a></div>
  <div class="ip-scale"><div><span>People affected</span><strong>${esc(people)}</strong>${secondary}${s.people ? `<small>${esc(scopeLabel(g.population_scope))}</small>` : ""}${s.source ? cite(s.source, "Scale") : ""}</div>
  <div><span>Exposure</span><strong>${esc(p.exposure)}</strong>${p.exposure === "Possible exposure" && p.confidence === "Possible" ? "" : "<small>" + esc(p.confidence) + "</small>"}${cite(p.source, "Exposure")}</div>
- <div><span>Potential privacy harm</span><strong>${esc(p.severity)}</strong>${p.severity === "Unassessed" ? "" : "<small>Provisional SafeSG rating</small>"}</div></div>
+ <div><span>Potential privacy harm</span><strong>${esc(harmLabel(r))}</strong>${p.severity === "Unassessed" ? "" : "<small>Provisional SafeSG rating</small>"}</div></div>
  <div class="geo-evidence"><h3>Who was affected?</h3>
  <p>${esc(g.basis)}${cite(g.source, "Geographic evidence")}</p>
  ${g.comparisons.length ? `<details><summary>Compare sources (${g.comparisons.length})</summary>${g.comparisons.map((c) => `<p><b>${esc(c.relation)}</b> · ${esc(c.note)}${cite(c.source, "Comparison")}</p>`).join("")}</details>` : ""}</div>
  ${f.scope_note ? `<p class="scope-note"><b>What the source establishes</b> · ${esc(f.scope_note.label)}${cite(f.scope_note.source, "Scope")}</p>` : ""}
  <p>${esc(p.reason)}${p.information_source ? cite(p.information_source, "Information types") : ""}</p>
  ${p.possible ? `<p><b>Possible consequence</b> · ${esc(p.possible)}.</p>` : ""}
+ <p class="harm-explainer"><a href="${origin + personalHarmPath}">How we’re testing a personal harm score →</a></p>
  ${reported ? `<h3>Reported effects</h3>${reported}` : ""}
  ${links ? `<h3>Provider and service</h3>${links}` : ""}
 </section>`;
@@ -104,13 +106,13 @@ export const methodology = `<h1>Methodology</h1>
 <p>Possible totals, upper bounds and figures for people at risk stay unclassified. When sources identify multiple groups, we may use one explicitly documented group for the chart. Its label and the other reported figures remain visible on the incident page. A lower bound can establish the top band if it already reaches one million. Estimates retain their qualifier. Counts may include other countries. A Singapore service does not establish residency. We never add overlapping groups or sum people across incidents.</p>
 <h2>Potential harm to a person</h2>
 <p>The labels are SafeSG’s interpretation of the recorded fields and circumstances. We draw on <a href="https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf">ENISA’s severity guidance</a> for data context, identifiability and the circumstances of exposure. These labels have no official standing. We do not calculate ENISA scores.</p>
-<ul><li><b>Unassessed</b> covers possible exposure, missing or uncertain data types and loss of use or alteration without evidence of disclosure. Unassessed incidents can still cause serious harm.</li>
+<ul><li><b>Insufficient information</b> (Unassessed in the data) covers possible exposure, missing or uncertain data types and loss of use or alteration without evidence of disclosure. Unassessed incidents can still cause serious harm.</li>
 <li><b>Very high</b> requires copying, sale listings or public release, an identifying field and a combination of sensitive categories, or named health information.</li>
 <li><b>High</b> requires an identifying field alongside a sensitive category. An identity document can meet both conditions.</li>
 <li><b>Low</b> requires an explicitly limited audience and only a name or contact field.</li>
 <li><b>Moderate</b> covers other documented exposure with identifying, sensitive, location, image or account information. Other cases remain unassessed.</li></ul>
 <p>Identifying fields are names, identity documents, email addresses and contact details. Sensitive categories here are identity documents, financial data, bank details, health context and password data. Bank details and financial data count as one category. These are broad proxies. Different fields may concern different subsets. Protections, ease of identification, audience and subsequent misuse need editorial review.</p>
-<aside class="harm-pilot"><strong>Research pilot</strong><p>We’re testing five factors to understand how a breach can affect one person. See how they apply to Singapore’s HIV Registry disclosure.</p><a href="${origin + personalHarmPath}">Explore the five factors →</a></aside>
+<aside class="harm-pilot"><strong>Research pilot</strong><p>We’re testing a four-factor score for each affected group. See how it works in Singapore’s HIV Registry case.</p><a href="${origin + personalHarmPath}">How the pilot works →</a></aside>
 <h2>How we use VERIS</h2><p>The <a href="https://github.com/vz-risk/veris">VERIS schema</a> guides our questions about the actor, action, asset and effect. SafeSG uses independent categories. These records are not validated VERIS exports. VERIS and Verizon do not endorse this project.</p>
 <details class="explain"><summary>How to read the categories</summary><p><b>Possession</b> indicates possible exposure. It cannot establish that anyone read the data. <b>Confidentiality</b> means actual access or disclosure. <b>Availability</b> covers lost access. <b>Integrity</b> covers unauthorised changes. An unknown value means the review could not establish that fact.</p></details>
 <h2>What the evidence supports</h2><p><a href="https://verisframework.org/attributes.html">VERIS</a> informs how we distinguish access or disclosure, loss of control, alteration and loss of use. Publicly disclosed means personal data appeared in public. A public listing for sale does not establish that a sale took place. The harm rating is provisional. We show one principal exposure in the chart. The record retains all assessed effects.</p>
@@ -276,7 +278,7 @@ export function impactPage(root, records, params, pack, download) {
    <table id="impact-grid" aria-label="Incidents by number of people and potential privacy harm"><thead><tr><th scope=col>People</th>${levels.map((l) => `<th scope=col>${l === "Unassessed" ? "No rating" : l}</th>`).join("")}</tr></thead>
    <tbody>${bands.map(([k, , range], i) => `<tr><th scope=row><span>${i === 7 ? "No count" : k}</span><small>${range}</small></th>${grid[i].map((n, j) => tile(n, i, j)).join("")}</tr>`).join("")}</tbody></table>
    <div class="ip-key"><span>Fewer <i></i> More incidents</span><span><em></em> Missing count or rating</span></div>
-   <details class="explain"><summary>How to read the ratings</summary><p>Scale includes people affected by disruption alone. A missing rating means the evidence was insufficient to assess privacy harm. People in the reported group can face different risks. <a href="#method">See the rating rules →</a></p><p><a href="${origin + personalHarmPath}">Research pilot · How the five factors work →</a></p></details><div data-result="m"></div></section>`;
+   <details class="explain"><summary>How to read the ratings</summary><p>Scale includes people affected by disruption alone. A missing rating means the evidence was insufficient to assess privacy harm. People in the reported group can face different risks. <a href="#method">See the rating rules →</a></p><p><a href="${origin + personalHarmPath}">Research pilot · How the four factors work →</a></p></details><div data-result="m"></div></section>`;
     body.innerHTML =
       matrix +
       geo +

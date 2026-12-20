@@ -107,8 +107,9 @@ try {
     pilot.includes(
       'rel="canonical" href="' + base + 'methodology/personal-harm"',
     ) &&
-      pilot.includes("Research pilot") &&
-      pilot.toString().match(/class="factor"/g)?.length === 5,
+      pilot.includes("Research pilot v0.2") &&
+      pilot.includes("100/100") &&
+      pilot.toString().match(/class="factor"/g)?.length === 4,
     "Personal harm research pilot incomplete",
   );
   const sample = index.records[0]?.id;

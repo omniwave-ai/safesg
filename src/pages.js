@@ -15,7 +15,7 @@ export const personalHarmPath = "methodology/personal-harm";
 export const pagesMeta = {
   [personalHarmPath]: [
     "How we assess personal harm · Research pilot",
-    "See how SafeSG’s five factors apply to Singapore’s HIV Registry disclosure and why a breach can affect people differently.",
+    "See how SafeSG tests four factors to rate potential harm to a person, with a worked example from Singapore’s HIV Registry disclosure.",
   ],
   newsroom: [
     "Singapore Data Breaches for Journalists",

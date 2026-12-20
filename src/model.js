@@ -72,8 +72,8 @@ export const providerNames = (r) =>
 // PDPC decision. Keep this search synonym local to the incident.
 export const serviceNames = (r) => (r.id === "SG-5132" ? ["LingoAce"] : []);
 
-// The callout needs a full headline. The row already names the organisation.
-// Match the reviewed title exactly so a revision retires both short versions.
+// Reviewed summaries for the recent disclosures and the timeline.
+// Match the reviewed title exactly so a revision retires the short versions.
 export const timelineWording = ({ title }) =>
   Object.hasOwn(timelineCopy, title) ? timelineCopy[title] : null;
 
@@ -94,6 +94,7 @@ export function searchRecords(q) {
       r.title,
       copy?.headline,
       copy?.caption,
+      copy?.recent,
       r.summary,
       r.sector,
       r.category,

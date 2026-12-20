@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { gzipSync } from "node:zlib";
 import { records, archive, release, health } from "./load.mjs";
 import { select, fourWeeks, shift } from "../src/model.js";
+import { recentSummary } from "../src/recent.js";
 import { orderRows, highlights, recentDays } from "../src/reading.js";
 
 const html = fs.readFileSync("dist/index.html", "utf8");
@@ -71,7 +72,9 @@ try {
             json: { edition: "other", record: { id: "unexpected" } },
           });
       }
-      return route.fulfill({ path: "dist/" + f });
+      // Cloudflare serves canonical incident routes without the .html suffix.
+      const canonical = /^incidents\/SG-\d+$/.test(f);
+      return route.fulfill({ path: "dist/" + f + (canonical ? ".html" : "") });
     });
     const go = async (hash, selector) => {
       await p.goto(origin + "#" + hash);
@@ -162,6 +165,23 @@ try {
     )
       assert.deepEqual(await ids(), ["SG-0026", "SG-3225"]);
     await p.click("#reset");
+    // Default results open the permanent page. A custom range retains
+    // the in-page reader and its cancellable fetch.
+    if (hasRecent) {
+      assert.match(
+        await rows.first().getAttribute("href"),
+        /^\/incidents\/SG-\d+$/,
+      );
+      await rows.first().click();
+      await p.waitForSelector(".detail .ip-card");
+      assert.equal(
+        await p.getAttribute('link[rel="canonical"]', "href"),
+        "https://breaches.01-digital.com" + new URL(p.url()).pathname,
+      );
+      await p.goBack();
+      await p.waitForSelector("#rows .item");
+    }
+    await p.click('[data-h="0"]');
     mode = "delay";
     await rows.first().click();
     await p.waitForSelector(".load-message:visible");
@@ -352,6 +372,19 @@ try {
     await search.scrollIntoViewIfNeeded();
     const top = await inputTop();
     const highlightsBefore = await links.allTextContents();
+    for (const [i, x] of highlights(records, release.through).entries()) {
+      const a = links.nth(i);
+      assert.equal(await a.getAttribute("href"), "/incidents/" + x.record.id);
+      assert.equal(await a.getAttribute("data-status"), x.record.status);
+      assert((await a.locator(".recent-effect").innerText()).trim());
+      assert(
+        (await a.locator(".recent-rating").innerText()).includes(
+          x.record.profile.severity === "Unassessed"
+            ? "Insufficient information"
+            : x.record.profile.severity,
+        ),
+      );
+    }
     await search.fill("no-such-incident-xyz");
     assert.equal(await p.locator("#rows .item").count(), 0);
     assert.equal(await p.locator("#chart .day:enabled").count(), 0);
@@ -374,9 +407,15 @@ try {
         );
       }
       assert.deepEqual(
-        await links.evaluateAll((as) => as.map((a) => a.hash.split("?")[0])),
-        highlights(records, date).map((x) => "#" + x.record.id),
+        await links.evaluateAll((as) => as.map((a) => a.pathname)),
+        highlights(records, date).map((x) => "/incidents/" + x.record.id),
       );
+      const active = highlights(records, date);
+      if (active.length)
+        assert.equal(
+          await p.innerText(".recent-summary"),
+          recentSummary(active.map((x) => x.record.status)),
+        );
       assert(await p.isVisible("#chart"));
       assert.equal(await p.locator("#trend").count(), 0);
     }

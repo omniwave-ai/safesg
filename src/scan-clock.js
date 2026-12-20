@@ -1,6 +1,7 @@
 import { jumpToRecordSection } from "./record-citation.js";
 document.addEventListener("click", jumpToRecordSection);
 import "./citation-copy.js";
+import { refreshRecent } from "./recent.js";
 import { recentDays } from "./reading.js";
 import { shift } from "./model.js";
 import { singaporeDay } from "./advisories.js";
@@ -140,11 +141,8 @@ function retireAdvice() {
   const day = singaporeDay();
   if (hosted) {
     const first = shift(day, 1 - recentDays);
-    for (const block of document.querySelectorAll(".followups")) {
-      for (const link of block.querySelectorAll("a[data-day]"))
-        if (link.dataset.day < first || link.dataset.day > day) link.remove();
-      if (!block.querySelector("a[data-day]")) block.remove();
-    }
+    for (const block of document.querySelectorAll(".followups"))
+      refreshRecent(block, first, day);
   }
   for (const card of document.querySelectorAll(".safety-note[data-until]")) {
     if (card.dataset.until < day) card.remove();

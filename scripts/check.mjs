@@ -1134,7 +1134,11 @@ try {
     );
     assert(
       html.includes('class="ip-card"') &&
-        html.includes('href="../index.html#method"'),
+        html.includes('href="../methodology"') &&
+        html.includes(
+          'href="https://breaches.01-digital.com/methodology/personal-harm"',
+        ) &&
+        html.includes('href="../api/v1/incidents/' + r.id + '.json"'),
     );
     if (r.assessment) assert(html.includes("What the evidence shows"));
     for (const s of r.sources) if (s.role) assert(html.includes(s.role));

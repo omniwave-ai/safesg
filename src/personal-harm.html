@@ -17,15 +17,15 @@ __METADATA__
       <span aria-hidden="true" class="divider">/</span>
       <a href="https://breaches.01-digital.com/methodology">Methodology</a>
     </nav>
-    <span class="pilot">Research pilot<span class="version"> · v0.1</span></span>
+    <span class="pilot">Research pilot<span class="version"> · v0.2</span></span>
   </div>
 </header>
 <main id="main">
   <div class="intro">
     <h1>How we assess personal harm</h1>
-    <p>We’re testing a 1–100 score for how seriously a breach could affect one person. The number of people affected is a separate measure.</p>
+    <p>How serious could the consequences be for someone whose details were exposed? We’re testing a score from 1 to 100 for each group of people affected. We report the size of each group separately.</p>
     <nav aria-label="On this page">
-      <a href="#factors">Five factors</a>
+      <a href="#factors">Four factors</a>
       <a href="#people">Case timeline</a>
       <a href="#references">References</a>
     </nav>
@@ -35,23 +35,25 @@ __METADATA__
       <div class="byline"><img src="MARK[Ministry of Health]" width="26" height="26" alt="">Ministry of Health <span>·</span> <time datetime="2019-01-28">28 Jan 2019</time></div>
       <h2 id="case-title">Singapore’s HIV Registry disclosure</h2>
       <p>A man who had kept unauthorised copies of registry records put them online and shared a link. The files connected names and ID numbers to HIV test results.</p>
-      <p>The score covers the <strong>14,200 people diagnosed with HIV</strong> in those records. The Ministry of Health (MOH) listed 2,400 contacts separately. Being named as a contact does not imply a diagnosis.</p>
-      <a class="arrow" href="https://breaches.01-digital.com/releases/2026-12-19.4/incidents/SG-2010">Read the case and sources ICON_ArrowUpRight</a>
+      <p>This example covers the <strong>14,200 people diagnosed with HIV</strong>. The <a href="https://www.moh.gov.sg/newsroom/unauthorised-possession-and-disclosure-of-information-from-hiv-registry/">Ministry of Health (MOH) notice</a> listed 2,400 contacts separately. It described their names, ID numbers, phone numbers and addresses. Being named as a contact does not imply a diagnosis.</p>
+      <a class="arrow" href="https://breaches.01-digital.com/releases/2026-12-19.5/incidents/SG-2010">Read the case and sources ICON_ArrowUpRight</a>
     </div>
     <aside aria-labelledby="scoretitle">
       <h3 id="scoretitle">Potential harm per person</h3>
-      <div class="score"><strong>90–100</strong><span>Very high</span></div>
-      <div class="gauge" aria-hidden="true">
-        <div class="rail"><i></i></div>
-        <div class="axis"><span>1</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-      </div>
-      <p>A person can lose the choice of when, how and with whom to share a diagnosis.</p>
-      <p class="caption">The range reflects missing evidence about individual circumstances. It does not predict the chance of harm.</p>
+      <div class="score"><strong>100/100</strong><span>Very high</span></div>
+      <p>Someone whose diagnosis was exposed could lose the choice of when and with whom to share it.</p>
+      <dl class="bands" aria-label="Score bands">
+        <div><dt>Limited</dt><dd>1–37</dd></div>
+        <div><dt>Moderate</dt><dd>38–62</dd></div>
+        <div><dt>High</dt><dd>63–87</dd></div>
+        <div><dt>Very high</dt><dd>88–100</dd></div>
+      </dl>
+      <p class="caption">The score describes potential severity. It can’t tell us how likely harm was or how many people experienced it.</p>
     </aside>
   </section>
   <section class="why" id="factors" aria-labelledby="why-title">
-    <h2 id="why-title">The five factors behind the score</h2>
-    <p>We give the most weight to <strong>what the data reveals</strong>. A phone number in a delivery list lets someone reach you. The same number next to a test result can also reveal a private diagnosis.</p>
+    <h2 id="why-title">The four factors behind the score</h2>
+    <p>We start with a dated source and check which details were exposed together. In the registry files, the combination of medical information and identifying details mattered most.</p>
     <div class="factor-grid">
       <div class="column-names" aria-hidden="true"><span>Factor</span><span>What we look for</span><span>In the HIV Registry case</span></div>
       <div class="factor">
@@ -71,25 +73,20 @@ __METADATA__
       </div>
       <div class="factor">
         <h3>ICON_ClockRewind<span>Difficulty of recovery</span></h3>
-        <p>Could a step like changing a password prevent further harm?</p>
+        <p>What could someone still do to limit the harm once their information was shared?</p>
         <p><strong>Lasting effects.</strong> Removing the files limits further access. It cannot undo what someone has already learned.</p>
       </div>
-      <div class="factor">
-        <h3>ICON_HeartHand<span>Added vulnerability</span></h3>
-        <p>Is there evidence that someone faces an extra barrier, such as needing another person’s help to act?</p>
-        <p><strong>Unknown.</strong> A diagnosis alone tells us nothing about a person’s ability to get help or protect their privacy.</p>
-      </div>
     </div>
-    <div class="explanation">
+    <div class="explanation" id="compare">
       <div>
-        <h3>Why some factors matter more</h3>
-        <p>Identification and exposure carry equal weight. Both shape who can connect the information to you. Recovery comes next because some effects last long after access ends.</p>
-        <p>Added vulnerability carries the least weight. We look for a separate barrier so we don’t count the same sensitive detail twice.</p>
+        <h3>Why this group scored 100</h3>
+        <p>All four factors reached the highest level. Anyone with the files could connect a person to a diagnosis, and taking the files offline could never fully restore that person’s privacy.</p>
+        <p>The score applies only to the group whose diagnoses were exposed. We would assess the contacts separately.</p>
       </div>
       <div>
-        <h3>Why a range of 90–100?</h3>
-        <p>We combine the five judgements into one score. Here, the last factor is unknown. We tested the full range of possibilities for it. Even the lowest result falls in the very high band.</p>
-        <p>If the range spans two bands, we show no single label. If we can’t confirm exposure, the type of information or how it identifies someone, we leave the group <strong>unassessed</strong>.</p>
+        <h3>When we leave a score blank</h3>
+        <p>We show <strong>Insufficient information</strong> if we can’t establish what was exposed, how it could identify someone or who could access it. The consequences could still be serious.</p>
+        <p>We can update the assessment if new evidence clarifies which details were involved.</p>
       </div>
     </div>
   </section>
@@ -105,6 +102,7 @@ __METADATA__
         <p>Someone might feel pressured to tell family before they’re ready. At work, they might fear discrimination. The reports establish those concerns, but don’t show how often people experienced unfair treatment.</p>
       </div>
     </div>
+    <p class="support">Outdated contact details made it harder for MOH to reach some people. Barriers like this can change the support someone needs. They don’t add points to the score.</p>
     <h3 class="timeline-title">How the disclosure unfolded</h3>
     <ol class="timeline">
       <li><time datetime="2016-05">May 2016</time><span>Police seized devices containing registry data. The man who later shared the link had kept copies.</span></li>
@@ -116,27 +114,10 @@ __METADATA__
     </ol>
     <a class="arrow advice" href="https://breaches.01-digital.com/guide">What to do if a breach affects you ICON_ArrowRight</a>
   </section>
-  <section id="compare" aria-labelledby="examples-title">
-    <h2 id="examples-title">How the same factors apply elsewhere</h2>
-    <p>Compare the first two examples. Both involve email addresses, but the audience and the ability to contain the exposure differ.</p>
-    <div class="examples">
-      <details><summary><img src="MARK[Bee Cheng Hiang]" width="28" height="28" alt=""><span>Bee Cheng Hiang <small>Email addresses visible within each batch</small></span>ICON_ChevronDown</summary>
-        <div><p>The PDPC counted 95,364 people across the mailing. Recipients could see the addresses in their own batch. An exposed address could attract unwanted messages. The PDPC found that only email addresses were involved.</p><a class="arrow" href="https://breaches.01-digital.com/releases/2026-12-19.4/incidents/SG-1018">See the record ICON_ArrowUpRight</a></div>
-      </details>
-      <details><summary><img src="MARK[Beyond The Vines]" width="28" height="28" alt=""><span>Beyond The Vines <small>Email addresses in a downloaded file</small></span>ICON_ChevronDown</summary>
-        <div><p>Someone downloaded addresses from the retailer’s provider without permission. The retailer has less control over where that copy goes. Some customers also had order details exposed and need a separate assessment.</p><a class="arrow" href="https://breaches.01-digital.com/releases/2026-12-19.4/incidents/SG-0052">See the record ICON_ArrowUpRight</a></div>
-      </details>
-      <details><summary><img src="MARK[MyRepublic]" width="28" height="28" alt=""><span>MyRepublic <small>Identity numbers and contact details</small></span>ICON_ChevronDown</summary>
-        <div><p>A caller who knows someone’s name and identity number could sound convincing when pretending to represent a service provider. The small group whose uploaded documents were exposed faces an additional risk. Its size cannot tell us the overall number affected.</p><a class="arrow" href="https://breaches.01-digital.com/releases/2026-12-19.4/incidents/SG-0049">See the record ICON_ArrowUpRight</a></div>
-      </details>
-      <details><summary><img src="MARK[Robinsons]" width="28" height="28" alt=""><span>Robinsons <small>Possible exposure at a shared provider</small></span>ICON_ChevronDown</summary>
-        <div><p>Robinsons and Beyond The Vines used the same provider. The available notice leaves open whether anyone accessed Robinsons customer details. The pilot leaves this group unassessed. Customers can still take precautions.</p><a class="arrow" href="https://breaches.01-digital.com/releases/2026-12-19.4/incidents/SG-0051">See the record ICON_ArrowUpRight</a></div>
-      </details>
-    </div>
-  </section>
   <section id="references" aria-labelledby="refs">
     <h2 id="refs">Where the method comes from</h2>
-    <p>SafeSG chose the priorities and score bands. These references informed the questions we ask. The pilot still needs independent review.</p>
+    <p>SafeSG chose the score bands. We give the most weight to what someone could learn or do with the exposed details. Identification and exposure help us judge who could put those details to use. Recovery tells us how long the consequences could last.</p>
+    <p>These sources informed our questions. We keep the exact weights private, so readers can check our reasoning but can’t reproduce every score independently.</p>
     <dl class="sources">
       <div><dt><a href="https://www.enisa.europa.eu/publications/dbn-severity">ENISA · Breach severity ICON_ArrowUpRight</a></dt><dd>The EU Agency for Cybersecurity asks what the information reveals in context, how easily it identifies someone and how the breach happened.</dd></div>
       <div><dt><a href="https://www.edpb.europa.eu/system/files/documents/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf#page=25">EDPB · Risk to individuals ICON_ArrowUpRight</a></dt><dd>Paragraphs 113–116 of the European Data Protection Board’s guidance discuss distress, long-term effects and circumstances that can make someone more vulnerable.</dd></div>
@@ -144,12 +125,13 @@ __METADATA__
       <div><dt><a href="https://verisframework.org/attributes.html">VERIS · Security attributes ICON_ArrowUpRight</a></dt><dd>VERIS helps us distinguish confirmed disclosure from possible exposure or loss of access. A service can fail without anyone seeing personal information.</dd></div>
     </dl>
     <div class="review">
-      <h3>What we still need to test</h3>
-      <p>Would two reviewers reading the same evidence reach the same conclusion? We plan to compare their assessments and test whether different priorities change the results. The live register still uses <a href="https://breaches.01-digital.com/methodology">its existing rating rules</a>.</p>
+      <h3>What changed in v0.2</h3>
+      <p>In v0.1, we scored added vulnerability as a fifth factor. We now use it to guide support and have revised the score bands. This example uses the same evidence.</p>
+      <p>The pilot still needs independent review. We’ll ask reviewers to check who belongs in each group, whether there’s enough evidence and how closely their ratings agree. The register’s <a href="https://breaches.01-digital.com/methodology">provisional incident ratings</a> use separate rules.</p>
       <a class="arrow" href="https://breaches.01-digital.com/contribute">Help check a record ICON_ArrowRight</a>
     </div>
   </section>
 </main>
-<footer><div class="top"><span>SafeSG · Research pilot v0.1</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="top"><span>SafeSG · Research pilot v0.2</span><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>

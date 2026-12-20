@@ -14,6 +14,20 @@ const archive = origin + "releases/" + release.version + "/";
 const sitemap = read("sitemap.xml");
 const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
 assert.equal(new Set(urls).size, urls.length);
+const starter = read("index.html")
+  .split('<div id="starter">')[1]
+  .split("<script id=payload")[0];
+const homeCases = [...starter.matchAll(/href="(\/incidents\/SG-\d+)"/g)];
+for (const [, path] of homeCases)
+  assert(
+    urls.includes(new URL(path, origin).href),
+    "Homepage incident missing from sitemap: " + path,
+  );
+assert.equal(
+  homeCases.length,
+  (starter.match(/data-day=|class="item"/g) || []).length,
+);
+assert(starter.includes('href="' + origin + 'methodology/personal-harm"'));
 const groups = organisations(records);
 for (const [org, rows] of groups) {
   const html = read("organisations/" + organisationSlug(org) + ".html");
@@ -63,15 +77,21 @@ const pilotPath = "methodology/personal-harm";
 // Keep edge analytics scripts out of the standalone article.
 assert(
   read("_headers").includes(
-    "/" + pilotPath + "*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform",
+    "/" +
+      pilotPath +
+      "*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform",
   ),
 );
 const pilot = read(pilotPath + ".html");
 // WebKit applies script-src to the site's empty prefetch policy.
 assert(pilot.includes("script-src " + origin + "navigation.json;"));
 assert(read("methodology.html").includes('href="' + origin + pilotPath + '"'));
-assert.equal(pilot.match(/class="factor"/g)?.length, 5);
-assert(pilot.includes("Research pilot v0.1") && pilot.includes("90–100"));
+assert.equal(pilot.match(/class="factor"/g)?.length, 4);
+assert(pilot.includes("Research pilot v0.2") && pilot.includes("100/100"));
+for (const band of ["1–37", "38–62", "63–87", "88–100"])
+  assert(pilot.includes(">" + band + "<"), band);
+assert(pilot.includes("Insufficient information"));
+assert(pilot.includes("independent review"));
 assert(pilot.includes("14,200") && pilot.includes("2,400 contacts separately"));
 assert.doesNotMatch(
   pilot,
@@ -84,7 +104,8 @@ assert.doesNotMatch(
 const examples = [
   ...pilot.matchAll(/href="[^"]*\/(releases\/[\d.-]+\/incidents\/SG-\d+)"/g),
 ];
-assert.equal(examples.length, 5);
+assert.equal(examples.length, 1);
+assert(examples[0][1].endsWith("/incidents/SG-2010"));
 // The Worker resolves archived incident links through the per-ID index.
 for (const [, path] of examples) {
   const [, version, , id] = path.split("/");

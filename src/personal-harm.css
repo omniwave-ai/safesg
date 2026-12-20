@@ -88,8 +88,7 @@ a:hover {
   text-decoration: underline;
   text-decoration-color: currentColor;
 }
-a:focus-visible,
-summary:focus-visible {
+a:focus-visible {
   outline: 3px solid #447bdb;
   outline-offset: 4px;
   border-radius: 4px;
@@ -114,8 +113,7 @@ header nav,
 .intro nav,
 .logo,
 .byline,
-.score,
-summary {
+.score {
   display: flex;
   align-items: center;
 }
@@ -274,7 +272,7 @@ aside h3 {
 .score strong {
   letter-spacing: -0.063em;
   line-height: 1.16;
-  font-size: clamp(2.125rem, 3.65vw, 2.85rem);
+  font-size: clamp(2rem, 3.65vw, 2.625rem);
   font-weight: 620;
   color: #182e56;
 }
@@ -287,53 +285,31 @@ aside h3 {
   color: #80314b;
   background: #fbe3eb;
 }
-.gauge {
-  margin: 21px 0 18px;
+.score + p {
+  margin-top: 12px;
 }
-.rail {
-  position: relative;
-  height: 10px;
-  background: linear-gradient(
-    90deg,
-    #bbd1f4 24.4%,
-    transparent 24.4% 25.6%,
-    #8eb1ed 25.6% 49.4%,
-    transparent 49.4% 50.6%,
-    #618ad8 50.6% 74.4%,
-    transparent 74.4% 75.6%,
-    #395ba7 75.6%
-  );
-  border-radius: 5px;
+.bands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 0.82rem;
 }
-.rail i {
-  position: absolute;
-  top: -4px;
-  bottom: -4px;
-  right: 0;
-  left: 89.899%;
-  border-radius: 4px;
-  background: #99274a;
-  box-shadow: 0 0 0 2px #f0f5ff;
-}
-.axis {
+.bands div {
   display: flex;
   justify-content: space-between;
-  margin-top: 7px;
-  font-size: 0.75rem;
-  font-weight: 520;
-  color: #536787;
-  line-height: 1.4;
+  gap: 4px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #fff;
+  color: #334966;
 }
-.axis span {
-  width: 2px;
-  display: flex;
-  justify-content: center;
+.bands div:last-child {
+  background: #274779;
+  color: #fff;
 }
-.axis span:first-child {
-  justify-content: flex-start;
-}
-.axis span:last-child {
-  justify-content: flex-end;
+.bands dd {
+  font-weight: 610;
 }
 aside p {
   line-height: 1.5;
@@ -347,7 +323,6 @@ aside p {
   font-size: 0.875rem;
 }
 .why > p,
-#compare > p,
 #references > p {
   max-width: 79ch;
 }
@@ -389,7 +364,7 @@ aside p {
 .timeline li,
 .human p,
 .sources dd,
-.examples p,
+.support,
 .review p {
   font-size: 0.954rem;
   line-height: 1.56;
@@ -418,6 +393,9 @@ aside p {
 }
 .human h3 {
   color: var(--accent);
+}
+.support {
+  margin-top: 16px;
 }
 .timeline-title {
   margin: 28px 0 17px;
@@ -468,54 +446,6 @@ aside p {
 .advice {
   margin-top: 22px;
 }
-.examples {
-  margin-top: 20px;
-}
-details {
-  border-top: 1px solid var(--line);
-}
-summary {
-  list-style: none;
-  gap: 14px;
-  cursor: pointer;
-  color: var(--ink);
-  font-size: 1rem;
-  font-weight: 605;
-  padding: 17px 4px;
-  line-height: 1.45;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary > span {
-  flex: 1;
-}
-summary small {
-  font-size: 0.92rem;
-  font-weight: 425;
-  color: var(--muted);
-  margin-left: 10px;
-}
-summary svg {
-  color: var(--accent);
-}
-summary:hover span,
-details[open] summary {
-  color: var(--accent);
-}
-details[open] summary svg {
-  transform: rotate(180deg);
-}
-details > div {
-  max-width: 76ch;
-  padding: 0 6px 18px 46px;
-}
-details .arrow {
-  margin-top: 8px;
-}
-#compare + section {
-  margin-top: 6px;
-}
 .sources {
   margin-top: 18px;
 }
@@ -555,6 +485,12 @@ footer {
 footer .top {
   max-width: 940px;
 }
+@media (min-width: 741px) and (max-width: 889px), (max-width: 360px) {
+  .bands div {
+    flex-direction: column;
+    gap: 0;
+  }
+}
 @media (max-width: 870px) {
   .case {
     grid-template-columns: 1.37fr 1fr;
@@ -571,9 +507,6 @@ footer .top {
   .factor svg {
     width: 18px;
     height: 18px;
-  }
-  .rail {
-    height: 9px;
   }
 }
 @media (max-width: 740px) {
@@ -663,20 +596,6 @@ footer .top {
   .sources dt a {
     display: inline-block;
     padding: 3px 0;
-  }
-  summary {
-    gap: 12px;
-    padding: 14px 1px;
-  }
-  summary small {
-    display: block;
-    margin: 2px 0 0;
-  }
-  details > div {
-    padding-left: 41px;
-  }
-  .gauge {
-    margin: 18px 0 14px;
   }
   .review {
     padding: 18px;

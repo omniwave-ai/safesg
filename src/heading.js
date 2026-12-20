@@ -1,4 +1,11 @@
-import { esc, format, dayOf, impact, fourWeeks } from "./model.js";
+import {
+  esc,
+  format,
+  dayOf,
+  impact,
+  fourWeeks,
+  timelineWording,
+} from "./model.js";
 import {
   brand,
   activity,
@@ -7,18 +14,45 @@ import {
   marketFigures,
   recentDays,
 } from "./reading.js";
+import { recentSummary } from "./recent.js";
+import { harmLabel } from "./harm-label.js";
+import { origin, personalHarmPath } from "./pages.js";
 import { reviews } from "./notices.js";
 
 export function registerSize(n, end) {
   return `<span class="register-size">${n} records in the register · ${esc(end)}</span>`;
 }
 
-// The first response and the interactive timeline share the same heading and updates.
-export function heading(_records, _end, latest, patterns = false, library) {
+// Permanent links also work before the app starts and when copied or opened in a new tab.
+export const incidentPath = (r) => "/incidents/" + r.id;
+
+function recentItem({ record: r, date }, library, hosted) {
+  const label = timelineWording(r)?.recent || caption(r);
+  const level = harmLabel(r);
+  return `<a href="${hosted ? incidentPath(r) : "#" + r.id}" data-day="${date}" data-status="${esc(r.status)}">
+    ${brand(r, { eager: true, library })}
+    <span class="recent-copy"><span class="recent-line"><b>${esc(r.organisation)}</b><time datetime="${date}">${format(date, false)}</time></span>
+      <span class="recent-effect">${esc(label)}</span></span>
+    <span class="recent-rating"><span>Potential harm</span> ${esc(level)}</span>
+    <span class="recent-arrow" aria-hidden="true">→</span>
+  </a>`;
+}
+
+export function heading(
+  _records,
+  _end,
+  latest,
+  patterns = false,
+  library,
+  hosted = !!library,
+) {
+  const summary = recentSummary(latest.map((x) => x.record.status));
   return `<section class=intro>
  <h1>${patterns ? "Patterns in the data" : "Data breaches linked to Singapore"}</h1>
- <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register. Check the sources or suggest a correction. <a class="guide-link" href="${library ? "guide" : "#guide"}">What to do after a breach →</a>`}</p>
- ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><h2 id="recent-heading">Disclosed in the past ${recentDays} days</h2>${latest.map(({ record: r, text, date }) => `<a href="#${r.id}" data-day="${date}">${brand(r, { eager: true, library })}<span><b>${format(date, false)}</b> · ${esc(text)}&nbsp;<span aria-hidden="true">→</span></span></a>`).join("")}</div>` : ""}</section>`;
+ <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register. Check the sources or suggest a correction. <a href="${hosted ? "/guide" : "#guide"}">What to do after a breach →</a>`}</p>
+ ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><div class="recent-head"><h2 id="recent-heading">Disclosed in the past ${recentDays} days</h2><span class="recent-summary">${summary}</span></div>${latest.map((item) => recentItem(item, library, hosted)).join("")}</div>` : ""}
+ ${patterns ? "" : `<p class="rating-key">These provisional ratings describe potential harm to one person. <a href="${origin + personalHarmPath}">Explore the 1–100 scoring pilot →</a></p>`}
+ </section>`;
 }
 
 export function story(
@@ -68,6 +102,7 @@ export function story(
     listed && !r.disclosed ? "PDPC publication" : "",
     r.sector,
     ...(markets.length ? markets.map((m) => m.text) : [figure]),
+    "Potential harm · " + harmLabel(r),
     hint || number(r.sourceCount ?? r.sources.length, "source"),
   ].filter(Boolean);
   return `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>
