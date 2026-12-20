@@ -73,36 +73,50 @@ assert.deepEqual(
   ]),
 );
 assert(read("robots.txt").includes("Sitemap: " + origin + "sitemap.xml"));
-const pilotPath = "methodology/personal-harm";
+const harmPath = "methodology/personal-harm";
 // Keep edge analytics scripts out of the standalone article.
 assert(
   read("_headers").includes(
     "/" +
-      pilotPath +
+      harmPath +
       "*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform",
   ),
 );
-const pilot = read(pilotPath + ".html");
+const harmPage = read(harmPath + ".html");
 // WebKit applies script-src to the site's empty prefetch policy.
-assert(pilot.includes("script-src " + origin + "navigation.json;"));
-assert(read("methodology.html").includes('href="' + origin + pilotPath + '"'));
-assert.equal(pilot.match(/class="factor"/g)?.length, 4);
-assert(pilot.includes("Research pilot v0.2") && pilot.includes("100/100"));
+assert(harmPage.includes("script-src " + origin + "navigation.json;"));
+assert(read("methodology.html").includes('href="' + origin + harmPath + '"'));
+assert.equal(harmPage.match(/class="factor"/g)?.length, 4);
+assert(
+  harmPage.includes("SafeSG harm score v0.2") && harmPage.includes("100/100"),
+);
 for (const band of ["1–37", "38–62", "63–87", "88–100"])
-  assert(pilot.includes(">" + band + "<"), band);
-assert(pilot.includes("Insufficient information"));
-assert(pilot.includes("independent review"));
-assert(pilot.includes("14,200") && pilot.includes("2,400 contacts separately"));
+  assert(harmPage.includes(">" + band + "<"), band);
+assert(harmPage.includes("Insufficient information"));
+assert(harmPage.includes("Group size doesn’t change the score."));
+assert(harmPage.includes("They don’t add points to the score."));
+assert(harmPage.includes('href="' + origin + 'incidents/SG-2010"'));
 assert.doesNotMatch(
-  pilot,
+  harmPage,
+  /research pilot|we’re testing|awaits independent review/i,
+);
+assert(
+  harmPage.includes("14,200") && harmPage.includes("2,400 contacts separately"),
+);
+assert.doesNotMatch(
+  harmPage,
   /<script(?! type="application\/ld\+json")|(?:ICON_|MARK\[|INTERFILE|__STYLE__|__METADATA__)/i,
 );
 assert.doesNotMatch(
-  pilot.split("<body")[1],
+  harmPage.split("<body")[1].replace('href="/harm.csv"', ""),
   /\b\d+%|calculator\.html|\.csv\b|internal\//i,
 );
+assert(
+  harmPage.includes('href="/harm.csv"') &&
+    harmPage.includes('href="/api/v2/harm.json"'),
+);
 const examples = [
-  ...pilot.matchAll(/href="[^"]*\/(releases\/[\d.-]+\/incidents\/SG-\d+)"/g),
+  ...harmPage.matchAll(/href="[^"]*\/(releases\/[\d.-]+\/incidents\/SG-\d+)"/g),
 ];
 assert.equal(examples.length, 1);
 assert(examples[0][1].endsWith("/incidents/SG-2010"));

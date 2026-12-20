@@ -2857,7 +2857,7 @@ main:has(#explorer) {
 .data-filters {
   display: grid;
   gap: 10px;
-  grid-template-columns: 1.9fr 0.8fr 1fr 1fr 1.15fr auto;
+  grid-template-columns: 1.55fr 0.95fr 1.08fr 1.1fr 1.05fr 1.4fr auto;
   align-items: center;
 }
 .data-filters > * {
@@ -3180,23 +3180,6 @@ article.resources {
     gap: 5px;
     min-height: 38px;
   }
-  .data-filters {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .data-filters .query {
-    grid-column: 1/-1;
-    grid-row: 1;
-    margin-right: 54px;
-    min-width: 0;
-  }
-  .data-filters .filter-reset {
-    grid-row: 1;
-    grid-column: 4;
-    justify-self: end;
-  }
-  .data-filters select {
-    grid-column: span 2;
-  }
   .data-pager > div {
     gap: 6px;
   }
@@ -3222,6 +3205,30 @@ article.resources {
   .change-line > div:nth-child(2) {
     grid-column: 1/-1;
     grid-row: 2;
+  }
+}
+@media (max-width: 980px) {
+  .data-filters {
+    grid-template-columns: 0.85fr 1fr 1fr 1fr 1.25fr;
+  }
+  .data-filters .query {
+    grid-column: 1/-1;
+    grid-row: 1;
+    margin-right: 54px;
+    min-width: 0;
+  }
+  .data-filters .filter-reset {
+    grid-row: 1;
+    grid-column: -2;
+    justify-self: end;
+  }
+}
+@media (max-width: 760px) {
+  .data-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .data-filters #dscope {
+    grid-column: 1/-1;
   }
 }
 @media (max-width: 600px) {
@@ -4457,5 +4464,67 @@ article.library.brief {
   .brief-entry {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Group assessments and their source links */
+.harm-groups {
+  border-block: 1px solid var(--line);
+  padding: 0 0 6px;
+}
+.harm-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.harm-row + .harm-row {
+  border-top: 1px solid var(--line);
+}
+.harm-row strong {
+  flex-shrink: 0;
+  color: #144590;
+  font-weight: 600;
+}
+.harm-row small {
+  display: block;
+  margin-top: 4px;
+}
+.impact-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--section-space);
+  gap: 4px 22px;
+  font-size: var(--label-size);
+}
+.impact-downloads .ip-save {
+  margin-top: 0;
+}
+@media (min-width: 761px) {
+  .recent-rating {
+    max-width: 225px;
+  }
+}
+@media (max-width: 760px) {
+  .ip-scale .harm-summary {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .harm-row {
+    flex-direction: column;
+  }
+}
+@media (max-width: 440px) {
+  .ip-matrix thead th:nth-child(3) {
+    width: 52px;
+  }
+}
+@media (max-width: 354px) {
+  .ip-matrix thead th:nth-child(2) {
+    width: 35px;
   }
 }

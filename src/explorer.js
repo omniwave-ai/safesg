@@ -3,6 +3,7 @@ import { listingDate } from "./public-data.js";
 import { esc, format, searchRecords, tableCSV } from "./model.js";
 import { brand, searchBox, resetButton } from "./reading.js";
 import { scopeLabel } from "./geography.js";
+import { harmCoverage, harmGroups, harmLabel } from "./harm-label.js";
 
 // Labels, sort keys, field coverage and selected CSVs use the same projection.
 export const listed = listingDate;
@@ -57,6 +58,13 @@ const columns = [
     "Number of cited sources. Different publications can repeat a single account.",
   ],
   [
+    "severity",
+    "Harm score",
+    "Text",
+    (r) => (harmCoverage(r) === "none" ? null : harmLabel(r)),
+    "Potential harm to a person, from 1 to 100. The filter matches any affected group. Sorting uses the highest matching score. Open the incident for each group’s score.",
+  ],
+  [
     "id",
     "Incident ID",
     "Text",
@@ -106,13 +114,6 @@ const columns = [
     "Types of information involved. Multiple categories can apply to the same record.",
   ],
   [
-    "severity",
-    "Impact rating",
-    "Category",
-    (r) => r.profile.severity,
-    "Provisional SafeSG rating. Unassessed incidents have no rating yet.",
-  ],
-  [
     "title",
     "Headline",
     "Text",
@@ -134,14 +135,25 @@ const columns = [
   description,
 }));
 const byKey = new Map(columns.map((c) => [c.key, c]));
-const defaults = columns.slice(0, 7).map((c) => c.key);
+const defaults = columns.slice(0, 8).map((c) => c.key);
 const collator = new Intl.Collator("en-SG", {
   numeric: true,
   sensitivity: "base",
 });
 const missing = (v) => v == null || v === "";
-export function sortData(rows, key, desc) {
-  const { value } = byKey.get(key) || byKey.get("listed");
+function matchingScore(r, band) {
+  let highest = null;
+  for (const group of harmGroups(r)) {
+    if (group.score == null || (band && group.band !== band)) continue;
+    if (highest === null || group.score > highest) highest = group.score;
+  }
+  return highest;
+}
+export function sortData(rows, key, desc, band = "") {
+  const value =
+    key === "severity"
+      ? (r) => matchingScore(r, band)
+      : (byKey.get(key) || byKey.get("listed")).value;
   return [...rows].sort((a, b) => {
     const av = value(a),
       bv = value(b);
@@ -167,6 +179,7 @@ export function selectionCSV(rows, keys) {
   ]);
 }
 function display(c, r) {
+  if (c.key === "severity") return esc(harmLabel(r));
   const val = c.value(r);
   if (missing(val))
     return '<span class=empty-value aria-label="Unknown">—</span>';
@@ -233,6 +246,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
  <select aria-label="Listed year" id=dyear><option value="">All years</option>${options(years)}</select>
  <select aria-label="Sector" id=dsector><option value="">All sectors</option>${options(unique(records.map((r) => r.sector)))}</select>
  <select aria-label="Date basis" id=dbasis><option value="">All records</option><option value="disclosure">Has disclosure</option><option value="pdpc">PDPC date used</option><option value="both">Both dates</option></select>
+ <select aria-label="Harm score" id=dseverity><option value="">All scores</option>${options(["Very high", "High", "Moderate", "Limited"])}<option value="none">No score</option></select>
  <select aria-label="Population scope" id=dscope><option value="">All populations</option>${options(unique(records.map((r) => r.geography.population_scope)), scopeLabel)}</select>
  ${resetButton("dreset")}</div>
  <div class="data-tools split"><span id=dcount role=status></span>
@@ -254,6 +268,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
     year: el("dyear"),
     basis: el("dbasis"),
     sector: el("dsector"),
+    severity: el("dseverity"),
     scope: el("dscope"),
   };
   const checks = [...root.querySelectorAll("#column-menu input")];
@@ -349,7 +364,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
     const values = Object.fromEntries(
       Object.entries(controls).map(([k, c]) => [k, c.value]),
     );
-    const { q, year, sector, scope, basis } = values;
+    const { q, year, sector, scope, basis, severity } = values;
     const dated = (r) =>
       !basis ||
       (basis === "disclosure"
@@ -365,10 +380,15 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
           (!year || listed(r).startsWith(year)) &&
           (!sector || sector === r.sector) &&
           (!scope || scope === r.geography.population_scope) &&
+          (!severity ||
+            (severity === "none"
+              ? harmCoverage(r) === "none"
+              : matchingScore(r, severity) !== null)) &&
           matches(r),
       ),
       sort,
       desc,
+      severity,
     );
     const revisions =
       view === "history"
@@ -449,7 +469,8 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
             desc =
               sort === key
                 ? !desc
-                : ["Number", "Date"].includes(byKey.get(key).type);
+                : key === "severity" ||
+                  ["Number", "Date"].includes(byKey.get(key).type);
             sort = key;
             refresh();
             target

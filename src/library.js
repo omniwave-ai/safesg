@@ -1,4 +1,5 @@
 import briefs from "../data/briefs.json" with { type: "json" };
+import { harmLabel } from "./harm-label.js";
 import { origin } from "./pages.js";
 import { mountChanges } from "./edition-changes.js";
 import { esc, impact, searchRecords } from "./model.js";
@@ -84,6 +85,7 @@ export function apiPage(records, release, offline = false) {
   return `<h1>Read-only API</h1><p>Download the register and its supporting evidence as JSON. Edition ${esc(release.version)} contains ${entryCount(records.length)}. <a href="#research">Research downloads →</a></p>
  <p class=note>${offline ? "You’re viewing a local copy. Open the files below or serve the site locally to try the example." : "Use GET requests from this site’s origin. No key is required."}</p>
  ${links.map(([path, label]) => `<div class=resource-row><a href="api/v1/${path}"><code>api/v1/${path}</code></a><span>${label}</span></div>`).join("")}
+ <h2>Harm scores by group</h2><p><a href="${origin}api/v2/harm.json"><code>api/v2/harm.json</code></a> includes each group’s score, band and sources. Join <code>incident_id</code> to the v1 record ID for the same edition. A null score includes a reason. The v1 rating covers the whole incident.</p>
  <h2>Read an incident</h2><p>With the site served over HTTP, run this JavaScript on the site. Each summary has a record path relative to the API directory.</p>
  <pre class=api-code><code>const api = new URL("./api/v1/", location.href)
 const get = async path =&gt; {
@@ -208,7 +210,7 @@ export function mountLibrary(
             : pack("organisations", { ...state, id: r.id });
           return `<div class=library-entry><div><a class=library-link href="${esc(href)}">${brand(r)}<b>${esc(r.organisation)}</b></a>
    ${via?.name ? `<span>${via.label} · ${esc(via.name)}</span>` : ""}<span>${work || via?.row ? (via?.row || r).id + " · " : ""}${stamp(via?.row || r)}</span>
-   ${work ? `<p>${esc(r.title)}</p><small>${esc(taskCount(r))} · ${esc(r.profile.severity)} impact</small>` : ""}</div>${
+   ${work ? `<p>${esc(r.title)}</p><small>${esc(taskCount(r))} · Harm score · ${esc(harmLabel(r))}</small>` : ""}</div>${
      work
        ? `<a class=prepare aria-label="Share a source for ${esc(r.organisation)} · ${r.id}" href="${esc(pack("contribute", { ...state, task: key, id: r.id }))}">Share a source →</a>`
        : `<span>${entryCount(item.length)}${via?.row && item.length > 1 ? " total" : ""} →</span>`

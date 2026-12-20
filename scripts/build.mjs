@@ -1,3 +1,4 @@
+import { publishHarm } from "./harm-scores.mjs";
 import { buildNoticeBrief, noticeBriefPath } from "./notice-brief.mjs";
 import { snapshot, briefCSV, briefHTML, briefPath } from "./quarterly.mjs";
 import { buildChanges } from "./changes.mjs";
@@ -110,8 +111,10 @@ for (const name of fs.readdirSync(dir + "incidents")) {
     fs.unlinkSync(dir + "incidents/" + name);
 }
 const write = (p, t) => fs.writeFileSync(dir + p, t);
+fs.mkdirSync(dir + "api/v2", { recursive: true });
+const harm = publishHarm(write, records, release);
 const logos = JSON.parse(read("src/brands.json"));
-// The research pilot is a standalone article. Its case links cite a fixed edition.
+// The scoring method and worked example have their own permanent link.
 fs.mkdirSync(dir + "methodology", { recursive: true });
 write(
   personalHarmPath + ".html",
@@ -429,7 +432,7 @@ const offline = `<noscript>
 <article id="notices">${staticLinks(noticesPage(records, release.through))}</article>
 <article id="sources"><h1>Sources &amp; coverage</h1><p>${records.length} incidents · Through ${format(release.through)}</p><h2>How we count</h2><p>The timeline uses the public disclosure date for ${records.filter((r) => r.disclosed).length} incidents and the PDPC publication date for the rest.</p>${healthHTML(health, null)}<p><a href="#register">Find an incident →</a></p></article>
 <article id="method">${staticLinks(methodology)}</article>
-<article id="data"><h1>Open data</h1><p>${records.length} incidents through ${release.through} SGT · <a href="incidents.csv">Download CSV</a> · <a href="incidents.json">Download JSON</a></p>
+<article id="data"><h1>Open data</h1><p>Harm scores by group · <a href="harm.csv">CSV</a> · <a href="api/v2/harm.json">JSON</a></p><p>${records.length} incidents through ${release.through} SGT · <a href="incidents.csv">Download CSV</a> · <a href="incidents.json">Download JSON</a></p>
 <p>Original data and documentation <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/omniwave-ai/safesg">Code and attribution</a></p></article>
 <article id="contribute"><h1>Suggest a correction</h1><p>Include the SG identifier, the change and a public source. Leave out personal information and leaked files. <a href="https://github.com/omniwave-ai/safesg/blob/main/CONTRIBUTING.md">Contribution guide →</a></p></article>
 </noscript>`;
@@ -466,6 +469,7 @@ ${registerSize(records.length, format(release.through))}
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div></div>`;
 const complete = {
+  harm,
   editionChanges,
   ...data,
   editions,
@@ -527,6 +531,7 @@ write(
   ),
 );
 const web = {
+  harm,
   release,
   merges,
   records: records.map(timelineRow),

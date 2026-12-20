@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
+import { harmVersion, scoreBand } from "../src/harm-label.js";
 import { scanStatus } from "../src/scanner.js";
 import baseline from "../data/health.json" with { type: "json" };
 
@@ -68,7 +69,7 @@ try {
       payload.records.every((r) => ids.has(r.id)),
     "Incomplete index",
   );
-  const [robots, sitemap, guide, pilot] = await Promise.all([
+  const [robots, sitemap, guide, harmPage] = await Promise.all([
     get("robots.txt"),
     get("sitemap.xml"),
     get("guide"),
@@ -104,13 +105,41 @@ try {
     "Breach guide incomplete",
   );
   check(
-    pilot.includes(
+    harmPage.includes(
       'rel="canonical" href="' + base + 'methodology/personal-harm"',
     ) &&
-      pilot.includes("Research pilot v0.2") &&
-      pilot.includes("100/100") &&
-      pilot.toString().match(/class="factor"/g)?.length === 4,
-    "Personal harm research pilot incomplete",
+      harmPage.includes("SafeSG harm score v0.2") &&
+      harmPage.includes("100/100") &&
+      harmPage.toString().match(/class="factor"/g)?.length === 4,
+    "SafeSG harm score method incomplete",
+  );
+  const [scores, csv] = await Promise.all([
+    json("api/v2/harm.json"),
+    get("harm.csv"),
+  ]);
+  const groupIds = new Set(scores.groups.map((g) => g.incident_id));
+  check(
+    scores.method_version === harmVersion &&
+      scores.api_version === 2 &&
+      scores.edition === manifest.version &&
+      scores.method === base + "methodology/personal-harm" &&
+      scores.groups.every(
+        (g) =>
+          ids.has(g.incident_id) &&
+          g.group &&
+          g.sources.length > 0 &&
+          (g.score === null
+            ? g.band === null && !!g.missing_reason
+            : !!scoreBand(g.score) &&
+              scoreBand(g.score) === g.band &&
+              g.missing_reason === null),
+      ) &&
+      scores.unscored_records.every((id) => ids.has(id) && !groupIds.has(id)) &&
+      groupIds.size + scores.unscored_records.length === ids.size &&
+      csv.toString().trimEnd().split("\r\n").length ===
+        scores.groups.length + 1 &&
+      scores.groups.length === Object.values(payload.harm || {}).flat().length,
+    "Harm score data out of sync",
   );
   const sample = index.records[0]?.id;
   if (!/^SG-\d+$/.test(sample)) throw Error("Invalid sample ID");

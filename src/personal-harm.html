@@ -17,13 +17,13 @@ __METADATA__
       <span aria-hidden="true" class="divider">/</span>
       <a href="https://breaches.01-digital.com/methodology">Methodology</a>
     </nav>
-    <span class="pilot">Research pilot<span class="version"> · v0.2</span></span>
+    <span class="method-version">Method v0.2</span>
   </div>
 </header>
 <main id="main">
   <div class="intro">
-    <h1>How we assess personal harm</h1>
-    <p>How serious could the consequences be for someone whose details were exposed? We’re testing a score from 1 to 100 for each group of people affected. We report the size of each group separately.</p>
+    <h1>How the SafeSG harm score works</h1>
+    <p>We rate the potential harm to one person on a scale of 1 to 100. A higher score means more serious consequences. We assess each group by the details exposed about them. Group size doesn’t change the score.</p>
     <nav aria-label="On this page">
       <a href="#factors">Four factors</a>
       <a href="#people">Case timeline</a>
@@ -34,26 +34,26 @@ __METADATA__
     <div class="story">
       <div class="byline"><img src="MARK[Ministry of Health]" width="26" height="26" alt="">Ministry of Health <span>·</span> <time datetime="2019-01-28">28 Jan 2019</time></div>
       <h2 id="case-title">Singapore’s HIV Registry disclosure</h2>
-      <p>A man who had kept unauthorised copies of registry records put them online and shared a link. The files connected names and ID numbers to HIV test results.</p>
-      <p>This example covers the <strong>14,200 people diagnosed with HIV</strong>. The <a href="https://www.moh.gov.sg/newsroom/unauthorised-possession-and-disclosure-of-information-from-hiv-registry/">Ministry of Health (MOH) notice</a> listed 2,400 contacts separately. It described their names, ID numbers, phone numbers and addresses. Being named as a contact does not imply a diagnosis.</p>
-      <a class="arrow" href="https://breaches.01-digital.com/releases/2026-12-19.5/incidents/SG-2010">Read the case and sources ICON_ArrowUpRight</a>
+      <p>A man who had kept unauthorised copies of registry records put them online and shared a link. The files linked names and ID numbers to HIV test results.</p>
+      <p>This score covers the <strong>14,200 people diagnosed with HIV</strong>. The <a href="https://www.moh.gov.sg/newsroom/unauthorised-possession-and-disclosure-of-information-from-hiv-registry/">Ministry of Health (MOH) notice</a> listed 2,400 contacts separately. Their records included names, ID numbers, phone numbers and addresses. Being named as a contact does not imply a diagnosis.</p>
+      <a class="arrow" href="https://breaches.01-digital.com/releases/2026-12-19.5/incidents/SG-2010">See the evidence for this score ICON_ArrowUpRight</a>
     </div>
     <aside aria-labelledby="scoretitle">
-      <h3 id="scoretitle">Potential harm per person</h3>
+      <h3 id="scoretitle">SafeSG harm score</h3>
       <div class="score"><strong>100/100</strong><span>Very high</span></div>
-      <p>Someone whose diagnosis was exposed could lose the choice of when and with whom to share it.</p>
+      <p>Once a diagnosis is public, the person loses control over who knows it.</p>
       <dl class="bands" aria-label="Score bands">
         <div><dt>Limited</dt><dd>1–37</dd></div>
         <div><dt>Moderate</dt><dd>38–62</dd></div>
         <div><dt>High</dt><dd>63–87</dd></div>
         <div><dt>Very high</dt><dd>88–100</dd></div>
       </dl>
-      <p class="caption">The score describes potential severity. It can’t tell us how likely harm was or how many people experienced it.</p>
+      <p class="caption">A score of 100 means the highest severity. It says nothing about the likelihood of harm or how many people experienced it.</p>
     </aside>
   </section>
   <section class="why" id="factors" aria-labelledby="why-title">
     <h2 id="why-title">The four factors behind the score</h2>
-    <p>We start with a dated source and check which details were exposed together. In the registry files, the combination of medical information and identifying details mattered most.</p>
+    <p>We check dated sources to see which details were exposed together. We rate each factor from 0 to 4, then combine the four ratings into a score out of 100.</p>
     <div class="factor-grid">
       <div class="column-names" aria-hidden="true"><span>Factor</span><span>What we look for</span><span>In the HIV Registry case</span></div>
       <div class="factor">
@@ -69,7 +69,7 @@ __METADATA__
       <div class="factor">
         <h3>ICON_Share02<span>Extent of exposure</span></h3>
         <p>Who could see the information? Is there evidence that someone copied or shared it?</p>
-        <p><strong>Confirmed sharing.</strong> Someone outside government received a link. We don’t know how many people opened it.</p>
+        <p><strong>Public disclosure.</strong> The files went online and someone outside government received a link. The number of people who opened it is unknown.</p>
       </div>
       <div class="factor">
         <h3>ICON_ClockRewind<span>Difficulty of recovery</span></h3>
@@ -80,13 +80,13 @@ __METADATA__
     <div class="explanation" id="compare">
       <div>
         <h3>Why this group scored 100</h3>
-        <p>All four factors reached the highest level. Anyone with the files could connect a person to a diagnosis, and taking the files offline could never fully restore that person’s privacy.</p>
-        <p>The score applies only to the group whose diagnoses were exposed. We would assess the contacts separately.</p>
+        <p>All four factors reached the highest level. Anyone with the files could identify a person and learn their diagnosis. Taking the files offline could never fully restore that person’s privacy.</p>
+        <p>We assess the <a href="https://breaches.01-digital.com/incidents/SG-2010">contacts in the registry</a> separately because the information exposed about them was different.</p>
       </div>
       <div>
         <h3>When we leave a score blank</h3>
-        <p>We show <strong>Insufficient information</strong> if we can’t establish what was exposed, how it could identify someone or who could access it. The consequences could still be serious.</p>
-        <p>We can update the assessment if new evidence clarifies which details were involved.</p>
+        <p>We show <strong>Insufficient information</strong> when a source leaves key facts unclear, such as which details were exposed together or who could see them. A missing score tells us nothing about severity.</p>
+        <p>We reassess the group when new evidence fills the gap.</p>
       </div>
     </div>
   </section>
@@ -99,10 +99,10 @@ __METADATA__
       </div>
       <div>
         <h3>What someone could face</h3>
-        <p>Someone might feel pressured to tell family before they’re ready. At work, they might fear discrimination. The reports establish those concerns, but don’t show how often people experienced unfair treatment.</p>
+        <p>A public disclosure can force someone to tell family before they’re ready or leave them fearing discrimination at work. The reports don’t say how often people experienced unfair treatment.</p>
       </div>
     </div>
-    <p class="support">Outdated contact details made it harder for MOH to reach some people. Barriers like this can change the support someone needs. They don’t add points to the score.</p>
+    <p class="support">Outdated contact details made it harder for MOH to reach some people. We record barriers like this to guide support. They don’t add points to the score.</p>
     <h3 class="timeline-title">How the disclosure unfolded</h3>
     <ol class="timeline">
       <li><time datetime="2016-05">May 2016</time><span>Police seized devices containing registry data. The man who later shared the link had kept copies.</span></li>
@@ -117,21 +117,22 @@ __METADATA__
   <section id="references" aria-labelledby="refs">
     <h2 id="refs">Where the method comes from</h2>
     <p>SafeSG chose the score bands. We give the most weight to what someone could learn or do with the exposed details. Identification and exposure help us judge who could put those details to use. Recovery tells us how long the consequences could last.</p>
-    <p>These sources informed our questions. We keep the exact weights private, so readers can check our reasoning but can’t reproduce every score independently.</p>
+    <p>The sources below inform the method. We publish the factors and supporting evidence. The exact weights stay private, which limits independent reproduction of the score.</p>
     <dl class="sources">
       <div><dt><a href="https://www.enisa.europa.eu/publications/dbn-severity">ENISA · Breach severity ICON_ArrowUpRight</a></dt><dd>The EU Agency for Cybersecurity asks what the information reveals in context, how easily it identifies someone and how the breach happened.</dd></div>
       <div><dt><a href="https://www.edpb.europa.eu/system/files/documents/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf#page=25">EDPB · Risk to individuals ICON_ArrowUpRight</a></dt><dd>Paragraphs 113–116 of the European Data Protection Board’s guidance discuss distress, long-term effects and circumstances that can make someone more vulnerable.</dd></div>
-      <div><dt><a href="https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Other-Guides/Guide-on-Managing-and-Notifying-Data-Breaches-under-the-PDPA-15-Mar-2021.pdf#page=23">Singapore PDPC · Harm and scale ICON_ArrowUpRight</a></dt><dd>Singapore’s breach notification guidance considers harm to individuals and the scale of a breach separately. The pilot cannot determine whether an organisation had to notify anyone.</dd></div>
+      <div><dt><a href="https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Other-Guides/Guide-on-Managing-and-Notifying-Data-Breaches-under-the-PDPA-15-Mar-2021.pdf#page=23">Singapore PDPC · Harm and scale ICON_ArrowUpRight</a></dt><dd>Singapore’s breach notification guidance considers harm to individuals and the scale of a breach separately. The score does not determine an organisation’s notification duties.</dd></div>
       <div><dt><a href="https://verisframework.org/attributes.html">VERIS · Security attributes ICON_ArrowUpRight</a></dt><dd>VERIS helps us distinguish confirmed disclosure from possible exposure or loss of access. A service can fail without anyone seeing personal information.</dd></div>
     </dl>
     <div class="review">
       <h3>What changed in v0.2</h3>
-      <p>In v0.1, we scored added vulnerability as a fifth factor. We now use it to guide support and have revised the score bands. This example uses the same evidence.</p>
-      <p>The pilot still needs independent review. We’ll ask reviewers to check who belongs in each group, whether there’s enough evidence and how closely their ratings agree. The register’s <a href="https://breaches.01-digital.com/methodology">provisional incident ratings</a> use separate rules.</p>
+      <p>We revised the score bands. Additional vulnerability, previously a fifth factor, now guides the support we recommend.</p>
+      <p>When quoting a score, name the group and the method version. Version 1 data exports retain the original incident rating, which covers the whole incident.</p>
+      <p>Download group scores and sources in <a href="/harm.csv">CSV</a> or <a href="/api/v2/harm.json">JSON</a>.</p>
       <a class="arrow" href="https://breaches.01-digital.com/contribute">Help check a record ICON_ArrowRight</a>
     </div>
   </section>
 </main>
-<footer><div class="top"><span>SafeSG · Research pilot v0.2</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="top"><span>SafeSG harm score v0.2</span><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>

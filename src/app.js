@@ -7,7 +7,8 @@ import {
 import { researchPage } from "./research.js";
 import briefs from "../data/briefs.json" with { type: "json" };
 import { chartCSV } from "./chart-export.js";
-import { pagesMeta, guide, incidentTitle } from "./pages.js";
+import { installHarm } from "./harm-label.js";
+import { origin, pagesMeta, guide, incidentTitle } from "./pages.js";
 import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
 import { batches, cancelPreload } from "./batches.js";
@@ -56,6 +57,7 @@ import {
 import { detail } from "./detail.js";
 const $ = (id) => document.getElementById(id);
 const payload = JSON.parse($("payload").textContent);
+installHarm(payload.harm);
 const { release, merges, schema, requests, health, rss, checksums, editions } =
   payload;
 let { records, archive } = payload;
@@ -215,9 +217,10 @@ const pages = {
   get data() {
     return `<h2>All files</h2><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
  <p><a href="#research">Research downloads</a> · <a href="#newsroom">For journalists</a> · <a href="#releases">Compare editions</a> · <a href="#method">Methodology</a></p>
+ <p><b>Harm scores by group</b> · <a href="${origin}harm.csv" download>CSV ↓</a> · <a href="${origin}api/v2/harm.json">JSON</a><br>Count distinct incident IDs. One incident can have several groups. The original incident ratings remain in the v1 files.</p>
  ${datasetCitation(release)}
  ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}.html">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
- <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
+ <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV (v1)", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
  <p>The filtered CSV respects your selection. Full downloads cover the whole edition. Dashes and blank values mean unknown.</p>
  <p>Use stable IDs to join versions. For merged records, follow the <code>into</code> ID under <code>merges</code>. The revision log tracks selected changes since edition 2026-12-14.4.</p>

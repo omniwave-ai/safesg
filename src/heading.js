@@ -33,7 +33,7 @@ function recentItem({ record: r, date }, library, hosted) {
     ${brand(r, { eager: true, library })}
     <span class="recent-copy"><span class="recent-line"><b>${esc(r.organisation)}</b><time datetime="${date}">${format(date, false)}</time></span>
       <span class="recent-effect">${esc(label)}</span></span>
-    <span class="recent-rating"><span>Potential harm</span> ${esc(level)}</span>
+    <span class="recent-rating"><span>Harm score</span> ${esc(level)}</span>
     <span class="recent-arrow" aria-hidden="true">→</span>
   </a>`;
 }
@@ -51,7 +51,7 @@ export function heading(
  <h1>${patterns ? "Patterns in the data" : "Data breaches linked to Singapore"}</h1>
  <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register. Check the sources or suggest a correction. <a href="${hosted ? "/guide" : "#guide"}">What to do after a breach →</a>`}</p>
  ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><div class="recent-head"><h2 id="recent-heading">Disclosed in the past ${recentDays} days</h2><span class="recent-summary">${summary}</span></div>${latest.map((item) => recentItem(item, library, hosted)).join("")}</div>` : ""}
- ${patterns ? "" : `<p class="rating-key">These provisional ratings describe potential harm to one person. <a href="${origin + personalHarmPath}">Explore the 1–100 scoring pilot →</a></p>`}
+ ${patterns ? "" : `<p class="rating-key">SafeSG scores the potential harm to one person. <a href="${origin + personalHarmPath}">How the 1–100 score works →</a></p>`}
  </section>`;
 }
 
@@ -102,7 +102,7 @@ export function story(
     listed && !r.disclosed ? "PDPC publication" : "",
     r.sector,
     ...(markets.length ? markets.map((m) => m.text) : [figure]),
-    "Potential harm · " + harmLabel(r),
+    "Harm score · " + harmLabel(r),
     hint || number(r.sourceCount ?? r.sources.length, "source"),
   ].filter(Boolean);
   return `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>

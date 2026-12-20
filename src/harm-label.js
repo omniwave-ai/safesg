@@ -1,5 +1,64 @@
-// The register supplies an incident category. It cannot be converted to a score.
-export function harmLabel(record) {
-  const level = record.profile.severity;
-  return !level || level === "Unassessed" ? "Insufficient information" : level;
+// Only the published assessment for this edition reaches the browser. Source
+// indices refer to the containing record's own ordered list of citations.
+export const harmVersion = "0.2";
+const missing = "Insufficient information";
+let index = Object.create(null);
+export function installHarm(rows) {
+  index = Object.assign(Object.create(null), rows);
+}
+export function scoreBand(n) {
+  if (!Number.isInteger(n) || n < 1 || n > 100) return null;
+  return n < 38
+    ? "Limited"
+    : n < 63
+      ? "Moderate"
+      : n < 88
+        ? "High"
+        : "Very high";
+}
+export const gaps = {
+  exposure:
+    "The sources don’t confirm who had access to these details.",
+  disruption:
+    "The records were unavailable or changed. The sources do not establish that anyone saw them.",
+  details:
+    "The sources don’t say which details appeared together or how they identified someone.",
+  scope:
+    "The sources don’t give enough detail about this group’s exposure.",
+};
+export function harmGroups(r) {
+  return (index[r.id] || []).map(([group, score, refs, gap]) => ({
+    group,
+    score,
+    band: scoreBand(score),
+    reason: gaps[gap] || null,
+    urls: refs.map((i) => r.sources?.[i]?.url).filter(Boolean),
+  }));
+}
+export function harmCoverage(r) {
+  const groups = index[r.id] || [];
+  const n = groups.filter(([, score]) => score != null).length;
+  if (!n) return "none";
+  return groups.length === 1
+    ? "single"
+    : n === groups.length
+      ? "all"
+      : "partial";
+}
+export function scoreLabel(score) {
+  const band = scoreBand(score);
+  return band ? band + " · " + score + "/100" : missing;
+}
+export function harmLabel(r) {
+  const groups = index[r.id] || [];
+  const values = groups.map(([, n]) => n).filter((n) => n != null);
+  if (!values.length) return missing;
+  if (groups.length === 1) return scoreLabel(values[0]);
+  const scores = [...new Set(values)].sort((a, b) => a - b);
+  const scope =
+    values.length < groups.length
+      ? values.length + " of " + groups.length + " groups"
+      : "by group";
+  if (scores.length > 3) return "See scores · " + scope;
+  return scores.map((n) => n + "/100").join(", ") + " · " + scope;
 }

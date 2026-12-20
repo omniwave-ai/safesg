@@ -53,6 +53,12 @@ The maintainer authorises Codex to publish verified additions and corrections wi
 3. Make a new edition for material changes. Preserve the previous cutoff for historical corrections. For later evidence check the new coverage date and describe the cutoff accurately. Keep stable identifiers, earlier sources, change reasons and archived releases. Recalculate affected profiles and add an edition regression test.
 4. Use the local [release procedure](collectors/README.md#verified-corrections) after evidence review. Record the Git commit, production version and live checks. If publication is interrupted, compare local, remote and deployed versions before retrying.
 
+## Review the SafeSG harm score
+
+The maintainer authorises publication of scores under the [SafeSG harm score v0.2](https://breaches.01-digital.com/methodology/personal-harm). A separate independent review is optional for these scores. Keep the human review rules above for disputes, rule changes and other editorial decisions.
+
+Check which details the source links to the same group, how they identify someone and who could access them. Use separate groups for different exposures. Record a missing score when the evidence is insufficient. Reassess a group when its evidence changes. Keep group size, observed harm and any extra support needs separate from the score.
+
 ## Review the impact profile
 
 Check the source of every number. Identify the people whose information was affected, viewers, recipients, accounts, records, estimates, limits and separate populations. Preserve the source’s unit and geography. Avoid adding possibly overlapping groups. See [SG-3122](data/incidents/SG-3122.json) for an account count that differs from the number of people exposed, [SG-1297](data/incidents/SG-1297.json) for a published sample and [SG-2031](data/incidents/SG-2031.json) for separate providers’ customers.
@@ -66,7 +72,7 @@ node scripts/profiles.mjs --refresh SG-3122
 node scripts/profiles.mjs
 ```
 
-Read the resulting explanation against the source. Do not edit a derived rating by hand. Document a change to an existing profile with a sourced `profile` revision as well as any changes to other fields. Rule changes need a version, a method update, reviewed examples and a fresh comparison. Pending review marks the provisional nature of this edition. Follow the release rules above for corrections. Changes to the method need independent review.
+The version 1 profile preserves the incident-wide rating for existing data users. Never convert it into a group score. Check the explanation against the source and do not edit the derived rating by hand. Document profile changes with a sourced `profile` revision. Future rule changes need independent review, a version, a method update, reviewed examples and a fresh comparison. Follow the release rules above for corrections.
 
 ## Record evidence precisely
 

@@ -8,7 +8,7 @@ export const editorial = `<h2>Who is responsible?</h2>
 <p>Codex can add confirmed cases and correct existing ones after checking public evidence. We look for direct confirmation from the organisation or an authority, or two independent reports that establish the same fact. Copies of one statement count once.</p>
 <p>We compare the organisation, affected service and dates. A later report about the same event updates the original entry. Retailers with separate customer notices can have separate entries for a shared supplier breach. Listing totals can therefore exceed the number of attacks.</p>
 <details class="explain"><summary>Review, conflicts and corrections</summary>
-<p>Uncertain matches, possible exposures, external submissions, merges, changes to the rating method and original research need human review. Impact ratings are provisional. A rating describes possible harm and does not establish harm to an individual.</p>
+<p>A person reviews uncertain matches, possible exposures, outside submissions, merges, changes to the scoring rules and original research. The <a href="${origin}methodology/personal-harm">SafeSG harm score</a> estimates the potential consequences for one person in an affected group. We cite reports of actual harm separately.</p>
 <p>Tell us if you have a connection to an organisation in your submission. Anyone with a conflict should step aside from reviewing that claim. The maintainers can request a separate check. A sponsor or source does not get to approve the outcome.</p>
 <p><a href="#contribute">Request a correction</a> with the incident ID, public evidence and the specific fact in question. You can also email ${contact}, 01 Digital’s general inbox. Send only public material. Do not send personal data, leaked documents or confidential tips.</p>
 <p>Where a correction changes a record, we keep the old edition available and give the reason and evidence in the new version. <a href="#releases">Compare editions →</a></p></details>`;
@@ -31,7 +31,7 @@ export function aboutPage(downloads = true) {
   <h2>How we work</h2>
   <p>We check company notices, filings, reporting and regulatory decisions. Codex checks original sources and earlier cases before publishing confirmed incidents or corrections. A person reviews outside contributions and uncertain cases. You can <a href="#releases">compare saved editions</a> and see the evidence for each correction.</p>
   <p>Our <a href="#method">methodology</a> draws on <a href="https://verisframework.org/incident-desc.html">VERIS</a> to describe who did what, which systems were involved and what was affected. Its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired our approach to contributions. SafeSG uses its own format.</p>
-  <p>SafeSG is independent and supported by 01 Digital. We have no government affiliation. The full register still awaits independent review.</p>
+  <p>01 Digital supports SafeSG. We have no government affiliation.</p>
   <p><a href="https://github.com/omniwave-ai/safesg">Open-source code on GitHub</a> · <a href="#data">Open data and licences</a>${downloads ? ' · <a href="offline.html" download>Offline edition</a> · <a href="THIRD-PARTY.txt">Credits</a>' : ""}</p>
   </div>`;
 }

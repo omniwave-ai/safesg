@@ -14,8 +14,8 @@ export const canonicalOrganisation = (name) =>
 export const personalHarmPath = "methodology/personal-harm";
 export const pagesMeta = {
   [personalHarmPath]: [
-    "How we assess personal harm · Research pilot",
-    "See how SafeSG tests four factors to rate potential harm to a person, with a worked example from Singapore’s HIV Registry disclosure.",
+    "How the SafeSG harm score works",
+    "See how SafeSG rates the potential harm from a data breach on a scale of 1 to 100, using Singapore’s HIV Registry disclosure as a worked example.",
   ],
   newsroom: [
     "Singapore Data Breaches for Journalists",

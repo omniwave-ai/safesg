@@ -58,7 +58,7 @@ export function timelineRow(r) {
     ...(local?.length ? { figures: local } : {}),
     ...(providerNames(r).length ? { providers: providerNames(r) } : {}),
     sourceCount: r.sources.length,
-    profile: { severity: r.profile.severity, scale: { people, qualifier } },
+    profile: { scale: { people, qualifier } },
     geography: { population_scope: r.geography.population_scope },
     assessment: { attributes: r.assessment.attributes },
   };

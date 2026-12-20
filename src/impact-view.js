@@ -1,4 +1,9 @@
-import { harmLabel } from "./harm-label.js";
+import {
+  harmCoverage,
+  harmGroups,
+  harmLabel,
+  scoreLabel,
+} from "./harm-label.js";
 import { origin, personalHarmPath } from "./pages.js";
 import { brand } from "./reading.js";
 import {
@@ -10,7 +15,7 @@ import {
   populationText,
 } from "./geography.js";
 import { esc, format, impact, dayOf } from "./model.js";
-import { bands, categories, levels, exposures } from "./impact.js";
+import { bands, categories, exposures } from "./impact.js";
 
 const number = (n) => n.toLocaleString("en-SG");
 const date = (r, mode) => dayOf(r, mode) || r.regulatory.published;
@@ -21,7 +26,7 @@ const coverage = [
   ["Exposure or disruption", (r) => r.profile.exposure !== "Unknown"],
   ["Any reported amount", (r) => r.geography.scope !== "Undisclosed"],
   ["Population estimate", (r) => !!r.profile.scale.people],
-  ["Potential harm rating", (r) => r.profile.severity !== "Unassessed"],
+  ["At least one harm score", (r) => harmCoverage(r) !== "none"],
   [
     "Geography of headline count",
     (r) => !!r.impact && r.impact.scope !== "Unknown",
@@ -40,6 +45,23 @@ export function viewRows(records, mode, sector) {
     );
 }
 export function profileDetail(r, cite) {
+  const groups = harmGroups(r);
+  const evidence = (group) =>
+    group.urls.map((url) => cite(url, "Harm score")).join("");
+  const breakdown =
+    groups.length > 1
+      ? `<div class="harm-groups"><h3>Harm score by group</h3>
+       ${groups
+         .map(
+           (
+             group,
+           ) => `<div class="harm-row"><div>${esc(group.group)}${evidence(group)}
+         ${group.reason ? `<small>${esc(group.reason)}</small>` : ""}</div>
+         <strong>${esc(scoreLabel(group.score))}</strong></div>`,
+         )
+         .join("")}
+       </div>`
+      : "";
   const g = r.geography;
   const p = r.profile,
     f = p.facts;
@@ -48,7 +70,9 @@ export function profileDetail(r, cite) {
     ? `${s.band} · ${s.qualifier === "exact" ? "" : s.qualifier + " "}${number(s.people)} ${s.people === 1 ? "person" : "people"}`
     : s.basis === "Lower bound only"
       ? impact(r)
-      : s.basis === "No total reported" ? "No total reported" : "Unknown";
+      : s.basis === "No total reported"
+        ? "No total reported"
+        : "Unknown";
   const secondary = g.population_group
     ? `<small>${esc(g.population_group)}</small>`
     : s.basis === "Reported population" || s.basis === people
@@ -63,17 +87,18 @@ export function profileDetail(r, cite) {
         `<p>${esc(n.provider)} → ${esc(n.service)}${cite(n.source, "Provider link")}</p>`,
     )
     .join("");
-  return `<section class="ip-card"><div class="ip-title"><h2>Scope and impact</h2><a href="#method">Rating rules ↗</a></div>
+  return `<section class="ip-card"><div class="ip-title"><h2>Scope and impact</h2><a href="#method">Methodology ↗</a></div>
  <div class="ip-scale"><div><span>People affected</span><strong>${esc(people)}</strong>${secondary}${s.people ? `<small>${esc(scopeLabel(g.population_scope))}</small>` : ""}${s.source ? cite(s.source, "Scale") : ""}</div>
  <div><span>Exposure</span><strong>${esc(p.exposure)}</strong>${p.exposure === "Possible exposure" && p.confidence === "Possible" ? "" : "<small>" + esc(p.confidence) + "</small>"}${cite(p.source, "Exposure")}</div>
- <div><span>Potential privacy harm</span><strong>${esc(harmLabel(r))}</strong>${p.severity === "Unassessed" ? "" : "<small>Provisional SafeSG rating</small>"}</div></div>
+ <div${groups.length > 1 ? ' class="harm-summary"' : ""}><span>SafeSG harm score</span><strong>${esc(harmLabel(r))}</strong>
+ ${groups.length === 1 ? `<small>${esc(groups[0].group)}</small>${groups[0].reason ? `<small>${esc(groups[0].reason)}</small>` : ""}${evidence(groups[0])}` : ""}</div></div>
+ ${breakdown}
+ <p class="harm-explainer"><a href="${origin + personalHarmPath}">How the 1–100 score works →</a></p>
  <div class="geo-evidence"><h3>Who was affected?</h3>
  <p>${esc(g.basis)}${cite(g.source, "Geographic evidence")}</p>
  ${g.comparisons.length ? `<details><summary>Compare sources (${g.comparisons.length})</summary>${g.comparisons.map((c) => `<p><b>${esc(c.relation)}</b> · ${esc(c.note)}${cite(c.source, "Comparison")}</p>`).join("")}</details>` : ""}</div>
  ${f.scope_note ? `<p class="scope-note"><b>What the source establishes</b> · ${esc(f.scope_note.label)}${cite(f.scope_note.source, "Scope")}</p>` : ""}
- <p>${esc(p.reason)}${p.information_source ? cite(p.information_source, "Information types") : ""}</p>
  ${p.possible ? `<p><b>Possible consequence</b> · ${esc(p.possible)}.</p>` : ""}
- <p class="harm-explainer"><a href="${origin + personalHarmPath}">How we’re testing a personal harm score →</a></p>
  ${reported ? `<h3>Reported effects</h3>${reported}` : ""}
  ${links ? `<h3>Provider and service</h3>${links}` : ""}
 </section>`;
@@ -88,7 +113,7 @@ export const methodology = `<h1>Methodology</h1>
 <p>For <a href="#SG-3225">Love, Bonito in 2019</a>, 4,474 people in Singapore were part of the 5,561 customers overall. A <a href="#SG-0026">separate disclosure in July 2026</a> gave no total. <a href="#register?days=0&amp;q=lovebonito">Compare the two incidents →</a></p></details>
 <h2>How do we check evidence?</h2>
 <p>We look for public notices, company filings, official findings and original reporting. Two articles quoting one statement can support the same claim without independently confirming it.</p>
-<p>Automated tools and AI flag possible matches and changes for private review. Publication is separate. This research edition has yet to receive independent review of the full dataset. <a href="#sources">See source coverage</a>.</p>
+<p>Automated tools and AI flag new reports and changes. We check the evidence before publication. <a href="#sources">See source coverage</a>.</p>
 <h2>Which date do we use?</h2>
 <p>The timeline lists each incident by its earliest known public disclosure involving Singapore. When that date is missing, it uses the PDPC publication date. An earlier source can move a listing to another year.</p>
 <p>Patterns counts incidents by one date at a time. Disclosures show when news became public, incident dates show when events began, and PDPC dates show when the regulator published an outcome. Records without the selected date are excluded. Changes in reporting and coverage can affect trends.</p>
@@ -99,26 +124,37 @@ export const methodology = `<h1>Methodology</h1>
 <h2>Who was affected?</h2><p>A Singapore group is explicitly identified by location or a stated local characteristic such as citizenship. A Singapore service may include visitors and overseas users. Check each source for the definition. An organisation’s address, a server location or a Singapore regulator alone cannot locate a population.</p><p>Regional figures span several markets in one region. Global requires evidence of worldwide coverage. Multiple markets applies when the full extent is unclear. Geography unclear means there is a figure but no verified boundary. No figure found means we have no usable amount from the evidence reviewed. Neither gap means zero.</p>
 <details class="explain"><summary>How the geographic groups work</summary><p>In the People view, each incident appears once under the group used for the population estimate. Across markets includes regional, global and other multi-market counts. No headcount includes reports that give only other measures and those without a usable figure. Show the full breakdown to separate them. The list rounds larger numbers for readability. Open an incident for the figure as reported and any narrower local groups.</p>
 <p>The Reported figures view uses the headline measure, then a stated subgroup or the remaining figures. A count of records, an upper bound or a possible exposure can have known geography without an established population count. Select an incident for separate figures and sources. Never add a subset to a total.</p></details>
-<p>Scale describes the group in the source. The provisional harm rating describes potential harm to one person.</p>
 <h2>People affected</h2>
-<p>In the combined view, we sort by disclosure date and use the regulatory publication date when disclosure is unknown. We use exact or approximate population counts, including explicitly described groups such as patients or employees. We leave accounts, users, profiles, sessions, letters, customer records and bookings in their original units. A count can refer to a loss of access alone. The scale and potential privacy rating can concern different subsets, so the rating cannot be applied to every person in the count. If the headline measures something else, we use a specific group supported by evidence and identify it in the record. A confirmed sample cannot establish the total exposed.</p>
+<p>In the combined view, we sort by disclosure date and use the regulatory publication date when disclosure is unknown. We use exact or approximate population counts, including explicitly described groups such as patients or employees. We leave accounts, users, profiles, sessions, letters, customer records and bookings in their original units. A count can refer to a loss of access alone. The headcount can include several groups whose details and risks differ. If the headline measures something else, we use a specific group supported by evidence and identify it in the record. A confirmed sample cannot establish the total exposed.</p>
 <table><thead><tr><th>Scale</th><th>People</th></tr></thead><tbody>${bands.map(([k, , range]) => `<tr><td>${k}</td><td>${range}</td></tr>`).join("")}</tbody></table>
 <p>Possible totals, upper bounds and figures for people at risk stay unclassified. When sources identify multiple groups, we may use one explicitly documented group for the chart. Its label and the other reported figures remain visible on the incident page. A lower bound can establish the top band if it already reaches one million. Estimates retain their qualifier. Counts may include other countries. A Singapore service does not establish residency. We never add overlapping groups or sum people across incidents.</p>
-<h2>Potential harm to a person</h2>
-<p>The labels are SafeSG’s interpretation of the recorded fields and circumstances. We draw on <a href="https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf">ENISA’s severity guidance</a> for data context, identifiability and the circumstances of exposure. These labels have no official standing. We do not calculate ENISA scores.</p>
-<ul><li><b>Insufficient information</b> (Unassessed in the data) covers possible exposure, missing or uncertain data types and loss of use or alteration without evidence of disclosure. Unassessed incidents can still cause serious harm.</li>
-<li><b>Very high</b> requires copying, sale listings or public release, an identifying field and a combination of sensitive categories, or named health information.</li>
-<li><b>High</b> requires an identifying field alongside a sensitive category. An identity document can meet both conditions.</li>
-<li><b>Low</b> requires an explicitly limited audience and only a name or contact field.</li>
-<li><b>Moderate</b> covers other documented exposure with identifying, sensitive, location, image or account information. Other cases remain unassessed.</li></ul>
-<p>Identifying fields are names, identity documents, email addresses and contact details. Sensitive categories here are identity documents, financial data, bank details, health context and password data. Bank details and financial data count as one category. These are broad proxies. Different fields may concern different subsets. Protections, ease of identification, audience and subsequent misuse need editorial review.</p>
-<aside class="harm-pilot"><strong>Research pilot</strong><p>We’re testing a four-factor score for each affected group. See how it works in Singapore’s HIV Registry case.</p><a href="${origin + personalHarmPath}">How the pilot works →</a></aside>
+<h2>How do we score potential harm?</h2>
+<p>We assess what the exposed details reveal, how easily someone could identify a person, who could access the information and how hard it would be to limit the consequences. We score each group separately. The number of people affected does not change the score.</p>
+<p>If we can’t establish what was exposed, who it identifies or how it reached others, we show <b>Insufficient information</b>. Losing access to files can have serious consequences even when there’s no evidence that anyone else saw them.</p>
+<aside class="harm-pilot"><strong>SafeSG harm score</strong><p>See how the four factors apply to Singapore’s HIV Registry disclosure.</p><a href="${origin + personalHarmPath}">How to read the 1–100 score →</a></aside>
 <h2>How we use VERIS</h2><p>The <a href="https://github.com/vz-risk/veris">VERIS schema</a> guides our questions about the actor, action, asset and effect. SafeSG uses independent categories. These records are not validated VERIS exports. VERIS and Verizon do not endorse this project.</p>
 <details class="explain"><summary>How to read the categories</summary><p><b>Possession</b> indicates possible exposure. It cannot establish that anyone read the data. <b>Confidentiality</b> means actual access or disclosure. <b>Availability</b> covers lost access. <b>Integrity</b> covers unauthorised changes. An unknown value means the review could not establish that fact.</p></details>
-<h2>What the evidence supports</h2><p><a href="https://verisframework.org/attributes.html">VERIS</a> informs how we distinguish access or disclosure, loss of control, alteration and loss of use. Publicly disclosed means personal data appeared in public. A public listing for sale does not establish that a sale took place. The harm rating is provisional. We show one principal exposure in the chart. The record retains all assessed effects.</p>
+<h2>What the evidence supports</h2><p><a href="https://verisframework.org/attributes.html">VERIS</a> informs how we distinguish access or disclosure, loss of control, alteration and loss of use. Publicly disclosed means personal data appeared in public. A public listing for sale does not establish that a sale took place. We show one principal exposure in the chart. The record retains all assessed effects.</p>
 <p>Direct source and attributed report describe the source used for exposure. Possible and undetermined flag uncertainty about the exposure itself. A source may support one claim while leaving other questions open. Coverage shows what has been coded so far. A missing supplier link or consequence means we have no coded finding.</p>
-<h2>Singapore context</h2><p>Singapore’s <a href="https://sso.agc.gov.sg/Act/PDPA2012?ProvIds=pr26B-">PDPA section 26B</a> treats significant harm and significant scale as separate tests. The <a href="https://sso.agc.gov.sg/SL/PDPA2012-S64-2021?DocDate=20241014">notification regulations</a> prescribe 500 affected individuals for significant scale. Our bands make no finding about notification obligations or compliance.</p>
+<h2>Singapore context</h2><p>Singapore’s <a href="https://sso.agc.gov.sg/Act/PDPA2012?ProvIds=pr26B-">PDPA section 26B</a> treats significant harm and significant scale as separate tests. The <a href="https://sso.agc.gov.sg/SL/PDPA2012-S64-2021?DocDate=20241014">notification regulations</a> prescribe 500 affected individuals for significant scale. A SafeSG score cannot determine whether an organisation met its legal obligations.</p>
 <p><a href="#impact">Explore the records →</a> · <a href="#contribute">Suggest a correction</a></p>`;
+
+// Preserve links to the original missing-evidence cells (m0-4 through m7-4).
+// Several groups can share a band without sharing the same exposure or count.
+const columns = [
+  ["0", "Limited"],
+  ["1", "Moderate"],
+  ["2", "High"],
+  ["3", "Very high"],
+  ["group", "By group"],
+  ["4", "No score"],
+];
+function scoreColumn(r) {
+  const coverage = harmCoverage(r);
+  if (coverage === "none") return "No score";
+  if (coverage === "single") return harmGroups(r)[0].band;
+  return "By group";
+}
 
 export function impactPage(root, records, params, pack, download) {
   const sectors = [...new Set(records.map((r) => r.sector))].sort();
@@ -136,13 +172,14 @@ export function impactPage(root, records, params, pack, download) {
   let choice = params.pick || "",
     more = params.more === "1";
   root.innerHTML = `<section class="intro ip-intro">
- <h1>Scope and impact</h1><p>Population estimates can include people outside Singapore. Harm ratings are provisional.</p></section>
+ <h1>Scope and impact</h1><p>See how many people a breach affected and what the exposure could mean for one person. Counts can include people outside Singapore.</p></section>
  <div class="ip-controls"><div class=views>${Object.entries(modes)
    .map(([k, label]) => `<button data-mode="${k}">${label}</button>`)
    .join("")}</div>
  <select aria-label="Impact sector"><option value="">All sectors</option>${sectors.map((x) => `<option>${esc(x)}</option>`).join("")}</select></div>
  <div id="impact-body"></div>
- <button class="ip-save">Download all impact data (CSV) ↓</button>`;
+ <div class="impact-downloads"><a href="${origin}harm.csv" download>Download group scores (CSV) ↓</a>
+ <button class="ip-save">Legacy incident impact data (CSV) ↓</button></div>`;
   const $ = (sel) => root.querySelector(sel);
   const body = $("#impact-body");
   const state = () => ({
@@ -174,15 +211,15 @@ export function impactPage(root, records, params, pack, download) {
         "<p>No incidents in this selection. Choose another sector or timeline.</p>";
       return;
     }
-    const cell = (i, j) => "m" + i + "-" + j;
+    const cell = (i, j) => "m" + i + "-" + columns[j][0];
+    const byScore = new Map(columns.map(([, label]) => [label, []]));
+    for (const r of rows) byScore.get(scoreColumn(r)).push(r);
     const grid = bands.map(([k], i) =>
-      levels.map((l, j) =>
+      columns.map(([, label], j) =>
         add(
           cell(i, j),
-          k + " scale · " + l + " potential harm",
-          rows.filter(
-            (r) => r.profile.scale.band === k && r.profile.severity === l,
-          ),
+          (k === "Unknown" ? "No count" : k + " scale") + " · " + label,
+          byScore.get(label).filter((r) => r.profile.scale.band === k),
         ),
       ),
     );
@@ -191,12 +228,13 @@ export function impactPage(root, records, params, pack, download) {
       ...grid.slice(0, -1).flatMap((row) => row.slice(0, -1)),
     );
     const count = rows.filter((r) => r.profile.scale.people).length,
-      rated = rows.filter((r) => r.profile.severity !== "Unassessed").length;
+      rated = N - byScore.get("No score").length;
     const tile = (n, i, j) => {
       const id = cell(i, j),
-        muted = i === 7 || j === 4;
+        label = columns[j][1],
+        muted = bands[i][0] === "Unknown" || label === "No score";
       const intensity = n ? Math.min(5, Math.ceil(5 * Math.sqrt(n / max))) : 0;
-      return `<td data-level="${j === 4 ? "No rating" : levels[j] + " harm"}"><button data-key="${id}" class="${muted ? "gap" : "heat" + intensity}" aria-label="${groups.get(id).label}, ${n} incidents" ${n ? "" : "disabled"}>${n || "–"}</button></td>`;
+      return `<td data-level="${label}"><button data-key="${id}" class="${muted ? "gap" : "heat" + intensity}" aria-label="${groups.get(id).label}, ${n} ${n === 1 ? "incident" : "incidents"}" ${n ? "" : "disabled"}>${n || "–"}</button></td>`;
     };
     const bar = (id, label, list, den = N) => {
       const n = add(id, label, list);
@@ -273,12 +311,15 @@ export function impactPage(root, records, params, pack, download) {
         : impact(r);
     };
     const matrix = `<section class="ip-matrix"><h2>Scale and potential harm</h2>
-   <p class="ip-summary" role="status"><b>${N} incidents</b> · ${count} with a population estimate · ${rated} with a provisional rating</p>
+   <p class="ip-summary" role="status"><b>${N} incidents</b> · ${count} with a population estimate · ${rated} with at least one harm score</p>
    <button class="matrix-toggle" aria-controls="impact-grid">View as labelled rows</button>
-   <table id="impact-grid" aria-label="Incidents by number of people and potential privacy harm"><thead><tr><th scope=col>People</th>${levels.map((l) => `<th scope=col>${l === "Unassessed" ? "No rating" : l}</th>`).join("")}</tr></thead>
+   <table id="impact-grid" aria-label="Incidents by number of people and potential privacy harm"><thead><tr><th scope=col>People</th>${columns.map(([, label]) => `<th scope=col>${label}</th>`).join("")}</tr></thead>
    <tbody>${bands.map(([k, , range], i) => `<tr><th scope=row><span>${i === 7 ? "No count" : k}</span><small>${range}</small></th>${grid[i].map((n, j) => tile(n, i, j)).join("")}</tr>`).join("")}</tbody></table>
-   <div class="ip-key"><span>Fewer <i></i> More incidents</span><span><em></em> Missing count or rating</span></div>
-   <details class="explain"><summary>How to read the ratings</summary><p>Scale includes people affected by disruption alone. A missing rating means the evidence was insufficient to assess privacy harm. People in the reported group can face different risks. <a href="#method">See the rating rules →</a></p><p><a href="${origin + personalHarmPath}">Research pilot · How the four factors work →</a></p></details><div data-result="m"></div></section>`;
+   <div class="ip-key"><span>Fewer <i></i> More incidents</span><span><em></em> Missing count or score</span></div>
+   <details class="explain"><summary>How to read the scores</summary>
+   <p>Each cell counts incidents. The row shows the estimated number of people affected. This can include people who lost access to their records. The column describes the potential harm to a person whose information was exposed.</p>
+   <p><b>By group</b> means an incident involved several groups and we could score at least one. Open the incident to see which score applies to which group. <b>No score</b> means we had too little evidence to score any group.</p>
+   <p><a href="${origin + personalHarmPath}">How the SafeSG harm score works →</a></p></details><div data-result="m"></div></section>`;
     body.innerHTML =
       matrix +
       geo +
@@ -366,7 +407,7 @@ export function impactPage(root, records, params, pack, download) {
           );
         };
         const subtext = (r) => {
-          if (!geoView) return r.profile.severity;
+          if (!geoView) return harmLabel(r);
           if (choice === "gLocal") return scopeLabel(localFigures(r)[0].scope);
           const local = localFigures(r).find(
             (f) => f.scope === "Singapore-specific",

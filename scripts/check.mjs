@@ -4,8 +4,11 @@ import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import { records, release, archive, requests, health } from "./load.mjs";
+import { prepareHarm } from "./harm-scores.mjs";
+import { harmCoverage, harmGroups, scoreLabel } from "../src/harm-label.js";
 import { intervals } from "../src/claims.js";
-import { select, buckets } from "../src/model.js";
+import { esc, select, buckets } from "../src/model.js";
+prepareHarm(records);
 const file = pathToFileURL("dist/offline.html").href;
 const list = (period, mode = "listed") =>
   select(records, release.through, { period, mode });
@@ -181,7 +184,9 @@ try {
       records
         .filter(
           (r) =>
-            r.profile.scale.band === "Large" && r.profile.severity === "High",
+            r.profile.scale.band === "Large" &&
+            harmCoverage(r) === "single" &&
+            harmGroups(r)[0].band === "High",
         )
         .map((r) => [r.disclosed?.slice(0, 10) || r.regulatory.published, r.id])
         .sort(([a, i], [b, j]) => b.localeCompare(a) || i.localeCompare(j)),
@@ -926,6 +931,18 @@ try {
         );
       }
       await p.selectOption("#dbasis", "");
+      for (const band of ["Limited", "Moderate", "High", "Very high", "none"]) {
+        await p.selectOption("#dseverity", band);
+        const matching = records.filter((r) =>
+          band === "none"
+            ? harmCoverage(r) === "none"
+            : harmGroups(r).some((g) => g.band === band),
+        );
+        assert(
+          (await p.innerText("#dcount")).startsWith(matching.length + " of "),
+        );
+      }
+      await p.selectOption("#dseverity", "");
       await p.selectOption("#dscope", "Singapore service");
       const local = records.filter(
         (r) => r.geography.population_scope === "Singapore service",
@@ -1140,6 +1157,13 @@ try {
         ) &&
         html.includes('href="../api/v1/incidents/' + r.id + '.json"'),
     );
+    const panel = html.split('class="ip-card"')[1].split("</section>")[0];
+    for (const group of harmGroups(r)) {
+      assert(panel.includes(esc(group.group)), r.id);
+      assert(panel.includes(scoreLabel(group.score)), r.id);
+      if (group.reason) assert(panel.includes(esc(group.reason)), r.id);
+      for (const url of group.urls) assert(panel.includes(esc(url)), r.id);
+    }
     if (r.assessment) assert(html.includes("What the evidence shows"));
     for (const s of r.sources) if (s.role) assert(html.includes(s.role));
   }

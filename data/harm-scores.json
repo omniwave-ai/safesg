@@ -1,0 +1,6377 @@
+{
+  "method": "0.2",
+  "basis_edition": "2026-12-19.7",
+  "records": {
+    "SG-0001": {
+      "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
+      "groups": [
+        {
+          "group": "Drivers linked to parking sessions",
+          "score": 49,
+          "sources": [
+            4,
+            3
+          ]
+        }
+      ]
+    },
+    "SG-0002": {
+      "revision": "0b98d30c88e4067286220c2ba7e1bee355e159cea711f4557ab492210cd272c9",
+      "groups": [
+        {
+          "group": "Members of the shared service",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0003": {
+      "revision": "70603c224e12f2d65a5b648cd685c51a3049eb0aeba6b849db4194195fb8df59",
+      "groups": [
+        {
+          "group": "Former Koufu Eat users in the backup",
+          "score": 66,
+          "sources": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    "SG-0004": {
+      "revision": "41eb00f3ac6f6462d50a7b04f164fbe51ff05217915d305be22c81876be21dfc",
+      "groups": [
+        {
+          "group": "Passengers whose bookings contained passport details",
+          "score": 75,
+          "sources": [
+            0,
+            5
+          ]
+        }
+      ]
+    },
+    "SG-0005": {
+      "revision": "91a46fc86b62847f1f6a5c0bdf807bdac54e7d51643c1d31e178265edbf66ea9",
+      "groups": [
+        {
+          "group": "Students and alumni",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Current and former staff",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0006": {
+      "revision": "1b47587b18484d09595a0011cdfe9eec215efe886e8da3cd57fad70567eed4d6",
+      "groups": [
+        {
+          "group": "Diners with contact and order details",
+          "score": 60,
+          "sources": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0007": {
+      "revision": "4333ec1a138cc45f5c09c12d655351f19690f1cdc0d8829ebddc9010c15ddfb7",
+      "groups": [
+        {
+          "group": "Campus website users",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0008": {
+      "revision": "3c8016628927940af33b2d4228715504c45f349e5f45313c2fd03c6c69c44356",
+      "groups": [
+        {
+          "group": "Zero1 customers with identity details",
+          "score": 79,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-0009": {
+      "revision": "1ec9f59842cd973feda4324103bd8feacc589cef5046d36c0e9f2a9a27c1efd7",
+      "groups": [
+        {
+          "group": "Clients using electronic statements",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People applying for an account",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0010": {
+      "revision": "53dade31f1781fa47d9d64ed5e518deb854c822b73def3f38e6cec4ee0bf904c",
+      "groups": [
+        {
+          "group": "Investors and bondholders",
+          "score": null,
+          "sources": [
+            0,
+            3
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0011": {
+      "revision": "0733986c13e95db329f009a7e925ade798ebbe49f588947a92aa22c46a993ac9",
+      "groups": [
+        {
+          "group": "Portal users",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0012": {
+      "revision": "d93bccac7fb50b267633a66d3e47982f39de9121e666ec7212c07f87084e4f65",
+      "groups": [
+        {
+          "group": "Retail customers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0013": {
+      "revision": "f646680342e5647aa4afc914aa9970ba24ab5f63366a6b37bccef38e465c001f",
+      "groups": [
+        {
+          "group": "Agency staff",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0014": {
+      "revision": "83fa82cd846b05b93747bd92bd2f88700f7767fa2ad11308ed33806c7ded8e8e",
+      "groups": [
+        {
+          "group": "CARA members",
+          "score": null,
+          "sources": [
+            0,
+            2
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0015": {
+      "revision": "e71521ac9a8ee0f74b68421d61deeb21ed27cd381bb7ca9f3e28ecfb0767fc6b",
+      "groups": [
+        {
+          "group": "Tappee students with concession records",
+          "score": 60,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "group": "Tappee users with health profiles",
+          "score": null,
+          "sources": [
+            2
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0016": {
+      "revision": "7d7876ac82f41a2cb5df2a8ee5919492c2c62a9c26bec501fab0b9cc6c438ea7",
+      "groups": [
+        {
+          "group": "People with contact and mailing details",
+          "score": 51,
+          "sources": [
+            2
+          ]
+        }
+      ]
+    },
+    "SG-0017": {
+      "revision": "71f679e04145d6b9514a786701d1be4f589a6fdf9477ec8509badb8238160b24",
+      "groups": [
+        {
+          "group": "Workers in the Primary Care Plan system",
+          "score": 79,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-0018": {
+      "revision": "93166c1529ca7581bceb88e73cdf1ebaf12548ab9f0d5cc2a8d2d7320585f52a",
+      "groups": [
+        {
+          "group": "M1 subscribers",
+          "score": 79,
+          "sources": [
+            3
+          ]
+        }
+      ]
+    },
+    "SG-0019": {
+      "revision": "adaef950984ccf7c00dabc62aa065cae9d575a23cfd01701d6f1f9163d851a4c",
+      "groups": [
+        {
+          "group": "Customers with passport or identity numbers",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0020": {
+      "revision": "9acfecb16d19bbb36b970869102b57ba332d357284ebfe22dea9e5e0b016f5ee",
+      "groups": [
+        {
+          "group": "Travellers with booking references",
+          "score": 60,
+          "sources": [
+            0,
+            3
+          ]
+        },
+        {
+          "group": "Travellers in about 620 bookings",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "scope"
+        }
+      ]
+    },
+    "SG-0021": {
+      "revision": "11838cb237188cdbd2aa6a1102a3040b7345a666dca9977d4c63a7a19936796f",
+      "groups": [
+        {
+          "group": "Customers across Singapore and Hong Kong",
+          "score": null,
+          "sources": [
+            4,
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0022": {
+      "revision": "456b3b2276672e6586941450736a4cca04ff0b4e5bcc19cc14d8e33bfa1dc1ce",
+      "groups": [
+        {
+          "group": "Members in the affected system",
+          "score": null,
+          "sources": [
+            8,
+            3,
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Seven members with bank records",
+          "score": null,
+          "sources": [
+            0,
+            8
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "One member with diagnostic information",
+          "score": null,
+          "sources": [
+            0,
+            8
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0023": {
+      "revision": "c002b4d7ba69abb8f0ee1e90840b2a43883f5ebd26cc3c046fd0b5ddad8d240a",
+      "groups": [
+        {
+          "group": "SIMBA subscribers",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0024": {
+      "revision": "ac97e7cdeea6a2c695d29d3df7c2c6d60ee28b2544ab3643baeab2f7bba80b67",
+      "groups": [
+        {
+          "group": "Addresses on the centre’s invitation",
+          "score": 49,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0025": {
+      "revision": "ccfff630f50a92e00304df6260c2bbe29cbfee86b519637378ed7cdbc31a3aec",
+      "groups": [
+        {
+          "group": "Employees with records on the affected system",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0026": {
+      "revision": "70d2116deabe20c2e1e241d85bad58e7d50cce822a9c07adae19e663040d6749",
+      "groups": [
+        {
+          "group": "Customers with affected accounts",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0027": {
+      "revision": "558e68a9f265e9120b8cb209003e155a3d3b5b3784c7b3c4cd7dc8dd45befa1a",
+      "groups": [
+        {
+          "group": "People in land registration records",
+          "score": 79,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-0028": {
+      "revision": "1da9e0ddb3808272ae692e46e30b6cdf62059663b3dd6b3fe749d7bf5c612345",
+      "groups": [
+        {
+          "group": "Students in the reported incident",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0029": {
+      "revision": "a187ff8cbbeceb44caf4197284315f712bcebd766981371eb78998a10a9fdf64",
+      "groups": [
+        {
+          "group": "Pupils and parents",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0030": {
+      "revision": "68699dd97531c06d743e6d7ff55b7fbd22e6a99153e057473ae366344ff1a6c7",
+      "groups": [
+        {
+          "group": "Students across the provider’s affected institutions",
+          "score": 60,
+          "sources": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-0031": {
+      "revision": "106595f9abe743fcba7c988f321bd3b2bc71cae23db22d605cd6f0eb88832680",
+      "groups": [
+        {
+          "group": "Customers with contact details",
+          "score": 46,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "Customers with affected NRIC numbers",
+          "score": 79,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-0032": {
+      "revision": "426531e4fb8506d115012aeaf08ecb3eb556506f0ea225b977ffd398965b6888",
+      "groups": [
+        {
+          "group": "Employees and customers in affected systems",
+          "score": null,
+          "sources": [
+            1,
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-0033": {
+      "revision": "9373110a08bbc2ea3d32a52ee002394569c622a0578db22601088562c21dc08f",
+      "groups": [
+        {
+          "group": "People with name and contact details in stolen files",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with financial details in stolen files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Up to six people with health or health insurance details",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0034": {
+      "revision": "d3d217c4f31379864aa2282855941c0701f2948385fcdb23a94bcd4c1b010be0",
+      "groups": [
+        {
+          "group": "People in affected accounting files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-0035": {
+      "revision": "3c566e56d7b8b6ab401a9c9f52d39b40d3955d15b5d2f4f37f0d9c39bce75cbd",
+      "groups": [
+        {
+          "group": "People with employment and contact records",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with health, identity or financial records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0036": {
+      "revision": "c2acf84e70b12f96dd7baae3abbc0be06aafabcab20ce929490a5307c80fc407",
+      "groups": [
+        {
+          "group": "Applicants with employment records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "46 applicants with bank account numbers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0037": {
+      "revision": "baaf759716826ad0dc802368349207d07aa591afd5043dcf2668097ead75753a",
+      "groups": [
+        {
+          "group": "Current and former staff of the subsidiaries",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-0038": {
+      "revision": "38669857cca5043490c0d93a7ee8e2879e5a53426d0d8018889c65b4185f0abd",
+      "groups": [
+        {
+          "group": "Two property owners",
+          "score": 64,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0039": {
+      "revision": "64afc5644f2637cecf59c2f3c462eb4d51090e07fd676e698249a8f5281344a5",
+      "groups": [
+        {
+          "group": "Fleet programme customers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Platform registrants",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "scope"
+        }
+      ]
+    },
+    "SG-0040": {
+      "revision": "199d0c99b011a3a5456fb11ba2358238f96559fd9f2213ff6d4ab18208efe095",
+      "groups": [
+        {
+          "group": "Travellers with passport or identity images",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0041": {
+      "revision": "cca7d7e2998d3ccb99625b9ebef11491590cda07e7128cf4ad7f78e6983e27e2",
+      "groups": [
+        {
+          "group": "Online shoppers",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Shoppers with billing or shipping addresses",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0042": {
+      "revision": "9c4bb20410025fe22936118d15e3184f25f552b1424d58f095b53e68d4efadbc",
+      "groups": [
+        {
+          "group": "Employees in the affected system",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Emergency contacts",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Children in the records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0043": {
+      "revision": "4640bc4a3961ba2b7c83e68ce40fd9321d4e6667897c27f3c32ccb0efb6666cf",
+      "groups": [
+        {
+          "group": "Customers in the April database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0044": {
+      "revision": "6fe7ab0aa6b04e47bee0bf7963cde2b3cd2d4b6e901bd711fb080ddf6e62088b",
+      "groups": [
+        {
+          "group": "People in the June server incident",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Additional people with skin treatment records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0045": {
+      "revision": "6f5b4a4661cfbc17ea7cd126ead1aac2ec855d78e95bc329596ecdcb9c057136",
+      "groups": [
+        {
+          "group": "Customers with email or phone details",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0046": {
+      "revision": "774b8c85d7d8f82ce0e1965dec1f5f402403f43d03abace75c692bdd4665af2e",
+      "groups": [
+        {
+          "group": "Travellers across both booking brands",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0047": {
+      "revision": "74e4df670aad097bab22bb19ab14bf581e576ff5352111f01b00c1c9045aa533",
+      "groups": [
+        {
+          "group": "Shareholders on the April 2023 register",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0048": {
+      "revision": "abaf504ae4a5daa5edb4790620a32b6afdfe3600a214bd484dacd9475f1c25f9",
+      "groups": [
+        {
+          "group": "Potentially affected customers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0049": {
+      "revision": "f13826c4854947c4273d84313243f7f953d5feebf948e925cdb2ea1cc08a146d",
+      "groups": [
+        {
+          "group": "Mobile customers with names and NRIC or FIN numbers",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Fewer than 20 mobile customers with exposed uploads",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0050": {
+      "revision": "c7c136a2cb8733b2f6f0971cf1f2b99664f8acd16cc59868f2687cced3b8f124",
+      "groups": [
+        {
+          "group": "Users with contact records",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Users with linked financial accounts",
+          "score": 70,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0051": {
+      "revision": "368d3fa9265edfa4943a59e01c72d5d5df721583fdb3434905a9b9cfe84373d8",
+      "groups": [
+        {
+          "group": "Robinsons loyalty customers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0052": {
+      "revision": "00b7b5cb33d2e79bdcbdbbd53364cbc4e3b1d45734e90f6e83708600bcebf842",
+      "groups": [
+        {
+          "group": "Shoppers with exposed email addresses",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Shoppers with contact and order details",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0053": {
+      "revision": "803b0b835ce79a2e4488bea9b004cce065f293cfd6ec4e22a33b38392f27c911",
+      "groups": [
+        {
+          "group": "Patients whose clinical notes were read",
+          "score": 74,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "Relatives identified through patient records",
+          "score": 60,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-0054": {
+      "revision": "62b2503dcb041e1bad286f844d2ea2f5a3cb575dcb69e7c30389457760a0d11d",
+      "groups": [
+        {
+          "group": "People whose registered addresses changed",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "People whose accounts were taken over",
+          "score": null,
+          "sources": [
+            0,
+            2
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-1018": {
+      "revision": "7f2bf28e3057fa94f7426d2712f9afff5aaef0fe9011ba607faec4eea98bb856",
+      "groups": [
+        {
+          "group": "Members in each mailing batch",
+          "score": 35,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-1283": {
+      "revision": "7f1cf4af91f039368624c1b8b6dc3396af1f9282697c8ae79b3c36192d40928e",
+      "groups": [
+        {
+          "group": "Vehicle finance applicants",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-1284": {
+      "revision": "d78caf7735ca59cdc7cdfc06bf0e3c7375623b4554067733942d8d36e657dd09",
+      "groups": [
+        {
+          "group": "Card customers with identity records",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Card customers with additional income information",
+          "score": 95,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Customers with full card numbers",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-1285": {
+      "revision": "24a3b8e27dd095a62727a799889b2d9582e23ce74265c28c175ea08d374c1e59",
+      "groups": [
+        {
+          "group": "Staff and contractors with personnel records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People with health information on file",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-1286": {
+      "revision": "71642b46764574a4d6bbe9f3fdbf8b3cc29ec6a229dac6d529267d86964b2280",
+      "groups": [
+        {
+          "group": "Pupils and employees with NRIC records",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-1287": {
+      "revision": "2fe8e6f9c087edb12a5ddb009da6a70e16be3aba0496ad38eaa6c3c6819cbf04",
+      "groups": [
+        {
+          "group": "Shoppers who encountered a fake form",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-1288": {
+      "revision": "2aea21b5817ce245cc6ed02993a58e95c9fdae17dbd69e625237748a984f6ffb",
+      "groups": [
+        {
+          "group": "People in the affected files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-1289": {
+      "revision": "804a1a3c4c00f0974a59e43a812ce04901958690ff4314d9d6e7a3264847779f",
+      "groups": [
+        {
+          "group": "Customers of three client organisations",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-1290": {
+      "revision": "156cdb9bd5d42c6bc31138743b55b028af6c98342a6b01de49efe111316149b9",
+      "groups": [
+        {
+          "group": "People whose email addresses or phone numbers were copied",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose NRIC numbers were copied",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose bank account numbers were copied",
+          "score": 70,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Employees with salary or CPF payment details in the files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-1292": {
+      "revision": "27179723081f27ec95c5fc641a226433bab6e548c1cdcfdb1174ef308d12b2e7",
+      "groups": [
+        {
+          "group": "People with stolen identity documents",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Employees with medical files",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with bank or transaction records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-1293": {
+      "revision": "0abc86c907781c9acbd506167d0d44fb52fbc4e75c4ca35c53042993e4b05eec",
+      "groups": [
+        {
+          "group": "Current and former staff in the HR system",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-1294": {
+      "revision": "eeffcefa19acb21ade74f3115a367de2da0df413f3cad318d31e2dc03f1d4c9a",
+      "groups": [
+        {
+          "group": "Employees with copies of identity documents in the stolen files",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Employees whose pay slips or tax forms were copied",
+          "score": 75,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Employees whose résumés were copied",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-1295": {
+      "revision": "d90b4344da9ff8787f39e11a63cdd8e3adca892c94b33f75f61726f141dde794",
+      "groups": [
+        {
+          "group": "Current and former employees",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-1296": {
+      "revision": "0d6567eebe09e0e7b68c03e2dfe8f3b3d49dd7c89ca6561bfaa25c8ce88e1ce9",
+      "groups": [
+        {
+          "group": "Staff with identification copies",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-1297": {
+      "revision": "7cde46448cddbbf09ed22041161b6fa9a588e949657490c5de4dc212d4e15fa1",
+      "groups": [
+        {
+          "group": "Employees named in the public sample of 73 staff",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Employees whose additional personnel details were at risk",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-1298": {
+      "revision": "46f69cc357003a4c17444993485b0d2ff5885a4ae89e889d9c8a0f77b54fedc7",
+      "groups": [
+        {
+          "group": "Users whose information appeared on Discord",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-1301": {
+      "revision": "4ad3e04647043694c10ca6b181efbd0fb4c62f4318e4957252b62a04f679d8bc",
+      "groups": [
+        {
+          "group": "People in affected company records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-1453": {
+      "revision": "6b10cfb0acf23b09653f40d57b9f5cb951429b544d5ddcdac3608895026732fd",
+      "groups": [
+        {
+          "group": "Candidates and employees with records on the encrypted server",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-2001": {
+      "revision": "e356112b11a11f3997b0c6694d7760a35085e456330edc3a3e8db8f3302af50e",
+      "groups": [
+        {
+          "group": "Private banking clients",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-2002": {
+      "revision": "a1076a3a06a4659b22858f3b634b19ab27002722b444ed74e0997086984fcd97",
+      "groups": [
+        {
+          "group": "Subscribers whose details other customers could see",
+          "score": 51,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-2003": {
+      "revision": "ccc2fc282e8539e10cad715b0bbed8968d2a92af8c6e855482e7f36d5e4c4975",
+      "groups": [
+        {
+          "group": "Alumni with GIRO records",
+          "score": 81,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-2004": {
+      "revision": "893b33e6126f6d8a49ad3d267704c11d84c4be6b2051a3fc9e223a77c2838987",
+      "groups": [
+        {
+          "group": "Service personnel and employees",
+          "score": 85,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-2005": {
+      "revision": "bca24d276601d673299ef06ea5a3f27dcc9b442d9f1d76f4ddd570c74f3db011",
+      "groups": [
+        {
+          "group": "Current and former policyholders",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-2006": {
+      "revision": "20a68c23160a9f8706814df41dfdd51f774c212af27643032cc14c766e3dc93f",
+      "groups": [
+        {
+          "group": "Users with exposed location data",
+          "score": 71,
+          "sources": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-2007": {
+      "revision": "58ee112f3d8d9ab414ac5393aa5d1fa886a19d8adec61d3f2982edc268ca4a51",
+      "groups": [
+        {
+          "group": "Forum users with viewed profiles",
+          "score": null,
+          "sources": [
+            1,
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-2008": {
+      "revision": "1d196074d5428686443ce4d46177ade9c3bc63cda2aaf7f987d3e0985a202460",
+      "groups": [
+        {
+          "group": "Patients with copied personal particulars",
+          "score": 79,
+          "sources": [
+            0,
+            2
+          ]
+        },
+        {
+          "group": "Patients with copied outpatient medication information",
+          "score": 89,
+          "sources": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    "SG-2009": {
+      "revision": "a758152b06fd70a559e980cc59b8ac0c3f8d30ff098e68c7086a4c13bbde5121",
+      "groups": [
+        {
+          "group": "Association members",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-2010": {
+      "revision": "dc1880b4a9210bd6e1a8c85d13dcb1beba7a928aae9b1c2e232b3227a7f000bf",
+      "groups": [
+        {
+          "group": "People whose HIV diagnoses appeared in the registry records",
+          "score": 100,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Contacts identified through contact tracing",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-2011": {
+      "revision": "b7d9e64a6280f53bf9d686314f1111cf221179804047951f70682640b75a70f7",
+      "groups": [
+        {
+          "group": "Prospective blood donors",
+          "score": 74,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-2012": {
+      "revision": "346bced674e03068afe126f9271df4fd0ae91e1f6a668354f0ef6e5142dc988c",
+      "groups": [
+        {
+          "group": "Online customers across markets",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-2013": {
+      "revision": "ccb83c0b827598cd2aba91f28c874842043c489ecefdd5cbc218af7b0c993aee",
+      "groups": [
+        {
+          "group": "People on the mailing list",
+          "score": 35,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-2014": {
+      "revision": "02f91a639ceddd126c6fdcbb9e06451466e6c461b2487894663f8e5c8dd14229",
+      "groups": [
+        {
+          "group": "People linked to telephone numbers in business bills",
+          "score": 60,
+          "sources": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-2015": {
+      "revision": "7f9fb43ba4af91781a6b0cbf6113fb68e644f6e8a403c14671fb89283da9cff8",
+      "groups": [
+        {
+          "group": "Customers in the exposed online records",
+          "score": 71,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-2016": {
+      "revision": "f7e6e28b28ffaf8ba77d7169871235cc0e1eb83883f5a698d42c2afb6e284597",
+      "groups": [
+        {
+          "group": "Members receiving the promotional link",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-2017": {
+      "revision": "5e60a186b428292eb722ffee77c7a47962ed5a614030f6c61e6f3e3557637678",
+      "groups": [
+        {
+          "group": "Customers in Singapore transfer files",
+          "score": 79,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "group": "Former employees and other affected groups",
+          "score": null,
+          "sources": [
+            2,
+            4
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-2018": {
+      "revision": "3b520ea669c2e8d2590929f0d76969133fe5c288d5325decfef796d64927995c",
+      "groups": [
+        {
+          "group": "Members identified by membership number and tier",
+          "score": 49,
+          "sources": [
+            0,
+            1
+          ]
+        },
+        {
+          "group": "Members whose names were also present",
+          "score": 60,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-2019": {
+      "revision": "5e08bcc1e6c22fd7a3379824123be38c09c03fa0d2f06a8b9653e8e73597d7fc",
+      "groups": [
+        {
+          "group": "Account holders in the employee disclosure",
+          "score": 89,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-2020": {
+      "revision": "a34334934190f2de18a99cf7135dcaa14c273a9061a3edbfd5b93f70a89baab3",
+      "groups": [
+        {
+          "group": "Customers in the older subscriber file",
+          "score": 90,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-2021": {
+      "revision": "c4504d9fe223e368d03b5b6520756b64d635e6e4e78878400b8108663c0c5e92",
+      "groups": [
+        {
+          "group": "Patients at the Camden clinic",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-2022": {
+      "revision": "bd3ff2b6cd8081ff66c5d25a31aa664c0e4b3710eb0f511fe89f29af2118a71c",
+      "groups": [
+        {
+          "group": "Mobile customers with stolen identity scans",
+          "score": 85,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "Subscribers with thumbprints visible on scans",
+          "score": 95,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "Customers transferring phone numbers",
+          "score": 52,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-2023": {
+      "revision": "966bb73c11ba5492bfcd488a4f597bab8daa66b8d116b4768aa5c9637a4c5b22",
+      "groups": [
+        {
+          "group": "Patients using the appointment service",
+          "score": null,
+          "sources": [
+            2,
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Employees of corporate clients",
+          "score": null,
+          "sources": [
+            2,
+            0
+          ],
+          "gap": "scope"
+        }
+      ]
+    },
+    "SG-2024": {
+      "revision": "02bae5b1b3059789dde02b133f3b330faedb23224c67c8a0a1616ca088c2ea31",
+      "groups": [
+        {
+          "group": "Customers with contact records",
+          "score": 46,
+          "sources": [
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    "SG-2025": {
+      "revision": "efbe154e642e19787d0c60b678edc26bde814ce46828d682f48446c9d853c468",
+      "groups": [
+        {
+          "group": "Hotel guests with contact records",
+          "score": 51,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-2026": {
+      "revision": "93696f8406d59efb8229a4a25223468cc2c70d670b4e5acb560afdda1751f517",
+      "groups": [
+        {
+          "group": "Patrons with stolen contact details",
+          "score": 52,
+          "sources": [
+            2
+          ]
+        }
+      ]
+    },
+    "SG-2027": {
+      "revision": "9d2d7507da45dcef3d0b4c54f1d2bfd740c12e391c8051b6e0fbe43e8935fc35",
+      "groups": [
+        {
+          "group": "People whose names and emails were accessed",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-2028": {
+      "revision": "6a2ded5beba9f89222aafb5f6fdd66820f429790b0869c74b8b9e310cba3a024",
+      "groups": [
+        {
+          "group": "Customers in the provider-managed system",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-2029": {
+      "revision": "634a06c666f2e84a24f5b225c41d02146196a36ae82da79449f906f482d77214",
+      "groups": [
+        {
+          "group": "Members in the vendor database",
+          "score": 75,
+          "sources": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-2030": {
+      "revision": "3829b3df008559b0ee07e1294916192e2d5ba416fd2ab0c2bc66a4fcd981ef5c",
+      "groups": [
+        {
+          "group": "Current and former employees",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Members with vehicle records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-2031": {
+      "revision": "e507db6059a580e559554a3d5fed097fd41240c52fbc5ddce66616c8cec78058",
+      "groups": [
+        {
+          "group": "People in the online names and addresses release",
+          "score": 62,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "group": "DBS customers",
+          "score": null,
+          "sources": [
+            0,
+            3
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Bank of China Singapore customers",
+          "score": null,
+          "sources": [
+            1,
+            3
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-2032": {
+      "revision": "8cbc60a7d736e3a2d04f76949732054e3b64d4c03216b4369deffc30d584807d",
+      "groups": [
+        {
+          "group": "Account holders whose passwords were reset",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-2033": {
+      "revision": "729be48d86916de40fceb2e25441469210ef8ed946291230dd5371f0894c3dfc",
+      "groups": [
+        {
+          "group": "Students affected by the device incident",
+          "score": null,
+          "sources": [
+            2
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3072": {
+      "revision": "1b0584ca53744e3ec2519ff84826e9e2edcb9eeb747061915c6d2520a618843e",
+      "groups": [
+        {
+          "group": "Former employee discussed in a group chat",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3073": {
+      "revision": "cad1732057c0938239e26bb3e1fdaadbe90b9f61dc0d23af9a46d6222dc914a9",
+      "groups": [
+        {
+          "group": "Two people named in the email to schools",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3074": {
+      "revision": "3d4cde2efd646004bb593ec62b6376824f3624f51edd43b408cf1438e9f588fc",
+      "groups": [
+        {
+          "group": "Customer named in a public dispute",
+          "score": 62,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3075": {
+      "revision": "9db78a8d3b9d8ac1bf316f565cc42da48f0db86f9fe5bbd5420bda02955e19dd",
+      "groups": [
+        {
+          "group": "Travellers in the tour confirmation",
+          "score": 68,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3076": {
+      "revision": "5a9fe56e6bdb29a3c817ace138b13ce8ab022885b4b03531b7d6df0c8e45b99e",
+      "groups": [
+        {
+          "group": "Students in the college’s Facebook post",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3077": {
+      "revision": "2248cb9689aa1481934fde548dfc36c970fe1f2d6b28a3158473a45a9ac84b55",
+      "groups": [
+        {
+          "group": "Tutors on the agency website",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3081": {
+      "revision": "9aba1256842ba986dfa4d0b516123d79e58bdf654a2efdd8f00b05714927c873",
+      "groups": [
+        {
+          "group": "Members in the disclosed database",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3082": {
+      "revision": "1ac5f02af4abca1173c41ca84b208a53a49d3601aa8bf0e3226a4d69790918fb",
+      "groups": [
+        {
+          "group": "Customers in the online records",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3083": {
+      "revision": "0bc3bca24bb9a61f9966baf3b86a0472697b74df2e9e61cbedbe32d66ea6fd95",
+      "groups": [
+        {
+          "group": "Policyholders who used the incorrect number",
+          "score": 64,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3084": {
+      "revision": "c25f6c973baae5bc91866a94b96dd0c3063368c2c882b7a506c69fea5a1e69a6",
+      "groups": [
+        {
+          "group": "Travellers on the discarded partial manifest",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3085": {
+      "revision": "4f3a255237e8138a12e79dc55e0c140030f52e9838cbbc6b500bfa7c89933e93",
+      "groups": [
+        {
+          "group": "Three other clients named in the underwriting letters",
+          "score": 64,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3086": {
+      "revision": "b420018403791ed4188a8b31a478cd327c0777e55dee0f85362f33b9da1231bd",
+      "groups": [
+        {
+          "group": "Policyholder and dependant in the misdirected mailing",
+          "score": 68,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3087": {
+      "revision": "af22034720d5d3b9f01dab9d0872e7bacce41fd05133cc9028f9b88133385f6f",
+      "groups": [
+        {
+          "group": "Members whose statements reached other members",
+          "score": 49,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3088": {
+      "revision": "a020249ab0fbb22f35409ab3c54440060be9f6ed925354587c129b3c54cf8874",
+      "groups": [
+        {
+          "group": "Banned customers pictured on notices",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3089": {
+      "revision": "43c927594093bd41cdf4c2baad6582be6e10c1c53b180d21fa471539e72c42ab",
+      "groups": [
+        {
+          "group": "Customer whose shipping page reached someone else",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other customers with shipping pages at risk",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3090": {
+      "revision": "e7c3cb9932f78cbe607ce8a8a07e2b37e426ae5bb95377d9defcfc8f71c47f29",
+      "groups": [
+        {
+          "group": "Customers with misdirected retirement statements",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3093": {
+      "revision": "67944034429e48d7b492a0ec5716b1db7175c56c0e246298b54cc356dbb88f2b",
+      "groups": [
+        {
+          "group": "Customers with exposed account details",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3096": {
+      "revision": "66a040dac065391e910cccf68571baf0dbfe097e0f192d49d0b475fa60cf606a",
+      "groups": [
+        {
+          "group": "Two members in the confirmed examples",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other members potentially affected",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3097": {
+      "revision": "2615f6b13c9f2c6b0108fa49a4f3befd502f050de2d1ba610810962da739cc4f",
+      "groups": [
+        {
+          "group": "Customer on the reverse-side invoice",
+          "score": 45,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3098": {
+      "revision": "01b5c278a3078ccc6ee9e18b3708bd5217f085f981de9339bea6c214c1ec888a",
+      "groups": [
+        {
+          "group": "Online shoppers",
+          "score": 57,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3099": {
+      "revision": "8a53e1a6b68941529b8b560a92fbb2fb6536b06d41f1e176ba4d9167fc4a870e",
+      "groups": [
+        {
+          "group": "Drivers submitting suspension appeals",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3100": {
+      "revision": "1de20610e5dc69f47ecc6773077a5bd461a10c02b2b46598f27fc075fc5acf63",
+      "groups": [
+        {
+          "group": "Passenger named in a public Facebook group",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Passenger in the closed Facebook group",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3101": {
+      "revision": "8ee6fc581af946ef2166c87f32b16dc5cc52df70298c057e7eea9f1f91d276c3",
+      "groups": [
+        {
+          "group": "Customers named in misdirected promotional emails",
+          "score": 41,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3102": {
+      "revision": "6281da4a33538a8886f735b5ceecbd14144f856d6acff0a2f2c4b5f85705ba51",
+      "groups": [
+        {
+          "group": "Customers whose order forms were in a gift hamper",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3104": {
+      "revision": "6ceda2d99851bbdfc250796c789a251fb03642c19e8e50f3121b628046f9c232",
+      "groups": [
+        {
+          "group": "Participants whose identity documents were downloaded",
+          "score": 85,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3105": {
+      "revision": "24bc47b7c3d4b6fd1f7749fa19cc84077bfba06b81ec028ca6ab2c20234bf1fe",
+      "groups": [
+        {
+          "group": "Exam candidates whose NRIC or passport numbers were in the attachment",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Candidates whose exam or appeal results were in the attachment",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "scope"
+        }
+      ]
+    },
+    "SG-3106": {
+      "revision": "9679a59d89a9b70e43d5f3f04632baa6eebdf2ae1d00145c6888037890659f68",
+      "groups": [
+        {
+          "group": "Members with published login data",
+          "score": 71,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3107": {
+      "revision": "c48fc04287522165684eaa905f2d67e6f3df14619b3f59a475ff1769ffe868b4",
+      "groups": [
+        {
+          "group": "Shoppers whose saved pages appeared to another shopper",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3111": {
+      "revision": "e612fc95a22e47d709f44c3599f587a0dba5d023120763b89ca41dcf388be11c",
+      "groups": [
+        {
+          "group": "Students whose examination results changed",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Other students with records on the system",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3115": {
+      "revision": "2e1b5109e119e0ea22dc7e13ec09f6454e877487b87fe3c18841e573a53b0390",
+      "groups": [
+        {
+          "group": "Event registrants on the forwarded list",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3117": {
+      "revision": "cf45e5e8dd7707b0d704f550f7f1e583ccb2bc6a1b55c1c8fb022a3d3e6b1bc7",
+      "groups": [
+        {
+          "group": "Students registered for the competition",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3118": {
+      "revision": "736ff3ffdad8a8658fd0de31a422c87126e1fcd65fa11adfdba0d483c351d8ba",
+      "groups": [
+        {
+          "group": "People identified on the reverse of a sheet",
+          "score": 68,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3120": {
+      "revision": "2dfcbca4aac5c5a78fc076f48a3534ed0ba45c97006088db5a9e714a8e823946",
+      "groups": [
+        {
+          "group": "Customers in the point-of-sale records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3122": {
+      "revision": "b3bd53333fe85ac53dc9744910fe97d91438d2156181aefa114d1e4083bd6c9b",
+      "groups": [
+        {
+          "group": "Singtel customer whose NRIC appeared in other accounts",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3124": {
+      "revision": "a6784fd872eaed2f05d0b1899aa746d738266cc64207cdd9088e307f4a44d347",
+      "groups": [
+        {
+          "group": "Orientation camp volunteers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3125": {
+      "revision": "95371ff4c187b7fd49f051e24e0f5123f0dbd8d748645e15f71675fb7221fb14",
+      "groups": [
+        {
+          "group": "CDP customers affected by the printing error",
+          "score": 64,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3126": {
+      "revision": "7bca7a9368dc3e747b9cf18843801de17967c742d30b4d0cdf7658dcb0734b9c",
+      "groups": [
+        {
+          "group": "People named in Aviva insurance statements",
+          "score": 59,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3127": {
+      "revision": "586c1b6c202ae4a36591ee694dff10fe9ff617adcfb9aa9d644fdad5a3316028",
+      "groups": [
+        {
+          "group": "Kaki Bukit workshop customers",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Gul Circle workshop customers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Owners linked to the separate vehicle database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3128": {
+      "revision": "16a56f2aa2955eac9d8e4590088cf469d11a0cbb9269b9dffa47115dae5abbfd",
+      "groups": [
+        {
+          "group": "Policyholder identified to a third party",
+          "score": 64,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3136": {
+      "revision": "47ebcd24a703d44b633e86e3a652183a203fc309fda5b4bb9f0b85cca9969d75",
+      "groups": [
+        {
+          "group": "People on the three sold contact lists",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Entries with a partial NRIC",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3137": {
+      "revision": "5044672724f7ea71176a66d5e9251706ed71ea6053050d83f76cf85e0589d890",
+      "groups": [
+        {
+          "group": "Patrons visible in the karaoke recordings",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3138": {
+      "revision": "955a7dc5148ec13bb6b0146f803f3f4bb8027ff600e15c0f59cd2b4dadad2931",
+      "groups": [
+        {
+          "group": "People named in the payment dispute",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3139": {
+      "revision": "6f790de6e7f759de12512e3953e27dca80c1f1880a48012a56edd69f4cee12c6",
+      "groups": [
+        {
+          "group": "Crane operators listed outside the worksite",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3140": {
+      "revision": "aaa193d4b44508807f99b4ba18f86e6aa4d7353c78541d5830c256f4de6ab26f",
+      "groups": [
+        {
+          "group": "Individual identified in the public warning",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3143": {
+      "revision": "761d73dcf4d5c611b92568c8e01ac90e35d6ec7f52a9e6e7b3a8fd85c90bcfca",
+      "groups": [
+        {
+          "group": "Clients in the renovation test database",
+          "score": 52,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3149": {
+      "revision": "cd506ca3e5d988fbf16915fb0cae302ee58a888a8d36a2016207b64b3a3b42c4",
+      "groups": [
+        {
+          "group": "Customer whose warranty registration appeared to another customer",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3153": {
+      "revision": "4d9d1aa8920bb1f3cfbb55f2b8173a8fc5e7b89167c30fcc62e900e0cef12879",
+      "groups": [
+        {
+          "group": "People visible in lobby footage",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3154": {
+      "revision": "57b1c4c03dfefbb0a28a4c0f9f16bc14f1f28c386393d371d8c99de5968340ef",
+      "groups": [
+        {
+          "group": "People visible in the mall recording",
+          "score": 60,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3158": {
+      "revision": "91c2022bebcee3977577fa01102b5dfb83446c22a11ca0c4e7d3c63a31781fed",
+      "groups": [
+        {
+          "group": "Former applicants whose forms were sent as examples",
+          "score": 78,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3165": {
+      "revision": "8c68963aa4bc013a147fb258c65edc87b0ca51a8dcdda308eacc2162a7fd6df7",
+      "groups": [
+        {
+          "group": "People whose email addresses were accessed",
+          "score": 41,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with other identifiers in the club mailbox",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3167": {
+      "revision": "c276a6a773c738a761a7ea5da0d50897f64b75f240161fb6aa851971e5e39ac0",
+      "groups": [
+        {
+          "group": "People who submitted résumés",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3172": {
+      "revision": "726482590f7cb1edce0cfa81e97a339e7f3d8e802ebefc3561abfed66dbe5d11",
+      "groups": [
+        {
+          "group": "People on the two collection lists",
+          "score": 35,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3173": {
+      "revision": "df046a0c1ebf3987e579fc7571d82edde2370163240a07d1ab33bc38213e7e9a",
+      "groups": [
+        {
+          "group": "Other policyholders in the scan",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3174": {
+      "revision": "d25f79cd7006077e4ef09de4dc427b51f73e8094ccb018bb5fa13d57e04548b9",
+      "groups": [
+        {
+          "group": "Restaurant customers with reservations",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3175": {
+      "revision": "2bed88ea7becc623aacead83846766485b65543caee216158fc4cd8a2b1846bb",
+      "groups": [
+        {
+          "group": "Appointment applicants",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3178": {
+      "revision": "73ef159d6d14eeb700775b1eae4e58566f96809c9df03f7d964e0708f97b9d0a",
+      "groups": [
+        {
+          "group": "Survey participants",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3179": {
+      "revision": "26375968348ce9b09a08784e5d5463edc018622d960e8c38ecb7ae0f8cb85373",
+      "groups": [
+        {
+          "group": "Chat users whose email addresses reached listing owners",
+          "score": 35,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3180": {
+      "revision": "9c0e2544fa706992c754739753fc84d13ea18317e490a0390aba14cf8d8bd5bf",
+      "groups": [
+        {
+          "group": "Account holders whose cheques went to former addresses",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3181": {
+      "revision": "23edef17a66684e10bfb6b0487283285fda28055ec4bbd0c80c9b2799a9abb38",
+      "groups": [
+        {
+          "group": "Account holders identified by name on another person’s letter",
+          "score": 40,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Holders identified only by an account number",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Holders with securities or dividend amounts exposed",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3184": {
+      "revision": "4d12a8bae86819c4d7450d337837e5b57fea07a18135a87fa54d74ddca6e8d0f",
+      "groups": [
+        {
+          "group": "Students on the tuition matching service",
+          "score": 56,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3185": {
+      "revision": "7b1a38146ff8a062336c1c649605ace1b55cbc520a9334a5bf582d29ed9120a0",
+      "groups": [
+        {
+          "group": "Travel enquiry and feedback form users",
+          "score": 57,
+          "sources": [
+            2
+          ]
+        }
+      ]
+    },
+    "SG-3187": {
+      "revision": "b817fd18b33deab5d90f182b0b9f6dc410294f3b50a4a9b6e4b72e5cf990b558",
+      "groups": [
+        {
+          "group": "Members with profile photos in the open directory",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3189": {
+      "revision": "366355fbf72d8472c1aaf3b123724d96dc3fab25b152dd2a493570320edfbe18",
+      "groups": [
+        {
+          "group": "Customers in the RedDoorz database",
+          "score": 75,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3194": {
+      "revision": "50110dc58ddad848b8ff2f768f3da6a82758fcb5860d3249f7d4eb77b2e7476b",
+      "groups": [
+        {
+          "group": "Borrowers in the database offered for sale",
+          "score": 95,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3199": {
+      "revision": "4d0ab4fe30b93939b41fdf12351a7c39b938b67c69b0fcbbcc773f6408fe9313",
+      "groups": [
+        {
+          "group": "Policyholders visible to other intermediaries",
+          "score": 68,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3204": {
+      "revision": "190b6cb602e715b8cd79070876518200a60117e0098da4035d3a1eeae061f2a9",
+      "groups": [
+        {
+          "group": "People named in other customers’ insurance reports",
+          "score": 49,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Customers with policy numbers disclosed",
+          "score": 49,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3206": {
+      "revision": "8d29dba186d3efeb244d237f71502850d1371e4500f82497add9980f7e8cfab1",
+      "groups": [
+        {
+          "group": "People named in the misdirected payment letters",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3207": {
+      "revision": "68eddf18acb86bc64c7d5213abe18169e8fc15ae2c46c8db452ef66d47d4fad8",
+      "groups": [
+        {
+          "group": "GeniusU users in the copied data",
+          "score": 66,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3210": {
+      "revision": "da2f958ad6148bf52a69d02fdccfaddf7aa3f62e3e2f34b7af9c7fb60d8465ad",
+      "groups": [
+        {
+          "group": "GrabHitch drivers and passengers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3217": {
+      "revision": "a906b61b0ea788b726914071d1ce3b8b3e7ddc9bfa81afbe469feaa5c934f85a",
+      "groups": [
+        {
+          "group": "All three individuals in the documents",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Two people whose account numbers were included",
+          "score": 84,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Individual with employment information disclosed",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3218": {
+      "revision": "424809987a79412ccc1ccf7c3ca05d38725118a4ce372bfa271b2e1064a2682c",
+      "groups": [
+        {
+          "group": "ActiveSG users whose records others viewed",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Remaining users whose data was at risk",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3219": {
+      "revision": "315b6b513a6572c4d3c7d4661bc3dfed12676015837adc8a450e90269a378622",
+      "groups": [
+        {
+          "group": "People identified in the association’s email",
+          "score": 68,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3220": {
+      "revision": "de3d34738c66596cd1e159855c31739ffecf0b04d494ba5d9a829646cbced3d8",
+      "groups": [
+        {
+          "group": "Employees on the exposed staff system",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3223": {
+      "revision": "fd878f26d98c1a743b7193fbb650f1bde292c1953ec11face1b88aa13b11a730",
+      "groups": [
+        {
+          "group": "Customers whose profiles were at risk",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3225": {
+      "revision": "03dc83fbc59b5918f451258b8ea936e01566ba6158556c62e0c12b5611969aa6",
+      "groups": [
+        {
+          "group": "Customers whose order information alone was taken",
+          "score": 60,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "group": "Customers whose card information alone was taken",
+          "score": 60,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "group": "Customers whose card and order data were both taken",
+          "score": 70,
+          "sources": [
+            2
+          ]
+        }
+      ]
+    },
+    "SG-3230": {
+      "revision": "f5646dcb4a0d27e81604539f3232ef05f977e9601018d1ae25954e09471ce4b5",
+      "groups": [
+        {
+          "group": "People in the medical imaging spreadsheets",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3232": {
+      "revision": "58d1ec95c16d09c100ade3a0ae6400de947aa0bb040b77178ca3dd6dcc4dbc39",
+      "groups": [
+        {
+          "group": "Doctors with NRIC numbers on the public list",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Doctors with dates of birth on the list",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Doctors with photographs on the list",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People who submitted feedback",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3233": {
+      "revision": "453571f5284ada7e5d12b1ad63160719f4fb0718f4fbaa119cc36d3426861b51",
+      "groups": [
+        {
+          "group": "Customers with completed tracking IDs",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3234": {
+      "revision": "c3b69e4b9718a8cf2c496f7fa40fe38ca010a7225dac6df1a8ffbf6223ef3ac2",
+      "groups": [
+        {
+          "group": "Applicants with indexed passport documents",
+          "score": 86,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Applicants with indexed identity cards",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Applicants with indexed photographs",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Applicants with indexed birth certificates",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Applicants with indexed academic reports",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Applicants with indexed immunisation records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3236": {
+      "revision": "5bcd6b8c8ab108f07485c663f2b17ddcd77735b749b89be5a4124f1071324c00",
+      "groups": [
+        {
+          "group": "People whose insurance files were sent to other users",
+          "score": 64,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3237": {
+      "revision": "355048e640948c967bd7c3e55f36c7613ea2db48232e711cf73cf8fda72048a6",
+      "groups": [
+        {
+          "group": "Customers whose policy letters reached others",
+          "score": 64,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3238": {
+      "revision": "dd89b19ba5badabf30bece1a2dd11fa5eb6c0c6d0ea78dfd40b76d15566ee5c8",
+      "groups": [
+        {
+          "group": "Reward programme participants identified in the emails",
+          "score": 49,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3242": {
+      "revision": "4c25931cbbcf629bf6567bb77ba69c48bd617f151193b048d45894bc5044a1bd",
+      "groups": [
+        {
+          "group": "Employees named in the unavailable payroll records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Employees’ next of kin in payroll records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "scope"
+        }
+      ]
+    },
+    "SG-3245": {
+      "revision": "d2222c8fc7c877c0cddf03ea9c99da5fbbab20953f5e3d3dd7a2a842bd132305",
+      "groups": [
+        {
+          "group": "RedMart customers and sellers",
+          "score": 52,
+          "sources": [
+            2
+          ]
+        }
+      ]
+    },
+    "SG-3247": {
+      "revision": "91bf10711835b880e70809a74f37ffabcfc01f91ec7cd6bcdd3eb368dbab7371",
+      "groups": [
+        {
+          "group": "Cruise customers in the deleted receipt database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Customers with online check-in information",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Employees with passwords in the database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3249": {
+      "revision": "6ec7bc23fa07326aa13fabb67f9db68b3b01abb0025f26fe12df2a5f776ed9c1",
+      "groups": [
+        {
+          "group": "Former employees whose payroll records went to others",
+          "score": 78,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3252": {
+      "revision": "a827c4b00b31777f26674c69d95668e85910c19e74d4382737f741afb6eaf1fe",
+      "groups": [
+        {
+          "group": "Blood donors in the publicly accessible database",
+          "score": 85,
+          "sources": [
+            0,
+            2
+          ]
+        },
+        {
+          "group": "Donors represented among copies taken",
+          "score": null,
+          "sources": [
+            2
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3253": {
+      "revision": "902334270a1a76390e1e6199b892262e4fcfac7a10e30cef9b61afac91c18cdd",
+      "groups": [
+        {
+          "group": "Visitors whose numbers the employee used",
+          "score": 41,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3254": {
+      "revision": "ee6ec737b69365419069580f9845f87bceb12539763c9a7e12895c5c9946484f",
+      "groups": [
+        {
+          "group": "Customers in Sendtech’s cloud account",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Contractors and employees with photos and documents",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3255": {
+      "revision": "c58b60f34ee0df42ef860d5ff7efb28604def5a512cb302c61c8d3bd49416dda",
+      "groups": [
+        {
+          "group": "People named in the affected server records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3257": {
+      "revision": "499556a97c41c7619749fb317737eb471cf70c58a75d9950b66cd097fbfef447",
+      "groups": [
+        {
+          "group": "Qualification programme participants with ID information",
+          "score": 74,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "Candidates whose results were disclosed",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3259": {
+      "revision": "3881b37d82bafb66ad885bcf3641437716a0d234b3dc9bdbdaee5cc59abad7f8",
+      "groups": [
+        {
+          "group": "People whose NRIC numbers appeared in forwarded emails",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Individuals with financial or indemnity information forwarded",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3261": {
+      "revision": "e0cc0cc3f46e6afe48be025664cbdae2b6fdb9975179daf7bca0a399d7cac49b",
+      "groups": [
+        {
+          "group": "Subscribers whose details were viewed",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other subscribers whose details were at risk",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3263": {
+      "revision": "191c3a696b60b490c75eb91f7bc08e5f9a25cb554ffa6744968b761c95036e3a",
+      "groups": [
+        {
+          "group": "Customers named on the reverse of an invoice",
+          "score": 68,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3267": {
+      "revision": "5f58a657060685ff5852e44ae01db5f881d57715660d4030489f0c4333bc19c7",
+      "groups": [
+        {
+          "group": "People on the course registration page",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3269": {
+      "revision": "8f75405468d598043d467416cd493e98f9d7935fdc64744b180fff7fc5ff03a0",
+      "groups": [
+        {
+          "group": "Personnel whose email addresses the intruder used",
+          "score": 41,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3270": {
+      "revision": "bc675b7b53a66e6d4b224a43c2743d16b296dca6e050db772b0db550ac124cf0",
+      "groups": [
+        {
+          "group": "Patients named in misdirected appointment letters",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3273": {
+      "revision": "24258f36f933fa005baaabe6dbc4d067249d8e134956553471a443b685ef3990",
+      "groups": [
+        {
+          "group": "Shoppers in the online order file",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3275": {
+      "revision": "c438bd93864a60fa13be6a04f79a292c4a8cdc32eda0cf10aa3f6f2400a67f90",
+      "groups": [
+        {
+          "group": "People with records in the compromised mailbox",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Patients whose dialysis readings were in the mailbox",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "scope"
+        },
+        {
+          "group": "Nurses whose screening reports were in the mailbox",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "scope"
+        }
+      ]
+    },
+    "SG-3276": {
+      "revision": "2b13c670fdc27005eef0471a3f541a6d38765c61489bb7a1782b032b16ce936b",
+      "groups": [
+        {
+          "group": "Visitors with identity information in the public file",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other visitors whose fields varied by visit",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3279": {
+      "revision": "3492f3811b1ccf1c3bda3e8aa8452a6ab7d4b72585cc44cb5c3888c766a7fb90",
+      "groups": [
+        {
+          "group": "People listed in the church databases",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3280": {
+      "revision": "ce47abeb507321f5019a2072aecb966c0fb9a842c9c41d7d6f05403a9f3bf2b7",
+      "groups": [
+        {
+          "group": "Individuals and representatives in the CRM",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3283": {
+      "revision": "c21d25b76a0e85bf65422452c94785e9252101cc900b0d9827f744f416dc5364",
+      "groups": [
+        {
+          "group": "Members and non-members in the encrypted database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3287": {
+      "revision": "b24e8c45eea281967b4bd0823281e682c91ce38a70f45b172bee44a5fc97e95c",
+      "groups": [
+        {
+          "group": "Subscribers in misdirected invoices",
+          "score": 64,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3298": {
+      "revision": "fa5a4017238852de9b2f487e8175d51d7718760b93f593de49631cf28a413294",
+      "groups": [
+        {
+          "group": "Customers with identity and credit card details in the copied files",
+          "score": 95,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3299": {
+      "revision": "3b5c7bd7d08a647d5bdae85370317cc4008c73142e8cd8eaa6f8032aa162e848",
+      "groups": [
+        {
+          "group": "People in AEM’s affected records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3300": {
+      "revision": "fc9e686d0c0573b3b6e56bde13a828c944c0a3fac568f5cfbfc60c0202959f1a",
+      "groups": [
+        {
+          "group": "People in Aerospec employment and applicant files",
+          "score": 95,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People in Jobsite work pass files",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3302": {
+      "revision": "3859437c5b7dbb049c188a1d8dd63b110b2adc03d3133a33eff7b07b7478f268",
+      "groups": [
+        {
+          "group": "People whose records were on hosted disks",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3304": {
+      "revision": "96f438d5b4ae13b5f70701e0a0a6e56b08667feb8886eef4377915c4c931a7f6",
+      "groups": [
+        {
+          "group": "Customers in the deleted server records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Employees in the deleted server records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3305": {
+      "revision": "4fe8fde5ddcc0feba362808e85871cc8f568cde8995c92d63d04fa90af556621",
+      "groups": [
+        {
+          "group": "Patients in messages sent to the outside recipient",
+          "score": 68,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3306": {
+      "revision": "bb141239b2284e0ab0da6cada65d551174f14137a336ee9aeee27d6df967f704",
+      "groups": [
+        {
+          "group": "Students with identifiers in downloaded school files",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Parents named in the copied documents",
+          "score": 51,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Student with health information in the files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3309": {
+      "revision": "0acf76d190a82ed71b2ac6f32cdd285c456835d1045d177722feb590c81c78a3",
+      "groups": [
+        {
+          "group": "Trainees in the XPrienz system",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3312": {
+      "revision": "7032b3c56fbc351c425899bf97b111e32c97eb12b861ea5d4d7528c202d616c6",
+      "groups": [
+        {
+          "group": "People in the affected company files",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3313": {
+      "revision": "63c108f23dbf18c74cb4d95730c2d3672820efb553c94d6a15695a4779a26e41",
+      "groups": [
+        {
+          "group": "Employees in encrypted files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3314": {
+      "revision": "782a0dd92955b216d4fd10b5296c280341969b139f88e19d0ba81429d8b74cb1",
+      "groups": [
+        {
+          "group": "Employees and customers with contact records at risk",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People whose files contained NRIC numbers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "People whose files contained passport numbers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3315": {
+      "revision": "41a007b294dec1052ae0171e646e9a7234618dd7461adbbb8f992dca58969e20",
+      "groups": [
+        {
+          "group": "Customers listed in the indexed file",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3316": {
+      "revision": "120dd37d9cc9425f12295081a0fb8de2adb80187703b4d6885fdc36b26168e14",
+      "groups": [
+        {
+          "group": "Members affected by regional database theft",
+          "score": 75,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3317": {
+      "revision": "9967034a36c30d23f8d23d8dd8feb6b2d3009ea407e0b840df162deb6241ef64",
+      "groups": [
+        {
+          "group": "People with information on the affected server",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3318": {
+      "revision": "9ef06afdc85ff768ea27ea664ab333f188b8c56c7ed294380f66e251a622c633",
+      "groups": [
+        {
+          "group": "Staff, contractors and tenants with identity and contact details",
+          "score": 85,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "People with additional bank or salary information",
+          "score": 95,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-3323": {
+      "revision": "dbca5d9014fa44886d43538241bc550988656c2f4c23bb388d74adfc6a548cee",
+      "groups": [
+        {
+          "group": "People whose names and contact details were copied",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Person whose passport number was copied",
+          "score": 81,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3326": {
+      "revision": "bd0f2afc45902e5c06bd40b355578c08b402de2ef1167287c90fa91730db3f28",
+      "groups": [
+        {
+          "group": "Service users and attendees in the downloaded messages",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3327": {
+      "revision": "b9c21b7d38e4725614c23efa8947fc44cb42c05b305e0c11208760b3d860058c",
+      "groups": [
+        {
+          "group": "People with records affected by phishing",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3328": {
+      "revision": "5b58fa0389c574a5e248fe01da41ea5796a3d1b55981922c40bcb819d9281b1b",
+      "groups": [
+        {
+          "group": "Members whose identity numbers appeared in phishing messages",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other members whose details may have been copied",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3329": {
+      "revision": "5db92153b6ea1a2d3e72a127decf6b8f6e388ccfb5e65415644c4a6a39781196",
+      "groups": [
+        {
+          "group": "Customers in ordering records",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3330": {
+      "revision": "f5c622f201ecff58b19677a69c67a22504db102201be054b7ef8ccb6f1e9637f",
+      "groups": [
+        {
+          "group": "People whose identity and contact data were taken",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with additional banking details",
+          "score": 95,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3331": {
+      "revision": "fb7f4e72e48360ab8175479aa32ddaa683beb77257d83866b6ec154bd2abf178",
+      "groups": [
+        {
+          "group": "Customers whose warranty records an outsider accessed",
+          "score": 51,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3332": {
+      "revision": "adc0c1535e957ee0af73fd9d8353189ba182f2c32b7bc551163bb692df54364c",
+      "groups": [
+        {
+          "group": "People in the copied delivery images",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Directors with identity and bank information taken",
+          "score": 95,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Employees with identity and bank information taken",
+          "score": 95,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3333": {
+      "revision": "919864d9a79df16e222ccf9f52e37b0ca5b75508694a15f8440c0ab21997bf76",
+      "groups": [
+        {
+          "group": "Customers in five online order spreadsheets",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3336": {
+      "revision": "2bf0e9b833ef5b7324eb0c800e04c651aa149a6bb2deb5e08f0815b0d7f9b8a2",
+      "groups": [
+        {
+          "group": "People in payroll and other encrypted files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3337": {
+      "revision": "17b7f540f8bec120182a74aa7b4dbd23f25acddcc6e0765a2a3c0e6a90bb364c",
+      "groups": [
+        {
+          "group": "Current and former employees with encrypted records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3338": {
+      "revision": "2680153a48ccc2b9402a02c34bacb5d098f8ac4d8e5c83b81a7d33f82ef6e96a",
+      "groups": [
+        {
+          "group": "Users in the deleted test database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3339": {
+      "revision": "f8cb7a6f665d938dcb8bc7bc6649d278fa273c997c2f6516f90b11987696c2d8",
+      "groups": [
+        {
+          "group": "Users of the website affected in March",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3340": {
+      "revision": "3336ba2dd2b4379b2710f9e4e700e2354cf57c43bdae6b47b0fb7b4730539a24",
+      "groups": [
+        {
+          "group": "Users whose identification documents a visitor saw",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other users whose identification documents were at risk",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3341": {
+      "revision": "876e800f8e11a735862d373dc52036ce234222df5281184d7bd48b16fcc55c9a",
+      "groups": [
+        {
+          "group": "Customers in encrypted files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Employees in encrypted files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3342": {
+      "revision": "c0ef0b5cc8dfdfd0ec23c986f2d0ade7ef0687513bd2c2d8494cf82163d716d3",
+      "groups": [
+        {
+          "group": "People whose data was held in the five mailboxes",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Customer who made the diverted payment",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3343": {
+      "revision": "a60262fdb8c7ea556233682b6406f248c8707a99c3dffc595040275aebbf099b",
+      "groups": [
+        {
+          "group": "Jobseekers with email addresses in the files",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Jobseekers with telephone numbers in the files",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Jobseekers with mailing addresses in the files",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Jobseekers with identification numbers",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Jobseekers with passport numbers",
+          "score": 75,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Jobseekers with photographs",
+          "score": 49,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Jobseekers with birth dates",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Jobseekers with salary information",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3344": {
+      "revision": "f66c5223aa2210360b8d1848782eb07c2d8554d34cc5a96c9795361a5f9011b6",
+      "groups": [
+        {
+          "group": "People named in shared legal files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3345": {
+      "revision": "5810fa7bd154df111b1e1a440039f0f9ebdd6fad6056c4ff768a4b71427dbe2d",
+      "groups": [
+        {
+          "group": "Customers who completed the warranty form",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3348": {
+      "revision": "50be359f76623ae343b1a5051261a9b4c0dc395ee954dc6bd6612a826a7968ac",
+      "groups": [
+        {
+          "group": "Employees identified in online documents",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Employees with financial or bank details involved",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3349": {
+      "revision": "b513d5a24fab5da4ffa74b1e140423aaa40d1590cb697f2c4d13fcfbb16c851f",
+      "groups": [
+        {
+          "group": "People whose information was encrypted",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3351": {
+      "revision": "f665eea2591882e39fc1982e3f7fef6457150a6a410d9d43cf191e4ddc9a3d31",
+      "groups": [
+        {
+          "group": "People in affected property and company documents",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3352": {
+      "revision": "33610b0884fb0a728f5db1864f07b461ad0048a3429e5ff9cd135e12a223325d",
+      "groups": [
+        {
+          "group": "Customers in the encrypted server records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Employees in the encrypted server records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3353": {
+      "revision": "e462327d8d4e0e37e11047bde9051ebf6381387f1fea1ba68aac96de7b7f7049",
+      "groups": [
+        {
+          "group": "People in the adviser’s files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3355": {
+      "revision": "9297504baa61b6e94b6bc0e1ea221c3758915ed5b0e7097fe560e27e6d96e88b",
+      "groups": [
+        {
+          "group": "People whose contacts were in the stolen documents",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People in two copied passport scans",
+          "score": 81,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3358": {
+      "revision": "63933d57ead051e67e6d2b38d2ced22543ae7c0a4457e6e227aed30c2c537979",
+      "groups": [
+        {
+          "group": "Residents whose vaccination and contact records were encrypted",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Relatives named on invoices",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3359": {
+      "revision": "eb25fbe026a96056efb67a81b60ab4479c8759669e892ff8a6d9fa5b7cb07ec1",
+      "groups": [
+        {
+          "group": "People identified in publicly shared company files",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with bank details in the company files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3360": {
+      "revision": "ea16732189baa4ec78532cd22fad5322a9fab1e42eb7a79098376979d4909bca",
+      "groups": [
+        {
+          "group": "App users whose credentials were accessible",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Children whose birth certificate numbers were at risk",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3361": {
+      "revision": "4f870906f3610d33b6fb16864efe1d532c563ff3a5fd3e9ae294dfcc3bcad660",
+      "groups": [
+        {
+          "group": "Customers in the advertised ordering database",
+          "score": 75,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3362": {
+      "revision": "ef1228cd3c173040b89c5e052d2cc786aed09b9a890383edd3bba1d258195fc2",
+      "groups": [
+        {
+          "group": "Customers in the copied retail database",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Employees with copied payroll information",
+          "score": 89,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3363": {
+      "revision": "d141632f9c02832e0430199b79cb335a3bc1c886b6cb901448dd4da6e6bdf4d7",
+      "groups": [
+        {
+          "group": "People in encrypted company records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3365": {
+      "revision": "12f4ff8eac7b7144dcb1626dec91e7eb7f7d0e4e18bed0580a751635fcd1d48b",
+      "groups": [
+        {
+          "group": "People in shared logistics systems",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3366": {
+      "revision": "bd5a620c879cc4b3aed9573a228ed98fd9d88bf1c86e85940efd9bfc5cbf806a",
+      "groups": [
+        {
+          "group": "People identified in the online file",
+          "score": 62,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3367": {
+      "revision": "246c3647edc301709185640ca116f3ab70d3b409787b86645b2fb0d27de5c0b7",
+      "groups": [
+        {
+          "group": "Current and former online customers",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3368": {
+      "revision": "e766a7c33876f5d564de72654789a107502a2ca9d67c1dac0081c00c1cda8d61",
+      "groups": [
+        {
+          "group": "Retail programme members",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3370": {
+      "revision": "ae4197271bc233cd745999abed16d1f2eb68ea6a4077158db367cd4037bfe12d",
+      "groups": [
+        {
+          "group": "People in the encrypted hotel files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3371": {
+      "revision": "7890e217d60f9373af29cf002e5a633de1acf51a88e24206f5cbc54c5d7271dd",
+      "groups": [
+        {
+          "group": "Customers in the encrypted contact records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Employees, landlords and business contacts",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "scope"
+        }
+      ]
+    },
+    "SG-3372": {
+      "revision": "72294286613828a7a55f64dba33334eb0e470247f8eff4aea8a5f620f8481005",
+      "groups": [
+        {
+          "group": "People in the published photographs",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3373": {
+      "revision": "52692b5fb27afffacd943a2d8aa6e51d29a4e2b3320526c285411f8204074be6",
+      "groups": [
+        {
+          "group": "Customers in the copied jewellery database",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3375": {
+      "revision": "846790d6d4efb2d862ab3ae6e6e149c7e51734147e1296a1f3ea181c897e87c6",
+      "groups": [
+        {
+          "group": "Jobseekers with contact information in copied files",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with copied identification details",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose résumés were taken",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3377": {
+      "revision": "ea35f573bb2a6d3bbdef836e9fdd24c4e5941132cd79d5fc0bae23fcf93d488b",
+      "groups": [
+        {
+          "group": "Restaurant employees in encrypted records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3378": {
+      "revision": "41391b5523d0ee732543016e311710dae464f2bdc631ac6d356ee1b6ce5de78b",
+      "groups": [
+        {
+          "group": "Geolancer users in the stolen records",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3379": {
+      "revision": "be6f87cdf9a37f63d0e5d59842a43883e2ffcdad5771af390f7142a52187fd2f",
+      "groups": [
+        {
+          "group": "Current and former employees in the lost records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3380": {
+      "revision": "f216129212d1b7e9ee481c3daf31469cf40cd3573b150dca99a805b9c22750f0",
+      "groups": [
+        {
+          "group": "Clients, family contacts and caregivers in the development database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-3381": {
+      "revision": "017b4a018ec5d8ec01329ca95f9efb097d1296ef33781e71f8cc7a69e2d0e2ad",
+      "groups": [
+        {
+          "group": "People named in the payroll records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3382": {
+      "revision": "7c41b5151a16ed4ec31d0e7c2fe65f73dc6b1325da5675ee6d1cf02cf3091f8a",
+      "groups": [
+        {
+          "group": "Members in the exposed membership portal",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3384": {
+      "revision": "e6ceca6315c7063ba2148769cea93324cbe2740b7372247fb11f186bd7bd060a",
+      "groups": [
+        {
+          "group": "Clients and others in the encrypted legal files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3385": {
+      "revision": "186119d71f2ad7b9e5fbb5b32db10537cc0bdf3918324504be310227d6a8c85c",
+      "groups": [
+        {
+          "group": "Workers in the lost employment records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3386": {
+      "revision": "fb9c281b258990b1ddd3db1bf4b4bf4ac97d2438079579a85460c1edab671840",
+      "groups": [
+        {
+          "group": "People in encrypted server records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3387": {
+      "revision": "f73e3e5a8e4a510afabf4bf8eecd0d29c2843fd78be40315fa4ee20e80b3a246",
+      "groups": [
+        {
+          "group": "Staff, beauty consultants, promoters and contractors",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3388": {
+      "revision": "ee2744361a13e838e5e4b18ae348c3927050c328cbff3b1d53559705e955ae93",
+      "groups": [
+        {
+          "group": "Customers with order and payment records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Employees with account credentials",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3389": {
+      "revision": "e5651ec70b9fcf3fed07ea500093b7575c7b2d48a6abf62cc1a49d6a376e76d9",
+      "groups": [
+        {
+          "group": "Members targeted with personalised messages",
+          "score": 55,
+          "sources": [
+            0,
+            1
+          ]
+        },
+        {
+          "group": "Other members whose information may have been copied",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3390": {
+      "revision": "00f5f32ecff2f49060698f0c911a5e5e6d24ae0e7dd2a0338ca4f435b892f9de",
+      "groups": [
+        {
+          "group": "University project portal users",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3391": {
+      "revision": "98b02476b69a48eb15a0a05f51f0f577a2a545d2154e3a82b1608b9e93013123",
+      "groups": [
+        {
+          "group": "Patients on missing GIRO forms",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3395": {
+      "revision": "9083b63bcc40118018a8eae5e60109e1fced5c7603cce899d869330e941ed9ff",
+      "groups": [
+        {
+          "group": "Patients in the encrypted test database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3397": {
+      "revision": "4f9f0c1c9cfee079626d213edae4b0c922eb4877448a24c90a73a9a0c62b6c8e",
+      "groups": [
+        {
+          "group": "People visible in the attendance system",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3398": {
+      "revision": "a1be73ae4c41f25741e4c6a7bed1fa4ee404d0179f27bbe544c2fc0b8aa29fed",
+      "groups": [
+        {
+          "group": "Employees and applicants in encrypted files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "People with personal email addresses on file",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3401": {
+      "revision": "299c4fa963dc361b3f59793f8f4e39af90b482ad30ecba68a59f1d3bfb720851",
+      "groups": [
+        {
+          "group": "People whose information was taken",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People in files encrypted or deleted",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3402": {
+      "revision": "78659e53e5a09b44aaa4a15e3144513a94b01cde56198caee644d7721c7eb5b1",
+      "groups": [
+        {
+          "group": "Society website members",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3403": {
+      "revision": "d23bce949a4d3ecbb2609019158b858f0559bc8b9916369ccd352a75a0350cc7",
+      "groups": [
+        {
+          "group": "Checkout users with email addresses exposed",
+          "score": 41,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Checkout users with full card details exposed",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3405": {
+      "revision": "a2cff83d687e50dac29d5961fe142ecfc200cc592166257374dffa6314789bcd",
+      "groups": [
+        {
+          "group": "Ticket buyers with bookings shown to others",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3406": {
+      "revision": "870f0341b7b4346ad4aa68d700bda12df421ce1944523b774f8d800c95b8ea52",
+      "groups": [
+        {
+          "group": "People whose identity documents appeared in read emails",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3407": {
+      "revision": "6a50388c8623e5b0bd516ca613018e5e6b1e41500e169da68431dece0fa37ad5",
+      "groups": [
+        {
+          "group": "People in the 69 stolen emails",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People in the other 576 emails",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3408": {
+      "revision": "bd9cf4e1982cdc27e9b264930c101e27f0bfdc126188ed4b4ead997239213fa6",
+      "groups": [
+        {
+          "group": "Hearing care customers with notes in the stolen data",
+          "score": 79,
+          "sources": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3409": {
+      "revision": "d95a082d861f32dc5d3ac38bd1adf2081ad2fddff597075d1246125656f005a9",
+      "groups": [
+        {
+          "group": "People in encrypted files and backups",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-3411": {
+      "revision": "cda88e661e5de63c3d5ae42df9fd4496b2bed39c83944b2427a97f00c4fca596",
+      "groups": [
+        {
+          "group": "People with contact and address data in copied files",
+          "score": 56,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3412": {
+      "revision": "730ac780b24d9f5ffefdf1b9a3344e38195a79dde9cd29ce76b9f97aa4e7c5ff",
+      "groups": [
+        {
+          "group": "People in encrypted programme files",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-3548": {
+      "revision": "4eef46f701c75a86e0788d5ac9175cccab2bfa3927227a090b3237019c841947",
+      "groups": [
+        {
+          "group": "Customer identified in review replies",
+          "score": 62,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3549": {
+      "revision": "f1ce96423c92a0d69e4f13f56e20cd122fb94a3df85c9b474f72062f0328da80",
+      "groups": [
+        {
+          "group": "Applicants with expected salary figures",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Applicants with current salary figures",
+          "score": 84,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-3550": {
+      "revision": "c9a16c53a3403736a3296e371bc4531bfb2b111ccda0a34be61306341cbc3c3a",
+      "groups": [
+        {
+          "group": "Drivers listed outside a partner’s fleet",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-4158": {
+      "revision": "3ecf2cb9417d67c779403c56f85b5f94cc11566fed47a920a1714a1efb93c63f",
+      "groups": [
+        {
+          "group": "Applicants on the reminder mailing",
+          "score": 41,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-4179": {
+      "revision": "0a57270cbb21469f61b94f222288ba61b28181e94b8402e50e973271f9f8e5f4",
+      "groups": [
+        {
+          "group": "Marketplace users with contact details in the sale listing",
+          "score": 46,
+          "sources": [
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-4339": {
+      "revision": "a2a69d627c5483f1fd5dff9d302adad89a6c7d7e791ceb4caebbf7ac17430037",
+      "groups": [
+        {
+          "group": "Students whose Pixlr email and password hashes were taken",
+          "score": 66,
+          "sources": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "group": "Other verified Pixlr email addresses",
+          "score": 46,
+          "sources": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5078": {
+      "revision": "f1252ea7991e8288004e21b8eaa2f10de38b4c48b980976dd03f1a6e68e80cf3",
+      "groups": [
+        {
+          "group": "Customers with order previews on the catering site",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5079": {
+      "revision": "43df348d0d58fd34123629f8f0701b873fffd8ef2b6aba1c1362e5dfcc648089",
+      "groups": [
+        {
+          "group": "Children registered with the rewards club",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5080": {
+      "revision": "c46f398e36a54c02fe45ddbe594adf7e2658c3130ac1e1f1d778c749b184ce84",
+      "groups": [
+        {
+          "group": "Volunteers whose participation letters were attached",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5091": {
+      "revision": "3e3338bb2aa19b5b6a25f3b897ddfcef3fca4f24eca8c943234e592e22712216",
+      "groups": [
+        {
+          "group": "People with identity documents on SnappyHouse",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5092": {
+      "revision": "cb34ee6c33dbb3d6285bb9c6a3d5e22b1a757e2799e3fb03413805a303e36d83",
+      "groups": [
+        {
+          "group": "Visitors in photographs of the logbook",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5094": {
+      "revision": "7de48e5c727b74b90e86afab3a855fdc816d0f680552f212eeca3e024a9d4173",
+      "groups": [
+        {
+          "group": "Travellers whose bookings another customer saw",
+          "score": 70,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5095": {
+      "revision": "165bd6d5b3dced628f7ddeab25db83fb675738eab4f796ebda8e004509255e97",
+      "groups": [
+        {
+          "group": "Prize draw entrants whose identity details appeared on shared laptops",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5103": {
+      "revision": "19759802b494e4b75f80e7fcb40befca5c46fd2cf06efc4b35f40ddef13a7574",
+      "groups": [
+        {
+          "group": "Travel site users with email addresses in the forum post",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Travel site users with phone numbers exposed",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5108": {
+      "revision": "6cb9d25f312f4390301f1226b2bcbe1241b6b39db3a3a8d006a3e24f47052215",
+      "groups": [
+        {
+          "group": "Members on the restaurant promotion page",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5109": {
+      "revision": "ea70606539f7d282ecaa96e6f61cb285699145a3c80fe28c7c56c90b774d7e5d",
+      "groups": [
+        {
+          "group": "Customers with identity data posted online",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5110": {
+      "revision": "0807743bfa8574ffac2215bc4fcfc1833bb03138cc29763d34b789fd6424eb08",
+      "groups": [
+        {
+          "group": "Customer identified in social media screenshots",
+          "score": 62,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5112": {
+      "revision": "bdb2702f446b64e07f4c647d01d59e4c385f144acd83d59c53dba38b65f51893",
+      "groups": [
+        {
+          "group": "Rewards subscribers reached by unsolicited emails",
+          "score": 51,
+          "sources": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5113": {
+      "revision": "a6a23a4abfcb3a21ac91df55eaec06c20ce7e49dee7c63e77461b6a071e12c54",
+      "groups": [
+        {
+          "group": "Parents whose NRIC and contact numbers appeared",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other parents in the class list",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Children in the attendance photo",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-5114": {
+      "revision": "60f030f2d414bef1fb351ceacff78af1a67cea8e9fd982fd3b1e577b46bd8b98",
+      "groups": [
+        {
+          "group": "People listed by phone number or email address alone",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People listed by residential address alone",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People whose names, telephone numbers and home addresses appeared together",
+          "score": 62,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5116": {
+      "revision": "c70d99896d0b36408f0e7d20dc720a6f132d840fd72736b781c74dd9a7e610b4",
+      "groups": [
+        {
+          "group": "Players with identity details on indexed profiles",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5119": {
+      "revision": "2642852693c9830c8eeacf70080b55448c9fa85909ab2010b8b591dd20f5436e",
+      "groups": [
+        {
+          "group": "Customers whose catering orders another buyer could see",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5121": {
+      "revision": "b9c9c0f94046115e9a0ea995f749a00f53c18517af84a4da7c8ca9a171e6644c",
+      "groups": [
+        {
+          "group": "Visitors who signed the unattended log",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5123": {
+      "revision": "5d19fd86631f2fe3cdd921d0170cd6475dd06ac7f67ffc906126b0fea844e3e6",
+      "groups": [
+        {
+          "group": "Customers whose account details appeared online",
+          "score": 81,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5130": {
+      "revision": "dc47c12b5396271eca41817d5130ae115505d47a0e45d89e6294ed151f264964",
+      "groups": [
+        {
+          "group": "Employees of the three related companies",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5131": {
+      "revision": "ad07915b790ddaf2626aa9d2f62398af14a4a8669909fb6720143dd949ef3f1a",
+      "groups": [
+        {
+          "group": "Real users in the copied test database",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5132": {
+      "revision": "67e4cf6a0e4360fb8a271066f8c8a037c1b632c9d37a5db7b7bd09659e12b4ea",
+      "groups": [
+        {
+          "group": "Platform users with email addresses in accessed accounts",
+          "score": 41,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5133": {
+      "revision": "076840cef77d9e6dd4052622fd6c239e5ba5f9e52304c274c8bac6dfb1cb9266",
+      "groups": [
+        {
+          "group": "Applicants whose résumés were on the recruitment server",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Applicants also named in draft contracts",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-5135": {
+      "revision": "fca61f04fa179f1d367bdfee69de274f8f7d215cb8046d711ea349eef844a450",
+      "groups": [
+        {
+          "group": "People identifiable in the debt collection video",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5141": {
+      "revision": "5dcf2403f239f978b2206d1a50b5581602f597a86060fa030b289c056946c96b",
+      "groups": [
+        {
+          "group": "Applicants in the accessed staffing database",
+          "score": 89,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5142": {
+      "revision": "2ee251f156280c55507b7473ef26fced54190a1ad004e294bae9bf18829753d4",
+      "groups": [
+        {
+          "group": "Two clients with refinancing correspondence misdirected",
+          "score": 84,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5144": {
+      "revision": "6ef46bd366513864af6e419421f505632637cae6ad4c699673d90835fe8c4d4a",
+      "groups": [
+        {
+          "group": "People in the encrypted order records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5145": {
+      "revision": "259aeabedf05190f77d9ba013fcfe8eb298810cde65ef3d72d93a040f7855131",
+      "groups": [
+        {
+          "group": "Tutors with identity information on public certificates",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5146": {
+      "revision": "35e2173de088b52bbced1ce430badcf14b3174ad50472d4034bc0b44f8611a0f",
+      "groups": [
+        {
+          "group": "Members on the indexed church list",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5147": {
+      "revision": "778a7e009528d636f77f4f7cf80b4467df98b43d893d047f8011debb6d8cf5d8",
+      "groups": [
+        {
+          "group": "Recipients of phishing emails from the association’s accounts",
+          "score": 41,
+          "sources": [
+            0,
+            1
+          ]
+        },
+        {
+          "group": "Other potentially accessible email addresses",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5148": {
+      "revision": "8607f3f9c4681749ce168248a2b9ba1fb8a5d1f42ae2cd0c1024501fccdb049a",
+      "groups": [
+        {
+          "group": "Travellers on the 20 invoices a visitor saw",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Customers whose invoices were potentially accessible",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5150": {
+      "revision": "4c0a3e2d2a28e0f60f484e26388761e680f702ad863e19f7cb7ab078432c2ea3",
+      "groups": [
+        {
+          "group": "Parents with contact details on the indexed page",
+          "score": 57,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Children identified by class on the indexed page",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5151": {
+      "revision": "5b734184c853a5e1d1421fe5d26806586e662857a57a557c3161a39acb3fd1af",
+      "groups": [
+        {
+          "group": "Employees named in performance reviews",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5155": {
+      "revision": "4bfdc087b317a8cfeead517aaef69eca5bbeeea1e7c9753f7b61fbf47871a93f",
+      "groups": [
+        {
+          "group": "Members and other account holders on the forums",
+          "score": 81,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5156": {
+      "revision": "4049fb96274865428294573e687767e89a1f41bd18a8a2ade6bacdc6c11096b0",
+      "groups": [
+        {
+          "group": "Guides with private membership fields exposed",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5157": {
+      "revision": "f0c98652aa7e657bb90784969edd14502ef288479863ef1bc1b2fd5f02a9d510",
+      "groups": [
+        {
+          "group": "Customers, employees and suppliers on the lost drive",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5159": {
+      "revision": "c65339346a4d2d71fd60204525402e9d2909aee2a6c9cce58cdbc5895bc4277c",
+      "groups": [
+        {
+          "group": "Borrower identifiable in a photograph",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5161": {
+      "revision": "026491b45ff71caed865023df4c3cd046525946a5348a167fd12226707394445",
+      "groups": [
+        {
+          "group": "Dentons employees with identity numbers and salary details online",
+          "score": 100,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Red Hat employees with identity, salary and bank details online",
+          "score": 100,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Liberty Specialty Markets employees with identity, salary and bank details online",
+          "score": 100,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5162": {
+      "revision": "8bca0f7aeecb0311a473ae1f42404d0aa506ce8180facaa4f76233019aa133ba",
+      "groups": [
+        {
+          "group": "Employees whose bank details and salaries appeared in a payroll file",
+          "score": 81,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Dependants with contact numbers in the payroll file",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with identity information in the payroll repository",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5163": {
+      "revision": "86aca9f64122d2b2948240c903033b56afb807728069e0bf1611fd17f871c3a8",
+      "groups": [
+        {
+          "group": "People reached by unauthorised platform mail",
+          "score": 41,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5164": {
+      "revision": "87f0309cf7b4a4f05dfa261f0f5203f4b526642af9523f6bd0e544e699f1d46f",
+      "groups": [
+        {
+          "group": "Singapore customers whose data circulated",
+          "score": null,
+          "sources": [
+            1,
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Other customers and employees in encrypted records",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5166": {
+      "revision": "7c7e53e0605eedabb8dd6cb1264748c679b117860784f7aedaab21129d8fcd76",
+      "groups": [
+        {
+          "group": "Academy contacts whose email addresses appeared online",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with identity documents in the posted records",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with bank details in the posted records",
+          "score": 75,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5168": {
+      "revision": "4438bc565859bd1bfa63006a62f7f051483610c360d35a580b6627725fa3e35c",
+      "groups": [
+        {
+          "group": "Policyholders with returned letters",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Policyholder addressed in the missing letter",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5170": {
+      "revision": "b7a50c85b78330621674e7ca71f5d04c27da0503360553d08478c53b6ba883e6",
+      "groups": [
+        {
+          "group": "People in the retailer’s membership database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5171": {
+      "revision": "d81f739acb33f4d6c3c3c9f6464139dbd49519fb6f85154c0a7cc6a25fb92e7e",
+      "groups": [
+        {
+          "group": "Shariot users with identity information in stolen records",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5176": {
+      "revision": "a58f04d1885f4c049c2e384a12115eb3544b2107f3da935e4d83a29288fc04c9",
+      "groups": [
+        {
+          "group": "Cosmetics members on an indexed list",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5177": {
+      "revision": "7d94f10a774a259a0fbefa6d94023de333725841c41021a6e7e0461a8d090a97",
+      "groups": [
+        {
+          "group": "Recipient whose delivery details another person saw",
+          "score": 45,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other recipients whose records included signature photos",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5182": {
+      "revision": "bd6b667bcd5d4cae8263ca1d84e0fe0b6715628d060d9aecda01f50db0173ff0",
+      "groups": [
+        {
+          "group": "Applicants whose identity documents were publicly downloadable",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5183": {
+      "revision": "ab7145715d2a3e519a8ac337655c9de292374537a1dac3f8233c15c6b80999b7",
+      "groups": [
+        {
+          "group": "People in encrypted offshore company files",
+          "score": null,
+          "sources": [
+            1,
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5186": {
+      "revision": "2722318d0b6eff3ff5d3cec82a05a91bbc6da42b8b61a8f3ec67ac39e89c103b",
+      "groups": [
+        {
+          "group": "Users in the deleted mobile app database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5188": {
+      "revision": "76245b8efaf5b3434b99ec0ccb038467d39f76d13d627214806dff4e6bde09fd",
+      "groups": [
+        {
+          "group": "Students and staff in encrypted school files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5190": {
+      "revision": "aaa70c88f9120ea9abbdb2e7b3ea4106bba96ca661af49baa02d96f4a05287fb",
+      "groups": [
+        {
+          "group": "Retail customers and other people with email addresses taken",
+          "score": 46,
+          "sources": [
+            0,
+            1
+          ]
+        },
+        {
+          "group": "People with identity documents in the stolen records",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5192": {
+      "revision": "c6ad5a7695af8c7180e52ac784f5d7e2ee4945ed622861c7b4ed360c181b8e8f",
+      "groups": [
+        {
+          "group": "Previous buyers whose checkout details could appear",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5193": {
+      "revision": "b1b004816ba37347363655f5125fd3cf53a4fefcc8132a0a58ae62f51365ee7f",
+      "groups": [
+        {
+          "group": "Customers of the two cosmetics brands",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5195": {
+      "revision": "d0eee3b6fc7544123d75c89f68b2f4ea0f627673f8a66ff0eebe118d7b70201c",
+      "groups": [
+        {
+          "group": "Forum users with genuine email addresses",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5196": {
+      "revision": "144958360e02161f5ad61b4eb1a21a66f9111787a66bad1b4195b2b8c9435a07",
+      "groups": [
+        {
+          "group": "Debt programme participants in the group email",
+          "score": 64,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5197": {
+      "revision": "b18a692444120346978d0a2bd7c3e05fe07c38a3677419980223b2d260e02df8",
+      "groups": [
+        {
+          "group": "Account holders in the reservation database offered for sale",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Users represented in the 154 public sample records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5198": {
+      "revision": "cc677941692f8931cfd7904e4c83e55b5d120c3d4883bed84575db99d51030fe",
+      "groups": [
+        {
+          "group": "ShopBack users with exposed email addresses",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "ShopBack users with exposed NRIC numbers",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "ShopBack users with exposed bank account numbers",
+          "score": 70,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5200": {
+      "revision": "cca9c9dfe2c179ee93de419fb30ccd6f83bae494c38d626246cb51c4e602392c",
+      "groups": [
+        {
+          "group": "People whose credit reports contained identity details",
+          "score": 89,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5201": {
+      "revision": "630ffe84f10c3c49ab7d5f15c9ca13f8f128d3440d5758b3c5617b5b2ac19efb",
+      "groups": [
+        {
+          "group": "People named in forwarded hospital correspondence",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Patients whose medical information was forwarded",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People whose identity details appeared in the forwarded messages",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5202": {
+      "revision": "2b58d4980680a1ef97fee1da42e2066e7c79ec28c0374f0e198fc2f15d2a5ca7",
+      "groups": [
+        {
+          "group": "Users of a professional learning website",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5203": {
+      "revision": "30c96e1bef036e29210dacbe49358d40979317455db65f00d3c3d6519483a297",
+      "groups": [
+        {
+          "group": "Shoppers whose retail logins were captured",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Shoppers whose card information was captured",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5208": {
+      "revision": "512ff151e97ef2fe6a95cd13718be5b92b9d7ac17f72da6c1506c00187efcda5",
+      "groups": [
+        {
+          "group": "Current and former staff in encrypted payroll files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5211": {
+      "revision": "009e00fc6c78e488b080bea7b1c5d67a473d10bfb16d3be18e5b7b4927ded2d3",
+      "groups": [
+        {
+          "group": "Former students listed in the career portal spreadsheet",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5212": {
+      "revision": "93d65687db19a3e5e24300ae2143c35df7cf8fb360bf13e56f60de05dd21b244",
+      "groups": [
+        {
+          "group": "Participants and employees in the encrypted training files",
+          "score": null,
+          "sources": [
+            1,
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5213": {
+      "revision": "826960217c244d4fe142cc486927e4b513f50ad4afb3d61ba7f1eaaecc6afe7e",
+      "groups": [
+        {
+          "group": "Customers whose delivery details were used for testing",
+          "score": 62,
+          "sources": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    "SG-5214": {
+      "revision": "174b68ebf3c1e5e5534e9f862ad8b4b5a5abbcd2c7b41085c093fa75bff57407",
+      "groups": [
+        {
+          "group": "Returning passengers in the booking database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5216": {
+      "revision": "692a35392b2aa6f86c5f0a57a9d2233145dac26656a184c5a8a3532a8099672f",
+      "groups": [
+        {
+          "group": "Passengers who booked ferry tickets online",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-5221": {
+      "revision": "9953c45d1953d1ba247a134fdaea8fea0d307932379e665559e0ee6f18dae128",
+      "groups": [
+        {
+          "group": "Employees and shareholders in legacy server files",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-5222": {
+      "revision": "637ecc018c1e1f418f8aa0b7e39b6df19f785d60938d887f3104b4c3ebe3c8f2",
+      "groups": [
+        {
+          "group": "Jobseekers with salary details in the recruitment database",
+          "score": 75,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5224": {
+      "revision": "10d92388c4ef061363f867403b35fd071fc89e6da2871b7047c643d437fec03f",
+      "groups": [
+        {
+          "group": "School community members with contact details taken",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose identity documents were taken",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Students with medical information taken",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-5227": {
+      "revision": "320a47a62733bf5724603817d7b96e408fa181d78ea19fb3dc382f9feb765c75",
+      "groups": [
+        {
+          "group": "Active and inactive learning platform users",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5228": {
+      "revision": "0dc92af038b404bd36ac2defcb7cd3cf0c5aca8e19a6918be130cded8e7a518d",
+      "groups": [
+        {
+          "group": "Property owners in the online management directory",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Council members with identity data in the online directory",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5229": {
+      "revision": "27d36a1efb5c9cb245a59ebc7448753d787dae90e74772a30b7baa1ce6c90edf",
+      "groups": [
+        {
+          "group": "Applicants in the indexed registration spreadsheet",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5235": {
+      "revision": "3fc68f7ef17e9ee5b15ef9af0622f3de82feb61c39bc27493f05f710eebff631",
+      "groups": [
+        {
+          "group": "Sellers whose details another seller viewed",
+          "score": 64,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5239": {
+      "revision": "9f0dfc793f55c9327409fd2afcce91c3871de1295ac646c1a5afd296f68ebf28",
+      "groups": [
+        {
+          "group": "People with identity documents in the stolen property databases",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with bank details in the stolen property databases",
+          "score": 70,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5240": {
+      "revision": "59a7c4a1a955008dd95c185b86dc0f37b6bb06128204e7104f2635be1de1da10",
+      "groups": [
+        {
+          "group": "Employees of the client whose payroll was published",
+          "score": 100,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5243": {
+      "revision": "8576234f363376d4e948fb2ea3941d7a9296f795317dda830b9add6fce82a0fc",
+      "groups": [
+        {
+          "group": "Customers who supplied verification images before 13 October 2018",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Japanese customers with financial information taken",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Other affected exchange customers",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-5246": {
+      "revision": "3bf298e890c19bcf9c102eb41372510671844052cdd259b80d5c5c7dc8d80ce8",
+      "groups": [
+        {
+          "group": "Employees whose records became inaccessible",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5248": {
+      "revision": "9736b4f28a80d6b30bbe9afee7894387eaea514ae8813c5d87f7fa15987a0328",
+      "groups": [
+        {
+          "group": "Members listed in the emailed spreadsheet",
+          "score": 68,
+          "sources": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5250": {
+      "revision": "6eba7713ac7529ac65c18e34336a11672821b962163080dd34c2ca53541ca344",
+      "groups": [
+        {
+          "group": "Trainees in the indexed registration documents",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5251": {
+      "revision": "c894d889c8e6c93ba6472f0824e5da28195b1aedc4fbf8064c8bbf8fe76a5a92",
+      "groups": [
+        {
+          "group": "Applicants whose résumés appeared in search results",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Applicant with a published salary and birth date",
+          "score": 81,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5262": {
+      "revision": "6162fd92604184ead9f5b446c23d998a3c07bed206a514422bb35bed14b8f2f1",
+      "groups": [
+        {
+          "group": "Subscribers whose account information the informant accessed",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5264": {
+      "revision": "a6985b219fcb7b9af8e6a9b24db2b567d178799cdaee81bf0f8224524ee03058",
+      "groups": [
+        {
+          "group": "Applicants covered by the membership enquiry page",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5265": {
+      "revision": "37d52280ee16416e596d18593e1a92248dfd755a6f4861d95d899bfd5eaae32b",
+      "groups": [
+        {
+          "group": "App users whose details a third party accessed",
+          "score": 51,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5268": {
+      "revision": "5513d453925e4659cb8855bb835fed31698de21dfe9ab6eff4a15f3ec8148d2b",
+      "groups": [
+        {
+          "group": "Parents and students listed in the uploaded school file",
+          "score": 55,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5271": {
+      "revision": "4c80526d3e22f23eb719cecef2c135b383553198b00a6a90e5e2ff429c1444f7",
+      "groups": [
+        {
+          "group": "Club members on the mailing system",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5272": {
+      "revision": "614557ba99cf5f8d0c274f76a4fd925c1ab9a0cef64fa64f7e379ae3b31a638a",
+      "groups": [
+        {
+          "group": "Four people whose stay-home notice entries were accessed",
+          "score": 70,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other people assigned to the former team",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5274": {
+      "revision": "db43f5a88e71a4c42d2359a2495b6028216bf0f14f6dde9e900aefb2ef32effd",
+      "groups": [
+        {
+          "group": "Members listed in encrypted society files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5277": {
+      "revision": "28f17a0b5784966ee3b24449d05f79557110d75d92310108d879901ffa74e43e",
+      "groups": [
+        {
+          "group": "Leasing customers, guarantors and employees",
+          "score": null,
+          "sources": [
+            0,
+            1,
+            2
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5278": {
+      "revision": "b98882d72d630292f488cce1b16ae611838b4a3c22d1855d06998d1d15691828",
+      "groups": [
+        {
+          "group": "Policyholder who used the incorrect reply envelope",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5281": {
+      "revision": "231000f6296f18b8343dd7878b2a01dca534ae0f1f7c0491f6307821472a3182",
+      "groups": [
+        {
+          "group": "Tutors with identity details on public certificates",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5282": {
+      "revision": "ccf283ea2334e4764c5772bc627b680ffc1458979e06df720f105aa622ad60aa",
+      "groups": [
+        {
+          "group": "Customers in the affected furniture database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5284": {
+      "revision": "ad3a6d72ce13cdd0e0513a9efb9e2e33fe6f4ec5d13d0f8372c0ddc6b6ec6663",
+      "groups": [
+        {
+          "group": "Staff identified on the restaurant operator’s website",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5285": {
+      "revision": "374bb19ad454093dc644656e77afd1754a50583b3e653e60b0d62aba5603da72",
+      "groups": [
+        {
+          "group": "Employees with encrypted personnel records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5286": {
+      "revision": "f6692330bccb8efa2b4e788bc765a49c4918bff3ec0394d203f738d24400fe8b",
+      "groups": [
+        {
+          "group": "Subscribers whose identity details were extracted",
+          "score": 79,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5288": {
+      "revision": "7773aa6fff7e926b0052acaa80af11dad2898479658d0b17131cc078679b8e9a",
+      "groups": [
+        {
+          "group": "Subscribers and recipients in accessed delivery links",
+          "score": 60,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with identity information on accessed delivery pages",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5289": {
+      "revision": "20d88a272bd26d89f2930fe9584dc33d2a3a1080131229fccb26dfcd846fe29c",
+      "groups": [
+        {
+          "group": "Customers behind the public ordering link",
+          "score": 62,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5290": {
+      "revision": "14ef4a0ce90d3c19dcebbe2331a0b3b45435de87e695a71df942166e7d69e348",
+      "groups": [
+        {
+          "group": "Participants in the indexed campaign database",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People in the second campaign database",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5291": {
+      "revision": "94e1142e2897f67b038101dd578af72ded929eedf94de3fb314b3cca57830be5",
+      "groups": [
+        {
+          "group": "Customers whose details appeared in public replies",
+          "score": 62,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5292": {
+      "revision": "a5185974abb87eeb7f2b8ce962c6383eb3f2c66d155324233ddba3ff78e6cd68",
+      "groups": [
+        {
+          "group": "Participants in the publicly accessible auction files",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5293": {
+      "revision": "738dfe75eacaaebe3e0c69c67c37364cb03234f362cddc6145dcc895afe00275",
+      "groups": [
+        {
+          "group": "Staff and vendors with contact information in the copied files",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with copied identity numbers",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with salary or tax data in copied records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-5294": {
+      "revision": "138cb9491f9b78a3b9fcb9d724bb69912743e0d130aee7396daf547e40a7900c",
+      "groups": [
+        {
+          "group": "Singapore users in the UK and Malaysian databases",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5295": {
+      "revision": "c457bbd4a6edbc7701d4ca4eb54654dd28ef8383f8a2085631d277e1b1875314",
+      "groups": [
+        {
+          "group": "Singapore customers whose order histories contractors took",
+          "score": 66,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5296": {
+      "revision": "3bf652a42d6a23ee887fa46015903dcd91b292663aeae92c63e4103fb07f2210",
+      "groups": [
+        {
+          "group": "Staff whose personnel records were on the Australian server",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Seven staff with additional medical and identity details",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5297": {
+      "revision": "719d248a396d80536fb765692029e93b41bb6ee6dd33c54f61c88f8bced1a1b6",
+      "groups": [
+        {
+          "group": "Workers whose identities were reused in SIM registrations",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5319": {
+      "revision": "b3290855205bc259fc6fd9957d9ef663f0e6e16bfa673d17cddd42459a89ca01",
+      "groups": [
+        {
+          "group": "Employees in encrypted company records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5325": {
+      "revision": "4ea4a5cf18f8cda93e53daf8c15f68118abf7ad99266ae14faa78be15dbc59e4",
+      "groups": [
+        {
+          "group": "People in insurance and employment files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5346": {
+      "revision": "b5b8fd796d16a84d237bc757d42554939ec679fe7397b148e99f4bbbab6a0052",
+      "groups": [
+        {
+          "group": "People in the shipping companies’ affected records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5354": {
+      "revision": "1c0eb67eb7265af4b34a75c0987201f7b2d2a1dcdc3ed5cd9bbf635a62fab175",
+      "groups": [
+        {
+          "group": "Employees and next of kin in inaccessible records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5392": {
+      "revision": "9dfffde2a58ea0388e0aba766de6777975afb9370ebdc6cd83457327bb5c92a8",
+      "groups": [
+        {
+          "group": "People in potentially accessible platform storage",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "People with laboratory results in the storage",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "People with images of medication or symptoms",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-5399": {
+      "revision": "a7cd054994ac613d5c6dc87468bf7fe17ddc4aecb0ccefd8c0e28d904360d40a",
+      "groups": [
+        {
+          "group": "Employees and family contacts in recovered records",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-5520": {
+      "revision": "a2241360ab63492f95d8d018551866348acf7895ecaf730a68107a73d3a56a09",
+      "groups": [
+        {
+          "group": "Complainant whose details were shared",
+          "score": 41,
+          "sources": [
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    "SG-5522": {
+      "revision": "f677b7b7ba5bcc6085a990b4e2a1ad35c19e2532037d3e74f472d0b5d43f2a17",
+      "groups": [
+        {
+          "group": "Tutors named in the published contact list",
+          "score": 57,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-6142": {
+      "revision": "b0fba65bdb4db80761e938df5793dcc4f3f5fe64c63b4407fae9e81dfd1f582a",
+      "groups": [
+        {
+          "group": "Two clients named on an unrelated page",
+          "score": 40,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-6147": {
+      "revision": "2bcc318d530ca5043538532395650398dfabb9156d20f4a4570df807d2502775",
+      "groups": [
+        {
+          "group": "Consumers who reported messages citing their complaints",
+          "score": 55,
+          "sources": [
+            0,
+            1
+          ]
+        },
+        {
+          "group": "Other consumers in the migration estimate",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    }
+  }
+}

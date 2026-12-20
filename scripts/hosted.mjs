@@ -5,9 +5,12 @@ import fs from "node:fs";
 import { gzipSync } from "node:zlib";
 import { records, archive, release, health } from "./load.mjs";
 import { select, fourWeeks, shift } from "../src/model.js";
+import { prepareHarm } from "./harm-scores.mjs";
+import { harmLabel } from "../src/harm-label.js";
 import { recentSummary } from "../src/recent.js";
 import { orderRows, highlights, recentDays } from "../src/reading.js";
 
+prepareHarm(records);
 const html = fs.readFileSync("dist/index.html", "utf8");
 const bytes = gzipSync(html).length;
 assert(bytes < 300000, "Hosted HTML exceeds 300 KB compressed");
@@ -379,9 +382,7 @@ try {
       assert((await a.locator(".recent-effect").innerText()).trim());
       assert(
         (await a.locator(".recent-rating").innerText()).includes(
-          x.record.profile.severity === "Unassessed"
-            ? "Insufficient information"
-            : x.record.profile.severity,
+          harmLabel(x.record),
         ),
       );
     }

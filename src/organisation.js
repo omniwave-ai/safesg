@@ -7,6 +7,7 @@ import {
   serviceNames,
   listingDate,
 } from "./model.js";
+import { harmLabel } from "./harm-label.js";
 import { readerSummary, brand, rankedCount } from "./reading.js";
 import { claims, labels } from "./claims.js";
 import { scopeLabel } from "./geography.js";
@@ -88,7 +89,7 @@ export function historyPage(
      return `<section class=org-history><div class=k>${r.id} · ${stamp(r)}</div>
    <h2><a class=history-link href="${esc(incident(r))}">${esc(r.title)} →</a></h2>
    <p>${esc(readerSummary(r))}</p>
-   <p class=note>${amount} · <span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
+   <p class=note>${amount} · Harm score · ${esc(harmLabel(r))} · <span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
    ${suppliers.map((x) => `<p class=note>Service provider · ${link(x.provider)} · ${evidence(x.source, x.service)}</p>`).join("")}
    ${events.map((e) => `<div class=history-event><time datetime="${esc(e.date)}">${format(e.date)}</time><span>${evidence(e.source, e.text)}</span></div>`).join("")}</section>`;
    })

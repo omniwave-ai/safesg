@@ -10,6 +10,12 @@ Download the [July–September 2026 verification ZIP](https://breaches.01-digita
 2. Check an incident against its original source. Note what the document establishes and which questions remain open. Compare your result with the [published brief](https://breaches.01-digital.com/reports/2026-q3).
 3. Send a correction through [Contribute](https://breaches.01-digital.com/contribute). Include the edition, ID, source URL, page or paragraph, what you expected and what you found. For a calculation, include the filters, units and steps.
 
+## Check a SafeSG harm score
+
+Start with the affected group and the sources on its incident page. Check which details were exposed together and whether the evidence supports the four factors in the [scoring method](https://breaches.01-digital.com/methodology/personal-harm). Flag any missing information or overlap between groups. The exact weights are private. You can check the evidence and interpretation without reproducing the number.
+
+[Suggest a correction](https://breaches.01-digital.com/contribute) with the incident ID, affected group, method version and the source passage that would change the assessment. Leave out personal details.
+
 ## Review original research
 
 We are seeking independent readers for a study of the interval from documented notification to the PDPC to publication of an outcome. If you have experience interpreting source documents or working with empirical data, contact [01 Digital’s general inbox](mailto:hello@01-digital.com?subject=SafeSG%20research%20review) with your preferred role. No affiliation is required. Please keep private records, leaked material and personal information out of submissions.
