@@ -4,14 +4,16 @@
   "organisation": "Ready Digital",
   "related": [],
   "sector": "Technology",
-  "title": "Development database accessed by an outsider",
-  "summary": "The incident affected personal information in a development environment. The company reported it to the PDPC in October 2024.",
+  "title": "Attacker deleted customer, caregiver and staff records from a Ready Digital backup",
+  "summary": "An attacker deleted personal data from a backup database on Ready Digital’s development server. It held records for 58 older customers, 89 relatives or caregivers and eight current or former employees. Ready Digital restored the backup from its unaffected main database.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Contact details",
-    "Addresses"
+    "Addresses",
+    "Identity documents",
+    "Employment"
   ],
   "impact": {
     "value": 155,
@@ -34,7 +36,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd",
-      "published": "2025-07-03"
+      "published": "2025-07-03",
+      "role": "Official finding",
+      "scope": "The PDPC confirms access and deletion. Ready Digital reported the incident to the regulator on 17 October 2024. The undertaking gives no date for the attack and does not say that records were copied."
     }
   ],
   "updates": [],
@@ -43,7 +47,8 @@
     "action": "Unknown",
     "asset": "Database",
     "attributes": [
-      "Confidentiality"
+      "Confidentiality",
+      "Availability"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
   },
@@ -55,7 +60,7 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "Some identifiers were partial. The data differed between clients, family contacts and caregivers.",
+        "label": "The 58 customers’ records included names, phone numbers, addresses, the last four characters of their NRICs, and their next of kin’s contact details and relationship. The PDPC lists only names and phone numbers for relatives, caregivers and staff.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
       }
     },
@@ -67,15 +72,17 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
     },
     "groups": [
-      "Contact & identity"
+      "Identity documents",
+      "Contact & identity",
+      "Work & education"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd",
-    "severity": "Moderate",
-    "reason": "The reported fields include names, contact details and addresses. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
   },
   "revisions": [
     {
@@ -107,14 +114,82 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd",
       "reason": "Clients, family contacts and caregivers in a development database. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.4",
+      "reason": "The undertaking confirms deletion of backup data and identifies three groups with different details at risk. Only the last four NRIC characters were involved for older customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.4",
+      "reason": "The undertaking confirms deletion of backup data and identifies three groups with different details at risk. Only the last four NRIC characters were involved for older customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.4",
+      "reason": "The undertaking confirms deletion of backup data and identifies three groups with different details at risk. Only the last four NRIC characters were involved for older customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.4",
+      "reason": "The attacker deleted data. Ready Digital restored it from its main database.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.4",
+      "reason": "The undertaking confirms deletion of backup data and identifies three groups with different details at risk. Only the last four NRIC characters were involved for older customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC includes current and former staff in the total alongside customers, relatives and caregivers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC gives separate counts for 58 customers, 89 family contacts or caregivers and eight current or former employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd",
-    "basis": "Clients, family contacts and caregivers in a development database. The source gives no country breakdown for this group.",
+    "basis": "The PDPC counts all three groups in the 155 people affected. It gives no breakdown by residence.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Clients, family contacts and caregivers in a development database"
-  }
+    "population_group": "Older customers, next of kin, caregivers and staff"
+  },
+  "figures": [
+    {
+      "value": 58,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Older customers included in the total",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
+    },
+    {
+      "value": 89,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Next of kin and known caregivers included in the total",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
+    },
+    {
+      "value": 8,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Current and former employees included in the total",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ready-digital-pte-ltd"
+    }
+  ]
 }

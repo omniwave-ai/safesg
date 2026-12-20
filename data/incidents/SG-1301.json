@@ -4,15 +4,18 @@
   "organisation": "Bridgetek",
   "related": [],
   "sector": "Technology",
-  "title": "Encrypted files held employee and customer information",
-  "summary": "The regulator estimated that the affected records covered about 300 people. Most were current or former employees.",
+  "title": "Ransomware encrypted Bridgetek’s employee and customer records",
+  "summary": "Bridgetek discovered the attack on 17 December 2024. The encrypted files held records for 201 current and former employees and fewer than 100 customers. The PDPC did not establish whether the attacker copied any files.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
     "Employment",
     "Names",
     "Contact details",
-    "Addresses"
+    "Addresses",
+    "Email addresses",
+    "Identity documents",
+    "Bank details"
   ],
   "impact": {
     "value": 300,
@@ -35,7 +38,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd",
-      "published": "2026-01-08"
+      "published": "2026-01-08",
+      "role": "Official finding",
+      "scope": "The PDPC describes a ransomware attack on servers in Singapore and overseas. It identifies the files that were encrypted and gives separate figures for employees and customers."
     }
   ],
   "updates": [],
@@ -55,7 +60,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "Employee files included NRIC numbers, passport and birth certificate details, CVs, bank account numbers, names and contact details. Customer files contained only names, email and shipping addresses and phone numbers.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
+      }
+    },
     "scale": {
       "band": "Moderate",
       "basis": "Reported population",
@@ -64,6 +74,8 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
     },
     "groups": [
+      "Identity documents",
+      "Finance",
       "Contact & identity",
       "Work & education"
     ],
@@ -99,14 +111,60 @@
       "field": "discovered",
       "reason": "The undertaking explicitly dates the organisation’s discovery of the incident.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.4",
+      "reason": "The undertaking distinguishes identity and bank records held for employees from customer contact details. It confirms encryption only.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.4",
+      "reason": "The undertaking distinguishes identity and bank records held for employees from customer contact details. It confirms encryption only.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.4",
+      "reason": "The undertaking distinguishes identity and bank records held for employees from customer contact details. It confirms encryption only.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.4",
+      "reason": "The undertaking distinguishes identity and bank records held for employees from customer contact details. It confirms encryption only.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.4",
+      "reason": "The location of the servers does not establish where employees or customers lived.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC counted 201 current and former employees. It described the number of customers as fewer than 100.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd",
-    "basis": "Mostly current and former employees. The source gives no country breakdown for this group.",
+    "basis": "Bridgetek stored the personal data in Singapore. The PDPC estimated about 300 people in total and gave no breakdown by residence.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Mostly current and former employees"
-  }
+    "population_group": "Current and former employees and customers"
+  },
+  "figures": [
+    {
+      "value": 201,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Current and former employees included in the estimate",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd"
+    }
+  ]
 }

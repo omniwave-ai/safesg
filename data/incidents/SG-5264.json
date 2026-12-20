@@ -4,12 +4,18 @@
   "organisation": "SMU Alumni Association",
   "related": [],
   "sector": "Community",
-  "title": "Alumni membership status page exposed applicant details",
-  "summary": "The public status enquiry page could return details of other applicants. The count describes the applications covered.",
+  "title": "SMU Alumni Association’s status page put applicant details at risk",
+  "summary": "From 28 February to 12 June 2017, someone who knew an applicant’s NRIC or FIN could see that person’s membership application details. The association disabled the page when it learned of the complaint. The PDPC counted about 297 applicants whose details were at risk. Server logs suggested unauthorised access was unlikely.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
-    "Membership details"
+    "Membership details",
+    "Names",
+    "Identity documents",
+    "Contact details",
+    "Addresses",
+    "Email addresses",
+    "Education"
   ],
   "impact": {
     "value": 297,
@@ -18,7 +24,7 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2017-02-28",
   "discovered": "2017-06-12",
   "notified": null,
   "regulatory": {
@@ -32,7 +38,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association",
-      "published": "2018-04-29"
+      "published": "2018-04-29",
+      "role": "Official finding",
+      "scope": "Paragraphs 4 to 9 date the risk to the launch of the page and count about 297 applicants. The PDPC received a complaint on 7 June. The association learned of it on 12 June. Paragraph 21 discusses the server logs."
     }
   ],
   "updates": [],
@@ -47,12 +55,18 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association",
-    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The page displayed an applicant’s name, identification number, phone number, address, email, course, graduation year and application status. The figure covers applicants whose information was accessible.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Extent unconfirmed",
@@ -61,6 +75,9 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
     },
     "groups": [
+      "Identity documents",
+      "Contact & identity",
+      "Work & education",
       "Personal activity"
     ],
     "exposure": "Possible exposure",
@@ -94,6 +111,36 @@
       "edition": "2026-12-16.10",
       "field": "discovered",
       "reason": "The alumni association was told of the complaint on 12 June, five days after the complaint to the regulator.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC listed the fields the page could return and found unauthorised access unlikely after reviewing the logs.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC listed the fields the page could return and found unauthorised access unlikely after reviewing the logs.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC listed the fields the page could return and found unauthorised access unlikely after reviewing the logs.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-20.4",
+      "reason": "Paragraph 6 dates the start of the exposure risk to 28 February 2017, when the page opened.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC listed the fields the page could return and found unauthorised access unlikely after reviewing the logs.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-smu-alumni-association"
     }
   ],

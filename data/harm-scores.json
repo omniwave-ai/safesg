@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.2",
+  "basis_edition": "2026-12-20.4",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -1158,10 +1158,18 @@
       ]
     },
     "SG-1301": {
-      "revision": "4ad3e04647043694c10ca6b181efbd0fb4c62f4318e4957252b62a04f679d8bc",
+      "revision": "8a4acff44e5929ce78bc4999075aece1aa4bfc3a2c0c3765539245df951f3e45",
       "groups": [
         {
-          "group": "People in affected company records",
+          "group": "Employees whose identity, employment and banking records were encrypted",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Customers whose names, contact details and shipping addresses were encrypted",
           "score": null,
           "sources": [
             0
@@ -3179,10 +3187,10 @@
       ]
     },
     "SG-3273": {
-      "revision": "24258f36f933fa005baaabe6dbc4d067249d8e134956553471a443b685ef3990",
+      "revision": "d133b9f1eac6d897a72e7284807409f37b32921e77a6998e0c4c0616bde57908",
       "groups": [
         {
-          "group": "Shoppers in the online order file",
+          "group": "Shoppers whose contact details and order records were made public",
           "score": 71,
           "sources": [
             0
@@ -4258,15 +4266,21 @@
       ]
     },
     "SG-3380": {
-      "revision": "f216129212d1b7e9ee481c3daf31469cf40cd3573b150dca99a805b9c22750f0",
+      "revision": "9d05706247c384c585a0cc9d44475b7322c7b43ad83f328eb890b8e176201f32",
       "groups": [
         {
-          "group": "Clients, family contacts and caregivers in the development database",
-          "score": null,
+          "group": "Customers whose contact details, addresses and partial identity numbers an attacker accessed",
+          "score": 70,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
+        },
+        {
+          "group": "Relatives, caregivers and employees whose names and phone numbers an attacker accessed",
+          "score": 46,
+          "sources": [
+            0
+          ]
         }
       ]
     },
@@ -5954,10 +5968,10 @@
       ]
     },
     "SG-5264": {
-      "revision": "a6985b219fcb7b9af8e6a9b24db2b567d178799cdaee81bf0f8224524ee03058",
+      "revision": "b098bc8341f0f9f31735dcaf0c3783907df8c77892fd2fe096b0e8f7f8622732",
       "groups": [
         {
-          "group": "Applicants covered by the membership enquiry page",
+          "group": "Membership applicants whose details could be viewed using their identity number",
           "score": null,
           "sources": [
             0
@@ -6090,10 +6104,10 @@
       ]
     },
     "SG-5284": {
-      "revision": "ad3a6d72ce13cdd0e0513a9efb9e2e33fe6f4ec5d13d0f8372c0ddc6b6ec6663",
+      "revision": "5bdb123fab95318f6b356b81d5cf89e20fc1194263b5367d8afb9d3fa86e1191",
       "groups": [
         {
-          "group": "Staff identified on the restaurant operator’s website",
+          "group": "Employees whose full names and staff codes were publicly searchable",
           "score": 71,
           "sources": [
             0

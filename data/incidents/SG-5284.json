@@ -4,8 +4,8 @@
   "organisation": "Watami Food Service Singapore",
   "related": [],
   "sector": "Food services",
-  "title": "Staff names and employee codes appeared online",
-  "summary": "An internal staff list was accessible on the restaurant operator’s website in November 2017.",
+  "title": "Watami staff list appeared in search results",
+  "summary": "Search engines indexed an internal list of 405 employees’ full names and staff codes on Watami’s website. The records dated from 2009 to 2013. Watami’s website provider removed the list.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -33,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-watami-food-service-singapore",
-      "published": "2018-05-13"
+      "published": "2018-05-13",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 to 3 describe how the staff list became searchable. The report on 10 November 2017 did not establish when the list went online or when Watami first knew about it."
     }
   ],
   "updates": [],
@@ -53,7 +55,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "label": "Watami used the codes to register employees in its point-of-sale system. The PDPC identified full names and staff codes in the list.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-watami-food-service-singapore"
+      }
     },
     "scale": {
       "band": "Moderate",
@@ -104,6 +110,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-watami-food-service-singapore",
       "reason": "Workers identified by staff names and employee codes. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC confirmed that search engines indexed the staff list and that the website provider removed it. The record dates refer to the entries in the list.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-watami-food-service-singapore"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC confirmed that search engines indexed the staff list and that the website provider removed it. The record dates refer to the entries in the list.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-watami-food-service-singapore"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.4",
+      "reason": "The PDPC confirmed that search engines indexed the staff list and that the website provider removed it. The record dates refer to the entries in the list.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-watami-food-service-singapore"
     }
   ],
   "geography": {

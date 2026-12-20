@@ -1778,3 +1778,56 @@ test("December 20 historical review separates public access, downloads and notif
   assert.equal(reports.impact.value, 240);
   assert.equal(reports.discovered, null);
 });
+
+test("December 20 historical update separates exposure windows, encrypted files and backup deletion", () => {
+  const records = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const previous = records("2026-12-20.2");
+  const current = records("2026-12-20.4");
+  const changed = new Set(["SG-5284", "SG-1301", "SG-5264", "SG-3273", "SG-3380"]);
+  assert.equal(previous.size, 413);
+  assert.equal(current.size, previous.size);
+  for (const [id, old] of previous) {
+    const row = current.get(id);
+    if (!changed.has(id)) {
+      assert.deepEqual(row, old);
+      continue;
+    }
+    assert.notDeepEqual(row, old);
+    assert.deepEqual(row.impact, old.impact);
+    assert.equal(row.disclosed, old.disclosed);
+    assert.deepEqual(row.regulatory, old.regulatory);
+    assert.deepEqual(row.profile, derive(row, row.profile.facts));
+    for (const url of Object.values(row.citations))
+      assert(row.sources.some((s) => s.url === url && s.published));
+  }
+  const staff = current.get("SG-5284");
+  assert.equal(staff.occurred, null);
+  assert.equal(staff.discovered, null);
+  assert.equal(staff.impact.value, 405);
+  assert.equal(staff.profile.exposure, "Publicly disclosed");
+  const encrypted = current.get("SG-1301");
+  assert.equal(encrypted.profile.exposure, "Loss of access");
+  assert(encrypted.information.includes("Bank details"));
+  assert.equal(encrypted.impact.qualifier, "about");
+  assert.equal(encrypted.impact.scope, "Unknown");
+  assert.equal(encrypted.figures[0].value, 201);
+  assert.match(encrypted.summary, /fewer than 100 customers/);
+  const alumni = current.get("SG-5264");
+  assert.equal(alumni.occurred, "2017-02-28");
+  assert.equal(alumni.discovered, "2017-06-12");
+  assert.equal(alumni.regulatory.notified_pdpc, null);
+  assert.equal(alumni.profile.exposure, "Possible exposure");
+  assert(alumni.information.includes("Education"));
+  const orders = current.get("SG-3273");
+  assert.equal(orders.impact.value, 178);
+  assert.match(orders.profile.facts.scope_note.label, /transaction IDs/);
+  const backup = current.get("SG-3380");
+  assert.deepEqual(backup.figures.map((g) => g.value), [58, 89, 8]);
+  assert.equal(backup.impact.value, 155);
+  assert.deepEqual(backup.assessment.attributes, ["Confidentiality", "Availability"]);
+  assert.equal(backup.profile.exposure, "Access or sharing");
+  assert.match(backup.profile.facts.scope_note.label, /last four characters/);
+});
