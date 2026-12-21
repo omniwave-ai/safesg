@@ -1,4 +1,6 @@
 import test from "node:test";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 import { unpack } from "../scripts/editions.mjs";
 import { claims } from "../src/claims.js";
@@ -1893,4 +1895,79 @@ test("December 20 fifth edition distinguishes children, posts, salary entries an
   assert.deepEqual(belden.figures.map((f) => f.value), [126, 63]);
   assert.match(belden.figures[1].label, /employees/);
   assert.doesNotMatch(belden.figures[1].label, /suppliers|contacts/);
+});
+
+test("December 20 sixth edition distinguishes access, notification and document counts", () => {
+  const read = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = read("2026-12-20.5");
+  const after = read("2026-12-20.6");
+  const revised = new Set([
+    "SG-0011", "SG-1287", "SG-3083", "SG-3124", "SG-3217", "SG-3406", "SG-5116",
+  ]);
+  assert.equal(after.size, before.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!revised.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    assert.equal(r.impact?.value, old.impact?.value);
+    assert.equal(r.impact?.qualifier, old.impact?.qualifier);
+    assert.equal(r.disclosed, old.disclosed);
+    assert.equal(r.status, old.status);
+    assert.deepEqual(r.regulatory, old.regulatory);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    for (const url of Object.values(r.citations))
+      assert(r.sources.some((s) => s.url === url && s.published));
+  }
+  const youth = after.get("SG-0011");
+  assert.equal(youth.profile.scale.people, null);
+  assert.equal(youth.discovered, "2026-10-19");
+  assert.match(youth.citations.discovered, /ymca\.org\.sg\/.*\.pdf$/);
+  const delugs = after.get("SG-1287");
+  assert.equal(delugs.profile.scale.people, null);
+  assert.equal(delugs.notified, null);
+  assert(delugs.information.includes("Email addresses"));
+  const insurance = after.get("SG-3083");
+  assert.equal(insurance.impact, null);
+  assert.equal(insurance.profile.scale.people, null);
+  assert.deepEqual(insurance.figures.map((f) => [f.value, f.unit]), [[11, "renewal notices"]]);
+  assert.match(insurance.summary, /25 to 125/);
+  const camp = after.get("SG-3124");
+  assert.equal(camp.occurred, null);
+  assert.equal(camp.profile.scale.people, 143);
+  assert.equal(camp.profile.scale.qualifier, "about");
+  assert.equal(camp.profile.exposure, "Publicly disclosed");
+  assert.match(camp.profile.facts.scope_note.label, /Anyone with the link/);
+  const trial = after.get("SG-3217");
+  assert.equal(trial.impact.scope, "Singapore service");
+  assert.equal(trial.occurred, null);
+  assert.equal(trial.profile.scale.people, 3);
+  const firm = after.get("SG-3406");
+  assert.equal(firm.profile.facts.uncertain, true);
+  assert.equal(firm.profile.severity, "Unassessed");
+  assert.match(firm.summary, /no downloads/);
+  const archive = JSON.parse(gunzipSync(
+    readFileSync("data/assessment-editions/2026-12-20.6.json.gz"),
+  ));
+  const { groups } = JSON.parse(archive.exports["harm.json"]);
+  const ratings = (id) => groups.filter((g) => g.incident_id === id);
+  const attachments = ratings(firm.id).filter((g) => /attachment|financial/i.test(g.group));
+  assert(attachments.length > 0);
+  assert(attachments.every((g) => g.score === null && g.missing_reason));
+  assert(ratings(camp.id).some((g) => g.score !== null));
+  for (const r of [delugs, youth]) {
+    const groupsForCase = ratings(r.id);
+    assert(groupsForCase.length > 0);
+    assert(groupsForCase.every((g) => g.score === null && g.missing_reason));
+  }
+  const players = after.get("SG-5116");
+  assert.equal(players.occurred, "2016-11-17");
+  assert.equal(players.disclosed, null);
+  assert.equal(players.profile.scale.people, null);
+  assert.equal(players.profile.exposure, "Publicly disclosed");
 });

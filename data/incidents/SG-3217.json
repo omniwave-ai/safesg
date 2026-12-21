@@ -2,10 +2,13 @@
   "id": "SG-3217",
   "uuid": "e489e3f3-eeef-57ed-8acd-9c6e693e2a1f",
   "organisation": "i-vic International",
-  "related": [],
+  "related": [
+    "Employment and Employability Institute",
+    "e2i"
+  ],
   "sector": "Professional services",
-  "title": "Software error exposed personal details in emails",
-  "summary": "An email error sent documents about three people to nine unintended recipients. All three people’s names and NRIC numbers were disclosed, along with two people’s bank account numbers and one person’s qualifications and work history.",
+  "title": "Email error sent three work trial participants’ details to nine other people",
+  "summary": "i-vic processed claims for an e2i work trial programme. Its email system attached the wrong documents to replies. They included all three participants’ names and NRIC numbers, two people’s bank account numbers and one person’s qualifications and work history.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -22,7 +25,7 @@
     "value": 3,
     "unit": "people",
     "qualifier": "exact",
-    "scope": "Unknown"
+    "scope": "Singapore service"
   },
   "disclosed": null,
   "occurred": null,
@@ -39,7 +42,14 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international",
-      "published": "2019-12-05"
+      "published": "2019-12-05",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 and 2 identify the Workforce Singapore programme that e2i administered. Paragraph 6 lists the personal details in the attachments."
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/startups-tech/startups/it-vendor-schools-learnaholic-and-startup-honestbee-among-5-firms-fined",
+      "published": "2019-12-06"
     }
   ],
   "updates": [],
@@ -60,7 +70,7 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "Three people were affected. Two had bank account numbers in the material.",
+        "label": "The documents also contained all three participants’ signatures, home addresses, phone numbers, email addresses, ages and race. The decision does not say which participants shared the same combination of bank and employment details.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
       }
     },
@@ -145,14 +155,56 @@
       "field": "profile",
       "reason": "Paragraph 6 of the PDPC decision lists names and NRIC numbers for all three people, bank account numbers for two and work experience for one.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
+    },
+    {
+      "field": "related",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC identifies the work trial programme and distinguishes the three people in the documents from the nine people who received them.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC identifies the work trial programme and distinguishes the three people in the documents from the nine people who received them.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC identifies the work trial programme and distinguishes the three people in the documents from the nine people who received them.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-20.6",
+      "reason": "The count covers participants in a Workforce Singapore programme. Their places of residence remain unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC identifies the work trial programme and distinguishes the three people in the documents from the nine people who received them.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC identifies the work trial programme and distinguishes the three people in the documents from the nine people who received them.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-i-vic-international",
-    "basis": "Individuals in the client emails. The source gives no country breakdown for this group.",
-    "comparisons": [],
-    "scope": "Unknown",
-    "population_scope": "Unknown",
-    "population_group": "Individuals in the client emails"
+    "basis": "All three took part in a Workforce Singapore programme. The decision gives no breakdown by residence.",
+    "comparisons": [
+      {
+        "source": "https://www.businesstimes.com.sg/startups-tech/startups/it-vendor-schools-learnaholic-and-startup-honestbee-among-5-firms-fined",
+        "relation": "Same figure",
+        "note": "The newspaper reports the same three participants and nine unintended recipients as the PDPC."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service",
+    "population_group": "Participants in the work trial programme run by e2i"
   }
 }

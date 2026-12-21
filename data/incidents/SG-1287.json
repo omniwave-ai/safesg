@@ -5,14 +5,15 @@
   "related": [],
   "sector": "Retail",
   "title": "Delugs customers redirected to an imitation checkout",
-  "summary": "A change to the online store exposed shoppers to a fake payment form. The PDPC identified 178 potentially affected customers. The form could collect card and delivery information.",
+  "summary": "An intruder changed the Delugs online store to send shoppers to a fake checkout. The form could collect card numbers, expiry dates and security codes along with names, delivery addresses, phone numbers and email addresses. Delugs notified all 178 shoppers who may have been affected.",
   "status": "Confirmed",
   "category": "Checkout fraud",
   "information": [
     "Names",
     "Contact details",
     "Addresses",
-    "Financial data"
+    "Financial data",
+    "Email addresses"
   ],
   "impact": {
     "value": 178,
@@ -35,13 +36,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-delugs-pte-ltd",
-      "published": "2026-09-21"
+      "published": "2026-09-21",
+      "role": "Official finding",
+      "scope": "The intruder used a shared administrator account to access the online store on 4 December 2025. Delugs reported the incident to the PDPC on 15 December. The undertaking gives no date for the customer notices."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
+    "actor": "External",
+    "action": "Hacking",
     "asset": "Application",
     "attributes": [
       "Integrity",
@@ -56,7 +59,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The PDPC identified 178 potentially affected customers. It did not establish how many shoppers entered their details on the fake page.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-delugs-pte-ltd"
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Possible number or upper bound",
@@ -87,6 +95,30 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-delugs-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.6",
+      "reason": "The undertaking lists the payment and contact details the fake checkout could capture and confirms that Delugs contacted the customers at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-delugs-pte-ltd"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.6",
+      "reason": "The undertaking lists the payment and contact details the fake checkout could capture and confirms that Delugs contacted the customers at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-delugs-pte-ltd"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.6",
+      "reason": "The undertaking lists the payment and contact details the fake checkout could capture and confirms that Delugs contacted the customers at risk.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-delugs-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.6",
+      "reason": "The undertaking lists the payment and contact details the fake checkout could capture and confirms that Delugs contacted the customers at risk.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-delugs-pte-ltd"
     }
   ],

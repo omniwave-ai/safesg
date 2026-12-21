@@ -7,7 +7,7 @@
   ],
   "sector": "Community",
   "title": "YMCA investigates possible exposure through Youth For Causes portal",
-  "summary": "Investigators confirmed access to the portal but could not determine whether personal data was retrieved. The linked database contained some full or partial NRIC numbers.",
+  "summary": "Someone accessed the Youth For Causes portal. Investigators could not tell whether anyone accessed or copied personal data. YMCA decided to contact more than 13,000 people as a precaution.",
   "status": "Reported",
   "category": "Unauthorised access",
   "information": [
@@ -47,6 +47,13 @@
       "url": "https://www.zaobao.com.sg/news/singapore/story20261122-10039122",
       "role": "Original investigation",
       "scope": "The YMCA, PDPC and CSA responded to the newspaper. CSA said it had offered help. The article refers to the earlier YMCA statement."
+    },
+    {
+      "publisher": "YMCA of Singapore",
+      "url": "https://ymca.org.sg/wp-content/uploads/2026/11/Media-statement-by-YMCA-of-Singapore-on-the-Youth-For-Causes.pdf",
+      "published": "2026-11-21",
+      "role": "Organisation notice",
+      "scope": "YMCA learnt of the incident on 19 October, notified the PDPC on 22 October and updated it on 19 November. Its 21 November statement explains why it decided to contact more than 13,000 people."
     }
   ],
   "updates": [
@@ -66,21 +73,26 @@
     "source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/"
   },
   "citations": {
-    "discovered": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
+    "discovered": "https://ymca.org.sg/wp-content/uploads/2026/11/Media-statement-by-YMCA-of-Singapore-on-the-Youth-For-Causes.pdf",
     "notified": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
     "disclosed": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
-    "impact": "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441"
+    "impact": "https://ymca.org.sg/wp-content/uploads/2026/11/Media-statement-by-YMCA-of-Singapore-on-the-Youth-For-Causes.pdf"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The portal held participants’ names, schools and the organisations they supported. A separate database held contact details, dates of birth and full or partial NRIC numbers. The investigation did not establish access to these details.",
+        "source": "https://ymca.org.sg/wp-content/uploads/2026/11/Media-statement-by-YMCA-of-Singapore-on-the-Youth-For-Causes.pdf"
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Possible number or upper bound",
       "people": null,
       "qualifier": null,
-      "source": "https://www.channelnewsasia.com/singapore/ymca-youth-causes-cybersecurity-data-breach-6571441"
+      "source": "https://ymca.org.sg/wp-content/uploads/2026/11/Media-statement-by-YMCA-of-Singapore-on-the-Youth-For-Causes.pdf"
     },
     "groups": [
       "Identity documents",
@@ -125,6 +137,24 @@
       "field": "sources",
       "reason": "Added the authorities’ responses to the 21 November disclosure. The extent of personal data access remains uncertain.",
       "source": "https://www.zaobao.com.sg/news/singapore/story20261122-10039122"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.6",
+      "reason": "YMCA’s statement distinguishes the people it planned to contact from those whose information someone may have accessed.",
+      "source": "https://ymca.org.sg/wp-content/uploads/2026/11/Media-statement-by-YMCA-of-Singapore-on-the-Youth-For-Causes.pdf"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.6",
+      "reason": "YMCA’s statement distinguishes the people it planned to contact from those whose information someone may have accessed.",
+      "source": "https://ymca.org.sg/wp-content/uploads/2026/11/Media-statement-by-YMCA-of-Singapore-on-the-Youth-For-Causes.pdf"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.6",
+      "reason": "YMCA’s statement distinguishes the people it planned to contact from those whose information someone may have accessed.",
+      "source": "https://ymca.org.sg/wp-content/uploads/2026/11/Media-statement-by-YMCA-of-Singapore-on-the-Youth-For-Causes.pdf"
     }
   ],
   "geography": {
@@ -135,6 +165,11 @@
         "source": "https://ymca.org.sg/notice-about-cyber-breach-involving-the-youth-for-causes/",
         "note": "The portal notice describes the investigation. The reported figure remains a potentially affected group.",
         "relation": "Context"
+      },
+      {
+        "source": "https://ymca.org.sg/wp-content/uploads/2026/11/Media-statement-by-YMCA-of-Singapore-on-the-Youth-For-Causes.pdf",
+        "relation": "Same figure",
+        "note": "The figure covers the people YMCA planned to contact. The number whose details anyone saw remains unknown."
       }
     ],
     "scope": "Singapore service",

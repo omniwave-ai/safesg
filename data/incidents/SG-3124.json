@@ -3,17 +3,21 @@
   "uuid": "3350f521-ff72-523f-95ed-2ca389e8a2fa",
   "organisation": "National University of Singapore",
   "related": [
-    "NUS"
+    "NUS",
+    "College of Alice and Peter Tan"
   ],
   "sector": "Education",
-  "title": "Orientation spreadsheet exposed volunteer details",
-  "summary": "A link distributed for a college orientation camp made the names, contact information and student numbers of about 143 volunteers accessible.",
+  "title": "Anyone with a link could see NUS orientation volunteers’ details",
+  "summary": "A spreadsheet for the College of Alice and Peter Tan’s orientation camp circulated beyond the organisers in May 2016. A change to the sharing settings let anyone with the link see about 143 volunteers’ names, student numbers, mobile numbers, email addresses, birth dates and dorm room numbers.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Names",
     "Contact details",
-    "Email addresses"
+    "Email addresses",
+    "Dates of birth",
+    "Education",
+    "Location data"
   ],
   "impact": {
     "value": 143,
@@ -36,16 +40,30 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore",
-      "published": "2017-04-26"
+      "published": "2017-04-26",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 to 9 describe what the spreadsheet contained and how it circulated beyond the student leaders in May 2016. The PDPC gave no exact day or count of people who opened the link."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/143-nus-student-volunteers-data-breached-school-directed-to-provide-mandatory-training",
+      "published": "2017-04-28"
+    },
+    {
+      "publisher": "TODAY via CNA",
+      "url": "https://www.channelnewsasia.com/singapore/nus-ordered-give-student-leaders-compulsory-training-data-protection-5762296",
+      "published": "2017-04-28",
+      "role": "Original investigation",
+      "scope": "NUS told TODAY it was developing online training for students. The report describes the same spreadsheet and change to its sharing settings."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
-      "Possession"
+      "Confidentiality"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
   },
@@ -55,24 +73,32 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "Anyone with the link could access the spreadsheet after it circulated beyond the organisers. The sheet also listed dietary preferences and shirt sizes. The PDPC did not establish who changed the setting or how many people opened the link.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
+      },
+      "distribution": "Publicly disclosed"
+    },
     "scale": {
-      "band": "Unknown",
-      "basis": "Extent unconfirmed",
-      "people": null,
-      "qualifier": null,
+      "band": "Moderate",
+      "basis": "Reported population",
+      "people": 143,
+      "qualifier": "about",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
     },
     "groups": [
-      "Contact & identity"
+      "Contact & identity",
+      "Work & education",
+      "Travel & location"
     ],
-    "exposure": "Possible exposure",
-    "confidence": "Possible",
+    "exposure": "Publicly disclosed",
+    "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore",
-    "severity": "Unassessed",
-    "reason": "The record does not establish access to the personal data with enough certainty.",
-    "possible": null
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details, email addresses, dates of birth, education and location data. They may identify someone or reveal personal activity.",
+    "possible": "Inference of movements or routines"
   },
   "revisions": [
     {
@@ -92,13 +118,67 @@
       "field": "geography",
       "reason": "The figure covers the National University of Singapore. It does not establish where each person lives.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
+    },
+    {
+      "field": "related",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC confirmed that access extended beyond the organisers and identified the birth dates, dorm room numbers and other details on the sheet.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC confirmed that access extended beyond the organisers and identified the birth dates, dorm room numbers and other details on the sheet.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC confirmed that access extended beyond the organisers and identified the birth dates, dorm room numbers and other details on the sheet.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC confirmed that access extended beyond the organisers and identified the birth dates, dorm room numbers and other details on the sheet.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC confirmed that access extended beyond the organisers and identified the birth dates, dorm room numbers and other details on the sheet.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.6",
+      "reason": "The earlier assessment left access unresolved. The link circulated outside the organising team and anyone who had it could see the volunteers’ details. The harm assessment now reflects that exposure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC confirmed that access extended beyond the organisers and identified the birth dates, dorm room numbers and other details on the sheet.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-the-national-university-of-singapore",
-    "basis": "The figure covers the National University of Singapore. It does not establish where each person lives.",
-    "comparisons": [],
+    "basis": "The estimate covers volunteers for an NUS camp in Singapore. The PDPC gives no breakdown by residence.",
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/143-nus-student-volunteers-data-breached-school-directed-to-provide-mandatory-training",
+        "relation": "Same figure",
+        "note": "The report repeats the count of volunteers in the PDPC decision."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/nus-ordered-give-student-leaders-compulsory-training-data-protection-5762296",
+        "relation": "Same figure",
+        "note": "The report repeats the count of volunteers in the PDPC decision."
+      }
+    ],
     "scope": "Singapore service",
-    "population_scope": "Other figures only"
+    "population_scope": "Singapore service",
+    "population_group": "College of Alice and Peter Tan orientation camp volunteers"
   }
 }

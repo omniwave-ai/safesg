@@ -4,8 +4,8 @@
   "organisation": "TJ Assurance Partners",
   "related": [],
   "sector": "Professional services",
-  "title": "Unauthorised access to an email account at the firm",
-  "summary": "An intruder read messages and sent phishing emails. The affected material included identity documents and financial information.",
+  "title": "Intruder used a TJ Assurance mailbox to send phishing emails",
+  "summary": "After a phishing attack on an employee, an intruder had access to a mailbox for about an hour. The intruder accessed some messages and sent phishing emails to contacts. Attachments held 71 people’s details. Logs showed no downloads. The PDPC did not say whether the intruder opened the attachments.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -35,13 +35,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac",
-      "published": "2025-08-07"
+      "published": "2025-08-07",
+      "role": "Official finding",
+      "scope": "The PDPC confirmed that the intruder used the mailbox to send phishing emails to contacts in its address book. TJ Assurance warned those recipients. The PDPC did not say how many of them also appeared in attachments."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
+    "actor": "External",
+    "action": "Social",
     "asset": "Email",
     "attributes": [
       "Confidentiality"
@@ -54,7 +56,13 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "uncertain": true,
+      "scope_note": {
+        "label": "Attachments contained names, addresses, NRIC and passport numbers, nationality and financial information. The PDPC did not establish that the intruder opened these files.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac"
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -71,9 +79,9 @@
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac",
-    "severity": "High",
-    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
-    "possible": "Financial impersonation or targeted scams"
+    "severity": "Unassessed",
+    "reason": "The particular fields accessed remain uncertain.",
+    "possible": null
   },
   "revisions": [
     {
@@ -93,14 +101,44 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac",
       "reason": "People in the affected email account. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC distinguishes access to messages from the information held in attachments. The log review found no file downloads.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC distinguishes access to messages from the information held in attachments. The log review found no file downloads.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC distinguishes access to messages from the information held in attachments. The log review found no file downloads.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.6",
+      "reason": "We withdrew the score for the 71 people named in attachments because the PDPC did not establish that anyone opened the files. The intruder used contacts’ email addresses to send phishing messages. Those contacts form a separate group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC distinguishes access to messages from the information held in attachments. The log review found no file downloads.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tj-assurance-partners-pac",
-    "basis": "People in the affected email account. The source gives no country breakdown for this group.",
+    "basis": "The PDPC counted people named in attachments. It gives no country breakdown or separate count of people who received phishing emails.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "People in the affected email account"
+    "population_group": "People whose information appeared in email attachments"
   }
 }

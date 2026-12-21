@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.5",
+  "basis_edition": "2026-12-20.6",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -152,13 +152,22 @@
       ]
     },
     "SG-0011": {
-      "revision": "0733986c13e95db329f009a7e925ade798ebbe49f588947a92aa22c46a993ac9",
+      "revision": "cc22dfe6bf3842ef5a7aa7fccb0e8dfdacaa0e2ffdbad0bf624e9c2990c88581",
       "groups": [
         {
-          "group": "Portal users",
+          "group": "Participants whose names, schools and supported organisations may have been accessed",
           "score": null,
           "sources": [
+            3,
             1
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "People whose contact details, dates of birth and full or partial identity numbers may have been accessed",
+          "score": null,
+          "sources": [
+            3
           ],
           "gap": "exposure"
         }
@@ -953,10 +962,10 @@
       ]
     },
     "SG-1287": {
-      "revision": "2fe8e6f9c087edb12a5ddb009da6a70e16be3aba0496ad38eaa6c3c6819cbf04",
+      "revision": "8caf7ece020eb313c479422f6b90c7b1dbccd4401a586cde8a6fc7a46921ea52",
       "groups": [
         {
-          "group": "Shoppers who encountered a fake form",
+          "group": "Shoppers whose payment and contact details may have been collected by a fake checkout",
           "score": null,
           "sources": [
             0
@@ -1802,14 +1811,38 @@
       ]
     },
     "SG-3083": {
-      "revision": "0bc3bca24bb9a61f9966baf3b86a0472697b74df2e9e61cbedbe32d66ea6fd95",
+      "revision": "5a49b4419629a9f761e285c3f62a7bfa15d2243395e6b05576609c05d5b54a82",
       "groups": [
         {
-          "group": "Policyholders who used the incorrect number",
-          "score": 64,
+          "group": "Policyholders whose renewal notices reached the wrong fax recipient",
+          "score": 55,
           "sources": [
             0
           ]
+        },
+        {
+          "group": "Policyholders whose earlier renewal notices may have reached the wrong fax recipient",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Policyholders whose misdirected renewal notices may have contained payment or updated contact details",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Family members whose details may have appeared on misdirected renewal notices",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
         }
       ]
     },
@@ -2201,15 +2234,14 @@
       ]
     },
     "SG-3124": {
-      "revision": "a6784fd872eaed2f05d0b1899aa746d738266cc64207cdd9088e307f4a44d347",
+      "revision": "61cabf7430f1b648d9ea943a95981d21b3ada8af650941fd799ef62732e203e9",
       "groups": [
         {
-          "group": "Orientation camp volunteers",
-          "score": null,
+          "group": "Orientation camp volunteers whose personal details circulated beyond the organisers and were visible to anyone with the link",
+          "score": 86,
           "sources": [
             0
-          ],
-          "gap": "exposure"
+          ]
         }
       ]
     },
@@ -2686,24 +2718,24 @@
       ]
     },
     "SG-3217": {
-      "revision": "a906b61b0ea788b726914071d1ce3b8b3e7ddc9bfa81afbe469feaa5c934f85a",
+      "revision": "68db81c5a553a3fceecbf4be272d598835b5e0e8ba5b9a3951082f0fa93d4dc4",
       "groups": [
         {
-          "group": "All three individuals in the documents",
+          "group": "Work trial participants whose identity and contact details were shared in incorrect email attachments",
           "score": 74,
           "sources": [
             0
           ]
         },
         {
-          "group": "Two people whose account numbers were included",
+          "group": "Work trial participants whose bank account and identity details were shared in incorrect email attachments",
           "score": 84,
           "sources": [
             0
           ]
         },
         {
-          "group": "Individual with employment information disclosed",
+          "group": "Work trial participants whose qualifications and work history were shared with identity details in incorrect email attachments",
           "score": 74,
           "sources": [
             0
@@ -4559,14 +4591,30 @@
       ]
     },
     "SG-3406": {
-      "revision": "870f0341b7b4346ad4aa68d700bda12df421ce1944523b774f8d800c95b8ea52",
+      "revision": "1ad28ba489025b5a275a58976f39f3c92ff1ac299fa1f3cc1f56c837c44b6fb3",
       "groups": [
         {
-          "group": "People whose identity documents appeared in read emails",
-          "score": 79,
+          "group": "Address book contacts whose email addresses the intruder used to send phishing emails",
+          "score": 41,
           "sources": [
             0
           ]
+        },
+        {
+          "group": "People whose information may have appeared in messages the intruder accessed",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People whose identity and financial details were in attachments the intruder may have opened",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
         }
       ]
     },
@@ -4943,11 +4991,11 @@
       ]
     },
     "SG-5116": {
-      "revision": "c70d99896d0b36408f0e7d20dc720a6f132d840fd72736b781c74dd9a7e610b4",
+      "revision": "5208f225fb8a6d5b8b3912f4eeb110b7ae04c6fa8aba5a45e05654063abe0da8",
       "groups": [
         {
-          "group": "Players with identity details on indexed profiles",
-          "score": 85,
+          "group": "Players whose identity numbers, birth dates, email addresses and mobile numbers appeared on public profiles",
+          "score": 90,
           "sources": [
             0
           ]

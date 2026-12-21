@@ -4,14 +4,15 @@
   "organisation": "AIG Asia Pacific Insurance",
   "related": [],
   "sector": "Finance",
-  "title": "Policy renewal notices directed replies to the wrong fax number",
-  "summary": "An incorrect number on the insurer’s notices caused policyholders to send information to an unrelated recipient.",
+  "title": "AIG printed the wrong fax number on accident insurance renewal notices",
+  "summary": "Policyholders and agents faxed renewal notices to Tokyu Hands. The PDPC estimated that 25 to 125 notices may have gone there between 29 November 2016 and 29 May 2017. Tokyu Hands received 11 more between 30 May and 25 July 2017.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
     "Names",
     "Addresses",
-    "Financial data"
+    "Financial data",
+    "Contact details"
   ],
   "impact": null,
   "disclosed": null,
@@ -29,7 +30,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig",
-      "published": "2018-05-02"
+      "published": "2018-05-02",
+      "role": "Official finding",
+      "scope": "Paragraphs 9 to 12 separate the earlier estimate from the 11 later notices. Paragraph 15 identifies the information on the forms. Tokyu Hands alerted AIG on 29 May 2017."
     },
     {
       "publisher": "The Straits Times",
@@ -53,10 +56,15 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The forms included names, addresses and policy details, with space for payment and updated contact details. They could also contain family members’ details. The PDPC gave no total for people.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+      }
+    },
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "Separate groups only",
       "people": null,
       "qualifier": null,
       "source": null
@@ -109,13 +117,59 @@
       "field": "discovered",
       "reason": "Paragraph 9 dates AIG’s awareness to the notice from Tokyu Hands.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC distinguished the estimate for the first six months from the 11 notices received later. Neither figure counts people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC distinguished the estimate for the first six months from the 11 notices received later. Neither figure counts people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC distinguished the estimate for the first six months from the 11 notices received later. Neither figure counts people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC distinguished the estimate for the first six months from the 11 notices received later. Neither figure counts people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.6",
+      "reason": "The PDPC distinguished the estimate for the first six months from the 11 notices received later. Neither figure counts people.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.6",
+      "reason": "Paragraph 11 confirms 11 notices in the later period. The earlier estimate ranges from 25 to 125 notices.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The notices went to a fax number in Singapore. The decision does not say where the policyholders lived.",
     "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
-  }
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  },
+  "figures": [
+    {
+      "label": "Notices Tokyu Hands received from 30 May to 25 July 2017",
+      "value": 11,
+      "unit": "renewal notices",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aig"
+    }
+  ]
 }

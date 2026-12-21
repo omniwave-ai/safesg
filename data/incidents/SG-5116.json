@@ -4,8 +4,8 @@
   "organisation": "Singapore Cricket Association",
   "related": [],
   "sector": "Community",
-  "title": "Player profiles exposed personal information",
-  "summary": "The association estimated that up to 100 players were affected, based on profile pages retained by search engines.",
+  "title": "Cricket profiles exposed players’ identity numbers and contact details",
+  "summary": "The Singapore Cricket Association displayed players’ NRIC or FIN numbers, dates of birth, email addresses and mobile numbers on public profiles. The pages first appeared on a test site on 17 November 2016. Both sites stopped displaying the extra fields on 6 February 2017.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -21,7 +21,7 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2016-11-17",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -35,7 +35,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association",
-      "published": "2018-08-20"
+      "published": "2018-08-20",
+      "role": "Official finding",
+      "scope": "Paragraphs 7 to 12 describe the public test site and the main site, where the fields appeared around 9 January 2017. Copies remained in search results until the association requested their removal in May."
     }
   ],
   "updates": [],
@@ -49,16 +51,18 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "The association estimated that as many as 100 players were affected. This upper limit spans more than one population band.",
+        "label": "Using copies of profiles in search results, the association estimated that up to 100 players were affected. The exact number remains unknown.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association"
-      }
+      },
+      "distribution": "Publicly disclosed"
     },
     "scale": {
       "band": "Unknown",
@@ -71,7 +75,7 @@
       "Identity documents",
       "Contact & identity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association",
@@ -102,6 +106,30 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "The figure covers the Singapore Cricket Association. It does not establish where each person lives.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.6",
+      "reason": "The decision distinguishes the extra personal details from the usual public player statistics and describes when the fields appeared on each site.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.6",
+      "reason": "The decision distinguishes the extra personal details from the usual public player statistics and describes when the fields appeared on each site.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-20.6",
+      "reason": "Paragraph 11 dates the first public exposure on the test site to 17 November 2016. The complaint to the PDPC came later.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.6",
+      "reason": "The decision distinguishes the extra personal details from the usual public player statistics and describes when the fields appeared on each site.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-singapore-cricket-association"
     }
   ],
