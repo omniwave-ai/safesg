@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Debt programme email exposed recipients to one another",
-  "summary": "The group email revealed names, email addresses and participation in the debt management programme.",
+  "summary": "A staff member put 96 email addresses in the To field instead of Bcc. The email revealed everyone’s email address and participation in the debt management programme. Some names were visible too. Two recipients replied to everyone with completed questionnaires. Credit Counselling Singapore apologised and asked recipients to delete the email.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -20,7 +20,7 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2016-09-30",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -34,7 +34,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
-      "published": "2017-12-29"
+      "published": "2017-12-29",
+      "role": "Official finding",
+      "scope": "Paragraphs 1, 4 and 5 date the email, identify its recipients and describe the two replies. Paragraph 37 records the apology and request to delete the email."
     }
   ],
   "updates": [],
@@ -48,12 +50,18 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
+        "label": "All 96 email addresses were visible along with some names and participation in the debt programme. The decision does not specify which additional details appeared in the two replies."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -97,6 +105,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore",
       "reason": "Participants in the Singapore debt programme. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC says some names were visible. Two of the 96 recipients disclosed additional information by replying to the group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-20.7",
+      "reason": "Paragraph 4 dates the group email to 30 September 2016.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC says some names were visible. Two of the 96 recipients disclosed additional information by replying to the group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC says some names were visible. Two of the 96 recipients disclosed additional information by replying to the group.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
     }
   ],
   "geography": {
@@ -106,5 +138,15 @@
     "scope": "Singapore service",
     "population_scope": "Singapore service",
     "population_group": "Participants in the Singapore debt programme"
-  }
+  },
+  "figures": [
+    {
+      "value": 2,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "label": "Among the 96 recipients, two shared their completed questionnaires with the group",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-credit-counselling-singapore"
+    }
+  ]
 }

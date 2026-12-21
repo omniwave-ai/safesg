@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Finance",
   "title": "Insurance intermediaries saw other policyholders’ information",
-  "summary": "The insurer’s portal disclosed details of 57 policyholders to intermediaries who should not have received them.",
+  "summary": "After scheduled maintenance, ERGO’s systems assigned duplicate numbers to insurance documents. The portal sent documents about 57 policyholders to the wrong insurance intermediaries. The details included names, addresses, NRIC numbers, dates of birth, phone numbers and vehicle registration numbers.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -37,14 +37,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance",
-      "published": "2019-10-10"
+      "published": "2019-10-10",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 to 3 describe the failed restart of the printer server, duplicate document numbers and the mix-up between external insurance intermediaries."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "actor": "Internal",
+    "action": "Error",
+    "asset": "Server",
     "attributes": [
       "Confidentiality"
     ],
@@ -57,7 +59,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance",
+        "label": "Documents went to intermediaries who represented other policyholders. They contained identity and contact details, vehicle registration numbers, gender and nationality."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -119,6 +126,24 @@
       "edition": "2026-12-16.7",
       "field": "discovered",
       "reason": "Paragraph 2 dates ERGO’s discovery of the issue to 11 September.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC traced the disclosure to a server restart error and identified the information sent to other insurance intermediaries.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC traced the disclosure to a server restart error and identified the information sent to other insurance intermediaries.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC traced the disclosure to a server restart error and identified the information sent to other insurance intermediaries.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ergo-insurance"
     }
   ],

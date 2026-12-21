@@ -6,8 +6,8 @@
     "Prive"
   ],
   "sector": "Security services",
-  "title": "Condominium visitor log left open at the entrance",
-  "summary": "A visitor was able to photograph the logbook while it was unattended. This was a later incident at Prive involving a different security provider.",
+  "title": "Swimming coaches’ NRIC numbers left in an open logbook",
+  "summary": "On 16 October 2016, someone photographed an unattended logbook at the entrance to Prive and sent the photos to the PDPC. The book recorded swimming coaches’ NRIC numbers and when they entered and left. A different security firm handled the earlier incident at the same condominium.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -15,7 +15,7 @@
   ],
   "impact": null,
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2016-10-16",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -29,7 +29,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services",
-      "published": "2017-06-29"
+      "published": "2017-06-29",
+      "role": "Official finding",
+      "scope": "Paragraphs 4, 5, 10 and 24 date the incident, identify the swimming coaches’ details and confirm that the complainant photographed the entries. The PDPC warned Eagle Eye and the condominium’s management corporation."
     }
   ],
   "updates": [],
@@ -42,15 +44,18 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services"
   },
-  "citations": {},
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "The decision describes photographs of an unattended visitor logbook. It does not count the visitors visible in those photographs.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services"
-      }
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services",
+        "label": "The photographs showed entries from the swimming coaches’ logbook. The decision gives no count of coaches."
+      },
+      "distribution": "Copied or taken"
     },
     "scale": {
       "band": "Unknown",
@@ -62,7 +67,7 @@
     "groups": [
       "Identity documents"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services",
@@ -87,6 +92,30 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC identified swimming coaches as the group in this logbook and distinguished an earlier incident at Prive.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC identified swimming coaches as the group in this logbook and distinguished an earlier incident at Prive.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-20.7",
+      "reason": "Paragraph 4 dates the photographs to the evening of 16 October 2016.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.7",
+      "reason": "Paragraphs 4 and 24 confirm that the complainant photographed the logbook entries and sent the photos to the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-eagle-eye-security-management-services"
     }
   ],

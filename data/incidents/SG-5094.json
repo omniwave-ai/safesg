@@ -5,14 +5,15 @@
   "related": [],
   "sector": "Travel",
   "title": "Travel booking system showed another user’s records",
-  "summary": "A customer saw 45 booking records concerning 72 other people. The records included passenger names, passport numbers and travel details.",
+  "summary": "When a customer returned to a booking session that had timed out, the website displayed 45 bookings for 72 other people. The records showed passenger names, passport numbers, booking references, flight times, airports and amounts paid.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Identity documents",
     "Orders and bookings",
-    "Travel"
+    "Travel",
+    "Financial data"
   ],
   "impact": {
     "value": 72,
@@ -35,13 +36,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels",
-      "published": "2018-06-10"
+      "published": "2018-06-10",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 and 4 to 10 describe the 45 bookings, the 72 people and how a change to support the mobile app affected bookings made in a browser."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Error",
     "asset": "Application",
     "attributes": [
       "Confidentiality"
@@ -54,7 +57,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels",
+        "label": "One customer saw the records. The payment information identified in the decision was the amount paid for the booking."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -64,6 +72,7 @@
     },
     "groups": [
       "Identity documents",
+      "Finance",
       "Contact & identity",
       "Travel & location",
       "Personal activity"
@@ -73,8 +82,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels",
     "severity": "High",
-    "reason": "The reported fields include identity documents, which could be linked to individuals.",
-    "possible": "Identity misuse"
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -94,6 +103,36 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels",
       "reason": "Travellers exposed through the booking system. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC distinguishes 45 bookings from 72 people and lists the payment amounts and travel details shown to one customer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC distinguishes 45 bookings from 72 people and lists the payment amounts and travel details shown to one customer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC distinguishes 45 bookings from 72 people and lists the payment amounts and travel details shown to one customer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC distinguishes 45 bookings from 72 people and lists the payment amounts and travel details shown to one customer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC distinguishes 45 bookings from 72 people and lists the payment amounts and travel details shown to one customer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels"
     }
   ],
   "geography": {
@@ -103,5 +142,15 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "Travellers exposed through the booking system"
-  }
+  },
+  "figures": [
+    {
+      "value": 45,
+      "unit": "booking records",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Bookings shown to one customer after a session timed out",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-flight-raja-travels"
+    }
+  ]
 }

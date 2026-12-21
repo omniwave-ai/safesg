@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Engineering",
   "title": "Staff files encrypted after unauthorised access",
-  "summary": "The affected data included contact information, salaries and bank account details.",
+  "summary": "An intruder accessed personal data and encrypted files on 57 current and former employees. Those files contained names, addresses, emails, phone numbers, dates of birth, NRIC or FIN numbers, salaries and bank account details. The PDPC did not say which details the intruder read or copied.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -39,7 +39,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
-      "published": "2024-05-23"
+      "published": "2024-05-23",
+      "role": "Official finding",
+      "scope": "The PDPC confirms unauthorised access to personal data and describes the contents of the encrypted files. It gives no count of people whose information was copied."
     }
   ],
   "updates": [],
@@ -48,6 +50,7 @@
     "action": "Unknown",
     "asset": "Unknown",
     "attributes": [
+      "Confidentiality",
       "Availability"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
@@ -60,9 +63,10 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "The notice identifies 57 people whose files were encrypted. It provides insufficient detail about which fields were read.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
-      }
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
+        "label": "The count of 57 covers people in the encrypted files. Which fields the intruder accessed remains unclear."
+      },
+      "uncertain": true
     },
     "scale": {
       "band": "Small",
@@ -76,12 +80,12 @@
       "Finance",
       "Contact & identity"
     ],
-    "exposure": "Loss of access",
+    "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
     "severity": "Unassessed",
-    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "reason": "The particular fields accessed remain uncertain.",
     "possible": null
   },
   "revisions": [
@@ -114,6 +118,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd",
       "reason": "Employees in the affected files. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC confirmed unauthorised access as well as encryption. It identified whose files were encrypted but did not specify which details anyone read.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC confirmed unauthorised access as well as encryption. It identified whose files were encrypted but did not specify which details anyone read.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC confirmed unauthorised access as well as encryption. It identified whose files were encrypted but did not specify which details anyone read.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC confirmed unauthorised access as well as encryption. It identified whose files were encrypted but did not specify which details anyone read.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-c-m-r-far-east-pte-ltd"
     }
   ],
   "geography": {
@@ -122,6 +150,6 @@
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Employees in the affected files"
+    "population_group": "Current and former employees whose files were encrypted"
   }
 }

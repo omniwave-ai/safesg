@@ -41,13 +41,13 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova",
       "published": "2022-11-18",
       "role": "Official finding",
-      "scope": "Paragraphs 1 and 5–7 describe the Singapore customer group, the Canadian systems and the access period. Shopify notified Supernova, a merchant, on 18 September."
+      "scope": "Paragraphs 5 to 7 identify the two service contractors, the purchase records and the systems in Canada. The PDPC examined Shopify Singapore’s and Supernova’s obligations when transferring data overseas."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
+    "actor": "Partner",
+    "action": "Misuse",
     "asset": "Database",
     "attributes": [
       "Confidentiality"
@@ -62,7 +62,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Copied or taken"
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova",
+        "label": "Two contractors engaged through a third party took order data, including Supernova customer records. The card details identified by the PDPC were bank identification numbers and the last four digits of payment cards."
+      }
     },
     "scale": {
       "band": "Very large",
@@ -149,6 +153,18 @@
       "edition": "2026-12-18.7",
       "field": "summary",
       "reason": "The PDPC dates the incident to June–September 2020. Paragraphs 5–7 distinguish the affected systems in Canada from the Singapore organisations’ obligations when transferring data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC identified two service contractors who took customer records from Shopify’s systems in Canada and described the limited card details in those records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.7",
+      "reason": "The PDPC identified two service contractors who took customer records from Shopify’s systems in Canada and described the limited card details in those records.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-shopify-commerce-singapore-and-supernova"
     }
   ],

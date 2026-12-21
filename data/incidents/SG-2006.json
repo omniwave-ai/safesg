@@ -5,12 +5,15 @@
   "related": [],
   "sector": "Technology",
   "title": "Bike-sharing app exposed names and ride locations",
-  "summary": "The original investigation identified exposed information about users in Singapore and other countries. The operator later acknowledged the leak. No Singapore count was established.",
+  "summary": "Reporters found oBike user details and precise ride locations online without password protection. Across several countries they saw names, phone numbers, email addresses and profile pictures. The investigation included Singapore, but gave no local count or breakdown of what was visible for riders here.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Names",
-    "Location data"
+    "Location data",
+    "Contact details",
+    "Email addresses",
+    "Images and video"
   ],
   "impact": null,
   "disclosed": "2017-11-30",
@@ -28,7 +31,7 @@
       "publisher": "BR Data and BR Recherche",
       "url": "https://www.br.de/nachricht/datenleck-obike-104.html",
       "published": "2017-11-30",
-      "scope": "The original investigation specifically includes Singapore among the countries where user records were observed.",
+      "scope": "BR reporters checked what happened after a test ride and found the route online. They also traced exposed personal details to the app’s ride and invitation sharing features.",
       "role": "Original investigation"
     }
   ],
@@ -63,12 +66,36 @@
       "field": "geography",
       "reason": "Reporting describes affected users in multiple countries. A count of countries cannot establish the number of people.",
       "source": "https://www.br.de/nachricht/datenleck-obike-104.html"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.7",
+      "reason": "BR documented public access to ride locations and several kinds of personal information. The fields varied across the examples it checked.",
+      "source": "https://www.br.de/nachricht/datenleck-obike-104.html"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.7",
+      "reason": "BR documented public access to ride locations and several kinds of personal information. The fields varied across the examples it checked.",
+      "source": "https://www.br.de/nachricht/datenleck-obike-104.html"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.7",
+      "reason": "BR documented public access to ride locations and several kinds of personal information. The fields varied across the examples it checked.",
+      "source": "https://www.br.de/nachricht/datenleck-obike-104.html"
     }
   ],
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "source": "https://www.br.de/nachricht/datenleck-obike-104.html",
+        "label": "The reporters saw contact details, photos and ride locations across different countries. Their report does not say which details appeared together for each rider."
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "No total reported",
@@ -78,14 +105,15 @@
     },
     "groups": [
       "Contact & identity",
-      "Travel & location"
+      "Travel & location",
+      "Personal activity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Publicly disclosed",
     "confidence": "Attributed report",
     "source": "https://www.br.de/nachricht/datenleck-obike-104.html",
     "information_source": "https://www.br.de/nachricht/datenleck-obike-104.html",
     "severity": "Moderate",
-    "reason": "The reported fields include names and location data. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include names, location data, contact details, email addresses and images and video. They may identify someone or reveal personal activity.",
     "possible": "Inference of movements or routines"
   },
   "geography": {

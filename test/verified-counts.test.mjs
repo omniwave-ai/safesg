@@ -1971,3 +1971,80 @@ test("December 20 sixth edition distinguishes access, notification and document 
   assert.equal(players.profile.scale.people, null);
   assert.equal(players.profile.exposure, "Publicly disclosed");
 });
+
+test("December 20 seventh edition distinguishes people, bookings and incident dates", () => {
+  const read = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = read("2026-12-20.6");
+  const after = read("2026-12-20.7");
+  const revised = new Set([
+    "SG-0015", "SG-2006", "SG-3199", "SG-3313",
+    "SG-5092", "SG-5094", "SG-5196", "SG-5295",
+  ]);
+  assert.equal(after.size, before.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!revised.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const field of ["uuid", "impact", "status", "disclosed", "notified", "discovered", "regulatory"])
+      assert.deepEqual(r[field], old[field], id + " " + field);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    for (const url of Object.values(r.citations))
+      assert(r.sources.some((s) => s.url === url && s.published));
+  }
+  const meals = after.get("SG-0015");
+  assert.equal(meals.profile.facts.suppliers[0].provider, "Serial Multivision");
+  assert.equal(meals.profile.scale.people, null);
+  assert.equal(meals.figures[0].unit, "schools");
+  assert.match(meals.summary, /parents’ and guardians’ email addresses/);
+  assert(meals.sources.some((s) => s.role === "Issuer filing" && s.published === "2026-11-11"));
+  const riders = after.get("SG-2006");
+  assert.equal(riders.profile.exposure, "Publicly disclosed");
+  assert.equal(riders.profile.scale.people, null);
+  assert.equal(after.get("SG-3199").assessment.action, "Error");
+  const files = after.get("SG-3313");
+  assert(files.assessment.attributes.includes("Confidentiality"));
+  assert(files.assessment.attributes.includes("Availability"));
+  assert.equal(files.profile.facts.uncertain, true);
+  assert.equal(files.profile.severity, "Unassessed");
+  const coaches = after.get("SG-5092");
+  assert.equal(coaches.occurred, "2016-10-16");
+  assert.equal(coaches.disclosed, null);
+  assert.match(coaches.title, /Swimming coaches/);
+  assert.equal(coaches.profile.exposure, "Copied or taken");
+  const flights = after.get("SG-5094");
+  assert.equal(flights.profile.scale.people, 72);
+  assert.deepEqual(flights.figures.map((f) => [f.value, f.unit]), [[45, "booking records"]]);
+  const email = after.get("SG-5196");
+  assert.equal(email.occurred, "2016-09-30");
+  assert.equal(email.disclosed, null);
+  assert.equal(email.profile.scale.people, 96);
+  assert.equal(email.figures[0].value, 2);
+  assert.match(email.figures[0].label, /Among the 96/);
+  const orders = after.get("SG-5295");
+  assert.equal(orders.assessment.actor, "Partner");
+  assert.equal(orders.assessment.action, "Misuse");
+  assert.equal(orders.profile.scale.people, 23928);
+});
+
+test("December 20 seventh edition reviews different exposures within the same case", () => {
+  const archive = JSON.parse(gunzipSync(
+    readFileSync("data/assessment-editions/2026-12-20.7.json.gz"),
+  ));
+  const { groups } = JSON.parse(archive.exports["harm.json"]);
+  const forCase = (id) => groups.filter((g) => g.incident_id === id);
+  const meals = forCase("SG-0015");
+  assert(meals.some((g) => /parents|guardians/i.test(g.group) && /email/i.test(g.group)));
+  assert(meals.some((g) => /allergy/i.test(g.group)));
+  const encrypted = forCase("SG-3313");
+  assert(encrypted.length > 0);
+  assert(encrypted.every((g) => g.score === null && g.missing_reason));
+  const email = forCase("SG-5196");
+  assert(email.some((g) => /questionnaires/i.test(g.group) && g.score === null));
+  assert(email.some((g) => /email addresses/i.test(g.group) && g.score !== null));
+});

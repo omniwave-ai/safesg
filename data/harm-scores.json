@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.6",
+  "basis_edition": "2026-12-20.7",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -215,22 +215,28 @@
       ]
     },
     "SG-0015": {
-      "revision": "e71521ac9a8ee0f74b68421d61deeb21ed27cd381bb7ca9f3e28ecfb0767fc6b",
+      "revision": "4c74368d7dbfccb1e8dfba5a280a429b00c9cad8ede90d2b45e15bbf5702f33b",
       "groups": [
         {
-          "group": "Tappee students with concession records",
-          "score": 60,
+          "group": "Students whose names, email addresses, concession card numbers and financial assistance status were exposed",
+          "score": 70,
           "sources": [
             2
           ]
         },
         {
-          "group": "Tappee users with health profiles",
-          "score": null,
+          "group": "Students whose exposed records also included height, weight, allergy and calorie information",
+          "score": 84,
           "sources": [
             2
-          ],
-          "gap": "details"
+          ]
+        },
+        {
+          "group": "Parents and guardians whose email addresses were exposed",
+          "score": 41,
+          "sources": [
+            2
+          ]
         }
       ]
     },
@@ -1272,15 +1278,22 @@
       ]
     },
     "SG-2006": {
-      "revision": "20a68c23160a9f8706814df41dfdd51f774c212af27643032cc14c766e3dc93f",
+      "revision": "8ae2688f96ef4a4f8c0e9c85568b12278e687a1bdaf692dcee3f3dacb2393896",
       "groups": [
         {
-          "group": "Users with exposed location data",
-          "score": 71,
+          "group": "Riders whose precise ride locations were publicly visible",
+          "score": 60,
           "sources": [
-            1,
-            0
+            1
           ]
+        },
+        {
+          "group": "Users whose personal details were publicly visible",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "details"
         }
       ]
     },
@@ -2649,11 +2662,11 @@
       ]
     },
     "SG-3199": {
-      "revision": "4d0ab4fe30b93939b41fdf12351a7c39b938b67c69b0fcbbcc773f6408fe9313",
+      "revision": "17a24736bc35c31bc09e785849f22268f6ec9502526d521ea5983e387b52c61e",
       "groups": [
         {
-          "group": "Policyholders visible to other intermediaries",
-          "score": 68,
+          "group": "Policyholders whose identity, contact and vehicle details went to the wrong insurance intermediaries",
+          "score": 74,
           "sources": [
             0
           ]
@@ -3490,15 +3503,23 @@
       ]
     },
     "SG-3313": {
-      "revision": "63c108f23dbf18c74cb4d95730c2d3672820efb553c94d6a15695a4779a26e41",
+      "revision": "d8565badb697db6c5938312b4ad9bdcf321c9423ba9f0d841581d35034a664e1",
       "groups": [
         {
-          "group": "Employees in encrypted files",
+          "group": "Employees whose personal data an intruder accessed",
           "score": null,
           "sources": [
             0
           ],
-          "gap": "disruption"
+          "gap": "details"
+        },
+        {
+          "group": "Employees whose encrypted files held identity numbers, salaries and bank details",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
         }
       ]
     },
@@ -4832,11 +4853,11 @@
       ]
     },
     "SG-5092": {
-      "revision": "cb34ee6c33dbb3d6285bb9c6a3d5e22b1a757e2799e3fb03413805a303e36d83",
+      "revision": "99fc202fadbeb20d5c56102f2a28f73d83c213cff425a135611ae6972346e25f",
       "groups": [
         {
-          "group": "Visitors in photographs of the logbook",
-          "score": 79,
+          "group": "Swimming coaches whose identity numbers and entry and exit times were photographed",
+          "score": 85,
           "sources": [
             0
           ]
@@ -4844,11 +4865,11 @@
       ]
     },
     "SG-5094": {
-      "revision": "7de48e5c727b74b90e86afab3a855fdc816d0f680552f212eeca3e024a9d4173",
+      "revision": "6677deffbde0900f1880b65fef2b320e3cf3307722ef7c300bab3a456bb81dee",
       "groups": [
         {
-          "group": "Travellers whose bookings another customer saw",
-          "score": 70,
+          "group": "Passengers whose passport numbers and booking details another customer saw",
+          "score": 74,
           "sources": [
             0
           ]
@@ -5586,14 +5607,29 @@
       ]
     },
     "SG-5196": {
-      "revision": "144958360e02161f5ad61b4eb1a21a66f9111787a66bad1b4195b2b8c9435a07",
+      "revision": "4410d047afaf66ab0255a15811275d08dcb3718908ff84014dab90bc6496f8d0",
       "groups": [
         {
-          "group": "Debt programme participants in the group email",
+          "group": "Debt programme participants whose email addresses and participation other recipients could see without their names",
+          "score": 59,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Debt programme participants whose names, email addresses and participation other recipients could see",
           "score": 64,
           "sources": [
             0
           ]
+        },
+        {
+          "group": "Debt programme participants who shared completed questionnaires with all recipients",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
         }
       ]
     },
@@ -6304,11 +6340,11 @@
       ]
     },
     "SG-5295": {
-      "revision": "c457bbd4a6edbc7701d4ca4eb54654dd28ef8383f8a2085631d277e1b1875314",
+      "revision": "3c3fa2df2654ff8a5265101caea588446a382f2b5ab14fbd0b9737df31c88443",
       "groups": [
         {
-          "group": "Singapore customers whose order histories contractors took",
-          "score": 66,
+          "group": "Customers whose order records and partial payment card details were taken by contractors",
+          "score": 75,
           "sources": [
             0
           ]
