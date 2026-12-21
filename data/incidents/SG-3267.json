@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Education",
   "title": "Course registration information visible online",
-  "summary": "A public webpage exposed details provided by 53 people when registering for training.",
+  "summary": "A search for a participant’s name could bring up SSA’s course registration page. It listed 53 names and showed course titles, sponsorship types, transaction dates and how people heard about the provider. The page was publicly accessible for over a year before anyone at SSA noticed.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -33,13 +33,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ssa-group-international",
-      "published": "2020-03-19"
+      "published": "2020-03-19",
+      "role": "Official finding",
+      "scope": "Paragraphs 1, 2 and 4 describe what search engines indexed. The PDPC received a complaint on 6 September 2019. The decision gives no date for the first appearance in search results."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Error",
     "asset": "Application",
     "attributes": [
       "Confidentiality"
@@ -53,7 +55,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ssa-group-international",
+        "label": "The public page linked enrolment information to named course participants. Search engines indexed the page, which anyone could view without signing in."
+      }
     },
     "scale": {
       "band": "Small",
@@ -110,6 +116,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ssa-group-international",
       "reason": "People who registered for a course. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC confirmed that a name search could reveal course registration details, including sponsorship information and transaction dates.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ssa-group-international"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC confirmed that a name search could reveal course registration details, including sponsorship information and transaction dates.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ssa-group-international"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC confirmed that a name search could reveal course registration details, including sponsorship information and transaction dates.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ssa-group-international"
     }
   ],
   "geography": {

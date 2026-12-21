@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Community",
   "title": "Volunteer letters went to the whole group",
-  "summary": "The organisation sent a combined file to 32 volunteers. Each recipient could see other volunteers’ participation letters and identity numbers.",
+  "summary": "Habitat for Humanity Singapore emailed 32 volunteers a single PDF containing all their participation letters. Each volunteer could see the others’ names and NRIC numbers in the letters and their email addresses in the Cc field.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -27,14 +27,16 @@
     "published": "2018-05-02",
     "outcome": "Directions",
     "penalty_sgd": null,
-    "notified_pdpc": null,
+    "notified_pdpc": "2017-07-22",
     "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
   },
   "sources": [
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore",
-      "published": "2018-05-02"
+      "published": "2018-05-02",
+      "role": "Official finding",
+      "scope": "Paragraph 1 dates the email to 20 July 2017 and says the PDPC learned of it on 22 July. Paragraphs 3 to 5 describe the combined file and the visible recipient list."
     }
   ],
   "updates": [],
@@ -54,7 +56,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore",
+        "label": "The same 32 people received the letters and appeared on the email’s recipient list."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -92,6 +99,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore",
       "reason": "Volunteers in the letter mailing. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.8",
+      "reason": "The decision distinguishes the details in the letters from the email addresses visible to all 32 volunteers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
+    },
+    {
+      "field": "regulatory",
+      "edition": "2026-12-20.8",
+      "reason": "Paragraph 1 records that the PDPC was informed on 22 July 2017, two days after the email.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.8",
+      "reason": "The decision distinguishes the details in the letters from the email addresses visible to all 32 volunteers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-openness-and-protection-obligations-by-habitat-for-humanity-singapore"
     }
   ],
   "geography": {

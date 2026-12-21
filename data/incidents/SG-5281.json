@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Education",
   "title": "Tutors’ certificates available through a public website",
-  "summary": "The tuition agency’s website made images of educational certificates accessible to third parties.",
+  "summary": "Google searches could bring up certificates that 50 tutors had uploaded to Tutor City. The certificates showed names, NRIC numbers, schools and grades for individual subjects. Tutors were meant to approve each request to see a certificate.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -34,13 +34,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tutor-city",
-      "published": "2019-04-23"
+      "published": "2019-04-23",
+      "role": "Official finding",
+      "scope": "Paragraphs 5 and 7 to 11 distinguish optional certificates from public tutor profiles. The PDPC confirmed that search engines indexed the certificates and that the agency removed the images."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Error",
     "asset": "Application",
     "attributes": [
       "Confidentiality"
@@ -54,7 +56,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tutor-city",
+        "label": "The PDPC identified 50 tutors whose certificates were exposed. Uploading a certificate was optional. The wider registration total included tutors who did not upload one."
+      }
     },
     "scale": {
       "band": "Small",
@@ -112,6 +118,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tutor-city",
       "reason": "Tutors whose certificates were accessible online. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC identified what was visible in the indexed certificates and explained how access was meant to work.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tutor-city"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC identified what was visible in the indexed certificates and explained how access was meant to work.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tutor-city"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC identified what was visible in the indexed certificates and explained how access was meant to work.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-tutor-city"
     }
   ],
   "geography": {

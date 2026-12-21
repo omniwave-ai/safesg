@@ -2048,3 +2048,63 @@ test("December 20 seventh edition reviews different exposures within the same ca
   assert(email.some((g) => /questionnaires/i.test(g.group) && g.score === null));
   assert(email.some((g) => /email addresses/i.test(g.group) && g.score !== null));
 });
+
+test("December 20 eighth edition separates regulator notice, recipients and affected groups", () => {
+  const read = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = read("2026-12-20.7");
+  const after = read("2026-12-20.8");
+  const revised = new Set(["SG-3075", "SG-3267", "SG-4158", "SG-5080", "SG-5281"]);
+  assert.equal(after.size, before.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!revised.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const k of ["uuid", "impact", "occurred", "discovered", "disclosed", "notified", "status"])
+      assert.deepEqual(r[k], old[k], id + " " + k);
+    assert.deepEqual(r.regulatory, id === "SG-5080"
+      ? { ...old.regulatory, notified_pdpc: "2017-07-22" }
+      : old.regulatory);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.profile.scale.people, old.impact.value);
+  }
+  const tour = after.get("SG-3075");
+  assert.equal(tour.profile.scale.people, 37);
+  assert.equal(tour.occurred, null);
+  assert.match(tour.geography.basis, /including the four/);
+  assert(tour.sources.some((s) => s.publisher === "The Business Times" && s.published === "2016-04-21"));
+  const course = after.get("SG-3267");
+  assert.match(course.summary, /sponsorship/);
+  assert.equal(course.disclosed, null);
+  const reminder = after.get("SG-4158");
+  assert.equal(reminder.profile.scale.people, 54);
+  assert.equal(reminder.regulatory.penalty_sgd, null);
+  assert.equal(after.get("SG-3158").profile.scale.people, 13);
+  assert.equal(after.get("SG-3158").regulatory.penalty_sgd, 7000);
+  const volunteers = after.get("SG-5080");
+  assert.equal(volunteers.occurred, "2017-07-20");
+  assert.equal(volunteers.disclosed, null);
+  assert.equal(volunteers.notified, null);
+  assert.match(volunteers.summary, /Cc field/);
+  const tutors = after.get("SG-5281");
+  assert.equal(tutors.profile.scale.people, 50);
+  assert.equal(tutors.profile.exposure, "Publicly disclosed");
+  assert.match(tutors.summary, /NRIC numbers, schools and grades/);
+});
+
+test("Volunteer letters and the visible recipient list cite the same decision", () => {
+  const { exports } = JSON.parse(gunzipSync(
+    readFileSync("data/assessment-editions/2026-12-20.8.json.gz"),
+  ));
+  const rows = JSON.parse(exports["harm.json"]).groups.filter((g) => g.incident_id === "SG-5080");
+  assert.equal(rows.length, 2);
+  assert(rows.some((g) => /identity numbers/.test(g.group)));
+  assert(rows.some((g) => /email addresses/.test(g.group)));
+  assert.deepEqual(rows[0].sources, rows[1].sources);
+  assert.match(rows[0].sources[0], /pdpc\.gov\.sg\/.*habitat-for-humanity-singapore$/);
+});

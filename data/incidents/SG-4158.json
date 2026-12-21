@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "Group email revealed other job applicants’ details",
-  "summary": "An application reminder showed the names and email addresses of 54 recipients to one another. This was separate from the disclosure of past applicants’ forms.",
+  "summary": "On 3 December 2020, an employee at the Singapore branch sent a reminder to 54 job applicants. Each applicant could see the others’ names and email addresses in the To field. The company later notified affected applicants.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -35,13 +35,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
-      "published": "2021-06-10"
+      "published": "2021-06-10",
+      "role": "Official finding",
+      "scope": "Paragraphs 3 and 6 cover the reminder. Paragraph 8 confirms that the company notified applicants but gives no date. The earlier complaint concerned sample forms sent in separate emails."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
+    "actor": "Internal",
+    "action": "Error",
     "asset": "Email",
     "attributes": [
       "Confidentiality"
@@ -55,7 +57,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
+        "label": "The reminder exposed names and email addresses. The same decision also covered a different incident involving forms from earlier applicants."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -98,6 +105,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech",
       "reason": "Applicants contacted by the Singapore branch. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC describes the reminder and the company’s follow-up. The separate sample forms contained different personal details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC describes the reminder and the company’s follow-up. The separate sample forms contained different personal details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC describes the reminder and the company’s follow-up. The separate sample forms contained different personal details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-consent-obligation-by-larsen-toubro-infotech"
     }
   ],
   "geography": {

@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Travel",
   "title": "Passenger list shared with four customers",
-  "summary": "A tour confirmation email included information about 37 customers. The four recipients were customers on the tour.",
+  "summary": "Four travellers needed proof of a cancelled flight for their insurance claims. In early March 2015, Universal Travel emailed them the full list of 37 people on their tour. It showed names, nationalities, dates of birth, passport numbers and expiry dates, and flight reservation details.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -35,19 +35,26 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-other-obligations-by-universal-travel-corporation",
-      "published": "2016-04-21"
+      "published": "2016-04-21",
+      "role": "Official finding",
+      "scope": "Paragraphs 3 to 6 explain why four people on the tour asked for confirmation and which details appeared on the passenger list. The decision dates the email to early March 2015."
     },
     {
       "url": "https://www.straitstimes.com/singapore/singapore-privacy-watchdog-fines-and-warns-11-organisations-for-data-breaches",
       "published": "2016-04-21",
       "publisher": "The Straits Times"
+    },
+    {
+      "publisher": "The Business Times",
+      "published": "2016-04-21",
+      "url": "https://www.businesstimes.com.sg/international/eleven-organisations-fined-warned-data-protection-breaches"
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "actor": "Internal",
+    "action": "Error",
+    "asset": "Email",
     "attributes": [
       "Confidentiality"
     ],
@@ -59,7 +66,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-other-obligations-by-universal-travel-corporation",
+        "label": "The agency sent the unredacted list to four members of the tour group. Each could see the other travellers’ passport and reservation details."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -116,20 +128,49 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/singapore/singapore-privacy-watchdog-fines-and-warns-11-organisations-for-data-breaches",
       "reason": "The Straits Times identifies 37 customers in the tour agency’s disclosure. The four recipients form a separate group."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC identifies the four recipients as members of the group of 37. It also describes the passport and booking details that the agency sent.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-other-obligations-by-universal-travel-corporation"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC identifies the four recipients as members of the group of 37. It also describes the passport and booking details that the agency sent.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-other-obligations-by-universal-travel-corporation"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC identifies the four recipients as members of the group of 37. It also describes the passport and booking details that the agency sent.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-other-obligations-by-universal-travel-corporation"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.8",
+      "reason": "The PDPC identifies the four recipients as members of the group of 37. It also describes the passport and booking details that the agency sent.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-other-obligations-by-universal-travel-corporation"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-other-obligations-by-universal-travel-corporation",
-    "basis": "Travellers listed in the tour confirmation. The source gives no country breakdown for this group.",
+    "basis": "The list covered the whole tour group, including the four people who received the email. The PDPC gave no breakdown by country of residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/singapore-privacy-watchdog-fines-and-warns-11-organisations-for-data-breaches",
         "relation": "Same figure",
-        "note": "The Straits Times identifies 37 customers in the tour agency’s disclosure. The four recipients form a separate group."
+        "note": "The report covers the same enforcement announcement. The four email recipients were among the 37 travellers."
+      },
+      {
+        "source": "https://www.businesstimes.com.sg/international/eleven-organisations-fined-warned-data-protection-breaches",
+        "relation": "Same figure",
+        "note": "The Business Times reported the PDPC’s figures of 37 travellers and four recipients."
       }
     ],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Travellers listed in the tour confirmation"
+    "population_group": "Travellers on the passenger list"
   }
 }

@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.7",
+  "basis_edition": "2026-12-20.8",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -1757,11 +1757,11 @@
       ]
     },
     "SG-3075": {
-      "revision": "9db78a8d3b9d8ac1bf316f565cc42da48f0db86f9fe5bbd5420bda02955e19dd",
+      "revision": "9a632aec15f6eb3b8390779cea44bd608a2032d08d5133291cc05eb34dfe5079",
       "groups": [
         {
-          "group": "Travellers in the tour confirmation",
-          "score": 68,
+          "group": "Travellers whose passport and flight details other tour members could see",
+          "score": 74,
           "sources": [
             0
           ]
@@ -3211,11 +3211,11 @@
       ]
     },
     "SG-3267": {
-      "revision": "5f58a657060685ff5852e44ae01db5f881d57715660d4030489f0c4333bc19c7",
+      "revision": "8c0bf97088f9d4aeddc59c4fa225a2759d4c357fc2323676e582ed8b4823aff3",
       "groups": [
         {
-          "group": "People on the course registration page",
-          "score": 66,
+          "group": "Course participants whose names and enrolment details were publicly searchable",
+          "score": 60,
           "sources": [
             0
           ]
@@ -4756,10 +4756,10 @@
       ]
     },
     "SG-4158": {
-      "revision": "3ecf2cb9417d67c779403c56f85b5f94cc11566fed47a920a1714a1efb93c63f",
+      "revision": "01179705db5c0f420e94d2d44c7a74e9ea1a8ea70d41a3a9687902a9436c14f3",
       "groups": [
         {
-          "group": "Applicants on the reminder mailing",
+          "group": "Job applicants whose names and email addresses other applicants could see",
           "score": 41,
           "sources": [
             0
@@ -4829,11 +4829,18 @@
       ]
     },
     "SG-5080": {
-      "revision": "c46f398e36a54c02fe45ddbe594adf7e2658c3130ac1e1f1d778c749b184ce84",
+      "revision": "5e0f735cfb411ed104516c8bbb1faf6594d75cdbf232f5aa98fc1b905927d7ea",
       "groups": [
         {
-          "group": "Volunteers whose participation letters were attached",
+          "group": "Volunteers whose names and identity numbers other volunteers could see in participation letters",
           "score": 74,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Volunteers whose email addresses other volunteers could see in the recipient list",
+          "score": 35,
           "sources": [
             0
           ]
@@ -6178,11 +6185,11 @@
       ]
     },
     "SG-5281": {
-      "revision": "231000f6296f18b8343dd7878b2a01dca534ae0f1f7c0491f6307821472a3182",
+      "revision": "a98856bbb5c0e2de8c70c219c3d9474212297bb51dd3a62a83b99fa7aca9eb0f",
       "groups": [
         {
-          "group": "Tutors with identity details on public certificates",
-          "score": 85,
+          "group": "Tutors whose education certificates appeared in public search results",
+          "score": 90,
           "sources": [
             0
           ]
