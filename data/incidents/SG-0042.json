@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "HR data incident extended to employees’ emergency contacts and children",
-  "summary": "The PDPC identified 95,000 employees at risk, plus data on 18,125 emergency contacts and 6,640 children. These groups are listed separately to avoid assuming they contain distinct people.",
+  "summary": "The PDPC found that 95,000 employees’ records were at risk. It also reported 24,765 people listed as emergency contacts or children of employees. The decision gives no overall count of distinct people.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -33,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd",
-      "published": "2026-01-08"
+      "published": "2026-01-08",
+      "role": "Official finding",
+      "scope": "Paragraph 5 reports 24,765 people in the two groups together. The PDPC gives no breakdown by country or indication of how many also appear in the employee records."
     }
   ],
   "updates": [],
@@ -78,7 +80,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The PDPC’s figure of 24,765 covers 18,125 emergency contacts and 6,640 children. The children’s records included names or aliases and birth dates.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Separate groups only",
@@ -118,11 +125,29 @@
       "field": "discovered",
       "reason": "Paragraph 4 dates the alert that triggered the immediate investigation to 29 April.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC explicitly counted 24,765 people among emergency contacts and children. It did not report a combined total including employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC explicitly counted 24,765 people among emergency contacts and children. It did not report a combined total including employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC explicitly counted 24,765 people among emergency contacts and children. It did not report a combined total including employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd",
-    "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+    "basis": "The PDPC reports separate figures for employees and their contacts and children. It gives no country breakdown or total across all three groups.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Other figures only"

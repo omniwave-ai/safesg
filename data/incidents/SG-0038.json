@@ -8,13 +8,12 @@
   ],
   "sector": "Housing",
   "title": "Misdirected email disclosed details of two property owners",
-  "summary": "A managing agent sent an email to the wrong recipient. Attachments contained information about a property, payments and part of a bank account number.",
+  "summary": "The managing agent for Riverfront Residences emailed one owner documents about two other owners. The email and attachments showed names, one owner’s email address, a property address, maintenance payments and the last four digits of a bank account number. The agent tried to recall the email but could not.",
   "status": "Confirmed",
   "category": "Email disclosure",
   "information": [
     "Names",
-    "Contact details",
-    "Addresses",
+    "Email addresses",
     "Financial data"
   ],
   "impact": {
@@ -38,15 +37,24 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-properties-assets-consultancy-pte-ltd",
-      "published": "2026-04-09"
+      "published": "2026-04-09",
+      "role": "Official finding",
+      "scope": "The PDPC describes the attachments and the failed recall. It distinguishes the complaint about the email from an earlier request for the agent’s policies."
     },
     {
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869",
       "published": "2026-05-07",
-      "publisher": "PDPC"
+      "publisher": "PDPC",
+      "role": "Official finding",
+      "scope": "Paragraphs 8 and 9 tie the managing agent’s undertaking to the same email. The PDPC issued separate directions to the management corporation."
     }
   ],
   "updates": [
+    {
+      "date": "2025-04-22",
+      "text": "The recipient reported the email to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-properties-assets-consultancy-pte-ltd"
+    },
     {
       "date": "2026-05-07",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869",
@@ -131,6 +139,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-mcst-4869",
       "reason": "Paragraphs 8 and 9 link the same 7 April 2025 email about two Riverfront Residences owners to the managing agent’s undertaking."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.1",
+      "reason": "The two PDPC accounts identify the same email and two owners. The recipient reported it on 22 April. Only the last four bank account digits were visible.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-properties-assets-consultancy-pte-ltd"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC specifies that the email exposed one owner’s email address. The attached documents identified two owners.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-properties-assets-consultancy-pte-ltd"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.1",
+      "reason": "The two PDPC accounts identify the same email and two owners. The recipient reported it on 22 April. Only the last four bank account digits were visible.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-properties-assets-consultancy-pte-ltd"
     }
   ],
   "geography": {

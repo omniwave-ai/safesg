@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Retail",
   "title": "Seller accessed six other sellers’ details",
-  "summary": "The records included contact and shipping details, account information and bank details associated with active listings.",
+  "summary": "A seller accessed six other sellers’ names, email and shipping addresses, hashed passwords and bank account details. The seller did not access buyer data. Novelship fixed the problem and removed bank details from view.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -36,7 +36,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-novelship",
-      "published": "2020-11-24"
+      "published": "2020-11-24",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 and 3 identify six sellers with active listings. The PDPC received information on 1 May 2019. It did not give the date the seller viewed the records."
     }
   ],
   "updates": [],
@@ -55,7 +57,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "The PDPC confirmed access to six sellers’ records. The eight months in its decision describe how long other records were at risk.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-novelship"
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -94,6 +101,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-novelship",
       "reason": "Sellers whose account details were shown to another seller. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC distinguished six sellers whose data someone accessed from the wider set of accounts at risk and excluded buyers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-novelship"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC distinguished six sellers whose data someone accessed from the wider set of accounts at risk and excluded buyers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-novelship"
     }
   ],
   "geography": {

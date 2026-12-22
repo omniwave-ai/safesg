@@ -7,7 +7,7 @@
   ],
   "sector": "Construction",
   "title": "Worksite display exposed crane operators’ details",
-  "summary": "A list posted outside a construction site showed eight crane operators’ names, NRIC numbers, contact numbers and photographs. The PDPC issued Greatearth a warning.",
+  "summary": "A Greatearth safety coordinator put a list of eight crane operators outside a Clementi construction site instead of inside the guard room. Anyone entering could see the operators’ names, NRIC numbers, phone numbers and photos for about two months.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -38,12 +38,14 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation",
-      "published": "2021-05-12"
+      "published": "2021-05-12",
+      "role": "Official finding",
+      "scope": "Paragraphs 4 to 10 distinguish the earlier circulation of the list among safety professionals from the poster at Clementi. Greatearth removed the poster after the PDPC contacted it in September 2019."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Internal",
     "action": "Unknown",
     "asset": "Unknown",
     "attributes": [
@@ -57,7 +59,9 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Publicly disclosed"
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -71,7 +75,7 @@
       "Work & education",
       "Personal activity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation",
@@ -132,6 +136,24 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "Paragraphs 4 and 9 of the PDPC decision confirm that the list posted outside the worksite included contact numbers and identification photographs.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC identified the coordinator who put up the poster. The earlier complaints concerned circulation of the list before the poster went up.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC identified the coordinator who put up the poster. The earlier complaints concerned circulation of the list before the poster went up.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC found that the poster was visible to everyone entering the Clementi site for about two months.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-greatearth-corporation"
     }
   ],

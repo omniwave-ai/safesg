@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Education",
   "title": "School’s ransomware case involved job applicants",
-  "summary": "Student data was excluded. Applicant records included contact details and employment history, with bank account numbers present for 46 applicants.",
+  "summary": "An attacker encrypted files and deleted records of about 761 former job applicants. The records included NRIC numbers for seven applicants and bank account numbers for 46. Student data was unaffected. The PDPC found no evidence that the attacker took copies.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -37,16 +37,18 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd",
-      "published": "2026-02-26"
+      "published": "2026-02-26",
+      "role": "Official finding",
+      "scope": "The PDPC’s account covers two servers. It identifies which applicants’ records contained NRIC or bank account numbers and describes the encryption and deletion."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
-      "Unknown"
+      "Availability"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
   },
@@ -57,12 +59,17 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "label": "Both groups are part of the estimate of 761 applicants. The school did not say whether the two groups overlap.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+      }
+    },
     "scale": {
-      "band": "Unknown",
-      "basis": "Extent unconfirmed",
-      "people": null,
-      "qualifier": null,
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 761,
+      "qualifier": "about",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
     },
     "groups": [
@@ -71,12 +78,12 @@
       "Contact & identity",
       "Work & education"
     ],
-    "exposure": "Unknown",
-    "confidence": "Undetermined",
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd",
     "severity": "Unassessed",
-    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
     "possible": null
   },
   "revisions": [
@@ -103,6 +110,36 @@
       "field": "occurred",
       "reason": "The undertaking dates initial system access to 18 December 2024.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC documented encryption and deletion. Seven applicants had NRIC numbers on file and 46 had bank account numbers. The groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC documented encryption and deletion. Seven applicants had NRIC numbers on file and 46 had bank account numbers. The groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC documented encryption and deletion. Seven applicants had NRIC numbers on file and 46 had bank account numbers. The groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC documented encryption and deletion. Seven applicants had NRIC numbers on file and 46 had bank account numbers. The groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC documented encryption and deletion. Seven applicants had NRIC numbers on file and 46 had bank account numbers. The groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
     }
   ],
   "geography": {
@@ -110,6 +147,24 @@
     "basis": "The figure covers applicants to St Francis Methodist School. It does not establish where each person lives.",
     "comparisons": [],
     "scope": "Singapore service",
-    "population_scope": "Other figures only"
-  }
+    "population_scope": "Singapore service"
+  },
+  "figures": [
+    {
+      "label": "Applicants with bank account numbers",
+      "value": 46,
+      "qualifier": "exact",
+      "unit": "applicants",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+    },
+    {
+      "label": "Applicants with NRIC numbers",
+      "value": 7,
+      "qualifier": "exact",
+      "unit": "applicants",
+      "scope": "Singapore service",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
+    }
+  ]
 }

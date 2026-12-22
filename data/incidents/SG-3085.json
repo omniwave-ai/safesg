@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Finance",
   "title": "Underwriting letters exposed policyholder details",
-  "summary": "The disclosure occurred during the processing of insurance correspondence in February 2017. The regulator distinguished this case from an earlier mailing incident.",
+  "summary": "An Aviva employee put four underwriting letters in one envelope. One customer received three other customers’ names, home addresses, medical information and insurance amounts.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -35,7 +35,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-apr",
-      "published": "2018-04-18"
+      "published": "2018-04-18",
+      "role": "Official finding",
+      "scope": "Paragraphs 3 to 6 distinguish the mailing on 1 February 2017 from the complaint that MAS relayed on 8 June and Aviva’s notice to the PDPC on 15 June."
     },
     {
       "url": "https://www.straitstimes.com/tech/privacy-watchdog-fines-three-insurers-highlights-serious-lapses-in-new-advisory",
@@ -146,6 +148,12 @@
       "edition": "2026-12-16.8",
       "field": "discovered",
       "reason": "Paragraph 3 says the Monetary Authority of Singapore informed Aviva. Aviva reported to the PDPC a week later.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-apr"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.1",
+      "reason": "The PDPC specifies what the letters revealed and distinguishes the recipient from the three people whose information the recipient saw.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-apr"
     }
   ],

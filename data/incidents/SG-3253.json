@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Security services",
   "title": "Security employee used building visitors’ phone numbers",
-  "summary": "A staff member used numbers from visitor records to follow up about passes and send personal greetings.",
+  "summary": "A security employee used eight visitors’ phone numbers to ask them to return passes and to send Chinese New Year greetings. Security Masters then restricted access to senior staff and barred staff from contacting visitors in a personal capacity.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -32,7 +32,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters",
-      "published": "2020-10-16"
+      "published": "2020-10-16",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 to 5 distinguish the measures Security Masters took from the additional staff training the PDPC ordered."
     }
   ],
   "updates": [],
@@ -105,6 +107,12 @@
       "edition": "2026-12-16.11",
       "field": "geography",
       "reason": "Distinguished the affected group from any estimate of Singapore residents.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.1",
+      "reason": "The decision describes how the employee used the numbers and how Security Masters restricted access afterwards.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-security-masters"
     }
   ],

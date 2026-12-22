@@ -3,7 +3,18 @@
   "uuid": "91061c42-b48a-5aac-ade3-b4bf80e9d982",
   "occurred": null,
   "regulatory": null,
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-12-11",
+      "text": "Chan Brothers confirmed the breach internally, a day after detecting unauthorised access.",
+      "source": "https://www.channelnewsasia.com/singapore/singapore-data-breach-public-disclosure-obligations-6729501"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "Chan Brothers notified the PDPC. Customers began receiving notices the next day.",
+      "source": "https://www.channelnewsasia.com/singapore/singapore-data-breach-public-disclosure-obligations-6729501"
+    }
+  ],
   "organisation": "Chan Brothers Travel",
   "related": [
     "Chan’s World Holidays",
@@ -44,6 +55,13 @@
       "published": "2026-12-16",
       "role": "Original investigation",
       "scope": "Chan Brothers confirmed the two affected travel brands and the provider’s role to Lianhe Zaobao. The PDPC separately confirmed its investigation."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/singapore-data-breach-public-disclosure-obligations-6729501",
+      "published": "2026-12-22",
+      "role": "Original investigation",
+      "scope": "Chan Brothers told CNA it notified the PDPC on 14 December. CNA also dated the group’s internal confirmation and the first customer notices."
     }
   ],
   "assessment": {
@@ -157,6 +175,12 @@
       "field": "geography",
       "reason": "Added the organisation’s own account of the affected service or response.",
       "source": "https://www.zaobao.com.sg/news/singapore/story20261216-10162625"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.1",
+      "reason": "CNA’s follow-up distinguishes internal confirmation and notice to the PDPC from the customer emails on 15 December and public reporting on 16 December.",
+      "source": "https://www.channelnewsasia.com/singapore/singapore-data-breach-public-disclosure-obligations-6729501"
     }
   ]
 }

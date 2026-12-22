@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.11",
+  "basis_edition": "2026-12-22.1",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -492,17 +492,10 @@
       ]
     },
     "SG-0033": {
-      "revision": "9373110a08bbc2ea3d32a52ee002394569c622a0578db22601088562c21dc08f",
+      "revision": "e6a2894606dea764d98eb1009bf3482920c86449d069d3a550e8e5bfef5281e1",
       "groups": [
         {
-          "group": "People with name and contact details in stolen files",
-          "score": 52,
-          "sources": [
-            0
-          ]
-        },
-        {
-          "group": "People with financial details in stolen files",
+          "group": "People whose personal details were in files attackers took",
           "score": null,
           "sources": [
             0
@@ -510,7 +503,23 @@
           "gap": "details"
         },
         {
-          "group": "Up to six people with health or health insurance details",
+          "group": "People whose identity documents were in files attackers took",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose financial information was in files attackers took",
+          "score": null,
+          "sources": [
+            0,
+            2
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People whose health or health insurance information was in files attackers took",
           "score": null,
           "sources": [
             0
@@ -553,23 +562,31 @@
       ]
     },
     "SG-0036": {
-      "revision": "c2acf84e70b12f96dd7baae3abbc0be06aafabcab20ce929490a5307c80fc407",
+      "revision": "a1f5c083897ee91090eab305d131a08145ad0c2ebcd2366ce8c07bfc342d22cc",
       "groups": [
         {
-          "group": "Applicants with employment records",
+          "group": "Former job applicants whose records were encrypted or deleted",
           "score": null,
           "sources": [
             0
           ],
-          "gap": "exposure"
+          "gap": "disruption"
         },
         {
-          "group": "46 applicants with bank account numbers",
+          "group": "Former job applicants whose records containing NRIC numbers were encrypted or deleted",
           "score": null,
           "sources": [
             0
           ],
-          "gap": "exposure"
+          "gap": "disruption"
+        },
+        {
+          "group": "Former job applicants whose records containing bank account numbers were encrypted or deleted",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
         }
       ]
     },
@@ -587,10 +604,10 @@
       ]
     },
     "SG-0038": {
-      "revision": "38669857cca5043490c0d93a7ee8e2879e5a53426d0d8018889c65b4185f0abd",
+      "revision": "33f3e880f1017f589c44811bfc2ebb1962ad406051d9e7dcc313d8b8c387f8d6",
       "groups": [
         {
-          "group": "Two property owners",
+          "group": "Property owners whose personal and financial details were emailed to another owner",
           "score": 64,
           "sources": [
             0
@@ -651,10 +668,10 @@
       ]
     },
     "SG-0042": {
-      "revision": "9c4bb20410025fe22936118d15e3184f25f552b1424d58f095b53e68d4efadbc",
+      "revision": "814489fb5f3a462619a4e534bda92654eef155867b928cea970e02f3679305ce",
       "groups": [
         {
-          "group": "Employees in the affected system",
+          "group": "Employees whose records were at risk of exposure",
           "score": null,
           "sources": [
             0
@@ -662,7 +679,7 @@
           "gap": "exposure"
         },
         {
-          "group": "Emergency contacts",
+          "group": "Employees' emergency contacts whose records were at risk of exposure",
           "score": null,
           "sources": [
             0
@@ -670,12 +687,12 @@
           "gap": "exposure"
         },
         {
-          "group": "Children in the records",
+          "group": "Employees' children whose names or aliases and birth dates were at risk of exposure",
           "score": null,
           "sources": [
             0
           ],
-          "gap": "details"
+          "gap": "exposure"
         }
       ]
     },
@@ -726,10 +743,10 @@
       ]
     },
     "SG-0046": {
-      "revision": "774b8c85d7d8f82ce0e1965dec1f5f402403f43d03abace75c692bdd4665af2e",
+      "revision": "65f96a28fc090f2d669ae6a85acdb42639b5a2f1b09d455e17b298ff93ee98b5",
       "groups": [
         {
-          "group": "Travellers across both booking brands",
+          "group": "Customers whose data was extracted from the booking system",
           "score": null,
           "sources": [
             1
@@ -1873,11 +1890,11 @@
       ]
     },
     "SG-3085": {
-      "revision": "4f3a255237e8138a12e79dc55e0c140030f52e9838cbbc6b500bfa7c89933e93",
+      "revision": "2178fbb1c594d05aadddc555c736ff274756bf97db6a90fa01d7ca1fb0573c3c",
       "groups": [
         {
-          "group": "Three other clients named in the underwriting letters",
-          "score": 64,
+          "group": "Customers whose medical and insurance details were mailed to another customer",
+          "score": 78,
           "sources": [
             0
           ]
@@ -2381,10 +2398,17 @@
       ]
     },
     "SG-3139": {
-      "revision": "6f790de6e7f759de12512e3953e27dca80c1f1880a48012a56edd69f4cee12c6",
+      "revision": "46f264112afab741085101eda5e807c336413689e9add33181d2daf76ad73216",
       "groups": [
         {
-          "group": "Crane operators listed outside the worksite",
+          "group": "Crane operators whose personal details circulated among safety professionals",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Crane operators whose personal details were publicly displayed outside a construction site",
           "score": 90,
           "sources": [
             0
@@ -3115,10 +3139,10 @@
       ]
     },
     "SG-3253": {
-      "revision": "902334270a1a76390e1e6199b892262e4fcfac7a10e30cef9b61afac91c18cdd",
+      "revision": "28416d73c20c8d7297fb7cf6f0de1c613e92b1a2a9bf7390156b4841b05efbe2",
       "groups": [
         {
-          "group": "Visitors whose numbers the employee used",
+          "group": "Visitors whose phone numbers a security employee used to contact them",
           "score": 41,
           "sources": [
             0
@@ -5961,14 +5985,22 @@
       ]
     },
     "SG-5235": {
-      "revision": "3fc68f7ef17e9ee5b15ef9af0622f3de82feb61c39bc27493f05f710eebff631",
+      "revision": "5ea39c92e40eec33ff9b576855433276981e0b55940338a2919ae3a2a93dc3eb",
       "groups": [
         {
-          "group": "Sellers whose details another seller viewed",
-          "score": 64,
+          "group": "Sellers whose personal and bank account details another seller accessed",
+          "score": 79,
           "sources": [
             0
           ]
+        },
+        {
+          "group": "Other sellers whose records were at risk of access",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
         }
       ]
     },

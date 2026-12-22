@@ -2301,3 +2301,49 @@ test("The two Platinum Yoga exposures have separate assessments and one original
   assert.equal(backup.length, 2);
   assert(backup.every((g) => g.score === null && g.missing_reason));
 });
+
+test("22 December separates Chan Brothers’ notices and preserves nine existing cases", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-20.11");
+  const after = snapshot("2026-12-22.1");
+  const changed = new Set(["SG-0033", "SG-0036", "SG-0038", "SG-0042", "SG-0046", "SG-3085", "SG-3139", "SG-3253", "SG-5235"]);
+  assert.equal(after.size, before.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!changed.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const key of ["uuid", "impact", "status", "regulatory", "occurred", "discovered", "notified", "disclosed"])
+      assert.deepEqual(r[key], old[key], id + " " + key);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.geography.population_scope, footprint(r).population_scope);
+    assert.deepEqual(r.sources.slice(0, old.sources.length).map((s) => s.url), old.sources.map((s) => s.url));
+  }
+  const chan = after.get("SG-0046");
+  assert.deepEqual([chan.discovered, ...chan.updates.map((u) => u.date), chan.notified, chan.disclosed.slice(0, 10)],
+    ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"]);
+  assert.equal(chan.sources.at(-1).published, "2026-12-22");
+  assert(chan.updates.every((u) => u.source === chan.sources.at(-1).url));
+  const school = after.get("SG-0036");
+  assert.equal(school.impact.value, 761);
+  assert.equal(school.impact.qualifier, "about");
+  assert.deepEqual(school.figures.map((f) => f.value), [46, 7]);
+  assert(school.figures.every((f) => f.scope === "Singapore service" && f.unit === "applicants"));
+  assert.deepEqual(school.assessment.attributes, ["Availability"]);
+  assert.match(school.profile.facts.scope_note.label, /overlap/);
+  const hr = after.get("SG-0042");
+  assert.deepEqual(hr.figures.map((f) => f.value), [95000, 18125, 6640]);
+  assert.match(hr.profile.facts.scope_note.label, /24,765/);
+  assert.equal(hr.impact, null);
+  const owners = after.get("SG-0038");
+  assert.equal(owners.updates[0].date, "2025-04-22");
+  assert(owners.information.includes("Email addresses"));
+  assert.equal(after.get("SG-3139").assessment.actor, "Internal");
+  assert.equal(after.get("SG-3139").profile.exposure, "Publicly disclosed");
+  assert.equal(after.get("SG-5235").impact.value, 6);
+});
