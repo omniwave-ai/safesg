@@ -2108,3 +2108,67 @@ test("Volunteer letters and the visible recipient list cite the same decision", 
   assert.deepEqual(rows[0].sources, rows[1].sources);
   assert.match(rows[0].sources[0], /pdpc\.gov\.sg\/.*habitat-for-humanity-singapore$/);
 });
+
+test("December 20 ninth edition keeps recipients and records separate from affected people", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-20.8");
+  const after = snapshot("2026-12-20.9");
+  const revised = new Set(["SG-0023", "SG-3084", "SG-3219", "SG-3249", "SG-3332", "SG-5091", "SG-5319"]);
+  assert.equal(after.size, before.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!revised.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const k of ["uuid", "impact", "regulatory", "discovered", "disclosed", "notified", "status"])
+      assert.deepEqual(r[k], old[k], id + " " + k);
+    assert.equal(r.occurred, id === "SG-3219" ? "2017-08-10" : old.occurred);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.profile.scale.people, old.impact?.value ?? null);
+  }
+  const simba = after.get("SG-0023");
+  assert(simba.information.includes("Email addresses"));
+  assert(simba.sources.some((s) => s.publisher === "The Straits Times" && s.published === "2026-09-27"));
+  assert(after.get("SG-3084").information.includes("Travel"));
+  for (const [id, people, recipients] of [["SG-3219", 28, 49], ["SG-3249", 43, 29]]) {
+    const record = after.get(id);
+    assert.equal(record.impact.value, people);
+    assert.equal(record.figures.find((f) => f.unit === "recipients").value, recipients);
+  }
+  const itma = after.get("SG-3219");
+  assert.equal(itma.citations.occurred, itma.regulatory.publication_url);
+  assert.equal(itma.disclosed, null);
+  const delivery = after.get("SG-3332");
+  assert.equal(delivery.figures.find((f) => f.unit === "images").value, 6287);
+  assert.equal(delivery.impact.value, 6337);
+  const listing = after.get("SG-5091");
+  assert.equal(listing.occurred, null);
+  assert(listing.updates.some((u) => u.date === "2018-05-24" && /offline/.test(u.text)));
+  const staff = after.get("SG-5319");
+  assert.equal(staff.figures[0].value, 7);
+  assert.equal(staff.impact.qualifier, "about");
+  assert.deepEqual(staff.assessment.attributes, ["Availability"]);
+});
+
+test("Delivery records have their own assessment and unknown access stays unscored", () => {
+  const { exports } = JSON.parse(gunzipSync(
+    readFileSync("data/assessment-editions/2026-12-20.9.json.gz"),
+  ));
+  const { groups } = JSON.parse(exports["harm.json"]);
+  const delivery = groups.filter((g) => g.incident_id === "SG-3332");
+  assert.equal(delivery.length, 2);
+  const parcels = delivery.find((g) => /Parcel recipients/.test(g.group));
+  const staff = delivery.find((g) => /Directors and employees/.test(g.group));
+  assert(parcels.score > 0 && staff.score > parcels.score);
+  assert.deepEqual(parcels.sources, staff.sources);
+  for (const id of ["SG-3084", "SG-5319"]) {
+    const rows = groups.filter((g) => g.incident_id === id);
+    assert(rows.length > 0);
+    assert(rows.every((g) => g.score === null && g.missing_reason));
+  }
+});

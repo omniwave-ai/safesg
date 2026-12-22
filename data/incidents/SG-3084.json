@@ -8,12 +8,13 @@
   ],
   "sector": "Travel",
   "title": "Part of a passenger list discarded at an airport gate",
-  "summary": "A Tigerair flight manifest was left in a bin in an area accessible to passengers. The number of passengers on the partial printout could not be established.",
+  "summary": "An Asia-Pacific Star employee threw a partially printed passenger list for Tigerair flight TR2466 into a bin at the Changi Airport boarding gate. Passengers and airport staff could reach the bin. The printout showed names, booking references, seats and destinations.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
     "Names",
-    "Orders and bookings"
+    "Orders and bookings",
+    "Travel"
   ],
   "impact": null,
   "disclosed": null,
@@ -31,7 +32,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-asia-pacific-star",
-      "published": "2017-05-31"
+      "published": "2017-05-31",
+      "role": "Official finding",
+      "scope": "Paragraphs 6 to 9 describe the discarded pages. They also listed the flight number, fare class, booking date and check-in sequence. The PDPC distinguished these fields from details held in the airline’s booking system."
     },
     {
       "publisher": "The Straits Times",
@@ -41,7 +44,7 @@
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Internal",
     "action": "Error",
     "asset": "Paper",
     "attributes": [
@@ -55,7 +58,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-asia-pacific-star",
+        "label": "No one could establish how many passengers appeared on the partial printout. The decision does not establish that anyone used their booking references to view other details."
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "No total reported",
@@ -65,6 +73,7 @@
     },
     "groups": [
       "Contact & identity",
+      "Travel & location",
       "Personal activity"
     ],
     "exposure": "Possible exposure",
@@ -93,6 +102,30 @@
       "field": "geography",
       "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
       "source": "https://www.straitstimes.com/singapore/courts-crime/two-companies-warned-for-breaching-personal-data-protection-act"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC describes which travel details appeared on the discarded printout and who could reach the bin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-asia-pacific-star"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC describes which travel details appeared on the discarded printout and who could reach the bin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-asia-pacific-star"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC describes which travel details appeared on the discarded printout and who could reach the bin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-asia-pacific-star"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC describes which travel details appeared on the discarded printout and who could reach the bin.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-asia-pacific-star"
     }
   ],
   "geography": {

@@ -4,8 +4,8 @@
   "organisation": "Comwerkz Technology",
   "related": [],
   "sector": "Technology",
-  "title": "Ransomware affected employee information",
-  "summary": "Ransomware affected records for about 48 employees, including home addresses and contact details. The PDPC found no evidence that anyone copied the data out of the company’s systems.",
+  "title": "Ransomware encrypted employee files at Comwerkz",
+  "summary": "Comwerkz discovered that ransomware had encrypted files around 1 December 2023. The files held details of about 48 employees, including names, dates of birth, nationalities, FIN numbers, phone numbers and home addresses. The PDPC found no evidence that anyone copied the data out.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd",
-      "published": "2024-08-02"
+      "published": "2024-08-02",
+      "role": "Official finding",
+      "scope": "Comwerkz reported the incident to the PDPC on 5 December 2023. The undertaking says the company promptly informed all employees, without giving an exact date."
     }
   ],
   "updates": [],
@@ -56,7 +58,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd",
+        "label": "Seven of the roughly 48 employees had NRIC numbers in the affected files. The investigation confirmed encryption and found no evidence of data theft."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -107,6 +114,30 @@
       "field": "information",
       "reason": "The PDPC lists residential addresses among the employee details at risk. It found no evidence that data was taken.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.9",
+      "reason": "The undertaking specifies whose NRIC numbers were at risk and distinguishes encrypted files from confirmed data theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.9",
+      "reason": "The undertaking specifies whose NRIC numbers were at risk and distinguishes encrypted files from confirmed data theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.9",
+      "reason": "The undertaking specifies whose NRIC numbers were at risk and distinguishes encrypted files from confirmed data theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.9",
+      "reason": "The undertaking specifies whose NRIC numbers were at risk and distinguishes encrypted files from confirmed data theft.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd"
     }
   ],
   "geography": {
@@ -116,5 +147,15 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "Employees in the encrypted records"
-  }
+  },
+  "figures": [
+    {
+      "value": 7,
+      "unit": "employees",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Employees whose NRIC numbers were in the files",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd"
+    }
+  ]
 }

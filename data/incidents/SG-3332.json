@@ -7,7 +7,7 @@
   ],
   "sector": "Professional services",
   "title": "Logistics data taken in a ransomware attack",
-  "summary": "The PDPC reported 6,337 people affected at Geodis. Stolen material included 6,287 proof-of-delivery images and identity and bank information for 64 directors and 26 employees. The same intrusion affected separate Keppel records on a Geodis server.",
+  "summary": "Attackers stole data about 6,337 people from Geodis. The 6,287 delivery images showed names, addresses, phone numbers, signatures, products, order numbers and sales bill numbers. Records for 64 directors and 26 employees included identity, bank and tax details. The same attack affected separate Keppel records.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -43,7 +43,7 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd",
       "published": "2024-08-02",
       "role": "Official finding",
-      "scope": "The first three paragraphs describe two Geodis servers, the overall number of people, proof-of-delivery images and two groups with identity and bank details."
+      "scope": "Paragraph 2 lists the fields in the delivery images. The director and employee records included names, addresses, dates of birth, phone numbers, NRIC and passport numbers, bank details and tax file numbers."
     },
     {
       "publisher": "PDPC",
@@ -79,8 +79,8 @@
     "facts": {
       "distribution": "Copied or taken",
       "scope_note": {
-        "label": "One person may appear in several images. The PDPC did not give a separate count of parcel recipients.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd",
+        "label": "The PDPC counted 6,337 people overall. The 6,287 images document deliveries. One person could appear more than once, so the number of individual parcel recipients remains unknown."
       }
     },
     "scale": {
@@ -199,6 +199,18 @@
       "edition": "2026-12-19.5",
       "field": "assessment",
       "reason": "The PDPC identifies two Geodis servers. Its figure of 6,337 people covers Geodis data. Keppel’s historical records on one of those servers have a separate count.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC identifies the details on delivery receipts separately from the identity and financial records of directors and employees.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC identifies the details on delivery receipts separately from the identity and financial records of directors and employees.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-geodis-logistics-singapore-pte-ltd"
     }
   ],

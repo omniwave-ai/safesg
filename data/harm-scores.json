@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.8",
+  "basis_edition": "2026-12-20.9",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -358,10 +358,10 @@
       ]
     },
     "SG-0023": {
-      "revision": "c002b4d7ba69abb8f0ee1e90840b2a43883f5ebd26cc3c046fd0b5ddad8d240a",
+      "revision": "7abd5f3a275cb998defa298999ce624cf3e76cb4295d41ad5464c9761f37f383",
       "groups": [
         {
-          "group": "SIMBA subscribers",
+          "group": "Registered customers whose names, identity card numbers, birth dates and contact details were exposed",
           "score": 79,
           "sources": [
             0
@@ -1860,10 +1860,10 @@
       ]
     },
     "SG-3084": {
-      "revision": "c25f6c973baae5bc91866a94b96dd0c3063368c2c882b7a506c69fea5a1e69a6",
+      "revision": "8d882569e6b321ca979e6e70c36fe3104803ceb0dcffa78170b1e937f78e569b",
       "groups": [
         {
-          "group": "Travellers on the discarded partial manifest",
+          "group": "Passengers whose names and travel details were discarded in a bin accessible to passengers and airport staff",
           "score": null,
           "sources": [
             0
@@ -2777,11 +2777,11 @@
       ]
     },
     "SG-3219": {
-      "revision": "315b6b513a6572c4d3c7d4661bc3dfed12676015837adc8a450e90269a378622",
+      "revision": "c742100b7eb5a723923439fd05c665ef66e9a22ba083218b11b7b25d8756c834",
       "groups": [
         {
-          "group": "People identified in the association’s email",
-          "score": 68,
+          "group": "Delegates whose passport numbers and personal details were emailed to all trip delegates",
+          "score": 74,
           "sources": [
             0
           ]
@@ -3061,11 +3061,11 @@
       ]
     },
     "SG-3249": {
-      "revision": "6ec7bc23fa07326aa13fabb67f9db68b3b01abb0025f26fe12df2a5f776ed9c1",
+      "revision": "7e9592c43bf0e44472829103b9c7f08b50032ce13ec299e25fd286a2e98d617a",
       "groups": [
         {
-          "group": "Former employees whose payroll records went to others",
-          "score": 78,
+          "group": "Former employees whose payslips were sent to other former employees",
+          "score": 84,
           "sources": [
             0
           ]
@@ -3717,25 +3717,17 @@
       ]
     },
     "SG-3332": {
-      "revision": "adc0c1535e957ee0af73fd9d8353189ba182f2c32b7bc551163bb692df54364c",
+      "revision": "c5adcc8341c57cd6679aecf403a4db43536326ecffa6621deda65b151fdeda92",
       "groups": [
         {
-          "group": "People in the copied delivery images",
-          "score": null,
-          "sources": [
-            0
-          ],
-          "gap": "details"
-        },
-        {
-          "group": "Directors with identity and bank information taken",
-          "score": 95,
+          "group": "Parcel recipients whose delivery images were stolen",
+          "score": 66,
           "sources": [
             0
           ]
         },
         {
-          "group": "Employees with identity and bank information taken",
+          "group": "Directors and employees whose identity, banking and tax details were stolen",
           "score": 95,
           "sources": [
             0
@@ -4848,10 +4840,17 @@
       ]
     },
     "SG-5091": {
-      "revision": "3e3338bb2aa19b5b6a25f3b897ddfcef3fca4f24eca8c943234e592e22712216",
+      "revision": "eedc9b81e3c9b9e58f8f8289ab59763533f5f4cbabedbfdcbcbf9e6e4aedb8cd",
       "groups": [
         {
-          "group": "People with identity documents on SnappyHouse",
+          "group": "User whose passport image was publicly visible as a profile picture",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Users whose identity verification documents were publicly visible",
           "score": 90,
           "sources": [
             0
@@ -6393,10 +6392,18 @@
       ]
     },
     "SG-5319": {
-      "revision": "b3290855205bc259fc6fd9957d9ef663f0e6e16bfa673d17cddd42459a89ca01",
+      "revision": "4aa0233d4d3433d43be6816283d871c95d649308ce46ac8604b871ba61160bf5",
       "groups": [
         {
-          "group": "Employees in encrypted company records",
+          "group": "Employees whose personal details were encrypted by ransomware",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Employees whose NRIC numbers were encrypted by ransomware",
           "score": null,
           "sources": [
             0
