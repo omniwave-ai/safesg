@@ -1,5 +1,5 @@
 import briefs from "../data/briefs.json" with { type: "json" };
-import { timelineScore } from "./harm-label.js";
+import { level } from "./selection.js";
 import { origin } from "./pages.js";
 import { mountChanges } from "./edition-changes.js";
 import { esc, impact, searchRecords } from "./model.js";
@@ -218,7 +218,7 @@ export function mountLibrary(
             : pack("organisations", { ...state, id: r.id });
           return `<div class=library-entry><div><a class=library-link href="${esc(href)}">${brand(r)}<b>${esc(r.organisation)}</b></a>
    ${via?.name ? `<span>${via.label} · ${esc(via.name)}</span>` : ""}<span>${work || via?.row ? (via?.row || r).id + " · " : ""}${stamp(via?.row || r)}</span>
-   ${work ? `<p>${esc(r.title)}</p><small>${esc(taskCount(r))}${timelineScore(r) ? " · " + esc(timelineScore(r)) + " potential harm" : ""}</small>` : ""}</div>${
+   ${work ? `<p>${esc(r.title)}</p><small>${esc(taskCount(r))}${level(r) ? " · Potential harm · " + esc(level(r)) : ""}</small>` : ""}</div>${
      work
        ? `<a class=prepare aria-label="Share a source for ${esc(r.organisation)} · ${r.id}" href="${esc(pack("contribute", { ...state, task: key, id: r.id }))}">Share a source →</a>`
        : `<span>${entryCount(item.length)}${via?.row && item.length > 1 ? " total" : ""} →</span>`

@@ -15,7 +15,12 @@
      resizing individual page titles, tabs or section headings. */
   --title-size: clamp(2.125rem, 1.25rem + 2vw, 2.75rem);
   --intro-size: clamp(1rem, 0.875rem + 0.25vw, 1.125rem);
-  --section-size: 1.375rem;
+  --section-size: 23px;
+  --read-width:740px;
+  --site-width:940px;
+  --grid-width:1100px;
+  --radius:6px;
+  --gutter:4%;
   --text-size: 1rem;
   --label-size: 0.875rem;
   --meta-size: 0.8125rem;
@@ -50,7 +55,9 @@
 }
 @media (max-width: 760px) {
   :root {
-    --section-size: 1.3125rem;
+    --section-size: 21px;
+    --gutter:16px;
+    --title-size:clamp(28px,7.65vw,34px);
     --meta-size: 0.75rem;
     --eyebrow-size: 11px;
     --page-top: 24px;
@@ -241,7 +248,7 @@ h2 {
 }
 article {
   width: 100%;
-  max-width: 740px;
+  max-width: var(--read-width);
   padding: var(--page-top) 0 32px;
   margin: auto;
   line-height: 1.5;
@@ -397,7 +404,7 @@ summary {
   display: none !important;
 }
 .wrap {
-  width: min(92%, 940px);
+  width:min(100% - 2 * var(--gutter), var(--site-width));
   margin: auto;
 }
 .top,
@@ -420,8 +427,7 @@ header {
 }
 .top {
   min-height: 72px;
-  max-width: 1100px;
-  width: 92%;
+  max-width: var(--site-width);
 }
 .logo {
   margin: 0;
@@ -1040,7 +1046,7 @@ article li {
   margin-bottom: 8px;
 }
 article a {
-  color: #264f9b;
+  color: var(--blue);
 }
 .return {
   display: inline-block;
@@ -2007,7 +2013,7 @@ td {
 }
 #earlier a {
   display: inline-block;
-  color: #214d9d;
+  color: var(--blue);
   font-weight: 530;
   padding: 8px 0;
 }
@@ -2051,7 +2057,7 @@ td {
   display: block;
   height: auto;
   min-height: 34px;
-  color: #214d9d;
+  color: var(--blue);
   font-size: 14px;
   white-space: normal;
   line-height: 1.4;
@@ -2074,7 +2080,7 @@ td {
 }
 .geo-evidence summary {
   cursor: pointer;
-  color: #214d9d;
+  color: var(--blue);
 }
 @media (max-width: 760px) {
   .geo-layout {
@@ -2104,7 +2110,7 @@ td {
   margin: 8px 0 0;
   padding: 6px 0;
   background: transparent;
-  color: #214d9d;
+  color: var(--blue);
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -2206,11 +2212,11 @@ td {
   margin: 0;
 }
 .notice-more {
-  color: #1c55b7;
+  color: var(--blue);
   text-underline-offset: 4px;
 }
 .followups b {
-  color: #194eac;
+  color: var(--blue);
   font-weight: 640;
 }
 .sorter {
@@ -2482,7 +2488,7 @@ td {
 }
 #recent-heading {
   margin: 0;
-  color: #194eac;
+  color: var(--blue);
   font:
     640 1rem/1.4 Public Sans,
     sans-serif;
@@ -2796,7 +2802,7 @@ td {
   justify-content: center;
 }
 main:has(#explorer) {
-  width: min(92%, 1100px);
+  width:min(100% - 2 * var(--gutter), var(--grid-width));
 }
 #explorer {
   --subtle: #f5f7fa;
@@ -3282,6 +3288,7 @@ article.resources {
 }
 /* Native selects lose their inset border in mobile WebKit. */
 @media (forced-colors: none) {
+  .sorter select,
   .filter-row select,
   .ip-controls select,
   .geo-order select,
@@ -3344,7 +3351,7 @@ article.resources {
 /* Directory, citations and the public file library */
 .library a,
 .org-link {
-  color: #1c51ae;
+  color: var(--blue);
   text-decoration: none;
 }
 .library a:hover,
@@ -3357,7 +3364,7 @@ article.resources {
 }
 article.library {
   width: 100%;
-  max-width: 850px;
+  max-width: var(--site-width);
   padding-top: var(--page-top);
   overflow-wrap: anywhere;
 }
@@ -3408,7 +3415,7 @@ article.library {
   flex: none;
 }
 .library-entry .prepare {
-  color: #1c51ae;
+  color: var(--blue);
   font-weight: 500;
 }
 .library-entry p {
@@ -3841,7 +3848,7 @@ article.library {
   color: var(--muted);
 }
 .static-period {
-  height: 30px;
+  height: var(--control-size);
   background: #f1f1f4;
   width: fit-content;
   padding: 0 12px;
@@ -3849,7 +3856,7 @@ article.library {
 }
 .static-summary {
   margin-top: 12px;
-  height: 34px;
+  height: var(--control-size);
 }
 @media (min-width: 761px) and (max-width: 930px) {
   #starter .first-load {
@@ -3858,7 +3865,7 @@ article.library {
 }
 @media (max-width: 760px) {
   .static-period {
-    height: 46px;
+    height: calc(var(--control-size) + 6px);
     width: 100%;
     justify-content: center;
   }
@@ -3963,7 +3970,7 @@ article.library {
 }
 .matrix-toggle {
   align-items: center;
-  color: #214d9d;
+  color: var(--blue);
   box-shadow: none;
   padding: 0;
   font-weight: 550;
@@ -3999,7 +4006,7 @@ article.library {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font-weight: 600;
-  color: #214d9d;
+  color: var(--blue);
 }
 :is(#notice-matches, #evidence-matches) a small {
   display: block;
@@ -4372,11 +4379,11 @@ article.library {
 
 /* The two colours match the combined timeline. Numbers also appear as text. */
 article.library.brief {
-  max-width: 740px;
+  max-width: var(--read-width);
   margin-inline: auto;
 }
-.brief .k {
-  margin: 32px 0 10px;
+.brief .k, .resource-page > .return + .k {
+  margin: 16px 0 10px;
   letter-spacing: 0.04em;
 }
 .brief h1 {

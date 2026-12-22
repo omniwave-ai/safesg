@@ -86,11 +86,8 @@ test("Published roles take precedence and claim labels follow exact source URLs"
   );
   assert.match(render("SG-0001"), /Updated 14 Dec 2026/);
   const r = record("SG-3225");
-  const text = sourceLink(r.sources[0], [
-    { key: "disclosed", url: r.sources[0].url },
-    { key: "impact", url: r.sources[2].url },
-  ]);
-  assert.match(text, /Cited for public disclosure\./);
+  const text = sourceLink(r.sources[0]);
+  assert.doesNotMatch(text, /Cited for/);
   assert.doesNotMatch(text, /figures|independent/i);
   assert.match(
     sourceLink({ url: r.sources[0].url, publisher: "A & B" }),
@@ -98,12 +95,12 @@ test("Published roles take precedence and claim labels follow exact source URLs"
   );
 });
 
-test("Corrections retain every field citation while grouping identical explanations", () => {
+test("Corrections retain every distinct source while grouping identical explanations", () => {
   const r = record("SG-3225");
   const before = structuredClone(r.revisions);
   const html = render(r.id);
   const list = html.split('class="revisions"')[1].split("</details>")[0];
-  assert.equal((list.match(/<a /g) || []).length, r.revisions.length);
+  assert.equal((list.match(/<a /g) || []).length, new Set(before.map(c=>JSON.stringify([c.edition,c.reason,c.source]))).size);
   assert.equal(
     (list.match(/<li>/g) || []).length,
     new Set(before.map((c) => JSON.stringify([c.edition, c.reason]))).size,

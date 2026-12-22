@@ -139,22 +139,24 @@ const harm = publishHarm(write, records, release);
 const logos = JSON.parse(read("src/brands.json"));
 const social = await buildSocial(dir, records, logos);
 const metadata = (...args) => pageMetadata(social, ...args);
+const recordNav = template
+  .match(/<header>[\s\S]*?<\/header>/)[0]
+  .replace(/ICON_(\w+)/g, (_, name) => markup(name))
+  .replace(
+    /href="#([a-z]+)"/g,
+    (_, path) =>
+      `href="../${path === "register" ? "index.html" : path + ".html"}"`,
+  );
 // The scoring method and worked example have their own permanent link.
 fs.mkdirSync(dir + "methodology", { recursive: true });
 write(
   personalHarmPath + ".html",
   read("src/personal-harm.html")
-    .replace("SITEICON", icon)
+    .replace("__NAV__",()=>recordNav)
+    .replace("__FOOT__",()=>scannerFooter(null,"",false,true).replace(/<div class="scan-row[\s\S]*?<nav class="foot-links"/,'<nav class="foot-links"'))
     .replace("</head>", iconLink + "</head>")
     .replace("__METADATA__", () => metadata(personalHarmPath))
-    .replace("__STYLE__", () =>
-      read("src/personal-harm.css").replace(
-        "PUBLICFONT",
-        font(
-          "@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2",
-        ),
-      ),
-    )
+    .replace("__STYLE__", () => css+"\n"+read("src/personal-harm.css"))
     .replace(/ICON_(\w+)/g, (_, name) => markup(name))
     .replace(/MARK\[([^\]]+)\]/g, (_, name) => logos[name].icon),
 );
@@ -323,13 +325,13 @@ write("favicon.svg", read("src/favicon.svg"));
 const fallback = select(records, release.through, { mode: "listed" })
   .map(
     (r) =>
-      `<p>${listingDate(r)} · ${r.disclosed ? "Disclosed" : "PDPC publication"} · <a href="incidents/${r.id}.html">${esc(r.title)}</a></p>`,
+      `<p>${format(listingDate(r))} · ${r.disclosed ? "Disclosed" : "PDPC publication"} · <a href="incidents/${r.id}.html">${esc(r.title)}</a></p>`,
   )
   .join("");
 const briefs = JSON.parse(read("data/briefs.json"));
 const reportFiles = new Set([noticeBriefPath]);
 fs.mkdirSync(dir + "reports", { recursive: true });
-buildNoticeBrief(write, footer("", "organisation"));
+buildNoticeBrief(write, footer("", "organisation"), recordNav);
 for (const copy of briefs) {
   const report = snapshot(copy.edition, copy.quarter);
   const route = briefPath(report.quarter);
@@ -340,7 +342,7 @@ for (const copy of briefs) {
     throw Error("Reconcile the quarterly headline with its frozen edition");
   if (reportFiles.has(route)) throw Error("Duplicate quarterly brief");
   reportFiles.add(route);
-  write(route + ".html", briefHTML(report, copy, footer("", "organisation")));
+  write(route + ".html", briefHTML(report, copy, footer("", "organisation"), recordNav));
   write(route + ".csv", briefCSV(report));
   write(route + ".zip", briefBundle(copy.quarter));
   // Keep earlier figures reproducible when a brief receives a correction.
@@ -385,21 +387,13 @@ for (const [name, rows] of orgGroups) {
   });
   write(
     "organisations/" + slug + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("organisation", null, null, rows)}${rows.length === 1 ? '<meta name="robots" content="noindex">' : ""}${iconLink}<link rel=stylesheet href="../style.css"><main class=wrap><article class=library>${history}</article></main>${footer("", "organisation")}</html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("organisation", null, null, rows)}${rows.length === 1 ? '<meta name="robots" content="noindex">' : ""}${iconLink}<link rel=stylesheet href="../style.css">${recordNav}<main class=wrap><article class=library>${history}</article></main>${footer("", "organisation")}</html>`,
   );
 }
 for (const file of fs.readdirSync(dir + "organisations")) {
   if (/^[a-z0-9-]+\.html$/.test(file) && !paths.has(file.slice(0, -5)))
     fs.unlinkSync(dir + "organisations/" + file);
 }
-const recordNav = template
-  .match(/<header>[\s\S]*?<\/header>/)[0]
-  .replace(/ICON_(\w+)/g, (_, name) => markup(name))
-  .replace(
-    /href="#([a-z]+)"/g,
-    (_, path) =>
-      `href="../${path === "register" ? "index.html" : path + ".html"}"`,
-  );
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",

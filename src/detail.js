@@ -10,27 +10,6 @@ import { profileDetail, assessmentDetail } from "./impact-view.js";
 import { claims, labels } from "./claims.js";
 import { format, impact, esc } from "./model.js";
 
-// These are the uses of a citation on this page. Never infer independent
-// confirmation from the order of the links or the number of publishers.
-const useLabels = {
-  occurred: "the incident date",
-  discovered: "detection",
-  notified: "individual notices",
-  disclosed: "public disclosure",
-  notified_pdpc: "notification to the PDPC",
-  outcome: "the regulatory outcome",
-  impact: "reported figures",
-  figure: "reported figures",
-  geographic_basis: "geographic scope",
-  geographic_comparison: "geographic context",
-  sensitivity: "types of information",
-  update: "the incident timeline",
-  update_reporting: "follow-up reporting",
-  observed_effect: "reported effects",
-  provider_link: "the service provider",
-};
-const usesList = new Intl.ListFormat("en-GB");
-
 function sourceName(s) {
   if (s.url === "https://myrepublic.net/sg/data-breach-faq/")
     return "MyRepublic customer FAQ";
@@ -41,17 +20,12 @@ function sourceName(s) {
     return "MyRepublic statement";
   return s.publisher;
 }
-export function sourceLink(s, evidence = [], regulatoryURL) {
+export function sourceLink(s, regulatoryURL) {
   const date = s.published
     ? (s.date_basis ? "Updated " : "") + format(s.published)
     : "Publication date unknown";
   const role = s.role || (s.url === regulatoryURL && "Regulatory publication");
-  const uses = new Set(
-    evidence
-      .filter((c) => c.url === s.url && useLabels[c.key])
-      .map((c) => useLabels[c.key]),
-  );
-  const scope = s.scope || (uses.size && `Cited for ${usesList.format(uses)}.`);
+  const scope = s.scope;
   return `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(sourceName(s))} ↗</a> · ${date}${role ? " · " + esc(role) : ""}${scope ? '<span class="note">' + esc(scope) + "</span>" : ""}`;
 }
 
@@ -61,23 +35,21 @@ function revisionHistory(r, cite) {
   if (!r.revisions?.length) return "";
   const latest = r.revisions.at(-1).edition;
   const lead = leadRevision(r.revisions.filter((c) => c.edition === latest));
-  const takeaway = lead
+  const takeaway = lead && !lead.reason.startsWith("No affected population figure was established")
     ? `<p class="latest-change"><strong>What changed</strong> · ${esc(revisionSummary(r.id, lead))}${cite(lead.source, "Revision")}</p>`
     : "";
   const groups = new Map();
   for (const change of [...r.revisions].reverse()) {
-    const { edition, reason, field, source } = change;
+    const { edition, reason, source } = change;
     const key = JSON.stringify([edition, reason]);
-    if (!groups.has(key)) groups.set(key, { edition, reason, links: [] });
-    const name =
-      labels[field] || field.charAt(0).toUpperCase() + field.slice(1);
-    groups.get(key).links.push(cite(source, name, true));
+    if (!groups.has(key)) groups.set(key, { edition, reason, links: new Map() });
+    groups.get(key).links.set(source, cite(source, "Revision"));
   }
   const entries = [...groups.values()].map(
     ({ edition, reason, links }) =>
-      `<li><b>Edition ${esc(edition)}</b><br>${esc(reason)}<div class="revision-links">${links.join("")}</div></li>`,
+      `<li><b>Edition ${esc(edition)}</b><br>${esc(reason)}<div class="revision-links">${[...links.values()].join("")}</div></li>`,
   );
-  return `${takeaway}<details class="revisions"><summary>Changes to this record (${r.revisions.length})</summary><ul>${entries.join("")}</ul></details>`;
+  return `<div class="revision-log">${takeaway}<details class="revisions"><summary>Changes to this record (${entries.length})</summary><ul>${entries.join("")}</ul></details></div>`;
 }
 export function detail(r, edition, records = []) {
   const g = r.regulatory;
@@ -112,23 +84,24 @@ export function detail(r, edition, records = []) {
     .sort(([a], [b]) => a.localeCompare(b));
   return `<div class="identity" data-status="${esc(r.status)}"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}">${brand(r)}${esc(r.organisation)} →</a><span>${esc(r.status)}</span>${listed ? `<time datetime="${esc(listed)}">${r.disclosed ? "Disclosed" : g.outcome === "Voluntary undertaking" ? "PDPC undertaking published" : "PDPC decision published"} ${format(listed)}</time>` : ""}</div>
  <h1>${esc(r.title)}</h1>
- <div class="record-tools" role="group" aria-label="Incident tools">
- <button type="button" aria-controls="record-citation">Cite</button>
- <button type="button" aria-controls="record-evidence">Evidence</button>
- <button type="button" aria-controls="record-corrections">Corrections</button>
- <button type="button" class="copy-link">Copy link</button><span class="record-id">${esc(r.id)}</span><span class="link-result" role="status"></span>
- </div>
  ${audience ? `<p class="audience">${esc(audience)}</p>` : ""}
  <p class=lead>${esc(incidentIntro(r))}</p>
+ <div class="record-tools" role="group" aria-label="Incident tools">
+ <button type="button" aria-controls="record-citation">Cite</button>
+ <button type="button" class="copy-link">Copy link</button>
+ <button type="button" aria-controls="record-evidence">Evidence</button>
+ <button type="button" aria-controls="record-corrections">Corrections</button>
+ <span class="record-id">${esc(r.id)}</span><span class="link-result" role="status"></span>
+ </div>
  ${profileDetail(r, cite)}
  ${noticeInformation(r, cite)}
- ${noticeDetail(r, cite)}
+ ${noticeDetail(r, cite, edition)}
  <section class="notice-evidence"><h2>Timeline</h2>
  ${dates.map(([d, text]) => '<div class=milestone><time datetime="' + esc(d) + '">' + format(d) + (d.includes("T") ? "<small>" + d.slice(11, 16) + " SGT</small>" : "") + "</time><span>" + text + "</span></div>").join("")}
  </section>
  ${relatedNotices(r, records)}
  <section id="record-evidence"><h2 tabindex="-1">Evidence</h2>
- <ol>${r.sources.map((s) => "<li>" + sourceLink(s, evidence, g?.publication_url) + "</li>").join("")}</ol>
+ <ol>${r.sources.map((s) => "<li>" + sourceLink(s, g?.publication_url) + "</li>").join("")}</ol>
  </section>
  ${recordCitation(r, edition)}
  <details class="explain research-detail"><summary>Research details · ${esc(r.id)}</summary>
@@ -187,8 +160,8 @@ export function detail(r, edition, records = []) {
  }
  </details>
  <section id="record-corrections"><h2 tabindex="-1">Corrections</h2>
- ${revisionHistory(r, cite)}
- ${creditLine(r)}
  <p><a href="#contribute?id=${r.id}">Suggest a correction</a> for ${esc(r.id)} with a public source.</p>
+ ${creditLine(r)}
+ ${revisionHistory(r, cite)}
  </section>`;
 }

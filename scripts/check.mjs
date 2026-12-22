@@ -487,6 +487,13 @@ try {
     assert.equal(await p.locator("#trend").count(), 0);
     assert(await p.isVisible("#chart"));
     assert.equal(await p.locator(".day").count(), 28);
+    const dates = p.locator(".day:enabled");
+    if (await dates.count() > 1) {
+      await dates.first().press("ArrowRight");
+      assert(await dates.nth(1).evaluate(el => el.matches(":focus")));
+      await dates.nth(1).press("Home");
+      assert(await dates.first().evaluate(el => el.matches(":focus")));
+    }
     const ticks = await p.locator(".day span:visible").allTextContents();
     assert(ticks.filter(Boolean).length >= 5, "Four-week date labels");
     assert.equal(await p.locator(".intro .safety-note").count(), 0);
@@ -839,10 +846,13 @@ try {
     );
     await fit();
     await p.goto(file + "#SG-0031");
+    await p.click('[aria-controls="record-corrections"]');
+    assert(await p.isVisible("#record-corrections a"));
+    assert.equal(await p.locator(".revisions[open]").count(), 0);
     await p.locator(".revisions summary").press("Enter");
     assert.equal(
       await p.locator(".revisions a").count(),
-      records.find((r) => r.id === "SG-0031").revisions.length,
+      new Set(records.find((r) => r.id === "SG-0031").revisions.map(c=>JSON.stringify([c.edition,c.reason,c.source]))).size,
     );
     await fit();
     await p.goto(file + "#SG-0001");
@@ -973,13 +983,18 @@ try {
       .locator(".data-link img")
       .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
     if ([320, 390, 1440].includes(width)) {
+      await p.locator("#dq").fill("SG-3372");
+      assert(await p.isHidden(".data-pager"));
+      assert.deepEqual(await downloadedIDs("#export-view"), ["SG-3372"]);
       await p.locator("#dq").fill("SG-0050");
       assert.deepEqual(await downloadedIDs("#export-view"), ["SG-0050"]);
       await p.click("#cite-view");
+      await p.click(".all-files>summary");
       assert.deepEqual(await downloadedIDs("#dexport-ratings"), [
         "SG-0050",
         "SG-0050",
       ]);
+      await p.click(".all-files>summary");
       const citation = await p.innerText("#selection-citation .citation-text");
       for (const expected of [
         release.version,

@@ -8,7 +8,7 @@ import {
   listingDate,
 } from "./model.js";
 import { incidentIntro } from "./reader-copy.js";
-import { timelineScore } from "./harm-label.js";
+import { level } from "./selection.js";
 import { brand, rankedCount } from "./reading.js";
 import { claims, labels } from "./claims.js";
 import { scopeLabel } from "./geography.js";
@@ -82,6 +82,11 @@ export function historyPage(
      const suppliers = (r.profile.facts.suppliers || []).filter(
        (x) => x.provider !== name && !x.provider.includes("(unnamed)"),
      );
+     const days = new Map();
+     for (const e of events) {
+       if (!days.has(e.date)) days.set(e.date, []);
+       days.get(e.date).push(evidence(e.source, e.text));
+     }
      const amount = r.impact
        ? evidence(r.citations.impact, impact(r)) +
          " · " +
@@ -90,9 +95,9 @@ export function historyPage(
      return `<section class=org-history><div class=k>${r.id} · ${stamp(r)}</div>
    <h2><a class=history-link href="${esc(incident(r))}">${esc(r.title)} →</a></h2>
    <p>${esc(incidentIntro(r))}</p>
-   <p class=note>${amount}${timelineScore(r) ? " · Potential harm · " + esc(timelineScore(r)) : ""} · <span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
+   <p class=note>${amount}${level(r) ? " · Potential harm · " + esc(level(r)) : ""} · <span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
    ${suppliers.map((x) => `<p class=note>Service provider · ${link(x.provider)} · ${evidence(x.source, x.service)}</p>`).join("")}
-   ${events.map((e) => `<div class=history-event><time datetime="${esc(e.date)}">${format(e.date)}</time><span>${evidence(e.source, e.text)}</span></div>`).join("")}</section>`;
+   ${Array.from(days, ([date, lines]) => `<div class=history-event><time datetime="${esc(date)}">${format(date)}</time><span>${lines.join("<br>")}</span></div>`).join("")}</section>`;
    })
    .join("")}
  ${inbound.length ? `<section class=org-mentions><h2>Mentioned in other histories</h2><p class=note>These references are separate from the incident count above.</p><p>${inbound.map(([n]) => link(n)).join(" · ")}</p></section>` : ""}`;

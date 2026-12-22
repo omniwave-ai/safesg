@@ -151,7 +151,7 @@ test("Every saved record resolves its own exposures, ratings, gaps and sources i
       if (g.score == null) assert(line.includes(esc(g.missing_reason)), r.id);
       else
         assert(
-          line.includes(esc(g.band)) && line.includes(g.score + "/100"),
+          line.includes(esc(g.band)) && section.includes("<dt>"+esc(g.group)+"</dt><dd>"+g.score+"/100</dd>"),
           r.id,
         );
       for (const source of g.sources) {

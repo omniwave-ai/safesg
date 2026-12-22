@@ -68,10 +68,12 @@ test("Each incident has one dated timeline, sourced assessments and a readable a
       for (const url of g.urls)
         assert(technical.includes('href="' + esc(url) + '"'), r.id);
     }
-    assert(
-      front.indexOf('class="ip-card"') < front.indexOf('class="reader"'),
-      r.id,
-    );
+    const impact = front.indexOf('class="ip-card"');
+    const guide = front.indexOf('href="#guide">Breach guide');
+    const advice = front.indexOf('class="reader"');
+    assert(impact >= 0 && guide > impact, r.id);
+    if (advice !== -1) assert(advice > impact && advice < guide, r.id);
+    assert(!front.includes("<h2>Breach guidance</h2>"), r.id);
     assert(!html.includes("undefined"), r.id);
   }
 });

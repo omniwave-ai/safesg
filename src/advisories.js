@@ -34,10 +34,14 @@ function advice(c) {
     "</div></details>"
   );
 }
-export function guidanceList(day) {
+export function guidanceList(day, type) {
+  const cards=activeGuidance(day).filter(c=>!type || (type==="customer" ? !!c.incident : !c.incident));
+  if(type==="customer"&&!cards.length)return "";
+
   return (
-    '<section class="guidance-list"><h2>Security advisories</h2>' +
-    activeGuidance(day).map(advice).join("") +
-    '<div class="guidance-links"><a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/">CSA advisories ↗</a><a href="https://www.csa.gov.sg/alerts-and-advisories/alerts/">Technical alerts ↗</a></div></section>'
+    '<section class="guidance-list"><h2>'+ (type==="customer"?"Customer alerts": "Security advisories") +'</h2>' +
+    cards.map(advice).join("") +
+    (type==="customer" ? "</section>" :
+    '<div class="guidance-links"><a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/">CSA advisories ↗</a><a href="https://www.csa.gov.sg/alerts-and-advisories/alerts/">Technical alerts ↗</a></div></section>')
   );
 }

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { records, release } from "../scripts/load.mjs";
 import { prepareHarm } from "../scripts/harm-scores.mjs";
 import { level, selectedHarm, selectedImpact } from "../src/selection.js";
-import { selectionCSV } from "../src/explorer.js";
+import { explorerPopulation, selectionCSV } from "../src/explorer.js";
 import { scoreColumn } from "../src/impact-view.js";
 import { harmGroups, harmVersion } from "../src/harm-label.js";
 import { tableCSV } from "../src/model.js";
@@ -44,7 +44,7 @@ test("An incident download preserves its selected columns, scope and archived so
         "organisation",
         "people",
         "qualifier",
-        "scope",
+        "scope","analysis_people","analysis_qualifier","analysis_basis",
         "edition",
         "through_sgt",
         "edition_record",
@@ -54,9 +54,10 @@ test("An incident download preserves its selected columns, scope and archived so
       ...rows.map((r) => [
         r.id,
         r.organisation,
+        explorerPopulation(r).people, explorerPopulation(r).qualifier, explorerPopulation(r).scope,
         r.profile.scale.people,
         r.profile.scale.qualifier,
-        r.geography.population_scope,
+        r.profile.scale.basis,
         release.version,
         release.through,
         editionIncident(r, release.version),

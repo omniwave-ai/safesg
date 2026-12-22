@@ -181,7 +181,7 @@ test("The saved page escapes fields, source labels and the complete JSON transcr
     },
     early,
   );
-  assert.match(html, /<h1>A &amp; B &quot;Holdings&quot;<\/h1>/);
+  assert.match(html, /<p class="snapshot-org">A &amp; B &quot;Holdings&quot;<\/p>/);
   assert.match(html, /<p>&lt;pending&gt;<\/p>/);
   assert.match(html, /Research &lt;desk&gt;/);
   assert.match(

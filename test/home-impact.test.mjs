@@ -51,7 +51,9 @@ test("First paint, compact timeline and full records show the same harm score an
     );
     assert.doesNotMatch(score, /\d/);
     const item = story(row, { library: {} });
-    assert.equal(item.includes("Potential harm · "), complete);
+    const partial = harmCoverage(record) === "partial";
+    assert.equal(item.includes("Potential harm · "), complete||partial);
+    if(partial)assert(item.includes("Potential harm · Partly assessed"));
     if (complete) assert(item.includes("Potential harm · " + score));
     if (!record.disclosed) continue;
     const render = (r) =>
@@ -66,7 +68,8 @@ test("First paint, compact timeline and full records show the same harm score an
     const html = render(row);
     assert.equal(html, render(record));
     assert(html.includes('href="' + incidentPath(record) + '"'));
-    assert.equal(html.includes('class="recent-rating"'), complete);
+    assert.equal(html.includes('class="recent-rating"'), complete||partial);
+    if(partial)assert(html.includes("Partly assessed"));
     if (complete) assert(html.includes("<span>Potential harm</span> " + score));
     assert(
       html.includes(`data-status="${record.status}">${record.status}</span>`),

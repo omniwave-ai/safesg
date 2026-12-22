@@ -7,7 +7,7 @@ import { records, archive, release, health } from "./load.mjs";
 import { format, select, fourWeeks, shift } from "../src/model.js";
 import { prepareHarm } from "./harm-scores.mjs";
 import { batchSize } from "../src/batches.js";
-import { timelineScore } from "../src/harm-label.js";
+import { level as timelineScore } from "../src/selection.js";
 import { orderRows, highlights, recentDays } from "../src/reading.js";
 
 prepareHarm(records);
@@ -318,7 +318,9 @@ try {
         .waitFor();
       await go("newsroom", 'a[href="#data?basis=pdpc"]');
     }
-    for (const section of ["about", "research"]) {
+    await go("about", ".resource-links");
+    for(const route of ["guide","notices","newsroom","research","contribute"]) assert(await p.isVisible(`.resource-links a[href="#${route}"]`));
+    for (const section of ["research"]) {
       await go(section, ".metric-lines dd");
       const readable = await p
         .locator(".metric-lines")
@@ -411,8 +413,7 @@ try {
     await p.waitForSelector("#rows .item");
     const links = p.locator(".followups a");
     if (await links.count()) {
-      const density = p.locator("#density");
-      assert.equal(await density.getAttribute("aria-expanded"), "false");
+      assert.equal(await p.locator("#density").count(),0);
       const alignedDates = async () => {
         const edges = await links.evaluateAll((rows) =>
           rows.map((row) =>
@@ -426,11 +427,7 @@ try {
         );
       };
       await alignedDates();
-      await density.click();
-      await alignedDates();
-      assert(await links.first().locator(".recent-effect").isVisible());
-      await density.click();
-      assert.equal(await density.getAttribute("aria-expanded"), "false");
+      for (const row of await links.all()) assert(await row.locator(".recent-effect").isVisible());
     }
 
     const search = p.getByRole("searchbox", { name: "Search incidents" });

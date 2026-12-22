@@ -6,7 +6,7 @@ export function editionIncident(r, edition) {
 }
 
 // The clipboard and its manual fallback both read .citation-text verbatim.
-export function recordCitation(r, edition) {
+export function recordCitation(r, edition, saved = false) {
   const pinned = editionIncident(r, edition);
   const file = `${origin}releases/${encodeURIComponent(edition)}/incidents.json`;
   const title = /[.!?]$/.test(r.title) ? r.title : r.title + ".";
@@ -15,7 +15,7 @@ export function recordCitation(r, edition) {
  <button type="button" class="copy-record">Copy citation</button>
  <span role="status"></span>
  <a class="citation-file" href="${file}">All incidents (JSON) ↓</a>
- <a class="citation-current" href="${esc(canonicalIncident(r))}">Current record</a>
+ ${saved ? "" : `<a class="citation-current" href="${esc(canonicalIncident(r))}">Current record</a>`}
  </details>`;
 }
 
@@ -28,10 +28,7 @@ export function jumpToRecordSection(event) {
     button.getAttribute("aria-controls"),
   );
   if (!area) return;
-  const disclosure = area.matches("details")
-    ? area
-    : area.querySelector("details");
-  if (disclosure) disclosure.open = true;
+  if (area.matches("details")) area.open = true;
   const target = area.querySelector("h2, summary");
   target.focus({ preventScroll: true });
   target.scrollIntoView({ block: "start" });

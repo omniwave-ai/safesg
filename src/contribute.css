@@ -52,7 +52,7 @@
 .contribution summary {
   cursor: pointer;
   padding-block: 10px;
-  color: #264f9b;
+  color: var(--blue);
   font-weight: 550;
 }
 .contribution .example summary {

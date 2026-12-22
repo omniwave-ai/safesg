@@ -157,6 +157,8 @@ async function check(browser, width, height) {
       await fit();
     }
     await p.goto(base + "#impact");
+    assert.equal(await p.locator("#impact-grid.labelled").count(),width<=540?1:0);
+    if(width<=540) await p.tap(".matrix-toggle");
     await p.tap(".matrix-toggle");
     await p.waitForSelector("#impact-grid.labelled");
     await fit();

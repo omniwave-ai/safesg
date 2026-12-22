@@ -88,9 +88,10 @@ export function profileDetail(r, cite) {
       : markets.length === 1
         ? "Singapore figure unknown"
         : "";
+  const sharedReason=groups.length>1 && groups[0].reason && groups.every(g=>g.reason===groups[0].reason) ? groups[0].reason : "";
   const rows = groups.map((a) => {
     const evidence = a.urls[0] ? cite(a.urls[0], "Exposure") : "";
-    return `<li>${a.band ? mark(a.band) : ""}<span>${esc(a.group)}${resets && a.group === "Account holders whose passwords were reset" ? " · " + number(resets.value) + " users" : ""}${evidence}${a.reason && (groups.length > 1 || r.status !== "Reported") ? `<small>${esc(a.reason)}</small>` : ""}</span></li>`;
+    return `<li>${a.band ? mark(a.band) : ""}<span>${esc(a.group)}${resets && a.group === "Account holders whose passwords were reset" ? " · " + number(resets.value) + " users" : ""}${evidence}${!sharedReason && a.reason && (groups.length > 1 || r.status !== "Reported") ? `<small>${esc(a.reason)}</small>` : ""}</span></li>`;
   });
   const sameLevel = common && new Set(groups.map((x) => x.band)).size === 1;
   const harm =
@@ -114,8 +115,9 @@ export function profileDetail(r, cite) {
   ${primary ? `<div class="market-summary">${primary}${scope ? `<div class="scope-label">${esc(scope)}</div>` : ""}</div>` : ""}
   ${subset}
   ${harm}
+  ${sharedReason ? `<p class="note">${esc(sharedReason)}</p>` : ""}
   ${!harm && !primary && !subset ? `<p>${esc(r.information.join(" · ") || r.category)}</p>` : ""}
-  ${possible && hasLevel ? `<p class="possible">What to watch for · ${esc(possible)}.</p>` : ""}
+  ${possible && possible!=="Loss of personal privacy" && hasLevel ? `<p class="possible">What to watch for · ${esc(possible)}.</p>` : ""}
   ${(facts.consequences || []).map((n) => `<p>${esc(n.label)}${cite(n.source, "Documented effect")}</p>`).join("")}
 </section>`;
 }
@@ -138,7 +140,6 @@ export function assessmentDetail(r, cite) {
 }
 
 export const methodology = `<h1>Methodology</h1>
-<p>We follow each Singapore-linked case over time. Updates keep the same ID. Retailers with separate customer notices can share a supplier breach. We keep the original sources, dates and units so you can check what a figure means.</p>
 <h2>What counts as an incident?</h2>
 <p>We include documented loss of access, alteration, loss or exposure of personal data and credible reports of possible exposure involving people in Singapore, a Singapore organisation or a local service. General warnings, unsupported claims and outages alone are excluded.</p>
 <details class="explain"><summary>Evidence labels and examples</summary>
@@ -195,8 +196,15 @@ export function scoreColumn(r) {
 
 const rangeLabel = (i) =>
   bands[i][0] === "Unknown"
-    ? "No count"
+    ? "Unclassified"
     : bands[i][2].replace("100k", "100,000");
+
+function rangeHeading(i) {
+  const label = rangeLabel(i);
+  const full = label === "Unclassified" ? "Size unclassified" : label + (i === 0 ? " person" : " people");
+  const compact = label === "Unclassified" ? "No band" : label.replace("100,000–999,999","100k–999k").replace("10,000–99,999","10k–99k").replace("1 million+","1m+");
+  return `<th scope="row" aria-label="${full}"><span class="row-size">${label.replace("–","–<wbr>")}</span><span class="row-short">${compact.replace("–","–<wbr>")}</span><span class="row-people">${full}</span></th>`;
+}
 
 export function impactPage(
   root,
@@ -216,12 +224,12 @@ export function impactPage(
   let sector = sectors.includes(params.sector) ? params.sector : "";
   let measure = params.measure === "reported" ? "reported" : "people";
   let detail = params.detail === "1" || /^g[0-9]+$/.test(params.pick || "");
-  let labelled = false;
+  let labelled = window.matchMedia("(max-width: 540px)").matches;
   let largest = params.sort === "largest";
   let choice = params.pick || "",
     more = params.more === "1";
   root.innerHTML = `<section class="intro ip-intro">
- <h1>Scope and impact</h1><p>Compare the number of people affected with the potential harm to one person. Counts can include people outside Singapore.</p></section>
+ <h1>Scope and impact</h1><p>Compare the number of people affected with the potential harm to one person. Counts may include people outside Singapore.</p></section>
  <div class="ip-controls"><div class=views>${Object.entries(modes)
    .map(([k, label]) => `<button data-mode="${k}">${label}</button>`)
    .join("")}</div>
@@ -303,7 +311,7 @@ export function impactPage(
         add(
           cell(i, j),
           (k === "Unknown"
-            ? "No count"
+            ? "Unclassified"
             : rangeLabel(i) + (i === 0 ? " person" : " people")) +
             " · " +
             label,
@@ -388,7 +396,7 @@ export function impactPage(
     const geo = `<section class="ip-geo" aria-labelledby="where"><div class="geo-layout"><div>
     <h2 id="where">Who was affected?</h2>
     <div class="views" role="group" aria-label="Geographic measure"><button data-measure="people" aria-pressed="${measure === "people"}">People</button><button data-measure="reported" aria-pressed="${measure === "reported"}">Reported figures</button></div>
-    <p>${measure === "people" ? `Sources give a count or estimate for <b>${count} of ${N}</b> incidents. A Singapore service can include overseas users.` : `Figures may refer to accounts, bookings or records.`}</p>
+    <p>${measure === "people" ? `We can assign a size range to <b>${count} of ${N}</b> incidents. A Singapore service can include overseas users.` : `Figures may refer to accounts, bookings or records.`}</p>
     <button class="geo-local" data-key="gLocal" ${localRows.length ? "" : "disabled"}>See Singapore figures and subsets · <b>${add("gLocal", "Singapore figures and subsets", localRows)}</b> ↗</button>
     <button class="geo-save">All geography data (CSV) ↓</button></div>
     <div class="geo-bars"><div class=k>Incidents by scope</div>${sets.map(({ id, label, list }) => bar(id, label, list, peak)).join("")}
@@ -414,13 +422,13 @@ export function impactPage(
         : impact(r);
     };
     const matrix = `<section class="ip-matrix"><h2>People affected and potential harm</h2>
-   <p class="ip-summary" role="status"><b>${N} incidents</b> · ${count} with a headcount · ${rated} with at least one harm rating</p>
+   <p class="ip-summary" role="status"><b>${N} incidents</b> · ${count} with a size range · ${rated} with at least one harm rating</p>
+   <div class="ip-key"><span>Fewer <i></i> More incidents</span><span><em></em> Unclassified size or no rating</span></div>
    <button class="matrix-toggle" aria-controls="impact-grid">View as labelled rows</button>
    <table id="impact-grid" aria-label="Incidents by number of people and potential privacy harm"><thead><tr><th scope=col>People</th>${columns.map(([, label, short]) => `<th scope=col aria-label="${label}">${short ? `<span class=matrix-long>${label}</span><span class=matrix-short>${short}</span>` : label}</th>`).join("")}</tr></thead>
-   <tbody>${bands.map((_, i) => `<tr><th scope=row>${rangeLabel(i).replace("–", "–<wbr>")}</th>${grid[i].map((n, j) => tile(n, i, j)).join("")}</tr>`).join("")}</tbody></table>
-   <div class="ip-key"><span>Fewer <i></i> More incidents</span><span><em></em> Missing count or rating</span></div>
+   <tbody>${bands.map((_, i) => `<tr>${rangeHeading(i)}${grid[i].map((n, j) => tile(n, i, j)).join("")}</tr>`).join("")}</tbody></table>
    <details class="explain"><summary>How to read the chart</summary>
-   <p>Each incident appears once. The rows use reported headcounts, including estimates. The columns show how serious the consequences could be for one person. Select a cell to see the incidents.</p>
+   <p>Each incident appears once. Rows use counts or estimates. A minimum that could fall into several ranges stays unclassified. Open the incident for the reported figure. The columns show how serious the consequences could be for one person. Select a cell to see the incidents.</p>
    <p><b>Different levels</b> means the harm rating varies with the details exposed. <b>Partly assessed</b> means we could rate only some exposures. <b>No rating</b> means no current assessment is available.</p>
    <p><a href="${origin + personalHarmPath}">How SafeSG rates harm →</a></p></details><div data-result="m"></div></section>`;
     body.innerHTML =

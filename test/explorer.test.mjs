@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { listed, selectionCSV, sortData } from "../src/explorer.js";
+import { explorerPopulation, listed, selectionCSV, sortData } from "../src/explorer.js";
 import { records } from "../scripts/load.mjs";
 
 test("One listed date per incident, disclosure before a later decision", () => {
@@ -19,7 +19,7 @@ test("One listed date per incident, disclosure before a later decision", () => {
 test("People sort numerically with missing values last in both directions", () => {
   for (const desc of [true, false]) {
     const sorted = sortData(records, "people", desc).map(
-      (r) => r.profile.scale.people,
+      (r) => explorerPopulation(r).people,
     );
     const known = sorted.filter((v) => v != null);
     assert.deepEqual(
@@ -40,7 +40,7 @@ test("Filtered export keeps IDs, measurement scope, qualifiers and date basis", 
   const [header, first, second] = out.trimEnd().split("\r\n");
   assert.equal(
     header,
-    '"id","organisation","listed","people","basis","qualifier","scope"',
+    '"id","organisation","listed","people","basis","qualifier","scope","analysis_people","analysis_qualifier","analysis_basis"',
   );
   assert(first.includes('"","Disclosure"'));
   assert(second.includes('"1700000","Disclosure","about"'));
@@ -51,4 +51,19 @@ test("Filtered export keeps IDs, measurement scope, qualifiers and date basis", 
     ),
     `"id","organisation"\r\n"sample","'=1,""a"""\r\n`,
   );
+});
+
+test("Explorer shows confirmed lower bounds without reclassifying the Impact chart", () => {
+  for (const r of records) {
+    const v = explorerPopulation(r);
+    if (r.profile.scale.basis === "Lower bound only") {
+      assert.equal(v.people,r.impact.value);
+      assert.equal(v.scope,r.impact.scope);
+      assert.equal(v.qualifier,r.impact.qualifier);
+      assert.equal(r.profile.scale.people,null);
+    } else assert.equal(v.people,r.profile.scale.people);
+  }
+  const yoga=records.find(r=>r.id==="SG-3372");
+  assert.deepEqual(explorerPopulation(yoga), {people:58,qualifier:"at least",scope:"Unknown"});
+  assert.match(selectionCSV([yoga],["people"]), /"58","at least","Unknown","","","Lower bound only"/);
 });

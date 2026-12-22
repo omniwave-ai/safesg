@@ -9,6 +9,13 @@ import { harmCoverage, harmGroups } from "./harm-label.js";
 
 // Labels, sort keys, field coverage and selected CSVs use the same projection.
 export const listed = listingDate;
+// A confirmed minimum can be useful even when it spans several size bands.
+export function explorerPopulation(r) {
+  const {scale}=r.profile;
+  if(scale.basis==="Lower bound only" && r.impact)
+    return {people:r.impact.value, qualifier:r.impact.qualifier, scope:r.impact.scope};
+  return {people:scale.people,qualifier:scale.qualifier,scope:r.geography.population_scope};
+}
 const columns = [
   [
     "organisation",
@@ -42,15 +49,15 @@ const columns = [
     "people",
     "People",
     "Number",
-    (r) => r.profile.scale.people,
-    "Reported people, with estimates and minimums identified. The CSV always includes the qualifier and population scope with this number. Counts can overlap.",
+    (r) => explorerPopulation(r).people,
+    "Reported people, with estimates and minimums identified. The CSV always includes the qualifier and population scope with this number. Counts can overlap. The CSV’s analysis_people column keeps the count used for the Impact chart. Some minimums span several size ranges.",
   ],
   [
     "scope",
     "Population scope",
     "Category",
-    (r) => r.geography.population_scope,
-    "Where the people count applies. A Singapore service can have users abroad. Other figures only means a different unit was reported.",
+    (r) => explorerPopulation(r).scope,
+    "Where the people count applies. A Singapore service can have users abroad. Other figures only means the source gives another measure or the number affected remains uncertain.",
   ],
   [
     "sources",
@@ -126,7 +133,7 @@ const columns = [
     "qualifier",
     "Qualifier",
     "Category",
-    (r) => r.profile.scale.qualifier,
+    (r) => explorerPopulation(r).qualifier,
     "Indicates whether the reported headcount is exact, approximate or a minimum.",
   ],
 ].map(([key, label, type, value, description]) => ({
@@ -175,7 +182,12 @@ export function selectionCSV(rows, keys, context) {
     fields.add("scope");
   }
   const selected = [...fields].map((k) => byKey.get(k)).filter(Boolean);
-  return selectedIncidents(rows, selected, context);
+  if(fields.has("people")) selected.push(
+   {key:"analysis_people",value:r=>r.profile.scale.people},
+   {key:"analysis_qualifier",value:r=>r.profile.scale.qualifier},
+   {key:"analysis_basis",value:r=>r.profile.scale.basis}
+ );
+ return selectedIncidents(rows, selected, context);
 }
 function display(c, r) {
   const val = c.value(r);
@@ -184,7 +196,7 @@ function display(c, r) {
   if (c.type === "Date") return format(val);
   if (c.key === "scope") return esc(scopeLabel(val));
   if (c.key === "people") {
-    const prefix = r.profile.scale.qualifier;
+    const prefix = explorerPopulation(r).qualifier;
     return (
       (prefix && prefix !== "exact" ? esc(prefix) + " " : "") +
       val.toLocaleString("en-SG")
@@ -241,7 +253,8 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
  <div id=selection-citation class=dataset-citation hidden>
  <p class=citation-text>${citationSource(release)}<span id=selection-description></span></p>
  <button id=copy-citation>Copy citation</button><span id=cite-result role=status></span>
- <p>Each incident can affect several groups. The ratings file includes every group in the matching incidents, even if you filter by one level. A blank score means we have no rating for that group.</p>
+ </div>
+ <div id="rating-download"><p>Each incident can affect several groups. The ratings file includes every group in the matching incidents, even if you filter by one level. A blank score means we have no rating for that group.</p>
  <button id=dexport-ratings>Harm ratings (CSV) ↓</button>
  </div>
  <div class="data-filters filter-row">
@@ -253,7 +266,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
  <select aria-label="Sector" id=dsector><option value="">All sectors</option>${options(unique(records.map((r) => r.sector)))}</select>
  <select aria-label="Date basis" id=dbasis><option value="">All records</option><option value="disclosure">Has disclosure</option><option value="pdpc">PDPC date used</option><option value="both">Both dates</option></select>
  <select aria-label="Potential harm" id=dseverity><option value="">All ratings</option>${options(["Very high", "High", "Moderate", "Limited"])}<option value="none">No rating</option></select>
- <select aria-label="Population scope" id=dscope><option value="">All populations</option>${options(unique(records.map((r) => r.geography.population_scope)), scopeLabel)}</select>
+ <select aria-label="Population scope" id=dscope><option value="">All populations</option>${options(unique(records.map((r) => explorerPopulation(r).scope)), scopeLabel)}</select>
  </div></div>
  <div id="dactive"></div>
  <div class="data-tools split"><span id=dcount role=status></span>
@@ -269,6 +282,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
  </div></div></div>
  <div id=data-result></div>
  <div class="data-pager split"><span id=drange></span><div><button id=dprev aria-label="Previous page">←</button><span id=dpage></span><button id=dnext aria-label="Next page">→</button></div></div>`;
+  const ratingExport=el("dexport-ratings");
   const controls = {
     q: el("dq"),
     year: el("dyear"),
@@ -417,7 +431,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
           dated(r) &&
           (!year || listed(r).startsWith(year)) &&
           (!sector || sector === r.sector) &&
-          (!scope || scope === r.geography.population_scope) &&
+          (!scope || scope === explorerPopulation(r).scope) &&
           (!severity ||
             (severity === "none"
               ? harmCoverage(r) === "none"
@@ -468,7 +482,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
     el("column-steps").hidden = !total || keys.length <= 2;
     el("export-view").disabled = !filtered.length;
     el("export-view").hidden = view !== "table";
-    el("dexport-ratings").disabled = !filtered.length;
+    ratingExport.disabled = !filtered.length;
     const filters = Object.values(controls)
       .filter((c) => c.value)
       .map((c) =>
@@ -485,7 +499,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
         ")."
       : "";
     el("cite-result").replaceChildren();
-    root.querySelector(".data-pager").hidden = view === "fields" || !total;
+    root.querySelector(".data-pager").hidden = view === "fields" || pages <= 1;
     el("drange").textContent =
       `${start + 1}–${end} of ${total} ${view === "history" ? "changes" : "rows"}`;
     el("dpage").textContent = `Page ${page} of ${pages}`;
@@ -585,7 +599,7 @@ export function mountExplorer(root, { records, release, p, pack, download }) {
         ? "View ID copied. Append it to the SafeSG file address to reopen this view."
         : "Link copied.",
     );
-  el("dexport-ratings").onclick = () =>
+  ratingExport.onclick = () =>
     download(
       "safesg-" + release.version + "-ratings.csv",
       selectedHarm(filtered, { release, hash }),

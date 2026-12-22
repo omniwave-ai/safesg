@@ -14,7 +14,7 @@
   min-width: var(--control-size);
   min-height: var(--control-size);
   padding: 0 2px;
-  color: #1c55b7;
+  color: var(--blue);
   font-size: var(--label-size);
   font-weight: 550;
   border-radius: 4px;
@@ -57,7 +57,7 @@
 }
 #record-evidence li > a,
 #record-corrections p a {
-  color: #1c55b7;
+  color: var(--blue);
   font-weight: 550;
 }
 #record-evidence li .note {
@@ -69,7 +69,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 16px;
-  color: #1c55b7;
+  color: var(--blue);
   font-size: var(--meta-size);
 }
 .revision-links .cite {

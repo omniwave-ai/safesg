@@ -60,7 +60,6 @@ const store = catalogue(payload);
 const { through } = release,
   content = $("content"),
   end = format(through);
-let compactRecent = true;
 const recentDay = () =>
   location.protocol === "file:"
     ? release.updates_through || through
@@ -272,6 +271,57 @@ function renderCoverage() {
   if (focused) panel.querySelector("summary")?.focus({ preventScroll: true });
 }
 window.addEventListener("safesg-scan", renderCoverage);
+// Replace listeners with the plot on every filter change. A tap selects
+// normally. Dragging previews the nearest non-empty period before release.
+function bindChartNavigation(chart) {
+ const plot=chart.querySelector(".plot");
+ const bars=[...plot.querySelectorAll(".day:enabled")];
+ if(!bars.length)return;
+ const hint=document.createElement("output");
+ hint.className="chart-preview";
+ hint.hidden=true;
+ chart.append(hint);
+ const show=(bar)=>{
+   hint.textContent=bar.getAttribute("aria-label");
+   hint.hidden=false;
+   plot.querySelector(".preview")?.classList.remove("preview");
+   bar.classList.add("preview");
+ };
+ const clear=()=>{hint.hidden=true;plot.querySelector(".preview")?.classList.remove("preview")};
+ plot.onfocusout=clear;
+ plot.onkeydown=e=>{
+   const i=bars.indexOf(e.target);
+   const next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:bars.length-1}[e.key];
+   if(i<0||next===undefined)return;
+   e.preventDefault();
+   const bar=bars[Math.min(bars.length-1,Math.max(0,next))];
+   bar.focus({preventScroll:true});
+   show(bar);
+ };
+ let start,selected;
+ plot.onpointerdown=e=>{
+   if(e.pointerType==="mouse"||!e.isPrimary)return;
+   start=e.clientX;
+ };
+ plot.onpointermove=e=>{
+   if(!e.isPrimary||start==null||(!selected&&Math.abs(start-e.clientX)<6))return;
+   plot.setPointerCapture(e.pointerId);
+   const distance=b=>{const box=b.getBoundingClientRect();return Math.abs(box.x+box.width/2-e.clientX)};
+   selected=bars.reduce((a,b)=>distance(a)<=distance(b)?a:b);
+   show(selected);
+ };
+ plot.onpointercancel=()=>{start=selected=null;clear()};
+ plot.onpointerup=e=>{
+   if(!e.isPrimary)return;
+   start=null;
+   if(selected){
+     const bar=selected;
+     selected=null;
+     clear();
+     bar.click();
+   }
+ };
+}
 function relatedMatch(r, query) {
   if (!query.trim()) return "";
   const match = matchNames([r], query);
@@ -316,8 +366,11 @@ function article(page, p) {
       finder.oninput();
     }
   }
-  if (page === "data")
+  if (page === "data") {
     mountExplorer($("explorer"), { records, release, p, pack, download });
+    const files=content.querySelector(".all-files");
+    files.querySelector("summary").after($("rating-download"));
+  }
   for (const item of content.querySelectorAll("[data-publisher]")) {
     item.ontoggle = () => {
       if (!item.open || item.querySelector("p")) return;
@@ -690,7 +743,7 @@ function directory(page, p, resume) {
  ${patterns ? "" : "<h2 class=timeline-heading>Timeline</h2>"}<div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
  <div id="chart"></div>
  <div class="tools filter-row">${searchBox()}
- <button id=filters aria-expanded="false" aria-controls="timeline-filters" aria-label="More filters">ICON_FilterLines</button>
+ <button id=filters aria-expanded="false" aria-controls="timeline-filters" aria-label="More filters">Filters</button>
  <div id=timeline-filters>
  <select id=basis aria-label="Date basis">${modes
    .map(
@@ -724,19 +777,6 @@ function directory(page, p, resume) {
     rows = $("rows"),
     chart = $("chart");
   const intro = content.querySelector(".intro");
-  const density = $("density");
-  if (density) {
-    density.hidden = false;
-    const updateDensity = () => {
-      density.textContent = compactRecent ? "Expand" : "Compact";
-      density.setAttribute("aria-expanded", String(!compactRecent));
-    };
-    updateDensity();
-    density.onclick = () => {
-      compactRecent = !compactRecent;
-      updateDensity();
-    };
-  }
   const chips = $("active-filters");
   if (patterns)
     intro.append(content.querySelector(".tools"), chips, $("earlier"));
@@ -937,6 +977,7 @@ function directory(page, p, resume) {
         }
       };
     });
+    bindChartNavigation(chart);
     if (!q.value && !bin && chart.offsetHeight)
       move(".bar", { scaleY: [0, 1] }, 0.32);
     rows.innerHTML = "";
@@ -964,7 +1005,7 @@ function directory(page, p, resume) {
       rows.innerHTML =
         outside.length || more.length
           ? ""
-          : `<p>${q.value.trim() ? 'We couldn’t find a public report matching this search and its filters. Try another name or <a href="#contribute">share a public source</a>.' : "No incidents match your filters."} <button class="clear-empty">Reset filters</button></p>`;
+          : `<p><a href="#contribute">Share a public source</a> <button class="clear-empty">Reset filters</button></p>`;
       const empty = rows.querySelector(".clear-empty");
       if (empty)
         empty.onclick = () => {

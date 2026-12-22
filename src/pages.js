@@ -100,7 +100,7 @@ export function incidentTitle(r) {
 }
 
 export const guide = `<h1>What to do after a data breach in Singapore</h1>
-<p>Start with the information that was exposed. If you’ve lost money or given a scammer access to your bank account, <a href="https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/">call your bank immediately</a> and <a href="https://eservices1.police.gov.sg/phub/eservices/landingpage/police-report">make a police report</a>.</p>
+<p>If you’ve lost money or given a scammer access to your bank account, <a href="https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/">call your bank immediately</a> and <a href="https://eservices1.police.gov.sg/phub/eservices/landingpage/police-report">make a police report</a>.</p>
 <h2>Check the notice</h2>
 <p>Open the organisation’s app or type its address yourself. <a href="#notices">Find the company notice</a> and check which service, dates and customers it covers. An incident affecting a company doesn’t tell you whether your own record was involved.</p>
 <h2>If your contact details were exposed</h2>

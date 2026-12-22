@@ -17,19 +17,12 @@ export const editorial = `<h2>Who is responsible?</h2>
 export function aboutPage(downloads = true) {
   return `<div class="resource-page">
   <h1>About SafeSG</h1>
-  <p>SafeSG is an open-source project documenting data breaches linked to Singapore. Our aim is to help anyone check what happened, understand who may be affected and decide what to do next.</p>
-  <p>A regulator may publish findings years after a company warns customers. We connect those reports so you can see what people knew at the time and what changed.</p>
-  <h2>How you can use SafeSG</h2>
-  <dl class="metric-lines">
-    <div><dt><a href="#notices">Check a notice</a></dt><dd>Find the service involved and see <a href="#guide">what you can do</a> if your information was exposed.</dd></div>
-    <div><dt><a href="#newsroom">Cite an incident</a></dt><dd>Follow a claim to its source and give your editor a link to the version you used.</dd></div>
-    <div><dt><a href="#research">Study the data</a></dt><dd>Download the data, reproduce a published finding or test a question of your own.</dd></div>
-    <div><dt><a href="#contribute">Check one fact</a></dt><dd>Help verify a date or a figure with a public source. You can contribute without writing code or joining GitHub.</dd></div>
-  </dl>
+  <p>SafeSG is an open-source register of data breaches linked to Singapore. A company may warn customers years before a regulator publishes its findings. We put both accounts on one timeline so anyone can check what changed.</p>
+  <div class="resource-links"><a href="#notices">Check a notice</a><a href="#guide">Get help after a breach</a><a href="#newsroom">Cite an incident</a><a href="#research">Study the data</a><a href="#contribute">Check one fact</a></div>
   <h2>What the register covers</h2>
   <p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. Some incidents never become public. Our <a href="#sources">sources and coverage</a> explain why the register cannot give a national total.</p>
   <h2>How we work</h2>
-  <p>We check company notices, filings, reporting and regulatory decisions. Codex checks original sources and earlier cases before publishing confirmed incidents or corrections. A person reviews outside contributions and uncertain cases. You can <a href="#releases">compare saved editions</a> and see the evidence for each correction.</p>
+  <p>Codex checks company notices, filings, news reports and regulatory decisions against earlier cases before publishing confirmed incidents or corrections. A person reviews outside contributions and uncertain cases. You can <a href="#releases">compare saved editions</a> and see the evidence for each correction.</p>
   <p>Our <a href="#method">methodology</a> draws on <a href="https://verisframework.org/incident-desc.html">VERIS</a> to describe who did what, which systems were involved and what was affected. Its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired our approach to contributions. SafeSG uses its own format.</p>
   <p>01 Digital supports SafeSG. We have no government affiliation.</p>
   <p><a href="https://github.com/omniwave-ai/safesg">Open-source code on GitHub</a> · <a href="#data">Open data and licences</a>${downloads ? ' · <a href="offline.html" download>Offline edition</a> · <a href="THIRD-PARTY.txt">Credits</a>' : ""}</p>
@@ -43,7 +36,6 @@ export function newsroom(records, release, base = "") {
   const example = records.find((r) => r.id === "SG-3225");
   return `<div class="resource-page">
   <h1>For journalists</h1>
-  <p>Follow a claim to its original source and cite the version your editor can check.</p>
   <div class="resource-links"><a href="#register?days=0">Find an incident →</a><a href="#organisations">Check an organisation →</a></div>
   <h2>Which number can I report?</h2>
   <p>Of the ${records.length} listings through ${format(release.through)}, <a href="#data?basis=disclosure"><b>${disclosures}</b> use the first public report we could verify</a>. For the <a href="#data?basis=pdpc">other <b>${records.length - disclosures}</b></a>, we use the date the PDPC published its findings.</p>

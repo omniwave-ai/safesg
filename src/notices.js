@@ -115,7 +115,10 @@ export function noticeInformation(r, cite) {
   if (!n?.what) return "";
   return `<details class="notice-information"><summary>Which details were involved?</summary><p>${esc(n.what)}</p><div class="refs">${n.sources.map((url) => cite(url, "Information involved")).join("")}</div></details>`;
 }
-export function noticeDetail(r, cite) {
+export function noticeDetail(r, cite, edition) {
+  // Use the edition day so a saved build reads the same offline.
+  const day = r.disclosed || r.regulatory?.published;
+  const historical = day && edition && day.slice(0,10) < shift(edition.slice(0,10),-365);
   const n = reviews[r.id];
   const who = remainingNotice(r, n?.who);
   const steps = guidance(r);
@@ -123,14 +126,16 @@ export function noticeDetail(r, cite) {
   // The incident may have several notices. Choose from the sources for
   // this particular advice, so a later update can point to its own help page.
   const refs = n && (who || n.action || n.help) ? helpLink(r, n, cite) : "";
-  return `<section class="reader"><h2>What you can do</h2>
+  const links = `<p class="note"><a href="#guide">Breach guide</a> · ${link("csa", "CSA advice")}</p>`;
+  if (historical && !(who || n?.action || n?.help)) return links;
+  return `<section class="reader"><h2>${historical ? "Advice at the time" : "What you can do"}</h2>
    ${who ? `<p>${esc(who)}</p>` : ""}
    ${n?.action ? `<p>${esc(n.action)}</p>` : ""}
    ${n?.help ? `<p>${esc(n.help)}</p>` : ""}
    ${refs ? `<div class="refs">Check the source ${refs}</div>` : ""}
-   ${n?.action ? `<details class="extra-steps"><summary>More precautions from SafeSG</summary>${list}</details>` : `<div class="steps"><strong>SafeSG’s advice</strong>${list}</div>`}
-   ${help}
-   <p class="note"><a href="#guide">Breach guide</a> · ${link("csa", "CSA advice")}</p>
+   ${historical ? "" : n?.action ? `<details class="extra-steps"><summary>More precautions from SafeSG</summary>${list}</details>` : `<div class="steps">${list}</div>`}
+   ${historical ? "" : help}
+   ${links}
   </section>`;
 }
 export function noticeData(records) {
@@ -175,12 +180,11 @@ export function noticesPage(records) {
         a.id.localeCompare(b.id),
     );
   return `<div class="notice-page"><h1>Advice &amp; notices</h1>
- <p class=lead>Find a company notice and see what you can do.</p>
  <div class="filter-row notice-search">${searchBox("notice-finder", "by organisation, service or incident ID")}</div>
  ${help}
  <div id="notice-matches" aria-live="polite"></div>
  <div id="notice-browser">
- ${guidanceList()}
+ ${guidanceList(undefined,"customer")}
  <h2>Incident notices</h2>
- ${showcase.map((r) => `<a class="notice-row" href="#${r.id}?from=notices">${brand(r)}<span><b>${esc(r.organisation)}</b><small>${r.disclosed ? "Disclosed" : "PDPC"} ${format(dateOf(r))}</small></span><span>${r.notified ? "First notice · " + format(r.notified) : "View incident"} →</span></a>`).join("")}</div></div>`;
+ ${showcase.map((r) => `<a class="notice-row" href="#${r.id}?from=notices">${brand(r)}<span><b>${esc(r.organisation)}</b><small>${r.disclosed ? "Disclosed" : "PDPC"} ${format(dateOf(r))}</small></span><span>${r.notified ? "First notice · " + format(r.notified) : "View incident"} →</span></a>`).join("")}${guidanceList(undefined,"technical")}</div></div>`;
 }

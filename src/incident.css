@@ -18,7 +18,7 @@
   font-size: var(--meta-size);
 }
 .detail h1 {
-  font-size: clamp(1.875rem, 1.38rem + 2vw, 2.875rem);
+  font-size: var(--title-size);
   line-height: 1.12;
   margin: 10px 0 8px;
 }
@@ -185,9 +185,6 @@
   }
   .detail .ip-title {
     column-gap: 8px;
-  }
-  .detail .ip-title h2 {
-    font-size: 1.25rem;
   }
   .exposure-list li,
   .single-level {

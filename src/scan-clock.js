@@ -145,7 +145,11 @@ function retireAdvice() {
       refreshRecent(block, first, day);
   }
   for (const card of document.querySelectorAll(".safety-note[data-until]")) {
-    if (card.dataset.until < day) card.remove();
+    if (card.dataset.until < day) {
+      const section = card.closest(".guidance-list");
+      card.remove();
+      if (section && !section.querySelector(".safety-note, .guidance-links")) section.remove();
+    }
   }
 }
 retireAdvice();

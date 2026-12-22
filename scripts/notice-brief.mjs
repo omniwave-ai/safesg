@@ -40,13 +40,13 @@ export function noticeSample(version = noticeEdition) {
     reviewed: rows.filter((row) => row.review).length,
   };
 }
-export function buildNoticeBrief(write, footer) {
+export function buildNoticeBrief(write, footer, nav="") {
   const { version, rows, start, end, action, help, reviewed } = noticeSample();
   if (rows.length !== 19 || reviewed !== 19 || action !== 18 || help !== 12)
     throw Error("Check the saved notice review and copy");
   const archive = origin + "releases/" + version + "/";
   const url = origin + noticeBriefPath;
-  const title = "Could readers find help after a breach?";
+  const title = "12 of 19 SafeSG entries told readers where to get help";
   const description =
     "A four-week check of the guidance SafeSG published alongside 19 Singapore-linked data breach disclosures.";
   const evidence = (id) => archive + "incidents/" + id;
@@ -86,8 +86,9 @@ export function buildNoticeBrief(write, footer) {
   <title>${title} · SafeSG</title><meta name="description" content="${description}"><link rel="canonical" href="${url}">
   <link rel="alternate" type="application/rss+xml" title="SafeSG updates" href="/updates.xml">
   <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", name: title, description, url, isBasedOn: archive + "manifest.json" })}</script>
-  <link rel="stylesheet" href="/style.css"><main class="wrap"><article class="resource-page">
-  <a href="/research">← SafeSG research</a>
+  <link rel="stylesheet" href="/style.css">${nav}<main class="wrap"><article class="resource-page">
+  <a class="return" href="/research">← Research</a>
+  <p class="k">Notice review · ${format(start, false)} to ${format(end)}</p>
   <h1>${title}</h1>
   <p>From ${format(start, false)} to ${format(end)}, SafeSG recorded ${rows.length} public disclosures. We suggested a step readers could take in ${action} entries. In ${help}, we also told readers where to ask for help.</p>
   <p>These counts describe what readers could find in <a href="${archive}manifest.json">SafeSG edition ${version}</a>. They include our own suggestions. A blank entry tells us nothing about what a company may have told customers privately.</p>
