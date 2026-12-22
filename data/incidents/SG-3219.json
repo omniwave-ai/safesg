@@ -6,8 +6,8 @@
     "ITMA"
   ],
   "sector": "Community",
-  "title": "Association email disclosed information about 28 people",
-  "summary": "The association accidentally shared personal information in an email. The PDPC issued a warning over its handling of the data.",
+  "title": "Study trip email exposed passport numbers of 28 delegates",
+  "summary": "ITMA forwarded an email from its travel provider to all 49 delegates on a study trip. An attachment listed 28 delegates’ full names, sex, nationalities, dates of birth and passport numbers. ITMA apologised to the 28 and asked all 49 recipients to delete the list.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -22,7 +22,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2017-08-10",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -36,13 +36,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore",
-      "published": "2018-05-13"
+      "published": "2018-05-13",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 to 4 date the forwarded email and the report to the PDPC to 10 August 2017. The association contacted the delegates directly."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
+    "actor": "Internal",
+    "action": "Error",
     "asset": "Email",
     "attributes": [
       "Confidentiality"
@@ -50,12 +52,18 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore",
+        "label": "The attachment contained details of 28 people. The larger figure of 49 counts everyone who received it."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -111,6 +119,42 @@
       "field": "regulatory",
       "reason": "Paragraph 1 dates the association’s report to the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.9",
+      "reason": "The decision identifies the passport details in the attachment and distinguishes the 28 people listed from the 49 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.9",
+      "reason": "The decision identifies the passport details in the attachment and distinguishes the 28 people listed from the 49 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-20.9",
+      "reason": "Paragraph 3 dates the forwarded email to 10 August 2017.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.9",
+      "reason": "The decision identifies the passport details in the attachment and distinguishes the 28 people listed from the 49 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.9",
+      "reason": "The decision identifies the passport details in the attachment and distinguishes the 28 people listed from the 49 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.9",
+      "reason": "The decision identifies the passport details in the attachment and distinguishes the 28 people listed from the 49 recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
     }
   ],
   "geography": {
@@ -120,5 +164,15 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "People named in the association’s email"
-  }
+  },
+  "figures": [
+    {
+      "value": 49,
+      "unit": "recipients",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Delegates who received the attachment",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-information-technology-management-association-singapore"
+    }
+  ]
 }

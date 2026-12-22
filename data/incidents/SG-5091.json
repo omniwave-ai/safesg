@@ -7,7 +7,7 @@
   ],
   "sector": "Housing",
   "title": "SnappyHouse exposed identity documents online",
-  "summary": "The property service made a passport image and 30 other identification documents available to the public.",
+  "summary": "Anyone could view identity documents for 31 people on SnappyHouse. One user had uploaded a passport image as a profile picture. Another 30 users had submitted documents to verify their identities.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -38,10 +38,18 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-dimsum-property",
-      "published": "2018-08-20"
+      "published": "2018-08-20",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 to 5 distinguish the passport photo from the verification documents. A member of the public complained on 9 May 2018. The decision gives no exact date when the files first became public."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2018-05-24",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-dimsum-property",
+      "text": "Dimsum Property took SnappyHouse offline."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -60,8 +68,8 @@
     "facts": {
       "distribution": "Publicly disclosed",
       "scope_note": {
-        "label": "The decision establishes that 31 people had identity documents accessible to the public. It does not count the people who viewed them.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-dimsum-property"
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-dimsum-property",
+        "label": "The details varied by document. They included names, photographs, addresses, identity or passport numbers, dates and places of birth, nationality and a thumbprint."
       }
     },
     "scale": {
@@ -114,6 +122,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-dimsum-property",
       "reason": "People whose identity documents were exposed on SnappyHouse. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC distinguishes the profile picture from the 30 verification documents and describes the details they revealed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-dimsum-property"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-20.9",
+      "reason": "Paragraph 4 dates the removal of the website to 24 May 2018.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-dimsum-property"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC distinguishes the profile picture from the 30 verification documents and describes the details they revealed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-dimsum-property"
     }
   ],
   "geography": {

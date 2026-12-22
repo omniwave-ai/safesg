@@ -4,8 +4,8 @@
   "organisation": "SAP Asia",
   "related": [],
   "sector": "Technology",
-  "title": "Former staff information sent to unintended recipients",
-  "summary": "The regulator found that information about former employees went to people who should not have received it.",
+  "title": "SAP Asia emailed former employees other people’s payslips",
+  "summary": "SAP Asia used a program designed to send one payslip at a time to send 43 in a batch. As a result, 29 former employees received other people’s payslips. The slips showed names, identity and employee numbers, bank account numbers, salaries, earnings and deductions.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -36,14 +36,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia",
-      "published": "2021-09-21"
+      "published": "2021-09-21",
+      "role": "Official finding",
+      "scope": "Paragraphs 3 to 7 describe the batch sent on 31 March 2020. SAP Asia contacted the 43 former employees on 1 April and asked them to delete any payslips meant for someone else."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Error",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
@@ -59,8 +61,8 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "The PDPC counts 43 former employees whose payroll information was disclosed. The number of people receiving a particular payslip is a different measure.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia",
+        "label": "The PDPC counted 43 former employees whose information went to others. That includes 13 who had no valid email address on file and received no payslip themselves."
       }
     },
     "scale": {
@@ -132,6 +134,36 @@
       "field": "notified",
       "reason": "Paragraph 7(a) says SAP emailed all 43 former employees about the error. The complaint on that day was separate.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC explains how the payroll program sent payslips to the wrong people. It counts 43 people whose details were disclosed and 29 unintended recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC explains how the payroll program sent payslips to the wrong people. It counts 43 people whose details were disclosed and 29 unintended recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC explains how the payroll program sent payslips to the wrong people. It counts 43 people whose details were disclosed and 29 unintended recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC explains how the payroll program sent payslips to the wrong people. It counts 43 people whose details were disclosed and 29 unintended recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.9",
+      "reason": "The PDPC explains how the payroll program sent payslips to the wrong people. It counts 43 people whose details were disclosed and 29 unintended recipients.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
     }
   ],
   "geography": {
@@ -141,5 +173,15 @@
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "Former employees named in the disclosure"
-  }
+  },
+  "figures": [
+    {
+      "value": 29,
+      "unit": "recipients",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Former employees who received other people’s payslips",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sap-asia"
+    }
+  ]
 }
