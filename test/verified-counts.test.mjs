@@ -2172,3 +2172,75 @@ test("Delivery records have their own assessment and unknown access stays unscor
     assert(rows.every((g) => g.score === null && g.missing_reason));
   }
 });
+
+test("December 20 tenth edition preserves headcounts and corrects the workers’ location", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-20.9");
+  const after = snapshot("2026-12-20.10");
+  const revised = new Set(["SG-3099", "SG-3102", "SG-3107", "SG-3355", "SG-5285", "SG-5297"]);
+  assert.equal(after.size, before.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!revised.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const k of ["uuid", "regulatory", "discovered", "disclosed", "notified", "status"])
+      assert.deepEqual(r[k], old[k], id + " " + k);
+    assert.deepEqual(r.impact, id === "SG-5297"
+      ? { ...old.impact, scope: "Singapore-specific" }
+      : old.impact);
+    assert.equal(r.occurred, id === "SG-3107" ? "2018-01-30" : old.occurred);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.profile.scale.people, old.impact.value);
+    assert.equal(r.geography.population_scope, footprint(r).population_scope);
+  }
+  const workers = after.get("SG-5297");
+  assert.equal(workers.profile.scale.people, 33);
+  assert.equal(workers.geography.population_scope, "Singapore-specific");
+  assert.equal(workers.figures[0].unit, "SIM cards");
+  assert.equal(workers.figures[0].value, 44);
+  assert.equal(workers.figures[0].scope, "Singapore service");
+  const files = after.get("SG-3355");
+  assert.equal(files.geography.population_scope, "Unknown");
+  assert.equal(files.figures[0].unit, "scans");
+  assert.equal(files.figures[0].value, 2);
+  assert.match(files.summary, /service providers/);
+  const hamper = after.get("SG-3102");
+  assert.equal(hamper.impact.qualifier, "about");
+  assert.equal(hamper.figures[0].value, 1);
+  assert(hamper.information.includes("Identity documents"));
+  assert.match(after.get("SG-3099").geography.population_group, /appeals/);
+  const shop = after.get("SG-3107");
+  assert.equal(shop.citations.occurred, shop.regulatory.publication_url);
+  assert.equal(shop.disclosed, null);
+  assert(shop.updates.some((u) => u.date === "2018-02-01"));
+  const staff = after.get("SG-5285");
+  assert.deepEqual(staff.assessment.attributes, ["Availability"]);
+  assert.match(staff.summary, /recovered most/);
+});
+
+test("The hamper and shopping assessments distinguish different exposures", () => {
+  const { exports } = JSON.parse(gunzipSync(
+    readFileSync("data/assessment-editions/2026-12-20.10.json.gz"),
+  ));
+  const { groups } = JSON.parse(exports["harm.json"]);
+  const hamper = groups.filter((g) => g.incident_id === "SG-3102");
+  assert.equal(hamper.length, 2);
+  assert(hamper.find((g) => /NRIC/.test(g.group)).score >
+    hamper.find((g) => !/NRIC/.test(g.group)).score);
+  assert.deepEqual(hamper[0].sources, hamper[1].sources);
+  const shop = groups.filter((g) => g.incident_id === "SG-3107");
+  assert.equal(shop.length, 2);
+  assert(shop.some((g) => g.score > 0));
+  assert(shop.some((g) => g.score === null && g.missing_reason));
+  for (const id of ["SG-5285", "SG-5297"]) {
+    const record = groups.find((g) => g.incident_id === id);
+    assert.equal(record.score, null);
+    assert(record.missing_reason);
+  }
+});

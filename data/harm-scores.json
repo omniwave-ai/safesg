@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.9",
+  "basis_edition": "2026-12-20.10",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -2024,10 +2024,10 @@
       ]
     },
     "SG-3099": {
-      "revision": "8a53e1a6b68941529b8b560a92fbb2fb6536b06d41f1e176ba4d9167fc4a870e",
+      "revision": "f4909d5528a60d8f80a3d266c7ba19f0b80f1b4d3dbce8d07e4bd35186b97253",
       "groups": [
         {
-          "group": "Drivers submitting suspension appeals",
+          "group": "Drivers whose suspension appeals and identity details other drivers could read",
           "score": 74,
           "sources": [
             0
@@ -2067,11 +2067,18 @@
       ]
     },
     "SG-3102": {
-      "revision": "6281da4a33538a8886f735b5ceecbd14144f856d6acff0a2f2c4b5f85705ba51",
+      "revision": "f1af15eec497198f3ed1f0930262729b834f1896cd6c340284ca4300cd1405e6",
       "groups": [
         {
-          "group": "Customers whose order forms were in a gift hamper",
+          "group": "People whose names, delivery addresses, phone numbers and gift occasions a hamper recipient could see",
           "score": 55,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Recipient whose NRIC number and gift delivery details a hamper recipient could see",
+          "score": 74,
           "sources": [
             0
           ]
@@ -2124,14 +2131,22 @@
       ]
     },
     "SG-3107": {
-      "revision": "c48fc04287522165684eaa905f2d67e6f3df14619b3f59a475ff1769ffe868b4",
+      "revision": "7e98b3a49f972fa40b8044375bd4d09e1a9990f8c75df89e893b06b527abe03d",
       "groups": [
         {
-          "group": "Shoppers whose saved pages appeared to another shopper",
-          "score": 55,
+          "group": "Shopper whose account details another customer saw",
+          "score": 60,
           "sources": [
             0
           ]
+        },
+        {
+          "group": "Other shoppers whose account pages another customer may have seen",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
         }
       ]
     },
@@ -4030,18 +4045,18 @@
       ]
     },
     "SG-3355": {
-      "revision": "9297504baa61b6e94b6bc0e1ea221c3758915ed5b0e7097fe560e27e6d96e88b",
+      "revision": "21404d4ccb47d2c8c5758c8219adbcd6728e862e34b20a78935d84f5be627f35",
       "groups": [
         {
-          "group": "People whose contacts were in the stolen documents",
+          "group": "Staff and service providers whose names and contact details were copied",
           "score": 52,
           "sources": [
             0
           ]
         },
         {
-          "group": "People in two copied passport scans",
-          "score": 81,
+          "group": "People whose passport scans were copied",
+          "score": 85,
           "sources": [
             0
           ]
@@ -6221,10 +6236,10 @@
       ]
     },
     "SG-5285": {
-      "revision": "374bb19ad454093dc644656e77afd1754a50583b3e653e60b0d62aba5603da72",
+      "revision": "95c91827f251537b56bcc31d8428409255d7d626633ccb47d6a2d5e1ce1c849a",
       "groups": [
         {
-          "group": "Employees with encrypted personnel records",
+          "group": "Employees whose personal records were encrypted by ransomware",
           "score": null,
           "sources": [
             0
@@ -6379,10 +6394,10 @@
       ]
     },
     "SG-5297": {
-      "revision": "719d248a396d80536fb765692029e93b41bb6ee6dd33c54f61c88f8bced1a1b6",
+      "revision": "2b3543c358085fbf8e48a292d9b9fedcc935b991f4604a8d51934130b412a8db",
       "groups": [
         {
-          "group": "Workers whose identities were reused in SIM registrations",
+          "group": "Migrant workers whose work permit details staff used to register extra SIM cards they had not bought",
           "score": null,
           "sources": [
             0

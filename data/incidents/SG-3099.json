@@ -7,7 +7,7 @@
   ],
   "sector": "Technology",
   "title": "GrabHitch drivers could read one another’s suspension appeals",
-  "summary": "An online appeal form let drivers who had responded see other drivers’ submissions. The information included names, identity numbers, phone numbers and vehicle plates.",
+  "summary": "A Grab employee enabled a setting that let 20 GrabHitch drivers read one another’s suspension appeals after submitting their own. The form showed names, NRIC numbers, mobile numbers, vehicle plates and each driver’s reasons for appealing.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar",
-      "published": "2018-10-03"
+      "published": "2018-10-03",
+      "role": "Official finding",
+      "scope": "Paragraphs 4 to 7 describe the responses and say only drivers who submitted appeals and Grab employees could see them. The form opened at 10am on 16 June 2017. Grab removed drivers’ access by 5pm that day."
     },
     {
       "url": "https://www.straitstimes.com/tech/grab-fined-10000-for-fourth-data-privacy-breach-in-two-years",
@@ -47,8 +49,8 @@
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
+    "actor": "Internal",
+    "action": "Error",
     "asset": "Application",
     "attributes": [
       "Confidentiality"
@@ -62,7 +64,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar",
+        "label": "Two of the 20 GrabHitch drivers also drove for GrabCar. They are included in the total."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -107,11 +114,35 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/tech/grab-fined-10000-for-fourth-data-privacy-breach-in-two-years",
       "reason": "The report links the October 2018 penalty to GrabHitch drivers. The 2020 incident in its headline involved different people and is counted separately."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the 20 drivers through their appeals and confirmed who could see their reasons for appealing and their personal details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the 20 drivers through their appeals and confirmed who could see their reasons for appealing and their personal details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the 20 drivers through their appeals and confirmed who could see their reasons for appealing and their personal details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the 20 drivers through their appeals and confirmed who could see their reasons for appealing and their personal details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-grabcar",
-    "basis": "GrabHitch drivers named in suspension notices. The source gives no country breakdown for this group.",
+    "basis": "The 20 drivers submitted appeals using Grab’s Singapore form. The PDPC gave no breakdown by country of residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/tech/grab-fined-10000-for-fourth-data-privacy-breach-in-two-years",
@@ -121,6 +152,6 @@
     ],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "GrabHitch drivers named in suspension notices"
+    "population_group": "GrabHitch drivers who submitted suspension appeals"
   }
 }

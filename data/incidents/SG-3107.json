@@ -4,8 +4,8 @@
   "organisation": "Jade E-Services Singapore",
   "related": [],
   "sector": "Retail",
-  "title": "Shopping pages displayed information for other customers",
-  "summary": "Previously saved copies of account pages were shown to the wrong shoppers, revealing customer information.",
+  "title": "Zalora showed a shopper another customer’s account",
+  "summary": "Zalora’s Singapore website mistook two customers for automated visitors. It saved a copy of one shopper’s account page and showed it to the other. The page revealed the first shopper’s name, phone number, date of birth, email address and home address.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -22,7 +22,7 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2018-01-30",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -36,13 +36,21 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore",
-      "published": "2018-09-11"
+      "published": "2018-09-11",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 and 4 to 7 place the launch of the service and the customer’s complaint to the PDPC on 30 January 2018. They describe the error and the change made two days later."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2018-02-01",
+      "text": "Zalora stopped the service from saving copies of account pages containing personal information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
+    "action": "Error",
     "asset": "Application",
     "attributes": [
       "Confidentiality"
@@ -50,12 +58,18 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore",
+        "label": "Jade E-Services estimated that about 23 customers were affected. The PDPC confirmed that one shopper saw another customer’s details. It did not establish how many other pages anyone viewed."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -116,6 +130,42 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore",
       "reason": "Shoppers on the Singapore Zalora site. The service is based in Singapore. Residence was not reported."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.10",
+      "reason": "The decision describes how the website showed a saved account page to the wrong shopper and explains the estimate of 23 affected customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.10",
+      "reason": "The decision describes how the website showed a saved account page to the wrong shopper and explains the estimate of 23 affected customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-20.10",
+      "reason": "The service first went live on 30 January 2018. A shopper had already seen the wrong page when reporting it to the PDPC that same day.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-20.10",
+      "reason": "Paragraph 6 dates the change to how the website stored personal pages to 1 February 2018.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.10",
+      "reason": "The decision describes how the website showed a saved account page to the wrong shopper and explains the estimate of 23 affected customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.10",
+      "reason": "The decision describes how the website showed a saved account page to the wrong shopper and explains the estimate of 23 affected customers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-jade-e-services-singapore"
     }
   ],
   "geography": {

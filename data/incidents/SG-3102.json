@@ -4,15 +4,16 @@
   "organisation": "Hazel Florist & Gifts",
   "related": [],
   "sector": "Retail",
-  "title": "Customer order forms found in a hamper",
-  "summary": "A recipient found paperwork containing other customers’ details inside a gift hamper. The decision describes about 24 individuals.",
+  "title": "Florist used old order forms to pack a gift hamper",
+  "summary": "An employee at Hazel Florist ran out of packing material and used old order forms to line a hamper. The recipient could read the names, delivery addresses, phone numbers and gift occasions of about 24 people. One form also showed a recipient’s NRIC number.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
     "Names",
     "Addresses",
     "Contact details",
-    "Orders and bookings"
+    "Orders and bookings",
+    "Identity documents"
   ],
   "impact": {
     "value": 24,
@@ -35,13 +36,15 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts",
-      "published": "2017-06-20"
+      "published": "2017-06-20",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 and 4 to 7 date the delivery to August 2016 and describe the packing error. The recipient complained to the PDPC on 5 September 2016. Paragraph 25 confirms that the florist disclosed the information to one person."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
+    "actor": "Internal",
+    "action": "Error",
     "asset": "Paper",
     "attributes": [
       "Confidentiality"
@@ -54,7 +57,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts",
+        "label": "One hamper recipient saw the details of about 24 people. Only one of those people had an NRIC number on the forms."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -63,6 +71,7 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts"
     },
     "groups": [
+      "Identity documents",
       "Contact & identity",
       "Personal activity"
     ],
@@ -70,9 +79,9 @@
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts",
-    "severity": "Moderate",
-    "reason": "The reported fields include names, addresses, contact details and orders and bookings. They may identify someone or reveal personal activity.",
-    "possible": "Unwanted contact or targeted impersonation"
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
   },
   "revisions": [
     {
@@ -110,14 +119,66 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts",
       "reason": "Customers named in order forms found in a hamper. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the gift recipients on the forms and confirmed that one person’s NRIC number was visible to the person who received the hamper.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the gift recipients on the forms and confirmed that one person’s NRIC number was visible to the person who received the hamper.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the gift recipients on the forms and confirmed that one person’s NRIC number was visible to the person who received the hamper.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the gift recipients on the forms and confirmed that one person’s NRIC number was visible to the person who received the hamper.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the gift recipients on the forms and confirmed that one person’s NRIC number was visible to the person who received the hamper.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the gift recipients on the forms and confirmed that one person’s NRIC number was visible to the person who received the hamper.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC identified the gift recipients on the forms and confirmed that one person’s NRIC number was visible to the person who received the hamper.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts",
-    "basis": "Customers named in order forms found in a hamper. The source gives no country breakdown for this group.",
+    "basis": "The PDPC counted about 24 people on the forms. It gave no breakdown by country of residence.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "Customers named in order forms found in a hamper"
-  }
+    "population_group": "Gift recipients named on the order forms"
+  },
+  "figures": [
+    {
+      "value": 1,
+      "unit": "person",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Recipient whose NRIC number appeared on a form",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-hazel-florist-and-gifts"
+    }
+  ]
 }

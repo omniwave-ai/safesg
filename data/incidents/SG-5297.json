@@ -4,8 +4,8 @@
   "organisation": "Top Mobile Gallery (BR)",
   "related": [],
   "sector": "Telecommunications",
-  "title": "Customer identities used for additional prepaid registrations",
-  "summary": "Investigators found extra registrations against the identities of workers who had purchased prepaid cards from the business.",
+  "title": "Extra prepaid SIM cards registered using 33 workers’ identities",
+  "summary": "Top Mobile Gallery staff used 33 migrant workers’ work permit details to register extra SIM cards the workers had not bought. The PDPC traced 44 M1 prepaid SIM cards to the workers. The cards were used to send unsolicited property messages.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -18,7 +18,7 @@
     "value": 33,
     "qualifier": "exact",
     "unit": "people",
-    "scope": "Singapore service"
+    "scope": "Singapore-specific"
   },
   "disclosed": null,
   "occurred": null,
@@ -35,14 +35,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
-      "published": "2024-07-04"
+      "published": "2024-07-04",
+      "role": "Official finding",
+      "scope": "Paragraphs 1, 3 and 6 identify the workers and the fields on their work permits. Paragraph 13 explains how the cards were used. In paragraph 15, the owner acknowledged that staff had misused customers’ details."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "actor": "Internal",
+    "action": "Misuse",
+    "asset": "Application",
     "attributes": [
       "Integrity"
     ],
@@ -54,7 +56,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
+        "label": "The registrations used workers’ names, sex, FIN or work permit numbers, dates of birth, nationalities and employers. Some workers had more than one card registered in their name."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -105,14 +112,66 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
       "reason": "The PDPC traced the 44 M1 prepaid registrations to a retailer at a Singapore dormitory. They involved 33 people. The shop location does not establish where those people lived."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.10",
+      "reason": "Paragraph 3 confirms where all 33 workers lived. The 44 cards are a separate measure. The PDPC also established that their permit details were misused.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.10",
+      "reason": "Paragraph 3 confirms where all 33 workers lived. The 44 cards are a separate measure. The PDPC also established that their permit details were misused.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC confirmed that all 33 workers lived in Singapore at the time. The earlier entry identified only the service location.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.10",
+      "reason": "Paragraph 3 confirms where all 33 workers lived. The 44 cards are a separate measure. The PDPC also established that their permit details were misused.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.10",
+      "reason": "Paragraph 3 confirms where all 33 workers lived. The 44 cards are a separate measure. The PDPC also established that their permit details were misused.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.10",
+      "reason": "Paragraph 3 confirms where all 33 workers lived. The 44 cards are a separate measure. The PDPC also established that their permit details were misused.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.10",
+      "reason": "Paragraph 3 confirms where all 33 workers lived. The 44 cards are a separate measure. The PDPC also established that their permit details were misused.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery",
-    "basis": "The PDPC traced the 44 M1 prepaid registrations to a retailer at a Singapore dormitory. They involved 33 people. The shop location does not establish where those people lived.",
+    "basis": "The PDPC confirmed that all 33 workers lived in a Singapore dormitory at the time. Its decision counts the 44 prepaid cards separately.",
     "comparisons": [],
-    "scope": "Singapore service",
-    "population_scope": "Singapore service",
-    "population_group": "Customers whose identities were reused for prepaid SIM registrations"
-  }
+    "scope": "Singapore-specific",
+    "population_scope": "Singapore-specific",
+    "population_group": "Workers living in Singapore whose identities were used for extra SIM cards"
+  },
+  "figures": [
+    {
+      "value": 44,
+      "unit": "SIM cards",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "label": "M1 prepaid cards traced to the registrations",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/protection-obligation-by-tok-leng-leng-ta-top-mobile-gallery"
+    }
+  ]
 }

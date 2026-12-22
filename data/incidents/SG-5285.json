@@ -4,8 +4,8 @@
   "organisation": "Water + Plants Lab",
   "related": [],
   "sector": "Professional services",
-  "title": "Ransomware encrypted personnel files",
-  "summary": "Ransomware encrypted records for 28 employees around 30 March 2020. The data included birth dates, addresses, mobile numbers, identity numbers and photographs.",
+  "title": "Ransomware locked Water + Plants Lab out of employee records",
+  "summary": "An employee opened an email attachment containing ransomware around 30 March 2020. The ransomware encrypted records for 28 employees. Water + Plants Lab recovered most of the data from a backup. The PDPC found no evidence that anyone copied the data out of the server.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -38,7 +38,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab",
-      "published": "2020-12-18"
+      "published": "2020-12-18",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 to 3 describe the affected server, the email attachment and the recovery. The company notified the PDPC on 9 April 2020. Paragraph 6 records the finding on data theft."
     }
   ],
   "updates": [],
@@ -57,7 +59,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab",
+        "label": "The files held employees’ names, NRIC, FIN or work permit numbers, addresses, dates of birth, mobile numbers and photographs."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -120,6 +127,24 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "Paragraph 2 of the PDPC decision identifies birth dates, mobile numbers and photographs in the encrypted employee records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC describes the email attachment and recovery from backup, and found no evidence that data left the server.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC describes the email attachment and recovery from backup, and found no evidence that data left the server.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC describes the email attachment and recovery from backup, and found no evidence that data left the server.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab"
     }
   ],

@@ -4,8 +4,8 @@
   "organisation": "Megachem",
   "related": [],
   "sector": "Engineering",
-  "title": "Corporate files taken during a ransomware incident",
-  "summary": "An intruder copied files containing information about 34 people, including employees. Company systems were also encrypted.",
+  "title": "Intruder stole records of Megachem staff and service providers",
+  "summary": "An intruder encrypted Megachem’s file servers in Singapore and copied files containing personal details of 34 staff and service providers. The files included names, phone numbers, email addresses and two passport scans.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -35,14 +35,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd",
-      "published": "2025-12-04"
+      "published": "2025-12-04",
+      "role": "Official finding",
+      "scope": "The first two paragraphs of the undertaking identify the affected groups and the information taken. Megachem notified the PDPC on 6 May 2025."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
-    "asset": "Unknown",
+    "asset": "Server",
     "attributes": [
       "Confidentiality",
       "Availability"
@@ -58,8 +60,8 @@
     "facts": {
       "distribution": "Copied or taken",
       "scope_note": {
-        "label": "The copied files included two passport scans. The identity risk may apply to only part of the affected group.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd"
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd",
+        "label": "The PDPC counted two passport scans. It did not say how many people those scans identified."
       }
     },
     "scale": {
@@ -111,14 +113,60 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd",
       "reason": "People identified in the stolen company files. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC includes staff and service providers in the total of 34. It separately counts the two passport scans in the copied files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC includes staff and service providers in the total of 34. It separately counts the two passport scans in the copied files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC includes staff and service providers in the total of 34. It separately counts the two passport scans in the copied files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC includes staff and service providers in the total of 34. It separately counts the two passport scans in the copied files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC includes staff and service providers in the total of 34. It separately counts the two passport scans in the copied files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.10",
+      "reason": "The PDPC includes staff and service providers in the total of 34. It separately counts the two passport scans in the copied files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd",
-    "basis": "People identified in the stolen company files. The source gives no country breakdown for this group.",
+    "basis": "The servers were in Singapore. The PDPC gave no country breakdown for the 34 staff and service providers.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Unknown",
-    "population_group": "People identified in the stolen company files"
-  }
+    "population_group": "Megachem staff and service providers"
+  },
+  "figures": [
+    {
+      "value": 2,
+      "unit": "scans",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Passport scans in the copied files",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-megachem-ltd"
+    }
+  ]
 }
