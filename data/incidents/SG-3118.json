@@ -35,12 +35,18 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency",
       "published": "2018-12-13",
       "role": "Official finding",
-      "scope": "Paragraphs 2 to 4 describe two disclosures to one visitor. The letter on 24 April described a family’s circumstances and included two FINs. Both belonged to people whose passport numbers appeared in the accompanying contract."
+      "scope": "Paragraphs 1 to 4 describe both visits. Two FINs belonged to people whose passport numbers were also visible. Paragraph 14 records that the agency reminded staff how to destroy papers containing personal data."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2018-04-24",
+      "text": "The same employee gave the visitor more reused paper. This time it contained at least nine people’s identity details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    }
+  ],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Internal",
     "action": "Error",
     "asset": "Paper",
     "attributes": [
@@ -146,6 +152,18 @@
       "edition": "2026-12-20.1",
       "field": "profile",
       "reason": "The PDPC identifies four people and five others on the second visit. It does not say whether the person whose NRIC was copied on the first visit was among those nine.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC identified the same employee and visitor on both occasions. The second handover took place on 24 April 2018.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC identified the same employee and visitor on both occasions. The second handover took place on 24 April 2018.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-slf-green-maid-agency"
     }
   ],

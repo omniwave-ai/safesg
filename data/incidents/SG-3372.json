@@ -4,17 +4,18 @@
   "organisation": "Platinum Yoga",
   "related": [],
   "sector": "Community",
-  "title": "Photographs posted to Facebook without permission",
-  "summary": "An unauthorised social media post disclosed photographs of 25 people. The organisation reported the incident in October 2020.",
+  "title": "Platinum Yoga members’ photos and email addresses exposed",
+  "summary": "Someone accessed Platinum Yoga’s membership system and Facebook account without permission. A Facebook post showed photos of 25 people. An email impersonating the studio exposed the email addresses of 58 people.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
-    "Images and video"
+    "Images and video",
+    "Email addresses"
   ],
   "impact": {
-    "value": 25,
+    "value": 58,
     "unit": "people",
-    "qualifier": "exact",
+    "qualifier": "at least",
     "scope": "Unknown"
   },
   "disclosed": null,
@@ -32,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd",
-      "published": "2021-06-10"
+      "published": "2021-06-10",
+      "role": "Official finding",
+      "scope": "The background to the undertaking describes the Facebook post and the separate email. Platinum Yoga notified the PDPC on 29 October 2020. The PDPC does not say how many people appeared in both groups."
     }
   ],
   "updates": [],
@@ -52,16 +55,21 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Publicly disclosed"
+      "distribution": "Publicly disclosed",
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd",
+        "label": "The PDPC did not say how many of the 25 people in the photos were among the 58 whose email addresses were exposed. Only the photos are known to have appeared publicly."
+      }
     },
     "scale": {
-      "band": "Small",
-      "basis": "Reported population",
-      "people": 25,
-      "qualifier": "exact",
+      "band": "Unknown",
+      "basis": "Lower bound only",
+      "people": null,
+      "qualifier": null,
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd"
     },
     "groups": [
+      "Contact & identity",
       "Personal activity"
     ],
     "exposure": "Publicly disclosed",
@@ -69,7 +77,7 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd",
     "severity": "Moderate",
-    "reason": "The reported fields include images and video. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include images and video and email addresses. They may identify someone or reveal personal activity.",
     "possible": "Loss of personal privacy"
   },
   "revisions": [
@@ -90,14 +98,73 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd",
       "reason": "People in photographs posted without permission. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.11",
+      "reason": "The earlier entry covered only the 25 people in the photographs. The PDPC also confirmed that an email exposed 58 people’s addresses. The two groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.11",
+      "reason": "The earlier entry covered only the 25 people in the photographs. The PDPC also confirmed that an email exposed 58 people’s addresses. The two groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-20.11",
+      "reason": "The earlier entry covered only the 25 people in the photographs. The PDPC also confirmed that an email exposed 58 people’s addresses. The two groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-20.11",
+      "reason": "The earlier entry covered only the 25 people in the photographs. The PDPC also confirmed that an email exposed 58 people’s addresses. The two groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.11",
+      "reason": "The earlier entry covered only the 25 people in the photographs. The PDPC also confirmed that an email exposed 58 people’s addresses. The two groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-20.11",
+      "reason": "The earlier entry covered only the 25 people in the photographs. The PDPC also confirmed that an email exposed 58 people’s addresses. The two groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-20.11",
+      "reason": "The earlier entry covered only the 25 people in the photographs. The PDPC also confirmed that an email exposed 58 people’s addresses. The two groups may overlap.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd",
-    "basis": "People in photographs posted without permission. The source gives no country breakdown for this group.",
+    "basis": "The PDPC gave no country breakdown for either group. The 58 people whose addresses appeared in the email establish the minimum number affected.",
     "comparisons": [],
     "scope": "Unknown",
-    "population_scope": "Unknown",
-    "population_group": "People in photographs posted without permission"
-  }
+    "population_scope": "Other figures only"
+  },
+  "figures": [
+    {
+      "value": 58,
+      "label": "People whose email addresses appeared in the impersonation email",
+      "unit": "people",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd",
+      "qualifier": "exact"
+    },
+    {
+      "value": 25,
+      "label": "People in the Facebook photos",
+      "unit": "people",
+      "scope": "Unknown",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-platinum-yoga-pte-ltd",
+      "qualifier": "exact"
+    }
+  ]
 }

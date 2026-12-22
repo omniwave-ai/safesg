@@ -2244,3 +2244,60 @@ test("The hamper and shopping assessments distinguish different exposures", () =
     assert(record.missing_reason);
   }
 });
+
+test("Platinum Yoga’s two disclosures give a lower bound and preserve the earlier edition", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-20.10");
+  const after = snapshot("2026-12-20.11");
+  const revised = new Set(["SG-3076", "SG-3083", "SG-3118", "SG-3172", "SG-3372", "SG-5246"]);
+  assert.equal(after.size, before.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!revised.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const k of ["uuid", "regulatory", "occurred", "discovered", "disclosed", "notified", "status"])
+      assert.deepEqual(r[k], old[k], id + " " + k);
+    if (id !== "SG-3372") assert.deepEqual(r.impact, old.impact);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.geography.population_scope, footprint(r).population_scope);
+  }
+  const yoga = after.get("SG-3372");
+  assert.equal(before.get(yoga.id).impact.value, 25);
+  assert.deepEqual(yoga.impact, { value: 58, unit: "people", qualifier: "at least", scope: "Unknown" });
+  assert.equal(yoga.profile.scale.people, null);
+  assert.equal(yoga.figures.length, 2);
+  assert.equal(yoga.figures.find((f) => /email/.test(f.label)).value, 58);
+  assert.equal(yoga.figures.find((f) => /photos/.test(f.label)).value, 25);
+  assert(yoga.figures.every((f) => f.qualifier === "exact" && f.source === yoga.citations.impact));
+  assert.equal(after.get("SG-3083").updates[0].date, "2017-06-01");
+  assert.equal(after.get("SG-3118").assessment.actor, "Internal");
+  assert.equal(after.get("SG-3118").updates[0].date, "2018-04-24");
+  assert.match(after.get("SG-3076").profile.facts.scope_note.label, /overlap/);
+  assert.match(after.get("SG-3172").profile.facts.scope_note.label, /separately/);
+  assert.deepEqual(after.get("SG-5246").assessment.attributes, ["Availability"]);
+  assert.match(after.get("SG-5246").profile.facts.scope_note.label, /redacted bank/);
+});
+
+test("The two Platinum Yoga exposures have separate assessments and one original source", () => {
+  const { exports } = JSON.parse(gunzipSync(
+    readFileSync("data/assessment-editions/2026-12-20.11.json.gz"),
+  ));
+  const { groups } = JSON.parse(exports["harm.json"]);
+  const yoga = groups.filter((g) => g.incident_id === "SG-3372");
+  assert.equal(yoga.length, 2);
+  const photos = yoga.find((g) => /photos/.test(g.group));
+  const emails = yoga.find((g) => /email addresses/.test(g.group));
+  assert(photos.score > 0 && emails.score > 0);
+  assert.notEqual(photos, emails);
+  assert.equal(photos.sources.length, 1);
+  assert.deepEqual(photos.sources, emails.sources);
+  const backup = groups.filter((g) => g.incident_id === "SG-5246");
+  assert.equal(backup.length, 2);
+  assert(backup.every((g) => g.score === null && g.missing_reason));
+});

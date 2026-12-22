@@ -4,8 +4,8 @@
   "organisation": "Avant Logistic Service",
   "related": [],
   "sector": "Professional services",
-  "title": "Employee disclosed customer information",
-  "summary": "An Avant employee sent an Ezbuy customer information from two collection lists for Bukit Panjang and Bishan. The PDPC identified nine people whose mobile numbers were disclosed.",
+  "title": "Avant employee shared nine people’s phone numbers while tracing two parcels",
+  "summary": "An Avant employee sent an Ezbuy customer screenshots of two collection lists after handing her parcels to someone else. The customer used one shopper’s Ezbuy username to find the shopper on social media.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -33,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service",
-      "published": "2019-08-02"
+      "published": "2019-08-02",
+      "role": "Official finding",
+      "scope": "Paragraphs 4 to 7 describe the mix-up at Bishan on 9 November 2017. Paragraphs 10 to 12 explain how one username also identified a shopper and why the PDPC counted nine people."
     }
   ],
   "updates": [],
@@ -53,7 +55,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service",
+        "label": "The Bukit Panjang list showed eight mobile numbers. The employee hid the numbers on the Bishan list but sent one shopper’s number separately."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -138,6 +145,24 @@
       "edition": "2026-12-16.14",
       "field": "geography",
       "reason": "Paragraphs 2 to 6 tie the collection lists to a Singapore delivery service.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC counted nine people by their phone numbers. It also explained how the customer recognised one of those people from a username.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC counted nine people by their phone numbers. It also explained how the customer recognised one of those people from a username.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC counted nine people by their phone numbers. It also explained how the customer recognised one of those people from a username.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-avant-logistic-service"
     }
   ],

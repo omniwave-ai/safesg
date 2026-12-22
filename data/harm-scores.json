@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-20.10",
+  "basis_edition": "2026-12-20.11",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -1769,10 +1769,10 @@
       ]
     },
     "SG-3076": {
-      "revision": "e1f9936d7dc8e68170753b846984ee189ff29b96eda14d1b1b7d0dece29f9e14",
+      "revision": "ad010b531b1cde1554f36d953a3e7fefc46ca0d7466f1debc5dd8e090561c52d",
       "groups": [
         {
-          "group": "Students whose individual results and partial identity numbers were posted publicly",
+          "group": "Children whose birth dates, school placements and partial identity numbers were posted publicly",
           "score": 85,
           "sources": [
             0
@@ -1824,10 +1824,10 @@
       ]
     },
     "SG-3083": {
-      "revision": "5a49b4419629a9f761e285c3f62a7bfa15d2243395e6b05576609c05d5b54a82",
+      "revision": "b8f7c40330a860172673c63f5b6aca55919a528b061e3dae8b871b0744a1c305",
       "groups": [
         {
-          "group": "Policyholders whose renewal notices reached the wrong fax recipient",
+          "group": "Policyholders whose names, addresses and policy details reached the wrong fax recipient",
           "score": 55,
           "sources": [
             0
@@ -1842,7 +1842,7 @@
           "gap": "exposure"
         },
         {
-          "group": "Policyholders whose misdirected renewal notices may have contained payment or updated contact details",
+          "group": "Policyholders whose misdirected renewal notices may have included payment or updated contact details",
           "score": null,
           "sources": [
             0
@@ -2196,7 +2196,7 @@
       ]
     },
     "SG-3118": {
-      "revision": "ea9dc8486f247f5407000a115d03dd837766e6b4586750bab495f6cbddbd62de",
+      "revision": "ceb1022681dfd24cd7032f7df253b3d1a5a676e6ceade0ecd1e4b2a132653d7f",
       "groups": [
         {
           "group": "Person whose identity card copy was handed to a visitor",
@@ -2206,33 +2206,32 @@
           ]
         },
         {
-          "group": "People whose passport details and foreign identification numbers were given to a visitor",
+          "group": "People whose names and passport details were given to a visitor without additional foreign identification numbers",
           "score": 74,
           "sources": [
             0
           ]
         },
         {
-          "group": "People whose passport details alone were given to a visitor",
+          "group": "People whose names, passport details and foreign identification numbers were given to a visitor",
           "score": 74,
           "sources": [
             0
           ]
         },
         {
-          "group": "People whose names, identity card numbers and some signatures were given to a visitor",
+          "group": "People whose names and identity card numbers were given to a visitor without signatures",
           "score": 74,
           "sources": [
             0
           ]
         },
         {
-          "group": "Family whose circumstances were described in a letter given to a visitor",
-          "score": null,
+          "group": "People whose names, identity card numbers and signatures were given to a visitor",
+          "score": 74,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -2501,11 +2500,18 @@
       ]
     },
     "SG-3172": {
-      "revision": "726482590f7cb1edce0cfa81e97a339e7f3d8e802ebefc3561abfed66dbe5d11",
+      "revision": "cdac63a2208ff5851261aa478ad3433bc973efc5a0e7e204d6f017470addf247",
       "groups": [
         {
-          "group": "People on the two collection lists",
+          "group": "Shoppers whose mobile numbers were shared with another customer",
           "score": 35,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Shopper whose shared username allowed another customer to find them on social media",
+          "score": 49,
           "sources": [
             0
           ]
@@ -4252,11 +4258,18 @@
       ]
     },
     "SG-3372": {
-      "revision": "72294286613828a7a55f64dba33334eb0e470247f8eff4aea8a5f620f8481005",
+      "revision": "d5af02e19e8cf6f1562522b77d511106bbd24818eeee286b18af0e61d9a5be94",
       "groups": [
         {
-          "group": "People in the published photographs",
-          "score": 60,
+          "group": "People whose photos were posted publicly on Facebook",
+          "score": 51,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose email addresses were exposed in an email impersonating the studio",
+          "score": 35,
           "sources": [
             0
           ]
@@ -6019,10 +6032,18 @@
       ]
     },
     "SG-5246": {
-      "revision": "3bf298e890c19bcf9c102eb41372510671844052cdd259b80d5c5c7dc8d80ce8",
+      "revision": "2ff1b56d23dac5c8f67eb52786f7c2663e852d7b944a526bdf38b73d1e5056fe",
       "groups": [
         {
-          "group": "Employees whose records became inaccessible",
+          "group": "Employees whose contact, identity and redacted bank details were encrypted",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Child whose date of birth was encrypted",
           "score": null,
           "sources": [
             0

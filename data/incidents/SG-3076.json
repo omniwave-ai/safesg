@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Education",
   "title": "Spring College published children’s details on Facebook to advertise its courses",
-  "summary": "Spring College posted student results on its public Facebook page without valid consent. The first documented post appeared on 24 April 2016. Google search results showed a child’s name, birth date and part of a passport number.",
+  "summary": "Spring College posted students’ results on its public Facebook page without valid consent. Google displayed a child’s name, birth date and part of a passport number in search results. The college removed that post after a parent objected. The PDPC found three more posts.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -38,7 +38,7 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international",
       "published": "2018-05-23",
       "role": "Official finding",
-      "scope": "Paragraphs 3 to 8 describe four posts. Three featured individual students. A fourth showed a group. The college removed the first post after a parent objected. The PDPC ordered it to remove the other three."
+      "scope": "Paragraphs 3 to 8 date the first post to 24 April 2016 and the other three to around 25 April. Two of the later posts featured individual students and one showed a group. The PDPC directed the college to take those three posts down."
     }
   ],
   "updates": [],
@@ -61,8 +61,8 @@
     "facts": {
       "distribution": "Publicly disclosed",
       "scope_note": {
-        "label": "Individual posts included birth dates, school placements and partially masked passport or FIN numbers. Some included photos. The group post showed names, photos, schools, study levels and course lengths.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international",
+        "label": "Three children appeared in individual posts with birth dates, school placements and partial passport or FIN numbers. The group post showed names, photos, schools, study levels and course lengths. The group size and overlap remain unknown."
       }
     },
     "scale": {
@@ -151,6 +151,18 @@
       "field": "geography",
       "edition": "2026-12-20.5",
       "reason": "The PDPC identified at least three students and provided no breakdown by residence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC distinguished the post the college took down from three more it found during its investigation. The group size remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC distinguished the post the college took down from three more it found during its investigation. The group size remains unknown.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-purpose-limitation-obligations-by-spring-college-international"
     }
   ],

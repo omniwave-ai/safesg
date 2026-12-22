@@ -4,8 +4,8 @@
   "organisation": "R.I.S.E Aerospace",
   "related": [],
   "sector": "Engineering",
-  "title": "Ransomware disrupted access to staff records",
-  "summary": "A network storage server containing employee information became inaccessible during the August 2020 incident.",
+  "title": "Ransomware locked R.I.S.E Aerospace out of 21 employees’ records",
+  "summary": "Around 23 August 2020, ransomware encrypted files on the company’s storage server. A backup prevented any loss of personal data. The PDPC found no evidence that anyone had misused the information.",
   "status": "Confirmed",
   "category": "Ransomware",
   "information": [
@@ -38,7 +38,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rise-aerospace",
-      "published": "2020-12-18"
+      "published": "2020-12-18",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 and 2 distinguish the approximate date of the attack from the 25 August report to the PDPC. Paragraph 5 records the backup and the absence of evidence of misuse."
     }
   ],
   "updates": [],
@@ -57,7 +59,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rise-aerospace",
+        "label": "The files included employees’ contact and identity details, redacted bank account numbers and a child’s date of birth. The count of 21 covers employees."
+      }
+    },
     "scale": {
       "band": "Small",
       "basis": "Reported population",
@@ -97,6 +104,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rise-aerospace",
       "reason": "Employees in the affected personnel records. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC described the affected files and confirmed that a backup prevented data loss. The bank account numbers were redacted and the birth date belonged to a child.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rise-aerospace"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC described the affected files and confirmed that a backup prevented data loss. The bank account numbers were redacted and the birth date belonged to a child.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rise-aerospace"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-20.11",
+      "reason": "The PDPC described the affected files and confirmed that a backup prevented data loss. The bank account numbers were redacted and the birth date belonged to a child.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rise-aerospace"
     }
   ],
   "geography": {
