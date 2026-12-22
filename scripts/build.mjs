@@ -1,3 +1,4 @@
+import { quarterlyHTML, quarterlyRSS } from "./newsletter.mjs";
 import { buildSocial } from "./social.mjs";
 import { validateHarmRelease } from "./harm-release.mjs";
 import { publishHarm } from "./harm-scores.mjs";
@@ -252,6 +253,10 @@ write(
   X-Robots-Tag: noindex
 /api/*
   X-Robots-Tag: noindex
+/quarterly.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/quarterly
+  Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
 /updates.xml
   Content-Type: application/rss+xml; charset=utf-8
 /disclosures.xml
@@ -323,6 +328,15 @@ write(
 for (const [name, bytes] of Object.entries(outputs)) write(name, bytes);
 write("manifest.json", manifest);
 write("style.css", css);
+write("quarterly.css", read("src/quarterly.css"));
+write("quarterly.js", read("src/quarterly.js"));
+write("quarterly.xml", quarterlyRSS());
+write("quarterly.html", quarterlyHTML({
+  metadata: metadata("quarterly").replace("https://breaches.01-digital.com/apple-touch-icon.png","/apple-touch-icon.png") + iconLink,
+  header: recordNav.replace('class="quarterly-link"', 'class="quarterly-link" aria-current="page"'),
+  footer: footer("", "organisation").replace(/<script id="scan-clock">[\s\S]*?<\/script>/, '<script src="/quarterly-clock.js" defer></script>'),
+}));
+write("quarterly-clock.js",clock);
 write("favicon.svg", read("src/favicon.svg"));
 const fallback = select(records, release.through, { mode: "listed" })
   .map(

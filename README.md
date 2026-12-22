@@ -4,6 +4,7 @@ SafeSG is an open-source register of publicly documented data breaches connected
 
 - [Check a report](https://breaches.01-digital.com/newsroom) · Find the original evidence and cite a saved version of an incident.
 - [Use the data](https://breaches.01-digital.com/research) · Get Excel, CSV, Python and R files, [API examples and field definitions](RESEARCH.md), or the [quarterly replication ZIP](https://breaches.01-digital.com/reports/2026-q3.zip).
+- [SafeSG Quarterly](https://breaches.01-digital.com/quarterly) · Request the free email edition or [follow the newsletter by RSS](https://breaches.01-digital.com/quarterly.xml).
 - [Contribute a source](https://breaches.01-digital.com/contribute) · Try one of five starter tasks. No code or GitHub account required. Read [how to contribute](CONTRIBUTING.md) or [review a finding](REVIEWING.md).
 - [Read the methodology](https://breaches.01-digital.com/methodology) · Check how dates, reported figures, updates and conflicts are handled.
 
@@ -196,3 +197,11 @@ The website serves the generated directory and a single dynamic path, `/status.j
 For deployment, build from a clean checkout, run the tests, check the route in [wrangler.jsonc](wrangler.jsonc) and use `wrangler deploy` with the hosting account. The route applies only to the SafeSG subdomain. The contributor workflow has no publishing credentials. See [automatic scan status](collectors/README.md#automatic-scan-status) for initial setup. Subsequent scans update status without a site deployment.
 
 Original software uses the [MIT licence](LICENSE). Original data and documentation use [CC BY 4.0](LICENSE-DATA.md). Third-party marks, source publications and dependencies retain their own terms. The build writes the attribution list to `dist/THIRD-PARTY.txt`. The project uses original publisher links and does not include scraped article archives or private intake files.
+
+### SafeSG Quarterly
+
+The [newsletter](https://breaches.01-digital.com/quarterly) and its separate [RSS feed](https://breaches.01-digital.com/quarterly.xml) contain only public material. Add a new item with a permanent URL and unique ID for each issue. Keep the preview ID distinct. Do not place a draft, subscriber list or recipient-level delivery log in this repository.
+
+The subscription form sends a same-origin POST to the Worker. A private D1 binding holds pending requests separately from the incident register. The table contains email, request time, consent version and an optional confirmation time. An accepted request does not authorise a newsletter send. An address needs independent verification before delivery. This Worker sends no mail. The scanner cannot read the list through its API.
+
+Local development uses Wrangler with a local D1 database. Run `wrangler d1 migrations apply QUARTERLY_DB --local` before testing. A fork must use its own database, rate-limit namespace, routes and domains. Use a reserved example.invalid address for testing. The daily cleanup removes unconfirmed entries after 90 days. An operator can remove a withdrawn request earlier, including from the pending confirmation queue. Never print individual addresses in a public issue, operational report or CI log.

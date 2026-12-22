@@ -25,6 +25,10 @@ export const pagesMeta = {
     "SafeSG Methodology and Corrections",
     "Read how SafeSG evaluates evidence, separates public disclosures from regulatory decisions, records uncertainty and handles corrections.",
   ],
+  quarterly: [
+    "SafeSG Quarterly",
+    "Get our free quarterly newsletter on Singapore data breaches. Each issue investigates one question and links to the original evidence.",
+  ],
   research: [
     "Singapore Breach Research and Replication Files",
     "Download the research table, reproduce a quarterly finding and check SafeSG’s definitions, file hashes and coverage.",

@@ -51,6 +51,7 @@ const expected = [
   "methodology",
   "methodology/personal-harm",
   "research",
+  "quarterly",
   "contribute",
   "guide",
   "read",

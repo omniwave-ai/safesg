@@ -151,7 +151,7 @@ export async function buildSocial(dir, records, logos) {
       key === "register" ? "Singapore data breaches" : heading,
       null,
       "breaches.01-digital.com",
-      "Public register",
+      key === "quarterly" ? "Free newsletter" : "Public register",
     );
   for (const r of records) {
     const name = r.organisation;

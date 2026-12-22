@@ -472,3 +472,31 @@ h2 {
   #impact-grid:not(.labelled) .row-size{display:none}
   #impact-grid:not(.labelled) .row-short{display:inline}
 }
+
+.top .project-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.top .quarterly-link {
+  min-height: var(--control-size);
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--label-size);
+  color: var(--ink);
+  font-weight: 550;
+}
+.top .project-links .btn.dark {padding-left: 0}
+.top .quarterly-link:hover,.top .quarterly-link[aria-current] {color:var(--blue)}
+@media(max-width: 760px) {
+  .top .project-links :is(.btn.dark,.quarterly-link) {font-size:clamp(12px,3.3vw,14px)}
+}
+.quarterly-invite {
+  margin: var(--intro-space) 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--series);
+  background: var(--tint);
+  font-size: var(--text-size);
+  line-height: 1.55;
+}
+.quarterly-invite a {font-weight:630;white-space:nowrap;margin-right:6px}

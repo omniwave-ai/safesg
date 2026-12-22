@@ -15,9 +15,19 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
     "binding": "ASSETS",
-    "run_worker_first": ["/status.json", "/private/discovery"],
+    "run_worker_first": ["/status.json", "/private/discovery", "/quarterly/subscribe"],
   },
   "main": "src/worker.js",
+  "d1_databases": [
+    {
+      "binding": "QUARTERLY_DB",
+      "database_name": "safesg-quarterly",
+      "database_id": "1c020487-6589-43fb-a17d-3909b0f6696e"
+    }
+  ],
+  "ratelimits": [
+    {"name":"SIGNUP_LIMIT","namespace_id":"45191","simple":{"limit":8,"period":60}}
+  ],
   "durable_objects": {
     "bindings": [
       {

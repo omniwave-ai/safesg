@@ -69,6 +69,7 @@ export function scannerFooter(health, id = "", live = false, nested = !!id) {
       <a href="${base}#api">API</a>
       <a href="${base}#research">Research</a></div>
     <div><strong>Project</strong>
+      <a href="https://breaches.01-digital.com/quarterly">SafeSG Quarterly</a>
       <a href="${base}#worklists">Contributor tasks</a>
       <a href="https://github.com/omniwave-ai/safesg">GitHub ↗</a>
       <a href="${nested ? "../" : ""}disclosures.xml">RSS feed</a></div>

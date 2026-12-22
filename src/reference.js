@@ -19,6 +19,7 @@ export function aboutPage(downloads = true) {
   <h1>About SafeSG</h1>
   <p>SafeSG is an open-source register of data breaches linked to Singapore. A company may warn customers years before a regulator publishes its findings. We put both accounts on one timeline so anyone can check what changed.</p>
   <div class="resource-links"><a href="#notices">Check a notice</a><a href="#guide">Get help after a breach</a><a href="#newsroom">Cite an incident</a><a href="#research">Study the data</a><a href="#contribute">Check one fact</a></div>
+  <p><a href="${origin}quarterly">SafeSG Quarterly</a> is our free newsletter. Each issue answers one question with evidence you can check.</p>
   <h2>What the register covers</h2>
   <p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. Some incidents never become public. Our <a href="#sources">sources and coverage</a> explain why the register cannot give a national total.</p>
   <h2>How we work</h2>

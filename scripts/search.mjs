@@ -32,6 +32,7 @@ const indexPages = [
   "methodology",
   personalHarmPath,
   "research",
+  "quarterly",
   "contribute",
 ];
 const address = (key) => origin + (key === "register" ? "" : key);

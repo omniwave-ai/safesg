@@ -424,7 +424,8 @@ try {
     );
     assert.equal(await p.locator(".intro .checkline").count(), 0);
     assert.equal(await p.locator("header nav a").count(), 6);
-    assert.equal(await p.locator("footer .foot-links a").count(), 14);
+    assert.equal(await p.locator("footer .foot-links a").count(), 15);
+    assert.equal(await p.locator('header a[href$="/quarterly"],footer a[href$="/quarterly"]').count(), 2);
     assert.equal(
       await p
         .locator(".jump-list,#choose-date,.history-coverage,.chart-options")

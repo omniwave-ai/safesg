@@ -1,3 +1,4 @@
+import { subscribe, expireRequests } from "./quarterly-signup.js";
 import { snapshotPath, snapshotResponse } from "./snapshot.js";
 import { collect, privateBatch } from "./discovery.js";
 import { DurableObject } from "cloudflare:workers";
@@ -47,10 +48,20 @@ async function authentic(secret, signature, body) {
 }
 export default {
   async scheduled(_event, env) {
-    await env.SCANNER.getByName("news-inbox").inbox(true);
+    // Keep newsletter maintenance independent of discovery and its health.
+    const scan = env.SCANNER.getByName("news-inbox").inbox(true);
+    const day = new Date(_event.scheduledTime);
+    if (
+      day.getUTCHours() === 0 &&
+      day.getUTCMinutes() === 0 &&
+      env.QUARTERLY_DB
+    )
+      await Promise.all([scan, expireRequests(env.QUARTERLY_DB)]);
+    else await scan;
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/quarterly/subscribe") return subscribe(request, env);
     const snapshot = snapshotPath.exec(url.pathname);
     if (snapshot) return snapshotResponse(request, env.ASSETS, snapshot);
     if (url.pathname === "/private/discovery") {

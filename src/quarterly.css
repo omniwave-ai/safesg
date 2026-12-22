@@ -1,0 +1,225 @@
+.quarterly {
+  max-width: var(--read-width);
+  margin-block: var(--page-top) var(--section-space);
+  line-height: 1.55;
+  font-size: var(--text-size);
+}
+.quarterly h1 {
+  margin: 6px 0 12px;
+}
+.quarterly p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.quarterly .opening {
+  font-size: var(--intro-size);
+  color: var(--muted);
+  max-width: 62ch;
+}
+.quarterly .edition-line {
+  font-weight: 640;
+  font-size: var(--label-size);
+  color: var(--blue);
+}
+.edition-line span {
+  margin-inline: 3px;
+}
+#signup {
+  margin: var(--intro-space) 0 var(--section-space);
+  max-width: 580px;
+}
+#signup label {
+  font-weight: 620;
+  font-size: var(--label-size);
+}
+.address {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 9px;
+}
+.address input,
+.address button {
+  min-height: 48px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-family: inherit;
+}
+.address input {
+  min-width: 0;
+  flex: 1 1 220px;
+  padding: 0 14px;
+  border: 1px solid #a4b4cf;
+  background: white;
+  color: var(--ink);
+}
+.address button {
+  padding: 0 20px;
+  justify-content: center;
+  align-items: center;
+  background: var(--blue);
+  color: white;
+  font-weight: 600;
+  border: 0;
+}
+.address button:hover {
+  background: #12359c;
+}
+.address button[aria-disabled="true"] {
+  background: var(--muted);
+  cursor: wait;
+}
+.extra-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#email-use,
+#privacy {
+  font-size: var(--label-size);
+  color: var(--muted);
+}
+#signup a,
+.reading-options a,
+#privacy a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#signup-status:empty,
+#signup noscript p:not(:target) {
+  display: none;
+}
+#signup-status,
+#signup noscript p:target {
+  padding: 12px 14px;
+  margin-top: 12px;
+  background: #e4f7f0;
+  color: #10533d;
+  border-radius: 6px;
+}
+#signup-status[data-error],
+#signup noscript p:target:not(#received) {
+  background: #fff1ee;
+  color: #872619;
+}
+#january,
+.reading-options {
+  border-top: 1px solid var(--line);
+  padding-top: var(--section-space);
+  margin-top: var(--section-space);
+}
+#january h2 {
+  margin: 6px 0 18px;
+  font-size: var(--section-size);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--tint);
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.cases a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--text-size);
+  line-height: 1.5;
+}
+.cases a + a {
+  border-left: 1px solid #cedbf3;
+}
+.cases strong {
+  font-size: clamp(27px, 3vw, 35px);
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+.cases strong span {
+  font-size: 1rem;
+  letter-spacing: normal;
+  font-weight: 530;
+}
+.cases b {
+  font-weight: 590;
+  font-size: var(--label-size);
+  color: var(--blue);
+  margin-top: auto;
+}
+.cases a:hover b {
+  text-decoration: underline;
+}
+.reading-options {
+  padding-top: 20px;
+}
+.reading-options p {
+  margin-bottom: 5px;
+}
+#privacy {
+  margin-top: 14px;
+}
+#privacy summary {
+  padding: 11px 0;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 580;
+}
+#privacy p {
+  margin: 5px 0 12px;
+}
+@media (max-width: 570px) {
+  .cases {
+    grid-template-columns: 1fr;
+  }
+  .cases a {
+    padding: 16px;
+    gap: 7px;
+  }
+  .cases a + a {
+    border-left: none;
+    border-top: 1px solid #cedbf3;
+  }
+}
+@media (max-width: 445px) {
+  .address {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.quarterly-actions {
+  display: flex;
+  align-items: center;
+  gap: 0 22px;
+  flex-wrap: wrap;
+}
+.quarterly-actions a,
+#share {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size);
+}
+#share {
+  border: 0;
+  color: var(--blue);
+  font: inherit;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#share[hidden] {
+  display: none;
+}
+#share-status {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: var(--label-size);
+}
