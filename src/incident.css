@@ -203,3 +203,9 @@
     font-size: var(--meta-size);
   }
 }
+.detail .source-dates {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--label-size);
+  color: #53617a;
+}

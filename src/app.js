@@ -447,7 +447,7 @@ function showDetail(r, p) {
       x.id !== r.id &&
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
-  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "research" ? "research" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version, records)}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
+  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "research" ? "research" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version, records, payload.citations?.[r.id])}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
  <div class=downloads><button id=single>ICON_Download01 Download record</button></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(incidentTitle(r));

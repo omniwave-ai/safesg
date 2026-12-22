@@ -1,7 +1,7 @@
 import { creditLine } from "./credit.js";
 import { relatedNotices } from "./suppliers.js";
 import { leadRevision, revisionSummary } from "./revision-summary.js";
-import { recordCitation } from "./record-citation.js";
+import { recordCitation, editionIncident } from "./record-citation.js";
 import { noticeDetail, noticeInformation } from "./notices.js";
 import { brand } from "./reading.js";
 import { audienceLine, incidentIntro } from "./reader-copy.js";
@@ -51,7 +51,14 @@ function revisionHistory(r, cite) {
   );
   return `<div class="revision-log">${takeaway}<details class="revisions"><summary>Changes to this record (${entries.length})</summary><ul>${entries.join("")}</ul></details></div>`;
 }
-export function detail(r, edition, records = []) {
+function sourceDates(r, citation) {
+  if (!citation) return "";
+  const [version, day, checked] = citation;
+  return '<span class="source-dates">In SafeSG by <a href="' + esc(editionIncident(r, version)) +
+    '" title="Earliest saved citation · ' + esc(version) + '">' + format(day) + "</a>" +
+    (checked ? " · Source checked " + format(checked) : "") + "</span>";
+}
+export function detail(r, edition, records = [], citations = []) {
   const g = r.regulatory;
   const possible =
     r.status === "Reported" && r.profile?.exposure === "Possible exposure";
@@ -101,7 +108,7 @@ export function detail(r, edition, records = []) {
  </section>
  ${relatedNotices(r, records)}
  <section id="record-evidence"><h2 tabindex="-1">Evidence</h2>
- <ol>${r.sources.map((s) => "<li>" + sourceLink(s, g?.publication_url) + "</li>").join("")}</ol>
+ <ol>${r.sources.map((s, i) => "<li>" + sourceLink(s, g?.publication_url) + sourceDates(r, citations[i]) + "</li>").join("")}</ol>
  </section>
  ${recordCitation(r, edition)}
  <details class="explain research-detail"><summary>Research details · ${esc(r.id)}</summary>

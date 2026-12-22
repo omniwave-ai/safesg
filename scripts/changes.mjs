@@ -1,3 +1,4 @@
+import { sourceLedger } from "./source-history.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -90,6 +91,7 @@ export function buildChanges(editions, output = "dist") {
   }
   let previous = new Map(),
     latest = [];
+  const history = sourceLedger();
   for (const e of [...editions].reverse()) {
     const { records } = JSON.parse(
       fs.readFileSync(path.join(output, e.path, "incidents.json"), "utf8"),
@@ -104,6 +106,7 @@ export function buildChanges(editions, output = "dist") {
           ),
         )
       : null;
+    history.observe(e, records);
     latest = records;
     versions.set(e.version, { compiled: e.compiled, order: versions.size });
     const rows = {},
@@ -163,5 +166,5 @@ export function buildChanges(editions, output = "dist") {
     editionChanges.push({ version: e.version, rows });
     previous = current;
   }
-  return { editionChanges, updates: updatesRSS(latest, versions, firstSeen) };
+  return { history, editionChanges, updates: updatesRSS(latest, versions, firstSeen) };
 }

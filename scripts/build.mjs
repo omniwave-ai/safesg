@@ -300,7 +300,9 @@ const { editions, modified } = buildEditions({
   ...outputs,
   "manifest.json": manifest,
 });
-const { editionChanges, updates } = buildChanges(editions);
+const { history, editionChanges, updates } = buildChanges(editions);
+const { citations, csv: sourceLog } = history.publish(records, JSON.parse(read("data/source-checks.json")));
+write("source-history.csv", sourceLog);
 write("updates.xml", updates);
 write("releases/changes.json", JSON.stringify(editionChanges));
 buildApi({ ...data, requests });
@@ -401,6 +403,7 @@ for (const r of records)
       r,
       release.version,
       records,
+      citations[r.id],
     )
       .replace(/href="#(SG-\d+)"/g, 'href="../incidents/$1.html"')
       .replace(
@@ -501,6 +504,7 @@ const starter = `<div id="starter">${first}
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div></div>`;
 const complete = {
+  citations,
   harm,
   editionChanges,
   ...data,
@@ -563,6 +567,7 @@ write(
   ),
 );
 const web = {
+  citations,
   harm,
   release,
   merges,

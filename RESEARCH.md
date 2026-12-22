@@ -57,3 +57,9 @@ Use `assessment_source` to inspect the reasoning. Preserve `Unknown` and any unr
 ## Credit
 
 Cite SafeSG contributors, *Singapore data breach register*, the saved edition and its archived URL. Include `id` and `edition_record` for individual cases. State any transformations you made and link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The licence covers original data and documentation. Third-party content remains with its owners. [Original code](https://github.com/omniwave-ai/safesg) is MIT licensed.
+
+## Trace a source over time
+
+[Source history CSV](https://breaches.01-digital.com/source-history.csv) follows exact incident ID and URL pairs across all saved editions in release order. Filter by ID, then URL. The first snapshot is a baseline. Later events show additions, metadata edits, removals and restorations. A metadata change reflects what SafeSG records about the citation. It cannot establish what changed on an external website. The file is a living companion to the edition downloads. Save a copy alongside the edition you cite.
+
+The publisher’s publication or update date and SafeSG’s compilation day are separate. “In SafeSG by” links to the earliest surviving edition with that URL on that record. Older material can predate the archive. A URL on two records has two histories. The checks column lists all recorded editorial access days in Singapore time for that pair, repeated on each event for convenience. It can include checks after the event. Blank means no check date was recorded. Scanner activity does not qualify as a check.

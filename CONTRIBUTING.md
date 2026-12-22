@@ -166,3 +166,5 @@ Earlier archives are byte-preserved copies of their original exports. Correct fa
 ## Reuse
 
 Only contribute original work you can share under the [MIT licence for code](LICENSE) and [CC BY 4.0 for data and documentation](LICENSE-DATA.md). Cite third-party publications by link. Do not upload source articles or personal information.
+
+When you read an original source and check its evidence, append its incident ID, exact public URL and Singapore calendar day to `data/source-checks.json` using the examples there. A new citation must appear in a saved edition before its check can be published. Keep earlier checks. Never infer access dates from crawl logs, article timestamps or edition names. The build generates source history from public editions automatically.
