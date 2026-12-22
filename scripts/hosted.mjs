@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { gzipSync } from "node:zlib";
 import { records, archive, release, health } from "./load.mjs";
-import { select, fourWeeks, shift } from "../src/model.js";
+import { format, select, fourWeeks, shift } from "../src/model.js";
 import { prepareHarm } from "./harm-scores.mjs";
 import { batchSize } from "../src/batches.js";
 import { timelineScore } from "../src/harm-label.js";
@@ -410,6 +410,29 @@ try {
     await p.goto(origin);
     await p.waitForSelector("#rows .item");
     const links = p.locator(".followups a");
+    if (await links.count()) {
+      const density = p.locator("#density");
+      assert.equal(await density.getAttribute("aria-expanded"), "false");
+      const alignedDates = async () => {
+        const edges = await links.evaluateAll((rows) =>
+          rows.map((row) =>
+            Math.round(row.querySelector("time").getBoundingClientRect().left),
+          ),
+        );
+        assert.equal(
+          new Set(edges).size,
+          1,
+          "Disclosure dates must stay aligned",
+        );
+      };
+      await alignedDates();
+      await density.click();
+      await alignedDates();
+      assert(await links.first().locator(".recent-effect").isVisible());
+      await density.click();
+      assert.equal(await density.getAttribute("aria-expanded"), "false");
+    }
+
     const search = p.getByRole("searchbox", { name: "Search incidents" });
     const inputTop = () =>
       search.evaluate((el) => el.getBoundingClientRect().top + scrollY);
@@ -438,8 +461,12 @@ try {
       const a = links.nth(i);
       assert.equal(await a.getAttribute("href"), "/incidents/" + x.record.id);
       assert.equal(
-        (await a.innerText()).includes(" · Reported"),
-        x.record.status === "Reported",
+        await a.locator(".recent-status").innerText(),
+        x.record.status,
+      );
+      assert.equal(
+        await a.locator("time").innerText(),
+        format(x.record.disclosed, false),
       );
       assert((await a.locator(".recent-effect").innerText()).trim());
       const score = timelineScore(x.record);
@@ -466,6 +493,12 @@ try {
         await p.clock.setFixedTime(new Date(date + "T00:00:01+08:00"));
         await p.evaluate(() =>
           document.dispatchEvent(new Event("visibilitychange")),
+        );
+      }
+      if (await links.count()) {
+        assert.equal(
+          Number(await p.innerText(".disclosure-count strong")),
+          await links.count(),
         );
       }
       assert.deepEqual(

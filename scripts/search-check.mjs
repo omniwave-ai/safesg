@@ -34,6 +34,7 @@ for (const [org, rows] of groups) {
   assert(
     html.includes('rel="canonical" href="' + canonicalOrganisation(org) + '"'),
   );
+  checkCard(html, org);
   assert.equal(html.includes("noindex"), rows.length === 1);
   assert.equal(
     (html.match(/class=org-history>/g) || []).length >= rows.length,
@@ -105,7 +106,7 @@ assert(
 );
 assert.doesNotMatch(
   harmPage,
-  /<script(?! type="application\/ld\+json")|(?:ICON_|MARK\[|INTERFILE|__STYLE__|__METADATA__)/i,
+  /<script(?! type="application\/ld\+json")|(?:ICON_|MARK\[|PUBLICFONT|SITEICON|__STYLE__|__METADATA__)/i,
 );
 assert.doesNotMatch(
   harmPage.split("<body")[1].replace('href="/harm.csv"', ""),
@@ -128,11 +129,27 @@ for (const [, path] of examples) {
   );
   assert.equal(variants[editions[version]]?.id, id);
 }
+function checkCard(html, name) {
+  const url = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  assert(url?.startsWith(origin + "social/"), name);
+  assert(html.includes('name="twitter:image" content="' + url + '"'), name);
+  assert(html.includes('rel="apple-touch-icon"'), name);
+  if (name.startsWith("incidents/"))
+    assert(url.startsWith(origin + "social/" + name.split("/")[1] + "-"), name);
+  const png = readFileSync("dist/" + url.slice(origin.length));
+  assert.equal(png.toString("ascii", 1, 4), "PNG");
+  assert.deepEqual(
+    [png.readUInt32BE(16), png.readUInt32BE(20)],
+    [1200, 630],
+    name,
+  );
+}
 const names = new Set();
 for (const url of urls) {
   const name = url.slice(origin.length) || "index";
   const html = read(name + ".html").split("<script id=payload")[0];
   assert(html.includes('<link rel="canonical" href="' + url + '">'), name);
+  checkCard(html, name);
   assert(!html.includes("noindex"), name);
   assert(html.includes("<h1"), name);
   assert(html.includes('type="application/rss+xml"'), name);

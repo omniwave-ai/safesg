@@ -1,6 +1,6 @@
 @font-face {
-  font-family: Inter;
-  src: url(INTERFILE);
+  font-family: Public Sans;
+  src: url(PUBLICFONT);
   font-weight: 100 900;
 }
 @font-face {
@@ -13,7 +13,7 @@
 :root {
   /* Shared typography and spacing. Breakpoints change layout without
      resizing individual page titles, tabs or section headings. */
-  --title-size: clamp(2.125rem, 1.375rem + 2.5vw, 3.5rem);
+  --title-size: clamp(2.125rem, 1.25rem + 2vw, 2.75rem);
   --intro-size: clamp(1rem, 0.875rem + 0.25vw, 1.125rem);
   --section-size: 1.375rem;
   --text-size: 1rem;
@@ -27,11 +27,18 @@
   --intro-space: 22px;
   --section-space: 32px;
   --heading-gap: 8px;
-  --ink: #1c1c21;
-  --muted: #61636d;
-  --line: #e9e9ed;
+  --ink: #102343;
+  --series:#284fc9;
+  --series-alt:#50b7ce;
+  --heat1:#e5edff;
+  --heat2:#b9d3ff;
+  --heat3:#80b2ff;
+  --heat4:#2456c6;
+  --heat5:#152e78;
+  --muted: #505d70;
+  --line: #dbe2ee;
   --ring: #18181b16;
-  --blue: #2563eb;
+  --blue: #214bc4;
   --lift: 0 0 0 1px var(--ring), 0 1px 2px #18181b0a, 0 4px 8px -4px #18181b0d;
   --key: 0 0 0 1px #18181b24, 0 2px 3px #18181b0d, inset 0 1px #fff;
   --well: inset 0 1px 3px #18181b0d, 0 0 0 1px #18181b21;
@@ -65,7 +72,7 @@ body {
   background: white;
   color: var(--ink);
   font:
-    14px/1.5 Inter,
+    14px/1.5 Public Sans,
     system-ui;
   letter-spacing: -0.016em;
   font-variant-numeric: tabular-nums;
@@ -220,9 +227,8 @@ dialog::backdrop {
 h1 {
   margin: 10px 0;
   font:
-    normal var(--title-size)/1.1 Georgia,
-    serif;
-  letter-spacing: -0.054em;
+    700 var(--title-size)/1.1 "Public Sans", system-ui;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 h2 {
@@ -519,14 +525,14 @@ p {
 .legend span:before {
   display: inline-block;
   content: "";
-  background: #3167dc;
+  background: var(--series);
   width: 8px;
   height: 8px;
   border-radius: 2px;
   margin-right: 5px;
 }
 .legend span + span:before {
-  background: #afcaff;
+  background: var(--series-alt);
 }
 .plot {
   margin: 12px 0 30px;
@@ -660,7 +666,7 @@ time small {
 }
 .sectorbar i {
   height: 15px;
-  background: #3167dc;
+  background: var(--series);
   border-radius: 3px;
 }
 details {
@@ -1179,7 +1185,7 @@ td {
   display: grid;
   place-items: center;
   font:
-    12px Inter,
+    12px Public Sans,
     sans-serif;
   color: var(--muted);
 }
@@ -1553,7 +1559,7 @@ td {
   display: block;
   margin: 1px 0;
   font:
-    12px/1.4 Inter,
+    12px/1.4 Public Sans,
     sans-serif;
   color: var(--muted);
   font-weight: 400;
@@ -1581,23 +1587,23 @@ td {
   cursor: default;
 }
 .ip-matrix .heat1 {
-  background: #e5efff;
+  background: var(--heat1);
   color: #163c79;
 }
 .ip-matrix .heat2 {
-  background: #c5dbff;
+  background: var(--heat2);
   color: #133671;
 }
 .ip-matrix .heat3 {
-  background: #90b7fc;
+  background: var(--heat3);
   color: #092e6e;
 }
 .ip-matrix .heat4 {
-  background: #305fcd;
+  background: var(--heat4);
   color: #fff;
 }
 .ip-matrix .heat5 {
-  background: #163d95;
+  background: var(--heat5);
   color: white;
 }
 .ip-matrix .gap {
@@ -1623,11 +1629,11 @@ td {
   border-radius: 3px;
   background: linear-gradient(
     90deg,
-    #e5efff 0 20%,
-    #c5dbff 20% 40%,
-    #90b7fc 40% 60%,
-    #305fcd 60% 80%,
-    #163d95 80%
+    var(--heat1) 0 20%,
+    var(--heat2) 20% 40%,
+    var(--heat3) 40% 60%,
+    var(--heat4) 60% 80%,
+    var(--heat5) 80%
   );
 }
 .ip-key em {
@@ -1672,7 +1678,7 @@ td {
 .ip-bar:enabled:hover,
 .ip-bar[aria-pressed="true"] {
   background: #eef4ff;
-  color: #163d95;
+  color: var(--heat5);
 }
 .ip-proof .ip-bar {
   grid-template-columns: minmax(220px, 30%) 1fr 34px;
@@ -1979,7 +1985,7 @@ td {
 .ip-gap:hover,
 .ip-gap[aria-pressed="true"] {
   background: #dce9ff;
-  color: #163d95;
+  color: var(--heat5);
 }
 @media (max-width: 550px) {
   .ip-measure {
@@ -2134,7 +2140,7 @@ td {
   border: 1px solid #18263615;
   border-radius: 11px;
   font:
-    680 14px/1 Inter,
+    680 14px/1 Public Sans,
     system-ui;
   letter-spacing: -0.04em;
   overflow: hidden;
@@ -2478,7 +2484,7 @@ td {
   margin: 0;
   color: #194eac;
   font:
-    640 1rem/1.4 Inter,
+    640 1rem/1.4 Public Sans,
     sans-serif;
   letter-spacing: -0.02em;
 }
@@ -3128,7 +3134,7 @@ html:has(#column-picker[open]) {
 .field-line small {
   display: block;
   font:
-    13px/1.5 Inter,
+    13px/1.5 Public Sans,
     sans-serif;
   color: #315790;
   margin-top: 5px;
@@ -3389,7 +3395,7 @@ article.library {
 .library-entry small,
 .library-entry .prepare {
   font:
-    13px/1.5 Inter,
+    13px/1.5 Public Sans,
     sans-serif;
   color: #59667b;
 }
@@ -3495,7 +3501,7 @@ article.library {
 }
 .edition h2 small {
   font:
-    500 12px Inter,
+    500 12px Public Sans,
     sans-serif;
   color: #215baf;
   background: #edf4ff;
@@ -3835,7 +3841,7 @@ article.library {
   color: var(--muted);
 }
 .static-period {
-  height: 36px;
+  height: 30px;
   background: #f1f1f4;
   width: fit-content;
   padding: 0 12px;
@@ -3997,7 +4003,7 @@ article.library {
 }
 :is(#notice-matches, #evidence-matches) a small {
   display: block;
-  font-family: Inter, sans-serif;
+  font-family: Public Sans, sans-serif;
   font-size: var(--label-size);
   font-weight: 430;
   color: #454650;

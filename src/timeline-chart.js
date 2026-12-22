@@ -57,7 +57,7 @@ export function timelineChart(
               timeZone: "UTC",
             })
           : format(from, false);
-      const bar = `<i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,#3167dc " + (primary / n) * 100 + "%,#afcaff " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span>${!period || i % step === 0 ? axis : ""}</span>`;
+      const bar = `<i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,var(--series) " + (primary / n) * 100 + "%,var(--series-alt) " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span>${!period || i % step === 0 ? axis : ""}</span>`;
       return interactive
         ? `<button class=day data-i="${i}" title="${text}" aria-label="${text}" aria-pressed="${from === bin?.[0]}" ${n ? "" : "disabled"}>${bar}</button>`
         : `<div class=day role="img" aria-label="${text}">${bar}</div>`;

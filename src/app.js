@@ -60,6 +60,7 @@ const store = catalogue(payload);
 const { through } = release,
   content = $("content"),
   end = format(through);
+let compactRecent = true;
 const recentDay = () =>
   location.protocol === "file:"
     ? release.updates_through || through
@@ -444,7 +445,7 @@ function showArchive(p, resume) {
         const n = items.length,
           m = items.filter((x) => linked.has(x.url)).length;
         const pct = n ? (100 * m) / n : 0;
-        return `<button class=day aria-label="${years[i]}, ${n} publications, ${m} linked" aria-pressed="${year === years[i]}" data-year="${years[i]}" ${!n && year !== years[i] ? "disabled" : ""}><i class=bar style="height:${(100 * n) / max}%;background:linear-gradient(to top,#3167dc ${pct}%,#afcaff ${pct}%)">${n ? "<b>" + n + "</b>" : ""}</i><span>${years[i]}</span></button>`;
+        return `<button class=day aria-label="${years[i]}, ${n} publications, ${m} linked" aria-pressed="${year === years[i]}" data-year="${years[i]}" ${!n && year !== years[i] ? "disabled" : ""}><i class=bar style="height:${(100 * n) / max}%;background:linear-gradient(to top,var(--series) ${pct}%,var(--series-alt) ${pct}%)">${n ? "<b>" + n + "</b>" : ""}</i><span>${years[i]}</span></button>`;
       })
       .join("");
     $("bars")
@@ -684,11 +685,9 @@ function directory(page, p, resume) {
       ? 3
       : 0;
   const latest = patterns ? [] : highlights(records, recentDay());
-  title(
-    patterns ? "Patterns in the data" : "Data breaches linked to Singapore",
-  );
+  title(patterns ? "Patterns in the data" : "Singapore data breaches");
   content.innerHTML = `${heading(records, end, latest, patterns, undefined, !!payload.compact)}
- <div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
+ ${patterns ? "" : "<h2 class=timeline-heading>Timeline</h2>"}<div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
  <div id="chart"></div>
  <div class="tools filter-row">${searchBox()}
  <button id=filters aria-expanded="false" aria-controls="timeline-filters" aria-label="More filters">ICON_FilterLines</button>
@@ -725,6 +724,19 @@ function directory(page, p, resume) {
     rows = $("rows"),
     chart = $("chart");
   const intro = content.querySelector(".intro");
+  const density = $("density");
+  if (density) {
+    density.hidden = false;
+    const updateDensity = () => {
+      density.textContent = compactRecent ? "Expand" : "Compact";
+      density.setAttribute("aria-expanded", String(!compactRecent));
+    };
+    updateDensity();
+    density.onclick = () => {
+      compactRecent = !compactRecent;
+      updateDensity();
+    };
+  }
   const chips = $("active-filters");
   if (patterns)
     intro.append(content.querySelector(".tools"), chips, $("earlier"));
@@ -1011,9 +1023,12 @@ function directory(page, p, resume) {
               if (matches.length) {
                 cell.href = pack("register", { ...params(), bin: d + "_" + d });
                 cell.textContent = matches.length;
-                cell.style.background = ["", "#dceaff", "#a5c7ff", "#3068d9"][
-                  Math.min(3, matches.length)
-                ];
+                cell.style.background = [
+                  "",
+                  "var(--heat1)",
+                  "var(--heat3)",
+                  "var(--heat4)",
+                ][Math.min(3, matches.length)];
                 if (matches.length >= 3) cell.style.color = "white";
               }
             }

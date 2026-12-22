@@ -14,6 +14,7 @@ import {
   marketFigures,
   recentDays,
 } from "./reading.js";
+import { disclosureCount } from "./recent.js";
 import { levelKey, timelineScore } from "./harm-label.js";
 import { origin, personalHarmPath } from "./pages.js";
 
@@ -25,8 +26,10 @@ function recentItem({ record: r, date }, library, hosted) {
   const level = timelineScore(r);
   return `<a href="${hosted ? incidentPath(r) : "#" + r.id}" data-day="${date}">
     ${brand(r, { eager: true, library })}
-    <span class="recent-copy"><span class="recent-line"><b>${esc(r.organisation)}</b><time datetime="${date}">${format(date, false)}${r.status === "Reported" ? " · Reported" : ""}</time></span>
-      <span class="recent-effect">${esc(label)}</span></span>
+    <time datetime="${date}">${format(date, false)}</time>
+    <b class="recent-name">${esc(r.organisation)}</b>
+    <span class="recent-effect">${esc(label)}</span>
+    <span class="recent-status" data-status="${esc(r.status)}">${esc(r.status)}</span>
     ${level ? `<span class="recent-rating" data-level="${level.includes(" to ") ? "range" : levelKey(level)}"><span>Potential harm</span> ${esc(level)}</span>` : ""}
     <span class="recent-arrow" aria-hidden="true">→</span>
   </a>`;
@@ -41,9 +44,9 @@ export function heading(
   hosted = !!library,
 ) {
   return `<section class=intro>
- <h1>${patterns ? "Patterns in the data" : "Data breaches linked to Singapore"}</h1>
- <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register of incidents and their impact. <a href="${hosted ? "/guide" : "#guide"}">What to do after a breach →</a>`}</p>
- ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><div class="recent-head"><h2 id="recent-heading">Disclosed in the past ${recentDays} days</h2></div>${latest.map((item) => recentItem(item, library, hosted)).join("")}</div>` : ""}
+ <h1>${patterns ? "Patterns in the data" : "Singapore data breaches"}</h1>
+ <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register of incidents linked to Singapore. <a href="${hosted ? "/guide" : "#guide"}">What to do after a breach →</a>`}</p>
+ ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><div class="recent-head"><h2 id="recent-heading"><span class="disclosure-count">${disclosureCount(latest.length)}</span> in the past ${recentDays} days</h2><button id="density" type="button" aria-expanded="false" hidden>Expand</button></div><div class="digest-columns" aria-hidden="true"><span>Disclosed</span><span>Organisation</span><span>What was disclosed</span><span>Status</span><span>Potential harm</span></div>${latest.map((item) => recentItem(item, library, hosted)).join("")}</div>` : ""}
  ${patterns ? "" : `<p class="rating-key">Potential harm depends on which personal details were exposed. <a href="${origin + personalHarmPath}">How we rate harm →</a></p>`}
  </section>`;
 }

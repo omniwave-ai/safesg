@@ -169,7 +169,7 @@ export function briefHTML(report, copy, footer) {
   const dateLink = (day, link) => `<a href="${esc(link)}">${format(day)} ↗</a>`;
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${esc(name)} · SafeSG</title><meta name="description" content="${esc(description)}">
- <link rel="canonical" href="${url}"><link rel="stylesheet" href="../style.css">
+ <link rel="canonical" href="${url}"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../style.css">
  <link rel="alternate" type="application/rss+xml" title="SafeSG updates" href="../updates.xml">
  <script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>
  <main class="wrap"><article class="library brief">

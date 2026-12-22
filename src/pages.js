@@ -35,7 +35,7 @@ export const pagesMeta = {
   ],
   register: [
     "Singapore Data Breaches Today & Latest Updates",
-    "Search data breaches linked to Singapore. See what information was exposed, read the original reports and find out what to do if you’re affected.",
+    "An open register of public disclosures and PDPC decisions linked to Singapore, with incident timelines, reported impact and original sources.",
   ],
   read: [
     "Singapore Data Breach List and PDPC Decisions",

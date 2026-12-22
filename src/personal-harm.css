@@ -1,6 +1,6 @@
 @font-face {
-  font-family: Inter;
-  src: url(INTERFILE) format("woff2");
+  font-family: Public Sans;
+  src: url(PUBLICFONT) format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -21,7 +21,7 @@
 body {
   margin: 0;
   font:
-    1rem/1.57 Inter,
+    1rem/1.57 Public Sans,
     system-ui,
     sans-serif;
   color: var(--body);
@@ -48,8 +48,7 @@ strong {
 }
 h1 {
   font:
-    normal clamp(2.125rem, 1.375rem + 2.5vw, 3.5rem)/1.1 Georgia,
-    serif;
+    700 clamp(2.125rem, 1.375rem + 2.5vw, 3.5rem)/1.1 "Public Sans", system-ui;
   letter-spacing: -0.054em;
   text-wrap: balance;
 }
@@ -238,8 +237,7 @@ section + section {
   margin-top: 13px;
   line-height: 1.19;
   font:
-    normal clamp(1.7rem, 1.42rem + 0.8vw, 2.16rem)/1.18 Georgia,
-    serif;
+    700 clamp(1.7rem, 1.42rem + 0.8vw, 2.16rem)/1.18 "Public Sans", system-ui;
   letter-spacing: -0.043em;
 }
 .story p {

@@ -1,3 +1,4 @@
+import { buildSocial } from "./social.mjs";
 import { validateHarmRelease } from "./harm-release.mjs";
 import { publishHarm } from "./harm-scores.mjs";
 import { buildNoticeBrief, noticeBriefPath } from "./notice-brief.mjs";
@@ -8,7 +9,8 @@ import { historyPage } from "../src/organisation.js";
 import { organisationSlug, personalHarmPath } from "../src/pages.js";
 import {
   canonicalIncident,
-  metadata,
+  metadata as pageMetadata,
+  imageTags,
   searchFiles,
   sectionPreview,
   origin,
@@ -61,6 +63,13 @@ const icons = createRequire(import.meta.url)("@untitled-ui/icons-react");
 const font = (f) =>
   "data:font/woff2;base64," +
   fs.readFileSync("node_modules/" + f).toString("base64");
+const icon =
+  "data:image/svg+xml;base64," +
+  fs.readFileSync("src/favicon.svg").toString("base64");
+const iconLink = '<link rel="icon" href="' + icon + '">';
+const template = read("src/shell.html")
+  .replace("SITEICON", icon)
+  .replace("<title>", iconLink + "<title>");
 const css = [
   "style",
   "citation",
@@ -68,12 +77,15 @@ const css = [
   "contribute",
   "incident",
   "secondary",
+  "publication",
 ]
   .map((n) => read("src/" + n + ".css"))
   .join("\n")
   .replace(
-    "INTERFILE",
-    font("@fontsource-variable/inter/files/inter-latin-standard-normal.woff2"),
+    "PUBLICFONT",
+    font(
+      "@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2",
+    ),
   )
   .replace(
     "MONOFILE",
@@ -125,16 +137,22 @@ const write = (p, t) => fs.writeFileSync(dir + p, t);
 fs.mkdirSync(dir + "api/v2", { recursive: true });
 const harm = publishHarm(write, records, release);
 const logos = JSON.parse(read("src/brands.json"));
+const social = await buildSocial(dir, records, logos);
+const metadata = (...args) => pageMetadata(social, ...args);
 // The scoring method and worked example have their own permanent link.
 fs.mkdirSync(dir + "methodology", { recursive: true });
 write(
   personalHarmPath + ".html",
   read("src/personal-harm.html")
+    .replace("SITEICON", icon)
+    .replace("</head>", iconLink + "</head>")
     .replace("__METADATA__", () => metadata(personalHarmPath))
     .replace("__STYLE__", () =>
       read("src/personal-harm.css").replace(
-        "INTERFILE",
-        font("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"),
+        "PUBLICFONT",
+        font(
+          "@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2",
+        ),
       ),
     )
     .replace(/ICON_(\w+)/g, (_, name) => markup(name))
@@ -301,6 +319,7 @@ write(
 for (const [name, bytes] of Object.entries(outputs)) write(name, bytes);
 write("manifest.json", manifest);
 write("style.css", css);
+write("favicon.svg", read("src/favicon.svg"));
 const fallback = select(records, release.through, { mode: "listed" })
   .map(
     (r) =>
@@ -366,14 +385,14 @@ for (const [name, rows] of orgGroups) {
   });
   write(
     "organisations/" + slug + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("organisation", null, null, rows)}${rows.length === 1 ? '<meta name="robots" content="noindex">' : ""}<link rel=stylesheet href="../style.css"><main class=wrap><article class=library>${history}</article></main>${footer("", "organisation")}</html>`,
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("organisation", null, null, rows)}${rows.length === 1 ? '<meta name="robots" content="noindex">' : ""}${iconLink}<link rel=stylesheet href="../style.css"><main class=wrap><article class=library>${history}</article></main>${footer("", "organisation")}</html>`,
   );
 }
 for (const file of fs.readdirSync(dir + "organisations")) {
   if (/^[a-z0-9-]+\.html$/.test(file) && !paths.has(file.slice(0, -5)))
     fs.unlinkSync(dir + "organisations/" + file);
 }
-const recordNav = read("src/shell.html")
+const recordNav = template
   .match(/<header>[\s\S]*?<\/header>/)[0]
   .replace(/ICON_(\w+)/g, (_, name) => markup(name))
   .replace(
@@ -384,7 +403,7 @@ const recordNav = read("src/shell.html")
 for (const r of records)
   write(
     "incidents/" + r.id + ".html",
-    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}<link rel=stylesheet href="../style.css">${recordNav}<article class="wrap detail"><a class="return" href="../index.html">← Back to SafeSG timeline</a>${detail(
+    `<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${metadata("incident", r, modified.get(r.id))}${iconLink}<link rel=stylesheet href="../style.css">${recordNav}<article class="wrap detail"><a class="return" href="../index.html">← Back to SafeSG timeline</a>${detail(
       r,
       release.version,
       records,
@@ -412,7 +431,7 @@ const notices =
   read("LICENSE-DATA.md") +
   "\n" +
   [
-    "@fontsource-variable/inter/LICENSE",
+    "@fontsource-variable/public-sans/LICENSE",
     "@fontsource/jetbrains-mono/LICENSE",
     "motion/LICENSE.md",
     "motion-utils/LICENSE.md",
@@ -447,7 +466,7 @@ const staticLinks = (markup) =>
       'href="#register"',
     );
 const offline = `<noscript>
-<section id="register"><h1>Data breaches linked to Singapore</h1><p>${records.length} recorded incidents · Through ${format(release.through)}</p>${fallback}</section>
+<section id="register"><h1>Singapore data breaches</h1><p>${records.length} recorded incidents · Through ${format(release.through)}</p>${fallback}</section>
 <article id="notices">${staticLinks(noticesPage(records, release.through))}</article>
 <article id="sources"><h1>Sources &amp; coverage</h1><p>${records.length} incidents · Through ${format(release.through)}</p><h2>How we count</h2><p>The timeline uses the public disclosure date for ${records.filter((r) => r.disclosed).length} incidents and the PDPC publication date for the rest.</p>${healthHTML(health, null)}<p><a href="#register">Find an incident →</a></p></article>
 <article id="method">${staticLinks(methodology)}</article>
@@ -468,6 +487,7 @@ const groups = Map.groupBy(recent.slice(0, 25), (r) =>
   listingDate(r).slice(0, 7),
 );
 const starter = `<div id="starter">${first}
+<h2 class="timeline-heading">Timeline</h2>
 <div class="switch"><div class="static-period">4 weeks</div></div>
 <div id="chart">${timelineChart(daily, { through: release.through, mode: "listed", period: fourWeeks, interactive: false })}</div>
 <div class="first-load"><a href="read.html#register">Browse all incidents →</a></div>
@@ -499,7 +519,7 @@ const complete = {
   checksums,
 };
 const shell = (view) =>
-  read("src/shell.html")
+  template
     .replace("STYLE", () => css)
     .replace("SITE_FOOTER", () => footer("", view));
 const iconsIn = (s) => s.replace(/ICON_(\w+)/g, (_, n) => markup(n));
@@ -563,6 +583,18 @@ const web = {
 const hostedJS =
   'for(const a of document.querySelectorAll("header [data-route], footer [data-route]"))a.href="#"+a.dataset.route;' +
   (await script(marks));
+for (const route of reportFiles) {
+  const file = route + ".html";
+  write(
+    file,
+    read(dir + file).replace(
+      "</title>",
+      "</title>" +
+        iconLink +
+        imageTags(social.get("research"), "SafeSG research"),
+    ),
+  );
+}
 searchFiles(write, records, release, modified, [...reportFiles]);
 for (const page of [
   "index",

@@ -66,9 +66,12 @@ test("First paint, compact timeline and full records show the same harm score an
     const html = render(row);
     assert.equal(html, render(record));
     assert(html.includes('href="' + incidentPath(record) + '"'));
-    assert.equal(html.includes("<span>Potential harm</span>"), complete);
+    assert.equal(html.includes('class="recent-rating"'), complete);
     if (complete) assert(html.includes("<span>Potential harm</span> " + score));
-    assert.equal(html.includes(" · Reported"), record.status === "Reported");
+    assert(
+      html.includes(`data-status="${record.status}">${record.status}</span>`),
+    );
+    assert.match(html, /<time datetime="[^"]+">[^<]+<\/time>/);
     assert.doesNotMatch(
       html,
       /by group|of \d+ groups|recent-summary|Insufficient information/,

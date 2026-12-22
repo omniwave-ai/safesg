@@ -35,7 +35,13 @@ const indexPages = [
   "contribute",
 ];
 const address = (key) => origin + (key === "register" ? "" : key);
-export function metadata(key, r, modified, history, release) {
+export function imageTags(path, alt) {
+  if (!path) throw Error("Missing social artwork: " + alt);
+  const image = origin + path;
+  return `<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="${esc(alt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${esc(alt)}"><link rel="apple-touch-icon" sizes="180x180" href="${origin}apple-touch-icon.png">`;
+}
+export function metadata(images, key, r, modified, history, release) {
   const url = history
     ? canonicalOrganisation(history[0].organisation)
     : r
@@ -54,6 +60,11 @@ export function metadata(key, r, modified, history, release) {
             : r.summary,
         ]
       : pagesMeta[key];
+  const shareTitle =
+    r?.title || (key === "register" ? "Singapore data breaches" : title);
+  const imageKey = history
+    ? "org-" + organisationSlug(history[0].organisation)
+    : r?.id || key.replaceAll("/", "-");
   const page = {
     "@context": "https://schema.org",
     "@type": key === "register" ? "CollectionPage" : "WebPage",
@@ -101,7 +112,9 @@ export function metadata(key, r, modified, history, release) {
   return `<title>${esc(title)} · SafeSG</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="SafeSG public disclosures" href="${origin}disclosures.xml">
 <link rel="alternate" type="application/rss+xml" title="SafeSG updates and corrections" href="${origin}updates.xml">
-<meta property="og:title" content="${esc(title)} · SafeSG"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(description)}">
+${imageTags(images.get(imageKey), r ? shareTitle + " · " + r.status : shareTitle)}
+<meta property="og:site_name" content="SafeSG"><meta name="twitter:title" content="${esc(shareTitle)} · SafeSG"><meta name="twitter:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(shareTitle)} · SafeSG"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(description)}">
 <script type="application/ld+json">${JSON.stringify(page).replaceAll("<", "\\u003c")}</script>`;
 }
 
