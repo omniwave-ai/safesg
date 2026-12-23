@@ -14,6 +14,33 @@ export const contextLabels = {
 export function context(r, cite, note) {
   if (!note || note.uuid !== r.uuid) return "";
   const shared = note.facts.every((f) => f.url === note.facts[0].url);
+  // Keep authored accounts in narrative order, even when a later discovery
+  // explains an earlier event. Short accounts still group facts by topic.
+  if (note.facts[0].heading) {
+    const heading = "How events unfolded";
+    const paragraphs = note.facts.map((fact, i) => {
+      const next = note.facts[i + 1];
+      const ref =
+        shared || (next?.url === fact.url && !next.heading)
+          ? ""
+          : cite(fact.url, contextLabels[fact.kind]);
+      return (
+        (fact.heading ? "<h3>" + esc(fact.heading) + "</h3>" : "") +
+        "<p>" +
+        esc(fact.text) +
+        ref +
+        "</p>"
+      );
+    });
+    return (
+      '<section class="case-notes"><h2>' +
+      heading +
+      (shared ? cite(note.facts[0].url, heading) : "") +
+      "</h2>" +
+      paragraphs.join("") +
+      "</section>"
+    );
+  }
   const groups = Object.entries(contextLabels)
     .map(([kind, label]) => ({
       label,
@@ -172,6 +199,7 @@ export function contextCSV(records, release, notes) {
       "text",
       "source_url",
       "locator",
+      "heading",
     ],
   ];
   for (const r of records)
@@ -185,6 +213,7 @@ export function contextCSV(records, release, notes) {
         f.text,
         f.url,
         f.locator,
+        f.heading || "",
       ]);
   return tableCSV(rows);
 }

@@ -2,6 +2,7 @@
 import { records, release } from "./load.mjs";
 import { loadNotes, validateNotes } from "./incident-context.mjs";
 import { fingerprint } from "./harm-scores.mjs";
+import { contextLabels } from "../src/incident-context.js";
 import { claims, labels, timings } from "../src/claims.js";
 import { incidentIntro } from "../src/reader-copy.js";
 import { writeFileSync } from "node:fs";
@@ -39,6 +40,18 @@ const rows = records
       UUID: r.uuid,
       "Record revision": fingerprint(r),
       Summary: incidentIntro(r),
+      "Account words": facts.reduce(
+        (n, f) => n + f.text.trim().split(/\s+/).length,
+        0,
+      ),
+      "Investigation headings": facts
+        .map((f) => f.heading)
+        .filter(Boolean)
+        .join("\n"),
+      "Topics to check": Object.entries(contextLabels)
+        .filter(([kind]) => !facts.some((f) => f.kind === kind))
+        .map(([, label]) => label)
+        .join(" · "),
       "First signs": texts("signal"),
       Findings: texts("finding"),
       "Documented effects": texts("impact"),

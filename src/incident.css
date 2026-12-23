@@ -294,14 +294,6 @@
 .detail .case-notes {
   margin-block: var(--section-space);
 }
-.detail .case-notes p {
-  font-size: var(--label-size);
-  line-height: 1.6;
-  margin: 10px 0;
-}
-.detail .case-notes strong {
-  display: block;
-}
 .detail .source-history,
 .detail .source-history p {
   font-size: var(--label-size);
@@ -315,4 +307,183 @@
 }
 .detail .case-notes small {
   font-family: inherit;
+}
+
+/* The cover follows the site grid. Keep the rest at the article measure. */
+article.detail:has(> .case-cover) {
+  max-width: var(--site-width);
+}
+.detail > .case-cover ~ * {
+  max-width: var(--read-width);
+  margin-inline: auto;
+}
+.detail .case-cover {
+  position: relative;
+  padding: 26px clamp(24px, 4vw, 40px) 32px;
+  color: white;
+  background: radial-gradient(ellipse at top right, #1d4386, transparent 65%), var(--ink);
+}
+.detail .case-cover .identity {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  row-gap: 7px;
+}
+.case-cover .identity .org-link {
+  color: white;
+  font-size: 16px;
+  text-decoration: none;
+}
+.case-cover .identity .org-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.case-cover .identity .org-link:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.detail .case-cover .identity time {
+  color: #d7e6ff;
+  margin-left: 0;
+}
+.detail .case-cover h1 {
+  margin: 18px 0 14px;
+  font-size: clamp(32px, 3.6vw, 44px);
+}
+.detail .case-cover .lead,
+.detail .case-cover .audience {
+  color: #e0ebff;
+  text-wrap: pretty;
+}
+.detail .case-cover .audience {
+  color: white;
+}
+.case-cover .case-art {
+  position: absolute;
+  right: 2%;
+  width: 27%;
+  height: auto;
+  max-height: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.detail .case-cover + .record-tools {
+  margin: 0 auto;
+  border-top: 0;
+}
+.detail .case-cover + .record-tools button {
+  min-height: 48px;
+}
+.detail .case-cover + .record-tools .record-id {
+  font-family: Jet, monospace;
+}
+@media (min-width: 860px) {
+  .detail .case-cover {
+    padding-right: 31%;
+  }
+}
+@media (max-width: 859.98px) {
+  .detail .case-cover .identity {
+    min-height: 60px;
+    padding-right: 76px;
+  }
+  .case-cover .case-art {
+    top: 19px;
+    right: var(--gutter);
+    width: 68px;
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .detail .case-cover {
+    padding: 18px var(--gutter) 21px;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .detail .case-cover h1 {
+    font-size: var(--title-size);
+    margin: 14px 0 12px;
+  }
+  .case-cover .identity .org-link {
+    font-size: 15px;
+  }
+}
+.detail .case-notes h2 {
+  font-size: clamp(24px, 2.5vw, 30px);
+  margin-bottom: 18px;
+}
+.detail .case-notes :is(h3, strong) {
+  font-size: 1.125rem;
+  line-height: 1.33;
+  font-weight: 680;
+  letter-spacing: -0.022em;
+  margin: 22px 0 6px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.detail .case-notes p {
+  font-size: clamp(1rem, 0.92rem + 0.25vw, 1.0625rem);
+  line-height: 1.65;
+  color: #293951;
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+.detail .case-notes h2 + h3,
+.detail .case-notes h2 + p > strong {
+  margin-top: 0;
+}
+.detail .case-notes h2 a.cite {
+  vertical-align: middle;
+}
+.detail .case-notes p > strong {
+  display: block;
+  color: var(--blue);
+  font-size: 1rem;
+}
+.detail .market-summary > div:not(.scope-label) {
+  color: var(--blue);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  letter-spacing: -0.02em;
+}
+.detail .notice-evidence h2 {
+  margin-bottom: 18px;
+}
+.detail .notice-evidence .milestone > time {
+  display: block;
+  font-weight: 650;
+  color: var(--blue);
+  font-size: var(--label-size);
+}
+.detail .notice-evidence .milestone .event {
+  font-size: 15px;
+  text-wrap: pretty;
+}
+@media (min-width: 640px) {
+  .detail .notice-evidence:not(.one-date) .milestone {
+    margin-left: 126px;
+    padding: 0 0 24px 24px;
+  }
+  .detail .notice-evidence:not(.one-date) .milestone:last-child {
+    padding-bottom: 0;
+  }
+  .detail .notice-evidence:not(.one-date) .milestone > time {
+    position: absolute;
+    top: 1px;
+    width: 110px;
+    left: -128px;
+  }
+}
+@media print, (forced-colors: active) {
+  .detail .case-cover {
+    padding: 0;
+    margin: 0 auto;
+    max-width: var(--read-width);
+    background: transparent;
+    color: var(--ink);
+  }
+  .detail .case-cover .identity time,
+  .detail .case-cover :is(.org-link, .lead, .audience) {
+    color: inherit;
+  }
+  .case-cover .case-art {
+    display: none;
+  }
 }

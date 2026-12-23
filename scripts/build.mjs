@@ -78,6 +78,7 @@ const css = [
   "reference",
   "contribute",
   "incident",
+  "customer-chart",
   "secondary",
   "publication",
 ]

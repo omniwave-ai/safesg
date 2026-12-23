@@ -45,6 +45,14 @@ For every new incident and every material change, review the seven questions bel
 
 Start with the original notice or filing and the regulator’s full decision or undertaking. Check follow-up reporting for contradictions. Two articles based on one notice provide one account. If a question is unresolved, omit the claim or state the precise limit in the evidence. Avoid boilerplate, repetition, personal identifiers, leaked material and instructions for reproducing an incident. Refer possible exposure and disputed cases for the existing human review.
 
+### Write the investigation
+
+Read the full decision before drafting. Trace what someone noticed, what they checked and how that changed their understanding. When a first fix failed or a review missed earlier activity, explain why that mattered. Distinguish the cause investigators established from other weaknesses they found. Include the evidence behind any disagreement over dates, counts or responsibility. End with the practical changes and what remains unresolved.
+
+Use the queue’s word count and missing topics to identify questions for a second read. Neither is a publication target. A brief notice can support a brief account. A detailed decision deserves a reconstruction when the source supports one. Keep the lead focused on the main consequence and the timeline focused on dates.
+
+For longer accounts, give the first fact a `heading` and add another at each turning point. Write a specific heading such as “The checkout problem returned”. Facts without a heading continue the preceding section. The reader displays these paragraphs in array order. Keep each paragraph tied to its source and precise locator. Check that the headings alone tell a coherent story without overstating the findings.
+
 ### Editorial workflow
 
 Run `npm run review:context -- .local/review-YYYY-MM-DD.csv` with a fresh filename. The queue prioritises new or changed records with at least five events, five sources or four reported figures. Inspect the original material for each pending ID. A clean queue indicates structural coverage only.

@@ -24,10 +24,14 @@ export function validateNotes(records, notes) {
     );
     assert(Array.isArray(note.facts) && note.facts.length, fail);
     const seen = new Set();
+    const chapters = note.facts.some((f) => Object.hasOwn(f, "heading"));
+    if (chapters)
+      assert(note.facts[0].heading, fail + " · missing opening heading");
     for (const f of note.facts) {
+      const headed = Object.hasOwn(f, "heading");
       assert.deepEqual(
         Object.keys(f).sort(),
-        ["kind", "locator", "text", "url"],
+        [...(headed ? ["heading"] : []), "kind", "locator", "text", "url"],
         fail,
       );
       assert(Object.hasOwn(contextLabels, f.kind), fail);
@@ -35,11 +39,14 @@ export function validateNotes(records, notes) {
         r.sources.some((s) => s.url === f.url && s.role !== "Listing metadata"),
         fail + " · unlisted or listing-only source",
       );
-      for (const key of ["text", "locator"]) {
+      for (const key of headed
+        ? ["text", "locator", "heading"]
+        : ["text", "locator"]) {
         const t = f[key];
         assert(
           typeof t === "string" &&
             t.trim() &&
+            (key !== "heading" || t === t.trim()) &&
             !/[<>\r\n]|\b[STFGM]\d{7}[A-Z]\b|\S+@\S+\.\S+/i.test(t),
           fail + " · invalid " + key,
         );

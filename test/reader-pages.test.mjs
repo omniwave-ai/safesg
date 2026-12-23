@@ -157,6 +157,8 @@ test("Every current incident renders the reviewed facts and locators against its
     const html = detail(r, release.version, [], [], note);
     assert(html.includes('class="case-notes"'), r.id);
     for (const f of note.facts) {
+      if (f.heading)
+        assert(html.includes("<h3>" + esc(f.heading) + "</h3>"), r.id);
       assert(html.includes(esc(f.text)), r.id);
       const locs = [
         ...new Set(
@@ -190,7 +192,7 @@ test("Intake rejects missing, mismatched, stale and unsourced notes", () => {
 test("Shared decision locators retain gaps and named sections", () => {
   assert.equal(
     locationText([
-      "PDPC decision, paragraphs 9–14",
+      "PDPC decision, paragraphs 9–14, 19",
       "PDPC decision, paragraphs 14–15",
       "PDPC decision, paragraph 16",
       "PDPC decision, paragraph 19",
@@ -198,7 +200,75 @@ test("Shared decision locators retain gaps and named sections", () => {
     "PDPC decision, paragraphs 9–16, 19",
   );
   assert.equal(
+    locationText([
+      "PDPC undertaking, Background",
+      "PDPC undertaking, Background and Voluntary Undertaking",
+      "PDPC undertaking, Remedial Actions",
+    ]),
+    "PDPC undertaking, Background · Voluntary Undertaking · Remedial Actions",
+  );
+  assert.equal(
     locationText(["Opening statement", "Page 2"]),
     "Opening statement · Page 2",
+  );
+});
+
+test("Long accounts follow the evidence in editorial order and keep the source for each section", () => {
+  const r = records.find((r) => r.id === "SG-3225");
+  const a = loadNotes()[r.id];
+  const fact = { ...a.facts[0], url: r.regulatory.publication_url };
+  delete fact.heading;
+  const facts = [
+    {
+      ...fact,
+      heading: "Payments stopped",
+      text: "First observation.",
+      kind: "signal",
+    },
+    { ...fact, text: "First response.", kind: "response" },
+    {
+      ...fact,
+      heading: "A later review",
+      text: "Later finding.",
+      kind: "finding",
+      url: r.sources[0].url,
+    },
+  ];
+  const note = { ...a, facts };
+  validateNotes([r], { [r.id]: note });
+  const html = detail(r, release.version, [], [], note)
+    .split('class="case-notes"')[1]
+    .split("</section>")[0];
+  assert.match(
+    html,
+    /<h3>Payments stopped<\/h3><p>First observation\.<\/p><p>First response\.[\s\S]*data-source="3"[\s\S]*<h3>A later review<\/h3><p>Later finding\.[\s\S]*data-source="1"/,
+  );
+  for (const heading of ["", "<b>Title</b>", " x "]) {
+    const bad = { ...note, facts: [{ ...fact, heading }] };
+    assert.throws(() => validateNotes([r], { [r.id]: bad }));
+  }
+  assert.throws(() =>
+    validateNotes([r], { [r.id]: { ...note, facts: [facts[1], facts[2]] } }),
+  );
+});
+
+test("The order and card breakdown excludes the geographic subset and requires exact totals", () => {
+  const r = records.find((r) => r.id === "SG-3225");
+  const chart = (record) =>
+    detail(record, release.version)
+      .split('<figure class="customer-chart">')[1]
+      ?.split("</figure>")[0];
+  assert.match(chart(r), /4,817[\s\S]*556[\s\S]*188/);
+  assert.doesNotMatch(chart(r), /4,474/);
+  assert.equal(
+    chart({ ...r, impact: { ...r.impact, value: 5562 } }),
+    undefined,
+  );
+  assert.equal(
+    chart({
+      ...r,
+      figures: r.figures.map((f) => ({ ...f, qualifier: "about" })),
+    }),
+    undefined,
   );
 });

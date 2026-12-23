@@ -16,11 +16,27 @@ try {
           const problems = [];
           if (!document.querySelector(".case-notes .cite"))
             problems.push("missing context");
+          const art = document.querySelector(".case-cover .case-art");
+          if (!art) problems.push("missing cover");
+          if (art?.getBoundingClientRect().width) {
+            const image = art.getBoundingClientRect();
+            for (const el of document.querySelectorAll(
+              ".case-cover h1,.case-cover .lead,.case-cover .identity > *,.case-cover .audience",
+            )) {
+              const rect = el.getBoundingClientRect();
+              if (
+                rect.right > image.left &&
+                rect.bottom > image.top &&
+                rect.top < image.bottom
+              )
+                problems.push("cover overlap");
+            }
+          }
           const check = () => {
             if (document.documentElement.scrollWidth > innerWidth + 1)
               problems.push("page overflow");
             for (const el of document.querySelectorAll(
-              ".milestone,.case-notes,#record-evidence li,.research-detail,.revisions,.ip-card",
+              ".case-cover,.case-cover h1,.customer-chart,.milestone,.case-notes,#record-evidence li,.research-detail,.revisions,.ip-card",
             )) {
               if (el.clientWidth && el.scrollWidth > el.clientWidth + 2)
                 problems.push(el.className + " overflow");

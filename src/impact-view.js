@@ -48,6 +48,55 @@ export function viewRows(records, mode, sector) {
 }
 // Keep an exposure and its rating together. Headcounts measure a different
 // thing, and an unassessed exposure must never inherit a neighbour's level.
+// Paragraph 9 of the Love, Bonito decision explicitly separates these
+// groups. Never infer a partition from a matching sum or include geography.
+function customerBreakdown(r) {
+  if (r.id !== "SG-3225" || r.impact?.unit !== "customers" ||
+      r.impact.qualifier !== "exact" || !r.impact.value ||
+      !r.profile.facts.scope_note?.label.includes("mutually exclusive")) return null;
+  const groups = ["Order data only", "Both order and card data", "Card data only"]
+    .map(label => r.figures?.find(f => f.label === label));
+  if (!groups.every(f => f && f.unit === r.impact.unit &&
+      f.qualifier === "exact" && f.source === r.citations.impact &&
+      Number.isSafeInteger(f.value) && f.value > 0) ||
+      groups.reduce((sum, f) => sum + f.value, 0) !== r.impact.value) return null;
+  return groups;
+}
+
+export function incidentLead(r, fallback) {
+  return customerBreakdown(r)
+    ? "A fake checkout form diverted card details to the attacker. The PDPC found that the attacker also took order records separately."
+    : fallback;
+}
+
+function combinedRatings(r, groups) {
+  if (r.id !== "SG-3225" || groups.length !== 3) return null;
+  const ordered = [
+    "Customers whose order information alone was taken",
+    "Customers whose card and order data were both taken",
+    "Customers whose card information alone was taken",
+  ].map(label => groups.find(g => g.group === label));
+  return ordered.every(g => g?.band && !g.reason && g.urls.length === 1 &&
+    g.urls[0] === r.citations.impact) ? ordered : null;
+}
+
+function customerChart(r, ratings, mark) {
+  const groups = customerBreakdown(r);
+  if (!groups) return "";
+  let x = 0;
+  const segments = groups.map(({ value }) => {
+    const rect = `<rect x="${x}" width="${value}" height="1"/>`;
+    x += value;
+    return rect;
+  });
+  const labels = ["Order details only", "Orders and cards", "Card details only"];
+  return `<figure class="customer-chart">
+    <figcaption>Data taken by customer group</figcaption>
+    <svg viewBox="0 0 ${x} 1" preserveAspectRatio="none" aria-hidden="true">${segments.join("")}</svg>
+    <ul>${groups.map((f, i) => `<li><span>${labels[i]}</span><b>${number(f.value)}</b>${ratings ? mark(ratings[i].band) : ""}</li>`).join("")}</ul>
+  </figure>`;
+}
+
 export function profileDetail(r, cite) {
   const groups = harmGroups(r);
   const g = r.geography;
@@ -112,12 +161,15 @@ export function profileDetail(r, cite) {
     facts.people && scale.people && scale.people !== r.impact?.value
       ? `<p>${esc(facts.people.label)} · ${esc(populationText(r))}${cite(scale.source, "Population")}</p>`
       : "";
+  const ratings = combinedRatings(r, groups);
+  const chart = customerChart(r, ratings, mark);
   return `<section class="ip-card">
   ${primary || subset || !hasLevel ? `<h2>${uncertain ? "Who may be affected" : "Who was affected"}${sharedAmount ? cite(sharedAmount,"Reported figures") : ""}</h2>` : ""}
   ${primary ? `<div class="market-summary">${primary}${scope ? `<div class="scope-label">${esc(scope)}</div>` : ""}</div>` : ""}
   ${subset}
+  ${!ratings ? chart : ""}
   ${hasLevel ? `<div class="ip-title"><h2>Potential harm${commonSource ? cite(commonSource,"Exposure") : ""}</h2><a href="${origin + personalHarmPath}">How we rate harm →</a></div>` : ""}
-  ${harm}
+  ${ratings && chart ? chart : harm}
   ${sharedReason ? `<p class="note">${esc(sharedReason)}</p>` : ""}
   ${!harm && !primary && !subset ? `<p>${esc(r.information.join(" · ") || r.category)}</p>` : ""}
   ${possible && possible!=="Loss of personal privacy" && hasLevel ? `<p class="possible">What to watch for · ${esc(possible)}.</p>` : ""}
