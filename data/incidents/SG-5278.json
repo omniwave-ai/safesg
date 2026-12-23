@@ -7,7 +7,7 @@
   ],
   "sector": "Professional services",
   "title": "Policy renewal mailings contained incorrect reply envelopes",
-  "summary": "Toppan sent 87 AIG policy renewal letters with return envelopes addressed to another company. The forms included vehicle registration and policy details. One customer used the incorrect envelope.",
+  "summary": "Around 10 October 2016, Toppan sent 87 AIG policyholders renewal letters with reply envelopes addressed to Tan Chong Credit. One customer used an incorrect envelope. The renewal forms included vehicle registration and policy details.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -37,7 +37,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
-      "published": "2019-01-03"
+      "published": "2019-01-03",
+      "role": "Official finding",
+      "scope": "Paragraphs 3 to 7 date the mailing approximately. AIG discovered the error on 2 November 2016. Paragraph 32 assigns responsibility for packing the envelopes to Toppan. Paragraph 49 records one incorrect return."
     }
   ],
   "updates": [],
@@ -166,6 +168,12 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "Paragraph 8(a) of the PDPC decision confirms that each renewal notice showed the vehicle make and registration number. Paragraph 49(c) confirms that one customer used the wrong return envelope.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.3",
+      "reason": "The decision identifies the company printed on the reply envelopes and gives an approximate mailing date. The 87 letters and the single return are separate counts.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms"
     }
   ],

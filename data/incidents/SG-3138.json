@@ -4,8 +4,8 @@
   "organisation": "Big Bubble Centre",
   "related": [],
   "sector": "Community",
-  "title": "Personal information published during a dispute",
-  "summary": "The centre disclosed personal details online without permission during a dispute over payment.",
+  "title": "Dive centre posted personal details of a former employee and a friend",
+  "summary": "During a pay dispute, Big Bubble Centre published a former employee’s NRIC and passport details, birth date and contact information on Facebook. It also shared a friend’s name, home address and car make.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -14,7 +14,8 @@
     "Dates of birth",
     "Email addresses",
     "Contact details",
-    "Addresses"
+    "Addresses",
+    "Vehicle data"
   ],
   "impact": {
     "value": 2,
@@ -37,14 +38,16 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-big-bubble-centre",
-      "published": "2018-11-27"
+      "published": "2018-11-27",
+      "role": "Official finding",
+      "scope": "Paragraphs 8 and 9 describe two posts, including one in a public diving group. Paragraph 15 says the posts had been removed by 15 March 2018."
     }
   ],
   "updates": [],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Internal",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
@@ -59,8 +62,8 @@
     "facts": {
       "distribution": "Publicly disclosed",
       "scope_note": {
-        "label": "Paragraph 14 identifies two people whose information was disclosed without consent.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-big-bubble-centre"
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-big-bubble-centre",
+        "label": "Two people appeared in the posts. Only the former employee’s details included identity document numbers."
       }
     },
     "scale": {
@@ -72,7 +75,8 @@
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Contact & identity",
+      "Travel & location"
     ],
     "exposure": "Publicly disclosed",
     "confidence": "Direct source",
@@ -118,6 +122,36 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-big-bubble-centre",
       "reason": "People named in a public payment dispute. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC distinguished the former employee’s identity documents from the friend’s address and vehicle information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-big-bubble-centre"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC distinguished the former employee’s identity documents from the friend’s address and vehicle information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-big-bubble-centre"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC distinguished the former employee’s identity documents from the friend’s address and vehicle information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-big-bubble-centre"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC distinguished the former employee’s identity documents from the friend’s address and vehicle information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-big-bubble-centre"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC distinguished the former employee’s identity documents from the friend’s address and vehicle information.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-big-bubble-centre"
     }
   ],
   "geography": {

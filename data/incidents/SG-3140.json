@@ -4,8 +4,8 @@
   "organisation": "H3 Leasing",
   "related": [],
   "sector": "Automotive",
-  "title": "Personal details shared in a public Facebook post",
-  "summary": "The leasing company posted information about an individual as a warning to others without obtaining consent to disclose it.",
+  "title": "Car rental company posted a scan of a customer’s NRIC on Facebook",
+  "summary": "H3 Leasing posted a customer’s NRIC on Facebook while trying to locate a rental car. The scan showed the customer’s name, address, birth date, NRIC number, photograph and thumbprint. The company took the images down.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -36,10 +36,18 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-h3-leasing",
-      "published": "2019-06-06"
+      "published": "2019-06-06",
+      "role": "Official finding",
+      "scope": "Paragraphs 2, 5 and 6 distinguish the rental date from the complaint about the post. Paragraph 13 records the company’s prompt removal of the images."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2018-03-08",
+      "text": "A member of the public reported the post to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-h3-leasing"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -108,6 +116,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-h3-leasing",
       "reason": "An individual identified in a public warning. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC identified the images visible in the scan and dated the complaint. The rental date does not establish when the images appeared.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-h3-leasing"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC identified the images visible in the scan and dated the complaint. The rental date does not establish when the images appeared.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-h3-leasing"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC identified the images visible in the scan and dated the complaint. The rental date does not establish when the images appeared.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-obligation-by-h3-leasing"
     }
   ],
   "geography": {

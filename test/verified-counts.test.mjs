@@ -2408,3 +2408,44 @@ test("April and June Data Hub assessments keep separate groups in the revised ed
   assert(june.some((g) => /health|skin|treatment|medical/i.test(g.group)));
   assert([...april, ...june].every((g) => !/698,?112/.test(g.group)));
 });
+
+test("Six historical decisions keep complaints, incidents and public dates separate", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-22.2");
+  const after = snapshot("2026-12-22.3");
+  const changed = new Set(["SG-3072", "SG-3074", "SG-3138", "SG-3140", "SG-3548", "SG-5278"]);
+  assert.equal(before.size, after.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!changed.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const field of ["uuid", "disclosed", "discovered", "notified", "regulatory", "status", "impact"])
+      assert.deepEqual(r[field], old[field], id + " " + field);
+    assert.equal(r.disclosed, null);
+    assert.equal(r.occurred, id === "SG-3072" ? "2015-04-07" : old.occurred);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.geography.population_scope, footprint(r).population_scope);
+    assert.equal(r.sources[0].url, old.regulatory.publication_url);
+    assert(r.updates.every((u) => u.source === old.regulatory.publication_url));
+  }
+  const group = after.get("SG-3072");
+  assert.equal(group.citations.occurred, group.regulatory.publication_url);
+  assert.deepEqual(group.updates.map((u) => u.date), ["2015-04-20", "2015-05-11"]);
+  assert.equal(group.impact.value, 1);
+  assert.equal(after.get("SG-3140").updates[0].date, "2018-03-08");
+  assert.equal(after.get("SG-3548").updates[0].date, "2025-04-03");
+  assert.equal(after.get("SG-3548").impact.value, 1);
+  assert(after.get("SG-3138").information.includes("Vehicle data"));
+  assert.equal(after.get("SG-3138").impact.value, 2);
+  const mailing = after.get("SG-5278");
+  assert.equal(mailing.impact.unit, "letters");
+  assert.equal(mailing.impact.value, 87);
+  assert.equal(mailing.profile.scale.people, 1);
+  assert.equal(mailing.occurred, null);
+});

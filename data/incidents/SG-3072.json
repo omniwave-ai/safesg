@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Education",
   "title": "Former employee’s details shared in a group chat",
-  "summary": "A former employee complained after personal employment information was shared with trainees through WhatsApp without permission.",
+  "summary": "After an employee resigned, a director shared sensitive details of her personal history in a WhatsApp group that included staff and volunteer trainees. The PDPC found that he acted in his role as a director.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -18,7 +18,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2015-04-07",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -32,21 +32,35 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international",
-      "published": "2017-03-21"
+      "published": "2017-03-21",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 to 7 date the message and the complaint. The parties disagreed about the size of the chat. The message concerned one person."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2015-04-20",
+      "text": "The former employee complained to the PDPC about the group message.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+    },
+    {
+      "date": "2015-05-11",
+      "text": "The PDPC informed Executive Coach International of the complaint.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+    }
+  ],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Internal",
     "action": "Unknown",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -88,6 +102,30 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international",
       "reason": "A former employee identified in a group chat. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC dates the group message to 7 April 2015. The complaint and the PDPC’s notice to the company followed separately.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC dates the group message to 7 April 2015. The complaint and the PDPC’s notice to the company followed separately.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC dates the group message to 7 April 2015. The complaint and the PDPC’s notice to the company followed separately.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-22.3",
+      "reason": "The PDPC dates the group message to 7 April 2015. The complaint and the PDPC’s notice to the company followed separately.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-executive-coach-international"
     }
   ],
   "geography": {

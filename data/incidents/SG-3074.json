@@ -4,8 +4,8 @@
   "organisation": "M Stars Movers",
   "related": [],
   "sector": "Professional services",
-  "title": "Customer information posted on social media",
-  "summary": "A response to a dispute with a customer included personal details on the mover’s public Facebook page.",
+  "title": "Mover published a customer’s home address in a Facebook reply",
+  "summary": "During a dispute about a S$100 deposit, M Stars Movers posted a customer’s name and home address in a public reply to her Facebook review. The company refused her request to remove the address until the PDPC intervened.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -33,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-openness-obligations-by-m-stars-movers",
-      "published": "2017-11-15"
+      "published": "2017-11-15",
+      "role": "Official finding",
+      "scope": "Paragraphs 4 to 8 distinguish the details the customer supplied for the move from the name and address the mover posted publicly."
     }
   ],
   "updates": [],
@@ -103,6 +105,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-openness-obligations-by-m-stars-movers",
       "reason": "A customer identified on social media. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-22.3",
+      "reason": "The decision identifies the name and home address as the details made public and describes the customer’s removal request.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-openness-obligations-by-m-stars-movers"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.3",
+      "reason": "The decision identifies the name and home address as the details made public and describes the customer’s removal request.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-openness-obligations-by-m-stars-movers"
     }
   ],
   "geography": {

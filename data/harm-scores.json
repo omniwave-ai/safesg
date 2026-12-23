@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-22.2",
+  "basis_edition": "2026-12-22.3",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -1740,10 +1740,10 @@
       ]
     },
     "SG-3072": {
-      "revision": "1b0584ca53744e3ec2519ff84826e9e2edcb9eeb747061915c6d2520a618843e",
+      "revision": "35955c6963e58558092f5e2ac86c7608305256d66d0a83d55646a113a4880803",
       "groups": [
         {
-          "group": "Former employee discussed in a group chat",
+          "group": "Former employee whose personal history was shared with staff and volunteer trainees",
           "score": null,
           "sources": [
             0
@@ -1772,10 +1772,10 @@
       ]
     },
     "SG-3074": {
-      "revision": "3d4cde2efd646004bb593ec62b6376824f3624f51edd43b408cf1438e9f588fc",
+      "revision": "bcbb408b9aea0da0f6952c048c3c5fbdaf0469a9b51db430e4592f5702823b0c",
       "groups": [
         {
-          "group": "Customer named in a public dispute",
+          "group": "Customer whose name and home address were posted publicly",
           "score": 62,
           "sources": [
             0
@@ -2402,11 +2402,18 @@
       ]
     },
     "SG-3138": {
-      "revision": "955a7dc5148ec13bb6b0146f803f3f4bb8027ff600e15c0f59cd2b4dadad2931",
+      "revision": "44854a63641d02b2de6c21b6752ca71e5527e6219cbaf4dcd2ea0f21bb3dbe91",
       "groups": [
         {
-          "group": "People named in the payment dispute",
-          "score": 85,
+          "group": "Former employee whose identity document details, birth date and contact information were posted on Facebook",
+          "score": 90,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Friend whose name, home address and car make were posted on Facebook",
+          "score": 71,
           "sources": [
             0
           ]
@@ -2433,11 +2440,11 @@
       ]
     },
     "SG-3140": {
-      "revision": "aaa193d4b44508807f99b4ba18f86e6aa4d7353c78541d5830c256f4de6ab26f",
+      "revision": "a8b1d1e4951294dc367fdfd95aa28b5437a116c67a4c1546128e687a8f42acff",
       "groups": [
         {
-          "group": "Individual identified in the public warning",
-          "score": 85,
+          "group": "Customer whose identity card was posted publicly on Facebook",
+          "score": 90,
           "sources": [
             0
           ]
@@ -4780,10 +4787,10 @@
       ]
     },
     "SG-3548": {
-      "revision": "4eef46f701c75a86e0788d5ac9175cccab2bfa3927227a090b3237019c841947",
+      "revision": "e1665614ea03d7277ab4e9cfb03a5fe8098f96902b35c40e6d0e1722a3b61709",
       "groups": [
         {
-          "group": "Customer identified in review replies",
+          "group": "Customer whose name, home address and phone number were publicly posted in review replies",
           "score": 62,
           "sources": [
             0
@@ -6262,10 +6269,18 @@
       ]
     },
     "SG-5278": {
-      "revision": "b98882d72d630292f488cce1b16ae611838b4a3c22d1855d06998d1d15691828",
+      "revision": "76104c26c55de2a0d02e7e852459dab3326996803abeee259d715e23a6c4a7e9",
       "groups": [
         {
-          "group": "Policyholder who used the incorrect reply envelope",
+          "group": "Policyholder who sent a renewal form to the wrong recipient",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Policyholders who received wrongly addressed reply envelopes without a confirmed return",
           "score": null,
           "sources": [
             0

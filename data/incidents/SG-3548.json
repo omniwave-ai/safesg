@@ -4,8 +4,8 @@
   "organisation": "Cold Press Index",
   "related": [],
   "sector": "Food services",
-  "title": "Customer details posted in responses to public reviews",
-  "summary": "The business published a customer’s contact and delivery details in replies to two reviews. The customer had provided the information to complete an order.",
+  "title": "Cold Press Index shared a customer’s address and phone number in Google replies",
+  "summary": "A customer left reviews on three Google pages after a cancelled delivery. Cold Press Index replied on two pages with the customer’s name, home address and phone number. The business later removed those details.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
@@ -34,10 +34,18 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cold-press-index-pte-ltd",
-      "published": "2025-10-02"
+      "published": "2025-10-02",
+      "role": "Official finding",
+      "scope": "The undertaking covers one customer and two public replies. It records the removal of the information and the appointment of a data protection officer."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2025-04-03",
+      "text": "The PDPC received the customer’s complaint about the replies.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cold-press-index-pte-ltd"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -92,6 +100,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cold-press-index-pte-ltd",
       "reason": "A customer identified in a public reply. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-22.3",
+      "reason": "The undertaking dates the complaint and distinguishes the three reviews from the two replies that contained the customer’s details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cold-press-index-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.3",
+      "reason": "The undertaking dates the complaint and distinguishes the three reviews from the two replies that contained the customer’s details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cold-press-index-pte-ltd"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.3",
+      "reason": "The undertaking dates the complaint and distinguishes the three reviews from the two replies that contained the customer’s details.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cold-press-index-pte-ltd"
     }
   ],
   "geography": {
