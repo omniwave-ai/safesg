@@ -13156,9 +13156,9 @@
       },
       {
         "kind": "finding",
-        "text": "Fifteen months earlier, the team had replaced a cloud access key but left the original working. Investigators confirmed that the attacker used the old key to access customer data. ShopBack thought the attacker likely found it in an older version of its private code.",
+        "text": "On 21 June 2019, an engineer created a replacement key but left the original active. Nearly 15 months later, the attacker used the old key to reach the customer data. Investigators considered it likely that the attacker found the key in the history of the private code repository.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-ecommerce-enablers",
-        "locator": "PDPC decision, paragraphs 4–12"
+        "locator": "PDPC decision, paragraphs 5–8"
       },
       {
         "kind": "impact",
