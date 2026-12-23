@@ -195,8 +195,7 @@ export function detail(r, edition, records = [], citations = [], note = null) {
  }
  </details>
  ${recordCitation(r, edition)}
- <section id="record-corrections"><h2 tabindex="-1">Corrections</h2>
- <p><a href="#contribute?id=${r.id}">Suggest a correction</a></p>
+ <section id="record-corrections"><h2 tabindex="-1"><a href="#contribute?id=${r.id}">Suggest a correction</a></h2>
  ${creditLine(r)}
  ${revisionHistory(r, cite)}
  </section>`;

@@ -53,12 +53,11 @@ export function chronology(r, cite) {
       let text = labels[c.key];
       if (c.key === "published") {
         text = g.penalty_sgd
-          ? "PDPC published its decision on the S$" +
+          ? "PDPC decision published · S$" +
             g.penalty_sgd.toLocaleString("en-SG") +
             " fine"
           : {
-              "Financial penalty":
-                "PDPC published its decision on a shared fine.",
+              "Financial penalty": "PDPC decision published · Shared fine",
               "Voluntary undertaking":
                 "PDPC published the voluntary undertaking",
               Warning: "PDPC published its warning",
