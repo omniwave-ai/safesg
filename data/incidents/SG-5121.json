@@ -6,8 +6,8 @@
     "Prive"
   ],
   "sector": "Security services",
-  "title": "Residents reported an unattended visitor log",
-  "summary": "Guards at Prive left a logbook open at the entrance on several occasions. The PDPC documented exposure to passers-by. The number of entries viewed is unknown.",
+  "title": "Guards left a visitor log unattended at Prive",
+  "summary": "A resident saw guards leave the logbook open several times in November and December 2015. It listed visitors’ names, phone numbers and the units they visited. The PDPC found a risk of disclosure but no evidence that an unauthorised person saw the entries.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -31,7 +31,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force",
-      "published": "2016-07-25"
+      "published": "2016-07-25",
+      "role": "Official finding",
+      "scope": "Paragraphs 3 and 6 describe the open logbook and its contents. Paragraph 13 distinguishes the risk from evidence of actual disclosure."
     }
   ],
   "updates": [],
@@ -79,6 +81,18 @@
       "edition": "2026-12-14.9",
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC established a security lapse. The earlier summary overstated the evidence of exposure to passers-by.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC established a security lapse. The earlier summary overstated the evidence of exposure to passers-by.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-spear-security-force"
     }
   ],

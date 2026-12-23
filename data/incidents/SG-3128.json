@@ -4,8 +4,8 @@
   "organisation": "AIA Singapore",
   "related": [],
   "sector": "Finance",
-  "title": "Policyholder data disclosed for an inappropriate purpose",
-  "summary": "The insurer shared information about a policyholder with a third party. The regulator found the purpose for disclosure was unreasonable.",
+  "title": "AIA shared a policyholder’s bank details when requesting a medical report",
+  "summary": "AIA sent a clinic the bank details a policyholder had supplied for payment of a claim. The PDPC found that the clinic had no need for those details to prepare a medical report.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -33,10 +33,18 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-purpose-limitation-obligation-by-aia-singapore",
-      "published": "2016-06-24"
+      "published": "2016-06-24",
+      "role": "Official finding",
+      "scope": "Paragraphs 1, 5 and 16 to 19 distinguish the details needed to obtain a medical report from those needed to pay the claim."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2015-09-18",
+      "text": "The PDPC received the policyholder’s complaint about the disclosure.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-purpose-limitation-obligation-by-aia-singapore"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Misuse",
@@ -102,6 +110,24 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-purpose-limitation-obligation-by-aia-singapore",
       "reason": "The policyholder named in the disclosure. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC finding concerned the disclosure of bank details to the clinic. It separately dated the complaint.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-purpose-limitation-obligation-by-aia-singapore"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC finding concerned the disclosure of bank details to the clinic. It separately dated the complaint.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-purpose-limitation-obligation-by-aia-singapore"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC finding concerned the disclosure of bank details to the clinic. It separately dated the complaint.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-purpose-limitation-obligation-by-aia-singapore"
     }
   ],
   "geography": {

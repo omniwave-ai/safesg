@@ -4,8 +4,8 @@
   "organisation": "Skinny’s Lounge",
   "related": [],
   "sector": "Food services",
-  "title": "CCTV recordings replayed in the lounge",
-  "summary": "After the live camera feed failed, Skinny’s Lounge replayed recordings from its karaoke room on a public screen. The bar had told patrons they were being recorded but had not explained the replay or obtained consent for it.",
+  "title": "Bar replayed karaoke room footage on a public screen",
+  "summary": "The bar replayed video of patrons in the karaoke room on a screen in the public lounge for a day or two after the live feed failed. A sign told patrons about the recording. The bar did not tell them about the replay or obtain consent for it.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -32,7 +32,13 @@
       "scope": "Paragraphs 3–4 and the consent finding distinguish the live feed from later replay. The decision gives no total number of patrons affected."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2018-06-19",
+      "text": "A patron complained to the PDPC after learning the bar had replayed the footage.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -46,7 +52,9 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Publicly disclosed"
+    },
     "scale": {
       "band": "Unknown",
       "basis": "No total reported",
@@ -57,7 +65,7 @@
     "groups": [
       "Personal activity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge",
@@ -82,6 +90,30 @@
       "edition": "2026-12-18.7",
       "field": "summary",
       "reason": "The PDPC found that the bar failed to obtain consent to replay the footage. The recording notice did not explain this use.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC gave the duration of the replay and the complaint date. The exact start of the replay remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC gave the duration of the replay and the complaint date. The exact start of the replay remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC gave the duration of the replay and the complaint date. The exact start of the replay remains unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC describes a screen open to public view in the lounge. The replay took place on the premises.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-consent-and-notification-obligations-by-skinny-s-lounge"
     }
   ],

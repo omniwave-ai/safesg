@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-22.3",
+  "basis_edition": "2026-12-23.1",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -2033,10 +2033,10 @@
       ]
     },
     "SG-3097": {
-      "revision": "2615f6b13c9f2c6b0108fa49a4f3befd502f050de2d1ba610810962da739cc4f",
+      "revision": "1be71000fae23dd9763735513665b7f8233614c721092b057208ffdc869bb2de",
       "groups": [
         {
-          "group": "Customer on the reverse-side invoice",
+          "group": "Customer whose surname, addresses and contact details another customer could see",
           "score": 45,
           "sources": [
             0
@@ -2184,18 +2184,18 @@
       ]
     },
     "SG-3111": {
-      "revision": "e612fc95a22e47d709f44c3599f587a0dba5d023120763b89ca41dcf388be11c",
+      "revision": "fe5a8255b579b4e2724910cc3dac67bf91491f159baa1e0179b018f613aa077c",
       "groups": [
         {
-          "group": "Students whose examination results changed",
+          "group": "Students whose exam results were changed without permission",
           "score": null,
           "sources": [
             0
           ],
-          "gap": "details"
+          "gap": "disruption"
         },
         {
-          "group": "Other students with records on the system",
+          "group": "Students whose records were held in the school system during unauthorised logins",
           "score": null,
           "sources": [
             0
@@ -2359,11 +2359,11 @@
       ]
     },
     "SG-3128": {
-      "revision": "16a56f2aa2955eac9d8e4590088cf469d11a0cbb9269b9dffa47115dae5abbfd",
+      "revision": "9a991bf9ee881110c268b2c17f25e9d4a3ac4420f6e07c8e8ea720ecd7c00eee",
       "groups": [
         {
-          "group": "Policyholder identified to a third party",
-          "score": 64,
+          "group": "Policyholder whose bank details were sent to a clinic",
+          "score": 53,
           "sources": [
             0
           ]
@@ -2390,10 +2390,10 @@
       ]
     },
     "SG-3137": {
-      "revision": "5044672724f7ea71176a66d5e9251706ed71ea6053050d83f76cf85e0589d890",
+      "revision": "9eaf7716b667f3d74f51c50b20ff5a27032a3104d3dfd1038745fb2e6521a055",
       "groups": [
         {
-          "group": "Patrons visible in the karaoke recordings",
+          "group": "Karaoke room patrons whose video was replayed in the public lounge",
           "score": 60,
           "sources": [
             0
@@ -5125,10 +5125,10 @@
       ]
     },
     "SG-5121": {
-      "revision": "b9c9c0f94046115e9a0ea995f749a00f53c18517af84a4da7c8ca9a171e6644c",
+      "revision": "f8bd570cebc7e856b61be7e0d929b9eadeea73318f0ef800e20d22f115c9a06c",
       "groups": [
         {
-          "group": "Visitors who signed the unattended log",
+          "group": "Visitors whose names, phone numbers and units visited were left in an open logbook",
           "score": null,
           "sources": [
             0
@@ -5541,11 +5541,11 @@
       ]
     },
     "SG-5171": {
-      "revision": "d81f739acb33f4d6c3c3c9f6464139dbd49519fb6f85154c0a7cc6a25fb92e7e",
+      "revision": "06f248490356c26494005f25cb5cc930dcdd2dc9182be5fe8cd824ecdab7a453",
       "groups": [
         {
-          "group": "Shariot users with identity information in stolen records",
-          "score": 79,
+          "group": "Shariot users whose identity numbers, contact details and general locations were copied",
+          "score": 85,
           "sources": [
             0
           ]
@@ -6066,30 +6066,35 @@
       ]
     },
     "SG-5243": {
-      "revision": "8576234f363376d4e948fb2ea3941d7a9296f795317dda830b9add6fce82a0fc",
+      "revision": "162a50b16c280933caea99c51fbaddb79980d1d43b862c3aa471f592723e1685",
       "groups": [
         {
-          "group": "Customers who supplied verification images before 13 October 2018",
+          "group": "Customers whose names and contact details were taken",
+          "score": 56,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Customers whose identity document images were taken",
           "score": 85,
           "sources": [
             0
           ]
         },
         {
-          "group": "Japanese customers with financial information taken",
-          "score": null,
+          "group": "Japanese customers whose financial information was taken",
+          "score": 75,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         },
         {
-          "group": "Other affected exchange customers",
-          "score": null,
+          "group": "Customers who deposited or withdrew fiat currency whose bank account details were taken",
+          "score": 75,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -6668,6 +6673,26 @@
             0,
             1
           ]
+        }
+      ]
+    },
+    "SG-0056": {
+      "revision": "3fce6fb554eb50c5fdd4b33cd50746b9fd304726b445d1fd2e24d8868f5b570d",
+      "groups": [
+        {
+          "group": "Members whose names, email addresses and mobile numbers were accessed without permission",
+          "score": 46,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Members whose voucher balances were changed by unauthorised redemptions",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
         }
       ]
     }

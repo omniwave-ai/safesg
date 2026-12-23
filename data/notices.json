@@ -428,5 +428,18 @@
     "sources": [
       "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-algas-engineering-pte-ltd"
     ]
+  },
+  "SG-0056": {
+    "reviewed": "2026-12-23",
+    "stage": "Contact confirmed",
+    "who": "CapitaStar is contacting affected members directly.",
+    "what": "Someone accessed names, mobile numbers and email addresses. Some members also had vouchers redeemed without their permission.",
+    "action": "Open the CapitaStar app and check your eCapitaVoucher transaction history. Report redemptions you don’t recognise. Ignore links in unexpected messages offering to restore your balance.",
+    "help": "Contact CapitaStar through the app or its official website.",
+    "sources": [
+      "https://www.channelnewsasia.com/singapore/capitaland-capitastar-app-cybersecurity-incident-6733361",
+      "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made",
+      "https://www.asiaone.com/singapore/capitastar-app-data-breach-cybersecurity-incident"
+    ]
   }
 }

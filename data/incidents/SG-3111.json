@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "School records accessed and changed without permission",
-  "summary": "The school system held 2,792 student records. Victoria School corrected 11 unauthorised changes to 10 students’ examination results. Their grades were unaffected.",
+  "summary": "Victoria School’s system recorded 84 unauthorised logins between 3 August and 17 October 2017. Someone altered exam results for 10 students. The school corrected all 11 changes before they affected grades. Investigators found no evidence of a mass download.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -27,10 +27,18 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant",
-      "published": "2019-06-06"
+      "published": "2019-06-06",
+      "role": "Official finding",
+      "scope": "Paragraphs 2 and 5 to 7 distinguish the login period, discovery and changes to exam results."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2017-10-17",
+      "text": "The period of unauthorised logins documented by the PDPC ended six days after discovery.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -47,7 +55,12 @@
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant",
+        "label": "The system held 2,792 student records. The PDPC confirmed changes to the results of 10 students."
+      }
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Separate groups only",
@@ -119,6 +132,24 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "Paragraph 6 confirms that 10 students’ examination results were changed. The other fields listed in paragraph 5 varied by record.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC gave a range for the 84 logins. Only 10 students had results changed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC gave a range for the 84 logins. Only 10 students had results changed.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC gave a range for the 84 logins. Only 10 students had results changed.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-ncode-consultant"
     }
   ],

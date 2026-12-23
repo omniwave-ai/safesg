@@ -1,0 +1,110 @@
+{
+  "id": "SG-0056",
+  "uuid": "c3542cc3-cc45-423a-9d9e-4e2fc2870734",
+  "organisation": "CapitaStar",
+  "related": [
+    "CapitaLand",
+    "eCapitaVoucher"
+  ],
+  "sector": "Retail",
+  "title": "CapitaStar reports access to member details and unauthorised voucher redemptions",
+  "summary": "CapitaStar said someone accessed members’ names, email addresses and mobile numbers without permission. Unauthorised voucher redemptions also altered some members’ balances. CapitaStar began restoring those balances and found no sign that payment card details or login credentials were compromised.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses"
+  ],
+  "impact": null,
+  "occurred": null,
+  "discovered": "2026-12-20",
+  "notified": null,
+  "disclosed": "2026-12-23",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/capitaland-capitastar-app-cybersecurity-incident-6733361",
+      "published": "2026-12-23",
+      "role": "Original investigation",
+      "scope": "CapitaStar confirmed the access to contact details in a reply to CNA. Unauthorised redemptions altered voucher balances on some accounts. CapitaStar is contacting affected members."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made",
+      "published": "2026-12-23",
+      "role": "Original investigation",
+      "scope": "The newspaper reported CapitaLand’s 23 December notice. An earlier email concerned service availability. CapitaLand gave no affected member count."
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/capitalands-rewards-programme-latest-be-hit-security-breach",
+      "published": "2026-12-23",
+      "role": "Original investigation",
+      "scope": "CapitaStar identified the incident on 20 December. Its rewards programme covers Singapore malls, including Bugis Junction."
+    },
+    {
+      "publisher": "AsiaOne",
+      "url": "https://www.asiaone.com/singapore/capitastar-app-data-breach-cybersecurity-incident",
+      "published": "2026-12-23",
+      "role": "Original investigation",
+      "scope": "CapitaLand advised members to check their voucher transactions and report suspicious activity."
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-22",
+      "text": "CapitaStar notified the PDPC. An email to members that day concerned the app disruption.",
+      "source": "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made"
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/capitaland-capitastar-app-cybersecurity-incident-6733361"
+  },
+  "citations": {
+    "disclosed": "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made",
+    "discovered": "https://www.channelnewsasia.com/singapore/capitaland-capitastar-app-cybersecurity-incident-6733361"
+  },
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made",
+    "basis": "CapitaStar did not say how many members were affected or where they lived.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/capitaland-capitastar-app-cybersecurity-incident-6733361",
+        "relation": "Context",
+        "note": "CapitaStar did not say how many accounts had unauthorised voucher redemptions."
+      }
+    ],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/capitaland-capitastar-app-cybersecurity-incident-6733361",
+    "information_source": "https://www.channelnewsasia.com/singapore/capitaland-capitastar-app-cybersecurity-incident-6733361",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, contact details and email addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  }
+}

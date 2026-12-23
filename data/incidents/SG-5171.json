@@ -6,8 +6,8 @@
     "Shariot"
   ],
   "sector": "Automotive",
-  "title": "Car-sharing service reported the theft of user records",
-  "summary": "An intruder took 53,000 sets of personal data from Shariot. A security provider later alerted the company to an offer to sell the database.",
+  "title": "Intruder took 53,000 user records from Shariot",
+  "summary": "An intruder used a former employee’s account to copy 53,000 user records from Shariot, a car-sharing service in Singapore. The data included names, email addresses, mobile numbers, NRIC numbers and general locations. A security firm later found an offer to sell the database. The PDPC did not confirm a sale.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -21,7 +21,7 @@
     "value": 53000,
     "qualifier": "exact",
     "unit": "records",
-    "scope": "Unknown"
+    "scope": "Singapore service"
   },
   "disclosed": null,
   "occurred": null,
@@ -38,7 +38,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car",
-      "published": "2023-09-15"
+      "published": "2023-09-15",
+      "role": "Official finding",
+      "scope": "Paragraphs 2, 3 and 5 identify Shariot users as the affected group. The customer who reported the app image helped uncover the incident."
     },
     {
       "publisher": "The Straits Times",
@@ -46,7 +48,18 @@
       "published": "2023-09-16"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2022-09-24",
+      "text": "A customer alerted Shariot to an unexpected image in the app. The company traced the upload to a former employee’s account.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
+    },
+    {
+      "date": "2022-10-21",
+      "text": "A security firm told the company about an offer to sell the database.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
+    }
+  ],
   "assessment": {
     "actor": "External",
     "action": "Hacking",
@@ -63,7 +76,7 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Copied or taken",
+      "distribution": "Offered for sale",
       "scope_note": {
         "label": "The decision counts 53,000 datasets for Shariot users. It does not establish whether each dataset represents a different person.",
         "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
@@ -81,7 +94,7 @@
       "Contact & identity",
       "Travel & location"
     ],
-    "exposure": "Copied or taken",
+    "exposure": "Offered for sale",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car",
@@ -113,11 +126,47 @@
       "field": "geography",
       "reason": "Added reporting that explains the scope of the published finding. This is a later account of the same incident.",
       "source": "https://www.straitstimes.com/singapore/manpower-services-firm-fined-9000-for-data-leak-affecting-23940-people"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC identified Shariot’s Singapore service and counted sets of data. It gave no count of unique users.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC identified Shariot’s Singapore service and counted sets of data. It gave no count of unique users.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC identified Shariot’s Singapore service and counted sets of data. It gave no count of unique users.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC identified Shariot’s Singapore service and counted sets of data. It gave no count of unique users.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC identified Shariot’s Singapore service and counted sets of data. It gave no count of unique users.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-23.1",
+      "reason": "Paragraph 3 records an offer to sell the database. Whether anyone bought it is unknown.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-autobahn-rent-a-car",
-    "basis": "The source does not establish a geographic breakdown for this figure.",
+    "basis": "The records came from Shariot’s Singapore car-sharing service. The PDPC did not give a breakdown by residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/manpower-services-firm-fined-9000-for-data-leak-affecting-23940-people",
@@ -125,7 +174,7 @@
         "note": "The Straits Times covers the Shariot database in a separate section of its report. The figure measures sets of data."
       }
     ],
-    "scope": "Unknown",
+    "scope": "Singapore service",
     "population_scope": "Other figures only"
   }
 }

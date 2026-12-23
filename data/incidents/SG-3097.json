@@ -5,13 +5,14 @@
   "related": [],
   "sector": "Retail",
   "title": "Customer received another person’s invoice",
-  "summary": "A document given to a customer had an invoice for someone else printed on the reverse side.",
+  "summary": "Furnituremart reused a returned invoice as printer paper. Another customer received it on the back of a new invoice and could see the first customer’s surname, home and delivery addresses, phone number and email address.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
     "Names",
     "Addresses",
-    "Contact details"
+    "Contact details",
+    "Email addresses"
   ],
   "impact": {
     "value": 1,
@@ -34,7 +35,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart",
-      "published": "2017-05-31"
+      "published": "2017-05-31",
+      "role": "Official finding",
+      "scope": "Paragraphs 1, 2 and 6 list the details on the invoice and explain how the paper reached another customer."
     },
     {
       "publisher": "The Straits Times",
@@ -42,11 +45,17 @@
       "published": "2017-06-02"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2016-11-07",
+      "text": "The customer who received the invoice complained to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Error",
-    "asset": "Unknown",
+    "asset": "Paper",
     "attributes": [
       "Confidentiality"
     ],
@@ -74,7 +83,7 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart",
     "severity": "Moderate",
-    "reason": "The reported fields include names, addresses and contact details. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include names, addresses, contact details and email addresses. They may identify someone or reveal personal activity.",
     "possible": "Unwanted contact or targeted impersonation"
   },
   "revisions": [
@@ -113,6 +122,36 @@
       "field": "geography",
       "reason": "Linked follow-up reporting on the scope of this incident. The reporting date does not move the listing.",
       "source": "https://www.straitstimes.com/singapore/courts-crime/two-companies-warned-for-breaching-personal-data-protection-act"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-23.1",
+      "reason": "The decision identifies the email address and explains how staff reused the invoice. The complaint date is separate from the delivery date.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-23.1",
+      "reason": "The decision identifies the email address and explains how staff reused the invoice. The complaint date is separate from the delivery date.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-23.1",
+      "reason": "The decision identifies the email address and explains how staff reused the invoice. The complaint date is separate from the delivery date.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-23.1",
+      "reason": "The decision identifies the email address and explains how staff reused the invoice. The complaint date is separate from the delivery date.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-23.1",
+      "reason": "The decision identifies the email address and explains how staff reused the invoice. The complaint date is separate from the delivery date.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-furnituremart"
     }
   ],
   "geography": {

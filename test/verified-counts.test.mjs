@@ -2449,3 +2449,51 @@ test("Six historical decisions keep complaints, incidents and public dates separ
   assert.equal(mailing.profile.scale.people, 1);
   assert.equal(mailing.occurred, null);
 });
+
+test("Historical decisions separate complaints, service records and exposure from public dates", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-22.3");
+  const after = snapshot("2026-12-23.1");
+  const changed = new Set(["SG-3097", "SG-3111", "SG-3128", "SG-3137", "SG-5121", "SG-5171", "SG-5243"]);
+  assert.equal(before.size + 1, after.size);
+  const app = after.get("SG-0056");
+  assert.equal(app.organisation, "CapitaStar");
+  assert.equal(app.discovered, "2026-12-20");
+  assert.equal(app.disclosed, "2026-12-23");
+  assert.equal(app.notified, null);
+  assert.equal(app.occurred, null);
+  assert.equal(app.impact, null);
+  assert.equal(app.geography.population_scope, "Undisclosed");
+  assert.equal(app.updates[0].date, "2026-12-22");
+  assert.deepEqual(app.profile, derive(app, app.profile.facts));
+  assert.equal(after.get("SG-3137").profile.exposure, "Publicly disclosed");
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!changed.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const field of ["uuid", "occurred", "disclosed", "discovered", "notified", "regulatory", "status"])
+      assert.deepEqual(r[field], old[field], id + " " + field);
+    const impact = id === "SG-5171" ? { ...old.impact, scope: "Singapore service" } : old.impact;
+    assert.deepEqual(r.impact, impact);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.geography.scope, footprint(r).scope);
+    assert(r.updates.every((u) => u.source === old.regulatory.publication_url));
+  }
+  const shariot = after.get("SG-5171");
+  assert.equal(shariot.impact.unit, "records");
+  assert.equal(shariot.profile.scale.people, null);
+  assert.deepEqual(shariot.updates.map((u) => u.date), ["2022-09-24", "2022-10-21"]);
+  assert.equal(after.get("SG-5121").profile.exposure, "Possible exposure");
+  assert.equal(after.get("SG-5243").impact.value, 652564);
+  assert.equal(after.get("SG-3111").updates[0].date, "2017-10-17");
+  for (const [id, complaint] of [["SG-3097", "2016-11-07"], ["SG-3128", "2015-09-18"], ["SG-3137", "2018-06-19"]]) {
+    assert.equal(after.get(id).updates[0].date, complaint);
+    assert.equal(after.get(id).disclosed, null);
+  }
+});

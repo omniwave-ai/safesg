@@ -6,8 +6,8 @@
     "Liquid"
   ],
   "sector": "Finance",
-  "title": "Customer data taken from financial platform",
-  "summary": "The regulator distinguished the 652,564 customers whose data was taken from the larger number of people in the company’s databases.",
+  "title": "Intruder took customer records from the Liquid exchange",
+  "summary": "An intruder took data on 652,564 customers from Quoine’s Liquid exchange. It included copies of identity documents supplied by 362,035 customers. The PDPC did not give a separate figure for Singapore.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
@@ -15,7 +15,10 @@
     "Addresses",
     "Images and video",
     "Financial data",
-    "Bank details"
+    "Bank details",
+    "Names",
+    "Email addresses",
+    "Contact details"
   ],
   "impact": {
     "value": 652564,
@@ -38,7 +41,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
-      "published": "2022-07-14"
+      "published": "2022-07-14",
+      "role": "Official finding",
+      "scope": "Paragraph 8 lists names, addresses, email addresses and optional phone numbers. The data taken included identity document images from customers who supplied them before 13 October 2018, financial information about Japanese customers of Quoine Corporation and bank account details of customers who deposited or withdrew fiat currency. These groups can overlap."
     },
     {
       "url": "https://www.coindesk.com/markets/2020/11/18/crypto-exchange-liquid-says-user-data-possibly-exposed-in-security-breach",
@@ -70,7 +75,11 @@
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "distribution": "Copied or taken"
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine",
+        "label": "The 362,035 customers who supplied identity documents are part of the 652,564 total."
+      }
     },
     "scale": {
       "band": "Major",
@@ -146,6 +155,30 @@
       "edition": "2026-12-16.6",
       "field": "regulatory",
       "reason": "Paragraph 1 dates Quoine’s notification to the PDPC.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC identified the customers whose document images were taken as a subset of the affected customers and listed contact details among the data taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC identified the customers whose document images were taken as a subset of the affected customers and listed contact details among the data taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC identified the customers whose document images were taken as a subset of the affected customers and listed contact details among the data taken.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-23.1",
+      "reason": "The PDPC identified the customers whose document images were taken as a subset of the affected customers and listed contact details among the data taken.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-quoine"
     }
   ],
