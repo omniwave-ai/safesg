@@ -300,7 +300,11 @@ try {
         fs.readFileSync(`dist/incidents/${fallback.id}.html`, "utf8"),
       ]) {
         assert.doesNotMatch(text, /PDPC view only|Register through/i);
-        assert.match(text, /PDPC published (?:its decision|its warning|its directions|the voluntary undertaking|the outcome)/i);
+        if (fallback.regulatory.outcome === "Financial penalty") {
+          assert.match(text, /PDPC decision published · (?:S\$[\d,]+ fine|Shared fine)/);
+        } else {
+          assert.match(text, /PDPC published (?:its warning|its directions|the voluntary undertaking|the outcome)/i);
+        }
         assert(text.includes(format(fallback.regulatory.published)));
       }
     }
