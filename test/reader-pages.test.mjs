@@ -1,3 +1,4 @@
+import { caseArt } from "../src/case-art.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { records, release } from "../scripts/load.mjs";
@@ -271,4 +272,18 @@ test("The order and card breakdown excludes the geographic subset and requires e
     }),
     undefined,
   );
+});
+
+test("Case illustrations follow the recorded category and fall back to a neutral review", () => {
+  const variants = new Set();
+  for (const r of records) {
+    const art = caseArt(r.category);
+    assert.match(art, /aria-hidden="true"/);
+    variants.add(art.replace(/data-scene="[^"]+"/, ""));
+  }
+  assert.equal(variants.size, 8);
+  assert.equal(caseArt("Under investigation"), caseArt("Unknown"));
+  assert.equal(caseArt("Email disclosure"), caseArt("Misdirected email"));
+  assert.equal(caseArt("Ransomware"), caseArt("Data encryption"));
+  assert.equal(caseArt("Database access"), caseArt("Unauthorised access"));
 });

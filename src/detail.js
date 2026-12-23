@@ -1,3 +1,4 @@
+import { caseArt } from "./case-art.js";
 import { creditLine } from "./credit.js";
 import { relatedNotices } from "./suppliers.js";
 import { recordCitation, editionIncident } from "./record-citation.js";
@@ -98,41 +99,6 @@ export function locationText(locations) {
     merged.map(([a, b]) => (a === b ? a : a + "–" + b)).join(", ")
   );
 }
-// Use the register category only. The artwork never infers an attack method
-// from a company name, the impact count, or an unverified report.
-function caseArt(category) {
-  const symbol = {
-    "Email disclosure": "mail",
-    "Misdirected email": "mail",
-    "Data encryption": "lock",
-    Ransomware: "lock",
-    "Unauthorised access": "key",
-    "Database access": "key",
-    "Data theft": "out",
-    "Public exposure": "globe",
-  }[category];
-  const icon = {
-    mail: '<rect x="-23" y="-16" width="46" height="32" rx="3"/><path d="m-22-14 22 18 22-18"/>',
-    lock: '<rect x="-18" y="-3" width="36" height="25" rx="3"/><path d="M-11-3v-8a11 11 0 0 1 22 0v8M0 7v6"/>',
-    key: '<circle cx="-9" cy="9" r="12"/><path d="m0 0 20-20M9-9l7 7M16-16l6 6"/>',
-    out: '<path d="M2-15h-21v34h34V-2M-3 3l24-24M3-21h18v18"/>',
-    globe: '<circle r="22"/><ellipse rx="9" ry="22"/><path d="M-22 0h44"/>',
-  }[symbol] || '<circle cx="-5" cy="-5" r="16"/><path d="m7 7 14 14"/>';
-  return `<svg class="case-art" aria-hidden="true" viewBox="0 0 260 260" width="260" height="260" fill="none" stroke-linejoin="round">
-    <g stroke="#6994e6" stroke-dasharray="3 6"><path d="M18 72h216M18 195h216M57 16v228M193 16v228"/></g>
-    <g transform="rotate(-12 130 130)" stroke-width="1.6">
-      <path fill="#183f88" stroke="#5a8bf4" d="M35 68h124l19 19v131H35Z"/>
-      <path fill="#2156bb" stroke="#80aeff" d="M53 50h124l19 19v131H53Z"/>
-      <path fill="#d3e6ff" stroke="#fff" d="M71 32h104l39 39v111H71Z"/>
-      <path fill="#6e9fff" stroke="#fff" d="M175 32v39h39Z"/>
-      <path stroke="#4e76bd" stroke-width="6" d="M90 59h48M90 80h76M90 97h94M90 114h69M90 146h45"/>
-    </g>
-    <g transform="translate(188 169)" stroke="#92eaf2" stroke-width="4" stroke-linecap="round">
-      <circle r="43" fill="#102343" stroke-width="2"/>${icon}
-    </g>
-  </svg>`;
-}
-
 export function detail(r, edition, records = [], citations = [], note = null) {
   if (note && note.uuid !== r.uuid) note = null;
   const g = r.regulatory;
