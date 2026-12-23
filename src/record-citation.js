@@ -15,13 +15,34 @@ export function recordCitation(r, edition, saved = false) {
  <button type="button" class="copy-record">Copy citation</button>
  <span role="status"></span>
  <a class="citation-file" href="${file}">All incidents (JSON) ↓</a>
- ${saved ? "" : `<a class="citation-current" href="${esc(canonicalIncident(r))}">Current record</a>`}
+ ${saved ? "" : `<a hidden class="citation-current" href="${esc(canonicalIncident(r))}">Current record</a>`}
  </details>`;
 }
 
 // A fragment is already the app's route. Move within the record without
 // replacing its filters, return target or the browser's history entry.
 export function jumpToRecordSection(event) {
+  // Keep the original URL for no-JS readers, open-in-new-tab and copying.
+  const ref = event.target.closest("a.cite[data-source]");
+  if (
+    ref &&
+    !event.defaultPrevented &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey &&
+    event.button === 0
+  ) {
+    const row = ref
+      .closest(".detail")
+      ?.querySelector("#source-" + ref.dataset.source);
+    if (row) {
+      event.preventDefault();
+      row.focus({ preventScroll: true });
+      row.scrollIntoView({ block: "center" });
+      return;
+    }
+  }
   const button = event.target.closest(".record-tools button[aria-controls]");
   if (!button) return;
   const area = button.ownerDocument.getElementById(

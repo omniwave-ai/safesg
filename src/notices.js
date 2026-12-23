@@ -129,10 +129,10 @@ export function noticeDetail(r, cite, edition) {
   const links = `<p class="note"><a href="#guide">Breach guide</a> · ${link("csa", "CSA advice")}</p>`;
   if (historical && !(who || n?.action || n?.help)) return links;
   return `<section class="reader"><h2>${historical ? "Advice at the time" : "What you can do"}</h2>
-   ${who ? `<p>${esc(who)}</p>` : ""}
-   ${n?.action ? `<p>${esc(n.action)}</p>` : ""}
-   ${n?.help ? `<p>${esc(n.help)}</p>` : ""}
-   ${refs ? `<div class="refs">Check the source ${refs}</div>` : ""}
+   ${[who, n?.action, n?.help]
+     .filter(Boolean)
+     .map((line, i, lines) => `<p>${esc(line)}${i === lines.length - 1 && refs ? " " + refs : ""}</p>`)
+     .join("")}
    ${historical ? "" : n?.action ? `<details class="extra-steps"><summary>More precautions from SafeSG</summary>${list}</details>` : `<div class="steps">${list}</div>`}
    ${historical ? "" : help}
    ${links}

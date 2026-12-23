@@ -53,7 +53,7 @@ test("Incident tools point to focusable local sections and preserve the record I
       ),
       [
         ["record-citation", "Cite"],
-        ["record-evidence", "Evidence"],
+        ["record-evidence", "Sources"],
         ["record-corrections", "Corrections"],
       ],
     );

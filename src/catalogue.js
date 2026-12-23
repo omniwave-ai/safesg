@@ -138,5 +138,16 @@ export function catalogue(payload) {
     }
     return publications;
   }
-  return { byId, record, complete, archive, base };
+  async function context(signal) {
+    if (payload.notes || !payload.notesHash) return;
+    const supplement = await read(
+      "incident-context.json",
+      signal,
+      payload.notesHash,
+    );
+    if (supplement.edition !== release.version || !supplement.notes)
+      throw Error("Unexpected incident notes");
+    payload.notes = supplement.notes;
+  }
+  return { byId, record, complete, archive, base, context };
 }

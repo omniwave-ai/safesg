@@ -89,21 +89,23 @@ export function profileDetail(r, cite) {
         ? "Singapore figure unknown"
         : "";
   const sharedReason=groups.length>1 && groups[0].reason && groups.every(g=>g.reason===groups[0].reason) ? groups[0].reason : "";
+  const commonSource = groups.length && groups.every(a=>a.urls[0]===groups[0].urls[0]) ? groups[0].urls[0] : null;
   const rows = groups.map((a) => {
-    const evidence = a.urls[0] ? cite(a.urls[0], "Exposure") : "";
+    const evidence = (!commonSource || !hasLevel) && a.urls[0] ? cite(a.urls[0], "Exposure") : "";
     return `<li>${a.band ? mark(a.band) : ""}<span>${esc(a.group)}${resets && a.group === "Account holders whose passwords were reset" ? " · " + number(resets.value) + " users" : ""}${evidence}${!sharedReason && a.reason && (groups.length > 1 || r.status !== "Reported") ? `<small>${esc(a.reason)}</small>` : ""}</span></li>`;
   });
   const sameLevel = common && new Set(groups.map((x) => x.band)).size === 1;
   const harm =
     sameLevel && groups.length > 1
-      ? `<div class="single-level">${mark(common)}<span>${groups.map((x) => esc(x.group)).join(" · ")}</span></div>`
+      ? `<div class="single-level">${mark(common)}<span>${groups.map((x) => esc(x.group)+(commonSource||!x.urls[0]?"":cite(x.urls[0],"Exposure"))).join(" · ")}</span></div>`
       : groups.length
         ? `<ul class="exposure-list">${rows.join("")}</ul>`
         : "";
+  const sharedAmount = amounts.length>1 && amounts.every(x=>x.source===amounts[0].source) && amounts[0].source;
   const primary = amounts
     .map(
       ({ text, source }) =>
-        `<div><strong>${esc(text)}</strong>${source ? cite(source, "Reported figure") : ""}</div>`,
+        `<div><strong>${esc(text)}</strong>${source && !sharedAmount ? cite(source, "Reported figure") : ""}</div>`,
     )
     .join("");
   const subset =
@@ -111,9 +113,10 @@ export function profileDetail(r, cite) {
       ? `<p>${esc(facts.people.label)} · ${esc(populationText(r))}${cite(scale.source, "Population")}</p>`
       : "";
   return `<section class="ip-card">
-  <div class="ip-title"><h2>${hasLevel ? "Potential harm" : uncertain ? "Who may be affected" : "Who was affected"}</h2>${hasLevel ? `<a href="${origin + personalHarmPath}">How we rate harm →</a>` : ""}</div>
+  ${primary || subset || !hasLevel ? `<h2>${uncertain ? "Who may be affected" : "Who was affected"}${sharedAmount ? cite(sharedAmount,"Reported figures") : ""}</h2>` : ""}
   ${primary ? `<div class="market-summary">${primary}${scope ? `<div class="scope-label">${esc(scope)}</div>` : ""}</div>` : ""}
   ${subset}
+  ${hasLevel ? `<div class="ip-title"><h2>Potential harm${commonSource ? cite(commonSource,"Exposure") : ""}</h2><a href="${origin + personalHarmPath}">How we rate harm →</a></div>` : ""}
   ${harm}
   ${sharedReason ? `<p class="note">${esc(sharedReason)}</p>` : ""}
   ${!harm && !primary && !subset ? `<p>${esc(r.information.join(" · ") || r.category)}</p>` : ""}
@@ -127,14 +130,15 @@ export function assessmentDetail(r, cite) {
   const g = r.geography;
   const p = r.profile;
   const f = p.facts;
-  return `<h3>Personal harm assessment</h3>
-  ${groups.length ? groups.map((a) => `<p class="assessed-group"><b>${esc(a.group)}</b> · ${esc(scoreLabel(a.score))}${a.reason ? " · " + esc(a.reason) : ""}${a.urls.map((u) => cite(u, "Harm score")).join("")}</p>`).join("") : "<p>No current assessment for this version of the record.</p>"}
+  const shared=groups.length>1 && groups.every(a=>JSON.stringify(a.urls)===JSON.stringify(groups[0].urls));
+  return `<h3>Personal harm assessment${shared?groups[0].urls.map(u=>cite(u,"Harm score")).join(""):""}</h3>
+  ${groups.length ? groups.map((a) => `<p class="assessed-group"><b>${esc(a.group)}</b> · ${esc(scoreLabel(a.score))}${a.reason ? " · " + esc(a.reason) : ""}${shared?"":a.urls.map((u) => cite(u, "Harm score")).join("")}</p>`).join("") : "<p>No current assessment for this version of the record.</p>"}
   <p><a href="${origin + personalHarmPath}">How SafeSG assesses personal harm</a> · <a href="#method">Methodology</a></p>
   <h3>Exposure and scope</h3>
   <p>${esc(p.exposure)} · ${esc(p.confidence)}${cite(p.source, "Exposure")}</p>
   ${g.population_group ? `<p>${esc(g.population_group)}${p.scale.source ? cite(p.scale.source, "Population") : ""}</p>` : ""}
   ${g.basis && !g.basis.startsWith("No affected population figure was established") ? `<p>${esc(g.basis)}${cite(g.source, "Geographic evidence")}</p>` : ""}
-  ${g.comparisons.length ? `<div class="geo-evidence"><details><summary>${g.comparisons.length === 1 ? "Source details" : "Compare sources (" + g.comparisons.length + ")"}</summary>${g.comparisons.map((c) => `<p><b>${esc(c.relation)}</b> · ${esc(c.note)}${cite(c.source, "Comparison")}</p>`).join("")}</details></div>` : ""}
+  ${g.comparisons.length ? `<div class="geo-evidence"><h3>Source notes</h3>${g.comparisons.map((c) => `<p><b>${esc(c.relation)}</b> · ${esc(c.note)}${cite(c.source, "Comparison")}</p>`).join("")}</div>` : ""}
   ${f.scope_note ? `<p class="scope-note">${esc(f.scope_note.label)}${cite(f.scope_note.source, "Scope")}</p>` : ""}
   ${(f.suppliers || []).map((n) => `<p>${esc(n.provider)} → ${esc(n.service)}${cite(n.source, "Provider link")}</p>`).join("")}`;
 }
@@ -149,6 +153,10 @@ export const methodology = `<h1>Methodology</h1>
 <h2>How do we check evidence?</h2>
 <p>We look for public notices, company filings, official findings and original reporting. Two articles quoting one statement can support the same claim without independently confirming it.</p>
 <p>Automated tools and AI flag new reports and changes. We check the evidence before publication. <a href="#sources">See source coverage</a>.</p>
+<h2>How do we reconstruct an incident?</h2>
+<p>We look for the first warning, how the incident happened, who it affected and what the organisation did next. We check notices, investigation findings, regulatory decisions and original reporting for each step. Source numbers lead to the supporting document and the relevant passage or section.</p>
+<p>We distinguish what investigators established from what an organisation suspects. A weakness can contribute to a breach without proving how someone got in. A proposed fix may still be pending. When a source leaves a question open, we explain the uncertainty or leave that detail out.</p>
+<p>We review new evidence as it arrives. The incident accounts on the data page supplement the current register. Earlier editions retain the information available when they were saved.</p>
 <h2>Which date do we use?</h2>
 <p>The timeline lists each incident by its earliest known public disclosure involving Singapore. When that date is missing, it uses the PDPC publication date. An earlier source can move a listing to another year.</p>
 <p>Patterns counts incidents by one date at a time. Disclosures show when news became public, incident dates show when events began, and PDPC dates show when the regulator published an outcome. Records without the selected date are excluded. Changes in reporting and coverage can affect trends.</p>

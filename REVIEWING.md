@@ -30,3 +30,25 @@ We retain original responses, compare results, document disagreements and repeat
 ## Cite or reuse a finding
 
 Include the edition link, question, date basis, filters and units. Credit the original sources and [SafeSG contributors](LICENSE-DATA.md). Identify your changes. If you publish a story, paper, dataset or lesson using SafeSG, we welcome the public URL and edition at [01 Digital’s general inbox](mailto:hello@01-digital.com?subject=SafeSG%20published%20use).
+
+## Reconstruct a new or revised incident
+
+For every new incident and every material change, review the seven questions below. The lead, affected groups and timeline already cover part of the story. Use the account to explain what those sections leave out.
+
+1. What happened, to which service and in which period? Match the organisation, event, system and people before combining accounts.
+2. What raised the alarm? Record a warning, customer complaint or investigation separately from first access and public disclosure.
+3. How did events unfold? Attribute the explanation. Keep a suspected cause conditional.
+4. What contributed? Distinguish a proven cause from a weakness found later. Keep technical descriptions high level.
+5. Who experienced an actual effect? Preserve count units, overlap and geography. A risk assessment cannot establish harm or copying.
+6. What did the organisation do? Distinguish steps completed, work in progress and commitments. Check who acted when a supplier was involved.
+7. What followed? Include relevant findings, orders and later corrections. A fine or publication date alone rarely explains the outcome.
+
+Start with the original notice or filing and the regulator’s full decision or undertaking. Check follow-up reporting for contradictions. Two articles based on one notice provide one account. If a question is unresolved, omit the claim or state the precise limit in the evidence. Avoid boilerplate, repetition, personal identifiers, leaked material and instructions for reproducing an incident. Refer possible exposure and disputed cases for the existing human review.
+
+### Editorial workflow
+
+Run `npm run review:context -- .local/review-YYYY-MM-DD.csv` with a fresh filename. The queue prioritises new or changed records with at least five events, five sources or four reported figures. Inspect the original material for each pending ID. A clean queue indicates structural coverage only.
+
+In `data/incident-context.json`, add an entry under the permanent ID with its `uuid`, `revision` from the reviewed row and a `facts` array. Use one short paragraph per source and topic. Each fact needs `kind` (signal, finding, impact, response, outcome or unknown), `text`, an exact listed public `url` and a `locator` such as a decision paragraph, page, section or dated statement. A new source belongs in the incident first. When the only finding is a material uncertainty, cite what the source actually says and what it leaves open. Never refresh a revision hash without reviewing the changed evidence.
+
+Run `npm test`, `npm run build` and `npm run check:incidents`. Check the page and its source jumps at phone and desktop widths. The build and freeze checks reject missing or stale notes and links outside the record. A reviewer must still verify the prose, source passage and degree of certainty. Keep the previous edition intact. Revisit the account if a decision, notice or correction changes the evidence.

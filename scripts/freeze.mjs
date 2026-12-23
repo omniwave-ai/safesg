@@ -1,3 +1,4 @@
+import { loadNotes, validateNotes } from "./incident-context.mjs";
 import { freeze, readExports, inspectEdition } from "./editions.mjs";
 import { prepareSupplement } from "./assessment-editions.mjs";
 import assert from "node:assert/strict";
@@ -5,6 +6,7 @@ import { records, release, merges } from "./load.mjs";
 import { validateHarmRelease } from "./harm-release.mjs";
 import { fingerprint } from "./harm-scores.mjs";
 
+validateNotes(records, loadNotes());
 validateHarmRelease(records, release.version);
 const files = readExports("dist");
 assert.equal(

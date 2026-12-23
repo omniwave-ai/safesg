@@ -1,3 +1,4 @@
+import {loadNotes,validateNotes,publishNotes} from "./incident-context.mjs";
 import { quarterlyHTML, quarterlyRSS } from "./newsletter.mjs";
 import { buildSocial } from "./social.mjs";
 import { validateHarmRelease } from "./harm-release.mjs";
@@ -123,6 +124,8 @@ const markup = (name) =>
 // A contributor can preview unfinished work. The editorial build must be complete.
 if (fs.existsSync(".local/harm-review.json") || process.env.CI)
   validateHarmRelease(records, release.version);
+const notes=loadNotes();
+validateNotes(records,notes);
 const data = { release, records, merges };
 const dir = "dist/";
 fs.mkdirSync(dir + "incidents", { recursive: true });
@@ -136,6 +139,7 @@ for (const name of fs.readdirSync(dir + "incidents")) {
 }
 const write = (p, t) => fs.writeFileSync(dir + p, t);
 fs.mkdirSync(dir + "api/v2", { recursive: true });
+const notesHash=publishNotes(records,release,notes,write);
 const harm = publishHarm(write, records, release);
 const logos = JSON.parse(read("src/brands.json"));
 const social = await buildSocial(dir, records, logos);
@@ -418,6 +422,7 @@ for (const r of records)
       release.version,
       records,
       citations[r.id],
+      notes[r.id],
     )
       .replace(/href="#(SG-\d+)"/g, 'href="../incidents/$1.html"')
       .replace(
@@ -518,6 +523,7 @@ const starter = `<div id="starter">${first}
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div></div>`;
 const complete = {
+  notes,
   citations,
   harm,
   editionChanges,
@@ -581,6 +587,7 @@ write(
   ),
 );
 const web = {
+  notesHash,
   citations,
   harm,
   release,

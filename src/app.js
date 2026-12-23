@@ -49,6 +49,7 @@ import {
   impactCSV,
   esc,
 } from "./model.js";
+import { contextCSV } from "./incident-context.js";
 import { detail } from "./detail.js";
 const $ = (id) => document.getElementById(id);
 const payload = JSON.parse($("payload").textContent);
@@ -213,6 +214,7 @@ const pages = {
   get data() {
     return `<details class="explain all-files"><summary>All files and download options</summary><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
  <p><a href="#research">Research downloads</a> · <a href="#newsroom">For journalists</a> · <a href="#releases">Compare editions</a> · <a href="#method">Methodology</a></p>
+ <p><b>Incident accounts</b> · <button data-file="incident-context.csv">CSV ↓</button> <button data-file="incident-context.json">JSON ↓</button></p>
  <p><b>Personal harm scores</b> · <a href="${origin}harm.csv" download>CSV ↓</a> · <a href="${origin}api/v2/harm.json">JSON</a><br>Count distinct incident IDs. One incident can have several groups. The original incident ratings remain in the v1 files.</p>
  ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}.html">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV (v1)", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
@@ -230,6 +232,8 @@ const pages = {
   },
 };
 const files = {
+  "incident-context.csv": () => contextCSV(records,release,payload.notes),
+  "incident-context.json": () => JSON.stringify({edition:release.version,notes:payload.notes}),
   "notices.json": () => json(noticeData(records)),
   "incidents.json": () => json({ release, records, merges }),
   "incidents.csv": () => csv(records),
@@ -252,7 +256,7 @@ const files = {
 function saveFile(name) {
   if (!payload.compact) return download(name, files[name]());
   const link = document.createElement("a");
-  link.href = store.base + name;
+  link.href = name.startsWith("incident-context.") ? name : store.base + name;
   link.download = name;
   link.click();
 }
@@ -447,7 +451,7 @@ function showDetail(r, p) {
       x.id !== r.id &&
       x.regulatory?.publication_url === r.regulatory.publication_url,
   );
-  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "research" ? "research" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version, records, payload.citations?.[r.id])}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
+  content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "research" ? "research" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version, records, payload.citations?.[r.id], payload.notes?.[r.id])}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
  <div class=downloads><button id=single>ICON_Download01 Download record</button></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
   title(incidentTitle(r));
@@ -1289,7 +1293,9 @@ async function render(event) {
     const timeout = setTimeout(() => controller.abort(), 9000);
     content.setAttribute("aria-busy", "true");
     try {
-      if (row) row = await store.record(page, controller.signal);
+      if (row) {
+        [row] = await Promise.all([store.record(page, controller.signal),store.context(controller.signal)]);
+      }
       else {
         const [all, publications] = await Promise.all([
           store.complete(controller.signal),

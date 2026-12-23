@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { records, release } from "../scripts/load.mjs";
 import { prepareHarm } from "../scripts/harm-scores.mjs";
 import { harmGroups, harmCoverage, timelineScore } from "../src/harm-label.js";
-import { detail } from "../src/detail.js";
+import { detail, locationText } from "../src/detail.js";
 import { esc, format } from "../src/model.js";
 import { reviews } from "../src/notices.js";
 import { claims, labels } from "../src/claims.js";
@@ -38,9 +38,9 @@ test("Each incident has one dated timeline, sourced assessments and a readable a
       ),
       r.id,
     );
-    assert.equal((front.match(/<h2>Timeline<\/h2>/g) || []).length, 1, r.id);
+
     const times = Array.from(
-      front.matchAll(/class=milestone><time datetime="([^"]+)"/g),
+      front.matchAll(/class="event" data-date="([^"]+)"/g),
       (m) => m[1],
     );
     const expected = claims(r)
@@ -49,6 +49,18 @@ test("Each incident has one dated timeline, sourced assessments and a readable a
       .concat(r.updates.map((u) => u.date))
       .sort();
     assert.deepEqual(times, expected, r.id);
+    assert.equal(
+      front.includes("<h2>Timeline</h2>"),
+      expected.length > 1,
+      r.id,
+    );
+    assert.deepEqual(
+      [...front.matchAll(/class=milestone><time datetime="([^"]+)"/g)].map(
+        (m) => m[1],
+      ),
+      [...new Set(expected.map((d) => d.slice(0, 10)))],
+      r.id,
+    );
     for (const s of r.sources)
       assert(front.includes('href="' + esc(s.url) + '"'), r.id);
     const groups = harmGroups(r);
@@ -134,4 +146,59 @@ test("The help link uses the notice or report that gives the advice", async () =
     if (expected[r.id])
       assert.deepEqual(links, [r.sources[expected[r.id] - 1].url], r.id);
   }
+});
+
+import { loadNotes, validateNotes } from "../scripts/incident-context.mjs";
+test("Every current incident renders the reviewed facts and locators against its own sources", () => {
+  const notes = loadNotes();
+  validateNotes(records, notes);
+  for (const r of records) {
+    const note = notes[r.id];
+    const html = detail(r, release.version, [], [], note);
+    assert(html.includes('class="case-notes"'), r.id);
+    for (const f of note.facts) {
+      assert(html.includes(esc(f.text)), r.id);
+      const locs = [
+        ...new Set(
+          note.facts.filter((x) => x.url === f.url).map((x) => x.locator),
+        ),
+      ];
+      assert(html.includes(esc(locationText(locs))), r.id);
+    }
+  }
+});
+test("Intake rejects missing, mismatched, stale and unsourced notes", () => {
+  const r = records[0],
+    a = loadNotes()[r.id];
+  for (const bad of [
+    null,
+    { ...a, uuid: "other" },
+    { ...a, facts: [] },
+    { ...a, revision: "old" },
+    ...["url", "locator", "kind", "text"].map((k) => ({
+      ...a,
+      facts: [{ ...a.facts[0], [k]: "" }],
+    })),
+  ]) {
+    assert.throws(() => validateNotes([r], { [r.id]: bad }));
+  }
+  assert.throws(() =>
+    validateNotes([{ ...r, summary: r.summary + " Revised." }], { [r.id]: a }),
+  );
+});
+
+test("Shared decision locators retain gaps and named sections", () => {
+  assert.equal(
+    locationText([
+      "PDPC decision, paragraphs 9–14",
+      "PDPC decision, paragraphs 14–15",
+      "PDPC decision, paragraph 16",
+      "PDPC decision, paragraph 19",
+    ]),
+    "PDPC decision, paragraphs 9–16, 19",
+  );
+  assert.equal(
+    locationText(["Opening statement", "Page 2"]),
+    "Opening statement · Page 2",
+  );
 });

@@ -209,3 +209,110 @@
   font-size: var(--label-size);
   color: #53617a;
 }
+
+/* One column lets full dates and long follow-ups share the same reading width. */
+.detail .notice-evidence .milestone {
+  display: block;
+  position: relative;
+  margin-left: 6px;
+  border: 0;
+  border-left: 2px solid var(--line);
+  padding: 0 0 18px 20px;
+  line-height: 1.5;
+}
+.detail .notice-evidence .milestone:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+.detail .notice-evidence:not(.one-date) .milestone:before {
+  position: absolute;
+  content: "";
+  top: 6px;
+  left: -6px;
+  border-radius: 50%;
+  background: var(--blue);
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 3px white;
+}
+.detail .one-date .milestone {
+  padding: 10px 0;
+  margin: 0;
+  border: 0;
+  border-block: 1px solid var(--line);
+}
+.detail .milestone time,
+.detail .case-notes small {
+  color: var(--muted);
+  font-size: var(--meta-size);
+  font-weight: 550;
+}
+.detail .event + .event {
+  margin-top: 6px;
+}
+.detail .milestone .cite,
+.detail a.cite {
+  display: inline-block;
+  margin: 0;
+  min-width: 24px;
+  line-height: 24px;
+  text-align: center;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 550;
+}
+.detail a.cite:hover,
+.detail a.cite:focus {
+  text-decoration: underline;
+}
+#record-evidence li > div {
+  scroll-margin-top: 36px;
+  padding: 9px 6px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#record-evidence li > div:focus {
+  background: #edf3ff;
+  outline: 2px solid var(--blue);
+  border-radius: 4px;
+}
+#record-evidence li + li {
+  margin: 0;
+}
+#record-evidence li::marker {
+  font-weight: 600;
+  color: var(--blue);
+  content: "[" counter(list-item) "] ";
+}
+#record-evidence li > div > a {
+  color: var(--blue);
+  font-weight: 600;
+}
+.detail .source-history .source-dates {
+  display: inline;
+}
+.detail .case-notes {
+  margin-block: var(--section-space);
+}
+.detail .case-notes p {
+  font-size: var(--label-size);
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.detail .case-notes strong {
+  display: block;
+}
+.detail .source-history,
+.detail .source-history p {
+  font-size: var(--label-size);
+}
+.detail .source-history summary {
+  padding-block: 10px;
+}
+.detail .market-summary + .ip-title,
+.detail .ip-card p + .ip-title {
+  margin-top: 20px;
+}
+.detail .case-notes small {
+  font-family: inherit;
+}

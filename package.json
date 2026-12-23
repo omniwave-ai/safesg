@@ -18,6 +18,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "review:context": "node scripts/context-review.mjs",
+    "check:incidents": "node scripts/check-incidents.mjs",
     "review:harm": "node scripts/harm-review.mjs",
     "freeze": "node scripts/freeze.mjs",
     "test": "node --test test/*.test.mjs",

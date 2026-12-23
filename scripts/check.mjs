@@ -287,13 +287,12 @@ try {
         await sg.locator("a").click();
         await p.locator(".research-detail>summary").click();
         await p.waitForSelector(".geo-evidence");
-        await p.locator(".geo-evidence summary").click();
         assert.match(await p.innerText(".research-detail"), /4,474/);
         assert.match(
           await p.innerText(".market-summary"),
           /4,474 people in Singapore/,
         );
-        assert((await p.locator(".geo-evidence details[open] a").count()) > 0);
+        assert((await p.locator(".geo-evidence a").count()) > 0);
         await fit();
         await p.click(".return");
         await p.waitForSelector(".ip-results");
@@ -835,9 +834,9 @@ try {
     const toppan = records.find((r) => r.id === "SG-2031");
     assert.deepEqual(
       await p
-        .locator("dl .cite")
+        .locator(".research-detail h2 .cite, dl .cite")
         .evaluateAll((links) => links.map((a) => a.href)),
-      toppan.figures.map((f) => f.source),
+      [...new Set(toppan.figures.map((f) => f.source))],
     );
     assert.deepEqual(
       await p
@@ -1114,7 +1113,7 @@ try {
     await p.locator("[data-file]").count(),
     Object.keys(
       JSON.parse(fs.readFileSync("dist/manifest.json", "utf8")).sha256,
-    ).length + 1,
+    ).length + 3, // manifest plus the current CSV and JSON incident notes
   );
   await p.click(".all-files>summary");
   for (const button of await p.locator("[data-file]").all()) {

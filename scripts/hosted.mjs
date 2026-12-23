@@ -251,6 +251,7 @@ try {
     assert.match(await p.innerText("main h1"), /About/);
     mode = "mixed";
     await go(all[0].id, ".detail");
+    await p.waitForSelector(".detail .case-notes .cite");
     assert.match(await p.innerText(".detail"), new RegExp(all[0].id));
     mode = "";
     await go("data", ".data-scroll");
@@ -299,7 +300,8 @@ try {
         fs.readFileSync(`dist/incidents/${fallback.id}.html`, "utf8"),
       ]) {
         assert.doesNotMatch(text, /PDPC view only|Register through/i);
-        assert.match(text, /PDPC published the outcome/i);
+        assert.match(text, /PDPC published (?:its decision|its warning|its directions|the voluntary undertaking|the outcome)/i);
+        assert(text.includes(format(fallback.regulatory.published)));
       }
     }
     // A nested two-column grid used to squeeze the first description into
