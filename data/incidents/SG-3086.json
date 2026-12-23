@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Finance",
   "title": "Insurance correspondence exposed information about a family",
-  "summary": "A mailing error disclosed information about a policyholder and a dependant. The PDPC addressed another Aviva mailing separately.",
+  "summary": "Aviva sent one policyholder insurance documents meant for another family. They contained the other policyholder’s NRIC and CPF account numbers and a dependant’s name and foreign identification number.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -38,15 +38,31 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct",
-      "published": "2017-10-11"
+      "published": "2017-10-11",
+      "role": "Official finding",
+      "scope": "The PDPC describes the documents, the report to Aviva on 1 November 2016 and the complaint a week later. It imposed a S$6,000 penalty. The S$30,000 penalty reported by The Straits Times in May 2018 relates to a different mailing."
     },
     {
       "url": "https://www.straitstimes.com/tech/privacy-watchdog-fines-three-insurers-highlights-serious-lapses-in-new-advisory",
       "published": "2018-05-03",
       "publisher": "The Straits Times"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20171016-803187",
+      "published": "2017-10-16"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2016-11-08",
+      "text": "A member of the recipient’s family complained to the PDPC a week after alerting Aviva.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct",
+      "reporting": [
+        "https://www.zaobao.com.sg/news/singapore/story20171016-803187"
+      ]
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -138,6 +154,18 @@
       "edition": "2026-12-16.9",
       "field": "discovered",
       "reason": "A family member alerted Aviva to the misdirected correspondence on 1 November.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.2",
+      "reason": "The November 2016 complaint involved one policyholder and a dependant. The S$30,000 penalty relates to a different mailing.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.2",
+      "reason": "The November 2016 complaint involved one policyholder and a dependant. The S$30,000 penalty relates to a different mailing.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-aviva-oct"
     }
   ],

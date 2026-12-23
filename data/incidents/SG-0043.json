@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Technology",
   "title": "April 2024 incident put customer information at risk",
-  "summary": "On 28 April 2024, an intruder accessed Singapore Data Hub’s customer database and exported data. The PDPC estimated that about 689,000 people’s details were at risk. It did not establish how many people had information copied. A second incident in June likely involved some of the same data.",
+  "summary": "On 28 April 2024, an intruder accessed Singapore Data Hub’s customer database and exported data. The PDPC estimated that about 689,000 people’s details were at risk. It did not establish how many people had information copied.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -39,7 +39,7 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
       "published": "2026-01-08",
       "role": "Official finding",
-      "scope": "Paragraphs 3–5 describe the April database intrusion and list email addresses among the fields at risk. The decision covers a second incident in June."
+      "scope": "Paragraph 5 covers the customer information at risk on 28 April. The larger total in paragraph 1 covers two separate incidents."
     }
   ],
   "updates": [],
@@ -61,8 +61,8 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "The overall regulatory decision covers two events. The figure for the first database describes people at risk and must stay separate from the second event.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
+        "label": "About 689,000 people had data at risk in this incident. The PDPC’s figure of 698,112 covers two overlapping incidents at Singapore Data Hub."
       }
     },
     "scale": {
@@ -119,6 +119,18 @@
       "edition": "2026-12-18.7",
       "field": "assessment",
       "reason": "Paragraphs 4–5 distinguish confirmed database access and a data export from the estimated population at risk. The affected fields included personal email addresses.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC reported 698,112 people across both incidents. That figure cannot be assigned to either incident alone.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.2",
+      "reason": "The April record covers the customer database. The separate server incident in June has its own record.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
     }
   ],

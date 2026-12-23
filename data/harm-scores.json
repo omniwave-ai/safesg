@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-22.1",
+  "basis_edition": "2026-12-22.2",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -117,21 +117,24 @@
       ]
     },
     "SG-0009": {
-      "revision": "1ec9f59842cd973feda4324103bd8feacc589cef5046d36c0e9f2a9a27c1efd7",
+      "revision": "f2f8cca0f74de3bb0254102fa11d3ce6f096b3e6b9c49aa13047cb48344173a4",
       "groups": [
         {
-          "group": "Clients using electronic statements",
+          "group": "Electronic statement clients whose data may have been taken",
           "score": null,
           "sources": [
-            1
+            1,
+            3
           ],
           "gap": "details"
         },
         {
-          "group": "People applying for an account",
+          "group": "Account applicants whose application data may have been taken",
           "score": null,
           "sources": [
-            1
+            1,
+            3,
+            4
           ],
           "gap": "details"
         }
@@ -697,10 +700,10 @@
       ]
     },
     "SG-0043": {
-      "revision": "4640bc4a3961ba2b7c83e68ce40fd9321d4e6667897c27f3c32ccb0efb6666cf",
+      "revision": "ca87ea602d148d78c463f3f8848ce69fa1e5a761ab2e2930c8131ddb146a203b",
       "groups": [
         {
-          "group": "Customers in the April database",
+          "group": "Customers whose personal details were at risk when an intruder accessed the database",
           "score": null,
           "sources": [
             0
@@ -710,10 +713,10 @@
       ]
     },
     "SG-0044": {
-      "revision": "6fe7ab0aa6b04e47bee0bf7963cde2b3cd2d4b6e901bd711fb080ddf6e62088b",
+      "revision": "3bf66085148e4ba4cbd90e8376f66da2cf942401563be5d0b976bfb019a60116",
       "groups": [
         {
-          "group": "People in the June server incident",
+          "group": "People whose April records may have been exposed in June",
           "score": null,
           "sources": [
             0
@@ -721,7 +724,7 @@
           "gap": "exposure"
         },
         {
-          "group": "Additional people with skin treatment records",
+          "group": "Other people whose skin conditions, treatments and prescribed medicines may have been exposed",
           "score": null,
           "sources": [
             0
@@ -1750,10 +1753,17 @@
       ]
     },
     "SG-3073": {
-      "revision": "cad1732057c0938239e26bb3e1fdaadbe90b9f61dc0d23af9a46d6222dc914a9",
+      "revision": "ec4f330d54d9f10cc64806a4e10336c7e8148157e558c19ec8e6e7a0d985b2f6",
       "groups": [
         {
-          "group": "Two people named in the email to schools",
+          "group": "Former instructor whose name, identity number and coaching sanctions were emailed to schools",
+          "score": 74,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Second person whose name and identity number were emailed to schools",
           "score": 74,
           "sources": [
             0
@@ -1902,11 +1912,18 @@
       ]
     },
     "SG-3086": {
-      "revision": "b420018403791ed4188a8b31a478cd327c0777e55dee0f85362f33b9da1231bd",
+      "revision": "033ee63d40ac3b5266884f34d58f99f64ddda281c189e3e3115921d1d5ba96c7",
       "groups": [
         {
-          "group": "Policyholder and dependant in the misdirected mailing",
-          "score": 68,
+          "group": "Policyholder whose NRIC and CPF account numbers were sent to another policyholder",
+          "score": 84,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Dependant whose name and foreign identification number were sent to another policyholder",
+          "score": 74,
           "sources": [
             0
           ]
@@ -1958,15 +1975,14 @@
       ]
     },
     "SG-3090": {
-      "revision": "e7c3cb9932f78cbe607ce8a8a07e2b37e426ae5bb95377d9defcfc8f71c47f29",
+      "revision": "8cff14fd890e730d03ad08d9566dec5686ac3b09412fd183675ca7c3dc532929",
       "groups": [
         {
-          "group": "Customers with misdirected retirement statements",
-          "score": null,
+          "group": "Customers whose retirement savings statements were sent to another customer",
+          "score": 64,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -3244,11 +3260,18 @@
       ]
     },
     "SG-3263": {
-      "revision": "191c3a696b60b490c75eb91f7bc08e5f9a25cb554ffa6744968b761c95036e3a",
+      "revision": "bae59c7b0eb53a5fc6f2d995e662d54732e483021251116e0601a28afc25bd9c",
       "groups": [
         {
-          "group": "Customers named on the reverse of an invoice",
-          "score": 68,
+          "group": "Person whose name, insurance policy number and NRIC number a workshop customer could see",
+          "score": 84,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Person whose name, insurance policy number and claim number a workshop customer could see",
+          "score": 64,
           "sources": [
             0
           ]
@@ -6191,17 +6214,17 @@
       ]
     },
     "SG-5272": {
-      "revision": "614557ba99cf5f8d0c274f76a4fd925c1ab9a0cef64fa64f7e379ae3b31a638a",
+      "revision": "e1e0e660fb4dd004b009dfc99ca935a77fd5422a531125a2020b803426dfe6fb",
       "groups": [
         {
-          "group": "Four people whose stay-home notice entries were accessed",
-          "score": 70,
+          "group": "People whose stay-home notice records were accessed and changed",
+          "score": 68,
           "sources": [
             0
           ]
         },
         {
-          "group": "Other people assigned to the former team",
+          "group": "Other people whose stay-home notice records an unauthorised user could have accessed",
           "score": null,
           "sources": [
             0

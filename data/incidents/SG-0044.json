@@ -35,7 +35,7 @@
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
       "published": "2026-01-08",
       "role": "Official finding",
-      "scope": "Paragraphs 3 and 7–8 distinguish the June server intrusion from April. The additional 9,122 people are a group at risk. The decision gives no separate June total."
+      "scope": "Paragraph 1 gives a single total of 698,112 people for both incidents. The PDPC says the June incident likely involved data from the April incident."
     }
   ],
   "updates": [],
@@ -57,8 +57,8 @@
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "This is the second event in a shared decision. Figures from the first database are not attributed to this event.",
-        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
+        "label": "The PDPC reports 698,112 people across both incidents. The June records likely included the April data and health details of another 9,122 people."
       }
     },
     "scale": {
@@ -135,6 +135,18 @@
       "field": "assessment",
       "reason": "Paragraphs 5 and 7–8 describe access to a different web server. The data at risk likely included the April dataset, which included email addresses, and additional gender and medical information.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC reported 698,112 people across both incidents. That figure cannot be assigned to either incident alone.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC gave a total across both events. It did not report a separate total for June.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
     }
   ],
   "figures": [
@@ -149,7 +161,7 @@
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
-    "basis": "Separate figures are available. The evidence does not establish a geographic split or a combined people count.",
+    "basis": "The PDPC gave a combined count across two incidents. It did not give a total for June alone or a breakdown by country.",
     "comparisons": [],
     "scope": "Unknown",
     "population_scope": "Other figures only"

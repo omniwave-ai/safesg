@@ -2347,3 +2347,64 @@ test("22 December separates Chan Brothers’ notices and preserves nine existing
   assert.equal(after.get("SG-3139").profile.exposure, "Publicly disclosed");
   assert.equal(after.get("SG-5235").impact.value, 6);
 });
+
+test("UOB Kay Hian revises its estimate without creating a second incident", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-22.1");
+  const after = snapshot("2026-12-22.2");
+  const changed = new Set(["SG-0009", "SG-0043", "SG-0044", "SG-3073", "SG-3086", "SG-3090", "SG-3263", "SG-5272"]);
+  assert.equal(before.size, after.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!changed.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert.notDeepEqual(r, old);
+    for (const field of ["uuid", "occurred", "disclosed", "discovered", "notified", "regulatory", "status"])
+      assert.deepEqual(r[field], old[field], id + " " + field);
+    if (id !== "SG-0009") assert.deepEqual(r.impact, old.impact);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+    assert.equal(r.geography.population_scope, footprint(r).population_scope);
+    assert.deepEqual(r.sources.slice(0, old.sources.length).map((s) => s.url), old.sources.map((s) => s.url));
+  }
+  const broker = after.get("SG-0009");
+  assert.equal(before.get(broker.id).impact.value, 85000);
+  assert.deepEqual(broker.impact, { value: 95000, unit: "people", qualifier: "possibly about", scope: "Unknown" });
+  assert.equal(broker.profile.scale.people, null);
+  assert.equal(broker.disclosed.slice(0, 10), "2026-12-03");
+  assert.equal(broker.updates.at(-1).date, "2026-12-22");
+  assert.equal(broker.updates.at(-1).source, broker.citations.impact);
+  assert.deepEqual(broker.updates.at(-1).reporting, [broker.sources.at(-1).url]);
+  assert.deepEqual(broker.figures.map((f) => f.value), [82600, 2400]);
+  assert(broker.figures.every((f) => f.label.includes("3 December")));
+  assert.equal(after.get("SG-2019").impact.value, 1166);
+  for (const id of ["SG-0043", "SG-0044"]) {
+    const row = after.get(id);
+    assert.match(row.profile.facts.scope_note.label, /698,112/);
+    assert.deepEqual(row.figures, before.get(id).figures);
+  }
+  assert.equal(after.get("SG-3073").updates[0].date, "2014-12-01");
+  assert.equal(after.get("SG-3086").updates[0].date, "2016-11-08");
+  assert.equal(after.get("SG-3090").updates[0].date, "2016-05-04");
+  assert(after.get("SG-3090").information.includes("Addresses"));
+  assert.equal(after.get("SG-3263").updates[0].date, "2019-01-31");
+  assert.equal(after.get("SG-5272").updates[0].date, "2020-07-21");
+  assert.equal(after.get("SG-5272").regulatory.penalty_sgd, 12000);
+});
+
+test("April and June Data Hub assessments keep separate groups in the revised edition", () => {
+  const { exports } = JSON.parse(gunzipSync(
+    readFileSync("data/assessment-editions/2026-12-22.2.json.gz"),
+  ));
+  const { groups } = JSON.parse(exports["harm.json"]);
+  const april = groups.filter((g) => g.incident_id === "SG-0043");
+  const june = groups.filter((g) => g.incident_id === "SG-0044");
+  assert(april.length && june.length);
+  assert(april.every((g) => !/June|skin condition|treatment record/i.test(g.group)));
+  assert(june.some((g) => /health|skin|treatment|medical/i.test(g.group)));
+  assert([...april, ...june].every((g) => !/698,?112/.test(g.group)));
+});

@@ -7,11 +7,13 @@
   ],
   "sector": "Professional services",
   "title": "Bank statements delivered to another customer",
-  "summary": "Two customers’ retirement scheme statements were included in somebody else’s mail during processing for OCBC.",
+  "summary": "One OCBC customer received two other customers’ Supplementary Retirement Scheme statements with her own. They showed names, addresses, cash balances and the types, quantities and values of investments.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
-    "Financial data"
+    "Financial data",
+    "Names",
+    "Addresses"
   ],
   "impact": {
     "value": 2,
@@ -34,12 +36,20 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost",
-      "published": "2017-06-20"
+      "published": "2017-06-20",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 to 4 identify the printing error on 4 May. OCBC put receipt of the extra statements at around 17 June 2016."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2016-05-04",
+      "text": "A DataPost operator checked the first envelope in a test run and mistakenly concluded that all three statements belonged to one customer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost"
+    }
+  ],
   "assessment": {
-    "actor": "Unknown",
+    "actor": "Internal",
     "action": "Error",
     "asset": "Paper",
     "attributes": [
@@ -70,14 +80,15 @@
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost"
     },
     "groups": [
-      "Finance"
+      "Finance",
+      "Contact & identity"
     ],
     "exposure": "Access or sharing",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost",
-    "severity": "Moderate",
-    "reason": "The reported fields include financial data. They may identify someone or reveal personal activity.",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
     "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
@@ -104,6 +115,36 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost",
       "reason": "The misdirected statements came from OCBC’s Supplementary Retirement Scheme in Singapore. The location of the customers is unspecified."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC identified the information on the two statements and dated the operator’s check. The delivery date is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC identified the information on the two statements and dated the operator’s check. The delivery date is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC identified the information on the two statements and dated the operator’s check. The delivery date is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC identified the information on the two statements and dated the operator’s check. The delivery date is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC identified the information on the two statements and dated the operator’s check. The delivery date is approximate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-datapost"
     }
   ],
   "geography": {

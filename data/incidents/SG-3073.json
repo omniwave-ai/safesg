@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Education",
   "title": "Email to Singapore schools identified two people",
-  "summary": "An email to around 30 schools contained names and identity numbers for two people. The decision focused on a former instructor who complained about the disclosure.",
+  "summary": "Jump Rope (Singapore) emailed about 30 government schools to say it had blacklisted a former instructor and revoked his coaching certificate. The email included his name and NRIC number and those of a second person.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -34,7 +34,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-jump-rope-singapore",
-      "published": "2016-11-24"
+      "published": "2016-11-24",
+      "role": "Official finding",
+      "scope": "Paragraphs 1 and 6 distinguish the email of 28 November 2014 from the complaint the PDPC received three days later."
     },
     {
       "url": "https://www.straitstimes.com/singapore/courts-crime/jump-rope-singapore-gets-warning-over-disclosing-particulars-of-blacklisted",
@@ -42,7 +44,13 @@
       "publisher": "The Straits Times"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2014-12-01",
+      "text": "The PDPC received a complaint about the email sent to schools.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-jump-rope-singapore"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -140,6 +148,18 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-jump-rope-singapore",
       "reason": "This count covers two people named in a message to government schools in Singapore. The report focuses on one complainant. The number of schools describes recipients."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC identified two people in the email. The complaint reached the PDPC on 1 December 2014.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-jump-rope-singapore"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC identified two people in the email. The complaint reached the PDPC on 1 December 2014.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-and-notification-obligations-by-jump-rope-singapore"
     }
   ],
   "geography": {

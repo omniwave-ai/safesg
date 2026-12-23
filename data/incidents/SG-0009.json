@@ -7,7 +7,7 @@
   ],
   "sector": "Finance",
   "title": "UOB Kay Hian reports client data taken from two services",
-  "summary": "UOB Kay Hian found that someone took personal data from two services. For e-Statement clients, the data may include balances, holdings and transactions. For account applicants, it may include names, identity numbers and contact details. MAS said clients’ assets were safe.",
+  "summary": "UOB Kay Hian says the breach may have affected about 95,000 people. It identified more clients who used its account opening service. The data taken varied by service and may include identity and contact details, account balances, holdings and transactions. The broker found no evidence of unauthorised trading or transfers of client assets.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -19,7 +19,7 @@
     "Employment"
   ],
   "impact": {
-    "value": 85000,
+    "value": 95000,
     "unit": "people",
     "qualifier": "possibly about",
     "scope": "Unknown"
@@ -51,11 +51,25 @@
       "publisher": "UOB Kay Hian",
       "url": "https://uobkh.com.sg/en/3dec-cybersecurity",
       "published": "2026-12-03",
-      "scope": "Confirms data was taken and gives a preliminary estimate of about 85,000 potentially affected people.",
+      "scope": "The 3 December notice confirms data was taken. On 22 December the broker raised its estimate from about 85,000 to about 95,000 people and said it had contacted the additional clients.",
       "role": "Organisation notice"
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/uob-kay-hian-says-around-10000-more-clients-affected-nov-30-data-breach",
+      "published": "2026-12-22"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-12-22",
+      "text": "UOB Kay Hian raised its estimate from about 85,000 to about 95,000 people after identifying more account opening clients. It said it had contacted them directly.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity",
+      "reporting": [
+        "https://www.businesstimes.com.sg/companies-markets/uob-kay-hian-says-around-10000-more-clients-affected-nov-30-data-breach"
+      ]
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -77,8 +91,8 @@
       "uncertain": true,
       "distribution": "Copied or taken",
       "scope_note": {
-        "label": "UOB Kay Hian found evidence that personal data was taken. About 85,000 people may have been affected. The estimate is preliminary and the information varies by client.",
-        "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+        "source": "https://uobkh.com.sg/en/3dec-cybersecurity",
+        "label": "The two service counts come from the original estimate of 85,000 people. UOB Kay Hian did not give a revised breakdown by service or country."
       }
     },
     "scale": {
@@ -138,15 +152,56 @@
       "field": "figures",
       "reason": "UOB Kay Hian’s filing breaks down the estimate of 85,000 potentially affected people by service. Both figures are preliminary and neither has a country breakdown.",
       "source": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-22.2",
+      "reason": "On 22 December UOB Kay Hian revised its estimate to about 95,000 potentially affected people. The original service counts remain dated 3 December.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-22.2",
+      "reason": "On 22 December UOB Kay Hian revised its estimate to about 95,000 potentially affected people. The original service counts remain dated 3 December.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.2",
+      "reason": "On 22 December UOB Kay Hian revised its estimate to about 95,000 potentially affected people. The original service counts remain dated 3 December.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-22.2",
+      "reason": "On 22 December UOB Kay Hian revised its estimate to about 95,000 potentially affected people. The original service counts remain dated 3 December.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-22.2",
+      "reason": "On 22 December UOB Kay Hian revised its estimate to about 95,000 potentially affected people. The original service counts remain dated 3 December.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    {
+      "field": "figures",
+      "edition": "2026-12-22.2",
+      "reason": "On 22 December UOB Kay Hian revised its estimate to about 95,000 potentially affected people. The original service counts remain dated 3 December.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
     }
   ],
   "geography": {
     "source": "https://uobkh.com.sg/en/3dec-cybersecurity",
-    "basis": "The preliminary estimate is for two services. It does not identify the Singapore share.",
+    "basis": "The revised estimate covers both services. UOB Kay Hian did not say how many affected people live in Singapore.",
     "comparisons": [
       {
         "source": "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616",
         "note": "CNA repeats the firm’s estimates for the two services. Its report also covers Azalea, whose investors fall outside these figures.",
+        "relation": "Context"
+      },
+      {
+        "source": "https://www.businesstimes.com.sg/companies-markets/uob-kay-hian-says-around-10000-more-clients-affected-nov-30-data-breach",
+        "note": "The Business Times reports the same 22 December estimate. The extra account opening clients are included in the revised total.",
         "relation": "Context"
       }
     ],
@@ -157,7 +212,7 @@
     {
       "value": 82600,
       "unit": "customers",
-      "label": "e-Statement clients within the estimate",
+      "label": "e-Statement clients in the 3 December estimate",
       "qualifier": "possibly about",
       "scope": "Unknown",
       "source": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf"
@@ -165,7 +220,7 @@
     {
       "value": 2400,
       "unit": "applicants",
-      "label": "Account applicants within the estimate",
+      "label": "Account applicants in the 3 December estimate",
       "qualifier": "possibly about",
       "scope": "Unknown",
       "source": "https://links.sgx.com/1.0.0/corporate-announcements/12VQ1X555KZPMPU1/913460_General%20Announcement%20-%20Cybersecurity%20Incident.pdf"

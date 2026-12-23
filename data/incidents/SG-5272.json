@@ -37,10 +37,18 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems",
-      "published": "2022-07-14"
+      "published": "2022-07-14",
+      "role": "Official finding",
+      "scope": "Paragraphs 8 and 9 of the original decision and the reconsideration describe three changes on 14 July 2020 and one on 21 July. The final penalty was S$12,000."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2020-07-21",
+      "text": "Someone changed the remarks on a fourth stay-home notice record. Terra Systems traced the change to an unauthorised user and reported the incident to police.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -169,6 +177,12 @@
       "edition": "2026-12-16.13",
       "field": "profile",
       "reason": "Paragraph 4 of the PDPC decision lists names, phone numbers, stay-home addresses and COVID-19 test appointment dates. Paragraph 15 confirms access to four people’s records.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-22.2",
+      "reason": "The PDPC confirmed a fourth change on 21 July, one week after the first three. All four are part of the same case.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-terra-systems"
     }
   ],
