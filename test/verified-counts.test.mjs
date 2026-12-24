@@ -2538,3 +2538,45 @@ test("External follow-ups preserve affected groups, notice uncertainty and event
   assert(after.get("SG-2019").updates.some((u) => u.date === "2026-03-10"));
   assert(after.get("SG-2032").updates.some((u) => u.date === "2014-07-07"));
 });
+
+test("Follow-ups preserve listing dates and keep distinct population counts separate", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-24.2");
+  const after = snapshot("2026-12-24.3");
+  assert.equal(before.size, after.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (!["SG-0056", "SG-5110", "SG-0031", "SG-0009", "SG-3077"].includes(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    for (const field of ["uuid", "disclosed", "discovered", "notified", "regulatory", "status"])
+      assert.deepEqual(r[field], old[field], id + " " + field);
+    if (id !== "SG-3077") assert.deepEqual(r.impact, old.impact);
+    assert.deepEqual(r.profile, derive(r, r.profile.facts));
+  }
+  assert.equal(after.get("SG-0031").profile.exposure, "Copied or taken");
+  assert.equal(after.get("SG-0031").revisions.find(v=>v.edition==="2026-12-24.3" && v.field==="profile").source, after.get("SG-0031").sources.find(s=>s.publisher==="CNA").url);
+  const directory = after.get("SG-3077");
+  assert.deepEqual(directory.impact, {value:30, unit:"people", qualifier:"about", scope:"Unknown"});
+  assert.equal(directory.citations.impact, directory.regulatory.publication_url);
+  assert.equal(directory.profile.scale.people, 30);
+  assert.equal(directory.geography.population_scope, "Unknown");
+  assert.equal(after.get("SG-0031").updates.at(-1).date, "2026-05-04");
+  assert.equal(after.get("SG-0031").impact.value, 147110);
+  assert.equal(after.get("SG-0009").sources.at(-1).published, "2026-12-22");
+  assert.equal(after.get("SG-0009").impact.value, 95000);
+  const post = after.get("SG-5110");
+  assert.equal(post.occurred, "2016-01-04");
+  assert.equal(post.disclosed, null);
+  assert.equal(post.citations.occurred, post.regulatory.publication_url);
+  assert.equal(post.profile.exposure, "Publicly disclosed");
+  assert.equal(post.sources.at(-1).published, "2016-12-01");
+  const app = after.get("SG-0056");
+  assert.equal(app.updates.at(-1).date, "2026-12-23");
+  assert.equal(app.updates.at(-1).source, app.sources.find(s => s.publisher === "The Straits Times").url);
+  assert.equal(app.impact, null);
+});

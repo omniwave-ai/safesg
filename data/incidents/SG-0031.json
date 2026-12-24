@@ -7,8 +7,8 @@
     "Salesforce"
   ],
   "sector": "Automotive",
-  "title": "Cycle & Carriage reports access to its customer database",
-  "summary": "The PDPC subsequently counted 147,110 people affected, including about 1,935 NRIC numbers. Early reporting used a rounded count of customer records.",
+  "title": "Cycle & Carriage says an intruder downloaded customer information",
+  "summary": "The breach affected 147,110 people. The PDPC said the records included names and contact details in different combinations, as well as about 1,935 NRIC numbers. It found no evidence of public exposure or misuse.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -37,20 +37,39 @@
     {
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/data-breach-involving-cycle-carriage-customer-details-under-probe",
-      "published": "2025-08-01"
+      "published": "2025-08-01",
+      "role": "Original investigation",
+      "scope": "Cycle & Carriage told The Straits Times that most records likely included names and contact details such as email addresses, phone numbers or mailing addresses. Many records were incomplete."
     },
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
-      "published": "2026-02-26"
+      "published": "2026-02-26",
+      "role": "Official finding",
+      "scope": "The PDPC counted 147,110 people. The records included combinations of names, addresses, emails and phone numbers. About 1,935 NRIC numbers were also affected. The PDPC found no evidence of public exposure or misuse."
     },
     {
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/cycle-carriage-data-breach-cybersecurity-incident-customer-records-affected-5271746",
-      "published": "2025-08-01"
+      "published": "2025-08-01",
+      "role": "Original investigation",
+      "scope": "Cycle & Carriage told CNA that an intruder downloaded customer information. The company said most of the records were incomplete."
+    },
+    {
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/G0C6CJTKFTY4Y1X7",
+      "publisher": "SGX",
+      "published": "2026-05-04",
+      "role": "Issuer filing",
+      "scope": "Page 37 of Jardine Cycle & Carriage’s 2025 Sustainability Report states that Cycle & Carriage Singapore notified all affected customers."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-05-04",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/G0C6CJTKFTY4Y1X7",
+      "text": "Jardine Cycle & Carriage said Cycle & Carriage Singapore had notified all affected customers and answered their queries."
+    }
+  ],
   "assessment": {
     "actor": "External",
     "action": "Hacking",
@@ -125,13 +144,50 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
       "reason": "The records belonged to Cycle & Carriage Singapore. The early announcement counted customer records and the later PDPC undertaking counted people."
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.3",
+      "reason": "The company confirmed the download to CNA. The PDPC listed the affected fields. The group later reported that it had notified customers.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/G0C6CJTKFTY4Y1X7"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-24.3",
+      "reason": "The PDPC counted affected people and described the types of personal data involved, including a subset of NRIC numbers.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-24.3",
+      "reason": "The company confirmed to CNA that the intruder downloaded customer information.",
+      "source": "https://www.channelnewsasia.com/singapore/cycle-carriage-data-breach-cybersecurity-incident-customer-records-affected-5271746"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-24.3",
+      "reason": "The company confirmed a download. This does not establish that the information was made public or misused.",
+      "source": "https://www.channelnewsasia.com/singapore/cycle-carriage-data-breach-cybersecurity-incident-customer-records-affected-5271746"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.3",
+      "reason": "The group confirmed that it had notified all affected customers in its sustainability report filed on 4 May 2026.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/G0C6CJTKFTY4Y1X7"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-24.3",
+      "reason": "The group’s rounded count covers the same Singapore service as the PDPC finding.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/G0C6CJTKFTY4Y1X7"
     }
   ],
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
-      "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd"
+      "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
+      "distribution": "Copied or taken"
     },
     "scale": {
       "band": "Major",
@@ -144,7 +200,7 @@
       "Identity documents",
       "Contact & identity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Copied or taken",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-cycle-carriage-industries-pte-ltd",
@@ -165,6 +221,11 @@
         "source": "https://www.straitstimes.com/singapore/data-breach-involving-cycle-carriage-customer-details-under-probe",
         "relation": "Different measure",
         "note": "The Straits Times identifies the customer records as Cycle & Carriage Singapore’s. The later decision counts people."
+      },
+      {
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/G0C6CJTKFTY4Y1X7",
+        "relation": "Context",
+        "note": "The group reported 147,000 customers. The PDPC gave a more precise figure of 147,110 people for the same incident."
       }
     ],
     "scope": "Singapore service",

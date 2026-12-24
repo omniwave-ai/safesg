@@ -4,8 +4,8 @@
   "organisation": "My Digital Lock",
   "related": [],
   "sector": "Retail",
-  "title": "Customer information appeared in social media screenshots",
-  "summary": "Screenshots of a conversation revealed a customer’s details for about an hour. The warning concerned how the information was handled during transfer.",
+  "title": "Employee posted a customer’s address and phone number on Facebook",
+  "summary": "A My Digital Lock employee used a public Facebook post to transfer screenshots from a phone to a computer for the company’s lawyers. The screenshots showed a customer’s address and mobile number for about an hour.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -19,7 +19,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2016-01-04",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -33,26 +33,36 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock",
-      "published": "2016-11-04"
+      "published": "2016-11-04",
+      "role": "Official finding",
+      "scope": "Paragraphs 4 to 6 date the public post and explain its purpose. Paragraphs 26 to 29 cover the transfer, the disclosure without consent and the warning."
+    },
+    {
+      "url": "https://www.straitstimes.com/singapore/group-warned-over-revealing-data-in-blacklist",
+      "publisher": "The Straits Times",
+      "published": "2016-12-01"
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Internal",
     "action": "Error",
-    "asset": "Unknown",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "distribution": "Publicly disclosed"
+    },
     "scale": {
       "band": "Individual",
       "basis": "Reported population",
@@ -63,7 +73,7 @@
     "groups": [
       "Contact & identity"
     ],
-    "exposure": "Access or sharing",
+    "exposure": "Publicly disclosed",
     "confidence": "Direct source",
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock",
     "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock",
@@ -89,12 +99,60 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock",
       "reason": "The customer identified in published screenshots. The source gives no country breakdown for this group."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-24.3",
+      "reason": "The PDPC dated the public Facebook post to 4 January 2016. It found both disclosure without consent and inadequate protection during the transfer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-24.3",
+      "reason": "The PDPC dated the public Facebook post to 4 January 2016. It found both disclosure without consent and inadequate protection during the transfer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-24.3",
+      "reason": "The PDPC dated the public Facebook post to 4 January 2016. It found both disclosure without consent and inadequate protection during the transfer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.3",
+      "reason": "The PDPC dated the public Facebook post to 4 January 2016. It found both disclosure without consent and inadequate protection during the transfer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-24.3",
+      "reason": "The PDPC dated the public Facebook post to 4 January 2016. It found both disclosure without consent and inadequate protection during the transfer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-24.3",
+      "reason": "The PDPC dated the public Facebook post to 4 January 2016. It found both disclosure without consent and inadequate protection during the transfer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-24.3",
+      "reason": "The PDPC dated the public Facebook post to 4 January 2016. It found both disclosure without consent and inadequate protection during the transfer.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-my-digital-lock",
     "basis": "The customer identified in published screenshots. The source gives no country breakdown for this group.",
-    "comparisons": [],
+    "comparisons": [
+      {
+        "source": "https://www.straitstimes.com/singapore/group-warned-over-revealing-data-in-blacklist",
+        "relation": "Context",
+        "note": "The newspaper summarised the same PDPC finding. It gave no location for the customer."
+      }
+    ],
     "scope": "Unknown",
     "population_scope": "Unknown",
     "population_group": "The customer identified in published screenshots"

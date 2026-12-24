@@ -5,14 +5,19 @@
   "related": [],
   "sector": "Education",
   "title": "Tutor details published without permission",
-  "summary": "The tuition agency made personal information about tutors available through its website without obtaining their consent.",
+  "summary": "YesTuition used tutors’ NRIC numbers as filenames for their photos. A public directory on the agency’s website exposed both details for about 30 people without their consent.",
   "status": "Confirmed",
   "category": "Public exposure",
   "information": [
     "Identity documents",
     "Images and video"
   ],
-  "impact": null,
+  "impact": {
+    "value": 30,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
   "disclosed": null,
   "occurred": null,
   "discovered": null,
@@ -28,7 +33,9 @@
     {
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency",
-      "published": "2016-04-21"
+      "published": "2016-04-21",
+      "role": "Official finding",
+      "scope": "Paragraphs 5 and 6 give the number of people whose photos and NRIC numbers appeared in a public directory."
     }
   ],
   "updates": [],
@@ -41,7 +48,9 @@
     ],
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency"
   },
-  "citations": {},
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency"
+  },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
@@ -49,11 +58,11 @@
       "distribution": "Publicly disclosed"
     },
     "scale": {
-      "band": "Unknown",
-      "basis": "No total reported",
-      "people": null,
-      "qualifier": null,
-      "source": null
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 30,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency"
     },
     "groups": [
       "Identity documents",
@@ -91,13 +100,44 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-24.3",
+      "reason": "Paragraph 6 of the decision puts the number of people in the public directory at about 30. The wider tutor database included other profiles.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-24.3",
+      "reason": "Paragraph 6 of the decision puts the number of people in the public directory at about 30. The wider tutor database included other profiles.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.3",
+      "reason": "Paragraph 6 of the decision puts the number of people in the public directory at about 30. The wider tutor database included other profiles.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-24.3",
+      "reason": "Paragraph 6 of the decision puts the number of people in the public directory at about 30. The wider tutor database included other profiles.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-24.3",
+      "reason": "Paragraph 6 of the decision puts the number of people in the public directory at about 30. The wider tutor database included other profiles.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency"
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-consent-obligation-by-yestuition-agency",
-    "basis": "No affected population figure was established from the reviewed evidence.",
+    "basis": "The PDPC counted people whose photos and NRIC numbers appeared in the directory. It did not say where they lived.",
     "comparisons": [],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "People listed in the public photo directory"
   }
 }

@@ -57,6 +57,11 @@
       "date": "2026-12-22",
       "text": "CapitaStar notified the PDPC. An email to members that day concerned the app disruption.",
       "source": "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made"
+    },
+    {
+      "date": "2026-12-23",
+      "source": "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made",
+      "text": "The Cyber Security Agency said it had contacted CapitaStar with advice. The PDPC said it was seeking more information. CapitaLand said work to restore voucher balances was continuing."
     }
   ],
   "assessment": {
@@ -106,5 +111,13 @@
     "severity": "Moderate",
     "reason": "The reported fields include names, contact details and email addresses. They may identify someone or reveal personal activity.",
     "possible": "Unwanted contact or targeted impersonation"
-  }
+  },
+  "revisions": [
+    {
+      "field": "updates",
+      "edition": "2026-12-24.3",
+      "reason": "The Straits Times added responses from the two agencies and a further statement from CapitaLand on 23 December.",
+      "source": "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made"
+    }
+  ]
 }

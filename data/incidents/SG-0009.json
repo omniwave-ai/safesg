@@ -58,6 +58,13 @@
       "publisher": "The Business Times",
       "url": "https://www.businesstimes.com.sg/companies-markets/uob-kay-hian-says-around-10000-more-clients-affected-nov-30-data-breach",
       "published": "2026-12-22"
+    },
+    {
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/G7RXPH7KYZ7IX4MP",
+      "publisher": "SGX",
+      "published": "2026-12-22",
+      "role": "Issuer filing",
+      "scope": "The follow-up filing confirms the revised estimate of about 95,000 people potentially affected and explains why it rose."
     }
   ],
   "updates": [
@@ -66,7 +73,8 @@
       "text": "UOB Kay Hian raised its estimate from about 85,000 to about 95,000 people after identifying more account opening clients. It said it had contacted them directly.",
       "source": "https://uobkh.com.sg/en/3dec-cybersecurity",
       "reporting": [
-        "https://www.businesstimes.com.sg/companies-markets/uob-kay-hian-says-around-10000-more-clients-affected-nov-30-data-breach"
+        "https://www.businesstimes.com.sg/companies-markets/uob-kay-hian-says-around-10000-more-clients-affected-nov-30-data-breach",
+        "https://links.sgx.com/1.0.0/corporate-announcements/G7RXPH7KYZ7IX4MP"
       ]
     }
   ],
@@ -188,6 +196,24 @@
       "edition": "2026-12-22.2",
       "reason": "On 22 December UOB Kay Hian revised its estimate to about 95,000 potentially affected people. The original service counts remain dated 3 December.",
       "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.3",
+      "reason": "The 22 December filing gives the same revised estimate as the broker’s update on the November incident.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/G7RXPH7KYZ7IX4MP"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.3",
+      "reason": "The 22 December filing gives the same revised estimate as the broker’s update on the November incident.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/G7RXPH7KYZ7IX4MP"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-24.3",
+      "reason": "The 22 December filing gives the same revised estimate as the broker’s update on the November incident.",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/G7RXPH7KYZ7IX4MP"
     }
   ],
   "geography": {
@@ -203,6 +229,11 @@
         "source": "https://www.businesstimes.com.sg/companies-markets/uob-kay-hian-says-around-10000-more-clients-affected-nov-30-data-breach",
         "note": "The Business Times reports the same 22 December estimate. The extra account opening clients are included in the revised total.",
         "relation": "Context"
+      },
+      {
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/G7RXPH7KYZ7IX4MP",
+        "relation": "Context",
+        "note": "The broker included additional account opening clients in the revised estimate. The filing gives no breakdown by country."
       }
     ],
     "scope": "Unknown",

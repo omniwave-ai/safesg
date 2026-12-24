@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-24.2",
+  "basis_edition": "2026-12-24.3",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -117,7 +117,7 @@
       ]
     },
     "SG-0009": {
-      "revision": "f2f8cca0f74de3bb0254102fa11d3ce6f096b3e6b9c49aa13047cb48344173a4",
+      "revision": "4d30868415a65f92d41ecd7c912da7bd12631fb9602e159f7794646f1552323b",
       "groups": [
         {
           "group": "Electronic statement clients whose data may have been taken",
@@ -134,7 +134,7 @@
           "sources": [
             1,
             3,
-            4
+            5
           ],
           "gap": "details"
         }
@@ -491,20 +491,23 @@
       ]
     },
     "SG-0031": {
-      "revision": "106595f9abe743fcba7c988f321bd3b2bc71cae23db22d605cd6f0eb88832680",
+      "revision": "4c3b14996c6d22606ccbb5f7bb7b59c1730376c1ae74b558f286bb0789a142cc",
       "groups": [
         {
-          "group": "Customers with contact details",
-          "score": 46,
+          "group": "Customers whose names and contact details were downloaded",
+          "score": 56,
           "sources": [
-            1
+            1,
+            0,
+            2
           ]
         },
         {
-          "group": "Customers with affected NRIC numbers",
-          "score": 79,
+          "group": "Customers whose national identity numbers were downloaded",
+          "score": 85,
           "sources": [
-            1
+            1,
+            2
           ]
         }
       ]
@@ -1867,11 +1870,11 @@
       ]
     },
     "SG-3077": {
-      "revision": "2248cb9689aa1481934fde548dfc36c970fe1f2d6b28a3158473a45a9ac84b55",
+      "revision": "6c30220a8768d05063fb02e54a0de59b599db917eb3f354cc2556e2d14fcb9e7",
       "groups": [
         {
-          "group": "Tutors on the agency website",
-          "score": 85,
+          "group": "Tutors whose photos and NRIC numbers were publicly accessible",
+          "score": 90,
           "sources": [
             0
           ]
@@ -5077,11 +5080,11 @@
       ]
     },
     "SG-5110": {
-      "revision": "0807743bfa8574ffac2215bc4fcfc1833bb03138cc29763d34b789fd6424eb08",
+      "revision": "e3a889b5e34c325991a57f9fc451d03343590876134ac509cbf9793904c93c4e",
       "groups": [
         {
-          "group": "Customer identified in social media screenshots",
-          "score": 62,
+          "group": "Customer whose address and mobile number were posted publicly on Facebook",
+          "score": 56,
           "sources": [
             0
           ]
@@ -6744,7 +6747,7 @@
       ]
     },
     "SG-0056": {
-      "revision": "3fce6fb554eb50c5fdd4b33cd50746b9fd304726b445d1fd2e24d8868f5b570d",
+      "revision": "87e20330440a9b2dbdeef3f9975d2c8dec4d37dd14b044e324561db274e88a5e",
       "groups": [
         {
           "group": "Members whose names, email addresses and mobile numbers were accessed without permission",
@@ -6757,7 +6760,8 @@
           "group": "Members whose voucher balances were changed by unauthorised redemptions",
           "score": null,
           "sources": [
-            0
+            0,
+            1
           ],
           "gap": "disruption"
         }
