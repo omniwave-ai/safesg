@@ -15,28 +15,21 @@ import {
   recentDays,
 } from "./reading.js";
 import { disclosureCount } from "./recent.js";
-import { harmCoverage, levelKey, timelineScore } from "./harm-label.js";
+import { harmSummary, levelKey } from "./harm-label.js";
 import { origin, personalHarmPath } from "./pages.js";
 
 // Permanent links also work before the app starts and when copied or opened in a new tab.
 export const incidentPath = (r) => "/incidents/" + r.id;
 
-function harmSummary(r, score = timelineScore(r)) {
-  return (
-    score ||
-    (harmCoverage(r) === "partial" ? "Some groups only" : "Unknown")
-  );
-}
-
 function recentItem({ record: r, date }, library, hosted) {
   const label = timelineWording(r)?.recent || caption(r);
-  const level = timelineScore(r);
+  const { band: level, qualifier } = harmSummary(r);
   return `<a href="${hosted ? incidentPath(r) : "#" + r.id}" data-day="${date}">
     ${brand(r, { eager: true, library })}
     <time datetime="${date}">${format(date, false)}</time>
     <b class="recent-name">${esc(r.organisation)}</b>
     <span class="recent-effect">${esc(label)}</span>
-    <span class="recent-rating" data-level="${!level ? "unknown" : level.includes(" to ") ? "range" : levelKey(level)}"><span>Potential harm</span> ${esc(harmSummary(r, level))}</span>
+    <span class="recent-rating" data-level="${!level ? "unknown" : level.includes(" to ") ? "range" : levelKey(level)}"><span>Potential harm</span> ${esc(level || "Unknown")}${qualifier ? ` <small>${esc(qualifier)}</small>` : ""}</span>
     <span class="recent-arrow" aria-hidden="true">→</span>
   </a>`;
 }
@@ -103,7 +96,7 @@ export function story(
     listed && !r.disclosed ? "PDPC publication" : "",
     r.sector,
     ...(markets.length ? markets.map((m) => m.text) : [figure]),
-    "Potential harm · " + harmSummary(r),
+    "Potential harm · " + (harmSummary(r).label || "Unknown"),
     hint || number(r.sourceCount ?? r.sources.length, "source"),
   ].filter(Boolean);
   return `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>

@@ -27,7 +27,10 @@ test("Each incident occupies one impact column without assigning unassessed grou
           : "Different levels";
     assert.equal(scoreColumn(r), label, r.id);
     if (!bands.size) assert.equal(level(r), null);
-    else if (partial) assert.equal(level(r), "Partly assessed");
+    else if (partial) {
+      const count = groups.filter((g) => g.band).length;
+      assert(level(r).endsWith(` (${count} of ${groups.length} groups rated)`));
+    }
     else assert.doesNotMatch(level(r), /\d/);
   }
 });

@@ -307,7 +307,7 @@ h2 {
 
 /* Shared tracks keep dates and ratings independent of wrapped copy. */
 .followups {
-  --tracks: 28px 62px 155px minmax(0, 1fr) 132px 16px;
+  --tracks: 28px 62px 155px minmax(0, 1fr) 150px 16px;
 }
 .digest-columns,
 .followups a {
@@ -350,6 +350,15 @@ h2 {
 }
 .followups .recent-rating {
   grid-area: 1/5;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 1px;
+}
+.recent-rating small {
+  font: inherit;
+  color: inherit;
+  font-weight: 450;
+  white-space: nowrap;
 }
 .followups .recent-arrow {
   grid-area: 1/6;
@@ -413,6 +422,7 @@ h2 {
     justify-self: start;
     flex-wrap: wrap;
     gap: 0 4px;
+    justify-content: flex-start;
     text-align: left;
   }
   .followups .recent-rating,

@@ -51,9 +51,15 @@ test("First paint, compact timeline and full records show the same harm score an
     );
     assert.doesNotMatch(score, /\d/);
     const item = story(row, { library: {} });
+    const rated = sorted.filter((group) => group.band);
+    const first = rated[0]?.band;
+    const last = rated.at(-1)?.band;
+    const band = first === last ? first : first + " to " + last.toLowerCase();
     const summary =
       score ||
-      (harmCoverage(record) === "partial" ? "Some groups only" : "Unknown");
+      (rated.length
+        ? `${band} (${rated.length} of ${sorted.length} groups rated)`
+        : "Unknown");
     assert(item.includes("Potential harm · " + summary));
     assert.doesNotMatch(item, /class="tag/);
     if (complete) assert(item.includes("Potential harm · " + score));
@@ -70,12 +76,16 @@ test("First paint, compact timeline and full records show the same harm score an
     const html = render(row);
     assert.equal(html, render(record));
     assert(html.includes('href="' + incidentPath(record) + '"'));
-    assert(html.includes("<span>Potential harm</span> " + summary));
+    assert(
+      html
+        .replace(/<\/?small>/g, "")
+        .includes("<span>Potential harm</span> " + summary),
+    );
     assert.doesNotMatch(html, /recent-status|<span>Status<\/span>/);
     assert.match(html, /<time datetime="[^"]+">[^<]+<\/time>/);
     assert.doesNotMatch(
       html,
-      /by group|of \d+ groups|recent-summary|Insufficient information/,
+      /by group|recent-summary|Insufficient information/,
     );
   }
 });
