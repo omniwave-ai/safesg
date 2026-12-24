@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-24.1",
+  "basis_edition": "2026-12-24.2",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -1267,12 +1267,11 @@
       "revision": "e356112b11a11f3997b0c6694d7760a35085e456330edc3a3e8db8f3302af50e",
       "groups": [
         {
-          "group": "Private banking clients",
-          "score": null,
+          "group": "Private banking clients whose stolen statements showed account numbers, balances and transactions",
+          "score": 70,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -1351,13 +1350,12 @@
       "revision": "58ee112f3d8d9ab414ac5393aa5d1fa886a19d8adec61d3f2982edc268ca4a51",
       "groups": [
         {
-          "group": "Forum users with viewed profiles",
-          "score": null,
+          "group": "Forum members whose usernames and email addresses the intruder viewed",
+          "score": 41,
           "sources": [
             1,
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -1429,12 +1427,12 @@
       "revision": "346bced674e03068afe126f9271df4fd0ae91e1f6a668354f0ef6e5142dc988c",
       "groups": [
         {
-          "group": "Online customers across markets",
-          "score": null,
+          "group": "Online customers whose exposed account data included names, birth dates, email addresses and encrypted passwords",
+          "score": 70,
           "sources": [
-            0
-          ],
-          "gap": "details"
+            0,
+            1
+          ]
         }
       ]
     },
@@ -1605,22 +1603,18 @@
       "revision": "966bb73c11ba5492bfcd488a4f597bab8daa66b8d116b4768aa5c9637a4c5b22",
       "groups": [
         {
-          "group": "Patients using the appointment service",
-          "score": null,
+          "group": "Patients whose identity and clinical records were accessed",
+          "score": 89,
           "sources": [
-            2,
-            0
-          ],
-          "gap": "details"
+            2
+          ]
         },
         {
-          "group": "Employees of corporate clients",
-          "score": null,
+          "group": "Employees of corporate clients whose identity and health benefit records were accessed",
+          "score": 89,
           "sources": [
-            2,
-            0
-          ],
-          "gap": "scope"
+            2
+          ]
         }
       ]
     },
@@ -1802,12 +1796,11 @@
       "revision": "35955c6963e58558092f5e2ac86c7608305256d66d0a83d55646a113a4880803",
       "groups": [
         {
-          "group": "Former employee whose personal history was shared with staff and volunteer trainees",
-          "score": null,
+          "group": "Former employee whose sensitive personal history was shared with staff and volunteers",
+          "score": 68,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -2526,12 +2519,11 @@
       "revision": "cd506ca3e5d988fbf16915fb0cae302ee58a888a8d36a2016207b64b3a3b42c4",
       "groups": [
         {
-          "group": "Customer whose warranty registration appeared to another customer",
-          "score": null,
+          "group": "Customer whose contact and purchase details appeared on another customer’s warranty summary",
+          "score": 55,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -2640,12 +2632,11 @@
       "revision": "d25f79cd7006077e4ef09de4dc427b51f73e8094ccb018bb5fa13d57e04548b9",
       "groups": [
         {
-          "group": "Restaurant customers with reservations",
-          "score": null,
+          "group": "Customers whose names, contact details and reservation times were publicly searchable",
+          "score": 71,
           "sources": [
             0
-          ],
-          "gap": "exposure"
+          ]
         }
       ]
     },
@@ -2666,7 +2657,14 @@
       "revision": "854e1a61d307e66d72d520eee5d7ec84761d8261c3012deffef9bf1346e232c1",
       "groups": [
         {
-          "group": "Young people whose survey identity numbers and school details may have been accessed",
+          "group": "Survey participants whose downloaded responses included identity numbers and school details",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Participants at risk whose responses were not confirmed as downloaded",
           "score": null,
           "sources": [
             0
@@ -4777,12 +4775,11 @@
       "revision": "6a50388c8623e5b0bd516ca613018e5e6b1e41500e169da68431dece0fa37ad5",
       "groups": [
         {
-          "group": "People in the 69 stolen emails",
-          "score": null,
+          "group": "People whose NRIC or FIN appeared in the 69 stolen emails",
+          "score": 85,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         },
         {
           "group": "People in the other 576 emails",
@@ -5175,7 +5172,14 @@
       "revision": "2642852693c9830c8eeacf70080b55448c9fa85909ab2010b8b591dd20f5436e",
       "groups": [
         {
-          "group": "Customers whose catering orders another buyer could see",
+          "group": "Customer whose catering order with home and work addresses appeared in search results",
+          "score": 71,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Other customers whose orders could be reached online",
           "score": null,
           "sources": [
             0
@@ -5522,13 +5526,11 @@
       "revision": "87f0309cf7b4a4f05dfa261f0f5203f4b526642af9523f6bd0e544e699f1d46f",
       "groups": [
         {
-          "group": "Singapore customers whose data circulated",
-          "score": null,
+          "group": "Singapore loyalty customers whose NRIC numbers and contact details were published on the dark web",
+          "score": 90,
           "sources": [
-            1,
-            0
-          ],
-          "gap": "details"
+            1
+          ]
         },
         {
           "group": "Other customers and employees in encrypted records",
@@ -5660,11 +5662,17 @@
       "revision": "ab7145715d2a3e519a8ac337655c9de292374537a1dac3f8233c15c6b80999b7",
       "groups": [
         {
-          "group": "People in encrypted offshore company files",
+          "group": "Employees named in the 33 appraisal forms posted on the dark web",
+          "score": 71,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "Other people with records on the encrypted servers",
           "score": null,
           "sources": [
-            1,
-            0
+            1
           ],
           "gap": "exposure"
         }
@@ -5966,12 +5974,11 @@
       "revision": "692a35392b2aa6f86c5f0a57a9d2233145dac26656a184c5a8a3532a8099672f",
       "groups": [
         {
-          "group": "Passengers who booked ferry tickets online",
-          "score": null,
+          "group": "Passengers whose stolen booking records included passport numbers and dates of birth",
+          "score": 85,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
