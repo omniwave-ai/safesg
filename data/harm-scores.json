@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-24.3",
+  "basis_edition": "2026-12-24.4",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -4314,13 +4314,14 @@
       ]
     },
     "SG-3367": {
-      "revision": "246c3647edc301709185640ca116f3ab70d3b409787b86645b2fb0d27de5c0b7",
+      "revision": "cfe3447b201ac654d89ce2a2e86d2362ae7074e2fe8f00faa1525dd0b889cfee",
       "groups": [
         {
-          "group": "Current and former online customers",
+          "group": "Customers whose order confirmation email addresses were copied or taken",
           "score": 46,
           "sources": [
-            0
+            0,
+            1
           ]
         }
       ]

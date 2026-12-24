@@ -2580,3 +2580,31 @@ test("Follow-ups preserve listing dates and keep distinct population counts sepa
   assert.equal(app.updates.at(-1).source, app.sources.find(s => s.publisher === "The Straits Times").url);
   assert.equal(app.impact, null);
 });
+
+test("Noel Gifts counts affected customers separately from complaints", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-24.3");
+  const after = snapshot("2026-12-24.4");
+  assert.equal(before.size, after.size);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    if (id !== "SG-3367") {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    for (const field of ["uuid", "status", "occurred", "disclosed", "discovered", "notified", "impact", "regulatory", "profile"])
+      assert.deepEqual(r[field], old[field], id + " " + field);
+    assert.equal(r.impact.value, 200000);
+    assert.equal(r.impact.qualifier, "about");
+    assert.equal(r.impact.scope, "Unknown");
+    const report = r.sources.find((s) => s.url.endsWith("FileID=863010"));
+    assert.equal(report.published, "2025-10-06");
+    assert.equal(r.updates.at(-1).date, report.published);
+    assert.equal(r.updates.at(-1).source, report.url);
+    assert.equal(r.disclosed, "2025-02-12");
+    assert.equal(r.geography.comparisons.at(-1).source, report.url);
+  }
+});

@@ -11642,7 +11642,7 @@
     ]
   },
   "SG-3367": {
-    "revision": "246c3647edc301709185640ca116f3ab70d3b409787b86645b2fb0d27de5c0b7",
+    "revision": "cfe3447b201ac654d89ce2a2e86d2362ae7074e2fe8f00faa1525dd0b889cfee",
     "uuid": "3406a4d4-0226-527a-a50a-35f4c68c6aaf",
     "facts": [
       {
@@ -11682,6 +11682,13 @@
         "text": "The company also agreed to test its systems and network for weaknesses and bring in outside help to improve its plan for handling future breaches.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
         "locator": "PDPC undertaking, Voluntary Undertaking"
+      },
+      {
+        "kind": "finding",
+        "text": "Noel Gifts reported zero substantiated privacy complaints for the year ended 30 June 2025. It counted a complaint only when an authority had investigated and established a violation. The same page describes the February breach and the steps the company took afterwards.",
+        "url": "https://links.sgx.com/FileOpen/Noel%20-%20Annual%20Report%202025.ashx?App=Announcement&FileID=863010",
+        "locator": "FY2025 annual report, page 44, section 8.10 and footnote 28",
+        "heading": "What the company counted as a complaint"
       }
     ]
   },

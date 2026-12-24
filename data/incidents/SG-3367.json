@@ -40,9 +40,22 @@
       "publisher": "Noel Gifts International",
       "role": "Issuer filing",
       "scope": "Noel Gifts dated the incident to 6 February and said it informed online customers. The PDPC later identified order confirmation email addresses as the only affected field."
+    },
+    {
+      "url": "https://links.sgx.com/FileOpen/Noel%20-%20Annual%20Report%202025.ashx?App=Announcement&FileID=863010",
+      "publisher": "Noel Gifts International",
+      "published": "2025-10-06",
+      "role": "Issuer filing",
+      "scope": "Annual report, page 44, section 8.10. Noel Gifts described its response to the February incident and explained how it counted complaints."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2025-10-06",
+      "source": "https://links.sgx.com/FileOpen/Noel%20-%20Annual%20Report%202025.ashx?App=Announcement&FileID=863010",
+      "text": "Noel Gifts said it had strengthened two-factor authentication and put the external consultant’s recommendations into practice where they applied."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -123,16 +136,39 @@
       "field": "regulatory",
       "reason": "The undertaking records when Noel Gifts notified the PDPC.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.4",
+      "source": "https://links.sgx.com/FileOpen/Noel%20-%20Annual%20Report%202025.ashx?App=Announcement&FileID=863010",
+      "reason": "The annual report describes the response to the same February incident announced on SGX."
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.4",
+      "source": "https://links.sgx.com/FileOpen/Noel%20-%20Annual%20Report%202025.ashx?App=Announcement&FileID=863010",
+      "reason": "The company reported what it had done after bringing in an external consultant."
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-24.4",
+      "source": "https://links.sgx.com/FileOpen/Noel%20-%20Annual%20Report%202025.ashx?App=Announcement&FileID=863010",
+      "reason": "The annual report gives no further breakdown of the affected customers."
     }
   ],
   "geography": {
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd",
-    "basis": "The company reported notifying online customers. The later count covers order email addresses linked to about 200,000 past and current customers of two businesses. Neither source gives the Singapore share.",
+    "basis": "The PDPC counted about 200,000 current and former customers of Noel Gifts and its subsidiary. Neither the company nor the PDPC gave a breakdown by country.",
     "comparisons": [
       {
         "source": "https://links.sgx.com/FileOpen/Noel%20-%20Breach.ashx?App=Announcement&FileID=832906",
         "relation": "Context",
         "note": "Noel Gifts dated the incident to 6 February and said it informed online customers. The PDPC later identified order confirmation email addresses as the only affected field."
+      },
+      {
+        "source": "https://links.sgx.com/FileOpen/Noel%20-%20Annual%20Report%202025.ashx?App=Announcement&FileID=863010",
+        "relation": "Context",
+        "note": "The annual report counts substantiated privacy complaints separately from customers affected by the incident. It gives no country breakdown."
       }
     ],
     "scope": "Unknown",
