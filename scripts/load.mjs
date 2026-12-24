@@ -144,7 +144,10 @@ export function validate(rows, edition = release) {
         publishers.has(url.host) ||
           (r.id === "SG-5248" &&
             s.url ===
-              "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements"),
+              "https://web.archive.org/web/20180918161818/http://www.safra.sg:80/Announcements") ||
+          (r.id === "SG-0029" &&
+            s.url ===
+              "https://web.archive.org/web/20260814193626/https://www.littlelives.com/community-events/press/security-announcement"),
         r.id + " requires a reviewed direct publisher",
       );
       assert(url.protocol === "https:" && !url.username && !url.password);
