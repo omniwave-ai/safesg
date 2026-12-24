@@ -70,12 +70,12 @@ export function incidentLead(r, fallback) {
 }
 
 function combinedRatings(r, groups) {
-  if (r.id !== "SG-3225" || groups.length !== 3) return null;
+  if (!customerBreakdown(r) || groups.length !== 3) return null;
   const ordered = [
-    "Customers whose order information alone was taken",
-    "Customers whose card and order data were both taken",
-    "Customers whose card information alone was taken",
-  ].map(label => groups.find(g => g.group === label));
+    ["Customers whose order information alone was taken", "Customers whose order details alone were stolen"],
+    ["Customers whose card and order data were both taken", "Customers whose order and payment card details were stolen"],
+    ["Customers whose card information alone was taken", "Customers whose payment card details alone were stolen"],
+  ].map(labels => groups.find(g => labels.includes(g.group)));
   return ordered.every(g => g?.band && !g.reason && g.urls.length === 1 &&
     g.urls[0] === r.citations.impact) ? ordered : null;
 }
@@ -162,7 +162,8 @@ export function profileDetail(r, cite) {
       ? `<p>${esc(facts.people.label)} · ${esc(populationText(r))}${cite(scale.source, "Population")}</p>`
       : "";
   const ratings = combinedRatings(r, groups);
-  const chart = customerChart(r, ratings, mark);
+  const sharedRating = ratings && sameLevel;
+  const chart = customerChart(r, sharedRating ? null : ratings, mark);
   return `<section class="ip-card">
   ${primary || subset || !hasLevel ? `<h2>${uncertain ? "Who may be affected" : "Who was affected"}${sharedAmount ? cite(sharedAmount,"Reported figures") : ""}</h2>` : ""}
   ${primary ? `<div class="market-summary">${primary}${scope ? `<div class="scope-label">${esc(scope)}</div>` : ""}</div>` : ""}
@@ -170,7 +171,7 @@ export function profileDetail(r, cite) {
   ${resets ? `<p>Account holders whose passwords were reset · ${number(resets.value)} users${cite(resets.source, "Password resets")}</p>` : ""}
   ${!ratings ? chart : ""}
   ${hasLevel ? `<div class="ip-title"><h2>Potential harm${commonSource ? cite(commonSource,"Exposure") : ""}</h2><a href="${origin + personalHarmPath}">How we rate harm →</a></div>` : ""}
-  ${ratings && chart ? chart : harm}
+  ${sharedRating ? `<div class="single-level">${mark(common)}<span>All three customer groups</span></div>${chart}` : ratings && chart ? chart : harm}
   ${sharedReason ? `<p class="note">${esc(sharedReason)}</p>` : ""}
   ${!harm && !primary && !subset ? `<p>${esc(r.information.join(" · ") || r.category)}</p>` : ""}
   ${possible && possible!=="Loss of personal privacy" && hasLevel ? `<p class="possible">What to watch for · ${esc(possible)}.</p>` : ""}

@@ -261,6 +261,13 @@ test("The order and card breakdown excludes the geographic subset and requires e
       ?.split("</figure>")[0];
   assert.match(chart(r), /4,817[\s\S]*556[\s\S]*188/);
   assert.doesNotMatch(chart(r), /4,474/);
+  const levels = new Set(harmGroups(r).map((g) => g.band));
+  if (levels.size === 1 && timelineScore(r)) {
+    assert.match(detail(r, release.version), /All three customer groups/);
+    assert.doesNotMatch(chart(r), /class="harm-level"/);
+  } else if (harmCoverage(r) === "all") {
+    assert.equal(chart(r).match(/class="harm-level"/g)?.length, 3);
+  }
   assert.equal(
     chart({ ...r, impact: { ...r.impact, value: 5562 } }),
     undefined,
