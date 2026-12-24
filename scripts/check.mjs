@@ -842,7 +842,7 @@ try {
       await p
         .locator(".milestone .cite")
         .evaluateAll((links) => links.map((a) => a.href)),
-      [toppan.citations.disclosed, toppan.updates[0].source],
+      [toppan.citations.occurred, toppan.citations.disclosed, toppan.updates[0].source],
     );
     await fit();
     await p.goto(file + "#SG-0031");
