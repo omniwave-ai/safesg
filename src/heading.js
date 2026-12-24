@@ -15,23 +15,28 @@ import {
   recentDays,
 } from "./reading.js";
 import { disclosureCount } from "./recent.js";
-import { level as timelineLevel } from "./selection.js";
-import { levelKey } from "./harm-label.js";
+import { harmCoverage, levelKey, timelineScore } from "./harm-label.js";
 import { origin, personalHarmPath } from "./pages.js";
 
 // Permanent links also work before the app starts and when copied or opened in a new tab.
 export const incidentPath = (r) => "/incidents/" + r.id;
 
+function harmSummary(r, score = timelineScore(r)) {
+  return (
+    score ||
+    (harmCoverage(r) === "partial" ? "Some groups only" : "Unknown")
+  );
+}
+
 function recentItem({ record: r, date }, library, hosted) {
   const label = timelineWording(r)?.recent || caption(r);
-  const level = timelineLevel(r);
+  const level = timelineScore(r);
   return `<a href="${hosted ? incidentPath(r) : "#" + r.id}" data-day="${date}">
     ${brand(r, { eager: true, library })}
     <time datetime="${date}">${format(date, false)}</time>
     <b class="recent-name">${esc(r.organisation)}</b>
     <span class="recent-effect">${esc(label)}</span>
-    <span class="recent-status" data-status="${esc(r.status)}">${esc(r.status)}</span>
-    ${level ? `<span class="recent-rating" data-level="${level.includes(" to ") ? "range" : level === "Partly assessed" ? "partial" : levelKey(level)}"><span>Potential harm</span> ${esc(level)}</span>` : ""}
+    <span class="recent-rating" data-level="${!level ? "unknown" : level.includes(" to ") ? "range" : levelKey(level)}"><span>Potential harm</span> ${esc(harmSummary(r, level))}</span>
     <span class="recent-arrow" aria-hidden="true">→</span>
   </a>`;
 }
@@ -47,8 +52,8 @@ export function heading(
   return `<section class=intro>
  <h1>${patterns ? "Patterns in the data" : "Singapore data breaches"}</h1>
  <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `SafeSG is an open register linking breach reports to later findings. <a href="${hosted ? "/guide" : "#guide"}">What to do after a breach →</a>`}</p>
- ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><div class="recent-head"><h2 id="recent-heading"><span class="disclosure-count">${disclosureCount(latest.length)}</span> in the past ${recentDays} days</h2></div><div class="digest-columns" aria-hidden="true"><span>Disclosed</span><span>Organisation</span><span>What was disclosed</span><span>Status</span><span>Potential harm</span></div>${latest.map((item) => recentItem(item, library, hosted)).join("")}</div>` : ""}
- ${patterns ? "" : `<p class="rating-key"><a href="${origin + personalHarmPath}">How we rate harm →</a></p>`}
+ ${!patterns && latest.length ? `<div class="followups" role="region" aria-labelledby="recent-heading"><div class="recent-head"><h2 id="recent-heading"><span class="disclosure-count">${disclosureCount(latest.length)}</span> in the past ${recentDays} days</h2></div><div class="digest-columns" aria-hidden="true"><span>Disclosed</span><span>Organisation</span><span>What was disclosed</span><span>Potential harm</span></div>${latest.map((item) => recentItem(item, library, hosted)).join("")}</div>` : ""}
+ ${patterns ? "" : `<p class="rating-key">Open an incident to see which groups we could rate. “Unknown” means there’s too little information. <a href="${origin + personalHarmPath}">How we rate harm →</a></p>`}
  </section>`;
 }
 
@@ -67,14 +72,13 @@ export function story(
     listed = mode === "listed",
     byMonth = sort === "newest" || sort === "oldest";
   const number = (n, unit) => n + " " + unit + (n === 1 ? "" : "s");
-  const tag = pdpc ? r.regulatory.outcome : r.status;
+  const tag = pdpc ? r.regulatory.outcome : "";
   const hour = !byMonth
     ? d.slice(0, 4)
     : (listed || mode === "news") && r.disclosed?.includes("T")
       ? r.disclosed.slice(11, 16) + " SGT"
       : "";
   const changed = activity(r, mode);
-  const level = timelineLevel(r);
   const hint =
     changed > d
       ? "Updated " +
@@ -99,13 +103,13 @@ export function story(
     listed && !r.disclosed ? "PDPC publication" : "",
     r.sector,
     ...(markets.length ? markets.map((m) => m.text) : [figure]),
-    level && "Potential harm · " + level,
+    "Potential harm · " + harmSummary(r),
     hint || number(r.sourceCount ?? r.sources.length, "source"),
   ].filter(Boolean);
   return `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>
       <span class=story>${brand(r, { eager, library })}
         <span class=story-head><strong>${esc(r.organisation)}</strong>
-        <span class="tag ${(pdpc ? tag !== "Voluntary undertaking" : tag === "Reported") ? "pending" : ""}">${esc(tag)}</span></span>
+        ${tag ? `<span class="tag ${tag !== "Voluntary undertaking" ? "pending" : ""}">${esc(tag)}</span>` : ""}</span>
         <span class=story-title>${esc(caption(r))}</span>
         <span class=meta>${meta.map((v) => `<span>${esc(v)}</span>`).join("")}</span>
       </span>ICON_ChevronRight`;

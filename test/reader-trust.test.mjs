@@ -12,10 +12,10 @@ test("The timeline introduces the register without competing with the filtered c
   assert.doesNotMatch(intro, /incidents as of/);
   assert.doesNotMatch(intro, /records in the register|recent-summary/);
 });
-test("Reader status stays separate from regulatory history and possible exposure", () => {
+test("Incident headings omit status badges while preserving uncertainty", () => {
   for (const r of records) {
     const html = detail(r, release.version);
-    assert.ok(html.includes("<span>" + r.status + "</span>"), r.id);
+    assert.ok(!html.includes("<span>" + r.status + "</span>"), r.id);
     if (r.status === "Reported" && r.profile.exposure === "Possible exposure") {
       assert.doesNotMatch(
         html,

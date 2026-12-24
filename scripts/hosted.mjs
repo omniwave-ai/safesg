@@ -463,19 +463,16 @@ try {
     for (const [i, x] of highlights(records, release.through).entries()) {
       const a = links.nth(i);
       assert.equal(await a.getAttribute("href"), "/incidents/" + x.record.id);
-      assert.equal(
-        await a.locator(".recent-status").innerText(),
-        x.record.status,
-      );
+      assert.equal(await a.locator(".recent-status").count(), 0);
       assert.equal(
         await a.locator("time").innerText(),
         format(x.record.disclosed, false),
       );
       assert((await a.locator(".recent-effect").innerText()).trim());
-      const score = timelineScore(x.record);
-      assert.equal(await a.locator(".recent-rating").count(), score ? 1 : 0);
-      if (score)
-        assert((await a.locator(".recent-rating").innerText()).includes(score));
+      const score = timelineScore(x.record) || "Unknown";
+      assert.equal(await a.locator(".recent-rating").count(), 1);
+      const label = score === "Partly assessed" ? "Some groups only" : score;
+      assert((await a.locator(".recent-rating").innerText()).includes(label));
     }
     await search.fill("no-such-incident-xyz");
     assert.equal(await p.locator("#rows .item").count(), 0);

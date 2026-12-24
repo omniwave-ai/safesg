@@ -153,7 +153,7 @@ export function detail(r, edition, records = [], citations = [], note = null) {
     .join("");
   return `<div class="case-cover">
  ${caseArt(r.category)}
- <div class="identity" data-status="${esc(r.status)}"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}">${brand(r)}${esc(r.organisation)} →</a><span>${esc(r.status)}</span>${listed ? `<time datetime="${esc(listed)}">${r.disclosed ? "Disclosed" : g.outcome === "Voluntary undertaking" ? "PDPC undertaking published" : "PDPC decision published"} ${format(listed)}</time>` : ""}</div>
+ <div class="identity"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}">${brand(r)}${esc(r.organisation)} →</a>${listed ? `<time datetime="${esc(listed)}">${r.disclosed ? "Disclosed" : g.outcome === "Voluntary undertaking" ? "PDPC undertaking published" : "PDPC decision published"} ${format(listed)}</time>` : ""}</div>
  <h1>${esc(r.title)}</h1>
  ${audience ? `<p class="audience">${esc(audience)}</p>` : ""}
  <p class=lead>${esc(incidentLead(r, incidentIntro(r)))}</p>

@@ -261,9 +261,30 @@ h2 {
 .recent-rating span:after {
   display: none;
 }
-.recent-status,
-.story-head .tag,
-.identity[data-status] > span {
+.recent-rating:not([data-level="unknown"]) {
+  background: #fff2d4;
+  color: #754700;
+  padding: 3px 7px;
+}
+.recent-rating:not([data-level="unknown"]) span { color: inherit }
+.recent-rating[data-level="high"] {
+  background: #ffe4d6;
+  color: #932f09;
+}
+.recent-rating[data-level="very-high"] {
+  color: #941b33;
+  background: #ffe0e5;
+}
+.recent-rating[data-level="limited"] {
+  color: #075b51;
+  background: #d5f3ed;
+}
+.recent-rating[data-level="unknown"] {
+  background: transparent;
+  color: #506079;
+  padding-inline: 0;
+}
+.story-head .tag {
   padding: 3px 8px;
   border-radius: 6px;
   background: #d9f6ec;
@@ -272,9 +293,7 @@ h2 {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-.recent-status[data-status="Reported"],
-.story-head .tag.pending,
-.identity[data-status="Reported"] > span {
+.story-head .tag.pending {
   color: #784700;
   background: #ffefcc;
 }
@@ -286,9 +305,9 @@ h2 {
   background: #f0f3f8;
 }
 
-/* Shared tracks keep dates, status and ratings independent of wrapped copy. */
+/* Shared tracks keep dates and ratings independent of wrapped copy. */
 .followups {
-  --tracks: 28px 62px 155px minmax(0, 1fr) 86px 124px 16px;
+  --tracks: 28px 62px 155px minmax(0, 1fr) 132px 16px;
 }
 .digest-columns,
 .followups a {
@@ -329,16 +348,11 @@ h2 {
   margin: 0;
   overflow-wrap: anywhere;
 }
-.recent-status {
-  grid-area: 1/5;
-  justify-self: start;
-  font-size: 12px;
-}
 .followups .recent-rating {
-  grid-area: 1/6;
+  grid-area: 1/5;
 }
 .followups .recent-arrow {
-  grid-area: 1/7;
+  grid-area: 1/6;
 }
 @media (min-width: 931px) {
   .followups .recent-rating span {
@@ -394,26 +408,18 @@ h2 {
   .followups .recent-effect {
     grid-area: 2/2/3/-1;
   }
-  .followups .recent-status {
-    grid-area: 3/2;
-    align-self: start;
-  }
   .followups .recent-rating {
     grid-area: 3/2/4/-1;
     justify-self: start;
-    margin-left: 89px;
     flex-wrap: wrap;
     gap: 0 4px;
     text-align: left;
   }
-  .followups .recent-status,
   .followups .recent-rating,
   .followups .recent-rating span {
     font-size: 12px;
   }
-  .followups .recent-rating {
-    padding: 3px 0;
-  }
+
 
 }
 
@@ -434,7 +440,7 @@ h2 {
   box-shadow:var(--key);
 }
 .sorter select {font-size:var(--control-font);background-color:white;border:1px solid #c7d1e0;box-shadow:none}
-.story-head .tag,.recent-status,.identity[data-status]>span {
+.story-head .tag {
   font-size:12px;
   font-weight:600;
   line-height:18px;

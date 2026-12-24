@@ -51,9 +51,11 @@ test("First paint, compact timeline and full records show the same harm score an
     );
     assert.doesNotMatch(score, /\d/);
     const item = story(row, { library: {} });
-    const partial = harmCoverage(record) === "partial";
-    assert.equal(item.includes("Potential harm · "), complete||partial);
-    if(partial)assert(item.includes("Potential harm · Partly assessed"));
+    const summary =
+      score ||
+      (harmCoverage(record) === "partial" ? "Some groups only" : "Unknown");
+    assert(item.includes("Potential harm · " + summary));
+    assert.doesNotMatch(item, /class="tag/);
     if (complete) assert(item.includes("Potential harm · " + score));
     if (!record.disclosed) continue;
     const render = (r) =>
@@ -68,12 +70,8 @@ test("First paint, compact timeline and full records show the same harm score an
     const html = render(row);
     assert.equal(html, render(record));
     assert(html.includes('href="' + incidentPath(record) + '"'));
-    assert.equal(html.includes('class="recent-rating"'), complete||partial);
-    if(partial)assert(html.includes("Partly assessed"));
-    if (complete) assert(html.includes("<span>Potential harm</span> " + score));
-    assert(
-      html.includes(`data-status="${record.status}">${record.status}</span>`),
-    );
+    assert(html.includes("<span>Potential harm</span> " + summary));
+    assert.doesNotMatch(html, /recent-status|<span>Status<\/span>/);
     assert.match(html, /<time datetime="[^"]+">[^<]+<\/time>/);
     assert.doesNotMatch(
       html,
@@ -93,6 +91,6 @@ test("Insufficient information never becomes zero or a low rating", () => {
   const html = heading([r], "", highlights([r], "2026-12-19"), false, {}, true);
   assert.match(html, /A &lt;company&gt;/);
   assert.match(html, /A &amp; B &lt;report&gt;/);
-  assert.doesNotMatch(html, /recent-rating|Insufficient information/);
+  assert.match(html, /Potential harm<\/span> Unknown/);
   assert.doesNotMatch(html, /0\/100|>Low</);
 });
