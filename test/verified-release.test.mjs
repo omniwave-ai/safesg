@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkVerifiedRelease } from "../scripts/compare.mjs";
+import {
+  checkVerifiedRelease,
+  checkResearchScope,
+} from "../scripts/compare.mjs";
 import { unpack } from "../scripts/editions.mjs";
 const version = "2026-12-19.1";
 const { files } = unpack("data/editions/" + version + ".json.gz");
@@ -76,4 +79,17 @@ test("Two reports must have distinct origins and an identified Singapore link", 
       }),
     /dated original/,
   );
+});
+
+test("External research may only revise touched accounts and close supported requests", () => {
+  const rows = [
+    { id: "A", sources: [{ role: "Organisation notice" }] },
+    { id: "B", sources: [{ role: "Listing metadata" }] },
+  ];
+  const check = (notes, open) =>
+    checkResearchScope(rows, { C: 1 }, notes, ["A", "B", "C"], open);
+  check({ A: 2, C: 1 }, ["B", "C"]);
+  assert.throws(() => check({ C: 2 }, ["B", "C"]), /Unrelated account/);
+  assert.throws(() => check({ C: 1 }, ["C"]), /Only close/);
+  assert.throws(() => check({ C: 1 }, ["B"]), /Only close/);
 });

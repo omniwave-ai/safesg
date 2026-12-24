@@ -139,6 +139,8 @@ function checkRelease(previous, current, edition, files, verified) {
   if (verified) {
     for (const file of [
       "data/notices.json",
+      "data/notice-requests.json",
+      "data/incident-context.json",
       "data/publishers.json",
       "src/brands.json",
     ])
@@ -223,4 +225,24 @@ export function compare(previous, current, edition) {
   }
   report.added = live.size;
   return report;
+}
+
+// The same release can close research requests and revise the linked accounts.
+// Reject unrelated edits even if the rest of the register is structurally valid.
+export function checkResearchScope(touched, before, after, open, remaining) {
+  const changed = new Map(touched.map((r) => [r.id, r]));
+  for (const id of new Set([...Object.keys(before), ...Object.keys(after)])) {
+    if (!changed.has(id))
+      assert.deepEqual(after[id], before[id], "Unrelated account " + id);
+  }
+  assert.deepEqual(
+    remaining,
+    open.filter(
+      (id) =>
+        !changed
+          .get(id)
+          ?.sources.some((s) => s.role && s.role !== "Listing metadata"),
+    ),
+    "Only close requests with newly reviewed evidence",
+  );
 }

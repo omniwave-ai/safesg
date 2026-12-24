@@ -2,7 +2,13 @@ import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { records, release, mergedRecords, merges } from "./load.mjs";
 import { readFileSync } from "node:fs";
-import { compare, checkCorrections, checkVerifiedRelease } from "./compare.mjs";
+import { loadNotes, validateNotes } from "./incident-context.mjs";
+import {
+  compare,
+  checkCorrections,
+  checkVerifiedRelease,
+  checkResearchScope,
+} from "./compare.mjs";
 import { checkHarmChange } from "./harm-release.mjs";
 const base = process.argv[2];
 assert(/^[a-f0-9]{40}$/.test(base), "Provide the full base commit SHA");
@@ -121,6 +127,15 @@ if (strict) {
     const oldBrands = prior("src/brands.json", {});
     const touched = records.filter((r) =>
       files.includes("data/incidents/" + r.id + ".json"),
+    );
+    const notes = loadNotes();
+    validateNotes(records, notes);
+    checkResearchScope(
+      touched,
+      prior("data/incident-context.json", {}),
+      notes,
+      prior("data/notice-requests.json", []),
+      read("data/notice-requests.json"),
     );
     const oldNotices = prior("data/notices.json", {});
     for (const host of oldHosts)
