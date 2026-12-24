@@ -11,7 +11,8 @@
   "information": [
     "Email addresses",
     "Contact details",
-    "Dates of birth"
+    "Dates of birth",
+    "Account information"
   ],
   "impact": {
     "value": 5400,
@@ -22,13 +23,20 @@
   "disclosed": "2017-09-07",
   "occurred": null,
   "discovered": null,
-  "notified": null,
+  "notified": "2017-09-07",
   "regulatory": null,
   "sources": [
     {
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
       "published": "2017-09-07"
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached",
+      "published": "2017-09-07",
+      "role": "Original investigation",
+      "scope": "The customer email listed health policy numbers alongside email addresses, phone numbers and birth dates for current and former customers. The report also describes the security review requested by MAS."
     }
   ],
   "updates": [],
@@ -43,7 +51,8 @@
   },
   "citations": {
     "disclosed": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
-    "impact": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+    "impact": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
+    "notified": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -51,9 +60,10 @@
     "facts": {
       "distribution": "Copied or taken",
       "scope_note": {
-        "label": "AXA described email addresses, mobile numbers and birth dates. Its notice excluded health status and bank details despite the portal’s healthcare context.",
-        "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
-      }
+        "label": "The account detail was a health insurance policy number. AXA excluded bank information, health status and claims history.",
+        "source": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached"
+      },
+      "information_source": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached"
     },
     "scale": {
       "band": "Large",
@@ -63,14 +73,15 @@
       "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
     },
     "groups": [
+      "Account access",
       "Contact & identity"
     ],
     "exposure": "Copied or taken",
     "confidence": "Attributed report",
     "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
-    "information_source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
+    "information_source": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached",
     "severity": "Moderate",
-    "reason": "The reported fields include email addresses, contact details and dates of birth. They may identify someone or reveal personal activity.",
+    "reason": "The reported fields include email addresses, contact details, dates of birth and account information. They may identify someone or reveal personal activity.",
     "possible": "Unwanted contact or targeted impersonation"
   },
   "revisions": [
@@ -109,6 +120,36 @@
       "field": "geography",
       "reason": "The report places the affected current and former insurance customers in Singapore.",
       "source": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-24.1",
+      "reason": "The Business Times included a health policy number in its account of AXA’s 7 September customer email. The number identifies a plan and reveals no claims history on its own.",
+      "source": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached"
+    },
+    {
+      "field": "notified",
+      "edition": "2026-12-24.1",
+      "reason": "The Business Times included a health policy number in its account of AXA’s 7 September customer email. The number identifies a plan and reveals no claims history on its own.",
+      "source": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "reason": "The Business Times included a health policy number in its account of AXA’s 7 September customer email. The number identifies a plan and reveals no claims history on its own.",
+      "source": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached"
+    },
+    {
+      "field": "citations",
+      "edition": "2026-12-24.1",
+      "reason": "The Business Times included a health policy number in its account of AXA’s 7 September customer email. The number identifies a plan and reveals no claims history on its own.",
+      "source": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-24.1",
+      "reason": "The Business Times included a health policy number in its account of AXA’s 7 September customer email. The number identifies a plan and reveals no claims history on its own.",
+      "source": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached"
     }
   ],
   "geography": {

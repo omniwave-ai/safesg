@@ -5,7 +5,7 @@
   "related": [],
   "sector": "Retail",
   "title": "Promotional email revealed 410 customer email addresses",
-  "summary": "On 1 August 2019 at 4.57 pm, IKEA Singapore sent a promotional email with 410 customer email addresses in the “To” field. Recipients could see the other addresses. IKEA later sent an internal draft of its apology to half the recipients by mistake.",
+  "summary": "On 1 August 2019 at 4.57 pm, IKEA Singapore sent a promotional email with 410 customer email addresses in the “To” field. Recipients could see the other addresses. IKEA later sent an internal draft of its apology to 190 people by mistake.",
   "status": "Confirmed",
   "category": "Misdirected email",
   "information": [
@@ -37,6 +37,13 @@
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/ikea-singapore-apologises-after-more-than-400-e-mail-ids-revealed-to-customers",
       "published": "2019-08-04"
+    },
+    {
+      "publisher": "MARKETING-INTERACTIVE",
+      "url": "https://www.marketing-interactive.com/ikea-singapore-apologises-for-leaking-customers-email-ids-in-edm",
+      "published": "2019-08-05",
+      "role": "Original investigation",
+      "scope": "IKEA’s spokesperson counted the people who received a draft apology separately from the addresses visible in the promotion."
     }
   ],
   "updates": [],
@@ -114,6 +121,18 @@
       "field": "occurred",
       "reason": "IKEA confirmed that the promotional email went to 410 addresses on 1 August 2019 at 4.57 pm Singapore time.",
       "source": "https://mothership.sg/2019/08/ikea-email-leak-singapore/"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "sources",
+      "reason": "Replaced the approximation of half the recipients with the spokesperson’s figure of 190 for the draft apology. The original email still exposed 410 addresses.",
+      "source": "https://www.marketing-interactive.com/ikea-singapore-apologises-for-leaking-customers-email-ids-in-edm"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "summary",
+      "reason": "Replaced the approximation of half the recipients with the spokesperson’s figure of 190 for the draft apology. The original email still exposed 410 addresses.",
+      "source": "https://www.marketing-interactive.com/ikea-singapore-apologises-for-leaking-customers-email-ids-in-edm"
     }
   ],
   "geography": {

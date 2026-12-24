@@ -6,8 +6,8 @@
     "UOB"
   ],
   "sector": "Finance",
-  "title": "Customer information disclosed in suspected impersonation scam",
-  "summary": "UOB said a disclosure involving an employee affected 1,166 customers. Information included account balances, names and identification numbers.",
+  "title": "Former UOB officer jailed for sharing customer details with a scammer",
+  "summary": "A mortgage officer used her access to bank records to gather information for someone posing as a police officer. UOB said the disclosure affected 1,166 customers.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -37,16 +37,41 @@
       "publisher": "UOB",
       "url": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
       "published": "2021-05-07",
-      "scope": "The bank identifies 1,166 affected customers and describes the impersonation incident.",
+      "scope": "UOB reported disclosure of names, identification numbers, contact details and balance information for 1,166 customers. Account numbers were excluded.",
       "role": "Organisation notice"
     },
     {
       "url": "https://www.straitstimes.com/singapore/uob-employee-discloses-personal-information-of-more-than-1100-customers-to-scammers",
       "published": "2021-05-07",
       "publisher": "The Straits Times"
+    },
+    {
+      "publisher": "The Straits Times",
+      "published": "2026-03-10",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/jail-for-former-uob-employee-who-gave-scammer-data-on-over-1000-customers",
+      "scope": "Court reporting covers the officer’s access, police report and sentence.",
+      "role": "Original investigation"
+    },
+    {
+      "publisher": "CNA",
+      "published": "2025-10-14",
+      "url": "https://www.channelnewsasia.com/singapore/uob-bank-former-employee-disclose-1000-customer-details-scam-5400896",
+      "scope": "Trial evidence explains how the records reached the impersonator and why the judge convicted the officer.",
+      "role": "Original investigation"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2025-10-14",
+      "source": "https://www.channelnewsasia.com/singapore/uob-bank-former-employee-disclose-1000-customer-details-scam-5400896",
+      "text": "A judge convicted the former employee of 14 Computer Misuse Act offences and 13 Banking Act offences."
+    },
+    {
+      "date": "2026-03-10",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/jail-for-former-uob-employee-who-gave-scammer-data-on-over-1000-customers",
+      "text": "The court sentenced the former officer to one year and 24 weeks in prison."
+    }
+  ],
   "assessment": {
     "actor": "Internal",
     "action": "Social",
@@ -108,6 +133,30 @@
       "field": "geography",
       "source": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
       "reason": "The bank said these customers were Chinese nationals with Singapore-based accounts. This identifies the accounts’ market and the customers’ nationality. Their residence was not given."
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/jail-for-former-uob-employee-who-gave-scammer-data-on-over-1000-customers",
+      "reason": "Court reporting follows the case from the bank’s initial disclosure through sentencing."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-24.1",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/jail-for-former-uob-employee-who-gave-scammer-data-on-over-1000-customers",
+      "reason": "The court proceedings establish that the former employee gave customer information to a scammer."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-24.1",
+      "source": "https://www.channelnewsasia.com/singapore/uob-bank-former-employee-disclose-1000-customer-details-scam-5400896",
+      "reason": "The conviction clarifies how the employee disclosed information. The affected customer count comes from UOB."
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.1",
+      "source": "https://www.straitstimes.com/singapore/courts-crime/jail-for-former-uob-employee-who-gave-scammer-data-on-over-1000-customers",
+      "reason": "Added the verdict and sentencing following the original suspension."
     }
   ],
   "geography": {

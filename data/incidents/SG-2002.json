@@ -4,8 +4,8 @@
   "organisation": "M1",
   "related": [],
   "sector": "Telecommunications",
-  "title": "M1 finds 12 instances of access to customer information",
-  "summary": "M1 reported that people could see other customers’ names and addresses. It said payment card and bank details were unaffected.",
+  "title": "M1 website exposed the details of 12 customers during iPhone pre-orders",
+  "summary": "M1 temporarily stopped taking orders after a problem with its website allowed someone to see other customers’ names and addresses. M1 said the problem did not expose card or bank details.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -15,12 +15,12 @@
   "impact": {
     "value": 12,
     "qualifier": "exact",
-    "unit": "instances",
+    "unit": "customers",
     "scope": "Unknown"
   },
-  "disclosed": "2014-09-18",
+  "disclosed": "2014-09-17",
   "occurred": null,
-  "discovered": null,
+  "discovered": "2014-09-15",
   "notified": null,
   "regulatory": null,
   "sources": [
@@ -28,6 +28,13 @@
       "publisher": "Marketing-Interactive",
       "url": "https://www.marketing-interactive.com/m1-apologises-data-breach",
       "published": "2014-09-18"
+    },
+    {
+      "publisher": "HardwareZone",
+      "url": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident",
+      "published": "2014-09-17",
+      "role": "Original investigation",
+      "scope": "M1’s preliminary findings identified one case involving 12 customers. The report also describes independent checks on the repair."
     }
   ],
   "updates": [],
@@ -41,19 +48,20 @@
     "source": "https://www.marketing-interactive.com/m1-apologises-data-breach"
   },
   "citations": {
-    "disclosed": "https://www.marketing-interactive.com/m1-apologises-data-breach",
-    "impact": "https://www.marketing-interactive.com/m1-apologises-data-breach"
+    "disclosed": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident",
+    "discovered": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident",
+    "impact": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {},
     "scale": {
-      "band": "Unknown",
-      "basis": "No distinct people count",
-      "people": null,
-      "qualifier": null,
-      "source": "https://www.marketing-interactive.com/m1-apologises-data-breach"
+      "band": "Small",
+      "basis": "Reported population",
+      "people": 12,
+      "qualifier": "exact",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
     },
     "groups": [
       "Contact & identity"
@@ -78,13 +86,73 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.marketing-interactive.com/m1-apologises-data-breach"
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-24.1",
+      "reason": "HardwareZone reported M1’s preliminary findings on 17 September. The figure of 12 counts customers affected in one case. M1 received the alert on 15 September.",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-24.1",
+      "reason": "HardwareZone reported M1’s preliminary findings on 17 September. The figure of 12 counts customers affected in one case. M1 received the alert on 15 September.",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
+    },
+    {
+      "field": "impact",
+      "edition": "2026-12-24.1",
+      "reason": "HardwareZone reported M1’s preliminary findings on 17 September. The figure of 12 counts customers affected in one case. M1 received the alert on 15 September.",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
+    },
+    {
+      "field": "disclosed",
+      "edition": "2026-12-24.1",
+      "reason": "HardwareZone reported M1’s preliminary findings on 17 September. The figure of 12 counts customers affected in one case. M1 received the alert on 15 September.",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
+    },
+    {
+      "field": "discovered",
+      "edition": "2026-12-24.1",
+      "reason": "HardwareZone reported M1’s preliminary findings on 17 September. The figure of 12 counts customers affected in one case. M1 received the alert on 15 September.",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "reason": "HardwareZone reported M1’s preliminary findings on 17 September. The figure of 12 counts customers affected in one case. M1 received the alert on 15 September.",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
+    },
+    {
+      "field": "citations",
+      "edition": "2026-12-24.1",
+      "reason": "HardwareZone reported M1’s preliminary findings on 17 September. The figure of 12 counts customers affected in one case. M1 received the alert on 15 September.",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-24.1",
+      "reason": "HardwareZone reported M1’s preliminary findings on 17 September. The figure of 12 counts customers affected in one case. M1 received the alert on 15 September.",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-24.1",
+      "reason": "HardwareZone reported M1’s preliminary findings on 17 September. The figure of 12 counts customers affected in one case. M1 received the alert on 15 September.",
+      "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident"
     }
   ],
   "geography": {
-    "source": "https://www.marketing-interactive.com/m1-apologises-data-breach",
-    "basis": "The source does not establish a geographic breakdown for this figure.",
-    "comparisons": [],
+    "source": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident",
+    "basis": "M1 identified 12 customers without giving a breakdown by location.",
+    "comparisons": [
+      {
+        "source": "https://www.marketing-interactive.com/m1-apologises-data-breach",
+        "relation": "Different measure",
+        "note": "Marketing-Interactive described 12 cases of access. M1’s preliminary findings, as reported by HardwareZone, count customers."
+      }
+    ],
     "scope": "Unknown",
-    "population_scope": "Other figures only"
+    "population_scope": "Unknown"
   }
 }

@@ -7,7 +7,7 @@
   ],
   "sector": "Education",
   "title": "Authorities investigate possible exposure of school data",
-  "summary": "The Singapore-based operator acknowledged an incident. Reports about student information had not been independently confirmed by the company. CNA dates the earliest reports to 11 June.",
+  "summary": "Global Schools Group restored its systems after a cybersecurity incident. The Singapore-based operator was still assessing the impact. Claims that someone took student records remained unverified.",
   "status": "Reported",
   "category": "Under investigation",
   "information": [],
@@ -22,9 +22,27 @@
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391",
       "published": "2026-06-17"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/pdpc-to-investigate-cyber-security-incident-at-global-schools-group",
+      "published": "2026-06-12",
+      "role": "Original investigation",
+      "scope": "The PDPC and Global Schools Group answered questions on 10 and 11 June respectively. The newspaper published its report on 12 June."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-06-10",
+      "text": "The PDPC told The Straits Times it would investigate.",
+      "source": "https://www.straitstimes.com/singapore/pdpc-to-investigate-cyber-security-incident-at-global-schools-group"
+    },
+    {
+      "date": "2026-06-11",
+      "text": "Global Schools Group confirmed that it had contained the incident and restored the affected systems.",
+      "source": "https://www.straitstimes.com/singapore/pdpc-to-investigate-cyber-security-incident-at-global-schools-group"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -69,6 +87,24 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "sources",
+      "reason": "Added the replies to The Straits Times before CNA’s follow-up. The 10 June exchange with a journalist does not establish an earlier public disclosure.",
+      "source": "https://www.straitstimes.com/singapore/pdpc-to-investigate-cyber-security-incident-at-global-schools-group"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "summary",
+      "reason": "Added the replies to The Straits Times before CNA’s follow-up. The 10 June exchange with a journalist does not establish an earlier public disclosure.",
+      "source": "https://www.straitstimes.com/singapore/pdpc-to-investigate-cyber-security-incident-at-global-schools-group"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "updates",
+      "reason": "Added the replies to The Straits Times before CNA’s follow-up. The 10 June exchange with a journalist does not establish an earlier public disclosure.",
+      "source": "https://www.straitstimes.com/singapore/pdpc-to-investigate-cyber-security-incident-at-global-schools-group"
     }
   ],
   "geography": {

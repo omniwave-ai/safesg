@@ -31,6 +31,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-nuinternational-singapore-and-newcastle-research-and-innovation-institute",
       "published": "2021-09-21"
+    },
+    {
+      "publisher": "Newcastle University",
+      "url": "https://www.ncl.ac.uk/mediav8/freedom-of-information/files/Integrated%20Annual%20Report%202020-21_compressed.pdf",
+      "published": null,
+      "role": "Supporting document",
+      "scope": "The 2020–21 integrated annual report identifies the Singapore subsidiaries and describes the university’s own recovery and changes to account security."
     }
   ],
   "updates": [],
@@ -99,6 +106,12 @@
       "field": "summary",
       "reason": "Paragraphs 1 and 2 record both notices and separate database counts. No single date is attributed to either organisation.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-nuinternational-singapore-and-newcastle-research-and-innovation-institute"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "sources",
+      "reason": "Added Newcastle University’s account of its recovery and sign-in changes. The report describes disruption at the university without establishing a Singapore outage.",
+      "source": "https://www.ncl.ac.uk/mediav8/freedom-of-information/files/Integrated%20Annual%20Report%202020-21_compressed.pdf"
     }
   ],
   "figures": [

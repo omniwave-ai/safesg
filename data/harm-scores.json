@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-23.1",
+  "basis_edition": "2026-12-24.1",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -281,14 +281,39 @@
       ]
     },
     "SG-0019": {
-      "revision": "adaef950984ccf7c00dabc62aa065cae9d575a23cfd01701d6f1f9163d851a4c",
+      "revision": "4c6e312788d3fbec93f7b43b797c668a011c9388bf688668ac4448a7310a7761",
       "groups": [
         {
-          "group": "Customers with passport or identity numbers",
+          "group": "Customers whose names, passport or identity numbers and emergency contact details were accessed",
           "score": 79,
           "sources": [
             0
           ]
+        },
+        {
+          "group": "Customers whose dates of birth or financial details may have been exposed",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Corporate benefits members whose claims information may have been exposed",
+          "score": null,
+          "sources": [
+            3,
+            2
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Insurance customers whose personal information may have been exposed",
+          "score": null,
+          "sources": [
+            4
+          ],
+          "gap": "exposure"
         }
       ]
     },
@@ -411,38 +436,42 @@
       ]
     },
     "SG-0027": {
-      "revision": "558e68a9f265e9120b8cb209003e155a3d3b5b3784c7b3c4cd7dc8dd45befa1a",
+      "revision": "269b2ea34cb6e0c6048ebf9bc13e1c988082f84356cdeca20efa57301d8f7b70",
       "groups": [
         {
-          "group": "People in land registration records",
+          "group": "People whose identity numbers and addresses were exposed in test data",
           "score": 79,
           "sources": [
-            1
+            1,
+            2
           ]
         }
       ]
     },
     "SG-0028": {
-      "revision": "1da9e0ddb3808272ae692e46e30b6cdf62059663b3dd6b3fe749d7bf5c612345",
+      "revision": "de8af3ba28da577507a634bf16f5801bcbcf4cd36feffc6d6e3494979555ba52",
       "groups": [
         {
-          "group": "Students in the reported incident",
+          "group": "Students whose records may have been taken",
           "score": null,
           "sources": [
-            0
+            0,
+            1
           ],
           "gap": "exposure"
         }
       ]
     },
     "SG-0029": {
-      "revision": "a187ff8cbbeceb44caf4197284315f712bcebd766981371eb78998a10a9fdf64",
+      "revision": "3ddc6dd6a95acf362675a5f388384b680dfbdc0e9634763b7dfe877f2006600d",
       "groups": [
         {
-          "group": "Pupils and parents",
+          "group": "People whose preschool records may have been exposed through a compromised vendor account",
           "score": null,
           "sources": [
-            0
+            0,
+            1,
+            2
           ],
           "gap": "exposure"
         }
@@ -1096,10 +1125,10 @@
       ]
     },
     "SG-1293": {
-      "revision": "0abc86c907781c9acbd506167d0d44fb52fbc4e75c4ca35c53042993e4b05eec",
+      "revision": "f49dab5c2579041570f77a64304367ebfa1235702b602e60209213fc98490e04",
       "groups": [
         {
-          "group": "Current and former staff in the HR system",
+          "group": "People whose HR files were encrypted, including former employees",
           "score": null,
           "sources": [
             0
@@ -1248,13 +1277,14 @@
       ]
     },
     "SG-2002": {
-      "revision": "a1076a3a06a4659b22858f3b634b19ab27002722b444ed74e0997086984fcd97",
+      "revision": "2bd200fa22ef8f40f7443fc05ac5727f80ca899fe436cea1d6c695dd6c2def2d",
       "groups": [
         {
-          "group": "Subscribers whose details other customers could see",
+          "group": "Customers whose names and addresses someone else could see on the website",
           "score": 51,
           "sources": [
-            0
+            0,
+            1
           ]
         }
       ]
@@ -1273,25 +1303,25 @@
       ]
     },
     "SG-2004": {
-      "revision": "893b33e6126f6d8a49ad3d267704c11d84c4be6b2051a3fc9e223a77c2838987",
+      "revision": "e9b41fed0c6e6d06fbf3ef25d66844eebc684086993ebe3df28504b65c604260",
       "groups": [
         {
-          "group": "Service personnel and employees",
+          "group": "Service personnel and employees whose identity numbers, dates of birth and telephone numbers were stolen",
           "score": 85,
           "sources": [
-            0,
-            1
+            0
           ]
         }
       ]
     },
     "SG-2005": {
-      "revision": "bca24d276601d673299ef06ea5a3f27dcc9b442d9f1d76f4ddd570c74f3db011",
+      "revision": "bd5dc118102ac01a3dcec23351ac3f6aa1a3626f0993fc72a56ac2aa87733201",
       "groups": [
         {
-          "group": "Current and former policyholders",
+          "group": "Customers whose health insurance policy numbers, email addresses, phone numbers and birth dates were taken",
           "score": 60,
           "sources": [
+            1,
             0
           ]
         }
@@ -1353,10 +1383,10 @@
       ]
     },
     "SG-2009": {
-      "revision": "a758152b06fd70a559e980cc59b8ac0c3f8d30ff098e68c7086a4c13bbde5121",
+      "revision": "b6be24c56588300f2144c895bf37e303b1b0ddd552080d4501e1a1a19fa53bfa",
       "groups": [
         {
-          "group": "Association members",
+          "group": "Members whose identity numbers, names and phone numbers were copied",
           "score": 85,
           "sources": [
             0
@@ -1409,15 +1439,23 @@
       ]
     },
     "SG-2013": {
-      "revision": "053bf94f34b15642c3573ba7be3837949e8652d4d74b15862b3061cfd215caef",
+      "revision": "3204f4552991f1432066f65331bb0c0b2d4f766ade20e4b5add8c7f0add7dc82",
       "groups": [
         {
-          "group": "Customers whose email addresses were visible to other recipients",
+          "group": "Customers whose email addresses other promotional email recipients could see",
           "score": 35,
           "sources": [
-            1,
-            2
+            0
           ]
+        },
+        {
+          "group": "People who received the internal draft apology by mistake",
+          "score": null,
+          "sources": [
+            0,
+            3
+          ],
+          "gap": "details"
         }
       ]
     },
@@ -1481,34 +1519,33 @@
       ]
     },
     "SG-2018": {
-      "revision": "3b520ea669c2e8d2590929f0d76969133fe5c288d5325decfef796d64927995c",
+      "revision": "aaafdf95b0a739b194bcd986e67659a708ae288e0cb898838025db2e60338c9e",
       "groups": [
         {
-          "group": "Members identified by membership number and tier",
-          "score": 49,
+          "group": "Members whose membership numbers and tiers were exposed",
+          "score": 55,
           "sources": [
-            0,
-            1
+            0
           ]
         },
         {
-          "group": "Members whose names were also present",
+          "group": "Members whose names, membership numbers and tiers were exposed",
           "score": 60,
           "sources": [
-            0,
-            1
+            0
           ]
         }
       ]
     },
     "SG-2019": {
-      "revision": "5e08bcc1e6c22fd7a3379824123be38c09c03fa0d2f06a8b9653e8e73597d7fc",
+      "revision": "38977c98cc2b9eacb8aad3bc588979a9c4299db1ef081ac1cab0e95b7ac8962b",
       "groups": [
         {
-          "group": "Account holders in the employee disclosure",
-          "score": 89,
+          "group": "Customers whose names, identification numbers, contact details and balances were shared with a police impersonator",
+          "score": 84,
           "sources": [
-            1
+            1,
+            4
           ]
         }
       ]
@@ -1637,13 +1674,14 @@
       ]
     },
     "SG-2028": {
-      "revision": "6a2ded5beba9f89222aafb5f6fdd66820f429790b0869c74b8b9e310cba3a024",
+      "revision": "328fd8409505a0150d251869a9a02c3f8a7b5cbb866e0612939e48e291c874c1",
       "groups": [
         {
-          "group": "Customers in the provider-managed system",
+          "group": "Members whose contact details and encrypted passwords may have been exposed",
           "score": null,
           "sources": [
-            0
+            0,
+            1
           ],
           "gap": "exposure"
         }
@@ -1663,10 +1701,10 @@
       ]
     },
     "SG-2030": {
-      "revision": "3829b3df008559b0ee07e1294916192e2d5ba416fd2ab0c2bc66a4fcd981ef5c",
+      "revision": "bf6e6afeebde10d28d7f34ceb2604a0551e84434bae1b833bdd5a147d8493b29",
       "groups": [
         {
-          "group": "Current and former employees",
+          "group": "Current and former employees whose records were on servers with interrupted access",
           "score": null,
           "sources": [
             0
@@ -1674,27 +1712,37 @@
           "gap": "disruption"
         },
         {
-          "group": "Members with vehicle records",
+          "group": "Other members whose vehicle details were on servers with interrupted access",
           "score": null,
           "sources": [
+            0,
+            2
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Member whose name, vehicle identifiers and membership expiry date were on servers with interrupted access",
+          "score": null,
+          "sources": [
+            2,
             0
           ],
-          "gap": "exposure"
+          "gap": "disruption"
         }
       ]
     },
     "SG-2031": {
-      "revision": "e507db6059a580e559554a3d5fed097fd41240c52fbc5ddce66616c8cec78058",
+      "revision": "c1e6bdc3bb3243a476b15f1f2e6abf9abd4b87532800ab68f327b0cddfdeac7b",
       "groups": [
         {
-          "group": "People in the online names and addresses release",
+          "group": "People whose names and addresses appeared online",
           "score": 62,
           "sources": [
             2
           ]
         },
         {
-          "group": "DBS customers",
+          "group": "Bank customers whose statements may have been exposed",
           "score": null,
           "sources": [
             0,
@@ -1703,23 +1751,34 @@
           "gap": "exposure"
         },
         {
-          "group": "Bank of China Singapore customers",
+          "group": "Bank customers whose letters may have been exposed",
           "score": null,
           "sources": [
+            0,
             1,
-            3
+            3,
+            2
           ],
           "gap": "exposure"
         }
       ]
     },
     "SG-2032": {
-      "revision": "8cbc60a7d736e3a2d04f76949732054e3b64d4c03216b4369deffc30d584807d",
+      "revision": "5c337f1b5e45e323c6dcd82bcb899025eae9d490925af9f5e8fe47bb0b0577e9",
       "groups": [
         {
-          "group": "Account holders whose passwords were reset",
+          "group": "Account holders whose accounts were accessed for fraudulent work permit applications",
+          "score": 56,
+          "sources": [
+            1,
+            0
+          ]
+        },
+        {
+          "group": "Account holders whose accounts were flagged as at risk without confirmed access",
           "score": null,
           "sources": [
+            1,
             0
           ],
           "gap": "exposure"
@@ -2604,10 +2663,10 @@
       ]
     },
     "SG-3178": {
-      "revision": "73ef159d6d14eeb700775b1eae4e58566f96809c9df03f7d964e0708f97b9d0a",
+      "revision": "854e1a61d307e66d72d520eee5d7ec84761d8261c3012deffef9bf1346e232c1",
       "groups": [
         {
-          "group": "Survey participants",
+          "group": "Young people whose survey identity numbers and school details may have been accessed",
           "score": null,
           "sources": [
             0
@@ -2882,25 +2941,25 @@
       ]
     },
     "SG-3225": {
-      "revision": "03dc83fbc59b5918f451258b8ea936e01566ba6158556c62e0c12b5611969aa6",
+      "revision": "e3506f757df5cfe50cf46ab38e26e119945438c26f03f93c8cb8383c99d0f7bf",
       "groups": [
         {
-          "group": "Customers whose order information alone was taken",
-          "score": 60,
+          "group": "Customers whose order details alone were stolen",
+          "score": 66,
           "sources": [
             2
           ]
         },
         {
-          "group": "Customers whose card information alone was taken",
-          "score": 60,
-          "sources": [
-            2
-          ]
-        },
-        {
-          "group": "Customers whose card and order data were both taken",
+          "group": "Customers whose payment card details alone were stolen",
           "score": 70,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "group": "Customers whose order and payment card details were stolen",
+          "score": 85,
           "sources": [
             2
           ]
@@ -4197,17 +4256,17 @@
       ]
     },
     "SG-3362": {
-      "revision": "ef1228cd3c173040b89c5e052d2cc786aed09b9a890383edd3bba1d258195fc2",
+      "revision": "07f52623ad9249548986e6d17db1b415fb658d701f9987c3481355a4f10c9266",
       "groups": [
         {
-          "group": "Customers in the copied retail database",
+          "group": "Customers whose contact details and purchase history were copied",
           "score": 66,
           "sources": [
             0
           ]
         },
         {
-          "group": "Employees with copied payroll information",
+          "group": "Employees whose payroll records containing health and bank details were copied",
           "score": 89,
           "sources": [
             0
@@ -4266,13 +4325,14 @@
       ]
     },
     "SG-3368": {
-      "revision": "e766a7c33876f5d564de72654789a107502a2ca9d67c1dac0081c00c1cda8d61",
+      "revision": "13e70fa3253672123ca34531bd437297dbc97091121e462f1ddcc9132e8877c1",
       "groups": [
         {
-          "group": "Retail programme members",
-          "score": 66,
+          "group": "Members whose contact details and birth dates were downloaded",
+          "score": 60,
           "sources": [
-            0
+            0,
+            3
           ]
         }
       ]
@@ -6445,11 +6505,11 @@
       ]
     },
     "SG-5294": {
-      "revision": "138cb9491f9b78a3b9fcb9d724bb69912743e0d130aee7396daf547e40a7900c",
+      "revision": "77345c9b563ab712aa35ed81140702ce4713c233c48ec0fa48c039a420bd9490",
       "groups": [
         {
-          "group": "Singapore users in the UK and Malaysian databases",
-          "score": 66,
+          "group": "Singapore users whose names and user IDs were taken by an intruder",
+          "score": 60,
           "sources": [
             0
           ]

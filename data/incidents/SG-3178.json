@@ -4,8 +4,8 @@
   "organisation": "CampVision",
   "related": [],
   "sector": "Education",
-  "title": "Survey platform incident affected 106 people",
-  "summary": "Information provided through an online survey was compromised. The regulator reviewed the organisation’s protection of participants’ data.",
+  "title": "Survey platform breach put 106 people’s information at risk",
+  "summary": "Young people shared identity numbers and school details in a feedback survey. After a breach at Typeform, the PDPC warned CampVision over how it arranged for the information to be protected.",
   "status": "Confirmed",
   "category": "Unauthorised disclosure",
   "information": [
@@ -36,6 +36,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-campvision",
       "published": "2019-11-04"
+    },
+    {
+      "publisher": "Spanish Data Protection Agency",
+      "published": null,
+      "url": "https://www.edpb.europa.eu/system/files/2021-11/es_2021-06_decisionpublic.pdf",
+      "scope": "Typeform decision, findings of fact and first incident chronology. The Spanish authority describes the platform response. The PDPC identifies the Singapore participants.",
+      "role": "Supporting document"
     }
   ],
   "updates": [],
@@ -104,6 +111,24 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-campvision"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "source": "https://www.edpb.europa.eu/system/files/2021-11/es_2021-06_decisionpublic.pdf",
+      "reason": "The Spanish regulator documented the cloud alert, containment and communications with survey creators."
+    },
+    {
+      "field": "title",
+      "edition": "2026-12-24.1",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-campvision",
+      "reason": "The PDPC describes 106 people at risk without establishing which individual responses were read."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-24.1",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-campvision",
+      "reason": "The PDPC warned CampVision over its instructions and agreement with the organisation collecting responses."
     }
   ],
   "geography": {

@@ -36,9 +36,22 @@
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/database-of-securities-investors-association-singapore-hacked-in-2013-csa",
       "published": "2018-07-25"
+    },
+    {
+      "publisher": "Securities Investors Association (Singapore)",
+      "published": "2018-07-26",
+      "url": "https://sias.org.sg/latest-updates/press-statement-update-on-sias-data-breach/",
+      "scope": "SIAS dates the tip and the alert to members, describes the website shutdown and explains its plan to isolate the member database.",
+      "role": "Organisation notice"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2018-07-26",
+      "source": "https://sias.org.sg/latest-updates/press-statement-update-on-sias-data-breach/",
+      "text": "SIAS said its database was offline and it planned to replace the website with one that could no longer reach member records."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -109,6 +122,18 @@
       "field": "notified",
       "reason": "The association confirmed members were informed on 25 July.",
       "source": "https://www.straitstimes.com/singapore/database-of-securities-investors-association-singapore-hacked-in-2013-csa"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "source": "https://sias.org.sg/latest-updates/press-statement-update-on-sias-data-breach/",
+      "reason": "The association’s statement distinguishes the date CSA received the tip from the date it contacted SIAS."
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.1",
+      "source": "https://sias.org.sg/latest-updates/press-statement-update-on-sias-data-breach/",
+      "reason": "Added the association’s account of containment and its plan for a replacement website."
     }
   ],
   "geography": {

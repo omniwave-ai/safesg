@@ -5,8 +5,8 @@
   "related": [],
   "sector": "Public services",
   "title": "Possible access to sign-in details of 1,560 Singpass users",
-  "summary": "The government reported possible unauthorised access to account details. Password resets affected 419 users in this group.",
-  "status": "Reported",
+  "summary": "Investigators flagged 1,560 accounts at risk. Someone accessed three of them to submit six fraudulent work permit applications. The Ministry of Manpower cancelled the applications.",
+  "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
     "Account information",
@@ -28,9 +28,29 @@
       "publisher": "GovTech Singapore",
       "url": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
       "published": "2014-06-04"
+    },
+    {
+      "publisher": "SG Parliament",
+      "published": "2014-07-07",
+      "url": "https://www.sgparliament.com/debate/15173",
+      "scope": "Parliament heard that someone accessed three accounts to submit six fraudulent work permit applications. Investigators did not establish how the credentials were obtained or whether all 1,560 accounts were accessed.",
+      "role": "Authority statement"
+    },
+    {
+      "publisher": "The Business Times",
+      "published": "2014-07-07",
+      "url": "https://www.businesstimes.com.sg/incoming/no-vulnerabilities-singpass-system",
+      "scope": "Reporting on the review and proposed changes to sign-in safeguards.",
+      "role": "Original investigation"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2014-07-07",
+      "source": "https://www.sgparliament.com/debate/15173",
+      "text": "Parliament heard that the Ministry of Manpower had cancelled six fraudulent work permit applications made through three affected accounts."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -38,7 +58,7 @@
     "attributes": [
       "Possession"
     ],
-    "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/"
+    "source": "https://www.sgparliament.com/debate/15173"
   },
   "citations": {
     "disclosed": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
@@ -78,12 +98,50 @@
       "field": "geography",
       "reason": "The figure covers Singpass accounts in the national digital identity system. It does not establish where each person lives.",
       "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "source": "https://www.sgparliament.com/debate/15173",
+      "reason": "The minister’s reply and contemporaneous reporting explain the helpdesk investigation and subsequent findings."
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.1",
+      "source": "https://www.sgparliament.com/debate/15173",
+      "reason": "The July reply confirmed misuse of three accounts and cancellation of the applications."
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-24.1",
+      "source": "https://www.sgparliament.com/debate/15173",
+      "reason": "The minister confirmed misuse of three accounts. The larger figure still describes possible access."
+    },
+    {
+      "field": "status",
+      "edition": "2026-12-24.1",
+      "source": "https://www.sgparliament.com/debate/15173",
+      "reason": "The ministry confirmed misuse of three accounts. Exposure of sign-in details across the wider group remains uncertain."
+    },
+    {
+      "field": "assessment",
+      "edition": "2026-12-24.1",
+      "source": "https://www.sgparliament.com/debate/15173",
+      "reason": "The ministry confirmed misuse of three accounts. Exposure of sign-in details across the wider group remains uncertain."
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-24.1",
+      "source": "https://www.sgparliament.com/debate/15173",
+      "reason": "The ministry confirmed misuse of three accounts. Exposure of sign-in details across the wider group remains uncertain."
     }
   ],
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
-    "facts": {},
+    "facts": {
+      "information_source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/"
+    },
     "scale": {
       "band": "Unknown",
       "basis": "Possible number or upper bound",
@@ -96,7 +154,7 @@
     ],
     "exposure": "Possible exposure",
     "confidence": "Possible",
-    "source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
+    "source": "https://www.sgparliament.com/debate/15173",
     "information_source": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
     "severity": "Unassessed",
     "reason": "The record does not establish access to the personal data with enough certainty.",

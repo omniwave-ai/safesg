@@ -37,6 +37,13 @@
       "publisher": "PDPC",
       "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meisei-international-pte-ltd",
       "published": "2026-05-07"
+    },
+    {
+      "publisher": "Meisei International",
+      "url": "https://www.meisei.com.sg/files/5.%20Meisei%20Proposed%20Website%20Breach%20Notice%20110925.pdf",
+      "published": null,
+      "role": "Supporting document",
+      "scope": "The undated notice to former employees explains the older HR server’s role before the cloud migration and describes the company’s outreach."
     }
   ],
   "updates": [],
@@ -94,6 +101,12 @@
       "field": "geography",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meisei-international-pte-ltd",
       "reason": "Mostly former employees in the personnel system. The source gives no country breakdown for this group."
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "sources",
+      "reason": "Added Meisei’s explanation of the old HR server and how former staff could check their involvement. The notice has no publication date.",
+      "source": "https://www.meisei.com.sg/files/5.%20Meisei%20Proposed%20Website%20Breach%20Notice%20110925.pdf"
     }
   ],
   "geography": {

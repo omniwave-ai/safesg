@@ -2497,3 +2497,44 @@ test("Historical decisions separate complaints, service records and exposure fro
     assert.equal(after.get(id).disclosed, null);
   }
 });
+
+test("External follow-ups preserve affected groups, notice uncertainty and event IDs", () => {
+  const read = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = read("2026-12-23.1");
+  const after = read("2026-12-24.1");
+  const changed = new Set([
+    "0019", "0027", "0028", "0029", "1293", "2002", "2004",
+    "2005", "2009", "2013", "2018", "2019", "2028", "2030",
+    "2031", "2032", "3178", "3225", "3362", "3368", "5294",
+  ].map((id) => "SG-" + id));
+  assert.equal(after.size, 414);
+  for (const [id, old] of before) {
+    const r = after.get(id);
+    assert.equal(r.uuid, old.uuid);
+    if (!changed.has(id)) {
+      assert.deepEqual(r, old);
+      continue;
+    }
+    assert(r.sources.some((s) => !old.sources.some((o) => o.url === s.url)), id);
+    assert(r.revisions.some((v) => v.edition === "2026-12-24.1"), id);
+  }
+  const m1 = after.get("SG-2002");
+  assert.equal(m1.impact.unit, "customers");
+  assert.equal(m1.impact.value, 12);
+  assert.equal(m1.profile.scale.people, 12);
+  assert.equal(after.get("SG-2005").notified, "2017-09-07");
+  assert(after.get("SG-2005").information.includes("Account information"));
+  assert.equal(after.get("SG-0029").impact, null);
+  const tea = after.get("SG-2028");
+  assert.equal(tea.notified, null);
+  assert(tea.updates.some((u) => u.date === "2024-06-26"));
+  assert.equal(after.get("SG-2013").impact.value, 410);
+  assert.equal(after.get("SG-3225").impact.value, 5561);
+  assert.equal(after.get("SG-2030").notified, null);
+  assert.equal(after.get("SG-0028").disclosed, "2026-06-11");
+  assert(after.get("SG-2019").updates.some((u) => u.date === "2026-03-10"));
+  assert(after.get("SG-2032").updates.some((u) => u.date === "2014-07-07"));
+});

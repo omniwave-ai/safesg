@@ -39,9 +39,22 @@
       "published": "2017-04-03",
       "role": "Authority statement",
       "scope": "In a parliamentary reply MINDEF dated detection to 1 February and confirmed contact with 854 affected personnel."
+    },
+    {
+      "publisher": "CNA",
+      "published": "2017-02-28",
+      "url": "https://www.channelnewsasia.com/singapore/mindef-hit-targeted-cyber-attack-5767111",
+      "scope": "The ministry’s briefing covered the spread across camps, the checks on internet terminals and the timing of disclosure.",
+      "role": "Original investigation"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2017-04-03",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/",
+      "text": "MINDEF told Parliament that the intrusion preceded detection by weeks. It had contacted all 854 affected people."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -123,6 +136,18 @@
       "field": "geography",
       "reason": "The April figure covers the same service population as the February estimate.",
       "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "source": "https://www.channelnewsasia.com/singapore/mindef-hit-targeted-cyber-attack-5767111",
+      "reason": "The February briefing adds investigation details that can be compared with the later parliamentary reply."
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.1",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/",
+      "reason": "Added the parliamentary findings on timing and the final number contacted."
     }
   ],
   "geography": {

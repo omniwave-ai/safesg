@@ -31,7 +31,9 @@
     {
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach",
-      "published": "2021-03-05"
+      "published": "2021-03-05",
+      "role": "Original investigation",
+      "scope": "One group of members had membership numbers and tiers exposed. For a second group, the same records also identified members by name. The report explains how Star Alliance partners used these details."
     },
     {
       "publisher": "Singapore Airlines",
@@ -44,6 +46,13 @@
       "url": "https://www.channelnewsasia.com/singapore/sia-data-breach-krisflyer-pps-members-sita-cyber-attack-256896",
       "published": "2021-03-04",
       "publisher": "CNA"
+    },
+    {
+      "publisher": "ABC News (Australia)",
+      "url": "https://www.abc.net.au/news/2021-03-06/airline-it-provider-hacked-frequent-flyer-data-breached-sita/13223300",
+      "published": "2021-03-06",
+      "role": "Original investigation",
+      "scope": "A spokesperson for SITA’s parent company described how long some systems could be accessed before the company confirmed the seriousness of the incident."
     }
   ],
   "updates": [],
@@ -127,6 +136,12 @@
       "field": "geography",
       "source": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach",
       "reason": "The count covers airline loyalty members in a partner system. It gives no separate total for members based in Singapore."
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "sources",
+      "reason": "Added the access window reported by SITA’s parent company. The timing of access to individual membership records remains unknown.",
+      "source": "https://www.abc.net.au/news/2021-03-06/airline-it-provider-hacked-frequent-flyer-data-breached-sita/13223300"
     }
   ],
   "geography": {

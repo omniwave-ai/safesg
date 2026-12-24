@@ -751,34 +751,53 @@
     ]
   },
   "SG-0019": {
-    "revision": "adaef950984ccf7c00dabc62aa065cae9d575a23cfd01701d6f1f9163d851a4c",
+    "revision": "4c6e312788d3fbec93f7b43b797c668a011c9388bf688668ac4448a7310a7761",
     "uuid": "225bb3a4-be3a-5250-9bb2-e425cd6186ea",
     "facts": [
       {
         "kind": "signal",
-        "text": "Doctor Anywhere said it learned of the incident on 29 October. Its email included emergency contact information and bank account details among the types of information affected. An emergency contact could therefore appear in a record held for another person.",
+        "text": "Doctor Anywhere told customers it learnt on 29 October 2026 that someone had gained unauthorised access to its system. Its investigation extended beyond people who used the service for medical appointments. The company also held information for people who received health benefits through work.",
         "url": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
-        "locator": "The Straits Times, email to affected customers",
-        "heading": "The customer email described the data involved"
+        "locator": "Customer email and statement reported on 6 November",
+        "heading": "Company health benefits brought other people into the system"
       },
       {
         "kind": "finding",
-        "text": "The provider distinguished bank account details from payment card information. It said it had found no evidence of exposure of payment cards, passwords, login credentials or images of identity cards.",
-        "url": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
-        "locator": "The Straits Times, investigation findings"
-      },
-      {
-        "kind": "outcome",
-        "locator": "The Straits Times, Doctor Anywhere statement on Ensign InfoSecurity",
-        "text": "Doctor Anywhere said that by 30 October, an outside specialist had checked its repairs and confirmed that the security weaknesses identified during the investigation had been addressed.",
-        "url": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
-        "heading": "An independent check on the repairs"
+        "text": "HSBC Life Singapore explained the connection. It relied on Adept Health, part of the Doctor Anywhere group, to administer health services for corporate customers. The system held details about employees of those companies and their dependants. HSBC Life said its own systems remained secure.",
+        "url": "https://www.insurance.hsbc.com.sg/content/dam/hsbc/insn/documents/adept-health-cyber-incident-website-notice.pdf#page=1",
+        "locator": "Page 1, Adept Health and corporate customers"
       },
       {
         "kind": "response",
+        "text": "Doctor Anywhere brought in Ensign InfoSecurity to investigate. By 30 October the specialist had checked the fixes made by the company’s IT team and confirmed that they addressed the weaknesses identified. Doctor Anywhere also filed a police report and informed the Personal Data Protection Commission.",
         "url": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
-        "text": "Doctor Anywhere filed a police report and notified the PDPC. It said it was working to keep services running while informing those affected.",
-        "locator": "Doctor Anywhere’s response"
+        "locator": "Doctor Anywhere statement on Ensign InfoSecurity and reporting",
+        "heading": "The administrator contacted insurers"
+      },
+      {
+        "kind": "impact",
+        "text": "Income Insurance said Adept Health alerted it on 2 November. Income began checking which information was involved and notified the authorities. Its list of possible exposures included emergency contacts, policy details and bank account numbers. An emergency contact’s details could appear in someone else’s record.",
+        "url": "https://www.income.com.sg/about-us/corporate-information/advisory/adept-health-cyber-incident",
+        "locator": "Opening paragraphs on notification and possible fields"
+      },
+      {
+        "kind": "impact",
+        "text": "HSBC Life’s 6 November notice described a further possibility for some of its members. Details submitted with a claim could identify a clinic, an appointment date, a diagnosis or medication. The combination of fields varied from person to person.",
+        "url": "https://www.insurance.hsbc.com.sg/content/dam/hsbc/insn/documents/adept-health-cyber-incident-website-notice.pdf#page=1",
+        "locator": "Page 1, fields that varied by individual",
+        "heading": "A claim could reveal details of a visit"
+      },
+      {
+        "kind": "finding",
+        "text": "The same notice said investigators had found no evidence that medical records, payment cards, login credentials or images of identity documents had been compromised. The distinction matters because a claim alone can describe treatment a person received.",
+        "url": "https://www.insurance.hsbc.com.sg/content/dam/hsbc/insn/documents/adept-health-cyber-incident-website-notice.pdf#page=1",
+        "locator": "Page 1, Adept Health’s assessment of medical records"
+      },
+      {
+        "kind": "outcome",
+        "text": "On 12 November the Ministry of Health included Doctor Anywhere in a review of several healthcare incidents. It said patient care had continued and it knew of no unauthorised access to patient health records. It was still following up with the organisations involved.",
+        "url": "https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+        "locator": "12 November statement, paragraphs 1–3"
       }
     ]
   },
@@ -1103,51 +1122,76 @@
     ]
   },
   "SG-0027": {
-    "revision": "558e68a9f265e9120b8cb209003e155a3d3b5b3784c7b3c4cd7dc8dd45befa1a",
+    "revision": "269b2ea34cb6e0c6048ebf9bc13e1c988082f84356cdeca20efa57301d8f7b70",
     "uuid": "29431072-044b-51ae-b548-75d4b540bbb1",
     "facts": [
       {
         "kind": "signal",
-        "locator": "The Straits Times, SLA’s 3 July statement",
-        "text": "IBM alerted the land authority. The supplier managed the environment used to develop and test changes to both the land registration and document lodgement systems.",
-        "url": "https://www.straitstimes.com/singapore/data-of-70000-people-compromised-after-cybersecurity-incident-involving-sla-vendor-and-its-cloud",
-        "heading": "A test environment contained real property records"
+        "text": "IBM alerted the Singapore Land Authority (SLA) to unauthorised access in a cloud environment it managed. IBM supported two services for recording land titles and submitting property documents. It used a separate system to develop changes and test how the services worked together.",
+        "url": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/",
+        "locator": "SLA statement, paragraphs 1–2",
+        "heading": "The alert came from a system used for testing"
       },
       {
         "kind": "finding",
-        "url": "https://www.straitstimes.com/singapore/data-of-70000-people-compromised-after-cybersecurity-incident-involving-sla-vendor-and-its-cloud",
-        "text": "The test dataset dated back to 1998. SLA expected it to contain only simulated or anonymised records, but the data had been updated over the years and included real personal details.",
-        "locator": "SLA’s explanation of the test data"
+        "text": "A dataset created in 1998 for major tests had been updated periodically over the years. It was supposed to contain invented examples and records stripped of information that could identify real people. The date describes when the test collection began. It cannot tell us when the intruder gained access.",
+        "url": "https://www.mlaw.gov.sg/newsroom/news/oral-answer-by-senior-minister-of-state-for-law-mr-murali-pillai-on-the-singapore-land-authority-data-security-incident/",
+        "locator": "Minister’s reply, origin and purpose of the dataset"
       },
       {
-        "kind": "finding",
-        "text": "The review found names, identity numbers and property addresses for about 70,000 people. A test entry could therefore link a real individual to a specific property. The age of the dataset did not establish when anyone first gained unauthorised access.",
-        "url": "https://www.straitstimes.com/singapore/data-of-70000-people-compromised-after-cybersecurity-incident-involving-sla-vendor-and-its-cloud",
-        "locator": "The Straits Times, SLA statement on the testing dataset"
+        "kind": "impact",
+        "text": "When SLA examined the test data, it found names, NRIC numbers and property addresses for about 70,000 people. A test entry could therefore connect an identifiable person with a particular property. SLA said the live ownership and lodgement records in its operational systems remained secure.",
+        "url": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/",
+        "locator": "SLA statement, paragraphs 2–3"
       },
       {
         "kind": "unknown",
-        "text": "SLA said it was investigating how personal information had entered the dataset without being anonymised. It also said the data was encrypted, without explaining how the intruder obtained it. The authority identified the people in the dataset and began contacting them.",
+        "text": "SLA said most of the addresses were no longer where those people lived. It also said the data was encrypted. Its account left open how the intruder obtained the personal information.",
         "url": "https://www.straitstimes.com/singapore/data-of-70000-people-compromised-after-cybersecurity-incident-involving-sla-vendor-and-its-cloud",
-        "locator": "The Straits Times, anonymisation and encryption",
-        "heading": "Two questions remained open"
+        "locator": "SLA’s comments on encryption and historical addresses",
+        "heading": "SLA traced the people in the old records"
+      },
+      {
+        "kind": "response",
+        "text": "IBM revoked access associated with the testing environment. SLA identified the people in the dataset and began contacting them. It filed a police report, notified the Personal Data Protection Commission and worked with IBM, GovTech and the Cyber Security Agency of Singapore.",
+        "url": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/",
+        "locator": "SLA statement, paragraphs 4–6"
+      },
+      {
+        "kind": "finding",
+        "text": "In Parliament on 5 August, Senior Minister of State for Law Murali Pillai explained why the 2025 audit had missed the incomplete anonymisation. A risk assessment in late 2024 had set the priorities. Auditors focused on how the cloud was secured, who had elevated access and how outside providers were managed.",
+        "url": "https://openhansard.sg/reports/oral-answer-4176",
+        "locator": "Supplementary reply on the late 2024 risk assessment",
+        "heading": "Why the 2025 audit missed the real data"
+      },
+      {
+        "kind": "outcome",
+        "text": "SLA had since checked its other systems and found no similar problem. Asked whether future audits would examine the data itself regularly, the minister said that could be considered after the investigation. Any contractual action would depend on establishing who was responsible.",
+        "url": "https://openhansard.sg/reports/oral-answer-4176",
+        "locator": "Reply on contractual action and supplementary questions on other systems"
       }
     ]
   },
   "SG-0028": {
-    "revision": "1da9e0ddb3808272ae692e46e30b6cdf62059663b3dd6b3fe749d7bf5c612345",
+    "revision": "de8af3ba28da577507a634bf16f5801bcbcf4cd36feffc6d6e3494979555ba52",
     "uuid": "8262ee0a-841f-5f2a-9f20-7564460979cf",
     "facts": [
       {
         "kind": "signal",
-        "text": "Reports of a possible theft appeared on 11 June. The operator runs schools across several countries, so reports about the group could not establish how many pupils at a particular Singapore campus were involved.",
-        "url": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391",
-        "locator": "CNA, June reporting and group statement",
-        "heading": "Reports appeared before the operator’s statement"
+        "text": "The Straits Times learnt of the incident on 10 June. That day, the PDPC told the newspaper it would investigate. The allegations concerned records of students, parents and staff across a school group operating in 11 countries.",
+        "url": "https://www.straitstimes.com/singapore/pdpc-to-investigate-cyber-security-incident-at-global-schools-group",
+        "locator": "Opening paragraphs and description of the school group",
+        "heading": "The regulator heard about the incident before the first public reports"
       },
       {
         "kind": "response",
-        "text": "On 17 June the group said outside specialists had helped it respond. It reported that it had restored the systems and notified regulators and law enforcement. Its assessment of the impact was still under way.",
+        "text": "On 11 June the group told the newspaper that outside specialists had helped contain the incident. It had restored the affected systems and notified regulators and law enforcement.",
+        "url": "https://www.straitstimes.com/singapore/pdpc-to-investigate-cyber-security-incident-at-global-schools-group",
+        "locator": "Group spokesperson’s reply on 11 June"
+      },
+      {
+        "kind": "response",
+        "text": "When the group spoke to CNA on 17 June, it was still working out who might have been affected.",
         "url": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391",
         "locator": "CNA, 17 June response from Global Schools Group"
       },
@@ -1161,40 +1205,40 @@
       {
         "kind": "unknown",
         "url": "https://www.channelnewsasia.com/singapore/cyberattack-global-schools-data-leak-breach-hacking-fulcrumsec-6176391",
-        "text": "The PDPC confirmed it was investigating. Reports describing particular student or staff files relied on attackers’ claims, which the regulator’s announcement did not verify.",
+        "text": "Claims about the files came from the alleged attackers. Neither the group nor the regulator confirmed how many students at any Singapore campus had records involved.",
         "locator": "PDPC response to CNA on 17 June"
       }
     ]
   },
   "SG-0029": {
-    "revision": "a187ff8cbbeceb44caf4197284315f712bcebd766981371eb78998a10a9fdf64",
+    "revision": "3ddc6dd6a95acf362675a5f388384b680dfbdc0e9634763b7dfe877f2006600d",
     "uuid": "46202a0c-5dbd-516b-b993-12f3600ed71d",
     "facts": [
       {
         "kind": "signal",
-        "text": "The preschool operator wrote to parents and guardians on 1 June after its student management provider raised the alarm. The letter warned families of possible exposure while the operator was still trying to establish whether anyone had seen pupil information.",
+        "text": "LittleLives alerted PCF Sparkletots that someone had accessed part of its pupil management system. PCF wrote to parents and guardians on 1 June. The next day it said the access had been contained, but it could not confirm whether anyone had viewed, downloaded or misused pupil data.",
         "url": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information",
-        "locator": "The Straits Times, 1 June letter to parents",
-        "heading": "A vendor alerted the preschool operator"
-      },
-      {
-        "kind": "response",
-        "url": "https://www.straitstimes.com/singapore/no-banking-details-leaked-in-pcf-sparkletots-pre-school-data-security-incident",
-        "text": "LittleLives investigated the extent of the breach and kept the preschool operator updated while it communicated with parents.",
-        "locator": "Update on the supplier investigation"
+        "locator": "The Straits Times, 1 June letter and 2 June response",
+        "heading": "Two preschool providers received alerts"
       },
       {
         "kind": "finding",
-        "locator": "The Straits Times, PCF clarification on LittleLives",
-        "text": "PCF explained why the data exposure had limits. A separate system held pupils’ photos and development records, and LittleLives did not store them.",
-        "url": "https://www.straitstimes.com/singapore/no-banking-details-leaked-in-pcf-sparkletots-pre-school-data-security-incident",
-        "heading": "Where the preschool kept photos mattered"
+        "text": "With help from outside forensic specialists, LittleLives traced the incident to data relating to two preschool providers in Singapore. It said it had notified both and had found no evidence at that stage that other clients’ data was affected. Its notice gave no figure for pupils or families.",
+        "url": "https://web.archive.org/web/20260814193626/https://www.littlelives.com/community-events/press/security-announcement",
+        "locator": "LittleLives, Security Incident Announcement updated 2 June, opening paragraph"
       },
       {
         "kind": "finding",
-        "text": "The later update also ruled out banking details. The distinction mattered for parents who used several preschool services. The information at issue was what the student management provider held, even if the family had given the preschool other records.",
+        "text": "PCF’s letter listed pupils’ names and identification details, class and centre information, and contact details for parents or guardians. On 7 June, PCF said investigators had traced the access to a compromised account used by LittleLives.",
         "url": "https://www.straitstimes.com/singapore/no-banking-details-leaked-in-pcf-sparkletots-pre-school-data-security-incident",
-        "locator": "The Straits Times, 7 June update on separate systems"
+        "locator": "The Straits Times, 7 June statement and list from the letter to parents",
+        "heading": "Which records PCF kept elsewhere"
+      },
+      {
+        "kind": "finding",
+        "text": "PCF kept pupils’ photographs and developmental records on a separate system. LittleLives did not store those records. PCF also said no banking details had been compromised.",
+        "url": "https://www.straitstimes.com/singapore/no-banking-details-leaked-in-pcf-sparkletots-pre-school-data-security-incident",
+        "locator": "The Straits Times, separate storage and banking details"
       }
     ]
   },
@@ -2963,15 +3007,21 @@
     ]
   },
   "SG-1293": {
-    "revision": "0abc86c907781c9acbd506167d0d44fb52fbc4e75c4ca35c53042993e4b05eec",
+    "revision": "f49dab5c2579041570f77a64304367ebfa1235702b602e60209213fc98490e04",
     "uuid": "9a1ded33-6d7c-58d4-a775-df281b9944a6",
     "facts": [
       {
-        "kind": "finding",
-        "text": "Meisei identified a compromised remote access account as the likely starting point. The intruder went on to encrypt personnel files on an older HR server.",
-        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meisei-international-pte-ltd",
-        "locator": "PDPC undertaking, Background",
+        "kind": "signal",
+        "text": "Meisei had moved its human resources work to the cloud. The server that used to run the old system was still there. In a notice to former employees, Meisei said it detected ransomware on that server on 11 August 2025.",
+        "url": "https://www.meisei.com.sg/files/5.%20Meisei%20Proposed%20Website%20Breach%20Notice%20110925.pdf",
+        "locator": "Legacy HR System Incident, paragraphs 1–2",
         "heading": "The attack reached a retired server"
+      },
+      {
+        "kind": "finding",
+        "text": "Meisei identified a compromised remote access account as the likely starting point. The intruder went on to encrypt the personnel files.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meisei-international-pte-ltd",
+        "locator": "PDPC undertaking, Background"
       },
       {
         "kind": "finding",
@@ -2988,7 +3038,13 @@
       },
       {
         "kind": "response",
-        "text": "Meisei disconnected and reformatted that server, expanded monitoring on active devices and notified those affected.",
+        "text": "Meisei said it was trying to reach affected people directly where possible. It also invited former staff to ask its data protection officer whether their records were involved. At that early stage the company had seen no sign of misuse.",
+        "url": "https://www.meisei.com.sg/files/5.%20Meisei%20Proposed%20Website%20Breach%20Notice%20110925.pdf",
+        "locator": "Legacy HR System Incident, paragraphs 3–5"
+      },
+      {
+        "kind": "response",
+        "text": "The PDPC’s account records that Meisei disconnected and reformatted the server, expanded monitoring on active devices and notified those affected.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meisei-international-pte-ltd",
         "locator": "PDPC undertaking, Remedial Actions",
         "heading": "Meisei took the old system offline"
@@ -3348,34 +3404,40 @@
     ]
   },
   "SG-2002": {
-    "revision": "a1076a3a06a4659b22858f3b634b19ab27002722b444ed74e0997086984fcd97",
+    "revision": "2bd200fa22ef8f40f7443fc05ac5727f80ca899fe436cea1d6c695dd6c2def2d",
     "uuid": "4edfde46-26fa-5f45-8adc-dd5e7584fe02",
     "facts": [
       {
-        "kind": "finding",
-        "text": "The problem surfaced when M1 opened online pre-orders for new iPhones. M1 traced the mix-up to the way its website used browser cookies to recognise customers.",
-        "url": "https://www.marketing-interactive.com/m1-apologises-data-breach",
-        "locator": "Marketing-Interactive, M1 explanation of sign-in error",
-        "heading": "Heavy demand exposed a different problem"
+        "kind": "signal",
+        "text": "On 15 September 2014, M1 received a warning about its website and suspended online pre-orders for the new iPhones while it investigated.",
+        "url": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident",
+        "locator": "HardwareZone, alert and suspension of orders",
+        "heading": "Why M1 stopped taking orders"
       },
       {
         "kind": "finding",
-        "text": "Customers also reported trouble reaching the site during heavy demand. The privacy issue was more specific. Information used to recognise a returning visitor could cause the site to display someone else’s details. M1 reported 12 instances of unauthorised access.",
+        "text": "Heavy demand had made the site hard to reach. The privacy problem arose in a different part of the website. M1 relied on information stored in a visitor’s browser to recognise the customer, and its checks could allow one visitor to see another customer’s details.",
         "url": "https://www.marketing-interactive.com/m1-apologises-data-breach",
-        "locator": "Marketing-Interactive, account of the pre-order launch"
+        "locator": "Marketing-Interactive, pre-order launch and M1’s explanation"
+      },
+      {
+        "kind": "impact",
+        "text": "HardwareZone reported that M1’s preliminary investigation identified one case of unauthorised access involving 12 customers. The information included names and addresses. The same problem did not expose credit card or bank account details.",
+        "url": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident",
+        "locator": "HardwareZone, preliminary findings on customer records",
+        "heading": "One case involved 12 customers"
       },
       {
         "kind": "response",
+        "text": "M1 installed a fix and began contacting affected customers. It reopened iPhone 6 and 6 Plus pre-orders on Tuesday.",
         "url": "https://www.marketing-interactive.com/m1-apologises-data-breach",
-        "text": "M1 said it developed and installed a fix immediately, then began contacting the customers involved.",
-        "locator": "M1’s explanation of the fix",
-        "heading": "Pre-orders resumed after the repair"
+        "locator": "Marketing-Interactive, resumption and customer contact"
       },
       {
         "kind": "response",
-        "text": "M1 resumed pre-orders for the iPhone 6 and 6 Plus on Tuesday. It also announced plans for additional protection around the information its site stored in customers’ browsers.",
-        "url": "https://www.marketing-interactive.com/m1-apologises-data-breach",
-        "locator": "Marketing-Interactive, M1 response and resumption"
+        "text": "By 17 September, one independent specialist had begun testing the repaired website. M1 planned to have a second specialist check the fix as well.",
+        "url": "https://www.hardwarezone.com.sg/mobile/telco/tech-news-m1-releases-preliminary-findings-its-investigation-website-security-incident",
+        "locator": "HardwareZone, independent tests after the fix"
       }
     ]
   },
@@ -3412,66 +3474,97 @@
     ]
   },
   "SG-2004": {
-    "revision": "893b33e6126f6d8a49ad3d267704c11d84c4be6b2051a3fc9e223a77c2838987",
+    "revision": "e9b41fed0c6e6d06fbf3ef25d66844eebc684086993ebe3df28504b65c604260",
     "uuid": "6f150525-a136-5d44-b06e-a567ea4644a5",
     "facts": [
       {
         "kind": "finding",
-        "text": "The affected service provided internet access for personal use at military premises. It held the details needed to manage those accounts. Classified work took place on a separate system.",
+        "text": "When national servicemen returned to camp for training, they could use I-net for personal matters or to keep up with civilian work. The service needed some information about each user to manage their account. That left a collection of personal records on a network designed to give people internet access.",
+        "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/",
+        "locator": "Parliamentary reply, description of I-net and in-camp use",
+        "heading": "An internet service for people in camp held their personal details"
+      },
+      {
+        "kind": "impact",
+        "text": "An intruder stole NRIC numbers, telephone numbers and dates of birth from I-net. MINDEF said the physical separation between that service and its internal systems prevented the intruder from reaching classified military information.",
         "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
-        "locator": "MINDEF, 28 February 2017, description of I-net",
-        "heading": "A separate internet service for personnel"
+        "locator": "28 February release, personal data and network separation"
       },
       {
         "kind": "signal",
-        "text": "When MINDEF detected the breach in February 2017 it disconnected the affected server. Investigators then examined the wider I-net service to determine how far the intruder had reached.",
-        "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
-        "locator": "MINDEF, 28 February release, initial containment"
-      },
-      {
-        "kind": "response",
-        "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
-        "text": "MINDEF extended its investigation to other defence and armed forces computer systems as a precaution, even though it had detected no breach in those systems.",
-        "locator": "MINDEF’s account of the investigation",
-        "heading": "Why investigators checked other networks"
+        "text": "MINDEF detected the breach on 1 February 2017 and took the affected server offline. Its subsequent examination showed that the intrusion had taken place weeks earlier. Investigators found signs that the intruder had tried to conceal both the activity and its purpose.",
+        "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/",
+        "locator": "Parliamentary reply, forensic findings on the affected server",
+        "heading": "The intrusion had gone unnoticed for weeks"
       },
       {
         "kind": "finding",
-        "text": "The ministry considered the operation carefully planned and raised the possibility that the attacker wanted official secrets. It did not establish that motive. The classified network was physically separate and had no internet connection. The personal information on I-net was still exposed.",
+        "text": "The affected users came from different camps. Investigators ruled out the thousands of dedicated I-net terminals at military premises across Singapore as the starting point of the attack. They examined the entire I-net service and widened the checks to other defence systems.",
+        "url": "https://www.channelnewsasia.com/singapore/mindef-hit-targeted-cyber-attack-5767111",
+        "locator": "28 February briefing, David Koh on terminals and affected users"
+      },
+      {
+        "kind": "response",
+        "text": "The Cyber Security Agency of Singapore and GovTech also checked other government systems. MINDEF said those checks had uncovered no other breaches by the time of its announcement.",
         "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
-        "locator": "MINDEF, 28 February release, assessment of the attack"
+        "locator": "28 February release, checks by CSA and GovTech"
+      },
+      {
+        "kind": "finding",
+        "text": "When MINDEF went public on 28 February, it explained that it needed time to investigate while protecting operations. Officials described the attack as carefully planned. They declined to identify a country or group behind it.",
+        "url": "https://www.channelnewsasia.com/singapore/mindef-hit-targeted-cyber-attack-5767111",
+        "locator": "Briefing on disclosure timing and attribution",
+        "heading": "MINDEF explained the delay in going public"
+      },
+      {
+        "kind": "response",
+        "text": "The ministry kept internet access available in camps. It asked affected users to change passwords on other services if those passwords included any of the stolen details and to report unusual use of their information.",
+        "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/28feb17_nr/",
+        "locator": "28 February release, precautions and continued service"
+      },
+      {
+        "kind": "outcome",
+        "text": "By 3 April, MINDEF had contacted all 854 people whose information was stolen. It told Parliament that the investigation was continuing and further findings would remain confidential for security reasons.",
+        "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/03apr17_ps/",
+        "locator": "3 April reply, final paragraphs on notification and investigation"
       }
     ]
   },
   "SG-2005": {
-    "revision": "bca24d276601d673299ef06ea5a3f27dcc9b442d9f1d76f4ddd570c74f3db011",
+    "revision": "bd5dc118102ac01a3dcec23351ac3f6aa1a3626f0993fc72a56ac2aa87733201",
     "uuid": "c6549f05-0766-51b1-af8e-adfd09e5c7d8",
     "facts": [
       {
         "kind": "finding",
-        "text": "AXA identified three affected fields on its health portal. They were email addresses, mobile numbers and dates of birth. The insurer said the information taken did not include names, identity numbers or home addresses. The portal’s purpose alone did not indicate which details had been stolen.",
+        "text": "AXA wrote to current and former customers after someone stole information from its health portal. The Straits Times reported that the customer email identified email addresses, mobile numbers and dates of birth among the details exposed.",
         "url": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
-        "locator": "The Straits Times, 7 September, customer email",
-        "heading": "A health portal held contact information"
+        "locator": "The Straits Times, 7 September customer email",
+        "heading": "What a policy number could reveal"
+      },
+      {
+        "kind": "finding",
+        "text": "The Business Times also listed the policy number for the health plan the customer had bought. AXA ruled out exposure of names, identity numbers, home addresses, bank details, health status and claims history.",
+        "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached",
+        "locator": "The Business Times, opening account of the customer alert and exclusions"
+      },
+      {
+        "kind": "impact",
+        "text": "A message quoting a genuine policy number could sound like a legitimate enquiry from the insurer. AXA warned customers to watch for attempts to trick them into giving away more information.",
+        "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached",
+        "locator": "The Business Times, phishing advisory and expert comment on policy numbers"
       },
       {
         "kind": "response",
-        "text": "The insurer said it emailed most of the affected people on 7 September and expected to reach the remainder by the next day. A message using someone’s real birth date could sound convincing even without their insurance history.",
+        "text": "AXA emailed most affected customers on 7 September and expected to contact the rest by the following day. It also filed a police report.",
         "url": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
-        "locator": "The Straits Times, September notifications",
-        "heading": "Current and former customers received warnings"
+        "locator": "The Straits Times, notification schedule and police report",
+        "heading": "The insurer secured the portal"
       },
       {
         "kind": "response",
-        "url": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
-        "text": "AXA filed a police report and warned customers that someone could use their contact information to impersonate a trusted sender.",
-        "locator": "Insurer’s response"
-      },
-      {
-        "kind": "unknown",
-        "text": "AXA said the health portal was secure again and a wider review was underway. It did not say when the attack happened or when it discovered it.",
-        "url": "https://www.straitstimes.com/singapore/axa-data-breach-affects-5400-singapore-customers",
-        "locator": "The Straits Times, AXA chief executive’s response"
+        "text": "AXA’s chief executive said the portal was secure again and a review of the company’s systems was under way. The Monetary Authority of Singapore said it was investigating and had asked AXA to review its IT security and fix any gaps.",
+        "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/policyholders-data-axas-health-portal-breached",
+        "locator": "The Business Times, statements by AXA’s chief executive and MAS"
       }
     ]
   },
@@ -3663,34 +3756,53 @@
     ]
   },
   "SG-2009": {
-    "revision": "a758152b06fd70a559e980cc59b8ac0c3f8d30ff098e68c7086a4c13bbde5121",
+    "revision": "b6be24c56588300f2144c895bf37e303b1b0ddd552080d4501e1a1a19fa53bfa",
     "uuid": "5497d06a-cf98-57d0-bf37-6a6f2b858faa",
     "facts": [
       {
         "kind": "signal",
-        "text": "The Cyber Security Agency received an email suggesting that someone had compromised the association’s membership database. Its response team did not disclose when the email arrived. The date the association itself learned of the theft is clearer.",
-        "url": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
-        "locator": "CNA, SingCERT account of the tip-off",
-        "heading": "An email alerted the national response team"
-      },
-      {
-        "kind": "signal",
-        "url": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
-        "text": "The association said it first learnt of the theft from the Cyber Security Agency on 25 July 2018. It then took its membership database offline.",
-        "locator": "Interview with the association’s president"
+        "text": "On 24 July 2018 the Cyber Security Agency of Singapore (CSA) received an email warning that someone might have compromised the membership database of the Securities Investors Association (Singapore). CSA officers alerted the association the following day. The information in question went back five years.",
+        "url": "https://sias.org.sg/latest-updates/press-statement-update-on-sias-data-breach/",
+        "locator": "26 July statement, opening account of the tip",
+        "heading": "A tip arrived years after the theft"
       },
       {
         "kind": "finding",
-        "text": "The copied information dated to a theft in 2013 involving about 70,000 members. SIAS said it had a firewall in place and had not suspected a breach. Its account puts the five-year gap between the theft and its discovery by the association.",
+        "text": "SIAS told members that someone had copied personal details in 2013. The records were still in place and had neither been altered nor deleted. A member checking an entry could therefore find everything as they had left it even though someone else had a copy.",
         "url": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396",
-        "locator": "CNA, SIAS account of the theft",
-        "heading": "The delay was in discovery"
+        "locator": "Account of the SIAS email to members"
+      },
+      {
+        "kind": "impact",
+        "text": "The association’s president said the information included names, identity numbers, home and email addresses and telephone numbers. Reaching everyone took time because many older members did not use email.",
+        "url": "https://www.straitstimes.com/singapore/database-of-securities-investors-association-singapore-hacked-in-2013-csa",
+        "locator": "Interview with the SIAS president on the fields and notifications"
+      },
+      {
+        "kind": "finding",
+        "text": "The Singapore Computer Emergency Response Team asked SIAS to verify the report and pointed out weaknesses in the design of its website. The team also ruled out a connection to the SingHealth incident announced days earlier.",
+        "url": "https://www.straitstimes.com/singapore/database-of-securities-investors-association-singapore-hacked-in-2013-csa",
+        "locator": "SingCERT comments on the tip and the website",
+        "heading": "Investigators examined the membership website"
       },
       {
         "kind": "unknown",
-        "locator": "CNA, Singapore Computer Emergency Response Team comments",
-        "text": "The response team alerted SIAS to weaknesses in its website design. It described those weaknesses as a possible route into the system without establishing how the theft occurred.",
-        "url": "https://www.channelnewsasia.com/singapore/data-70000-sias-members-stolen-in-2013-5728396"
+        "text": "SIAS said the membership sign-in page might have allowed an outsider to retrieve information from the database. The association was still working with its technology provider to investigate. Its statement described a possible route and left the original cause unresolved.",
+        "url": "https://sias.org.sg/latest-updates/press-statement-update-on-sias-data-breach/",
+        "locator": "Opening paragraph on the possible route into the database"
+      },
+      {
+        "kind": "response",
+        "text": "SIAS took down the website and disconnected the database. It began checking the site for malicious software before moving any data. On 26 July it said it planned to launch a replacement website within two days and keep the membership database on a separate computer with no internet connection.",
+        "url": "https://sias.org.sg/latest-updates/press-statement-update-on-sias-data-breach/",
+        "locator": "Containment measures 1–4",
+        "heading": "The replacement website would have no link to member records"
+      },
+      {
+        "kind": "outcome",
+        "text": "Members could register for workshops and courses by telephone or email during the interruption. SIAS said it had received no reports of harm from members since 2013, while acknowledging that some consequences might still be unknown.",
+        "url": "https://sias.org.sg/latest-updates/press-statement-update-on-sias-data-breach/",
+        "locator": "Closing paragraphs on member feedback and registrations"
       }
     ]
   },
@@ -3843,7 +3955,7 @@
     ]
   },
   "SG-2013": {
-    "revision": "053bf94f34b15642c3573ba7be3837949e8652d4d74b15862b3061cfd215caef",
+    "revision": "3204f4552991f1432066f65331bb0c0b2d4f766ade20e4b5add8c7f0add7dc82",
     "uuid": "7615a17d-2fd7-50c2-91dc-9f9cb9336f30",
     "facts": [
       {
@@ -3855,10 +3967,10 @@
       },
       {
         "kind": "response",
-        "text": "IKEA said staff were trying to warn customers quickly when they sent an internal draft to half of the recipients. The first error concerned the recipient list. The second concerned which version of the apology went out.",
-        "url": "https://www.straitstimes.com/singapore/ikea-says-sorry-for-customer-data-breach",
-        "locator": "The Straits Times, IKEA explanation of the draft",
-        "heading": "A second mistake followed during notification"
+        "text": "As staff rushed to tell customers what had happened, a second mistake followed. An employee sent a draft of the apology to 190 people, an IKEA spokesperson said. That figure counts recipients of the draft. The 410 addresses were visible in the original promotion.",
+        "url": "https://www.marketing-interactive.com/ikea-singapore-apologises-for-leaking-customers-email-ids-in-edm",
+        "locator": "IKEA spokesperson’s explanation of the second mailing",
+        "heading": "A draft apology reached 190 people"
       },
       {
         "kind": "response",
@@ -4113,7 +4225,7 @@
     ]
   },
   "SG-2018": {
-    "revision": "3b520ea669c2e8d2590929f0d76969133fe5c288d5325decfef796d64927995c",
+    "revision": "aaafdf95b0a739b194bcd986e67659a708ae288e0cb898838025db2e60338c9e",
     "uuid": "be73a8c5-4e72-55ca-8f96-4c7c03674cf6",
     "facts": [
       {
@@ -4128,6 +4240,12 @@
         "text": "A member flying with a partner airline could receive benefits based on their tier. To verify that status, airlines in the alliance needed a small set of membership details about one another’s customers. That arrangement put a copy of the relevant data outside Singapore Airlines’ own systems.",
         "url": "https://www.straitstimes.com/singapore/transport/data-of-580000-sia-customers-leaked-in-security-breach",
         "locator": "The Straits Times, explanation of Star Alliance data sharing"
+      },
+      {
+        "kind": "finding",
+        "text": "A spokesperson for SITA’s parent company said the intruders had access to some systems for up to a month before the company confirmed the seriousness of the incident on 24 February. SITA did not say when the intruders could have seen any particular KrisFlyer record.",
+        "url": "https://www.abc.net.au/news/2021-03-06/airline-it-provider-hacked-frequent-flyer-data-breached-sita/13223300",
+        "locator": "SITA spokesperson’s account of the period before 24 February"
       },
       {
         "kind": "impact",
@@ -4145,34 +4263,60 @@
     ]
   },
   "SG-2019": {
-    "revision": "5e08bcc1e6c22fd7a3379824123be38c09c03fa0d2f06a8b9653e8e73597d7fc",
+    "revision": "38977c98cc2b9eacb8aad3bc588979a9c4299db1ef081ac1cab0e95b7ac8962b",
     "uuid": "00c9efa6-e699-5d50-bee1-d6b878e1fa08",
     "facts": [
       {
         "kind": "finding",
-        "text": "UOB suspected a scammer had persuaded an employee to disclose the information. The customers held Singapore accounts, and the bank said their account numbers were not disclosed.",
-        "url": "https://www.channelnewsasia.com/singapore/information-1166-uob-customers-leaked-after-employee-allegedly-falls-impersonation-scam-5647616",
-        "locator": "CNA, UOB preliminary findings",
-        "heading": "The initial investigation pointed to impersonation"
+        "text": "In March 2021, two people claiming to be police officers in China contacted a junior officer in UOB’s mortgage department. One asked her to help with an investigation by finding Chinese nationals who banked with UOB. The prosecution said she feared she was under investigation herself and could lose her job.",
+        "url": "https://www.channelnewsasia.com/singapore/uob-bank-former-employee-disclose-1000-customer-details-scam-5400896",
+        "locator": "Prosecution account of the March 2021 calls",
+        "heading": "A caller asked a mortgage officer for help"
       },
       {
         "kind": "finding",
-        "text": "The bank said an employee appeared to have been deceived by someone posing as Chinese police. The affected customers were Chinese nationals with accounts in Singapore. For some customers the balance information indicated whether their funds exceeded a particular sum, rather than giving an exact amount.",
+        "text": "The officer could look up customers to sell home loans and help existing borrowers. That gave her a view of sensitive details, including account numbers and balances. The bank limited use of the database to her work and required her to keep those details confidential.",
+        "url": "https://www.straitstimes.com/singapore/courts-crime/jail-for-former-uob-employee-who-gave-scammer-data-on-over-1000-customers",
+        "locator": "Court documents on the officer’s duties and access"
+      },
+      {
+        "kind": "finding",
+        "text": "She searched for common Chinese surnames and opened individual profiles to check nationality. She copied names, identification numbers, balances and phone numbers into a spreadsheet. Once she had gathered 50 to 100 entries, she photographed the sheet and sent the pictures by WhatsApp. The caller also asked about specific customers and received screenshots of their profiles.",
+        "url": "https://www.channelnewsasia.com/singapore/uob-bank-former-employee-disclose-1000-customer-details-scam-5400896",
+        "locator": "Trial evidence on searches, spreadsheets and screenshots",
+        "heading": "The officer sent photographs in batches"
+      },
+      {
+        "kind": "impact",
+        "text": "UOB said the customers had Singapore accounts. Their account numbers stayed private. In some cases the information sent about a balance showed only whether it exceeded a particular sum.",
         "url": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
-        "locator": "UOB, 7 May 2021, preliminary findings"
+        "locator": "UOB notice, page 1, opening paragraphs"
+      },
+      {
+        "kind": "signal",
+        "text": "After reading about a similar scam, the officer called the Shanghai police herself. She realised she had been deceived and reported what happened to the Singapore police on 22 April 2021.",
+        "url": "https://www.channelnewsasia.com/singapore/uob-bank-former-employee-disclose-1000-customer-details-scam-5400896",
+        "locator": "Judge’s account of the verification call and police report",
+        "heading": "A news report prompted her to check"
       },
       {
         "kind": "response",
-        "text": "UOB disabled online and mobile banking for the affected customers and wrote to them about restoring access securely. It increased account monitoring and set a S$1 threshold for text alerts about online transfers. These precautions addressed the risk of further scams.",
+        "text": "UOB suspended her and disabled online and mobile banking for the affected customers. It wrote to them about restoring access, increased monitoring and set the threshold for text alerts on online transfers to S$1.",
         "url": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
-        "locator": "UOB, measures to protect customers",
-        "heading": "The bank restricted digital access"
+        "locator": "UOB notice, page 1, measures for affected customers"
       },
       {
-        "kind": "response",
-        "url": "https://www.uobgroup.com/web-resources/uobgroup/pdf/newsroom/2021/UOB-customer-accounts-compromised.pdf",
-        "text": "UOB suspended the employee involved and said the employee was assisting the police investigation.",
-        "locator": "UOB’s statement on the employee"
+        "kind": "outcome",
+        "text": "At trial, the officer argued that the callers had deceived her. The judge pointed to her training on customer confidentiality and her failure to check who the callers were before sharing the data. He convicted her on 27 charges under the Banking Act and Computer Misuse Act.",
+        "url": "https://www.channelnewsasia.com/singapore/uob-bank-former-employee-disclose-1000-customer-details-scam-5400896",
+        "locator": "Verdict and judge’s reasons, 14 October 2025",
+        "heading": "The judge considered what she knew about confidentiality"
+      },
+      {
+        "kind": "outcome",
+        "text": "On 10 March 2026, the court sentenced her to one year and 24 weeks in prison.",
+        "url": "https://www.straitstimes.com/singapore/courts-crime/jail-for-former-uob-employee-who-gave-scammer-data-on-over-1000-customers",
+        "locator": "Sentencing report, opening paragraphs"
       }
     ]
   },
@@ -4620,34 +4764,40 @@
     ]
   },
   "SG-2028": {
-    "revision": "6a2ded5beba9f89222aafb5f6fdd66820f429790b0869c74b8b9e310cba3a024",
+    "revision": "328fd8409505a0150d251869a9a02c3f8a7b5cbb866e0612939e48e291c874c1",
     "uuid": "de57c8e7-1980-592a-9146-882e4622afb8",
     "facts": [
       {
         "kind": "signal",
-        "text": "On 24 June, members received an email about a problem with the system that managed customer relationships. The supplier operated that system on behalf of the tea chain. The notice warned of possible exposure without identifying exactly which details had been seen for each member.",
+        "text": "R&B Tea told members that the Cyber Security Agency of Singapore had alerted it to a breach at the company that managed its membership system. The data at issue included names, mobile numbers, email addresses and encrypted login passwords.",
+        "url": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/",
+        "locator": "Mothership, member email and advice to change passwords",
+        "heading": "When members heard from R&B Tea"
+      },
+      {
+        "kind": "finding",
+        "text": "CNA reported that R&B Tea emailed members on Monday, 24 June. The notice said the chain had reported the incident to the Personal Data Protection Commission.",
         "url": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
-        "locator": "CNA, R&B Tea membership email",
-        "heading": "The warning concerned the membership service"
+        "locator": "CNA, opening account of the R&B Tea email"
+      },
+      {
+        "kind": "unknown",
+        "text": "Mothership described an email sent on Tuesday, 25 June. It remains unclear whether members received notices in separate batches. By 26 June, R&B Tea said it had notified all affected members and asked them to change their passwords.",
+        "url": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/",
+        "locator": "Mothership, 25 June email and company response"
       },
       {
         "kind": "response",
-        "url": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
-        "text": "R&B Tea said its supplier fixed the server problem immediately and opened an investigation to determine the extent of the breach.",
-        "locator": "R&B Tea’s reply to TODAY",
-        "heading": "The vendor kept monitoring after the repair"
+        "text": "R&B Tea said the supplier immediately fixed the server problem and investigated how much information was involved. The supplier also revised its security procedures and began checking server access logs every day for suspicious activity.",
+        "url": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/",
+        "locator": "Mothership, spokesperson on system review and daily checks",
+        "heading": "Daily checks after the repair"
       },
       {
-        "kind": "response",
-        "text": "The company said the supplier had added safeguards and was watching the servers for further unusual activity. Repairing the problem helped prevent further access. The investigation still had to establish what had happened before the repair.",
+        "kind": "unknown",
+        "text": "Another tea chain, Chicha San Chen, had also warned members about a breach. The reports did not establish whether the two chains used the same supplier.",
         "url": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
-        "locator": "CNA, response from R&B Tea spokesperson"
-      },
-      {
-        "kind": "outcome",
-        "text": "R&B Tea emailed its members on 24 June and recommended a password change. The PDPC confirmed it was investigating both tea chains’ reports.",
-        "url": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
-        "locator": "CNA, R&B Tea customer email and PDPC response"
+        "locator": "CNA, comparison with Chicha San Chen"
       }
     ]
   },
@@ -4684,15 +4834,27 @@
     ]
   },
   "SG-2030": {
-    "revision": "3829b3df008559b0ee07e1294916192e2d5ba416fd2ab0c2bc66a4fcd981ef5c",
+    "revision": "bf6e6afeebde10d28d7f34ceb2604a0551e84434bae1b833bdd5a147d8493b29",
     "uuid": "fe1ae3c0-fbcd-5fe3-86e1-8db11cbfac09",
     "facts": [
       {
-        "kind": "finding",
-        "text": "The ransomware incident involved two different kinds of information. Someone who no longer worked at HomeTeamNS could appear in its employment records. Some members appeared because HomeTeamNS held details of their vehicles. Its total membership was therefore no measure of the number affected.",
-        "url": "https://www.computerweekly.com/news/366619629/Singapores-HomeTeamNS-hit-by-ransomware-attack",
-        "locator": "Computer Weekly, 3 March, HomeTeamNS statement",
+        "kind": "signal",
+        "text": "HomeTeamNS discovered the ransomware while investigating a network problem. Its data protection officer described the discovery in a 3 March email to a member.",
+        "url": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen",
+        "locator": "Member email seen by The Straits Times",
         "heading": "Staff records and vehicle details were on the affected servers"
+      },
+      {
+        "kind": "finding",
+        "text": "The servers held employment records for current and former staff. They also held vehicle records for some members, so the size of the entire membership could not tell investigators how many people were affected.",
+        "url": "https://www.computerweekly.com/news/366619629/Singapores-HomeTeamNS-hit-by-ransomware-attack",
+        "locator": "Computer Weekly, 3 March, HomeTeamNS statement"
+      },
+      {
+        "kind": "finding",
+        "text": "In the member’s case, the record linked a name and membership expiry date to two vehicle identifiers. One was the car’s number plate and the other was the number of its in-vehicle unit.",
+        "url": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen",
+        "locator": "Details listed in the 3 March member email"
       },
       {
         "kind": "finding",
@@ -4716,67 +4878,116 @@
     ]
   },
   "SG-2031": {
-    "revision": "e507db6059a580e559554a3d5fed097fd41240c52fbc5ddce66616c8cec78058",
+    "revision": "c1e6bdc3bb3243a476b15f1f2e6abf9abd4b87532800ab68f327b0cddfdeac7b",
     "uuid": "928a8979-c6da-53f9-a8f7-2fcbdbb5ab64",
     "facts": [
       {
+        "kind": "finding",
+        "text": "On 1 April 2025, a ransomware attack encrypted servers at the Singapore operations of Toppan Next Tech. Its parent company said the Singapore network was separate from those of other group companies. The uncertainty centred on files that clients had already sent to the printer.",
+        "url": "https://www.holdings.toppan.com/en/info/toppan_info20250408.pdf#page=1",
+        "locator": "8 April statement, first two paragraphs",
+        "heading": "The attack reached a printer handling mail for several clients"
+      },
+      {
         "kind": "signal",
+        "text": "At 10.21pm on 5 April, Toppan alerted DBS. Its initial review pointed mainly to statements and letters dated December 2024 to February 2025. Most concerned DBS Vickers accounts. Much of the remaining correspondence related to Cashline loans.",
         "url": "https://www.dbs.com/newsroom/DBS_made_aware_of_ransomware_attack_at_printing_vendor_Toppans_systems_affecting_mainly_statements_related_to_DBS_Vickers_accounts",
-        "text": "Toppan told DBS about the ransomware attack at 10.21pm on 5 April. DBS said its own systems were unaffected and that it had found no resulting unauthorised transactions at the time.",
-        "locator": "DBS statement of 7 April",
-        "heading": "Printing work put copies outside the banks"
+        "locator": "7 April statement, opening paragraphs"
       },
       {
         "kind": "finding",
-        "text": "Most of the DBS material concerned DBS Vickers accounts. It largely consisted of correspondence dated December 2024 to February 2025. DBS had encrypted the files before sending them to the printer. Investigators had not established whether the intruder could read them.",
-        "url": "https://www.dbs.com/newsroom/DBS_made_aware_of_ransomware_attack_at_printing_vendor_Toppans_systems_affecting_mainly_statements_related_to_DBS_Vickers_accounts",
-        "locator": "DBS, 7 April statement, preliminary review"
+        "text": "Toppan reported the attack to the Personal Data Protection Commission on the evening of 6 April. The next day the Cyber Security Agency and Monetary Authority of Singapore confirmed that the intruder had taken customer information from two banks. They said login details remained secure.",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/",
+        "locator": "Joint CSA and MAS release, paragraphs 1–3"
       },
       {
         "kind": "impact",
-        "text": "Bank of China Singapore identified paper letters that the supplier printed and distributed. The letters contained names and addresses, sometimes alongside a loan account number. The bank said online banking credentials and transaction information were outside the incident.",
-        "url": "https://www.boc.cn/sg/bocinfo/bi1/202504/t20250407_25314577.html",
-        "locator": "Bank of China Singapore, customer advisory of 7 April",
-        "heading": "The second bank described different documents"
+        "text": "DBS had encrypted the files before sending them for printing. Even after the files had been taken, investigators could not yet tell whether the intruder had managed to read them. The correspondence could identify customers by name and postal address and describe shares they held or loans they had taken out.",
+        "url": "https://www.dbs.com/newsroom/DBS_made_aware_of_ransomware_attack_at_printing_vendor_Toppans_systems_affecting_mainly_statements_related_to_DBS_Vickers_accounts",
+        "locator": "DBS review of encrypted files and statement contents",
+        "heading": "Taking the files left a question about what could be read"
       },
       {
         "kind": "response",
-        "locator": "DBS statement, Singapore country head’s comments",
-        "text": "DBS stopped all printing work with Toppan and increased monitoring for unusual activity on potentially affected accounts.",
+        "text": "DBS stopped sending print jobs to Toppan and increased monitoring for suspicious activity. It planned to reach customers by email where possible and post letters directly to those without a registered email address.",
         "url": "https://www.dbs.com/newsroom/DBS_made_aware_of_ransomware_attack_at_printing_vendor_Toppans_systems_affecting_mainly_statements_related_to_DBS_Vickers_accounts",
-        "heading": "DBS stopped sending work to the printer"
+        "locator": "DBS statement, customer contact and monitoring"
+      },
+      {
+        "kind": "impact",
+        "text": "Bank of China Singapore traced its exposure to paper letters that Toppan printed and distributed. The letters carried names and addresses, sometimes alongside loan account numbers. The bank said the incident did not involve transaction information or online banking credentials.",
+        "url": "https://www.boc.cn/sg/bocinfo/bi1/202504/t20250407_25314577.html",
+        "locator": "7 April customer advisory, first two paragraphs"
+      },
+      {
+        "kind": "finding",
+        "text": "On 18 July, investigators found about 1,300 names and addresses online. Police believed they came from Traffic Police records sent to the same supplier for bulk mailing.",
+        "url": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd",
+        "locator": "24 July police statement, discovery on 18 July",
+        "heading": "A separate set of names and addresses surfaced in July"
+      },
+      {
+        "kind": "outcome",
+        "text": "Traffic Police had also supplied NRIC numbers and details of traffic violations. Police saw no indication that those details had appeared online. They said they would contact the affected people individually.",
+        "url": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd",
+        "locator": "24 July police statement, extent of publication and notifications"
       }
     ]
   },
   "SG-2032": {
-    "revision": "8cbc60a7d736e3a2d04f76949732054e3b64d4c03216b4369deffc30d584807d",
+    "revision": "5c337f1b5e45e323c6dcd82bcb899025eae9d490925af9f5e8fe47bb0b0577e9",
     "uuid": "a7d8076c-4554-5bd5-b564-7885a731cec4",
     "facts": [
       {
         "kind": "signal",
-        "text": "Some users received letters confirming password resets they had never requested. The Singpass operator alerted the authorities on 2 June.",
-        "url": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
-        "locator": "GovTech, 4 June 2014, opening account",
-        "heading": "Letters exposed resets that users had not requested"
+        "text": "Eleven Singpass users called the helpdesk after letters arrived at their homes confirming a password change. None had asked for one. On 2 June 2014 the Infocomm Development Authority of Singapore learnt of the calls and checked where the one-time passwords for those resets had gone. All eleven led to the same mobile number.",
+        "url": "https://www.sgparliament.com/debate/15173",
+        "locator": "Minister’s reply, account of the 11 calls on 2 June",
+        "heading": "Eleven calls led to one phone number"
       },
       {
         "kind": "finding",
-        "text": "Investigators noticed an unusual relationship between the number of accounts involved and the mobile numbers associated with password resets. They identified 1,560 accounts whose credentials might have been accessed without permission.",
-        "url": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
-        "locator": "Government statement, preliminary findings on reset requests"
+        "text": "The letters were part of an online service introduced in 2007. Previously, someone who forgot a password had to go to a counter or wait up to four working days for a replacement by post. The online service let users register a mobile number in advance and receive a one-time password when they needed a reset.",
+        "url": "https://www.sgparliament.com/debate/15173",
+        "locator": "Minister’s reply, introduction of Immediate Reset and notification letters"
       },
       {
         "kind": "finding",
-        "text": "Of that larger group, 419 accounts had a password reset. That change triggered the letters sent to the registered addresses. The government said its initial checks had found no evidence that the Singpass system itself had been compromised.",
+        "text": "After each reset, Singpass still sent a paper confirmation to the user’s registered address. That gave the account holder a way to spot a change even when the code had gone to someone else’s phone.",
+        "url": "https://www.sgparliament.com/debate/15173",
+        "locator": "Minister’s reply, postal confirmation and wider checks"
+      },
+      {
+        "kind": "finding",
+        "text": "Investigators found that a small number of phones were linked to 1,560 accounts whose sign-in details might have been accessed. They identified 419 password resets within that group. Those resets triggered the letters. A police report followed on 3 June.",
         "url": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
-        "locator": "Government statement, reset notification letters",
-        "heading": "Why only some users received letters"
+        "locator": "4 June notice, preliminary investigation and police report",
+        "heading": "The review widened to 1,560 accounts"
       },
       {
         "kind": "response",
-        "url": "https://www.tech.gov.sg/media/singpass-users-urged-to-use-stronger-passwords-to-enhance-their-cyber-security/",
-        "text": "The operator reset passwords for all affected users and began notifying them. It filed a police report on 3 June 2014.",
-        "locator": "Incident statement on the police report"
+        "text": "The authority ordered the accounts deactivated as a precaution, sent urgent letters to the registered addresses and alerted other government agencies so they could check activity on their services.",
+        "url": "https://www.sgparliament.com/debate/15173",
+        "locator": "Minister’s reply, deactivation and contact with agencies"
+      },
+      {
+        "kind": "impact",
+        "text": "Three of the affected accounts had been used to make six fraudulent work permit applications. The Ministry of Manpower contacted the users and cancelled the applications.",
+        "url": "https://www.sgparliament.com/debate/15173",
+        "locator": "Minister’s reply, Ministry of Manpower findings",
+        "heading": "Three accounts had been used for work permits"
+      },
+      {
+        "kind": "unknown",
+        "text": "A further review of Singpass and its network uncovered no vulnerability. In his 7 July reply, the minister left open how the person responsible obtained the sign-in details.",
+        "url": "https://www.sgparliament.com/debate/15173",
+        "locator": "Minister’s reply, network and application review"
+      },
+      {
+        "kind": "response",
+        "text": "The government outlined plans to flag unusual sign-in patterns and require a second identity check for services involving sensitive data or transactions.",
+        "url": "https://www.businesstimes.com.sg/incoming/no-vulnerabilities-singpass-system",
+        "locator": "7 July report, proposed analytics and second factor"
       }
     ]
   },
@@ -7252,32 +7463,45 @@
     ]
   },
   "SG-3178": {
-    "revision": "73ef159d6d14eeb700775b1eae4e58566f96809c9df03f7d964e0708f97b9d0a",
+    "revision": "854e1a61d307e66d72d520eee5d7ec84761d8261c3012deffef9bf1346e232c1",
     "uuid": "8813b0ad-3ff3-53e0-b228-d8017c2d3e60",
     "facts": [
       {
         "kind": "finding",
-        "text": "CampVision asked SHINE Children and Youth Services to collect feedback from young people attending its programmes. SHINE used an online survey service run by Typeform, a company based in Spain.",
+        "text": "CampVision wanted feedback from the young people who took part in its programmes. It asked SHINE Children and Youth Services to collect the responses. SHINE chose Typeform, a company based in Spain, to host the survey online.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-campvision",
         "locator": "PDPC decision, paragraph 1",
-        "heading": "A feedback survey involved three organisations"
+        "heading": "Three organisations handled the survey"
+      },
+      {
+        "kind": "impact",
+        "text": "The forms collected names, identity numbers, email addresses and schools. In June 2018, Typeform discovered that someone outside the company had downloaded survey submissions. Singapore’s Personal Data Protection Commission (PDPC) identified 106 people at risk. Its decision leaves open which of their individual answers the intruder read.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-campvision",
+        "locator": "PDPC decision, paragraphs 1–2"
       },
       {
         "kind": "signal",
-        "text": "In June 2018, survey provider Typeform discovered that an outsider had downloaded submissions from its server. Those submissions included young people’s names, identity numbers, email addresses and schools collected for CampVision.",
-        "locator": "PDPC decision, paragraph 1",
-        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-campvision"
+        "text": "The Spanish data protection authority traced the discovery to an alert from the cloud provider’s monitoring service at 1.30pm on 27 June. Typeform’s security team checked the activity. The access logs showed that someone had used a key to take information from files stored in the cloud.",
+        "url": "https://www.edpb.europa.eu/system/files/2021-11/es_2021-06_decisionpublic.pdf",
+        "locator": "Findings of fact, second finding and chronology of the first breach, item 1",
+        "heading": "A cloud alert gave Typeform a lead"
+      },
+      {
+        "kind": "response",
+        "text": "Five minutes after the alert, Typeform revoked the key and limited access to the server to its private network. The next day it set up a replacement server. On 29 June it changed the credentials used on its live systems and notified the Spanish authority.",
+        "url": "https://www.edpb.europa.eu/system/files/2021-11/es_2021-06_decisionpublic.pdf",
+        "locator": "First breach chronology, items 1–3 and second finding of fact"
       },
       {
         "kind": "finding",
-        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-campvision",
-        "text": "CampVision relied on SHINE to handle the survey but acknowledged that it gave SHINE no instructions about protecting the information.",
-        "locator": "Findings on the survey",
-        "heading": "Responsibility for the survey records"
+        "text": "Working out whose details were involved depended on what each survey had asked. Typeform’s customers chose the questions and decided which personal details to collect. The company could identify its customers more readily than the people who had filled in their forms. It gave survey creators a template to help them notify respondents.",
+        "url": "https://www.edpb.europa.eu/system/files/2021-11/es_2021-06_decisionpublic.pdf",
+        "locator": "First incident, discussion of respondents and communications to survey creators",
+        "heading": "Each survey asked for different information"
       },
       {
         "kind": "outcome",
-        "text": "The PDPC identified 106 people whose information was at risk. It found no written contract setting out what SHINE had to do to protect those records on CampVision’s behalf. The regulator issued CampVision a warning over that gap in its arrangements.",
+        "text": "In Singapore, the PDPC examined the arrangement between CampVision and SHINE. CampVision acknowledged that it had given SHINE no instructions on protecting the information. The two had no written contract setting out how SHINE would safeguard it on CampVision’s behalf. The PDPC issued CampVision a warning.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-campvision",
         "locator": "PDPC decision, paragraph 2"
       }
@@ -8093,7 +8317,7 @@
     ]
   },
   "SG-3225": {
-    "revision": "03dc83fbc59b5918f451258b8ea936e01566ba6158556c62e0c12b5611969aa6",
+    "revision": "e3506f757df5cfe50cf46ab38e26e119945438c26f03f93c8cb8383c99d0f7bf",
     "uuid": "c508257f-2949-59ce-a78f-f524211878bc",
     "facts": [
       {
@@ -8135,6 +8359,12 @@
         "url": "https://www.channelnewsasia.com/singapore/love-bonito-apologises-customers-after-personal-data-breach-5691666",
         "locator": "CNA, customer email and credit monitoring",
         "heading": "What changed after the form reappeared"
+      },
+      {
+        "kind": "impact",
+        "text": "Love, Bonito initially estimated that about 3% of its customers might have had personal information exposed. A spokesperson confirmed that the incident affected shoppers in Singapore and overseas. The percentage covered the wider customer base.",
+        "url": "https://www.marketing-interactive.com/love,-bonito-confirms-data-breach-on-local-and-international-customers",
+        "locator": "Preliminary estimate and spokesperson’s response"
       },
       {
         "kind": "response",
@@ -11259,21 +11489,27 @@
     ]
   },
   "SG-3362": {
-    "revision": "ef1228cd3c173040b89c5e052d2cc786aed09b9a890383edd3bba1d258195fc2",
+    "revision": "07f52623ad9249548986e6d17db1b415fb658d701f9987c3481355a4f10c9266",
     "uuid": "2dc0d661-afbd-5767-bc0c-32382a43cc94",
     "facts": [
       {
         "kind": "impact",
-        "text": "Ransomware both encrypted files and copied information out of Moncler’s systems. For 8,561 customers, the records linked contact details and dates of birth with purchases. For nine employees, the corresponding records included payroll information. Moncler notified the PDPC on 24 February 2022.",
+        "text": "Ransomware both encrypted files and copied information out of Moncler’s systems. For 8,561 customers, the records linked contact details and dates of birth with purchases. For nine employees, the corresponding records included payroll information. The PDPC received notice on 24 February 2022.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd",
         "locator": "PDPC undertaking, Background",
         "heading": "Two groups faced different consequences"
       },
       {
+        "kind": "response",
+        "text": "In January 2022, Moncler said it had refused a demand for money to prevent publication. The group said it did not store customers’ card or other payment details. Its statement did not identify which Singapore records, if any, appeared online.",
+        "url": "https://www.theindustry.fashion/moncler-apologies-to-customers-following-cyber-attacks/",
+        "locator": "Report on the ransom demand and Moncler’s group statement"
+      },
+      {
         "kind": "unknown",
-        "text": "Investigators considered stolen sign-in details, software flaws and targeted phishing. They could not determine which route the intruder took.",
+        "text": "The distinction mattered for employees. The Singapore payroll records included bank account details and health information. Investigators considered stolen sign-in details, software flaws and targeted phishing, but could not establish how the attacker got in.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd",
-        "locator": "PDPC undertaking, Background"
+        "locator": "Schedule A, paragraphs 2–3 and the PDPC’s account of possible causes"
       },
       {
         "kind": "response",
@@ -11450,41 +11686,53 @@
     ]
   },
   "SG-3368": {
-    "revision": "e766a7c33876f5d564de72654789a107502a2ca9d67c1dac0081c00c1cda8d61",
+    "revision": "13e70fa3253672123ca34531bd437297dbc97091121e462f1ddcc9132e8877c1",
     "uuid": "a5ceaa2f-285e-55f0-ae36-1047c230bc73",
     "facts": [
       {
-        "kind": "finding",
-        "text": "An attacker downloaded three databases and demanded US$90,000 to keep the stolen information private.",
-        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
-        "locator": "PDPC undertaking, Background",
-        "heading": "Three databases held very different information"
+        "kind": "signal",
+        "text": "OG said it learnt on 4 January 2022 that someone had breached a database managed by an outside company for its membership portal. The retailer warned both Basic and Gold members while it was still trying to establish the extent of the breach. It wanted them to have time to protect their other accounts.",
+        "url": "https://www.frontier-enterprise.com/og-department-store-customer-info-stolen-in-data-breach/",
+        "locator": "Opening account of OG’s statement to members",
+        "heading": "OG warned members before it had a final count"
       },
       {
         "kind": "impact",
+        "text": "The retailer drew a line between its membership database and purchases made in its stores, on its website or through Shopee. It said purchases were unaffected and it did not store customers’ financial information, such as credit card numbers.",
+        "url": "https://www.frontier-enterprise.com/og-department-store-customer-info-stolen-in-data-breach/",
+        "locator": "Possibly compromised data, membership records and purchases"
+      },
+      {
+        "kind": "finding",
+        "text": "An attacker had downloaded three databases and demanded US$90,000 to keep the contents private. Two databases held dummy information used for internal testing. The third held real customer records. The Personal Data Protection Commission later put the number of people involved at about 276,677.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
         "locator": "PDPC undertaking, Background",
-        "text": "The retailer used two of the databases for internal testing with dummy information. The third held real records for approximately 276,677 people. The PDPC identified names, contact details and dates of birth among the fields taken. Identity numbers and passwords in the database were encrypted.",
-        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd"
+        "heading": "Only one of three databases held real customer records"
+      },
+      {
+        "kind": "impact",
+        "text": "The membership details included names, contact information and dates of birth. OG said it had stopped collecting NRIC data in 2019. Some older identity information remained in the database in a protected form, as did passwords for membership accounts.",
+        "url": "https://www.frontier-enterprise.com/og-department-store-customer-info-stolen-in-data-breach/",
+        "locator": "Possibly compromised data, identity numbers and passwords"
       },
       {
         "kind": "response",
-        "text": "Within eight minutes of receiving an alert about unusual traffic, OG’s service provider Poket shut down the affected servers and blocked database access.",
+        "text": "OG urged anyone who had used the same password elsewhere to change it on those other services. The retailer also warned members about impersonation attempts. It reported the incident to the police, the Personal Data Protection Commission and the Cyber Security Agency of Singapore.",
+        "url": "https://www.frontier-enterprise.com/og-department-store-customer-info-stolen-in-data-breach/",
+        "locator": "Security measures for affected members"
+      },
+      {
+        "kind": "response",
+        "text": "Within eight minutes of receiving an unusual traffic alert, the portal provider, Poket, had shut down the affected servers and blocked access to the databases. OG later strengthened its portal safeguards, changed how it stored information and revised how it appointed outside providers. It also introduced an annual security review.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
         "locator": "PDPC undertaking, Remedial Actions",
-        "heading": "A traffic alert triggered a shutdown"
-      },
-      {
-        "kind": "response",
-        "locator": "PDPC undertaking, Remedial Actions",
-        "text": "OG strengthened safeguards on the web portal, revised its storage arrangements and tightened its procedures for hiring outside providers. It also introduced an annual security review.",
-        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd"
+        "heading": "The regulator examined the provider’s response"
       },
       {
         "kind": "outcome",
-        "locator": "PDPC undertaking, Undertaking",
-        "text": "The PDPC took account of the safeguards already in place and how quickly the company had responded. It accepted an undertaking in June 2022 and later confirmed that OG had fulfilled it.",
+        "text": "The commission considered the safeguards already in place and the speed of the response. It accepted a voluntary undertaking from OG in June 2022 and subsequently confirmed that the retailer had fulfilled it.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
-        "heading": "The response influenced the regulator’s decision"
+        "locator": "PDPC undertaking, Undertaking"
       }
     ]
   },
@@ -17786,7 +18034,7 @@
     ]
   },
   "SG-5294": {
-    "revision": "138cb9491f9b78a3b9fcb9d724bb69912743e0d130aee7396daf547e40a7900c",
+    "revision": "77345c9b563ab712aa35ed81140702ce4713c233c48ec0fa48c039a420bd9490",
     "uuid": "b7137032-03be-5b93-b9cb-576bfe8186a8",
     "facts": [
       {
@@ -17801,6 +18049,12 @@
         "text": "Ransomware reached both databases around 30 August 2020. The UK database held 1,083 Singapore records and the Malaysian one held 194. The intruder took names and account identifiers belonging to staff, undergraduates and postgraduate students.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-nuinternational-singapore-and-newcastle-research-and-innovation-institute",
         "locator": "PDPC decision, paragraph 2"
+      },
+      {
+        "kind": "response",
+        "text": "Newcastle University, the UK parent, said recovery took several weeks as the new academic year approached. In March 2021 it introduced a second identity check for all university IT accounts. The report gives no separate recovery time for the Singapore operations.",
+        "url": "https://www.ncl.ac.uk/mediav8/freedom-of-information/files/Integrated%20Annual%20Report%202020-21_compressed.pdf",
+        "locator": "Integrated Annual Report 2020–21, IT Capability, infrastructure and cyber security, Cyber Security and subsidiaries table"
       },
       {
         "kind": "finding",

@@ -5,28 +5,42 @@
   "related": [],
   "sector": "Food services",
   "title": "R&B Tea warns members about access to a customer system",
-  "summary": "R&B Tea said a third party managed the system. The report also described a separate notice from Chicha San Chen. Whether the incidents shared a provider remained unclear.",
+  "summary": "R&B Tea warned members that a breach at its service provider may have exposed contact details and encrypted passwords. The chain asked members to change their passwords.",
   "status": "Reported",
   "category": "Unauthorised access",
   "information": [
     "Names",
     "Contact details",
-    "Email addresses"
+    "Email addresses",
+    "Password data"
   ],
   "impact": null,
   "disclosed": "2024-06-25",
   "occurred": null,
   "discovered": null,
-  "notified": "2024-06-24",
+  "notified": null,
   "regulatory": null,
   "sources": [
     {
       "publisher": "CNA",
       "url": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
       "published": "2024-06-25"
+    },
+    {
+      "publisher": "Mothership",
+      "url": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/",
+      "published": "2024-06-26",
+      "role": "Original investigation",
+      "scope": "Mothership describes a 25 June email. R&B Tea confirmed that it had notified affected members and that the vendor was checking server logs daily."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2024-06-26",
+      "text": "R&B Tea told Mothership it had notified all affected members.",
+      "source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -37,7 +51,6 @@
     "source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856"
   },
   "citations": {
-    "notified": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
     "disclosed": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856"
   },
   "profile": {
@@ -50,7 +63,12 @@
           "service": "R&B Tea",
           "source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856"
         }
-      ]
+      ],
+      "information_source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/",
+      "scope_note": {
+        "source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/",
+        "label": "The passwords were described as encrypted. The report does not establish whether anyone could read or use them."
+      }
     },
     "scale": {
       "band": "Unknown",
@@ -60,12 +78,13 @@
       "source": null
     },
     "groups": [
+      "Account access",
       "Contact & identity"
     ],
     "exposure": "Possible exposure",
     "confidence": "Possible",
     "source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
-    "information_source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856",
+    "information_source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/",
     "severity": "Unassessed",
     "reason": "The record does not establish access to the personal data with enough certainty.",
     "possible": null
@@ -82,6 +101,48 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.channelnewsasia.com/singapore/bubble-tea-brands-rb-tea-and-chicha-san-chen-report-customer-data-leaks-authorities-investigating-5582856"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-24.1",
+      "reason": "CNA reported a 24 June email and Mothership described one on 25 June. The notification start date remains uncertain. Both accounts include encrypted passwords.",
+      "source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/"
+    },
+    {
+      "field": "information",
+      "edition": "2026-12-24.1",
+      "reason": "CNA reported a 24 June email and Mothership described one on 25 June. The notification start date remains uncertain. Both accounts include encrypted passwords.",
+      "source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/"
+    },
+    {
+      "field": "notified",
+      "edition": "2026-12-24.1",
+      "reason": "CNA reported a 24 June email and Mothership described one on 25 June. The notification start date remains uncertain. Both accounts include encrypted passwords.",
+      "source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "reason": "CNA reported a 24 June email and Mothership described one on 25 June. The notification start date remains uncertain. Both accounts include encrypted passwords.",
+      "source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/"
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.1",
+      "reason": "CNA reported a 24 June email and Mothership described one on 25 June. The notification start date remains uncertain. Both accounts include encrypted passwords.",
+      "source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/"
+    },
+    {
+      "field": "citations",
+      "edition": "2026-12-24.1",
+      "reason": "CNA reported a 24 June email and Mothership described one on 25 June. The notification start date remains uncertain. Both accounts include encrypted passwords.",
+      "source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/"
+    },
+    {
+      "field": "profile",
+      "edition": "2026-12-24.1",
+      "reason": "CNA reported a 24 June email and Mothership described one on 25 June. The notification start date remains uncertain. Both accounts include encrypted passwords.",
+      "source": "https://mothership.sg/2024/06/rb-hacking-incident-data-breach-notified/"
     }
   ],
   "geography": {

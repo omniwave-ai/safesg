@@ -38,9 +38,29 @@
       "published": "2026-11-12",
       "scope": "MOH identifies Doctor Anywhere’s systems among the affected systems. It does not substantiate a separate individual count.",
       "role": "Authority statement"
+    },
+    {
+      "publisher": "HSBC Life Singapore",
+      "published": "2026-11-06",
+      "url": "https://www.insurance.hsbc.com.sg/content/dam/hsbc/insn/documents/adept-health-cyber-incident-website-notice.pdf#page=1",
+      "scope": "Page 1 describes the corporate benefits arrangement and possible exposure of claims information for some members.",
+      "role": "Organisation notice"
+    },
+    {
+      "publisher": "Income Insurance",
+      "published": "2026-11-06",
+      "url": "https://www.income.com.sg/about-us/corporate-information/advisory/adept-health-cyber-incident",
+      "scope": "The insurer dates the alert from Adept Health and lists the kinds of information potentially involved for its customers.",
+      "role": "Organisation notice"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-11-12",
+      "source": "https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+      "text": "The Ministry of Health said it knew of no unauthorised access to patient health records across the incidents it reviewed, including Doctor Anywhere."
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -101,6 +121,18 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "source": "https://www.insurance.hsbc.com.sg/content/dam/hsbc/insn/documents/adept-health-cyber-incident-website-notice.pdf#page=1",
+      "reason": "Two insurers describe their relationships with Adept Health and the limits of their findings."
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.1",
+      "source": "https://www.moh.gov.sg/newsroom/statement-on-recent-cybersecurity-incidents-in-healthcare-sector/",
+      "reason": "Added the ministry’s follow-up on patient care and records."
     }
   ],
   "geography": {

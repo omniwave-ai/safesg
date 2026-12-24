@@ -25,7 +25,7 @@
   },
   "disclosed": "2022-01-07",
   "occurred": null,
-  "discovered": null,
+  "discovered": "2022-01-04",
   "notified": null,
   "regulatory": {
     "published": "2023-08-16",
@@ -51,6 +51,13 @@
       "publisher": "CSA",
       "role": "Authority statement",
       "scope": "The Cyber Security Agency referred to the department store incident and cited contemporary reporting. This adds local context only."
+    },
+    {
+      "publisher": "Frontier Enterprise",
+      "published": "2022-01-13",
+      "url": "https://www.frontier-enterprise.com/og-department-store-customer-info-stolen-in-data-breach/",
+      "role": "Original investigation",
+      "scope": "OG described when it received the alert, which membership tiers were affected and what it advised members to do."
     }
   ],
   "updates": [],
@@ -65,7 +72,8 @@
   },
   "citations": {
     "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-og-pte-ltd",
-    "disclosed": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361"
+    "disclosed": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361",
+    "discovered": "https://www.frontier-enterprise.com/og-department-store-customer-info-stolen-in-data-breach/"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -133,6 +141,24 @@
       "field": "geography",
       "source": "https://www.zaobao.com.sg/news/singapore/story20220107-1230361",
       "reason": "OG identified its membership service in a public letter reported by Lianhe Zaobao. The PDPC counted about 276,677 people in one live database. Two test databases held no customer data. Membership does not establish residence."
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "source": "https://www.frontier-enterprise.com/og-department-store-customer-info-stolen-in-data-breach/",
+      "reason": "The retailer’s initial warning distinguishes membership records from purchases and dates the alert to OG."
+    },
+    {
+      "field": "discovered",
+      "edition": "2026-12-24.1",
+      "source": "https://www.frontier-enterprise.com/og-department-store-customer-info-stolen-in-data-breach/",
+      "reason": "OG said it learnt of the breach on 4 January. The first download may have happened earlier."
+    },
+    {
+      "field": "citations",
+      "edition": "2026-12-24.1",
+      "source": "https://www.frontier-enterprise.com/og-department-store-customer-info-stolen-in-data-breach/",
+      "reason": "The retailer’s account supports the date it learnt of the breach."
     }
   ],
   "geography": {

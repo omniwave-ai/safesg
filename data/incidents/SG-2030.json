@@ -10,7 +10,9 @@
   "category": "Ransomware",
   "information": [
     "Employment",
-    "Vehicle data"
+    "Vehicle data",
+    "Names",
+    "Membership details"
   ],
   "impact": null,
   "disclosed": "2025-03-03",
@@ -30,9 +32,22 @@
       "publisher": "Computer Weekly",
       "url": "https://www.computerweekly.com/news/366619629/Singapores-HomeTeamNS-hit-by-ransomware-attack",
       "published": "2025-03-03"
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen",
+      "published": "2025-03-03",
+      "role": "Original investigation",
+      "scope": "A 3 March email to one member describes how HomeTeamNS discovered the attack and identifies the vehicle and membership details in that member’s record."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2025-03-03",
+      "text": "HomeTeamNS emailed a member about the information held on the affected servers.",
+      "source": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Malware",
@@ -76,6 +91,30 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "sources",
+      "reason": "A 3 March email identifies a member’s name and membership expiry date alongside vehicle details. It establishes neither when notices began nor whether anyone copied the data.",
+      "source": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "updates",
+      "reason": "A 3 March email identifies a member’s name and membership expiry date alongside vehicle details. It establishes neither when notices began nor whether anyone copied the data.",
+      "source": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "information",
+      "reason": "A 3 March email identifies a member’s name and membership expiry date alongside vehicle details. It establishes neither when notices began nor whether anyone copied the data.",
+      "source": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "profile",
+      "reason": "A 3 March email identifies a member’s name and membership expiry date alongside vehicle details. It establishes neither when notices began nor whether anyone copied the data.",
+      "source": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen"
     }
   ],
   "profile": {
@@ -87,7 +126,12 @@
           "label": "Server access was interrupted. HomeTeamNS reported no evidence of extraction at the time.",
           "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf"
         }
-      ]
+      ],
+      "information_source": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen",
+      "scope_note": {
+        "label": "The name, vehicle identifiers and membership expiry date appear together in one member’s notice. Other members’ records could differ.",
+        "source": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen"
+      }
     },
     "scale": {
       "band": "Unknown",
@@ -97,13 +141,15 @@
       "source": null
     },
     "groups": [
+      "Contact & identity",
       "Work & education",
-      "Travel & location"
+      "Travel & location",
+      "Personal activity"
     ],
     "exposure": "Loss of access",
     "confidence": "Direct source",
     "source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf",
-    "information_source": "https://www.hometeamns.sg/wp-content/uploads/2025/03/Media-Statement-HomeTeamNS-Respond-to-Cybersecurity-incident.pdf",
+    "information_source": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen",
     "severity": "Unassessed",
     "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
     "possible": null

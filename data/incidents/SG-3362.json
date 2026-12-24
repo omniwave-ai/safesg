@@ -43,6 +43,13 @@
       "published": "2024-03-21",
       "role": "Official finding",
       "scope": "Schedule A, paragraphs 1–2 of the signed undertaking identify the database and distinguish the customer contact and purchase details from employee payroll, health and bank data."
+    },
+    {
+      "publisher": "TheIndustry.fashion",
+      "url": "https://www.theindustry.fashion/moncler-apologies-to-customers-following-cyber-attacks/",
+      "published": "2022-01-19",
+      "role": "Original investigation",
+      "scope": "Moncler’s group statement addressed a ransom demand and customer payment details. The PDPC separately documented the Singapore database and employee payroll records."
     }
   ],
   "updates": [],
@@ -169,6 +176,12 @@
       "field": "figures",
       "reason": "Schedule A identifies the database and separates 8,561 customers from nine employees. It confirms customer email addresses and employee health and bank data, which affect the provisional harm rating.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-moncler-singapore-pte-ltd"
+    },
+    {
+      "edition": "2026-12-24.1",
+      "field": "sources",
+      "reason": "Distinguished the group’s statement about customer payment details from the Singapore findings about employee payroll information.",
+      "source": "https://www.theindustry.fashion/moncler-apologies-to-customers-following-cyber-attacks/"
     }
   ],
   "geography": {

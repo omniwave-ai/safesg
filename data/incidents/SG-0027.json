@@ -47,13 +47,23 @@
       "published": "2026-08-05",
       "role": "Authority statement",
       "scope": "The Ministry of Law said the IBM test environment contained personal information that had not been anonymised. SLA’s live systems were unaffected."
+    },
+    {
+      "publisher": "OpenHansard",
+      "published": "2026-08-05",
+      "url": "https://openhansard.sg/reports/oral-answer-4176",
+      "scope": "Transcript of the supplementary parliamentary questions on the scope of the 2025 audit and checks of other systems.",
+      "role": "Authority statement"
     }
   ],
   "updates": [
     {
       "date": "2026-08-05",
       "text": "The Ministry of Law said the IBM test environment contained personal information that had not been anonymised. SLA’s live systems were unaffected.",
-      "source": "https://www.mlaw.gov.sg/newsroom/news/oral-answer-by-senior-minister-of-state-for-law-mr-murali-pillai-on-the-singapore-land-authority-data-security-incident/"
+      "source": "https://www.mlaw.gov.sg/newsroom/news/oral-answer-by-senior-minister-of-state-for-law-mr-murali-pillai-on-the-singapore-land-authority-data-security-incident/",
+      "reporting": [
+        "https://openhansard.sg/reports/oral-answer-4176"
+      ]
     }
   ],
   "assessment": {
@@ -124,6 +134,18 @@
       "field": "updates",
       "reason": "The Ministry of Law said the IBM test environment contained personal information that had not been anonymised. SLA’s live systems were unaffected.",
       "source": "https://www.mlaw.gov.sg/newsroom/news/oral-answer-by-senior-minister-of-state-for-law-mr-murali-pillai-on-the-singapore-land-authority-data-security-incident/"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "source": "https://openhansard.sg/reports/oral-answer-4176",
+      "reason": "The supplementary exchange explains how the audit scope was chosen and what SLA found elsewhere."
+    },
+    {
+      "field": "updates",
+      "edition": "2026-12-24.1",
+      "source": "https://openhansard.sg/reports/oral-answer-4176",
+      "reason": "Linked the supplementary answers to the existing parliamentary update."
     }
   ],
   "geography": {

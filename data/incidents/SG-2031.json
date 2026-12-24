@@ -20,7 +20,7 @@
   ],
   "impact": null,
   "disclosed": "2025-04-06",
-  "occurred": null,
+  "occurred": "2025-04-01",
   "discovered": null,
   "notified": null,
   "regulatory": null,
@@ -44,6 +44,13 @@
       "publisher": "CSA",
       "url": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/",
       "published": "2025-04-07"
+    },
+    {
+      "publisher": "TOPPAN Holdings",
+      "published": "2025-04-08",
+      "url": "https://www.holdings.toppan.com/en/info/toppan_info20250408.pdf#page=1",
+      "scope": "The parent company dates the Singapore ransomware attack and explains the separation from other group networks.",
+      "role": "Provider update"
     }
   ],
   "updates": [
@@ -63,7 +70,8 @@
     "source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/"
   },
   "citations": {
-    "disclosed": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd"
+    "disclosed": "https://www.police.gov.sg/media-hub/news/2025/07/20250724_leak_of_traffic_polices_data_due_to_previous_ransomware_attack_on_toppan_next_pte_ltd",
+    "occurred": "https://www.holdings.toppan.com/en/info/toppan_info20250408.pdf#page=1"
   },
   "figures": [
     {
@@ -150,6 +158,24 @@
       "field": "geography",
       "reason": "The three groups relate to separate Singapore printing services for two banks and the Traffic Police. Their figures are not a combined total.",
       "source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "source": "https://www.holdings.toppan.com/en/info/toppan_info20250408.pdf#page=1",
+      "reason": "The parent company confirmed when the ransomware attack took place in Singapore."
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-24.1",
+      "source": "https://www.holdings.toppan.com/en/info/toppan_info20250408.pdf#page=1",
+      "reason": "TOPPAN Holdings dates the attack to 1 April. The notice to DBS came four days later."
+    },
+    {
+      "field": "citations",
+      "edition": "2026-12-24.1",
+      "source": "https://www.holdings.toppan.com/en/info/toppan_info20250408.pdf#page=1",
+      "reason": "The 8 April parent company statement supports the attack date."
     }
   ],
   "geography": {

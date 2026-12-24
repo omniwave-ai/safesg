@@ -7,7 +7,7 @@
   ],
   "sector": "Education",
   "title": "PCF Sparkletots reports access to part of its pupil management system",
-  "summary": "PCF said at first that it could not confirm anyone viewed pupil data. It later excluded banking, photos and development records. Potentially involved fields included pupil IDs and parent contact details.",
+  "summary": "PCF traced the access to a compromised account used by LittleLives. It ruled out exposure of banking details, photos and developmental records.",
   "status": "Reported",
   "category": "Unauthorised access",
   "information": [
@@ -32,6 +32,14 @@
       "publisher": "The Straits Times",
       "url": "https://www.straitstimes.com/singapore/no-banking-details-leaked-in-pcf-sparkletots-pre-school-data-security-incident",
       "published": "2026-06-07"
+    },
+    {
+      "publisher": "LittleLives",
+      "url": "https://web.archive.org/web/20260814193626/https://www.littlelives.com/community-events/press/security-announcement",
+      "published": "2026-06-02",
+      "role": "Provider update",
+      "scope": "Archived notice. LittleLives reported that the incident involved data relating to two Singapore preschool providers. It did not identify individual schools or give a pupil count.",
+      "date_basis": "Page updated"
     }
   ],
   "updates": [
@@ -90,6 +98,24 @@
       "field": "geography",
       "reason": "No affected population figure was established from the reviewed evidence.",
       "source": "https://www.straitstimes.com/singapore/pdpc-investigating-potential-data-breach-involving-pcf-sparkletots-pupil-information"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-24.1",
+      "reason": "LittleLives’ archived notice identifies two preschool providers. The provider count does not establish how many pupils or families were affected.",
+      "source": "https://web.archive.org/web/20260814193626/https://www.littlelives.com/community-events/press/security-announcement"
+    },
+    {
+      "field": "sources",
+      "edition": "2026-12-24.1",
+      "reason": "LittleLives’ archived notice identifies two preschool providers. The provider count does not establish how many pupils or families were affected.",
+      "source": "https://web.archive.org/web/20260814193626/https://www.littlelives.com/community-events/press/security-announcement"
+    },
+    {
+      "field": "geography",
+      "edition": "2026-12-24.1",
+      "reason": "LittleLives’ archived notice identifies two preschool providers. The provider count does not establish how many pupils or families were affected.",
+      "source": "https://web.archive.org/web/20260814193626/https://www.littlelives.com/community-events/press/security-announcement"
     }
   ],
   "geography": {
@@ -100,6 +126,11 @@
         "source": "https://www.straitstimes.com/singapore/no-banking-details-leaked-in-pcf-sparkletots-pre-school-data-security-incident",
         "note": "Later reporting addresses which fields were exposed. It does not resolve the number of pupils affected.",
         "relation": "Context"
+      },
+      {
+        "source": "https://web.archive.org/web/20260814193626/https://www.littlelives.com/community-events/press/security-announcement",
+        "relation": "Context",
+        "note": "LittleLives counted two Singapore preschool providers. It gave no figure for pupils or families."
       }
     ],
     "scope": "Undisclosed",
