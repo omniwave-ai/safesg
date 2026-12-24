@@ -141,7 +141,7 @@ export function profileDetail(r, cite) {
   const commonSource = groups.length && groups.every(a=>a.urls[0]===groups[0].urls[0]) ? groups[0].urls[0] : null;
   const rows = groups.map((a) => {
     const evidence = (!commonSource || !hasLevel) && a.urls[0] ? cite(a.urls[0], "Exposure") : "";
-    return `<li>${a.band ? mark(a.band) : ""}<span>${esc(a.group)}${resets && a.group === "Account holders whose passwords were reset" ? " · " + number(resets.value) + " users" : ""}${evidence}${!sharedReason && a.reason && (groups.length > 1 || r.status !== "Reported") ? `<small>${esc(a.reason)}</small>` : ""}</span></li>`;
+    return `<li>${a.band ? mark(a.band) : ""}<span>${esc(a.group)}${evidence}${!sharedReason && a.reason && (groups.length > 1 || r.status !== "Reported") ? `<small>${esc(a.reason)}</small>` : ""}</span></li>`;
   });
   const sameLevel = common && new Set(groups.map((x) => x.band)).size === 1;
   const harm =
@@ -167,6 +167,7 @@ export function profileDetail(r, cite) {
   ${primary || subset || !hasLevel ? `<h2>${uncertain ? "Who may be affected" : "Who was affected"}${sharedAmount ? cite(sharedAmount,"Reported figures") : ""}</h2>` : ""}
   ${primary ? `<div class="market-summary">${primary}${scope ? `<div class="scope-label">${esc(scope)}</div>` : ""}</div>` : ""}
   ${subset}
+  ${resets ? `<p>Account holders whose passwords were reset · ${number(resets.value)} users${cite(resets.source, "Password resets")}</p>` : ""}
   ${!ratings ? chart : ""}
   ${hasLevel ? `<div class="ip-title"><h2>Potential harm${commonSource ? cite(commonSource,"Exposure") : ""}</h2><a href="${origin + personalHarmPath}">How we rate harm →</a></div>` : ""}
   ${ratings && chart ? chart : harm}
