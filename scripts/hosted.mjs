@@ -471,8 +471,7 @@ try {
       assert((await a.locator(".recent-effect").innerText()).trim());
       const score = timelineScore(x.record) || "Unknown";
       assert.equal(await a.locator(".recent-rating").count(), 1);
-      const label = score === "Partly assessed" ? "Some groups only" : score;
-      assert((await a.locator(".recent-rating").innerText()).includes(label));
+      assert.equal(await a.locator(".recent-rating").textContent(), "Potential harm " + score);
     }
     await search.fill("no-such-incident-xyz");
     assert.equal(await p.locator("#rows .item").count(), 0);

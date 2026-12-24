@@ -58,13 +58,24 @@ export function harmLabel(r) {
   return values.length < groups.length ? score + " (some people only)" : score;
 }
 
-// Compact summaries never generalise a score to people we could not assess.
+// The incident view can share a rating only when it covers every group.
 export function timelineScore(r) {
-  const scores = (index[r.id] || []).map(([, n]) => n);
-  if (!scores.length || scores.some((n) => !scoreBand(n))) return "";
+  const { band, qualifier } = harmSummary(r);
+  return qualifier ? "" : band;
+}
+
+export function harmSummary(r) {
+  const groups = index[r.id] || [];
+  const scores = groups.map(([, n]) => n).filter(scoreBand);
+  if (!scores.length) return { band: "", qualifier: "", label: null };
   const low = scoreBand(Math.min(...scores));
   const high = scoreBand(Math.max(...scores));
-  return low === high ? low : low + " to " + high.toLowerCase();
+  const band = low === high ? low : low + " to " + high.toLowerCase();
+  const qualifier =
+    scores.length < groups.length
+      ? `(${scores.length} of ${groups.length} groups rated)`
+      : "";
+  return { band, qualifier, label: qualifier ? band + " " + qualifier : band };
 }
 
 export function levelKey(label) {

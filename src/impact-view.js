@@ -17,7 +17,7 @@ import {
 } from "./geography.js";
 import { esc, format, impact, dayOf } from "./model.js";
 import { bands, categories, exposures } from "./impact.js";
-import { selectedImpact, selectedHarm } from "./selection.js";
+import { level, selectedImpact, selectedHarm } from "./selection.js";
 
 const number = (n) => n.toLocaleString("en-SG");
 const date = (r, mode) => dayOf(r, mode) || r.regulatory.published;
@@ -580,7 +580,7 @@ export function impactPage(
           );
         };
         const subtext = (r) => {
-          if (!geoView) return timelineScore(r) || scoreColumn(r);
+          if (!geoView) return level(r) || scoreColumn(r);
           if (choice === "gLocal") return scopeLabel(localFigures(r)[0].scope);
           const local = localFigures(r).find(
             (f) => f.scope === "Singapore-specific",

@@ -1,8 +1,7 @@
 import {
-  harmCoverage,
+  harmSummary,
   harmGroups,
   harmVersion,
-  timelineScore,
 } from "./harm-label.js";
 import { localFigures } from "./geography.js";
 import { tableCSV } from "./model.js";
@@ -11,10 +10,7 @@ import { researchSummary } from "./public-data.js";
 import { editionIncident } from "./record-citation.js";
 
 export function level(r) {
-  return (
-    timelineScore(r) ||
-    (harmCoverage(r) === "partial" ? "Partly assessed" : null)
-  );
+  return harmSummary(r).label;
 }
 
 // view_url opens the current register with the same filters. edition_record
