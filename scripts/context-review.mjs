@@ -59,6 +59,11 @@ const rows = records
       Outcome: texts("outcome"),
       Uncertainty: texts("unknown"),
       "Source to inspect": lead,
+      "Registered sources": r.sources.map((s) => s.url).join("\n"),
+      "External searches": "",
+      "Outside source and passage": "",
+      "New evidence or unresolved conflict": "",
+      "Editorial decision": "",
       Evidence: facts
         .map((f) => f.kind + " · " + f.locator + " · " + f.url)
         .join("\n"),

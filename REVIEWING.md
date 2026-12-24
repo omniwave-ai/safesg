@@ -45,6 +45,14 @@ For every new incident and every material change, review the seven questions bel
 
 Start with the original notice or filing and the regulator’s full decision or undertaking. Check follow-up reporting for contradictions. Two articles based on one notice provide one account. If a question is unresolved, omit the claim or state the precise limit in the evidence. Avoid boilerplate, repetition, personal identifiers, leaked material and instructions for reproducing an incident. Refer possible exposure and disputed cases for the existing human review.
 
+### Check beyond the existing sources
+
+For every new or revised incident, search outside the register before drafting. Use the organisation, aliases, service, supplier and event year. Look for the regulator’s full reasons, court outcomes, parliamentary follow-ups and original reporting. When another organisation handled the data, check its notices and the relevant overseas authority. Search for later corrections even when the initial notice looked complete.
+
+Compare the origin and contents of each lead against the registered links, including links under other IDs. Open the passage and match the event, dates and affected group. Keep a parent company’s response separate from local exposure. If accounts disagree, check what was measured, when each party knew it and whether the figure was provisional. Distinguish an email date from publication and people from records or incidents. Where the conflict persists, attribute each supported account or omit the disputed detail. A search excerpt or redirect alone cannot support a change.
+
+In the private review queue, record the searches, source and passage, and choose a fuller account, a targeted edit, verification needed or no change. Record what the new evidence changes or why the account should stay brief. Revisit open questions when a new decision, correction or supplier notice appears. Keep the same ID and document material changes in the revision history.
+
 ### Write the investigation
 
 Read the full decision before drafting. Trace what someone noticed, what they checked and how that changed their understanding. When a first fix failed or a review missed earlier activity, explain why that mattered. Distinguish the cause investigators established from other weaknesses they found. Include the evidence behind any disagreement over dates, counts or responsibility. End with the practical changes and what remains unresolved.

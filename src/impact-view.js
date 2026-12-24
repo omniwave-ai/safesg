@@ -206,7 +206,7 @@ export const methodology = `<h1>Methodology</h1>
 <p>We look for public notices, company filings, official findings and original reporting. Two articles quoting one statement can support the same claim without independently confirming it.</p>
 <p>Automated tools and AI flag new reports and changes. We check the evidence before publication. <a href="#sources">See source coverage</a>.</p>
 <h2>How do we reconstruct an incident?</h2>
-<p>We look for the first warning, how the incident happened, who it affected and what the organisation did next. We check notices, investigation findings, regulatory decisions and original reporting for each step. Source numbers lead to the supporting document and the relevant passage or section.</p>
+<p>We look for the first warning, how the incident happened, who it affected and what the organisation did next. We look beyond the first report for court outcomes, parliamentary replies and notices from suppliers or insurers. When accounts differ, we check whether they describe the same people, period and event. Source numbers lead to the supporting document and the relevant passage or section.</p>
 <p>We distinguish what investigators established from what an organisation suspects. A weakness can contribute to a breach without proving how someone got in. A proposed fix may still be pending. When a source leaves a question open, we explain the uncertainty or leave that detail out.</p>
 <p>We review new evidence as it arrives. The incident accounts on the data page supplement the current register. Earlier editions retain the information available when they were saved.</p>
 <h2>Which date do we use?</h2>
