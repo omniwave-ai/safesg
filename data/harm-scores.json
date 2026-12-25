@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-25.1",
+  "basis_edition": "2026-12-25.2",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -3776,7 +3776,7 @@
       ]
     },
     "SG-3327": {
-      "revision": "b9c21b7d38e4725614c23efa8947fc44cb42c05b305e0c11208760b3d860058c",
+      "revision": "3d8b4de1eb6116cf93cba319803f6a647d4f0906ec85fe24164c9aee25176572",
       "groups": [
         {
           "group": "People with records affected by phishing",

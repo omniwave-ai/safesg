@@ -10400,14 +10400,14 @@
     ]
   },
   "SG-3327": {
-    "revision": "b9c21b7d38e4725614c23efa8947fc44cb42c05b305e0c11208760b3d860058c",
+    "revision": "3d8b4de1eb6116cf93cba319803f6a647d4f0906ec85fe24164c9aee25176572",
     "uuid": "b0ae9b7a-2ec0-5898-9672-2380f427f37d",
     "facts": [
       {
         "kind": "signal",
-        "text": "A member of staff opened a phishing email carrying an Excel spreadsheet. The file contained malicious software that could run through the spreadsheet’s automation features. Equity Solution reported the attack to the PDPC on 23 February 2021.",
+        "text": "On 3 February 2021, a staff member opened a phishing email with a malicious Excel attachment. Equity Solution reported the attack to the PDPC on 23 February.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-equity-solution-pte-ltd",
-        "locator": "PDPC undertaking, Background",
+        "locator": "PDPC undertaking, Schedule A, paragraph 1 and Background",
         "heading": "A spreadsheet arrived by email"
       },
       {
