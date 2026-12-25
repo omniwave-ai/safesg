@@ -1,0 +1,112 @@
+{
+  "id": "SG-0057",
+  "uuid": "8a8dc06d-06bc-403c-a65e-5449687b04a6",
+  "organisation": "National Healthcare Group",
+  "related": [
+    "NHG Health",
+    "NHG",
+    "Synapxe"
+  ],
+  "sector": "Healthcare",
+  "title": "NHG Health reports unauthorised access to personal data of about 1.1 million people",
+  "summary": "Someone accessed names, contact details, NRIC numbers, ages and codes for chronic diseases in NHG Health’s customer service system. NHG Health and Synapxe said the intruder did not access patient medical records, card details or banking information.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Identity documents",
+    "Health context"
+  ],
+  "impact": {
+    "value": 1100000,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "occurred": null,
+  "discovered": "2026-12-22",
+  "notified": null,
+  "disclosed": "2026-12-24",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "NHG Health and Synapxe",
+      "url": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+      "published": "2026-12-24",
+      "role": "Organisation notice",
+      "scope": "The joint statement identifies the affected system, the approximate number of people, the information accessed and the records held separately."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
+      "published": "2026-12-24",
+      "role": "Original investigation",
+      "scope": "CNA reported the joint statement and the Health Minister’s account of what investigators knew about downloads."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/personal-info-of-1-1m-people-accessed-in-cyberbreach-of-nhg-healths-customer-management-system",
+      "published": "2026-12-24",
+      "role": "Original investigation",
+      "scope": "The report identifies the Singapore healthcare cluster and describes how the survey service connected to its customer system."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem"
+  },
+  "citations": {
+    "disclosed": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+    "discovered": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+    "impact": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem"
+  },
+  "geography": {
+    "source": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+    "basis": "The estimate covers people in NHG Health’s Singapore customer system. NHG Health did not say how many lived in Singapore.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
+        "relation": "Same figure",
+        "note": "CNA attributed the estimate to the same joint statement."
+      },
+      {
+        "source": "https://www.straitstimes.com/singapore/personal-info-of-1-1m-people-accessed-in-cyberbreach-of-nhg-healths-customer-management-system",
+        "relation": "Same figure",
+        "note": "The newspaper reported the same estimate for the Singapore healthcare cluster."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {},
+    "scale": {
+      "band": "Mass",
+      "basis": "Reported population",
+      "people": 1100000,
+      "qualifier": "about",
+      "source": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem"
+    },
+    "groups": [
+      "Identity documents",
+      "Health",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+    "information_source": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+    "severity": "High",
+    "reason": "The reported fields include identity documents and health context, which could be linked to individuals.",
+    "possible": "Disclosure of private health information"
+  }
+}

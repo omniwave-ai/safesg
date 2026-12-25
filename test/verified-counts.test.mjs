@@ -2608,3 +2608,27 @@ test("Noel Gifts counts affected customers separately from complaints", () => {
     assert.equal(r.geography.comparisons.at(-1).source, report.url);
   }
 });
+
+test("NHG customer system access is separate from the earlier partner list", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-24.4");
+  const after = snapshot("2026-12-25.1");
+  assert.equal(after.size, before.size + 1);
+  for (const [id, prior] of before) assert.deepEqual(after.get(id), prior, id);
+  assert.equal(after.get("SG-3232").impact.value, 134);
+  const nhg = after.get("SG-0057");
+  assert.equal(nhg.disclosed, "2026-12-24");
+  assert.equal(nhg.discovered, "2026-12-22");
+  assert.equal(nhg.occurred, null);
+  assert.equal(nhg.notified, null);
+  assert.deepEqual(nhg.impact, {
+    value: 1100000, unit: "people", qualifier: "about", scope: "Singapore service",
+  });
+  assert.equal(nhg.geography.population_scope, "Singapore service");
+  assert.equal(nhg.profile.exposure, "Access or sharing");
+  assert.equal(nhg.citations.impact, nhg.sources[0].url);
+  assert.equal(nhg.sources[0].role, "Organisation notice");
+});

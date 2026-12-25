@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-24.4",
+  "basis_edition": "2026-12-25.1",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -6765,6 +6765,18 @@
             1
           ],
           "gap": "disruption"
+        }
+      ]
+    },
+    "SG-0057": {
+      "revision": "9ea33df4c6bd4a3610103b787453473e6f50c0c8f1eeee694d97193e33ce814b",
+      "groups": [
+        {
+          "group": "People whose identity details and chronic disease codes an intruder accessed",
+          "score": 89,
+          "sources": [
+            0
+          ]
         }
       ]
     }

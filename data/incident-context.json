@@ -18688,5 +18688,37 @@
         "locator": "PDPC decision, paragraph 22"
       }
     ]
+  },
+  "SG-0057": {
+    "revision": "9ea33df4c6bd4a3610103b787453473e6f50c0c8f1eeee694d97193e33ce814b",
+    "uuid": "8a8dc06d-06bc-403c-a65e-5449687b04a6",
+    "facts": [
+      {
+        "kind": "signal",
+        "heading": "What the December check uncovered",
+        "locator": "Joint statement, paragraphs 1–3",
+        "url": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+        "text": "On 22 December, the team spotted unusual activity during a security check. When investigators looked back through the logs, they found signs of three separate visits in August and September."
+      },
+      {
+        "kind": "finding",
+        "locator": "Joint statement, paragraph 2",
+        "url": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+        "text": "Investigators linked the access to a service used for customer surveys. They were still working out how it happened."
+      },
+      {
+        "kind": "unknown",
+        "heading": "Did anyone take a copy?",
+        "locator": "CNA, Health Minister’s statement on 24 December",
+        "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
+        "text": "Health Minister Ong Ye Kung said on 24 December that investigators had found no evidence of anyone downloading, extracting or changing the data."
+      },
+      {
+        "kind": "response",
+        "locator": "Joint statement, paragraphs 6–7",
+        "url": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+        "text": "NHG Health and Synapxe disabled the account involved and took the surveys offline. They reported the incident to the police, the Cyber Security Agency of Singapore and the Personal Data Protection Commission."
+      }
+    ]
   }
 }

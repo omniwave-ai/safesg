@@ -441,5 +441,17 @@
       "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made",
       "https://www.asiaone.com/singapore/capitastar-app-data-breach-cybersecurity-incident"
     ]
+  },
+  "SG-0057": {
+    "reviewed": "2026-12-25",
+    "stage": "Public statement",
+    "who": "NHG Health uses this system to handle enquiries and feedback from residents and patients.",
+    "what": "Someone who knows your NRIC number or health details could use them to make a call sound genuine.",
+    "action": "If someone claims to be from NHG Health or a government agency, hang up and call the number on its official website. Never share your password or a one-time code.",
+    "help": "NHG Health lists a contact for questions in its 24 December statement.",
+    "sources": [
+      "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
+      "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
+    ]
   }
 }
