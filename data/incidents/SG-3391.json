@@ -22,7 +22,7 @@
     "scope": "Singapore service"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2021-04-21",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -50,7 +50,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -112,6 +113,12 @@
       "field": "profile",
       "reason": "The PDPC identifies NRIC numbers and transaction limits on the missing GIRO applications.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-25.4",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-singhealth-polyclinics",
+      "reason": "Schedule A, paragraph 1 of the undertaking dates the loss of the GIRO forms to 21 April 2021. The PDPC received the report on 31 May."
     }
   ],
   "geography": {

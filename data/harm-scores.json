@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-25.3",
+  "basis_edition": "2026-12-25.4",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -4622,7 +4622,7 @@
       ]
     },
     "SG-3391": {
-      "revision": "98b02476b69a48eb15a0a05f51f0f577a2a545d2154e3a82b1608b9e93013123",
+      "revision": "9155dd02e9e30fb4e3bfd1157c6221aef45f9f1a162f31cc2e938c3968229908",
       "groups": [
         {
           "group": "Patients on missing GIRO forms",
