@@ -85,7 +85,7 @@ try {
     };
     if (hasRecent) {
       await p.goto(origin);
-      await p.waitForSelector("#rows .item.sg-line");
+      await p.waitForSelector("#rows .item");
       enhanced.set(width, await position(p, "#rows .item"));
       // Never trap readers in a short four-week window, including when the
       // period ends before the first 25-row batch fills up.
@@ -134,9 +134,8 @@ try {
           );
           assert.equal(await link.count(), 1);
         }
-        await p.selectOption("#sg-range", "28");
-        assert(await p.isHidden('#chart'));
-        await p.click('#sg-plot');
+        await p.click('.period[data-h="28"]');
+        assert(await p.isVisible('#chart'));
         await p.locator("#chart .day:enabled").first().click();
         assert.equal(await p.locator(".show-older").count(), 0);
         const pastOnly = total.find(
@@ -158,8 +157,8 @@ try {
         }
       }
     }
-    await go("register?days=0", "#sg-range");
-    assert.equal(await p.inputValue("#sg-range"), "0");
+    await go("register?days=0", ".timeline-heading + .switch .period[aria-pressed=true]");
+    assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "0");
     assert.equal(await p.locator(".scan-warning").isVisible(), false);
     assert.match(await p.innerText(".site-status"), /Checking/);
     unblock();
@@ -256,7 +255,7 @@ try {
       await p.goBack();
       await p.waitForSelector("#rows .item");
     }
-    await p.selectOption("#sg-range", "0");
+    await p.click('.period[data-h="0"]');
     mode = "delay";
     await rows.first().click();
     await p.waitForSelector(".load-message:visible");
@@ -431,15 +430,25 @@ try {
     await p.clock.setFixedTime(new Date(release.through + "T23:59:00+08:00"));
     await p.goto(origin);
     await p.waitForSelector("#rows .item");
-    await p.waitForSelector("#sg-range");
-    assert.equal(await p.locator("#density,.followups a:visible").count(), 0);
     const links = p.locator(".followups a");
-    const visible = p.locator("#rows .item");
-    const edges = await visible.evaluateAll(rows => rows.map(row => {
-      const date = row.querySelector("time").getBoundingClientRect();
-      return Math.round(innerWidth <= 850 ? date.right : date.left);
-    }));
-    assert(new Set(edges).size <= 1, "Listing dates must stay aligned");
+    if (await links.count()) {
+      assert.equal(await p.locator("#density").count(),0);
+      const alignedDates = async () => {
+        const edges = await links.evaluateAll((rows) =>
+          rows.map((row) =>
+            Math.round(row.querySelector("time").getBoundingClientRect().left),
+          ),
+        );
+        assert.equal(
+          new Set(edges).size,
+          1,
+          "Disclosure dates must stay aligned",
+        );
+      };
+      await alignedDates();
+      for (const row of await links.all()) assert(await row.locator(".recent-effect").isVisible());
+    }
+
     const search = p.getByRole("searchbox", { name: "Search by organisation or incident ID" });
     const inputTop = () =>
       search.evaluate((el) => el.getBoundingClientRect().top + scrollY);
@@ -450,17 +459,17 @@ try {
         const chart = document.querySelector("#chart");
         const list = document.querySelector("#summary");
         return (
-          chart.hidden &&
+          chart.getBoundingClientRect().bottom <=
+            el.getBoundingClientRect().top &&
           el.getBoundingClientRect().bottom <=
             list.getBoundingClientRect().top &&
-          list.compareDocumentPosition(chart) &
+          chart.compareDocumentPosition(el) &
             Node.DOCUMENT_POSITION_FOLLOWING &&
           el.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING
         );
       }),
-      "Search should precede the results and collapsed chart",
+      "Search should follow the chart and precede results in reading and tab order",
     );
-    assert(await inputTop() < p.viewportSize().height);
     await search.scrollIntoViewIfNeeded();
     const top = await inputTop();
     const highlightsBefore = await links.allTextContents();
@@ -476,15 +485,6 @@ try {
       const score = timelineScore(x.record) || "Unknown";
       assert.equal(await a.locator(".recent-rating").count(), 1);
       assert.equal(await a.locator(".recent-rating").textContent(), "Potential harm " + score);
-      const row = visible.and(p.locator('[href="/incidents/' + x.record.id + '"]'));
-      await row.waitFor();
-      assert((await row.locator(".story-title").innerText()).trim());
-      assert.equal(await row.locator("time").getAttribute("datetime"), x.date);
-      const rating = await row.locator(".sg-rating").innerText();
-      assert.equal(
-        rating.replace(/^Potential harm ·\s*/, "").replace(/\s*(\d+ of \d+ groups rated)$/, " ($1)"),
-        score,
-      );
     }
     await search.fill("no-such-incident-xyz");
     assert.equal(await p.locator("#rows .item").count(), 0);
@@ -492,7 +492,7 @@ try {
     assert.deepEqual(await links.allTextContents(), highlightsBefore);
     assert.equal(
       await p.locator(".followups a:visible").count(),
-      0,
+      highlightsBefore.length,
     );
     assert.equal(await inputTop(), top);
     assert(await search.evaluate((el) => el === document.activeElement));
@@ -521,17 +521,11 @@ try {
         await p.locator(".recent-summary,.scan-warning,.register-size").count(),
         0,
       );
-      assert(await p.isHidden("#chart"));
-      assert.equal(await p.getAttribute("#sg-plot", "aria-expanded"), "false");
+      assert(await p.isVisible("#chart"));
       assert.equal(await p.locator("#trend").count(), 0);
     }
     assert.equal(await p.locator(".followups").count(), 0);
-    assert(await p.isVisible(".tools #q"));
-    if (hasRecent) {
-      await p.click("#sg-plot");
-      assert(await p.isVisible("#chart"));
-      assert.equal(await p.getAttribute("#sg-plot", "aria-expanded"), "true");
-    }
+    assert(await p.isVisible("#chart + .tools #q"));
     const pilot = "https://breaches.01-digital.com/methodology/personal-harm";
     await go("method", ".harm-pilot");
     assert.equal(await p.getAttribute(".harm-pilot a", "href"), pilot);

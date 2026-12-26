@@ -5,7 +5,7 @@ import { chromium, devices } from "playwright";
 
 const origin = "https://breaches.01-digital.com";
 const pages = {
-  "/": "#sg-range",
+  "/": ".timeline-heading + .switch .period[aria-pressed=true]",
   "/incidents/SG-3225": ".market-summary",
   "/impact": "#impact-grid",
   "/quarterly": "#signup",

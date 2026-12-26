@@ -42,30 +42,29 @@ async function check(browser, width, height) {
   };
   try {
     await p.goto(base + "#register?days=7");
-    await p.waitForSelector("#sg-range");
-    assert.equal(await p.inputValue("#sg-range"), "7");
-    assert(await p.isHidden("#chart"));
+    await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
+    assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "7");
+    assert(await p.isVisible("#chart"));
     await p.evaluate(() => document.fonts.ready);
     assert.equal(await p.locator(".intro .safety-note").count(), 0);
-    assert.equal(await p.locator(".followups a:visible").count(), 0);
-    const latest = p.locator("#rows .item").first();
+    assert.equal(await p.locator(".followups a:visible").count(), await p.locator(".followups a").count());
+    const latest = p.locator(".followups a").first();
     if (await latest.count()) {
       const id = (await latest.getAttribute("href")).split("?")[0];
       await latest.tap();
       await p.waitForSelector(".detail");
       assert(p.url().includes(id));
       await p.locator('.sg-crumbs a[href*="#register?"]').tap();
-      await p.waitForSelector("#rows .item:focus");
+      await p.waitForSelector(".followups a:focus");
       assert.match(p.url(), /days=7/);
     }
     await p.fill("#q", "LingoAce");
-    assert.equal(await p.inputValue("#sg-range"), "0");
+    assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "0");
     await p.waitForSelector('#rows .item[href^="#SG-5132"]');
     // Largest sort shows the population alongside the title. Restrict the
     // dates again so the explicit all-dates recovery is still exercised.
-    await p.tap("#filters");
     await p.selectOption("#sort", "largest");
-    await p.selectOption("#sg-range", "7");
+    await p.click('.period[data-h="7"]');
     await p.tap("#earlier a");
     const result = p.locator('#rows .item[href^="#SG-5132"]:focus');
     await result.waitFor();
@@ -75,7 +74,6 @@ async function check(browser, width, height) {
       "Reveal first result after widening dates",
     );
     assert.match(await result.innerText(), /557,144 users worldwide/);
-    await p.tap("#sg-plot");
     const years = p.locator(".annual .day span");
     assert(await years.first().isVisible());
     assert(await years.last().isVisible());
@@ -96,8 +94,7 @@ async function check(browser, width, height) {
     await p.locator('.sg-crumbs a[href*="#register?"]').tap();
     await result.waitFor();
     await p.fill("#q", "");
-    await p.selectOption("#sg-range", "28");
-    await p.tap("#sg-plot");
+    await p.click('.period[data-h="28"]');
     await p.waitForSelector("#chart .day");
     if (width <= 760) {
       assert.equal(await p.locator("#trend").count(), 0);
@@ -116,6 +113,12 @@ async function check(browser, width, height) {
     if (await p.locator(".day:enabled").count()) {
       const bar = p.locator(".day:enabled").last();
       const total = Number(await bar.locator("b").textContent());
+      assert(await p.isVisible("#chart .sg-date"));
+      assert(await p.locator("#chart .plot").evaluate(el => el.scrollWidth <= el.clientWidth + 2));
+      await p.selectOption("#chart .sg-date", await bar.getAttribute("data-i"));
+      assert.equal(await p.locator("#rows .item").count(), total);
+      await p.selectOption("#chart .sg-date", "");
+      assert(await p.isHidden("#clear"));
       await bar.tap();
       assert.equal(await p.locator("#rows .item").count(), total);
       await p.tap("#clear");
@@ -136,7 +139,7 @@ async function check(browser, width, height) {
       await p.selectOption("#basis", "occurred");
     }
     await p.selectOption("#basis", "pdpc");
-    await p.selectOption("#sg-range", "0");
+    await p.click('.period[data-h="0"]');
     const target = p.locator(".annual .day:enabled").first();
     const expected = Number(await target.locator("b").innerText());
     await target.tap();

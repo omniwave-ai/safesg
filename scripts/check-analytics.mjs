@@ -39,7 +39,7 @@ try {
       return route.fulfill({ path });
     });
     await p.goto(origin + "/?q=private");
-    await p.waitForSelector("#sg-range");
+    await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
     const consent = p.locator(".sg-consent input");
     assert.equal(await consent.isChecked(), false);
     assert.deepEqual(tags, []);

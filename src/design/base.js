@@ -212,6 +212,10 @@ function access(main) {
       cell.setAttribute("role", "img");
     const plot = main.querySelector("#chart .plot");
     if (!plot || plot.closest(".sg-scroll")) return;
+    if (main.querySelector(".timeline-heading")) {
+      window.sgTimelinePicker?.(plot);
+      return;
+    }
     const box = document.createElement("div");
     box.className = "sg-scroll";
     const selected = plot.contains(document.activeElement)

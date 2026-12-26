@@ -425,13 +425,13 @@ try {
       }
     }
     await p.goto(file + "#register?days=30");
-    await p.waitForSelector("#sg-range");
-    assert.equal(await p.inputValue("#sg-range"), "28");
+    await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
+    assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "28");
     assert.match(p.url(), /days=28/);
     const hero = await typography();
     assert.equal(hero.title[2], "400");
-    assert.equal(hero.title.at(-1), width <= 680 ? 12 : 14);
-    assert.equal(hero.intro[0], width <= 680 ? "14px" : "16px");
+    assert.equal(hero.title.at(-1), width <= 760 ? 8 : 12);
+    assert.equal(hero.intro[0], width <= 760 ? "15px" : "16px");
     assert.equal(hero.inset, reference.inset);
     const control = await searchMetrics();
     assert.equal(await p.locator("footer").count(), 1);
@@ -498,17 +498,18 @@ try {
     assert.equal(control[5], 0);
     assert.equal(await p.inputValue("#basis"), "listed");
     assert.equal(await p.locator(".counts,.date-basis").count(), 0);
-    assert.equal(await p.locator(".tools select:visible").count(), 1);
-    await p.click("#filters");
-    assert.equal(await p.locator(".tools select:visible").count(), 6);
-    await fit();
-    await p.click("#filters");
-    assert.equal(control[0], width <= 680 ? 49 : 54);
-    assert.equal(control[4], "Search organisation or ID");
+    if (width <= 760) {
+      assert.equal(await p.locator(".tools select:visible").count(), 0);
+      await p.click("#filters");
+      assert.equal(await p.locator(".tools select:visible").count(), 4);
+      await p.click("#filters");
+    }
+    assert.equal(control[0], 44);
     assert.equal(control[1], "16px");
     assert.equal(await p.locator("#trend").count(), 0);
-    assert.equal(await p.isVisible("#chart"), false);
-    await p.click("#sg-plot");
+    assert(await p.isVisible(".timeline-heading"));
+    assert(await p.isVisible("#rows .meta"));
+    assert(await p.isVisible("#sort"));
     assert(await p.isVisible("#chart"));
     assert.equal(await p.locator(".day").count(), 28);
     const dates = p.locator(".day:enabled");
@@ -525,18 +526,17 @@ try {
       mode: "news",
       period: 5,
     });
-    assert.equal(await p.locator(".followups:visible").count(), 0);
     assert.deepEqual(
       await p
-        .locator(".item")
+        .locator(".followups a")
         .evaluateAll((as) => as.map((a) => a.hash.split("?")[0])),
-      list(28).slice(0, 25).map((r) => "#" + r.id),
+      recent.map((r) => "#" + r.id),
     );
     await p.waitForSelector(".item");
     await count(list(28).length);
     await fit();
     if (recent.length) {
-      await p.click('.item[href^="#' + recent[0].id + '"]');
+      await p.click('.followups a[href^="#' + recent[0].id + '"]');
       await p.waitForSelector(".detail");
       assert((await p.innerText(".detail")).includes(recent[0].organisation));
       await fit();
@@ -544,18 +544,17 @@ try {
       await p.waitForSelector("#q");
       await count(list(28).length);
     }
-    assert.deepEqual(await p.locator("#sg-range option").allTextContents(), [
-      "Last 7 days",
-      "Last 4 weeks",
-      "Last 90 days",
-      "Last 365 days",
-      "All dates",
+    assert.deepEqual(await p.locator(".period").allTextContents(), [
+      "7 days",
+      "4 weeks",
+      "90 days",
+      "365 days",
+      "All",
     ]);
-    await p.selectOption("#sg-range", "7");
+    await p.click('[data-h="7"]');
     await count(list(7).length);
-    if (!(await p.isVisible("#chart"))) await p.click("#sg-plot");
     assert(await p.isVisible("#chart"));
-    await p.selectOption("#sg-range", "365");
+    await p.click('[data-h="365"]');
     await count(list(365).length);
     const monthly = buckets(list(365), release.through, "listed", 365);
     assert.deepEqual(
@@ -602,7 +601,7 @@ try {
         ["lovebonito", ["SG-0026", "SG-3225"]],
       ]) {
         await p.fill("#q", term);
-        assert.equal(await p.inputValue("#sg-range"), "0");
+        assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "0");
         await fit();
         await p.waitForSelector(".item");
         assert.equal(await p.inputValue("#q"), term);
@@ -641,7 +640,7 @@ try {
       await p.locator(".item").first().press("Enter");
       await p.waitForSelector(".reader");
       await returnToList();
-      await p.waitForSelector("#sg-range");
+      await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
       assert.equal(await p.inputValue("#sort"), "largest");
       assert.equal(await p.locator(".item:focus").count(), 1);
       await p.fill("#q", "K Box Entertainment");
@@ -649,7 +648,7 @@ try {
       assert.equal(await p.inputValue("#q"), "K Box Entertainment");
       assert.equal(await p.inputValue("#sort"), "largest");
       assert.equal(await p.locator("#earlier .other").count(), 0);
-      assert.equal(await p.inputValue("#sg-range"), "0");
+      assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "0");
       await p.waitForSelector('.item[href^="#SG-3081"]');
       assert.equal(await p.inputValue("#q"), "K Box Entertainment");
       assert.equal(await p.inputValue("#sort"), "largest");
@@ -721,7 +720,7 @@ try {
     await chooseBasis("pdpc");
     assert.equal(await p.inputValue("#state"), "");
     await count(list(28, "pdpc").length);
-    await p.selectOption("#sg-range", "0");
+    await p.click('.period[data-h="0"]');
     await count(list(0, "pdpc").length);
     await fit();
     for (const outcome of [
@@ -739,7 +738,7 @@ try {
     await p.click("#reset");
     assert.equal(await p.inputValue("#basis"), "listed");
     await count(list(28).length);
-    await p.selectOption("#sg-range", "90");
+    await p.click('.period[data-h="90"]');
     await count(list(90).length);
     await p.click('nav a[href^="#patterns"]');
     await p.waitForSelector(".weeks");
@@ -800,9 +799,8 @@ try {
       assert.equal(await p.inputValue("#basis"), "news");
     }
     await p.click("#reset");
-    await p.selectOption("#sg-range", "0");
+    await p.click('.period[data-h="0"]');
     await count(list(0).length);
-    if (!(await p.isVisible("#chart"))) await p.click("#sg-plot");
     assert(await p.isVisible("#chart"));
     const firstAnnual = p.locator(".annual .day").first();
     await firstAnnual.press("Enter");
@@ -1172,8 +1170,8 @@ try {
     fs.readFileSync("dist/impact.csv"),
   );
   await p.goto(file + "#register?days=1");
-  await p.waitForSelector("#sg-range");
-  assert.equal(await p.inputValue("#sg-range"), "7");
+  await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
+  assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "7");
   assert.match(p.url(), /days=7/);
   await p.goto(file + "#register?mode=pdpc&days=0");
   await p.waitForSelector(".story");
