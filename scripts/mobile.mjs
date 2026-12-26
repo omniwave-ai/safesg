@@ -42,20 +42,30 @@ async function check(browser, width, height) {
   };
   try {
     await p.goto(base + "#register?days=7");
-    await p.waitForSelector(".day", { state: "attached" });
+    await p.waitForSelector("#sg-range");
+    assert.equal(await p.inputValue("#sg-range"), "7");
+    assert(await p.isHidden("#chart"));
     await p.evaluate(() => document.fonts.ready);
     assert.equal(await p.locator(".intro .safety-note").count(), 0);
-    const latest = p.locator(".followups a").first();
+    assert.equal(await p.locator(".followups a:visible").count(), 0);
+    const latest = p.locator("#rows .item").first();
     if (await latest.count()) {
       const id = (await latest.getAttribute("href")).split("?")[0];
       await latest.tap();
       await p.waitForSelector(".detail");
       assert(p.url().includes(id));
-      await p.locator(".return").tap();
-      await p.waitForSelector(".followups a:focus");
+      await p.locator('.sg-crumbs a[href*="#register?"]').tap();
+      await p.waitForSelector("#rows .item:focus");
       assert.match(p.url(), /days=7/);
     }
     await p.fill("#q", "LingoAce");
+    assert.equal(await p.inputValue("#sg-range"), "0");
+    await p.waitForSelector('#rows .item[href^="#SG-5132"]');
+    // Largest sort shows the population alongside the title. Restrict the
+    // dates again so the explicit all-dates recovery is still exercised.
+    await p.tap("#filters");
+    await p.selectOption("#sort", "largest");
+    await p.selectOption("#sg-range", "7");
     await p.tap("#earlier a");
     const result = p.locator('#rows .item[href^="#SG-5132"]:focus');
     await result.waitFor();
@@ -65,6 +75,7 @@ async function check(browser, width, height) {
       "Reveal first result after widening dates",
     );
     assert.match(await result.innerText(), /557,144 users worldwide/);
+    await p.tap("#sg-plot");
     const years = p.locator(".annual .day span");
     assert(await years.first().isVisible());
     assert(await years.last().isVisible());
@@ -77,15 +88,17 @@ async function check(browser, width, height) {
       ticks.every((t, i) => !i || t.left >= ticks[i - 1].right),
       "Year labels overlap",
     );
-    await result.tap();
+    await p.locator('#rows .item[href^="#SG-5132"]').tap();
     assert.match(
       await p.locator(".market-summary").innerText(),
       /Singapore figure unknown/,
     );
-    await p.locator(".return").tap();
+    await p.locator('.sg-crumbs a[href*="#register?"]').tap();
     await result.waitFor();
     await p.fill("#q", "");
-    await p.tap('[data-h="28"]');
+    await p.selectOption("#sg-range", "28");
+    await p.tap("#sg-plot");
+    await p.waitForSelector("#chart .day");
     if (width <= 760) {
       assert.equal(await p.locator("#trend").count(), 0);
       assert(await p.isVisible("#chart"));
@@ -123,7 +136,7 @@ async function check(browser, width, height) {
       await p.selectOption("#basis", "occurred");
     }
     await p.selectOption("#basis", "pdpc");
-    await p.tap('[data-h="0"]');
+    await p.selectOption("#sg-range", "0");
     const target = p.locator(".annual .day:enabled").first();
     const expected = Number(await target.locator("b").innerText());
     await target.tap();
@@ -157,8 +170,14 @@ async function check(browser, width, height) {
       await fit();
     }
     await p.goto(base + "#impact");
-    assert.equal(await p.locator("#impact-grid.labelled").count(),width<=540?1:0);
-    if(width<=540) await p.tap(".matrix-toggle");
+    await p.waitForSelector("#impact-grid");
+    assert.equal(await p.locator("#impact-grid.labelled").count(), width <= 760 ? 1 : 0);
+    if (width <= 760) await p.tap(".matrix-toggle");
+    await p.waitForSelector("#impact-grid:not(.labelled)");
+    assert(await p.locator("#impact-grid button:enabled").evaluateAll(
+      cells => cells.every(cell => cell.offsetWidth >= 44 && cell.offsetHeight >= 44)
+    ));
+    await fit();
     await p.tap(".matrix-toggle");
     await p.waitForSelector("#impact-grid.labelled");
     await fit();
@@ -186,7 +205,7 @@ async function check(browser, width, height) {
       await p.tap('[data-by="scope"]');
       await field("scope");
       await p.locator(".data-link").first().tap();
-      await p.locator(".return").tap();
+      await p.locator('.sg-crumbs a[href*="#data"]').tap();
       await p.waitForSelector(".data-scroll");
       await field("scope");
     }

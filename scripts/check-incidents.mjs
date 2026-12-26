@@ -12,12 +12,13 @@ try {
       await page.route("https://**/*", (r) => r.abort());
       for (const { id, sources } of records) {
         await page.goto(pathToFileURL("dist/incidents/" + id + ".html").href);
+        await page.locator(".case-cover .story-plate img").evaluate((img) => img.decode(), undefined, { timeout: 4000 });
         const issues = await page.evaluate((count) => {
           const problems = [];
           if (!document.querySelector(".case-notes .cite"))
             problems.push("missing context");
-          const art = document.querySelector(".case-cover .case-art");
-          if (!art) problems.push("missing cover");
+          const art = document.querySelector(".case-cover .story-plate img");
+          if (!art?.naturalWidth) problems.push("missing cover");
           if (art?.getBoundingClientRect().width) {
             const image = art.getBoundingClientRect();
             for (const el of document.querySelectorAll(

@@ -53,7 +53,7 @@ try {
         u.pathname.startsWith("/releases/")
       )
         return route.fulfill({ path: "dist" + u.pathname });
-      if (u.pathname.startsWith("/marks/"))
+      if (u.pathname.startsWith("/marks/") || u.pathname.startsWith("/ui/"))
         return route.fulfill({ path: "dist" + u.pathname });
       if (u.pathname !== "/") errors.push(u.pathname);
       return route.fulfill({ contentType: "text/html", body });

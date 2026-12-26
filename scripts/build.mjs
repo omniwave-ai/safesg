@@ -1,3 +1,4 @@
+import { harmSummary } from "../src/harm-label.js";
 import {loadNotes,validateNotes,publishNotes} from "./incident-context.mjs";
 import { quarterlyHTML, quarterlyRSS } from "./newsletter.mjs";
 import { buildSocial } from "./social.mjs";
@@ -503,7 +504,7 @@ const daily = buckets(recent, release.through, "listed", fourWeeks);
 const groups = Map.groupBy(recent.slice(0, 25), (r) =>
   listingDate(r).slice(0, 7),
 );
-const starter = `<div id="starter">${first}
+const starter = `<div id="starter">${first.replace('<section class=intro>','<section class="intro"><div class="sg-street"></div>')}
 <h2 class="timeline-heading">Timeline</h2>
 <div class="switch"><div class="static-period">4 weeks</div></div>
 <div id="chart">${timelineChart(daily, { through: release.through, mode: "listed", period: fourWeeks, interactive: false })}</div>
@@ -519,7 +520,7 @@ const starter = `<div id="starter">${first}
       const count = recent.filter((r) =>
         listingDate(r).startsWith(month),
       ).length;
-      return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="${incidentPath(r)}">${story(r, { eager: i < 2, library: marks })}</a>`).join("")}</section>`;
+      return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="${incidentPath(r)}">${story(r, { eager: i < 2, library: marks })}<span class="sg-rating"><span class="sg-harm-label">Potential harm · </span>${esc(harmSummary(r).label||"Unknown")}</span></a>`).join("")}</section>`;
     })
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div></div>`;
@@ -653,6 +654,7 @@ for (const page of [
       /<header>.*?<\/header>/s,
       (header) => init + header.replace(/href="#([a-z]+)"/g, hostedRoute),
     );
-  write(page + ".html", site);
+  write(page + ".html", page==="index"?site.replace("<header>",'<body data-view="register"><header>'):site);
 }
+await (await import("./design.mjs")).design(dir,records);
 console.log("Built", records.length, "incidents.", Object.values(checksums)[0]);

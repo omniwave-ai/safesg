@@ -658,6 +658,7 @@ function present(page, p, r) {
       go("register", { days: 0, q: $("missing").value });
     };
   }
+  window.sgPaint?.();
   const correction = r ? contributionLink(r, p, pack) : "#contribute";
   document.querySelector("footer .correction").href = correction;
   if (r) {

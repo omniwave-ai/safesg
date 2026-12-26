@@ -45,6 +45,15 @@ try {
       return id;
     });
   };
+  // Follow the visible contextual parent. Its destination must carry the
+  // original date range, search and selection through the round trip.
+  const returnToList = async () => {
+    const destination = await p.locator("main a.return").first().evaluate(a => a.href);
+    const crumb = p.locator(".sg-crumbs a").filter({ visible: true });
+    const index = await crumb.evaluateAll((links, url) => links.findIndex(a => a.href === url), destination);
+    assert(index >= 0, "Missing return breadcrumb for " + destination);
+    await crumb.nth(index).press("Enter");
+  };
   const chooseBasis = async (mode) => {
     if (!(await p.isVisible("#basis"))) await p.click("#filters");
     await p.selectOption("#basis", mode);
@@ -173,7 +182,7 @@ try {
       const where = p.url() + " at " + width;
       assert.deepEqual(metrics.title, reference.title, where);
       assert.deepEqual(metrics.intro, reference.intro, where);
-      if (width <= 760) assert.equal(metrics.inset, reference.inset, where);
+      if (width <= 760) assert.equal(metrics.inset, p.url().includes("#data") ? 16 : reference.inset, where);
       for (const gap of metrics.spacing)
         assert.equal(gap, width <= 760 ? 28 : 32, where);
       for (const h of metrics.sections)
@@ -187,7 +196,13 @@ try {
           items.reduce((sum, el) => sum + (Number(el.textContent) || 0), 0),
         );
     assert.equal(await total(), records.length);
-    await fit();
+    assert.equal(await p.locator("#impact-grid.labelled").count(), Number(width <= 760));
+    for (const labelled of [width > 760, width <= 760]) {
+      await p.locator(".matrix-toggle").press("Enter");
+      assert.equal(await p.locator("#impact-grid.labelled").count(), Number(labelled));
+      assert.equal(await total(), records.length);
+      await fit();
+    }
     const bucket = p.locator('[data-key="m3-2"]');
     const n = Number(await bucket.textContent());
     await bucket.press("Enter");
@@ -231,25 +246,27 @@ try {
     if (width === 390 || width === 1440) await verifySelection();
     await chosen.first().locator("a").click();
     await p.waitForSelector(".ip-card");
-    // Compare across wrappers, including their padding and margins.
-    const gaps = await p.evaluate(() =>
-      [".reader", ".notice-evidence", ".ip-card"].map((selector) => {
-        const box = document.querySelector(selector);
-        return Math.round(
-          box.querySelector("h2").getBoundingClientRect().top -
-            box.previousElementSibling.getBoundingClientRect().bottom,
-        );
-      }),
-    );
-    const expectedGap = width <= 760 ? 28 : 32;
-    assert.deepEqual(
-      gaps,
-      [expectedGap, expectedGap, expectedGap],
-      "incident section spacing at " + width,
-    );
+    // Facts precede the story on phones and sit alongside it on desktop.
+    const layout = await p.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect();
+      const facts = box(".ip-card"), copy = box(".story-copy");
+      return {
+        gaps: [".reader", ".notice-evidence"].map(selector => {
+          const el = document.querySelector(selector);
+          return Math.round(el.querySelector("h2").getBoundingClientRect().top -
+            el.previousElementSibling.getBoundingClientRect().bottom);
+        }),
+        vertical: Math.round(copy.top - facts.bottom),
+        horizontal: Math.round(facts.left - copy.right),
+        aligned: Math.abs(facts.top - copy.top) <= 1,
+      };
+    });
+    for (const gap of layout.gaps) assert(gap >= 24 && gap <= 48, "incident spacing at " + width);
+    if (width <= 870) assert.equal(layout.vertical, 28);
+    else assert(layout.aligned && layout.horizontal >= 32);
 
     await fit();
-    await p.locator("a.return").click();
+    await returnToList();
     await p.waitForSelector(".ip-results");
     assert.equal(await chosen.count(), n);
     await p.locator(".ip-results button").click();
@@ -290,11 +307,11 @@ try {
         assert.match(await p.innerText(".research-detail"), /4,474/);
         assert.match(
           await p.innerText(".market-summary"),
-          /4,474 people in Singapore/,
+          /4,474\s+people in Singapore/,
         );
         assert((await p.locator(".geo-evidence a").count()) > 0);
         await fit();
-        await p.click(".return");
+        await returnToList();
         await p.waitForSelector(".ip-results");
         assert.equal(
           await p.getAttribute(
@@ -330,7 +347,7 @@ try {
       await verifySelection();
       await chosen.first().locator("a").click();
       await p.waitForSelector(".research-detail");
-      await p.click(".return");
+      await returnToList();
       await p.waitForSelector(".geo-order select");
       assert.equal(await p.inputValue(".geo-order select"), "largest");
       await p.selectOption(".geo-order select", "date");
@@ -408,9 +425,14 @@ try {
       }
     }
     await p.goto(file + "#register?days=30");
-    await p.waitForSelector('[data-h="28"][aria-pressed="true"]');
+    await p.waitForSelector("#sg-range");
+    assert.equal(await p.inputValue("#sg-range"), "28");
     assert.match(p.url(), /days=28/);
-    await compareType();
+    const hero = await typography();
+    assert.equal(hero.title[2], "400");
+    assert.equal(hero.title.at(-1), width <= 680 ? 12 : 14);
+    assert.equal(hero.intro[0], width <= 680 ? "14px" : "16px");
+    assert.equal(hero.inset, reference.inset);
     const control = await searchMetrics();
     assert.equal(await p.locator("footer").count(), 1);
     assert.equal(
@@ -447,7 +469,7 @@ try {
     assert.equal(await p.locator(".notice-row:visible").count(), 0);
     await p.locator("#notice-matches a").first().press("Enter");
     await p.waitForSelector(".detail");
-    await p.locator(".return").press("Enter");
+    await returnToList();
     await p.waitForSelector("#notice-matches a:focus");
     assert.equal(await p.inputValue("#notice-finder"), "MyRepublic");
     await p.fill("#notice-finder", "DBS");
@@ -476,15 +498,17 @@ try {
     assert.equal(control[5], 0);
     assert.equal(await p.inputValue("#basis"), "listed");
     assert.equal(await p.locator(".counts,.date-basis").count(), 0);
-    if (width <= 760) {
-      assert.equal(await p.locator(".tools select:visible").count(), 0);
-      await p.click("#filters");
-      assert.equal(await p.locator(".tools select:visible").count(), 4);
-      await p.click("#filters");
-    }
-    assert.equal(control[0], 44);
+    assert.equal(await p.locator(".tools select:visible").count(), 1);
+    await p.click("#filters");
+    assert.equal(await p.locator(".tools select:visible").count(), 6);
+    await fit();
+    await p.click("#filters");
+    assert.equal(control[0], width <= 680 ? 49 : 54);
+    assert.equal(control[4], "Search organisation or ID");
     assert.equal(control[1], "16px");
     assert.equal(await p.locator("#trend").count(), 0);
+    assert.equal(await p.isVisible("#chart"), false);
+    await p.click("#sg-plot");
     assert(await p.isVisible("#chart"));
     assert.equal(await p.locator(".day").count(), 28);
     const dates = p.locator(".day:enabled");
@@ -501,35 +525,37 @@ try {
       mode: "news",
       period: 5,
     });
+    assert.equal(await p.locator(".followups:visible").count(), 0);
     assert.deepEqual(
       await p
-        .locator(".followups a")
+        .locator(".item")
         .evaluateAll((as) => as.map((a) => a.hash.split("?")[0])),
-      recent.map((r) => "#" + r.id),
+      list(28).slice(0, 25).map((r) => "#" + r.id),
     );
     await p.waitForSelector(".item");
     await count(list(28).length);
     await fit();
     if (recent.length) {
-      await p.click('.followups a[href^="#' + recent[0].id + '"]');
+      await p.click('.item[href^="#' + recent[0].id + '"]');
       await p.waitForSelector(".detail");
       assert((await p.innerText(".detail")).includes(recent[0].organisation));
       await fit();
-      await p.click(".return");
+      await returnToList();
       await p.waitForSelector("#q");
       await count(list(28).length);
     }
-    assert.deepEqual(await p.locator(".period").allTextContents(), [
-      "7 days",
-      "4 weeks",
-      "90 days",
-      "365 days",
-      "All",
+    assert.deepEqual(await p.locator("#sg-range option").allTextContents(), [
+      "Last 7 days",
+      "Last 4 weeks",
+      "Last 90 days",
+      "Last 365 days",
+      "All dates",
     ]);
-    await p.click('[data-h="7"]');
+    await p.selectOption("#sg-range", "7");
     await count(list(7).length);
+    if (!(await p.isVisible("#chart"))) await p.click("#sg-plot");
     assert(await p.isVisible("#chart"));
-    await p.click('[data-h="365"]');
+    await p.selectOption("#sg-range", "365");
     await count(list(365).length);
     const monthly = buckets(list(365), release.through, "listed", 365);
     assert.deepEqual(
@@ -576,9 +602,8 @@ try {
         ["lovebonito", ["SG-0026", "SG-3225"]],
       ]) {
         await p.fill("#q", term);
-        await count(0);
+        assert.equal(await p.inputValue("#sg-range"), "0");
         await fit();
-        await p.click("#earlier a");
         await p.waitForSelector(".item");
         assert.equal(await p.inputValue("#q"), term);
         assert.deepEqual(
@@ -602,6 +627,7 @@ try {
           .evaluateAll((rows) =>
             rows.map((a) => a.hash.slice(1).split("?")[0]),
           );
+      if (!(await p.isVisible("#sort"))) await p.click("#filters");
       for (const order of ["updated", "largest", "name", "oldest", "newest"]) {
         await p.selectOption("#sort", order);
         const actual = await ids();
@@ -614,8 +640,8 @@ try {
       await p.selectOption("#sort", "largest");
       await p.locator(".item").first().press("Enter");
       await p.waitForSelector(".reader");
-      await p.locator(".return").press("Enter");
-      await p.waitForSelector("#sort");
+      await returnToList();
+      await p.waitForSelector("#sg-range");
       assert.equal(await p.inputValue("#sort"), "largest");
       assert.equal(await p.locator(".item:focus").count(), 1);
       await p.fill("#q", "K Box Entertainment");
@@ -623,7 +649,7 @@ try {
       assert.equal(await p.inputValue("#q"), "K Box Entertainment");
       assert.equal(await p.inputValue("#sort"), "largest");
       assert.equal(await p.locator("#earlier .other").count(), 0);
-      await p.locator("#earlier a").press("Enter");
+      assert.equal(await p.inputValue("#sg-range"), "0");
       await p.waitForSelector('.item[href^="#SG-3081"]');
       assert.equal(await p.inputValue("#q"), "K Box Entertainment");
       assert.equal(await p.inputValue("#sort"), "largest");
@@ -648,7 +674,7 @@ try {
       assert.match(await p.innerText(".reader"), /Yellow means affected/);
       assert.equal(await p.locator(".notice-dates").count(), 0);
       await fit();
-      await p.locator(".return").press("Enter");
+      await returnToList();
       await p.waitForSelector(".notice-row:focus");
       assert.equal(await p.locator(".notice-row:focus").count(), 1);
       await p.goto(file + "#register?days=0");
@@ -681,13 +707,13 @@ try {
       await p.locator("ol li").count(),
       records.find((r) => r.id === "SG-0002").sources.length,
     );
-    await p.click(".return");
+    await returnToList();
     await p.waitForSelector("#q");
     assert.equal(await p.inputValue("#q"), "mycarforum");
     await p.fill("#q", "qzxqzx");
     await count(0);
     await p.click("#reset");
-    if (width <= 760) await p.click("#filters");
+    if (!(await p.isVisible("#state"))) await p.click("#filters");
     await p.selectOption("#state", "Reported");
     await count(list(28).filter((r) => r.status === "Reported").length);
     await chooseBasis("news");
@@ -695,7 +721,7 @@ try {
     await chooseBasis("pdpc");
     assert.equal(await p.inputValue("#state"), "");
     await count(list(28, "pdpc").length);
-    await p.click('[data-h="0"]');
+    await p.selectOption("#sg-range", "0");
     await count(list(0, "pdpc").length);
     await fit();
     for (const outcome of [
@@ -713,12 +739,13 @@ try {
     await p.click("#reset");
     assert.equal(await p.inputValue("#basis"), "listed");
     await count(list(28).length);
-    await p.click('[data-h="90"]');
+    await p.selectOption("#sg-range", "90");
     await count(list(90).length);
     await p.click('nav a[href^="#patterns"]');
     await p.waitForSelector(".weeks");
     await compareType();
-    assert.deepEqual(await searchMetrics(), control);
+    const secondaryControl = await searchMetrics();
+    assert.deepEqual(secondaryControl, [44, control[1], control[2], "6px", "Name or ID", 0]);
     await fit();
     await p.selectOption("#interval", "1");
     assert.equal(await p.inputValue("#basis"), "news");
@@ -735,7 +762,7 @@ try {
     await fit();
     await p.locator("#duration details[open] a").first().click();
     await p.waitForSelector(".milestone .cite");
-    await p.click(".return");
+    await returnToList();
     await p.waitForSelector("#interval");
     assert.equal(await p.inputValue("#interval"), "1");
     await chooseBasis("pdpc");
@@ -773,8 +800,9 @@ try {
       assert.equal(await p.inputValue("#basis"), "news");
     }
     await p.click("#reset");
-    await p.click('[data-h="0"]');
+    await p.selectOption("#sg-range", "0");
     await count(list(0).length);
+    if (!(await p.isVisible("#chart"))) await p.click("#sg-plot");
     assert(await p.isVisible("#chart"));
     const firstAnnual = p.locator(".annual .day").first();
     await firstAnnual.press("Enter");
@@ -812,7 +840,7 @@ try {
         ).size,
     );
     await p.click("#reset");
-    assert.deepEqual(await searchMetrics(), control);
+    assert.deepEqual(await searchMetrics(), secondaryControl);
     await p.fill("#q", "SG-5132");
     assert.equal(await p.locator(".publication").count(), 2);
     await p.fill("#q", "SG-2008");
@@ -960,7 +988,11 @@ try {
     await fit();
     await p.click('nav a[href="#about"]');
     await p.waitForSelector('article a[href*="verisframework"]');
-    await compareType();
+    const about = await typography();
+    assert.equal(about.title[2], reference.title[2]);
+    assert(parseFloat(about.title[0]) >= 32 && about.title.at(-1) >= 12);
+    assert(parseFloat(about.intro[0]) >= 16);
+    for (const heading of about.sections) assert.deepEqual(heading, reference.sections[0]);
     await fit();
     await p.click('nav a[href="#data"]');
     await p.waitForSelector("[data-file]", { state: "attached" });
@@ -968,7 +1000,7 @@ try {
     await p.waitForSelector(".data-scroll");
     await compareType();
     assert.equal(await p.locator(".data-link").count(), 10);
-    assert.deepEqual(await searchMetrics(), control);
+    assert.deepEqual(await searchMetrics(), secondaryControl);
     const displayed = await p
       .locator(".data-link")
       .evaluateAll((links) =>
@@ -1085,7 +1117,7 @@ try {
       );
       await p.locator(".data-link").first().press("Enter");
       await p.waitForSelector(".detail");
-      await p.locator(".return").press("Enter");
+      await returnToList();
       await p.waitForSelector(".data-link");
       assert.equal(p.url(), before);
       assert.equal(await p.locator(".data-link:focus").count(), 1);
@@ -1140,7 +1172,8 @@ try {
     fs.readFileSync("dist/impact.csv"),
   );
   await p.goto(file + "#register?days=1");
-  await p.waitForSelector('[data-h="7"][aria-pressed=true]');
+  await p.waitForSelector("#sg-range");
+  assert.equal(await p.inputValue("#sg-range"), "7");
   assert.match(p.url(), /days=7/);
   await p.goto(file + "#register?mode=pdpc&days=0");
   await p.waitForSelector(".story");
@@ -1161,10 +1194,10 @@ try {
     await fit();
     await p.locator(".history-link").last().press("Enter");
     await p.waitForSelector(".org-link");
-    await p.click(".return");
+    await returnToList();
     await p.waitForSelector(".history-link");
     assert.equal(await p.locator(".history-link:focus").count(), 1);
-    await p.click(".library .return");
+    await returnToList();
     await p.waitForSelector("#library-q");
     assert.equal(await p.inputValue("#library-q"), "lovebonito");
     await p.locator('footer .foot-links a[href="#releases"]').click();

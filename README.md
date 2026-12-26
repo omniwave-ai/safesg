@@ -209,3 +209,9 @@ Local development uses Wrangler with a local D1 database. Run `wrangler d1 migra
 ### Incident accounts
 
 The [editorial checklist](REVIEWING.md#reconstruct-a-new-or-revised-incident) applies to every new or revised incident. The current supplement lives in `data/incident-context.json`. The build produces `incident-context.csv` (one row per sourced note) and `incident-context.json` (grouped by ID). Join using incident ID and UUID for the same edition. Multiple rows can describe one event. Missing topics indicate that the account has no additional note on that question. These reader annotations are separate from the immutable incident exports and historical snapshots. Save a copy of the supplement with any analysis that depends on its wording.
+
+### Reader interface
+
+The build assembles the current reader interface from `src/design/`. It fingerprints the stylesheet, script and illustration set together. Sector artwork is selected from the published incident data. The offline edition embeds its own assets. Saved editions keep their original HTML. Before releasing a visual change, run the browser, hosted, mobile and incident checks described above.
+
+The root IndexNow verification file is public by design. The build writes it from `src/design/indexnow.txt`. Submit only canonical URLs that have changed, after verifying the release at the public origin. The build itself makes no indexing requests.
