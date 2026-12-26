@@ -50,7 +50,7 @@ try {
   check(
     html.includes('id="starter"') &&
       html.includes("Singapore data breaches") &&
-      html.includes('href="read.html#register"'),
+      html.includes('href="read#register"'),
     "Missing static timeline",
   );
   report.edition = manifest.version;

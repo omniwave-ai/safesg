@@ -1340,4 +1340,11 @@ async function render(event) {
 }
 content.addEventListener("input", resetLoad, true);
 window.onhashchange = render;
-render();
+// Let the deferred reader observe the first interactive timeline replacement.
+// The static timeline stays visible until the controls can be styled in one paint.
+if (
+  document.readyState === "loading" &&
+  document.querySelector("#starter .timeline-heading")
+)
+  document.addEventListener("DOMContentLoaded", () => render(), { once: true });
+else render();

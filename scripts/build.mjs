@@ -198,7 +198,7 @@ const hostedRoute = (_, route) => {
     {
       register: "./",
       method: "methodology",
-      archive: "read.html#archive",
+      archive: "read#archive",
     }[route] || route;
   return `href="${href}" data-route="${route}"`;
 };
@@ -262,7 +262,7 @@ write(
 /quarterly.xml
   Content-Type: application/rss+xml; charset=utf-8
 /quarterly
-  Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; frame-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
 /updates.xml
   Content-Type: application/rss+xml; charset=utf-8
 /disclosures.xml
@@ -508,7 +508,7 @@ const starter = `<div id="starter">${first.replace('<section class=intro>','<sec
 <h2 class="timeline-heading">Timeline</h2>
 <div class="switch"><div class="static-period">4 weeks</div></div>
 <div id="chart">${timelineChart(daily, { through: release.through, mode: "listed", period: fourWeeks, interactive: false })}</div>
-<div class="first-load"><a href="read.html#register">Browse all incidents →</a></div>
+<div class="first-load"><a href="read#register">Browse all incidents →</a></div>
 <div class="static-summary">${recent.length} ${recent.length === 1 ? "incident" : "incidents"} in 4 weeks</div>
 <div class="initial-list">${
   [...groups]
@@ -566,6 +566,13 @@ write(
     read("dist/THIRD-PARTY.txt").replaceAll("--", "—") +
     " -->",
 );
+// The offline file needs .html links. Hosted reader and starter links can
+// point straight at the canonical route, even before JavaScript runs.
+const hostedLinks = (markup) =>
+  markup.replace(
+    /href="(incidents\/SG-\d+|organisations\/[a-z0-9-]+|[a-z]+)\.html(?=["#?])/g,
+    'href="$1',
+  );
 const publicationIndex = `<article id="archive"><h1>PDPC index</h1>
 <p>Dates show when the PDPC published each outcome. Some publications cover multiple incidents or findings of no breach. <a href="publications.json" download>Download the index (JSON)</a></p>
 <ul>${archive
@@ -576,16 +583,18 @@ const publicationIndex = `<article id="archive"><h1>PDPC index</h1>
   .join("")}</ul></article>`;
 write(
   "read.html",
-  iconsIn(
-    shell("reader")
-      .split("<script id=payload")[0]
-      .replace(/<title>.*?<\/title>/, () => metadata("read"))
-      .replace(
-        "FALLBACK",
-        () =>
-          offline.replace(/^<noscript>|<\/noscript>$/g, "") + publicationIndex,
-      )
-      .replace(/href="#(about|patterns|impact|releases)"/g, 'href="$1.html"'),
+  hostedLinks(
+    iconsIn(
+      shell("reader")
+        .split("<script id=payload")[0]
+        .replace(/<title>.*?<\/title>/, () => metadata("read"))
+        .replace(
+          "FALLBACK",
+          () =>
+            offline.replace(/^<noscript>|<\/noscript>$/g, "") + publicationIndex,
+        )
+        .replace(/href="#(about|patterns|impact|releases)"/g, 'href="$1"'),
+    ),
   ),
 );
 const web = {
@@ -644,7 +653,7 @@ for (const page of [
     page === "index"
       ? starter
       : '<article id="starter">' +
-        sectionPreview(key, records, release) +
+        hostedLinks(sectionPreview(key, records, release)) +
         "</article>";
   const site = pageHTML(preview, web, hostedJS)
     .replace(/<title>.*?<\/title>/, () =>

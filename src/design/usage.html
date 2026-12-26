@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="robots" content="noindex" /><meta
+    name="referrer"
+    content="no-referrer"
+  /><title>SafeSG</title>
+  <script>
+    const id = "G-RFRGNKGRE7";
+    let started = false;
+    window.dataLayer = [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    addEventListener("message", ({ source, origin, data }) => {
+      if (
+        parent === window ||
+        source !== parent ||
+        origin !== location.origin ||
+        ![
+          "page_view",
+          "search_result_open",
+          "source_open",
+          "quarterly_request",
+        ].includes(data?.event) ||
+        typeof data.section !== "string" ||
+        location.search ||
+        location.hash ||
+        localStorage.getItem("safesg.analytics.v1") !== "yes" ||
+        !/^(register|incident|organisation|impact|quarterly|notices|guide|patterns|data|research|contribute|about|methodology|releases|api|organisations|read|reports|other)$/.test(
+          data?.section,
+        )
+      )
+        return;
+      if (!started) {
+        started = true;
+        gtag("consent", "default", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "granted",
+        });
+        gtag("set", {
+          send_page_view: false,
+          cookie_prefix: "safesg",
+          cookie_domain: "none",
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          cookie_expires: 7776000,
+        });
+        gtag("js", new Date());
+        gtag("config", id, {
+          send_page_view: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          cookie_domain: "none",
+          cookie_prefix: "safesg",
+          cookie_expires: 7776000,
+        });
+        const tag = document.createElement("script");
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.append(tag);
+      }
+      gtag("event", data.event, {
+        send_to: id,
+        page_title: "SafeSG " + data.section,
+        page_location: origin + "/" + data.section,
+        page_referrer: "",
+      });
+    });
+  </script>
+</html>

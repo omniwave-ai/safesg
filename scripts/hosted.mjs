@@ -575,15 +575,19 @@ try {
     );
   }
   assert(await p.isVisible("#starter #chart + .first-load"));
-  await p.click('.first-load [href="read.html#register"]');
-  assert.equal(
-    await p.locator('#register a[href^="incidents/"]').count(),
-    records.length,
+  await p.click('.first-load [href="read#register"]');
+  const incidentLinks = await p
+    .locator('#register a[href^="incidents/"]')
+    .evaluateAll((links) => links.map((a) => a.href));
+  assert.deepEqual(
+    incidentLinks.sort(),
+    records.map((r) => origin + "incidents/" + r.id).sort(),
+    "Static reader must directly link every canonical incident exactly once",
   );
   await checkNavigation();
   await p.click('footer a[href="#archive"]');
   assert.equal(await p.locator("#archive:target li a").count(), archive.length);
-  await p.click('header a[href="about.html"]');
+  await p.click('header a[href="about"]');
   await checkNavigation();
   await p.click('header a[href="contribute"]');
   assert.equal(new URL(p.url()).pathname, "/contribute");
@@ -596,7 +600,7 @@ try {
     await p.locator('main a[href="api/v1/incidents.json"]').count(),
     1,
   );
-  await p.click('footer a[href="read.html#archive"]');
+  await p.click('footer a[href="read#archive"]');
   assert.equal(await p.locator("#archive:target li a").count(), archive.length);
   await p.close();
   assert.deepEqual(errors, []);

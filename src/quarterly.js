@@ -45,6 +45,7 @@ form.addEventListener("submit", async (event) => {
     }
     if (!res.ok || result.status !== "received")
       throw new Error("Could not save");
+    if (!body.get("website")) form.dispatchEvent(new Event("quarterly-received"));
     form.reset();
     statusBox.removeAttribute("data-error");
     statusBox.textContent =

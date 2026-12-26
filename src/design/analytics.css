@@ -1,0 +1,32 @@
+.sg-consent {
+  margin: 1rem auto 3rem;
+  padding: 0 1.2rem;
+  max-width: 68rem;
+  color: #223a59;
+  font:
+    0.875rem/1.5 system-ui,
+    sans-serif;
+}
+.sg-consent label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sg-consent input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #204887;
+}
+.sg-consent p {
+  max-width: 75ch;
+  margin: 0;
+}
+@media print {
+  .sg-consent {
+    display: none;
+  }
+}

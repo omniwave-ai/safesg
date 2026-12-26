@@ -10,6 +10,13 @@ export async function design(dir, records) {
   const components = ["base", "home", "story", "impact", "editorial"];
   const raw = components.map((n) => read(n + ".js")).join("\n;\n");
   const styles = components.map((n) => read(n + ".css")).join("\n");
+  fs.writeFileSync(dir + "usage.html", read("usage.html"));
+  const analytics = (
+    await transform(read("analytics.js"), { format: "iife", minify: true })
+  ).code;
+  const consent = (
+    await transform(read("analytics.css"), { loader: "css", minify: true })
+  ).code;
   const css = (await transform(styles, { loader: "css", minify: true })).code;
   const js = (
     await transform(raw, {
@@ -25,6 +32,8 @@ export async function design(dir, records) {
   const rev = createHash("sha256")
     .update(
       css +
+        consent +
+        analytics +
         js +
         fs
           .readdirSync("src/design/plates")
@@ -41,8 +50,8 @@ export async function design(dir, records) {
   const folder = "ui/" + rev + "/";
   fs.mkdirSync(dir + folder, { recursive: true });
   fs.cpSync("src/design/plates", dir + folder + "plates", { recursive: true });
-  fs.writeFileSync(dir + folder + "reader.css", css);
-  fs.writeFileSync(dir + folder + "reader.js", js);
+  fs.writeFileSync(dir + folder + "reader.css", css + consent);
+  fs.writeFileSync(dir + folder + "reader.js", js + analytics);
   for (const sub of [
     "",
     "incidents/",
