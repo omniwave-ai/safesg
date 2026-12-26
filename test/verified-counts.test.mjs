@@ -2659,3 +2659,30 @@ test("Equity Solution’s phishing date is separate from the report to the PDPC"
       assert.deepEqual(r[key], prior[key]);
   }
 });
+
+test("JT Legal’s phishing date is separate from the report to the PDPC", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-25.2");
+  const after = snapshot("2026-12-25.3");
+  assert.equal(before.size, after.size);
+  for (const [id, prior] of before) {
+    const r = after.get(id);
+    if (id !== "SG-3344") {
+      assert.deepEqual(r, prior, id);
+      continue;
+    }
+    assert.equal(prior.occurred, null);
+    assert.equal(r.occurred, "2021-06-04");
+    assert.equal(r.citations.occurred, r.regulatory.publication_url);
+    assert.equal(r.regulatory.notified_pdpc, "2021-06-16");
+    assert.equal(r.regulatory.published, "2022-01-14");
+    assert.equal(r.disclosed, null);
+    assert.equal(r.notified, null);
+    assert.equal(r.discovered, null);
+    for (const key of ["uuid", "profile", "regulatory", "impact", "geography"])
+      assert.deepEqual(r[key], prior[key]);
+  }
+});

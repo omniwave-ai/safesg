@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-25.2",
+  "basis_edition": "2026-12-25.3",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -4060,7 +4060,7 @@
       ]
     },
     "SG-3344": {
-      "revision": "f66c5223aa2210360b8d1848782eb07c2d8554d34cc5a96c9795361a5f9011b6",
+      "revision": "f19c831c37817c6ccf16060d03695834c4fcc6e9ba5bd528fe5f98731c5dd16a",
       "groups": [
         {
           "group": "People named in shared legal files",

@@ -11020,14 +11020,14 @@
     ]
   },
   "SG-3344": {
-    "revision": "f66c5223aa2210360b8d1848782eb07c2d8554d34cc5a96c9795361a5f9011b6",
+    "revision": "f19c831c37817c6ccf16060d03695834c4fcc6e9ba5bd528fe5f98731c5dd16a",
     "uuid": "2a9a65e7-1eda-5bc3-955f-11a75879333d",
     "facts": [
       {
         "kind": "impact",
-        "text": "JT Legal told the PDPC on 16 June 2021 that an intruder had been able to view files in its shared document system. The files put contact information, NRIC numbers and passport numbers at risk. Access to those files does not establish that someone copied every record.",
+        "text": "A phishing attack on 4 June 2021 gave an intruder access to JT Legal’s shared files. The firm reported it to the PDPC on 16 June. The files contained contact details, NRIC numbers and passport numbers. The report does not say how many records the intruder viewed.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc",
-        "locator": "PDPC undertaking, Background",
+        "locator": "PDPC undertaking, Schedule A, paragraph 1 and Background",
         "heading": "A phishing email led to shared documents"
       },
       {

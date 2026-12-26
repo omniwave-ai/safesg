@@ -21,7 +21,7 @@
     "scope": "Unknown"
   },
   "disclosed": null,
-  "occurred": null,
+  "occurred": "2021-06-04",
   "discovered": null,
   "notified": null,
   "regulatory": {
@@ -49,7 +49,8 @@
     "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
   },
   "citations": {
-    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -98,6 +99,12 @@
       "field": "geography",
       "reason": "The source does not establish a geographic breakdown for this figure.",
       "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc"
+    },
+    {
+      "field": "occurred",
+      "edition": "2026-12-25.3",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-jt-legal-llc",
+      "reason": "Schedule A, paragraph 1 of the undertaking dates the phishing attack to 4 June 2021. The PDPC received the report on 16 June."
     }
   ],
   "geography": {
