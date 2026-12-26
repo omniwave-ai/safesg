@@ -19,7 +19,7 @@
   region.setAttribute("aria-label", "Optional analytics");
   region.className = "sg-consent";
   region.innerHTML =
-    '<label><input type="checkbox"> Allow Google Analytics cookies</label><p>If you opt in, Google uses cookies to count section views, search results opened, source clicks and Quarterly requests. We exclude search terms, incident names and form entries. Uncheck to stop and clear these cookies. <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">How Google uses data</a></p>';
+    '<label><input type="checkbox"> Allow Google Analytics cookies</label><p>If you opt in, Google uses cookies to count section views, search results opened, source clicks and signup requests. We exclude search terms, incident names and form entries. Uncheck to stop and clear these cookies. <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">How Google uses data</a></p>';
   const input = region.querySelector("input");
   function send(event) {
     if (ready && input.checked && last)
@@ -28,6 +28,7 @@
         location.origin,
       );
   }
+  document.addEventListener("alerts-received", () => send("alert_request"));
   function action(e) {
     if (!e.isTrusted || (e.type === "auxclick" && e.button !== 1)) return;
     const a = e.target.closest("a");

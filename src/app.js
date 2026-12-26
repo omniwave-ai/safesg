@@ -310,7 +310,7 @@ function bindChartNavigation(chart) {
  plot.onpointermove=e=>{
    if(!e.isPrimary||start==null||(!selected&&Math.abs(start-e.clientX)<6))return;
    plot.setPointerCapture(e.pointerId);
-   const distance=b=>{const box=b.getBoundingClientRect();return Math.abs(box.x+box.width/2-e.clientX)};
+   const distance=b=>{const box=b.getBoundingClientRect();return Math.hypot(box.x+box.width/2-e.clientX, 2*Math.max(box.top-e.clientY,e.clientY-box.bottom,0))};
    selected=bars.reduce((a,b)=>distance(a)<=distance(b)?a:b);
    show(selected);
  };

@@ -938,7 +938,7 @@ article h1:focus,
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
-    transform: none !important;
+    animation: none !important;
   }
 }
 .views button {

@@ -1,3 +1,4 @@
+import { alertRequest, dispatchAlerts } from "./alerts.js";
 import { subscribe, expireRequests } from "./quarterly-signup.js";
 import { snapshotPath, snapshotResponse } from "./snapshot.js";
 import { collect, privateBatch } from "./discovery.js";
@@ -48,19 +49,25 @@ async function authentic(secret, signature, body) {
 }
 export default {
   async scheduled(_event, env) {
+    if (_event.cron === "* * * * *") {
+      await dispatchAlerts(env);
+      return;
+    }
     // Keep newsletter maintenance independent of discovery and its health.
     const scan = env.SCANNER.getByName("news-inbox").inbox(true);
     const day = new Date(_event.scheduledTime);
+    const jobs = [scan];
     if (
       day.getUTCHours() === 0 &&
       day.getUTCMinutes() === 0 &&
       env.QUARTERLY_DB
     )
-      await Promise.all([scan, expireRequests(env.QUARTERLY_DB)]);
-    else await scan;
+      jobs.push(expireRequests(env.QUARTERLY_DB));
+    await Promise.all(jobs);
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/alerts/")) return alertRequest(request, env);
     if (url.pathname === "/quarterly/subscribe") return subscribe(request, env);
     const snapshot = snapshotPath.exec(url.pathname);
     if (snapshot) return snapshotResponse(request, env.ASSETS, snapshot);

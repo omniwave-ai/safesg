@@ -246,7 +246,7 @@ try {
     if (width === 390 || width === 1440) await verifySelection();
     await chosen.first().locator("a").click();
     await p.waitForSelector(".ip-card");
-    // Facts precede the story on phones and sit alongside it on desktop.
+    // On phones keep scoped counts above the narrative and the detailed harm assessment below.
     const layout = await p.evaluate(() => {
       const box = selector => document.querySelector(selector).getBoundingClientRect();
       const facts = box(".ip-card"), copy = box(".story-copy");
@@ -256,14 +256,18 @@ try {
           return Math.round(el.querySelector("h2").getBoundingClientRect().top -
             el.previousElementSibling.getBoundingClientRect().bottom);
         }),
-        vertical: Math.round(copy.top - facts.bottom),
+        vertical: Math.round(facts.top - box(".case-notes").bottom),
+        populationFirst: !document.querySelector(".market-summary") ||
+          box(".market-summary").bottom <= box(".case-notes").top,
         horizontal: Math.round(facts.left - copy.right),
         aligned: Math.abs(facts.top - copy.top) <= 1,
       };
     });
     for (const gap of layout.gaps) assert(gap >= 24 && gap <= 48, "incident spacing at " + width);
-    if (width <= 870) assert.equal(layout.vertical, 28);
-    else assert(layout.aligned && layout.horizontal >= 32);
+    if (width <= 870) {
+      assert.equal(layout.vertical, 28);
+      assert(layout.populationFirst, "Scoped counts must precede the mobile narrative");
+    } else assert(layout.aligned && layout.horizontal >= 32);
 
     await fit();
     await returnToList();

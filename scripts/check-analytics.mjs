@@ -29,6 +29,15 @@ try {
         });
       }
       if (u.origin !== origin) return route.abort();
+      if (u.pathname === "/alerts/status")
+        return route.fulfill({ json: { enabled: true } });
+      if (u.pathname === "/alerts/subscribe") {
+        assert.equal(req.method(), "POST");
+        const fields = new URLSearchParams(req.postData());
+        assert.equal(fields.get("consent"), "alerts-v1");
+        assert.equal(fields.get("email"), "private@example.invalid");
+        return route.fulfill({ status: 202, json: { status: "received" } });
+      }
       if (u.pathname === "/quarterly/subscribe")
         return route.fulfill({ status: 202, json: { status: "received" } });
       if (req.method() !== "GET") return route.abort();
@@ -39,7 +48,9 @@ try {
       return route.fulfill({ path });
     });
     await p.goto(origin + "/?q=private");
-    await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
+    await p.waitForSelector(
+      ".timeline-heading + .switch .period[aria-pressed=true]",
+    );
     const consent = p.locator(".sg-consent input");
     assert.equal(await consent.isChecked(), false);
     assert.deepEqual(tags, []);
@@ -52,6 +63,17 @@ try {
       throw Error("Missing " + name + JSON.stringify(events));
     };
     await expectEvent("page_view");
+    await p.click(".sg-nav-alert");
+    await p.fill("#alert-email", "private@example.invalid");
+    await p.click(".sg-mail button[type=submit]");
+    await expectEvent("alert_request");
+    await p.keyboard.press("Escape");
+    assert(await p.isHidden(".sg-mail"));
+    assert(
+      await p
+        .locator(".sg-nav-alert")
+        .evaluate((el) => el === document.activeElement),
+    );
     await p.fill("#q", "Love, Bonito");
     await p.click('#rows .item[href*="SG-3225"]');
     await expectEvent("search_result_open");
@@ -79,6 +101,7 @@ try {
       measured.map((e) => e[1]),
       [
         "page_view",
+        "alert_request",
         "search_result_open",
         "page_view",
         "source_open",

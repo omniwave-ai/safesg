@@ -83,7 +83,7 @@ async function check(browser, width, height) {
         els.map((el) => el.getBoundingClientRect().toJSON()),
       );
     assert(
-      ticks.every((t, i) => !i || t.left >= ticks[i - 1].right),
+      ticks.every((t, i) => !i || t.top >= ticks[i - 1].bottom || t.left >= ticks[i - 1].right),
       "Year labels overlap",
     );
     await p.locator('#rows .item[href^="#SG-5132"]').tap();

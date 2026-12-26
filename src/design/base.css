@@ -210,31 +210,6 @@ body main :is(p, small, li, dd) a:not(.btn, .item) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.sg-scroll {
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  padding: 0 5px;
-}
-#chart .sg-scroll .plot {
-  margin-block: 30px 34px;
-  min-width: max-content;
-}
-#chart .sg-scroll .day {
-  min-width: 28px;
-  flex-basis: 28px;
-}
-#chart .sg-scroll.overflow .plot {
-  touch-action: auto;
-}
-.sg-pan {
-  display: block;
-  font-size: 14px;
-  color: #44546b;
-  padding-top: 6px;
-}
-.sg-pan[hidden] {
-  display: none;
-}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -252,4 +227,89 @@ body .brief-entry span a {
 }
 body :is(button, a, input, select, summary) {
   scroll-margin-block: 16px;
+}
+
+/* On phones, wrap the whole date range into short chronological rows.
+   Every row uses the same scale. Preserve room for the count and tick. */
+#chart {
+  container-type: inline-size;
+}
+#chart .plot[data-period] .day {
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+}
+#chart .plot .day .extra-day {
+  display: none;
+}
+@container (max-width: 694px) {
+  #chart .plot[data-period] {
+    height: 148px;
+    margin: 24px 0 28px;
+  }
+  #chart .plot[data-period="28"] {
+    display: grid;
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    row-gap: 42px;
+    align-items: stretch;
+    background: none;
+    border: 0;
+  }
+  #chart .plot[data-period="28"] .day {
+    border-radius: 0;
+    border-bottom: 1px solid #c4ccd6;
+    background-image: linear-gradient(#e4e9ee 1px, transparent 1px);
+    background-size: 100% 50%;
+  }
+  #chart .plot[data-period="28"] .day span {
+    font-size: 11px;
+    left: auto;
+    right: auto;
+    display: none;
+  }
+  #chart .plot[data-period="28"] .day:nth-child(14n + 1) span {
+    left: 0;
+  }
+  #chart .plot[data-period="28"] .day:nth-child(14n + 1) span,
+  #chart .plot[data-period="28"] .day:nth-child(14n + 5) span,
+  #chart .plot[data-period="28"] .day:nth-child(14n + 9) span,
+  #chart .plot[data-period="28"] .day:nth-child(14n + 13) span {
+    display: block;
+    font-size: 11px;
+  }
+}
+@container (max-width: 344px) {
+  #chart .plot[data-period] {
+    height: 258px;
+  }
+  #chart .plot[data-period]:not([data-period="7"]) {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    row-gap: 38px;
+    align-items: stretch;
+    background: none;
+    border: 0;
+  }
+  #chart .plot[data-period="28"]:not([data-period="7"]) {
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+  #chart .plot[data-period] .day {
+    border-bottom: 1px solid #c4ccd6;
+  }
+  #chart .plot[data-period] .day:nth-child(7n + 1) span {
+    left: 0;
+  }
+  #chart .plot[data-period] .day:nth-child(7n) span {
+    right: 0;
+  }
+  #chart .plot[data-period="28"] .day:nth-child(n) span {
+    display: none;
+  }
+  #chart .plot[data-period="28"] .day:nth-child(7n + 1) span,
+  #chart .plot[data-period="28"] .day:nth-child(7n + 4) span,
+  #chart .plot[data-period="28"] .day:nth-child(7n) span {
+    display: block;
+    font-size: 11px;
+  }
 }

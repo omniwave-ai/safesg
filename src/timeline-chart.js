@@ -45,7 +45,7 @@ export function timelineChart(
   const step = Math.ceil(
     days.length / (period === fourWeeks || period === 90 ? 6 : 7),
   );
-  return `<div class="split caption"><b>${unit} ${listed ? "listings" : pdpc ? "incidents by PDPC date" : occurred ? "incident dates" : "disclosures"} · ${range}</b><div class=legend><span>${legend[0]}</span><span>${legend[1]}</span></div></div><div class="plot ${!period ? "annual" : ""}">
+  return `<div class="split caption"><b>${unit} ${listed ? "listings" : pdpc ? "incidents by PDPC date" : occurred ? "incident dates" : "disclosures"} · ${range}</b><div class=legend><span>${legend[0]}</span><span>${legend[1]}</span></div></div><div class="plot ${!period ? "annual" : ""}" data-period="${period || 0}">
   ${days
     .map(({ from, to, n, primary }, i) => {
       const text = [dateLabel(from, to), ...splitCounts(primary, n)].join(", ");
@@ -57,7 +57,7 @@ export function timelineChart(
               timeZone: "UTC",
             })
           : format(from, false);
-      const bar = `<i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,var(--series) " + (primary / n) * 100 + "%,var(--series-alt) " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span>${!period || i % step === 0 ? axis : ""}</span>`;
+      const bar = `<i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,var(--series) " + (primary / n) * 100 + "%,var(--series-alt) " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span${period === fourWeeks && i % step !== 0 ? " class=extra-day" : ""}>${period === fourWeeks || !period || i % step === 0 ? axis : ""}</span>`;
       return interactive
         ? `<button class=day data-i="${i}" title="${text}" aria-label="${text}" aria-pressed="${from === bin?.[0]}" ${n ? "" : "disabled"}>${bar}</button>`
         : `<div class=day role="img" aria-label="${text}">${bar}</div>`;

@@ -339,3 +339,80 @@ body[data-view="contribute"] .share-source .btn.dark {
 body[data-view="contribute"] .share-source .btn.dark:hover {
   background: #174780;
 }
+body[data-view="quarterly"] {
+  & .ed-cover {
+    padding: 22px 0 24px;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 5%;
+  }
+  & .ed-offer {
+    min-width: 0;
+  }
+  & .ed-offer h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(40px, 5vw, 65px);
+  }
+  & .ed-offer .edition-line {
+    color: #9d301c;
+    font-weight: 650;
+  }
+  & #signup {
+    margin: 18px 0 0;
+    scroll-margin-top: 30px;
+  }
+  & .ed-offer .opening {
+    max-width: 54ch;
+    font-size: 17px;
+  }
+  & #january {
+    padding: 24px 0 0;
+  }
+  & #january h2 {
+    font:
+      normal clamp(30px, 3.5vw, 44px)/1.1 Georgia,
+      serif;
+    letter-spacing: -0.035em;
+    margin: 10px 0;
+  }
+  & .cases {
+    margin: 20px 0;
+  }
+  @media (max-width: 680px) {
+    & .ed-cover {
+      display: grid;
+      grid-template-columns: 1fr 23%;
+      gap: 6px 10px;
+      padding: 14px 0 20px;
+    }
+    & .ed-offer {
+      display: contents;
+    }
+    & .ed-offer .edition-line {
+      grid-area: 1/1;
+    }
+    & .ed-offer h1 {
+      grid-area: 2/1;
+      font-size: clamp(26px, 7.6vw, 43px);
+      margin: 0;
+    }
+    & .ed-cover .ed-art {
+      grid-area: 1/2/3/3;
+      width: 100%;
+    }
+    & .ed-offer .opening {
+      grid-column: 1/-1;
+      margin-top: 6px;
+      font-size: 16px;
+    }
+    & #signup {
+      grid-column: 1/-1;
+      margin-top: 6px;
+    }
+    & #signup .address {
+      gap: 8px;
+    }
+    & #signup input {
+      box-sizing: border-box;
+    }
+  }
+}

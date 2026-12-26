@@ -60,7 +60,7 @@ body[data-view="register"] #content:has(.timeline-heading) {
   & .item:hover {
     background: #f1f5fa;
   }
-  & .item .meta {
+  & .item .meta, & .item .meta span:last-child {
     color: #485d74;
   }
   & .item .story-title {
@@ -68,12 +68,6 @@ body[data-view="register"] #content:has(.timeline-heading) {
   }
   & .rating-key {
     font-size: 14px;
-  }
-  & #chart .sg-scroll .plot {
-    margin-block: 26px 32px;
-  }
-  & .sg-pan {
-    padding: 0 0 6px;
   }
   @media (max-width: 760px) {
     & .intro {

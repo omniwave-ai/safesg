@@ -36,26 +36,32 @@
   function placeFacts(root) {
     const split = root.querySelector(".story-split");
     const facts = split?.querySelector(".ip-card");
-    const lead = root.querySelector(".story-intro .lead");
-    if (!facts || !lead) return;
+    const intro = root.querySelector(".story-intro");
+    const lead = root.querySelector(".lead");
+    const notes = split?.querySelector(".case-notes");
+    if (!facts || !lead || !intro || !notes) return;
     const active = document.activeElement;
     const early = root.querySelector(".story-population");
     if (compact.matches) {
-      if (split.firstElementChild !== facts) split.prepend(facts);
+      // Keep the source tools near the title even when the lead is long.
+      // Put the detailed assessment after the opening account.
+      notes.before(lead);
+      notes.after(facts);
       const market = facts.querySelector(":scope > .market-summary");
       const heading = market?.previousElementSibling;
       if (market && heading?.matches("h2") && !early) {
         const block = document.createElement("section");
         block.className = "story-population";
         block.append(heading, market);
-        lead.before(block);
+        intro.append(block);
       }
     } else {
       if (early) {
         facts.prepend(...early.children);
         early.remove();
       }
-      if (split.lastElementChild !== facts) split.append(facts);
+      intro.append(lead);
+      split.append(facts);
     }
     if (root.contains(active) && document.activeElement !== active)
       active.focus({ preventScroll: true });

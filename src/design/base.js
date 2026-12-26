@@ -63,6 +63,7 @@ function paint() {
   if (["incident", "organisation"].includes(view)) window.sgStory?.(main, view);
   if (view === "impact") window.sgImpact?.(main);
   window.sgEditorial?.(main, view);
+  window.sgEnrol?.(main, view);
   trail(main, view);
   access(main);
 }
@@ -211,45 +212,9 @@ function access(main) {
     ))
       cell.setAttribute("role", "img");
     const plot = main.querySelector("#chart .plot");
-    if (!plot || plot.closest(".sg-scroll")) return;
-    if (main.querySelector(".timeline-heading")) {
+    if (!plot) return;
+    if (main.querySelector(".timeline-heading"))
       window.sgTimelinePicker?.(plot);
-      return;
-    }
-    const box = document.createElement("div");
-    box.className = "sg-scroll";
-    const selected = plot.contains(document.activeElement)
-      ? document.activeElement
-      : null;
-    plot.before(box);
-    box.append(plot);
-    if (selected) {
-      box.dataset.started = "yes";
-      selected.focus({ preventScroll: true });
-      selected.scrollIntoView({ block: "nearest", inline: "nearest" });
-    }
-    const hint = document.createElement("small");
-    hint.className = "sg-pan";
-    hint.textContent = "Scroll sideways for more dates.";
-    box.after(hint);
-    plot.addEventListener("focusin", (e) => {
-      if (e.target.matches(".day"))
-        e.target.scrollIntoView({ block: "nearest", inline: "nearest" });
-    });
-    const obs = new ResizeObserver(() => {
-      if (!box.isConnected) {
-        obs.disconnect();
-        return;
-      }
-      const overflowing = box.scrollWidth > box.clientWidth + 2;
-      hint.hidden = !overflowing;
-      box.classList.toggle("overflow", overflowing);
-      if (overflowing && box.clientWidth && !box.dataset.started) {
-        box.scrollLeft = box.scrollWidth;
-        box.dataset.started = "yes";
-      }
-    });
-    obs.observe(box);
   }
   if (
     main.querySelector("#chart") &&

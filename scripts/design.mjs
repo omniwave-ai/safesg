@@ -9,13 +9,21 @@ export async function design(dir, records) {
   fs.writeFileSync(dir + publicKey + ".txt", publicKey);
   const components = ["base", "home", "story", "impact", "editorial"];
   const raw = components.map((n) => read(n + ".js")).join("\n;\n");
-  const styles = components.map((n) => read(n + ".css")).join("\n");
+  const styles = [...components, "discovery"]
+    .map((n) => read(n + ".css"))
+    .join("\n");
   fs.writeFileSync(dir + "usage.html", read("usage.html"));
   const analytics = (
-    await transform(read("analytics.js"), { format: "iife", minify: true })
+    await transform(read("analytics.js") + "\n;" + read("enrol.js"), {
+      format: "iife",
+      minify: true,
+    })
   ).code;
   const consent = (
-    await transform(read("analytics.css"), { loader: "css", minify: true })
+    await transform(read("analytics.css") + "\n" + read("enrol.css"), {
+      loader: "css",
+      minify: true,
+    })
   ).code;
   const css = (await transform(styles, { loader: "css", minify: true })).code;
   const js = (

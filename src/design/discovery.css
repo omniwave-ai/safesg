@@ -1,0 +1,219 @@
+/* Let the breadcrumb supply the space between the masthead and the title. */
+body:is(
+  [data-view="notices"],
+  [data-view="patterns"],
+  [data-view="impact"],
+  [data-view="data"],
+  [data-view="contribute"],
+  [data-view="research"],
+  [data-view="about"]
+) {
+  & nav.sg-crumbs {
+    margin-top: 12px;
+  }
+  & .sg-crumbs + main.wrap {
+    margin-top: 12px;
+  }
+  & .intro,
+  & .dataset {
+    padding-block: 0 12px;
+  }
+  & .ed-reader .ed-lead {
+    padding: 0 0 14px;
+    margin-bottom: 16px;
+    grid-template-columns: minmax(0, 1fr) clamp(104px, 13vw, 166px);
+    gap: 12px 5%;
+  }
+  & .ed-reader .ed-lead h1 {
+    font-size: clamp(36px, 3.7vw, 52px);
+    margin-bottom: 12px;
+  }
+  & .ed-reader .ed-copy p {
+    line-height: 1.5;
+  }
+  @media (max-width: 680px) {
+    & .ed-reader .ed-lead {
+      grid-template-columns: minmax(0, 1fr) clamp(58px, 16vw, 80px);
+      gap: 10px;
+    }
+    & .ed-reader .ed-lead h1 {
+      font-size: clamp(32px, 8.8vw, 42px);
+      margin: 0;
+    }
+  }
+}
+
+body:is(
+    [data-view="notices"],
+    [data-view="research"],
+    [data-view="about"],
+    [data-view="contribute"]
+  )
+  nav.sg-crumbs {
+  max-width: 1020px;
+}
+body[data-view="notices"] {
+  & .notice-page .ed-lead {
+    border: 0;
+    padding: 0;
+    margin-bottom: 14px;
+    grid-template-columns: minmax(0, 1fr) 118px;
+  }
+  & .notice-search {
+    margin-top: 12px;
+  }
+  & .notice-page .helplinks {
+    padding: 12px 16px;
+    border-left: 4px solid #174f89;
+    border-radius: 3px;
+    max-width: none;
+    background: #eaf2fb;
+    color: #142f50;
+    line-height: 1.45;
+    font-size: 15px;
+  }
+  & .notice-page .helplinks a {
+    color: #0f477e;
+    font-weight: 600;
+  }
+  & #notice-browser h2:first-child {
+    margin-top: 20px;
+  }
+  & .notice-row {
+    padding-block: 10px;
+    gap: 3px 12px;
+    min-height: 52px;
+  }
+  & .notice-row b {
+    color: var(--blue);
+  }
+  & .notice-row > span:last-child {
+    font-size: 14px;
+  }
+  @media (max-width: 680px) {
+    & .notice-page .ed-lead {
+      grid-template-columns: minmax(0, 1fr) 54px;
+      gap: 10px;
+    }
+    & .notice-page .helplinks {
+      padding: 10px 12px;
+    }
+    & .notice-page .ed-lead h1 {
+      font-size: clamp(29px, 8.8vw, 40px);
+    }
+  }
+}
+body[data-view="data"] #explorer {
+  & .dataset {
+    padding-bottom: 8px;
+  }
+  & .data-filters {
+    margin-block: 12px 6px;
+  }
+  & .data-tools {
+    margin-bottom: 6px;
+  }
+  @media (max-width: 600px) {
+    & .data-nav .views {
+      margin-bottom: 0;
+    }
+    & .data-filters {
+      margin-block: 9px 4px;
+    }
+    & .data-tools {
+      row-gap: 4px;
+    }
+  }
+}
+body[data-view="patterns"] .intro .tools {
+  margin-top: 12px;
+}
+body[data-view="impact"] {
+  & .ip-intro p {
+    max-width: none;
+  }
+  & .ip-matrix {
+    margin-top: 0;
+    padding-top: 12px;
+  }
+  & .ip-matrix .ip-summary {
+    margin-bottom: 4px;
+  }
+  & .impact-selection {
+    margin: 0;
+  }
+  & .impact-selection button {
+    background: transparent;
+  }
+  @media (min-width: 900px) {
+    & .ip-matrix .ip-key:not([hidden]) {
+      display: inline-flex;
+      margin: 0 20px 0 0;
+      vertical-align: middle;
+    }
+    & .ip-matrix .matrix-toggle {
+      display: inline-flex;
+      vertical-align: middle;
+    }
+  }
+}
+body[data-view="contribute"] .contribution {
+  & .ed-lead {
+    margin-bottom: 0;
+  }
+  & > h2 {
+    margin-top: 18px;
+  }
+  & > p {
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  & .notice-search {
+    margin-block: 12px;
+  }
+  & .contribution-privacy {
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    border-radius: 4px;
+    background: #eaf2fb;
+  }
+  & .contribution-actions {
+    margin-top: 12px;
+  }
+  @media (max-width: 680px) {
+    & .ed-lead {
+      gap: 8px;
+      padding-bottom: 10px;
+    }
+    & > h2 {
+      margin-top: 16px;
+    }
+    & .notice-search {
+      margin-block: 10px;
+    }
+    & .contribution-privacy {
+      line-height: 1.4;
+      padding-block: 8px;
+    }
+  }
+}
+body:is([data-view="research"], [data-view="about"]) .resource-page {
+  & .ed-copy .resource-links {
+    margin: 0;
+  }
+  & :is(.quarterly-invite, p:has(> a[href*="quarterly"])) {
+    margin-block: 16px 20px;
+    border: none;
+    border-left: 4px solid #174f89;
+    border-radius: 3px;
+    padding: 12px 16px;
+    background: #eaf2fb;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  & :is(.quarterly-invite, p) > a[href*="quarterly"] {
+    color: #0f477e;
+    font-weight: 650;
+  }
+}

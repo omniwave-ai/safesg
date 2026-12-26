@@ -63,7 +63,7 @@ form.addEventListener("submit", async (event) => {
 });
 
 const share = document.querySelector("#share");
-const link = document.querySelector('link[rel="canonical"]').href;
+const link = document.querySelector('link[rel="canonical"]').href + "#signup";
 share.hidden = false;
 share.addEventListener("click", async () => {
   const feedback = document.querySelector("#share-status");
