@@ -6,60 +6,85 @@ const escapeHTML = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
+const prettyDate = (d) =>
+  new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 export function mailFor(row, sender) {
-  const confirm = row.item === "confirm";
-  const url = confirm
-    ? origin + "/alerts/confirm?token=" + row.confirm_token
-    : origin + "/incidents/" + row.item;
+  const welcome = row.item === "welcome";
+  const stories = welcome ? JSON.parse(row.summary) : [];
   const stop = origin + "/alerts/unsubscribe?token=" + row.stop_token;
-  const label = confirm
-    ? "Confirm your email"
-    : "Singapore breach alert · Disclosed " + row.disclosed;
-  const title = confirm ? "Get Singapore data breach alerts" : row.headline;
-  const description = confirm
-    ? "Confirm your address to receive an email when SafeSG publishes a newly disclosed breach in Singapore. This link expires in 24 hours."
-    : row.summary ||
-      "Read the incident record for the reported impact, source material and any updates.";
-  const button = confirm ? "Review and confirm" : "Read the incident";
-  const note = confirm
-    ? "If you didn’t request this, ignore this email. You won’t receive alerts without confirmation."
-    : "You confirmed your address for SafeSG breach alerts. This notice does not mean your information was affected.";
+  const title = welcome ? "You’re subscribed." : row.headline;
+  const copy = welcome
+    ? "We’ll email you when a new Singapore data breach is added to the register."
+    : row.summary?.trim() === title.trim()
+      ? ""
+      : row.summary || "";
+  const url = welcome ? origin + "/" : origin + "/incidents/" + row.item;
+  const action = welcome ? "Browse all incidents" : "Read the incident";
+  const label = welcome
+    ? "Latest disclosures"
+    : "Disclosed " + prettyDate(row.disclosed);
+  const notice = welcome
+    ? ""
+    : "Receiving this alert doesn’t mean your data was affected.";
   const text = [
-    label,
+    welcome ? "" : label,
     title,
-    description,
-    button + "\n" + url,
-    note,
-    ...(confirm ? [] : ["Unsubscribe\n" + stop]),
-    "SafeSG · 01 Digital\n" + origin,
-  ].join("\n\n");
-  const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SafeSG · ${escapeHTML(title)}</title>
-  <body style="background:#fdfcf8;margin:0;color:#102443;font:16px/1.55 Arial,sans-serif">
-  <div style="max-width:550px;padding:28px 22px;margin:auto">
-  <div style="font:bold 22px Arial,sans-serif;border-bottom:2px solid #102443;padding-bottom:18px"><span style="color:#be351c">S</span> SafeSG</div>
-  <p style="font-size:14px;color:#134f94;margin:28px 0 8px">${escapeHTML(label)}</p>
-  <h1 style="font:normal 33px/1.14 Georgia,serif;letter-spacing:-0.7px;margin:0 0 20px">${escapeHTML(title)}</h1>
-  <p>${escapeHTML(description)}</p>
-  <p style="margin:26px 0"><a href="${url}" style="display:inline-block;background:#102443;color:#fff;padding:12px 18px;border-radius:4px;text-decoration:none">${button} →</a></p>
-  <div style="border-top:1px solid #ccd3dc;font-size:14px;color:#405574">
-  <p>${note}</p>${confirm ? "" : '<p><a style="color:#134f94" href="' + stop + '">Unsubscribe from breach alerts</a></p>'}
-  <p>SafeSG · 01 Digital</p></div></div></body></html>`;
+    copy,
+    welcome ? label : "",
+    ...stories.map(
+      (r) =>
+        prettyDate(r.disclosed) +
+        "\n" +
+        r.title +
+        "\n" +
+        origin +
+        "/incidents/" +
+        r.id,
+    ),
+    action + "\n" + url,
+    notice,
+    "Unsubscribe from breach alerts\n" + stop,
+    "Published by 01 Digital",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  const section = `<p style="font:bold 15px/21px Arial,sans-serif;color:#144e89;margin:0 0 8px">${label}</p>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(title)}</title></head>
+<body style="background:#fdfcf8;margin:0;color:#102443;font:16px/1.5 Arial,sans-serif">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#fdfcf8"><tr><td align="center">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px;text-align:left;color:#102443;font:16px/1.5 Arial,sans-serif"><tr><td style="padding:24px 22px">
+<table role="presentation" cellspacing="0" cellpadding="0" width="100%" style="border-bottom:2px solid #102443;margin-bottom:24px"><tr>
+<td width="28" style="padding-bottom:15px"><img width="28" height="28" style="display:block" alt="" src="${origin}/apple-touch-icon.png"></td>
+<td style="padding:0 0 15px 7px;color:#102443;font:bold 25px/28px Arial,sans-serif;letter-spacing:-1px">SafeSG</td></tr></table>
+${welcome ? "" : section}
+<h1 style="font:normal 32px/1.15 Georgia,serif;letter-spacing:-.7px;margin:0 0 12px">${escapeHTML(title)}</h1>
+${copy ? `<p style="margin:0 0 22px">${escapeHTML(copy)}</p>` : ""}
+${welcome ? section : ""}
+${stories
+  .map(
+    (r) => `<div style="border-top:1px solid #ced5de;padding:12px 0">
+<div style="color:#485e75;font:14px/20px Arial,sans-serif;margin-bottom:4px">${prettyDate(r.disclosed)}</div>
+<a href="${origin}/incidents/${r.id}" style="color:#102443;font:bold 16px/22px Arial,sans-serif;text-decoration:none">${escapeHTML(r.title)}</a></div>`,
+  )
+  .join("")}
+<p style="margin:10px 0 22px"><a style="display:inline-block;padding:11px 17px;background:#102443;color:white;border-radius:4px;text-decoration:none;font-weight:bold" href="${url}">${action} →</a></p>
+<div style="border-top:1px solid #ced5de;color:#485e75;font:14px/21px Arial,sans-serif;padding-top:14px">${notice ? `<p style="margin:0 0 12px">${notice}</p>` : ""}Published by 01 Digital &nbsp;·&nbsp; <a style="color:#134f94" href="${stop}">Unsubscribe</a></div>
+</td></tr></table></td></tr></table></body></html>`;
   return {
     from: "SafeSG <" + sender + ">",
     to: [row.email],
-    subject: confirm
-      ? "Confirm your SafeSG breach alerts"
-      : "SafeSG · " + title,
+    subject: welcome ? "Welcome to SafeSG breach alerts" : title,
     text,
     html,
-    ...(confirm
-      ? {}
-      : {
-          headers: {
-            "List-Unsubscribe": "<" + stop + ">",
-            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-          },
-        }),
+    headers: {
+      "List-Unsubscribe": "<" + stop + ">",
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
   };
 }
 

@@ -113,7 +113,7 @@ export async function dashboard(request, env) {
     .slice(0, 254);
   const list = url.searchParams.get("list") || "";
   const condition =
-    " WHERE (?='' OR list=?) AND instr(lower(coalesce(email,'')||' '||subscription||' '||coalesce(latest,'')||' '||source),?)>0";
+    " WHERE (?='' OR list=?) AND instr(lower(coalesce(email,'')||' '||replace(subscription,'Confirmed','Active')||' '||coalesce(latest,'')||' '||source),?)>0";
   const [counts, people, campaigns, events] = await db.batch([
     db.prepare(
       "SELECT list,subscription,count(*) n FROM crm_people GROUP BY list,subscription",
@@ -181,14 +181,18 @@ export function render(
   last,
   { offset, search, list },
 ) {
-  const metrics = ["Confirmed", "Pending", "Unsubscribed", "Expired"]
+  const metrics = ["Active", "Pending", "Unsubscribed", "Expired"]
     .map(
       (status) =>
         "<article>" +
         status +
         "<b>" +
         counts
-          .filter((r) => r.subscription === status)
+          .filter(
+            (r) =>
+              (r.subscription === "Confirmed" ? "Active" : r.subscription) ===
+              status,
+          )
           .reduce((n, r) => n + r.n, 0) +
         "</b></article>",
     )
@@ -206,7 +210,7 @@ ${table(
     "Status",
     "Latest email",
     "Signed up",
-    "Confirmed",
+    "Activated",
     "Last sent",
     "Last attempt",
     "Removed",
@@ -217,7 +221,7 @@ ${table(
     .map((p) => [
       p.email,
       p.list,
-      p.subscription,
+      p.subscription === "Confirmed" ? "Active" : p.subscription,
       p.latest,
       date(p.requested_at),
       date(p.confirmed_at),
@@ -243,7 +247,11 @@ ${table(
     "Left after",
   ],
   campaigns.map((c) => [
-    c.item === "confirm" ? "Confirmation" : c.item,
+    c.item === "welcome"
+      ? "Welcome"
+      : c.item === "confirm"
+        ? "Confirmation"
+        : c.item,
     c.recipients,
     c.accepted,
     c.sent,

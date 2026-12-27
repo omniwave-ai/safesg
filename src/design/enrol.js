@@ -37,7 +37,7 @@
  <input id="alert-email" name="email" required type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="alert-consent">
  <input type="hidden" name="source"><input type="hidden" name="consent" value="alerts-v1"><div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
  <button type="submit">Send me breach alerts</button>
- <p id="alert-consent">Confirm by email to start. Unsubscribe anytime. This is separate from SafeSG Quarterly.</p>
+ <p id="alert-consent">You’ll receive a welcome email and new breach alerts. Unsubscribe anytime.</p>
  </form>
  <div class="sg-feedback" tabindex="-1" role="status"></div>
  <details><summary>How we use your email</summary><p>01 Digital uses Cloudflare to manage the list and Resend to send alerts. We use your address for this service only. Contact <a href="mailto:hello@01-digital.com">hello@01-digital.com</a> about your data.</p></details>
@@ -63,7 +63,7 @@
     if (pending) return;
     pending = true;
     submit.disabled = true;
-    feedback.textContent = "Requesting confirmation…";
+    feedback.textContent = "Signing you up…";
     try {
       if (!local) {
         const r = await fetch(form.action, {
@@ -80,11 +80,11 @@
       form.reset();
       form.hidden = true;
       feedback.textContent = local
-        ? "Preview only. No address was saved or email sent. Subscribers would now check their inbox to confirm."
-        : "Check your inbox. Use the link within 24 hours to confirm your address. If you already subscribe, you’re all set.";
+        ? "Preview only. No address was saved or email sent."
+        : "You’re subscribed to breach alerts.";
     } catch {
       feedback.textContent =
-        "We couldn’t confirm your request. Check your address and try again in a few minutes.";
+        "We couldn’t sign you up. Check your address and try again in a few minutes.";
     } finally {
       pending = false;
       submit.disabled = false;

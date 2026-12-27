@@ -143,6 +143,13 @@ fs.mkdirSync(dir + "api/v2", { recursive: true });
 const notesHash=publishNotes(records,release,notes,write);
 const harm = publishHarm(write, records, release);
 const logos = JSON.parse(read("src/brands.json"));
+// Keep the welcome message in sync with each published register.
+const recentDisclosures = records
+  .filter(r => r.disclosed && r.disclosed.slice(0,10) <= release.through)
+  .sort((a,b) => b.disclosed.localeCompare(a.disclosed) || b.id.localeCompare(a.id))
+  .slice(0,3)
+  .map(({id,title,disclosed}) => ({id,title,disclosed:disclosed.slice(0,10)}));
+fs.writeFileSync(dir + "welcome.json", JSON.stringify(recentDisclosures));
 const social = await buildSocial(dir, records, logos);
 const metadata = (...args) => pageMetadata(social, ...args);
 const recordNav = template

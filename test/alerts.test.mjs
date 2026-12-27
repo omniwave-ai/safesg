@@ -57,7 +57,11 @@ function fixture(t) {
     },
   };
   let edition = base;
-  const asset = {};
+  const asset = {
+    "/welcome.json": JSON.stringify([
+      { id: "SG-0001", title: record.title, disclosed: record.disclosed },
+    ]),
+  };
   env.ASSETS = {
     fetch: async (req) => new Response(asset[new URL(req.url).pathname]),
   };
@@ -107,9 +111,10 @@ function fixture(t) {
   const confirm = async () => {
     await signup();
     await tick();
-    const key = rows("SELECT confirm_token FROM alert_subscribers")[0]
-      .confirm_token;
-    assert.equal((await request(post("confirm", { token: key }))).status, 200);
+    assert.equal(
+      rows("SELECT confirmed_at FROM alert_subscribers")[0].confirmed_at,
+      now,
+    );
   };
   return {
     env,
@@ -153,7 +158,7 @@ test("disabled by default, no public addresses, no subscription before baseline"
   assert.equal(rows("SELECT * FROM alert_subscribers").length, 0);
   assert.equal(calls.length, 0);
 });
-test("explicit confirmation, one address, no historical backfill, no amendment repeats", async (t) => {
+test("immediate activation, one welcome per address, no historical backfill, no amendment repeats", async (t) => {
   const { signup, seed, request, tick, calls, rows, publish, run } = fixture(t);
   run(
     "INSERT INTO quarterly_requests VALUES ('independent@example.org',1,'quarterly-v1',2)",
@@ -165,26 +170,25 @@ test("explicit confirmation, one address, no historical backfill, no amendment r
   assert.equal((await tick()).accepted, 1);
   const mail = calls[0].mail;
   assert.deepEqual(mail.to, ["reader@example.invalid"]);
-  const url = mail.text.match(/https:\/\/[^\s]+confirm\?token=\w+/)[0];
-  const key = new URL(url).searchParams.get("token");
-  const interstitial = await request(new Request(url));
-  assert.equal(interstitial.status, 200);
-  assert.match(await interstitial.text(), /form method="post"/);
+  assert.match(mail.html, /apple-touch-icon.png/);
+  assert.match(mail.html, /You’re subscribed/);
+  assert.match(mail.text, /incidents\/SG-0001/);
+  assert.doesNotMatch(mail.html + mail.text, /confirm|expires|24 hours/i);
+  assert.match(mail.headers["List-Unsubscribe"], /unsubscribe/);
   assert.equal(
     rows("SELECT confirmed_at FROM alert_subscribers")[0].confirmed_at,
+    now,
+  );
+  assert.equal(
+    rows("SELECT confirm_token FROM alert_subscribers")[0].confirm_token,
     null,
   );
-  publish("2026-12-25.5", { ...record, id: "SG-0444" });
-  assert.equal((await tick()).queued, 0);
-  assert.equal((await request(post("confirm", { token: key }))).status, 200);
-  assert.equal((await request(post("confirm", { token: key }))).status, 400);
   await signup();
   publish(
     "2026-12-25.6",
     record,
     { ...record, id: "SG-1000", disclosed: null },
     { ...record, id: "SG-1001", disclosed: "2026-12-19" },
-    { ...record, id: "SG-0444" },
   );
   assert.equal((await tick()).accepted, 1);
   const alert = calls[1].mail;
@@ -235,11 +239,12 @@ test("unknown delivery outcome retries the original message under one provider k
     values[1].headers["Idempotency-Key"],
   );
   assert.equal(
-    rows("SELECT accepted_id FROM alert_outbox")[0].accepted_id,
+    rows("SELECT accepted_id FROM alert_outbox WHERE item='SG-9999'")[0]
+      .accepted_id,
     "retry-ok",
   );
   run(
-    "UPDATE alert_outbox SET first_try=?, next_try=0,accepted_id=NULL",
+    "UPDATE alert_outbox SET first_try=?, next_try=0,accepted_id=NULL WHERE item='SG-9999'",
     now - day,
   );
   await tick();
@@ -250,8 +255,8 @@ test("expired confirmation cannot enroll, damaged publication cannot advance bas
     fixture(t);
   await seed();
   await signup();
-  const key = rows("SELECT confirm_token FROM alert_subscribers")[0]
-    .confirm_token;
+  const key = "a".repeat(32);
+  run("UPDATE alert_subscribers SET confirmed_at=NULL,confirm_token=?", key);
   run("UPDATE alert_subscribers SET requested_at=?", now - day);
   assert.equal((await request(post("confirm", { token: key }))).status, 400);
   await tick();
@@ -315,10 +320,14 @@ test("the built release seeds the complete register without any outbound calls",
   assert.equal(calls.length, 0);
 });
 test("native token forms accept reduced referrers while signups require the site origin", async (t) => {
-  const { seed, signup, rows, request } = fixture(t);
+  const { seed, signup, rows, request, run } = fixture(t);
   await seed();
   assert.equal((await signup({}, { origin: "null" })).status, 403);
   await signup();
+  run(
+    "UPDATE alert_subscribers SET confirmed_at=NULL,confirm_token=?",
+    "b".repeat(32),
+  );
   const { confirm_token, stop_token } = rows(
     "SELECT confirm_token,stop_token FROM alert_subscribers",
   )[0];
@@ -336,4 +345,16 @@ test("native token forms accept reduced referrers while signups require the site
     200,
   );
   assert.equal(rows("SELECT * FROM alert_subscribers").length, 0);
+});
+
+test("a new publication already shown in the welcome digest is not sent twice", async (t) => {
+  const { seed, signup, tick, publish, calls, asset } = fixture(t);
+  await seed();
+  asset["/welcome.json"] = JSON.stringify([record]);
+  await signup();
+  await signup({ email: "reader@example.invalid" });
+  publish("2026-12-25.5", record);
+  assert.equal((await tick()).accepted, 1);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].mail.subject, "Welcome to SafeSG breach alerts");
 });

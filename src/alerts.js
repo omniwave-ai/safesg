@@ -64,8 +64,7 @@ function page(text, code = 200, action = "", key = "") {
   });
 }
 const messages = {
-  received:
-    "If this address needs confirmation, look for a SafeSG email. Follow the link and press Confirm breach alerts within 24 hours.",
+  received: "You’re subscribed to SafeSG breach alerts.",
   invalid: "Please check your email address and consent, then try again.",
   retry: "We couldn’t accept this request right now. Please try again later.",
   unavailable: "Breach alert signups are currently unavailable.",
@@ -156,22 +155,39 @@ export async function alertRequest(request, env) {
       if (!(await db.prepare("SELECT id FROM alert_state WHERE id=1").first()))
         return respond("unavailable", 503);
       const source = fields.get("source");
+      // Freeze the published selection for retries under the same provider key.
+      const feed = await env.ASSETS.fetch(
+        new Request(origin + "/welcome.json"),
+      );
+      if (!feed.ok) return respond("unavailable", 503);
+      const stories = await feed.json();
+      if (
+        !Array.isArray(stories) ||
+        !stories.length ||
+        stories.length > 3 ||
+        stories.some(
+          (r) =>
+            !/^SG-\d+$/.test(r.id) ||
+            typeof r.title !== "string" ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(r.disclosed),
+        )
+      )
+        return respond("unavailable", 503);
       const id = token();
       await db.batch([
         stmt(
           db,
-          "DELETE FROM alert_subscribers WHERE email=? AND confirmed_at IS NULL AND requested_at<=?",
+          "DELETE FROM alert_subscribers WHERE email=? AND confirmed_at IS NULL",
           email,
-          now - day,
         ),
         stmt(
           db,
-          "INSERT INTO alert_subscribers(id,email,consent,requested_at,confirm_token,stop_token,source) VALUES(?,?,?,?,?,?,?) ON CONFLICT(email) DO NOTHING",
+          "INSERT INTO alert_subscribers(id,email,consent,requested_at,confirmed_at,stop_token,source) VALUES(?,?,?,?,?,?,?) ON CONFLICT(email) DO NOTHING",
           id,
           email,
           consent,
           now,
-          token(),
+          now,
           token(),
           ["Header", "Recent disclosures", "Footer"].includes(source)
             ? source
@@ -179,13 +195,14 @@ export async function alertRequest(request, env) {
         ),
         stmt(
           db,
-          "INSERT INTO alert_outbox(subscriber,item,queued_at,next_try) SELECT id,'confirm',?,? FROM alert_subscribers WHERE id=?",
+          "INSERT INTO alert_outbox(subscriber,item,summary,queued_at,next_try) SELECT id,'welcome',?,?,? FROM alert_subscribers WHERE id=?",
+          JSON.stringify(stories),
           now,
           now,
           id,
         ),
       ]);
-      // Queue even the confirmation. Delivery latency must not disclose
+      // Queue the welcome message. Delivery latency must not disclose
       // whether the address already receives alerts.
       return respond("received", 202);
     }
@@ -244,11 +261,9 @@ async function deliver(env, subscriber, item, now) {
     db,
     `SELECT s.email,s.confirm_token,s.stop_token,o.item,o.disclosed,o.headline,o.summary,o.attempts
  FROM alert_outbox o JOIN alert_subscribers s ON s.id=o.subscriber
- WHERE o.subscriber=? AND o.item=? AND ((o.item='confirm' AND s.confirmed_at IS NULL AND s.requested_at>?)
- OR (o.item!='confirm' AND s.confirmed_at IS NOT NULL))`,
+ WHERE o.subscriber=? AND o.item=? AND o.item!='confirm' AND s.confirmed_at IS NOT NULL`,
     subscriber,
     item,
-    now - day,
   ).first();
   if (!row) return "skipped";
   let accepted = null,
@@ -386,7 +401,13 @@ async function ingest(env, now, version, baseline) {
           ? r.organisation.replace(/\s+/g, " ").trim()
           : "";
       const title =
-        name && !r.title.toLowerCase().includes(name.toLowerCase())
+        name &&
+        ![name, ...(r.related || [])].some(
+          (alias) =>
+            typeof alias === "string" &&
+            alias.length > 1 &&
+            r.title.toLowerCase().includes(alias.toLowerCase()),
+        )
           ? name + " · " + r.title
           : r.title;
       notices.push({
@@ -407,6 +428,8 @@ async function ingest(env, now, version, baseline) {
       FROM json_each(?) j CROSS JOIN alert_subscribers s
       WHERE s.confirmed_at IS NOT NULL AND s.confirmed_at<=?
       AND NOT EXISTS (SELECT 1 FROM alert_seen WHERE incident=json_extract(j.value,'$.id'))
+      AND NOT EXISTS (SELECT 1 FROM alert_outbox w, json_each(w.summary) story
+        WHERE w.subscriber=s.id AND w.item='welcome' AND json_extract(story.value,'$.id')=json_extract(j.value,'$.id'))
       AND EXISTS (SELECT 1 FROM alert_state WHERE id=1 AND version=?)`,
       now,
       now,
