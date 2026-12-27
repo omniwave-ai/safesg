@@ -68,6 +68,11 @@ test("welcome gives a route to all three participation pathways and no activatio
       assert(body.includes(origin + path));
   }
   assert.doesNotMatch(welcome.text, /confirm|24 hours/i);
+  for (const part of [welcome.html, welcome.text]) {
+    assert.ok(part.includes(origin + "/methodology"));
+    assert.ok(part.includes("hello@01-digital.com"));
+    assert.equal(part.split("Unsubscribe from breach alerts").length, 2);
+  }
   assert.match(welcome.html, /mail\/envelope.png/);
 });
 
@@ -77,5 +82,6 @@ test("Quarterly preview links to public stories without an active mailing token"
   assert.ok(html.includes(origin + "/quarterly#january"));
   assert.ok(html.includes(origin + "/research"));
   assert.match(html, /95,364 people/);
-  assert.doesNotMatch(html, /token=/);
+  assert.match(html, /Unsubscribe from SafeSG Quarterly/);
+  assert.doesNotMatch(html, /token=|Unsubscribe from breach alerts/);
 });

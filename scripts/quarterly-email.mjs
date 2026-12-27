@@ -28,5 +28,6 @@ ${cases.map(([n, company, copy]) => `<div style="border-top:1px solid #ccd7e2;pa
 ${mailCTA(preview.link, "Compare the two cases", "Read the incident records and their sources")}
 <p style="margin:20px 0 6px"><b>How would you measure harm?</b></p>
 <p style="margin:0">Help us decide how to classify the details a breach exposes. <a style="color:#134f94" href="${origin}/research">Review the open questions →</a></p>`,
+    "SafeSG Quarterly",
   );
 }

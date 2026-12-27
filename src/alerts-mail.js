@@ -50,7 +50,7 @@ function sourceFor(sources) {
   const s = valid.find((s) => s.role === "Organisation notice") || valid[0];
   return s ? { label: s.publisher.trim(), url: s.url } : null;
 }
-export function mailFrame(title, art, stop, body) {
+export function mailFrame(title, art, stop, body, list = "breach alerts") {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(title)}</title></head>
 <body style="background:#fdfcf8;margin:0;color:#102443;font:16px/1.5 Arial,sans-serif">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#fdfcf8"><tr><td align="center">
@@ -61,7 +61,11 @@ export function mailFrame(title, art, stop, body) {
 ${art ? `<td width="84" align="right"><img alt="" src="${origin}/mail/${art}.png" width="84" height="84" style="display:block"></td>` : ""}
 </tr></table>
 ${body}
-<p style="margin:21px 0 0;color:#485e75;font:14px/21px Arial,sans-serif">Published by 01 Digital &nbsp;·&nbsp; <a style="color:#134f94" href="${stop}">Unsubscribe</a></p>
+<div style="margin-top:24px;border-top:1px solid #bdcbd8;padding-top:16px;color:#445970;font:14px/21px Arial,sans-serif">
+<p style="margin:0 0 5px"><strong style="color:#102443">SafeSG</strong> is an open-source project by 01 Digital.</p>
+<a style="display:inline-block;padding:9px 0;color:#134f94" href="${origin}/methodology">How we check sources</a> &nbsp;·&nbsp; <a style="display:inline-block;padding:9px 0;color:#134f94" href="mailto:hello@01-digital.com?subject=SafeSG">Contact us</a>
+<div style="margin-top:4px"><a style="display:inline-block;padding:10px 0;color:#445970" href="${stop}">Unsubscribe from ${list}</a></div>
+</div>
 </td></tr></table></td></tr></table></body></html>`;
 }
 
@@ -179,8 +183,10 @@ export function mailFor(row, sender) {
     invite,
     question,
     ...links.map(([name, path]) => name + "\n" + origin + path),
+    "SafeSG is an open-source project by 01 Digital.",
+    "How we check sources\n" + origin + "/methodology",
+    "Contact us at hello@01-digital.com",
     "Unsubscribe from breach alerts\n" + stop,
-    "Published by 01 Digital",
   ]
     .filter(Boolean)
     .join("\n\n");
