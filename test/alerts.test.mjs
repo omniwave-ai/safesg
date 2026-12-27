@@ -80,6 +80,7 @@ function fixture(t) {
   const calls = [];
   t.mock.method(Date, "now", () => now * 1000);
   t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(options.redirect, "manual");
     assert.equal(url, "https://api.resend.com/emails");
     calls.push({
       key: options.headers["Idempotency-Key"],

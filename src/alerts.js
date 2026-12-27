@@ -252,7 +252,8 @@ async function deliver(env, subscriber, item, now) {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      redirect: "error",
+      // Workers supports manual mode to prevent forwarding the API key.
+      redirect: "manual",
       signal: AbortSignal.timeout(8000),
       headers: {
         Authorization: "Bearer " + env.RESEND_API_KEY,
