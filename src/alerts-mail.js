@@ -62,7 +62,7 @@ ${art ? `<td width="84" align="right"><img alt="" src="${origin}/mail/${art}.png
 </tr></table>
 ${body}
 <div style="margin-top:24px;border-top:1px solid #bdcbd8;padding-top:16px;color:#445970;font:14px/21px Arial,sans-serif">
-<p style="margin:0 0 5px"><strong style="color:#102443">SafeSG</strong> is an open-source project by 01 Digital.</p>
+<p style="margin:0 0 5px"><strong style="color:#102443">SafeSG</strong> is an open-source project by <a style="color:#134f94" href="https://01-digital.com/">01 Digital</a>.</p>
 <a style="display:inline-block;padding:9px 0;color:#134f94" href="${origin}/methodology">How we check sources</a> &nbsp;·&nbsp; <a style="display:inline-block;padding:9px 0;color:#134f94" href="mailto:hello@01-digital.com?subject=SafeSG">Contact us</a>
 <div style="margin-top:4px"><a style="display:inline-block;padding:10px 0;color:#445970" href="${stop}">Unsubscribe from ${list}</a></div>
 </div>

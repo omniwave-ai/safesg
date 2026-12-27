@@ -53,6 +53,10 @@ try {
     );
     const consent = p.locator(".sg-consent input");
     assert.equal(await consent.isChecked(), false);
+    assert.equal((await p.locator(".sg-nav-alert").textContent()).trim(), "Get alerts");
+    assert.equal(await p.locator(".credit a[href='https://01-digital.com/']").count(), 1);
+    await p.locator(".sg-consent summary").click();
+    assert.equal(await consent.isChecked(), false);
     assert.deepEqual(tags, []);
     await consent.check();
     const expectEvent = async (name) => {

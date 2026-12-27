@@ -182,7 +182,7 @@ try {
       const where = p.url() + " at " + width;
       assert.deepEqual(metrics.title, reference.title, where);
       assert.deepEqual(metrics.intro, reference.intro, where);
-      if (width <= 760) assert.equal(metrics.inset, p.url().includes("#data") ? 16 : reference.inset, where);
+      if (width <= 760) assert.equal(metrics.inset, reference.inset, where);
       for (const gap of metrics.spacing)
         assert.equal(gap, width <= 760 ? 28 : 32, where);
       for (const h of metrics.sections)

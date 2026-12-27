@@ -11,7 +11,7 @@ export function researchPage(release, briefs, base = "", records = []) {
   <p>Edition ${v} · Through ${format(release.through)}</p>
   <div class="resource-links"><a href="${base}research.xlsx" download>Excel workbook ↓</a><a href="${base}research.csv" download>Research CSV ↓</a></div>
   ${datasetCitation(release)}
-  <aside class="quarterly-invite"><a href="${origin}quarterly">SafeSG Quarterly →</a> Get one investigation into Singapore’s data breaches by email every three months.</aside>
+  <aside class="quarterly-invite"><span>Every three months, we investigate one question about Singapore’s data breaches.</span><a href="${origin}quarterly">Read SafeSG Quarterly →</a></aside>
   ${projectSection(base)}
   <aside class="report-row"><h2>12 of 19 SafeSG entries told readers where to get help</h2>
   <p>We reviewed disclosures from 22 Nov to 19 Dec 2026. In 18 entries we suggested a step readers could take.</p>

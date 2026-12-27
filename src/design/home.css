@@ -1,7 +1,7 @@
 /* The same masthead and digest are used before and after the app loads. */
 body[data-view="register"] #content:has(.timeline-heading) {
   width: 90%;
-  max-width: 1136px;
+  max-width: var(--site-width);
   padding-inline: 0;
   & .intro {
     position: relative;

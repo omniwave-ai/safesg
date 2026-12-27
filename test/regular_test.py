@@ -233,3 +233,23 @@ class RegularChecks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewedMoves(unittest.TestCase):
+    def test_reviewed_articles_stay_on_publisher_and_keep_canonical_checks(self):
+        for url, target in direct.ARTICLE_MOVES.items():
+            self.assertEqual(direct.article_url(url), target)
+            self.assertEqual(direct.publisher(url), direct.publisher(target))
+            self.assertEqual(direct.article_url(target), target)
+            with self.assertRaisesRegex(ValueError, "unverified publisher"):
+                direct.story_dates(target, direct.BeautifulSoup(
+                    f'<link rel="canonical" href="{url}">', "html.parser"))
+        with self.assertRaisesRegex(ValueError, "redirect requires review"):
+            direct.NoRedirect().redirect_request(None)
+
+    def test_unlisted_or_cross_publisher_moves_are_never_followed(self):
+        url = "https://www.asiaone.com/singapore/unlisted"
+        self.assertEqual(direct.article_url(url), url)
+        with patch.dict(direct.ARTICLE_MOVES, {url: "https://www.businesstimes.com.sg/singapore/other"}):
+            with self.assertRaises(ValueError):
+                direct.article_url(url)

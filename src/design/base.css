@@ -1,5 +1,7 @@
 :root {
   --site-width: 1136px;
+  --grid-width: var(--site-width);
+  --page-width: min(90%, var(--site-width));
 }
 body,
 html {
@@ -7,8 +9,8 @@ html {
   color: #102443;
 }
 header .top {
-  width: 90%;
-  max-width: 1136px;
+  width: var(--page-width);
+  max-width: var(--site-width);
 }
 .wrap h1 {
   font-family: Georgia, serif;
@@ -49,8 +51,8 @@ body nav.sg-crumbs {
   flex-wrap: wrap;
   align-items: center;
   margin: 20px auto 0;
-  max-width: 1136px;
-  width: 90%;
+  max-width: var(--site-width);
+  width: var(--page-width);
   font:
     14px/1.5 "Public Sans",
     sans-serif;
@@ -76,8 +78,21 @@ body nav.sg-crumbs {
   clip-path: inset(1.8%);
 }
 body:not([data-view="register"]) main.wrap {
-  width: 90%;
-  max-width: 1136px;
+  width: var(--page-width);
+  max-width: var(--site-width);
+}
+body footer.site-footer.wrap,
+body main.wrap:has(#explorer) {
+  width: var(--page-width);
+  max-width: var(--site-width);
+}
+body .site-footer .credit span a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body:is([data-view="methodology"], [data-view="method"]) main article {
+  margin-inline: 0;
 }
 body :is(.wrap, main) h1 {
   font-family: Georgia, serif;
@@ -125,9 +140,7 @@ body :is(a, button, summary, select, input):focus-visible {
   body .sg-sector {
     font-size: 13px;
   }
-  body header .top {
-    width: 92%;
-  }
+
 }
 body[data-view="incident"] .case-cover .identity .sg-sector {
   font:

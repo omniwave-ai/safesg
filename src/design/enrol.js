@@ -113,8 +113,8 @@
     return b;
   }
   document.body.append(dialog);
-  const nav = button("Alerts", "sg-nav-alert");
-  nav.setAttribute("aria-label", "Alerts by email for new Singapore breaches");
+  const nav = button("Get alerts", "sg-nav-alert");
+  nav.setAttribute("aria-label", "Get alerts by email for new Singapore breaches");
   document.querySelector("header .project-links").append(nav);
   const footer = document.querySelector("footer");
   if (footer) {
@@ -122,8 +122,8 @@
     strip.className = "sg-mail-strip";
     strip.setAttribute("aria-label", "Free breach alerts");
     strip.innerHTML =
-      "<div><strong>Get Singapore breach alerts</strong><p>Receive an email when we publish a newly disclosed breach.</p></div>";
-    strip.append(button("Get free alerts", "sg-signup-alert"));
+      `<img alt="" src="${art}" loading="lazy" width="100" height="100"><div><strong>Singapore breach alerts</strong><p>Get an email when we publish a new breach, with the facts and original sources.</p></div>`;
+    strip.append(button("Get alerts", "sg-signup-alert"));
     footer.before(strip);
   }
   window.sgEnrol = (main) => {

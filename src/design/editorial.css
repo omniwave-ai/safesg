@@ -1,5 +1,5 @@
 body[data-view="quarterly"] main.quarterly {
-  max-width: 1136px;
+  max-width: var(--site-width);
   margin: 0 auto 32px;
 }
 body[data-view="quarterly"] #january {
@@ -144,7 +144,7 @@ body[data-view] .ed-art > * {
   height: auto;
 }
 body[data-view] article.ed-wide {
-  max-width: 1020px;
+  max-width: var(--site-width);
   margin: auto;
   padding-top: 0;
 }

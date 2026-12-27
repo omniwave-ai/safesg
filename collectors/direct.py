@@ -187,6 +187,31 @@ def publisher(url):
     return None
 
 
+# Reviewed headline changes. Preserve the observed URL in the evidence ledger.
+# The destination must still be a valid article on the same publisher.
+ARTICLE_MOVES = {
+    "https://www.businesstimes.com.sg/companies-markets/1-1-million-affected-unauthorised-access-nhg-health-customer-management-system":
+        "https://www.businesstimes.com.sg/companies-markets/cyberattacks-nhg-health-affect-1-1-million-people",
+    "https://www.businesstimes.com.sg/companies-markets/personal-information-1-1-million-people-affected-breach-nhg-health-customer-management-system":
+        "https://www.businesstimes.com.sg/companies-markets/cyberattacks-nhg-health-affect-1-1-million-people",
+    "https://www.asiaone.com/singapore/1m-cybersecurity-breach-nhg-health-synapxe":
+        "https://www.asiaone.com/singapore/nhg-data-breach",
+    "https://www.businesstimes.com.sg/singapore/recent-data-breaches-involved-use-ai-agentic-offensive-frameworks-such-artex-police-csa":
+        "https://www.businesstimes.com.sg/singapore/recent-data-breaches-involved-use-ai-tools-such-artex-suspects-overseas-police-csa",
+    "https://www.asiaone.com/singapore/data-breaches-ai-tools-police-csa":
+        "https://www.asiaone.com/singapore/csa-police-ai-data-breaches",
+}
+
+
+def article_url(url):
+    target = ARTICLE_MOVES.get(url)
+    if target is None:
+        return url
+    if not publisher(target) or urlsplit(target).netloc != urlsplit(url).netloc:
+        raise ValueError("invalid reviewed destination")
+    return target
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
         raise ValueError("redirect requires review")
@@ -204,7 +229,7 @@ def read(url):
         ctx.load_verify_locations(certifi.where())
     client = build_opener(HTTPSHandler(context=ctx), NoRedirect)
     req = Request(
-        LOVE_API if url == LOVE else url,
+        LOVE_API if url == LOVE else article_url(url),
         headers={"User-Agent": "SafeSG/0.3 (public source review)"},
     )
     with client.open(req, timeout=16) as r:
@@ -423,7 +448,7 @@ def article(url, body, *, previous_title=None, previous_digest=None):
     ) or soup.select_one("article")
     # Read JSON-LD before stripping scripts, but only classify the disagreement
     # as editorial after the headline and article body have also passed validation.
-    dates = story_dates(url, soup) if info[0] in STORY_BODY else None
+    dates = story_dates(article_url(url), soup) if info[0] in STORY_BODY else None
     notice_date = None
     if info[0] == "Mothership" and node is None:
         # Older articles keep the publication date in a separate header.

@@ -74,7 +74,7 @@ export function scannerFooter(health, id = "", live = false, nested = !!id) {
       <a href="https://github.com/omniwave-ai/safesg">GitHub ↗</a>
       <a href="${nested ? "../" : ""}disclosures.xml">RSS feed</a></div>
     </nav>
-    <div class="credit"><span>SafeSG · Independent project supported by 01 Digital</span>
+    <div class="credit"><span>SafeSG · Independent project supported by <a href="https://01-digital.com/">01 Digital</a></span>
     <a class="correction" href="${base}#contribute"${id ? ` data-record="${encodeURIComponent(id)}"` : ""}>Suggest a correction →</a></div>
   </footer>`;
 }

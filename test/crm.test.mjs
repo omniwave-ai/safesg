@@ -112,12 +112,12 @@ test("Access owner can search the CRM. Another signed identity is rejected", asy
       batch: async (q) => q.map((s) => ({ results: s.resultsFor() })),
     },
   };
-  const visit = async (email, q) => {
+  const visit = async (email, q, options = {}) => {
     const token = await new SignJWT({ email })
       .setProtectedHeader({ alg: "RS256", kid: "example" })
       .setIssuer("https://zeroonedigital.cloudflareaccess.com")
-      .setAudience(env.CRM_AUD)
-      .setExpirationTime("1m")
+      .setAudience(options.audience ?? env.CRM_AUD)
+      .setExpirationTime(options.expiry ?? "1m")
       .sign(privateKey);
     const body = new URLSearchParams({ q });
     return dashboard(
@@ -125,7 +125,7 @@ test("Access owner can search the CRM. Another signed identity is rejected", asy
         method: "POST",
         headers: {
           "Cf-Access-Jwt-Assertion": token,
-          "Sec-Fetch-Site": "same-origin",
+          "Sec-Fetch-Site": options.site ?? "same-origin",
           "Content-Length": String(body.toString().length),
         },
         body,
@@ -134,9 +134,17 @@ test("Access owner can search the CRM. Another signed identity is rejected", asy
     );
   };
   assert.equal((await visit("other@example.invalid", "")).status, 403);
+  for (const options of [{ audience: "other-app" }, { expiry: 1 }, { site: "cross-site" }]) {
+    assert.equal((await visit(env.CRM_OWNER, "", options)).status, 403);
+  }
   const r = await visit(env.CRM_OWNER, "reader");
   assert.equal(r.status, 200);
-  assert.match(await r.text(), /reader@example.invalid/);
+  assert.match(r.headers.get("Cache-Control"), /private, no-store/);
+  assert.equal(r.headers.get("Referrer-Policy"), "no-referrer");
+  assert.match(r.headers.get("Content-Security-Policy"), /frame-ancestors 'none'/);
+  const html = await r.text();
+  assert.doesNotMatch(html, /<script|<iframe|googletagmanager|google-analytics/i);
+  assert.match(html, /reader@example.invalid/);
   assert.doesNotMatch(
     await (await visit(env.CRM_OWNER, "absent")).text(),
     /reader@example.invalid/,
