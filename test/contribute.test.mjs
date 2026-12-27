@@ -251,3 +251,25 @@ test("The first question is open, worked examples are labelled and mail needs no
   assert.ok(body.includes(params.id) && body.includes(data.task.guide));
   assert(!body.includes(params.q));
 });
+
+test("The Contribute hub connects each audience without interrupting direct submissions", () => {
+  const html = contributionPage(records, requests, {}, pack);
+  for (const link of [
+    "#research",
+    "#api",
+    "#contribute?id=SG-0057",
+    "#SG-3225",
+
+  ])
+    assert.ok(html.includes('href="' + link + '"'), link);
+  assert.ok(html.includes("mailto:hello@01-digital.com?subject=SafeSG%20collaboration&amp;body=Hi%20SafeSG"));
+  assert.match(html, /MIT licence/);
+  assert.match(html, /CC BY 4.0/);
+  assert.match(html, /separate permission/);
+  assert.match(find("SG-3225").geography.basis, /4,474.*5,561/);
+  for (const params of [{ id: "SG-0057" }, { new: "1" }]) {
+    const direct = contributionPage(records, requests, params, pack);
+    assert.doesNotMatch(direct, /hub-paths|hub-notes/);
+    assert.match(direct, /Email a source/);
+  }
+});

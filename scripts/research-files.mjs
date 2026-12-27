@@ -445,7 +445,7 @@ function workbook(matrix, rows, version, source, checksum) {
 }
 
 // Known ASCII paths, raw DEFLATE, fixed DOS date. No extra build dependency.
-function zip(entries) {
+export function zip(entries) {
   const parts = [],
     directory = [];
   let offset = 0;

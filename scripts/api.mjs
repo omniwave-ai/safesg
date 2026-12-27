@@ -1,3 +1,4 @@
+import { zip } from "./research-files.mjs";
 import { canonicalOrganisation } from "../src/pages.js";
 import { supplierLinks } from "../src/suppliers.js";
 import fs from "node:fs";
@@ -80,6 +81,23 @@ export function buildApi({ records, release, merges, requests }, dir = "dist") {
       incidents: rows.map((r) => r.id),
     })),
   });
+  // Freeze examples together so a later API update cannot change a study mid-run.
+  const file = (name) => fs.readFileSync(new URL(name, import.meta.url));
+  fs.writeFileSync(
+    path.join(dir, "safesg-starters.zip"),
+    zip({
+      "README.md": file("./starters/README.md"),
+      "study.py": file("./starters/study.py"),
+      "incidents.json": fs.readFileSync(path.join(root, "incidents.json")),
+      "suppliers.json": fs.readFileSync(path.join(root, "suppliers.json")),
+      "discovery.json": JSON.stringify({
+        ...common,
+        dates: Object.fromEntries(records.map((r) => [r.id, r.discovered ?? null])),
+      }),
+      LICENSE: file("../LICENSE"),
+      "LICENSE-DATA.md": file("../LICENSE-DATA.md"),
+    }),
+  );
   const active = new Set();
   for (const r of records) {
     write("incidents/" + r.id + ".json", { ...common, record: r });

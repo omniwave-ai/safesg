@@ -1,5 +1,6 @@
 import {loadNotes,validateNotes,publishNotes} from "./incident-context.mjs";
 import { quarterlyHTML, quarterlyRSS } from "./newsletter.mjs";
+import { buildMailArt } from "./mail-art.mjs";
 import { buildSocial } from "./social.mjs";
 import { validateHarmRelease } from "./harm-release.mjs";
 import { publishHarm } from "./harm-scores.mjs";
@@ -151,6 +152,7 @@ const recentDisclosures = records
   .map(({id,title,disclosed}) => ({id,title,disclosed:disclosed.slice(0,10)}));
 fs.writeFileSync(dir + "welcome.json", JSON.stringify(recentDisclosures));
 const social = await buildSocial(dir, records, logos);
+await buildMailArt(dir);
 const metadata = (...args) => pageMetadata(social, ...args);
 const recordNav = template
   .match(/<header>[\s\S]*?<\/header>/)[0]

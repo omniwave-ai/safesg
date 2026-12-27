@@ -234,7 +234,7 @@ export const methodology = `<h1>Methodology</h1>
 <h2>What the evidence supports</h2><p><a href="https://verisframework.org/attributes.html">VERIS</a> informs how we distinguish access or disclosure, loss of control, alteration and loss of use. Publicly disclosed means personal data appeared in public. A public listing for sale does not establish that a sale took place. We show one principal exposure in the chart. The record retains all assessed effects.</p>
 <p>Direct source and attributed report describe the source used for exposure. Possible and undetermined flag uncertainty about the exposure itself. A source may support one claim while leaving other questions open. Coverage shows what has been coded so far. A missing supplier link or consequence means we have no coded finding.</p>
 <h2>Singapore context</h2><p>Singapore’s <a href="https://sso.agc.gov.sg/Act/PDPA2012?ProvIds=pr26B-">PDPA section 26B</a> treats significant harm and significant scale as separate tests. The <a href="https://sso.agc.gov.sg/SL/PDPA2012-S64-2021?DocDate=20241014">notification regulations</a> prescribe 500 affected individuals for significant scale. A SafeSG score cannot determine whether an organisation met its legal obligations.</p>
-<p><a href="#impact">Explore the records →</a> · <a href="#contribute">Suggest a correction</a></p>`;
+<p><a href="#impact">Explore the records →</a> · <a href="#research">Test our methods</a> · <a href="#contribute">Suggest a correction</a></p>`;
 
 // Keep the original score-band and missing-score URLs. A fully assessed
 // incident belongs in a single band when all its exposures share that band.

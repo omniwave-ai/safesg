@@ -1,5 +1,5 @@
 import release from "../data/release.json" with { type: "json" };
-import { mailFor, origin, screen } from "./alerts-mail.js";
+import { incidentNotice, mailFor, origin, screen } from "./alerts-mail.js";
 
 const day = 86400,
   consent = "alerts-v1",
@@ -396,26 +396,7 @@ async function ingest(env, now, version, baseline) {
   for (const r of records) {
     const d = r.disclosed?.slice(0, 10);
     if (d && d >= first && d <= last && /^\d{4}-\d\d-\d\d$/.test(d)) {
-      const name =
-        typeof r.organisation === "string"
-          ? r.organisation.replace(/\s+/g, " ").trim()
-          : "";
-      const title =
-        name &&
-        ![name, ...(r.related || [])].some(
-          (alias) =>
-            typeof alias === "string" &&
-            alias.length > 1 &&
-            r.title.toLowerCase().includes(alias.toLowerCase()),
-        )
-          ? name + " · " + r.title
-          : r.title;
-      notices.push({
-        id: r.id,
-        title,
-        day: d,
-        summary: typeof r.summary === "string" ? r.summary.trim() : "",
-      });
+      notices.push(incidentNotice(r));
     }
   }
   // Atomic insertion only for new identifiers. Amendments, retrospective

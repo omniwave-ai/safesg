@@ -31,11 +31,11 @@ export const pagesMeta = {
   ],
   research: [
     "Singapore Breach Research and Replication Files",
-    "Download the research table, reproduce a quarterly finding and check SafeSG’s definitions, file hashes and coverage.",
+    "Explore open questions, reproduce a quarterly finding and check SafeSG’s definitions, file hashes and coverage.",
   ],
   contribute: [
     "Contribute to SafeSG",
-    "Check one incident, share public evidence or suggest a correction to the Singapore breach register.",
+    "Share a source, review SafeSG’s research or build with Singapore breach data. Contact the team behind the open source project.",
   ],
   register: [
     "Singapore Data Breaches Today & Latest Updates",
@@ -83,7 +83,7 @@ export const pagesMeta = {
   ],
   api: [
     "SafeSG Data API",
-    "Access published Singapore incident records and publication metadata as JSON.",
+    "Build with Singapore incident records, try offline Python examples and explore SafeSG’s public JSON files.",
   ],
   worklists: [
     "SafeSG Contributor Tasks",

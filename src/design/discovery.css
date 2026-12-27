@@ -5,7 +5,7 @@ body:is(
   [data-view="impact"],
   [data-view="data"],
   [data-view="contribute"],
-  [data-view="research"],
+  [data-view="api"], [data-view="research"],
   [data-view="about"]
 ) {
   & nav.sg-crumbs {
@@ -45,7 +45,7 @@ body:is(
 
 body:is(
     [data-view="notices"],
-    [data-view="research"],
+    [data-view="api"], [data-view="research"],
     [data-view="about"],
     [data-view="contribute"]
   )

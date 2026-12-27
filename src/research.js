@@ -1,3 +1,5 @@
+import { contactDraft } from "./contact.js";
+import { projectSection } from "./projects.js";
 import { datasetCitation, contact } from "./reference.js";
 import { esc, format } from "./model.js";
 import { origin } from "./pages.js";
@@ -10,6 +12,7 @@ export function researchPage(release, briefs, base = "", records = []) {
   <div class="resource-links"><a href="${base}research.xlsx" download>Excel workbook ↓</a><a href="${base}research.csv" download>Research CSV ↓</a></div>
   ${datasetCitation(release)}
   <aside class="quarterly-invite"><a href="${origin}quarterly">SafeSG Quarterly →</a> Get one investigation into Singapore’s data breaches by email every three months.</aside>
+  ${projectSection(base)}
   <aside class="report-row"><h2>12 of 19 SafeSG entries told readers where to get help</h2>
   <p>We reviewed disclosures from 22 Nov to 19 Dec 2026. In 18 entries we suggested a step readers could take.</p>
   <p>Those figures cover <a href="${origin}releases/2026-12-19.3/manifest.json">edition 2026-12-19.3</a>. The review uncovered a contact for Atlas Kitchen that we had missed.</p>
@@ -45,6 +48,6 @@ export function researchPage(release, briefs, base = "", records = []) {
   <details class="explain"><summary>How SafeSG relates to VERIS</summary><p>SafeSG draws on the <a href="https://verisframework.org/">VERIS</a> vocabulary for actor, action, asset and the affected security attributes. We use a local schema and keep unknowns explicit. <a href="https://github.com/omniwave-ai/safesg/blob/main/RESEARCH.md">Field mapping and examples →</a></p></details>
   <h2>Review our research</h2>
   <p>Our study measures the time between notification to the PDPC and publication of its findings. It cannot tell us when people were warned. We’re looking for an independent reviewer to check the calculations and source dates.</p>
-  <p><a href="mailto:hello@01-digital.com?subject=SafeSG%20independent%20review">Volunteer to review the study →</a> · <a href="https://github.com/omniwave-ai/safesg/blob/main/REVIEWING.md">How review works</a> · <a href="#worklists">Verify one fact →</a></p>
+  <p><a href="${contactDraft("independent review", "I’d like to review [study or question]. My work focuses on [area].", "I could check [method, classification or result] by [date].", "Any relevant affiliations or potential conflicts are [details or none].").replace("&body=", "&amp;body=")}">Volunteer to review the study →</a> · <a href="https://github.com/omniwave-ai/safesg/blob/main/REVIEWING.md">How review works</a> · <a href="#worklists">Verify one fact →</a></p>
   <p class="note">Used SafeSG in your work? Send the published link and edition to ${contact}, 01 Digital’s general inbox. Send public material only.</p></div>`;
 }

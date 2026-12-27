@@ -1,5 +1,5 @@
 import briefs from "../data/briefs.json" with { type: "json" };
-import { starters, contributionData } from "../src/contribute.js";
+import { starters, contributionData, contributionHub, contributionSpotlight } from "../src/contribute.js";
 import { apiPage } from "../src/library.js";
 import { researchPage } from "../src/research.js";
 import { methodology } from "../src/impact-view.js";
@@ -213,7 +213,8 @@ export function sectionPreview(key, records, release) {
   if (key === "contribute" || key === "worklists") {
     const { issue, email } = contributionData(records, {});
     return `<div class="contribution">
-      <h1>${key === "contribute" ? "Help improve SafeSG" : "Contributor tasks"}</h1>
+      <h1>${key === "contribute" ? "Contribute to SafeSG" : "Contributor tasks"}</h1>
+      ${key === "contribute" ? `<p>Help us check Singapore’s breach records, test our methods or build with the data.</p>${routes(contributionHub(records, true))}` : ""}
       <p><a href="read.html#register">Find a record to correct</a> or tell us about a new incident.</p>
       <h2>Share a source</h2>
       <p>Include the public link, publication date, Singapore connection and the fact you can verify. Leave out personal data, private messages and leaked files.</p>
@@ -223,6 +224,7 @@ export function sectionPreview(key, records, release) {
       <a href="worklists">Browse all contributor tasks →</a>
       <details><summary>Practise checking a source</summary><ul class="starter-list">${starters(records, null, "practice")}</ul></details>
       <p><a href="api/v1/worklists.json">All contributor tasks (JSON)</a></p>
+      ${key === "contribute" ? routes(contributionSpotlight(records)) : ""}
     </div>`;
   }
   if (key === "guide")

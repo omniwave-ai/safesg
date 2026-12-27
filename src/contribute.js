@@ -1,3 +1,4 @@
+import { contactDraft } from "./contact.js";
 import { esc, format, listingDate, searchRecords } from "./model.js";
 import { brand, searchBox, caption } from "./reading.js";
 import { populationText } from "./geography.js";
@@ -90,25 +91,16 @@ export function contributionData(records, p) {
     );
     issue.searchParams.set("record", `${record.organisation} · ${record.id}`);
   }
-  const subject = "SafeSG evidence" + (record ? " " + record.id : "");
-  // Only the chosen published record and an editorial question may leave the site.
-  const body = [
+  const email = contactDraft(
+    "evidence" + (record ? " " + record.id : ""),
     record
-      ? record.organisation + " · " + record.id
-      : "Organisation and service",
+      ? `I checked ${record.organisation} (${record.id}). I think [specific detail] needs a second look.`
+      : "I found a public report about [organisation or service]. It concerns people in Singapore because [connection].",
     task?.guide,
-    "Public source and date",
-    "Page or paragraph",
-    "What it confirms or corrects, and the Singapore connection",
+    "The source is [public link], published on [date]. See [page or paragraph].",
+    "It shows [what the source confirms]. I suggest [change or addition].",
     "Please leave my name off the site unless I ask otherwise.",
-  ]
-    .filter(Boolean)
-    .join("\r\n\r\n");
-  const email =
-    "mailto:hello@01-digital.com?subject=" +
-    encodeURIComponent(subject) +
-    "&body=" +
-    encodeURIComponent(body);
+  );
   return { record, task, issue: issue.href, email };
 }
 
@@ -244,6 +236,54 @@ export function correctionMatches(records, query) {
     : links;
 }
 
+export function contributionHub(records, staticPage = false) {
+  const hasNHG = records.some((r) => r.id === "SG-0057");
+  const securityLink = hasNHG
+    ? staticPage
+      ? "#SG-0057"
+      : "#contribute?id=SG-0057"
+    : "#worklists";
+  return `<div class="hub-paths">
+    <a href="#research">
+      <span>Researchers</span>
+      <strong>Test our methods</strong>
+      <span>Check how long breaches take to become public.</span>
+    </a>
+    <a href="#api">
+      <span>Developers</span>
+      <strong>Build with the API</strong>
+      <span>Compare reporting routes across sectors.</span>
+    </a>
+    <a href="${securityLink}">
+      <span>Security practitioners</span>
+      <strong>Review ${hasNHG ? "NHG Health" : "a case"}</strong>
+      <span>Check which exposed data fields the sources confirm.</span>
+    </a>
+  </div>
+  <p class="hub-contact">Have a project in mind? <a href="${esc(contactDraft("collaboration", "I’m working on [project or question]. I think it could help [who would benefit] by [how].", "Could we explore [one concrete way to work together]? I can contribute [time, expertise or a public resource]."))}">Email 01 Digital about SafeSG →</a></p>`;
+}
+
+export function contributionSpotlight(records) {
+  return `<div class="hub-notes">
+    <section>
+      <h2>Why SafeSG is open source</h2>
+      <p>Anyone can trace a figure back to its source, reproduce a chart or propose a correction. We share the code so other teams can build their own registers.</p>
+      <p>Our code uses the MIT licence. Our original data and writing use CC BY 4.0. Publisher content and logos retain their own terms.</p>
+      <a href="https://github.com/omniwave-ai/safesg">Explore SafeSG on GitHub ↗</a>
+    </section>
+    <section>
+      <h2>Contributor spotlight</h2>
+      ${
+        records.some((r) => r.id === "SG-3225")
+          ? `<p>How many people in Singapore did the 2019 Love, Bonito breach affect? The retailer reported <strong>4,474</strong> here. The wider count of <strong>5,561</strong> customers already includes them.</p>
+      <a href="#SG-3225">See the figures and sources →</a>`
+          : ""
+      }
+      <p>Want to share how you checked a record? Tell us when you submit it. We’ll ask for separate permission before featuring your name or profile here.</p>
+    </section>
+  </div>`;
+}
+
 export function contributionPage(records, requests, p, pack) {
   const selection = contributionData(records, p);
   const { record, issue, email } = selection;
@@ -264,9 +304,16 @@ export function contributionPage(records, requests, p, pack) {
     <p>These questions already have answers. Use the linked sources to check them yourself.</p>
     <ul class="starter-list">${starters(records, pack, "practice")}</ul>
     ${example(records)}</details>`;
+  const hub = !record && !p.new;
   return `<div class=contribution>
-    <h1>Help improve SafeSG</h1>
-    <p>Send us a public source. You can contribute without writing code or joining GitHub.</p>
+    ${
+      hub
+        ? `<h1>Contribute to SafeSG</h1>
+    <p>Help us check Singapore’s breach records, test our methods or build with the data.</p>
+    ${contributionHub(records)}`
+        : `<h1>Help improve SafeSG</h1>
+    <p>Send us a public source. You can contribute without writing code or joining GitHub.</p>`
+    }
     ${record ? focus(selection, p, pack) : findIncident()}
     <h2>${record ? "Share your finding" : "Share a source"}</h2>
     <p>Include the link, publication date and Singapore connection. Point to the passage that supports your finding. For a figure, say what it counts and where it applies.</p>
@@ -277,6 +324,7 @@ export function contributionPage(records, requests, p, pack) {
     </div>
     <p class=contribution-meta>Email opens a draft to hello@01-digital.com, our sponsor 01 Digital’s general inbox. Your address is visible to the team. GitHub displays submissions publicly and requires an account.</p>
     <p>An editor checks your source. We explain accepted changes under Corrections on each record. We credit you only if you ask. <a href="https://github.com/omniwave-ai/safesg/blob/main/CONTRIBUTING.md" rel=noreferrer>Review process and licences ↗</a></p>
+    ${hub ? contributionSpotlight(records) : ""}
     ${record || p.new ? "" : start}
     ${record ? "" : '<details class="contributor-template"><summary>Use a contribution template</summary>'}
     <div class=contribution-actions>

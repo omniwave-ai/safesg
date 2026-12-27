@@ -1,0 +1,81 @@
+.contribution .hub-paths,
+.contribution .hub-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  padding-block: 20px;
+}
+.contribution .hub-paths > a {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.contribution :is(.hub-paths, .hub-notes) > * {
+  padding-inline: clamp(16px, 2vw, 30px);
+}
+.contribution :is(.hub-paths, .hub-notes) > :first-child {
+  padding-left: 0;
+}
+.contribution :is(.hub-paths, .hub-notes) > :last-child {
+  padding-right: 0;
+}
+.contribution :is(.hub-paths, .hub-notes) > * + * {
+  border-left: 1px solid var(--line);
+}
+.contribution .hub-paths span:first-child {
+  font-size: 14px;
+  color: #a13822;
+  font-weight: 600;
+}
+.contribution .hub-paths strong,
+.contribution .hub-notes h2 {
+  margin: 0;
+  font:
+    normal clamp(22px, 2vw, 28px)/1.16 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.contribution .hub-paths strong::after {
+  content: "\00a0→";
+}
+.contribution .hub-paths a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contribution .hub-paths span:last-child,
+.contribution p.hub-contact,
+.contribution .hub-notes p {
+  color: #293d54;
+  font-size: 16px;
+}
+.contribution p.hub-contact {
+  margin: 12px 0 20px;
+}
+.contribution .hub-notes {
+  margin-top: 32px;
+  border-top: 2px solid #102443;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.contribution .hub-notes p {
+  line-height: 1.55;
+  margin: 12px 0;
+}
+@media (max-width: 760px) {
+  .contribution .hub-paths,
+  .contribution .hub-notes {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .contribution :is(.hub-paths, .hub-notes) > * {
+    padding: 12px 0;
+  }
+  .contribution :is(.hub-paths, .hub-notes) > * + * {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .contribution .hub-paths > a {
+    gap: 2px;
+  }
+}

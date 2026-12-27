@@ -6,6 +6,7 @@
     contribute: "Professional services",
     newsroom: "Media",
     research: "Education",
+    api: "Technology",
   };
   const block = (className, ...children) => {
     const el = document.createElement("div");

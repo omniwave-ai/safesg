@@ -1,3 +1,4 @@
+import { projectSection } from "./projects.js";
 import briefs from "../data/briefs.json" with { type: "json" };
 import { level } from "./selection.js";
 import { origin } from "./pages.js";
@@ -91,6 +92,8 @@ export function apiPage(records, release, offline = false) {
   ];
   return `<h1>Read-only API</h1><p>Download the register and its supporting evidence as JSON. Edition ${esc(release.version)} contains ${entryCount(records.length)}. <a href="#research">Research downloads →</a></p>
  <p class=note>${offline ? "You’re viewing a local copy. Open the files below or serve the site locally to try the example." : "Use GET requests from this site’s origin. No key is required."}</p>
+ ${projectSection(offline ? origin : "", true)}
+ <h2>Files and endpoints</h2>
  ${links.map(([path, label]) => `<div class=resource-row><a href="api/v1/${path}"><code>api/v1/${path}</code></a><span>${label}</span></div>`).join("")}
  <h2>Personal harm scores</h2><p><a href="${origin}api/v2/harm.json"><code>api/v2/harm.json</code></a> includes each group’s score, band and sources. Join <code>incident_id</code> to the v1 record ID for the same edition. A null score includes a reason. The v1 rating covers the whole incident.</p>
  <p>For this edition, save the <a href="${origin}releases/${esc(release.version)}/harm.json">ratings file</a> and <a href="${origin}releases/${esc(release.version)}/harm-manifest.json">checksums</a>. The <a href="${origin}releases/${esc(release.version)}/incidents/${esc(example)}.json">archived incident JSON</a> includes an <code>assessment</code> when available. The compilation date applies to the edition.</p>

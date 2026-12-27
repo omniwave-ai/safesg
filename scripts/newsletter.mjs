@@ -3,7 +3,7 @@ import { esc } from "../src/model.js";
 
 // Only public announcements and published issues belong here. The editorial
 // working directory, recipient list and research drafts never enter the build.
-const preview = {
+export const preview = {
   title: "Does a bigger breach mean more harm for you?",
   description:
     "A poster at a worksite exposed the details of eight people. A marketing email revealed the email addresses of 95,364 customers. In January we’ll look at what a headcount tells you about your own exposure.",
@@ -51,9 +51,12 @@ ${metadata}<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href=
 <a href="/incidents/SG-1018"><strong>95,364 <span>people</span></strong><span>A marketing email showed customers the email addresses of other recipients in their batch.</span><b>Bee Cheng Hiang →</b></a>
 </div>
 <p>In January, we’ll look at whether the number of people affected tells you much about your own risk. We’ll show you which details to look for in the next breach notice you receive.</p>
+<aside class="quarterly-question"><h3>What would you measure beyond headcount?</h3>
+<p>How would you compare the risks of a photo on a public poster and an email address in someone’s inbox?</p>
+<a href="/research">Review our research questions →</a></aside>
 </section>
 <div class="reading-options"><p>Every issue will be free to read here. You can also <a href="/quarterly.xml">follow Quarterly by RSS</a>.</p>
-<div class="quarterly-actions"><a href="/research">Explore the research and data →</a><button type="button" id="share" hidden>Copy signup link</button></div><div id="share-status" role="status"></div></div>
+<div class="quarterly-actions"><a href="/contribute">Contribute to SafeSG →</a><button type="button" id="share" hidden>Copy signup link</button></div><div id="share-status" role="status"></div></div>
 <details id="privacy"><summary>How we use your email</summary>
 <p>01 Digital runs SafeSG. We store your email address and the date and version of your request privately on Cloudflare. We use them only to manage your subscription and deliver SafeSG Quarterly. They never appear in our public data or sales lists.</p>
 <p>We’ll ask you to confirm your address before the first issue. We remove unconfirmed requests after 90 days. To withdraw a request or ask about your details, email <a href="mailto:hello@01-digital.com?subject=SafeSG%20Quarterly%20unsubscribe">hello@01-digital.com</a> from the same address. Each issue will have an unsubscribe link.</p>

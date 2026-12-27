@@ -223,3 +223,17 @@
   color: var(--muted);
   font-size: var(--label-size);
 }
+
+.quarterly-question {
+  margin: 28px 0;
+  padding: 20px;
+  background: #edf3f8;
+  border-left: 3px solid #b43a21;
+}
+.quarterly-question h3 {
+  margin: 0;
+  font: 24px/1.2 Georgia, serif;
+  text-wrap: balance;
+}
+.quarterly-question p { margin: 10px 0; }
+.quarterly-question a { display: inline-block; padding: 8px 0; }

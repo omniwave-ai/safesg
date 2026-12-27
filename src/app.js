@@ -213,7 +213,7 @@ const pages = {
   },
   get data() {
     return `<details class="explain all-files"><summary>All files and download options</summary><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
- <p><a href="#research">Research downloads</a> · <a href="#newsroom">For journalists</a> · <a href="#releases">Compare editions</a> · <a href="#method">Methodology</a></p>
+ <p><a href="#research">Research downloads</a> · <a href="#api">Build with the API</a> · <a href="#newsroom">For journalists</a> · <a href="#releases">Compare editions</a> · <a href="#method">Methodology</a></p>
  <p><b>Incident accounts</b> · <button data-file="incident-context.csv">CSV ↓</button> <button data-file="incident-context.json">JSON ↓</button></p>
  <p><b>Personal harm scores</b> · <a href="${origin}harm.csv" download>CSV ↓</a> · <a href="${origin}api/v2/harm.json">JSON</a><br>Count distinct incident IDs. One incident can have several groups. The original incident ratings remain in the v1 files.</p>
  ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}.html">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
