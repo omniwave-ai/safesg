@@ -2713,3 +2713,30 @@ test("SingHealth Polyclinics lost GIRO forms before the report to the PDPC", () 
       assert.deepEqual(r[key], prior[key]);
   }
 });
+
+test("COURTS guest checkout exposure has a start date and no established public disclosure date", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-25.4");
+  const after = snapshot("2026-12-25.5");
+  assert.equal(before.size, after.size);
+  for (const [id, prior] of before) {
+    const r = after.get(id);
+    if (id !== "SG-5192") {
+      assert.deepEqual(r, prior, id);
+      continue;
+    }
+    assert.equal(prior.occurred, null);
+    assert.equal(r.occurred, "2014-04-21");
+    assert.equal(r.citations.occurred, r.regulatory.publication_url);
+    assert.equal(r.regulatory.notified_pdpc, null);
+    assert.equal(r.regulatory.published, "2019-01-21");
+    assert.equal(r.disclosed, null);
+    assert.equal(r.notified, null);
+    assert.equal(r.discovered, null);
+    for (const key of ["uuid", "profile", "regulatory", "impact", "geography"])
+      assert.deepEqual(r[key], prior[key]);
+  }
+});
