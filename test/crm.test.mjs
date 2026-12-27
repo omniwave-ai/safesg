@@ -7,7 +7,12 @@ import { dashboard, delivery, render } from "../src/crm.js";
 test("private CRM rejects missing identity and unsigned events. Signed retries and late events count once", async () => {
   const db = new DatabaseSync(":memory:");
   db.exec("PRAGMA foreign_keys=ON");
-  for (const file of ["0001_quarterly", "0002_alerts", "0003_crm"])
+  for (const file of [
+    "0001_quarterly",
+    "0002_alerts",
+    "0003_crm",
+    "0004_crm_access",
+  ])
     db.exec(readFileSync("migrations/" + file + ".sql", "utf8"));
   const env = {
     CRM_OWNER: "test@example.invalid",
@@ -95,7 +100,12 @@ test("Access owner can search the CRM. Another signed identity is rejected", asy
   );
   const db = new DatabaseSync(":memory:");
   t.after(() => db.close());
-  for (const file of ["0001_quarterly", "0002_alerts", "0003_crm"])
+  for (const file of [
+    "0001_quarterly",
+    "0002_alerts",
+    "0003_crm",
+    "0004_crm_access",
+  ])
     db.exec(readFileSync("migrations/" + file + ".sql", "utf8"));
   db.exec(
     "INSERT INTO quarterly_requests(email,requested_at,consent) VALUES ('reader@example.invalid',123,'sample')",
@@ -134,19 +144,83 @@ test("Access owner can search the CRM. Another signed identity is rejected", asy
     );
   };
   assert.equal((await visit("other@example.invalid", "")).status, 403);
-  for (const options of [{ audience: "other-app" }, { expiry: 1 }, { site: "cross-site" }]) {
+  for (const options of [
+    { audience: "other-app" },
+    { expiry: 1 },
+    { site: "cross-site" },
+  ]) {
     assert.equal((await visit(env.CRM_OWNER, "", options)).status, 403);
   }
+  const notices = () =>
+    db.prepare("SELECT count(*) n FROM crm_access_notice").get().n;
+  assert.equal(notices(), 0);
   const r = await visit(env.CRM_OWNER, "reader");
+  assert.equal(notices(), 1);
   assert.equal(r.status, 200);
   assert.match(r.headers.get("Cache-Control"), /private, no-store/);
   assert.equal(r.headers.get("Referrer-Policy"), "no-referrer");
-  assert.match(r.headers.get("Content-Security-Policy"), /frame-ancestors 'none'/);
+  assert.match(
+    r.headers.get("Content-Security-Policy"),
+    /frame-ancestors 'none'/,
+  );
   const html = await r.text();
-  assert.doesNotMatch(html, /<script|<iframe|googletagmanager|google-analytics/i);
+  assert.doesNotMatch(
+    html,
+    /<script|<iframe|googletagmanager|google-analytics/i,
+  );
   assert.match(html, /reader@example.invalid/);
   assert.doesNotMatch(
     await (await visit(env.CRM_OWNER, "absent")).text(),
     /reader@example.invalid/,
+  );
+});
+
+test("One owner-only notification per verified session with safe retry", async (t) => {
+  const { sessionRecord, sendSessionNotices } =
+    await import("../src/crm-notice.js");
+  const db = new DatabaseSync(":memory:");
+  t.after(() => db.close());
+  db.exec(readFileSync("migrations/0004_crm_access.sql", "utf8"));
+  const stmt = (sql, ...args) => ({
+    bind: (...params) => stmt(sql, ...params),
+    run: () => db.prepare(sql).run(...args),
+    all: () => ({ results: db.prepare(sql).all(...args) }),
+  });
+  const env = {
+    QUARTERLY_DB: { prepare: stmt },
+    ALERTS_FROM: "alerts@example.invalid",
+    CRM_OWNER: "owner@example.invalid",
+    RESEND_API_KEY: "test-only",
+  };
+  for (let i = 0; i < 2; i++)
+    (await sessionRecord(env.QUARTERLY_DB, "example-auth-assertion")).run();
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, req) => {
+    assert.equal(url, "https://api.resend.com/emails");
+    assert.equal(req.redirect, "manual");
+    assert.deepEqual(JSON.parse(req.body).to, [env.CRM_OWNER]);
+    assert.doesNotMatch(JSON.stringify(req), /example-auth-assertion/);
+    calls.push(req);
+    return calls.length === 1
+      ? new Response("", { status: 503 })
+      : Response.json({ id: "provider-1" });
+  });
+  await assert.rejects(sendSessionNotices(env));
+  await sendSessionNotices(env);
+  assert.equal(calls.length, 1);
+  db.exec("UPDATE crm_access_notice SET retry_at=0");
+  await sendSessionNotices(env);
+  await sendSessionNotices(env);
+  assert.equal(calls.length, 2);
+  assert.equal(
+    calls[0].headers["Idempotency-Key"],
+    calls[1].headers["Idempotency-Key"],
+  );
+  assert.equal(calls[0].body, calls[1].body);
+  db.exec("UPDATE crm_access_notice SET seen=0");
+  await sendSessionNotices(env);
+  assert.equal(
+    db.prepare("SELECT count(*) n FROM crm_access_notice").get().n,
+    0,
   );
 });

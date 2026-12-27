@@ -1,3 +1,4 @@
+import { sendSessionNotices } from "./crm-notice.js";
 import { dashboard, delivery } from "./crm.js";
 import { alertRequest, dispatchAlerts } from "./alerts.js";
 import { subscribe, expireRequests } from "./quarterly-signup.js";
@@ -51,7 +52,7 @@ async function authentic(secret, signature, body) {
 export default {
   async scheduled(_event, env) {
     if (_event.cron === "* * * * *") {
-      await dispatchAlerts(env);
+      await Promise.all([dispatchAlerts(env), sendSessionNotices(env)]);
       return;
     }
     // Keep newsletter maintenance independent of discovery and its health.

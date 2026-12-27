@@ -1,3 +1,4 @@
+import { sessionRecord } from "./crm-notice.js";
 import { Webhook } from "standardwebhooks";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
@@ -129,6 +130,7 @@ export async function dashboard(request, env) {
       "SELECT * FROM crm_campaigns ORDER BY latest_queue DESC LIMIT 100",
     ),
     db.prepare("SELECT max(occurred) last FROM crm_events"),
+    await sessionRecord(db, token),
   ]);
   return new Response(
     render(
