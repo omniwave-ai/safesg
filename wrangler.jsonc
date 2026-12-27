@@ -15,7 +15,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
     "binding": "ASSETS",
-    "run_worker_first": ["/status.json", "/private/discovery", "/quarterly/subscribe", "/alerts/*"],
+    "run_worker_first": ["/crm", "/crm/", "/status.json", "/private/discovery", "/quarterly/subscribe", "/alerts/*"],
   },
   "main": "src/worker.js",
   "d1_databases": [

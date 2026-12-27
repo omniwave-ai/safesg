@@ -35,7 +35,7 @@
  <form action="/alerts/subscribe" method="post">
  <label for="alert-email">Email address</label>
  <input id="alert-email" name="email" required type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="alert-consent">
- <input type="hidden" name="consent" value="alerts-v1"><div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
+ <input type="hidden" name="source"><input type="hidden" name="consent" value="alerts-v1"><div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
  <button type="submit">Send me breach alerts</button>
  <p id="alert-consent">Confirm by email to start. Unsubscribe anytime. This is separate from SafeSG Quarterly.</p>
  </form>
@@ -101,6 +101,12 @@
     b.innerHTML = bell + "<span>" + text + "</span>";
     b.setAttribute("aria-haspopup", "dialog");
     b.onclick = () => {
+      form.elements.source.value =
+        style === "sg-nav-alert"
+          ? "Header"
+          : style === "sg-recent-alert"
+            ? "Recent disclosures"
+            : "Footer";
       dialog.showModal();
       dialog.scrollTop = 0;
     };

@@ -155,6 +155,7 @@ export async function alertRequest(request, env) {
       if (fields.get("website")) return respond("received", 202);
       if (!(await db.prepare("SELECT id FROM alert_state WHERE id=1").first()))
         return respond("unavailable", 503);
+      const source = fields.get("source");
       const id = token();
       await db.batch([
         stmt(
@@ -165,13 +166,16 @@ export async function alertRequest(request, env) {
         ),
         stmt(
           db,
-          "INSERT INTO alert_subscribers(id,email,consent,requested_at,confirm_token,stop_token) VALUES(?,?,?,?,?,?) ON CONFLICT(email) DO NOTHING",
+          "INSERT INTO alert_subscribers(id,email,consent,requested_at,confirm_token,stop_token,source) VALUES(?,?,?,?,?,?,?) ON CONFLICT(email) DO NOTHING",
           id,
           email,
           consent,
           now,
           token(),
           token(),
+          ["Header", "Recent disclosures", "Footer"].includes(source)
+            ? source
+            : "Website",
         ),
         stmt(
           db,

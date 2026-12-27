@@ -1,3 +1,4 @@
+import { dashboard, delivery } from "./crm.js";
 import { alertRequest, dispatchAlerts } from "./alerts.js";
 import { subscribe, expireRequests } from "./quarterly-signup.js";
 import { snapshotPath, snapshotResponse } from "./snapshot.js";
@@ -67,6 +68,9 @@ export default {
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/crm" || url.pathname === "/crm/")
+      return dashboard(request, env);
+    if (url.pathname === "/alerts/events") return delivery(request, env);
     if (url.pathname.startsWith("/alerts/")) return alertRequest(request, env);
     if (url.pathname === "/quarterly/subscribe") return subscribe(request, env);
     const snapshot = snapshotPath.exec(url.pathname);

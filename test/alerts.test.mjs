@@ -25,7 +25,7 @@ function fixture(t) {
   const db = new DatabaseSync(":memory:");
   t.after(() => db.close());
   db.exec("PRAGMA foreign_keys=ON");
-  for (const file of ["0001_quarterly", "0002_alerts"])
+  for (const file of ["0001_quarterly", "0002_alerts", "0003_crm"])
     db.exec(readFileSync("migrations/" + file + ".sql", "utf8"));
   const run = (sql, ...p) => db.prepare(sql).run(...p);
   const rows = (sql) => db.prepare(sql).all();
