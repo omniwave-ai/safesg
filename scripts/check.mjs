@@ -1285,7 +1285,7 @@ try {
     assert(!html.includes("Fictional"));
     assert(
       html.includes('class="wrap site-footer"') &&
-        html.includes('href="../index.html#notices"') &&
+        html.includes('href="/notices" data-file-href="../index.html#notices"') &&
         html.includes('data-record="' + r.id + '"'),
     );
     assert(

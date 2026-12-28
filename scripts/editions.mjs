@@ -1,3 +1,7 @@
+import editionDays from "../data/edition-days.json" with { type: "json" };
+// Frozen versions use the coverage cutoff in their name. For delayed edits
+// use the day the revision was recorded, never the current build clock.
+export const editionDay = edition => editionDays[edition.version] ?? edition.compiled;
 import fs from "node:fs";
 import path from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
@@ -131,7 +135,7 @@ export function buildEditions(
     // snapshot alone cannot tell us when a page was changed.
     if (previous) {
       for (const [id, content] of rows)
-        if (previous.get(id) !== content) modified.set(id, summary.compiled);
+        if (previous.get(id) !== content) modified.set(id, editionDay(summary));
     }
     previous = rows;
     const target = path.join(output, summary.path);

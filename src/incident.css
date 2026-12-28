@@ -487,3 +487,54 @@ article.detail:has(> .case-cover) {
     display: none;
   }
 }
+
+.detail .case-comparison .compare-question {
+  color: var(--ink);
+  line-height: 1.55;
+  text-wrap: pretty;
+  margin: 8px 0 18px;
+}
+.detail .case-comparison ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-block: 1px solid var(--line);
+}
+.detail .case-comparison li {
+  margin: 0;
+  padding: 0;
+}
+.detail .case-comparison li + li {
+  border-top: 1px solid var(--line);
+}
+.detail .case-comparison li a {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  font-size: var(--text-size);
+  line-height: 1.45;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 650;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.detail .case-comparison li a:is(:hover, :focus-visible) > span:last-child {
+  text-decoration: underline;
+}
+.detail .case-comparison .compare-label {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: var(--label-size);
+}
+.detail .case-comparison .compare-collections {
+  display: inline-block;
+  padding-block: 12px;
+  font-size: var(--label-size);
+}
+.detail .case-comparison .compare-question strong {
+  display: block;
+  color: var(--blue);
+  font-size: var(--label-size);
+  margin-bottom: 4px;
+}

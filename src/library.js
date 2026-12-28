@@ -51,7 +51,7 @@ function archivePage(editions, release, merges) {
   return `<h1>Dataset releases</h1>
  <p>${editions[0]?.changes ? `<b>Edition ${esc(editions[0].version)}</b> · ${changesText(editions[0])}. ` : ""}Compare ${editions.length} editions or subscribe to <a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}updates.xml">updates and corrections via RSS</a>.</p>
  <div id="edition-changes"></div>
- ${briefs.length ? "<h2>Quarterly briefs</h2>" + briefs.map((b) => `<p><a href="${location.protocol === "file:" ? origin : ""}reports/${b.quarter.toLowerCase()}.html">${esc(b.quarter.replace("-", " "))} · ${esc(b.headline)} →</a></p>`).join("") : ""}
+ ${briefs.length ? "<h2>Quarterly briefs</h2>" + briefs.map((b) => `<p><a href="${location.protocol === "file:" ? origin : ""}reports/${b.quarter.toLowerCase()}">${esc(b.quarter.replace("-", " "))} · ${esc(b.headline)} →</a></p>`).join("") : ""}
  <h2>Download an edition</h2>
  ${merges.length ? `<details class="merge-notes"><summary>Why did the incident count change?</summary>${merges.map((m) => `<p>In ${esc(m.edition)}, ${esc(m.id)} was merged into <a href="#${m.into}">${m.into}</a>. ${esc(m.reason)} ${source(m.source, "Evidence")}</p>`).join("")}</details>` : ""}
  ${editions

@@ -40,6 +40,7 @@ function paint() {
     hash = location.hash.slice(1).split("?")[0],
     view = path || "register";
   if (location.pathname.includes("/reports/")) view = "reports/" + path;
+  if (main.querySelector(".collection-page")) view = "collections";
   if (view === "index") view = "register";
   if (main.matches("article.detail") || main.querySelector("article.detail"))
     view = "incident";
@@ -48,7 +49,8 @@ function paint() {
     main.querySelector(".organisation-title")
   )
     view = "organisation";
-  else if (document.querySelector("#content") && hash) view = hash;
+  // In the static directory, #register and #archive are anchors, not app routes.
+  else if (path !== "read" && document.querySelector("#content") && hash) view = hash;
   if (main.querySelector(".timeline-heading")) view = "register";
   document.body.dataset.view = view;
   if (view === "read")
@@ -64,11 +66,14 @@ function paint() {
   if (view === "impact") window.sgImpact?.(main);
   window.sgEditorial?.(main, view);
   window.sgEnrol?.(main, view);
-  trail(main, view);
+  if (view !== "collections") trail(main, view);
   access(main);
 }
 window.sgPaint = paint;
 function start() {
+  if (location.protocol === "file:")
+    for (const a of document.querySelectorAll("a[data-file-href]"))
+      a.setAttribute("href", a.dataset.fileHref);
   paint();
   const focus = document.activeElement;
   if (focus?.matches("#rows .item")) focus.scrollIntoView({ block: "nearest" });

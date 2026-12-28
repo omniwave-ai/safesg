@@ -25,7 +25,7 @@ for (const [, path] of homeCases)
   );
 assert.equal(
   homeCases.length,
-  (starter.match(/data-day=|class="item"/g) || []).length,
+  (starter.match(/data-day=|class="item"|data-reading-case/g) || []).length,
 );
 assert(starter.includes('href="' + origin + 'methodology/personal-harm"'));
 const groups = organisations(records);
@@ -41,11 +41,13 @@ for (const [org, rows] of groups) {
     true,
   );
   for (const r of rows)
-    assert(html.includes('href="../incidents/' + r.id + '.html"'));
+    assert(html.includes('href="/incidents/' + r.id + '"'));
   if (rows.length > 1) assert(urls.includes(canonicalOrganisation(org)));
 }
 const expected = [
   "",
+  "collections", "sectors/healthcare", "sectors/financial-services", "sectors/education",
+  "topics/ransomware", "topics/vendor-breaches", "topics/pdpc-enforcement", "year/2026",
   "about",
   "newsroom",
   "methodology",
@@ -239,3 +241,31 @@ console.log(
   links.length,
   "reviewed RSS disclosures",
 );
+
+// Verify actual static anchors, independent of the app's hash navigation.
+const inbound = new Map(urls.map(url => [url, new Set()]));
+const graph = new Map();
+for (const url of urls) {
+  const file = (url.slice(origin.length) || "index") + ".html";
+  const html = read(file).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert(!html.includes("__collection_plates__"), file);
+  const edges = new Set();
+  for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/gi)) {
+    const target = new URL(href, url);
+    const page = target.origin + target.pathname;
+    if (!inbound.has(page) || page === url) continue;
+    edges.add(page);
+    inbound.get(page).add(url);
+  }
+  graph.set(url, edges);
+}
+const reached = new Set([origin, ...graph.get(origin)]);
+for (const url of [...reached])
+  for (const next of graph.get(url)) reached.add(next);
+assert.deepEqual([...graph.keys()].filter(url => !reached.has(url)), [], "More than two clicks from home");
+for (const r of records) {
+  const incoming = inbound.get(canonicalIncident(r));
+  assert(incoming.has(origin + "read"), r.id + " missing from register");
+  assert([...incoming].some(u => u.startsWith(origin + "incidents/")), r.id + " has no related incident link");
+}
+console.log("Within two clicks:", reached.size, "With a related incident link:", records.length);

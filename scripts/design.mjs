@@ -1,3 +1,4 @@
+import { directLinks } from "./web-pages.mjs";
 import fs from "node:fs";
 import { transform } from "esbuild";
 import { createHash } from "node:crypto";
@@ -60,7 +61,10 @@ export async function design(dir, records) {
   fs.cpSync("src/design/plates", dir + folder + "plates", { recursive: true });
   fs.writeFileSync(dir + folder + "reader.css", css + consent);
   fs.writeFileSync(dir + folder + "reader.js", js + analytics);
+  const known = new Set([...fs.readFileSync(dir + "sitemap.xml","utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname.slice(1)));
+  for (const file of fs.readdirSync(dir+"organisations")) if (file.endsWith(".html")) known.add("organisations/"+file.slice(0,-5));
   for (const sub of [
+    "sectors/", "topics/", "year/",
     "",
     "incidents/",
     "organisations/",
@@ -73,6 +77,8 @@ export async function design(dir, records) {
       const path = dir + sub + file;
       let page = fs.readFileSync(path, "utf8");
       if (!page.includes("<header>")) continue;
+      if (page.includes('class="collection-page"'))
+        page = page.replaceAll("/__collection_plates__/", "/" + folder + "plates/");
       const url = (sub ? "../" : "") + folder;
       let assets =
         '<link rel="stylesheet" href="' +
@@ -120,6 +126,8 @@ export async function design(dir, records) {
       }
       const anchor = page.includes("</head>") ? "</head>" : "<header>";
       page = page.replace(anchor, () => assets + anchor);
+      if (file !== "offline.html")
+        page = directLinks(page, sub + file.slice(0,-5), known);
       fs.writeFileSync(path, page);
     }
   }

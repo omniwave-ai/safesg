@@ -11,7 +11,7 @@
     ready = false,
     last = "";
   const sections = new Set(
-    "register incident organisation impact quarterly notices guide patterns data research contribute about methodology releases api organisations read".split(
+    "register collections incident organisation impact quarterly notices guide patterns data research contribute about methodology releases api organisations read".split(
       " ",
     ),
   );

@@ -1,3 +1,6 @@
+import { homeReading, readerIntro } from "../src/register-links.js";
+import { collections } from "../src/collections.js";
+import { collectionHTML } from "./web-pages.mjs";
 import {loadNotes,validateNotes,publishNotes} from "./incident-context.mjs";
 import { quarterlyHTML, quarterlyRSS } from "./newsletter.mjs";
 import { buildMailArt } from "./mail-art.mjs";
@@ -9,7 +12,7 @@ import { snapshot, briefCSV, briefHTML, briefPath } from "./quarterly.mjs";
 import { buildChanges } from "./changes.mjs";
 import { organisations } from "../src/public-data.js";
 import { historyPage } from "../src/organisation.js";
-import { organisationSlug, personalHarmPath } from "../src/pages.js";
+import { incidentHeadline, organisationSlug, personalHarmPath } from "../src/pages.js";
 import {
   canonicalIncident,
   metadata as pageMetadata,
@@ -151,7 +154,8 @@ const recentDisclosures = records
   .slice(0,3)
   .map(({id,title,disclosed}) => ({id,title,disclosed:disclosed.slice(0,10)}));
 fs.writeFileSync(dir + "welcome.json", JSON.stringify(recentDisclosures));
-const social = await buildSocial(dir, records, logos);
+const hubs = collections(records);
+const social = await buildSocial(dir, records, logos, hubs);
 await buildMailArt(dir);
 const metadata = (...args) => pageMetadata(social, ...args);
 const recordNav = template
@@ -355,7 +359,7 @@ write("favicon.svg", read("src/favicon.svg"));
 const fallback = select(records, release.through, { mode: "listed" })
   .map(
     (r) =>
-      `<p>${format(listingDate(r))} · ${r.disclosed ? "Disclosed" : "PDPC publication"} · <a href="incidents/${r.id}.html">${esc(r.title)}</a></p>`,
+      `<p>${format(listingDate(r))} · ${r.disclosed ? "Disclosed" : "PDPC publication"} · <a href="incidents/${r.id}.html">${esc(incidentHeadline(r))}</a></p>`,
   )
   .join("");
 const briefs = JSON.parse(read("data/briefs.json"));
@@ -491,8 +495,9 @@ const staticLinks = (markup) =>
       /href="#(register|patterns|impact)(?:\?[^"]*)?"/g,
       'href="#register"',
     );
+const registerLead = `<h1>Singapore data breaches</h1><p>${records.length} recorded incidents · Through ${format(release.through)}</p>`;
 const offline = `<noscript>
-<section id="register"><h1>Singapore data breaches</h1><p>${records.length} recorded incidents · Through ${format(release.through)}</p>${fallback}</section>
+<section id="register">${registerLead}${fallback}</section>
 <article id="notices">${staticLinks(noticesPage(records, release.through))}</article>
 <article id="sources"><h1>Sources &amp; coverage</h1><p>${records.length} incidents · Through ${format(release.through)}</p><h2>How we count</h2><p>The timeline uses the public disclosure date for ${records.filter((r) => r.disclosed).length} incidents and the PDPC publication date for the rest.</p>${healthHTML(health, null)}<p><a href="#register">Find an incident →</a></p></article>
 <article id="method">${staticLinks(methodology)}</article>
@@ -531,7 +536,7 @@ const starter = `<div id="starter">${first}
       return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="${incidentPath(r)}">${story(r, { eager: i < 2, library: marks })}</a>`).join("")}</section>`;
     })
     .join("") || "<p>No entries recorded for these four weeks.</p>"
-}</div></div>`;
+}</div>${homeReading()}</div>`;
 const complete = {
   notes,
   citations,
@@ -599,7 +604,7 @@ write(
         .replace(
           "FALLBACK",
           () =>
-            offline.replace(/^<noscript>|<\/noscript>$/g, "") + publicationIndex,
+            offline.replace(/^<noscript>|<\/noscript>$/g, "").replace(registerLead, () => readerIntro(records.length, format(release.through))) + publicationIndex,
         )
         .replace(/href="#(about|patterns|impact|releases)"/g, 'href="$1"'),
     ),
@@ -634,7 +639,14 @@ for (const route of reportFiles) {
     ),
   );
 }
-searchFiles(write, records, release, modified, [...reportFiles]);
+write("collections.css", read("src/collections.css"));
+for (const hub of hubs) {
+  const key = hub.path.slice(1);
+  if (key.includes("/")) fs.mkdirSync(dir + key.split("/")[0], {recursive:true});
+  const meta = metadata(key, null, null, null, release, hub);
+  write(key + ".html", collectionHTML(hub, meta, recordNav, footer("", "organisation"), iconLink));
+}
+searchFiles(write, records, release, modified, [...reportFiles], hubs);
 for (const page of [
   "index",
   "guide",

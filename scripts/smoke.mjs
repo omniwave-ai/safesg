@@ -220,7 +220,7 @@ try {
       throw Error("Invalid organisation path");
     const history = await get(url.slice(base.length));
     check(
-      incidents.every((id) => history.includes("incidents/" + id + ".html")),
+      incidents.every((id) => history.includes('href="/incidents/' + id + '"')),
       "Incomplete organisation history",
     );
   }

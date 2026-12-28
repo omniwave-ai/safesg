@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import { singaporeDay } from "../src/advisories.js";
 import { loadNotes, validateNotes } from "./incident-context.mjs";
 import { freeze, readExports, inspectEdition } from "./editions.mjs";
 import { prepareSupplement } from "./assessment-editions.mjs";
@@ -16,6 +18,12 @@ assert.equal(
 );
 const saveSupplement = prepareSupplement(files);
 const result = freeze(files);
+if (result && singaporeDay() > release.compiled) {
+  const ledger = "data/edition-days.json";
+  const days = JSON.parse(fs.readFileSync(ledger, "utf8"));
+  days[release.version] = singaporeDay();
+  fs.writeFileSync(ledger, JSON.stringify(days, null, 2) + "\n");
+}
 const saved = saveSupplement();
 console.log(
   inspectEdition(files).version,

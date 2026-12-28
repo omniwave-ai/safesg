@@ -121,3 +121,114 @@ body[data-view="register"] #content:has(.timeline-heading) {
     }
   }
 }
+
+/* Related reading sits below the live results, outside filtering and sorting. */
+.sg-reading,
+.sg-reader-intro {
+  margin-block: 38px 18px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.sg-reading {
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+}
+.sg-reading-head,
+.sg-reading-foot,
+.sg-reader-intro nav div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  align-items: baseline;
+}
+.sg-reading-head {
+  justify-content: space-between;
+}
+.sg-reading h2,
+.sg-reader-intro h2 {
+  font: 400 clamp(26px, 3vw, 36px)/1.15 Georgia, serif;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.sg-reading a,
+.sg-reader-intro a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: #aebed0;
+  text-decoration-thickness: 1px;
+}
+.sg-reading-cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-block: 20px;
+}
+.sg-reading-cases > div {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.sg-reading h3 {
+  font: 400 clamp(22px, 2.1vw, 27px)/1.17 Georgia, serif;
+  letter-spacing: -0.025em;
+  margin: 10px 0 8px;
+}
+.sg-reading h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.sg-reading a:hover,
+.sg-reader-intro a:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+.sg-reading p,
+.sg-reader-intro p {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 0;
+  line-height: 1.55;
+}
+.sg-reading-foot,
+.sg-reader-intro nav {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.sg-reading .sg-subject,
+.sg-reading-foot,
+.sg-reading-head a,
+.sg-reader-intro nav {
+  font-size: 15px;
+}
+.sg-reader-intro p {
+  max-width: 78ch;
+  margin-block: 14px 22px;
+}
+.sg-reader-intro nav {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 30px;
+}
+.sg-reader-intro nav div + div {
+  margin-top: 10px;
+}
+.sg-reader-intro strong {
+  min-width: 6em;
+}
+@media (max-width: 760px) {
+  .sg-reading-cases {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .sg-reader-intro strong {
+    flex-basis: 100%;
+  }
+  .sg-reading-foot {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .sg-reader-intro nav a,
+  .sg-reading-foot a {
+    padding-block: 5px;
+  }
+}

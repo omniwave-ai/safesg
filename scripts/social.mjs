@@ -6,7 +6,7 @@ import { format } from "../src/model.js";
 import { pagesMeta, organisationSlug } from "../src/pages.js";
 
 // Use only checked-in, reviewed marks. No network lookups at build time.
-export async function buildSocial(dir, records, logos) {
+export async function buildSocial(dir, records, logos, hubs = []) {
   const font = await woff.decompress(
     fs.readFileSync(
       "node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2",
@@ -153,6 +153,8 @@ export async function buildSocial(dir, records, logos) {
       "breaches.01-digital.com",
       key === "quarterly" ? "Free newsletter" : "Public register",
     );
+  for (const hub of hubs)
+    await draw(hub.path.slice(1).replaceAll("/", "-"), hub.title, null, "breaches.01-digital.com", "Collections");
   for (const r of records) {
     const name = r.organisation;
     await draw(

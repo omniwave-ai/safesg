@@ -1,3 +1,4 @@
+import { editionDay } from "./editions.mjs";
 import briefs from "../data/briefs.json" with { type: "json" };
 import { starters, contributionData, contributionHub, contributionSpotlight } from "../src/contribute.js";
 import { apiPage } from "../src/library.js";
@@ -9,7 +10,7 @@ import { canonicalOrganisation, organisationSlug } from "../src/pages.js";
 import {
   pagesMeta,
   personalHarmPath,
-  incidentTitle,
+  incidentTitle, incidentSchemaName,
   origin,
   canonicalIncident,
 } from "../src/pages.js";
@@ -42,7 +43,7 @@ export function imageTags(path, alt) {
   return `<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="${esc(alt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${esc(alt)}"><link rel="apple-touch-icon" sizes="180x180" href="${origin}apple-touch-icon.png">`;
 }
-export function metadata(images, key, r, modified, history, release) {
+export function metadata(images, key, r, modified, history, release, hub) {
   const url = history
     ? canonicalOrganisation(history[0].organisation)
     : r
@@ -60,7 +61,7 @@ export function metadata(images, key, r, modified, history, release) {
             ? r.summary.slice(0, 170).replace(/\s+\S*$/, "") + "…"
             : r.summary,
         ]
-      : pagesMeta[key];
+      : hub ? [hub.title, hub.description] : pagesMeta[key];
   const shareTitle =
     r?.title || (key === "register" ? "Singapore data breaches" : title);
   const imageKey = history
@@ -69,7 +70,7 @@ export function metadata(images, key, r, modified, history, release) {
   const page = {
     "@context": "https://schema.org",
     "@type": key === "register" ? "CollectionPage" : "WebPage",
-    name: title,
+    name: r ? incidentSchemaName(r) : title,
     url,
     description,
     inLanguage: "en-SG",
@@ -79,6 +80,10 @@ export function metadata(images, key, r, modified, history, release) {
     if (modified) page.dateModified = modified;
     page.citation = r.sources.map((s) => s.url);
     page.about = { "@type": "Thing", name: r.title };
+  }
+  if (hub) {
+    page["@type"] = "CollectionPage";
+    page.hasPart = hub.ids.map(id => ({"@type":"WebPage", url:origin+"incidents/"+id}));
   }
   if (history) {
     page["@type"] = "CollectionPage";
@@ -119,7 +124,7 @@ ${imageTags(images.get(imageKey), r ? shareTitle + " · " + r.status : shareTitl
 <script type="application/ld+json">${JSON.stringify(page).replaceAll("<", "\\u003c")}</script>`;
 }
 
-export function searchFiles(write, records, release, modified, reports = []) {
+export function searchFiles(write, records, release, modified, reports = [], hubs = []) {
   const links = indexPages.map((key) => [
     address(key),
     key === "guide"
@@ -133,9 +138,10 @@ export function searchFiles(write, records, release, modified, reports = []) {
             "patterns",
             "organisations",
           ].includes(key)
-        ? release.compiled
+        ? editionDay(release)
         : null,
   ]);
+  for (const hub of hubs) links.push([origin + hub.path.slice(1), null]);
   for (const report of reports) links.push([origin + report, null]);
   // Incident dates can predate the register by years. Use verified changes only.
   for (const r of records)

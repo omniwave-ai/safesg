@@ -91,7 +91,32 @@ export const pagesMeta = {
   ],
 };
 
+// The displayed headline is already reviewed, including exposure qualifiers.
+// Keep publication status in structured metadata and in the dated article label.
+export function incidentHeadline(r) {
+  if (
+    r.title === "Financial adviser misplaced a portable drive" &&
+    r.id === "SG-3353" &&
+    r.summary?.includes("unencrypted drive with files relating to 104 people")
+  )
+    return "Manulife Singapore adviser lost an unencrypted drive with 104 people’s data";
+  if (
+    r.title ===
+      "Koufu traces exposure to an old app backup held by a former vendor" &&
+    r.id === "SG-0003"
+  )
+    return "Koufu Eat traces data exposure to a former vendor’s app backup";
+  if (r.id === "SG-0057" && r.title.startsWith("NHG Health ")) return r.title;
+  return r.title.toLowerCase().includes(r.organisation.toLowerCase())
+    ? r.title
+    : r.organisation + " · " + r.title;
+}
+
 export function incidentTitle(r) {
+  return incidentHeadline(r) + " · " + r.id;
+}
+
+export function incidentSchemaName(r) {
   const year = (r.disclosed || r.regulatory.published).slice(0, 4);
   const subject = !r.disclosed
     ? r.regulatory.outcome === "Voluntary undertaking"

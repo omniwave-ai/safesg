@@ -8,6 +8,7 @@ import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
 import { batches, batchSize, cancelPreload } from "./batches.js";
 import { dateLabel, statuses, timelineChart } from "./timeline-chart.js";
+import { homeReading } from "./register-links.js";
 import { heading, incidentPath, story } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
 import {
@@ -216,7 +217,7 @@ const pages = {
  <p><a href="#research">Research downloads</a> · <a href="#api">Build with the API</a> · <a href="#newsroom">For journalists</a> · <a href="#releases">Compare editions</a> · <a href="#method">Methodology</a></p>
  <p><b>Incident accounts</b> · <button data-file="incident-context.csv">CSV ↓</button> <button data-file="incident-context.json">JSON ↓</button></p>
  <p><b>Personal harm scores</b> · <a href="${origin}harm.csv" download>CSV ↓</a> · <a href="${origin}api/v2/harm.json">JSON</a><br>Count distinct incident IDs. One incident can have several groups. The original incident ratings remain in the v1 files.</p>
- ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}.html">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
+ ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
  <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV (v1)", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
  <p>The filtered CSV respects your selection. Full downloads cover the whole edition. Dashes and blank values mean unknown.</p>
@@ -773,7 +774,8 @@ function directory(page, p, resume) {
          )
          .join("")}</select></label>`
  }</div>
- <div id=rows tabindex="-1"></div>`;
+ <div id=rows tabindex="-1"></div>
+ ${!patterns && payload.compact ? homeReading() : ""}`;
   const q = $("q"),
     basis = $("basis"),
     sector = $("sector"),
@@ -1310,7 +1312,7 @@ async function render(event) {
     } catch {
       if (task !== controller || location.hash !== expected) return;
       resetLoad();
-      notice.innerHTML = `<span>${row ? "Incident details" : "Archive"} unavailable.</span> <button type="button">Retry</button> <a href="${row ? "incidents/" + row.id + ".html" : "read.html"}">Open static copy</a> <button type="button" aria-label="Dismiss">×</button>`;
+      notice.innerHTML = `<span>${row ? "Incident details" : "Archive"} unavailable.</span> <button type="button">Retry</button> <a href="${row ? incidentPath(row) : "/read"}">Open static copy</a> <button type="button" aria-label="Dismiss">×</button>`;
       notice.querySelector("button").onclick = () => render(true);
       notice.lastElementChild.onclick = () => {
         const previous = returnTo?.id === location.hash ? returnTo.url : null;
@@ -1333,7 +1335,7 @@ async function render(event) {
   } catch (error) {
     if (starter) content.replaceChildren(starter);
     notice.innerHTML =
-      '<span>View unavailable.</span> <a href="read.html">Browse the static register</a>';
+      `<span>View unavailable.</span> <a href="${payload.compact ? "/read" : "read.html"}">Browse the static register</a>`;
     notice.hidden = false;
     throw error;
   }

@@ -1,3 +1,4 @@
+import { comparisonSection } from "./case-comparison.js";
 import { caseArt } from "./case-art.js";
 import { creditLine } from "./credit.js";
 import { relatedNotices } from "./suppliers.js";
@@ -111,6 +112,7 @@ export function detail(r, edition, records = [], citations = [], note = null) {
     return ` <a class="cite" href="${esc(url)}" data-source="${n + 1}" aria-label="${esc(field)} evidence, source ${n + 1}, ${publisher}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   };
   const audience = audienceLine(r);
+  const notices = relatedNotices(r, records);
   const listed = r.disclosed || g?.published;
   const figuresSource =
     r.figures?.length &&
@@ -170,7 +172,8 @@ export function detail(r, edition, records = [], citations = [], note = null) {
  ${noticeInformation(r, cite)}
  ${noticeDetail(r, cite, edition)}
  ${chronology(r, cite)}
- ${relatedNotices(r, records)}
+ ${notices}
+ ${comparisonSection(r, records, notices)}
  <section id="record-evidence"><h2 tabindex="-1">Sources</h2>
  <ol>${sources}</ol>
  ${history.size ? '<details class="source-history"><summary>Source history</summary>' + [...history].map(([dates, refs]) => "<p>" + (refs.length === r.sources.length ? "" : refs.join(" ") + " ") + dates + "</p>").join("") + "</details>" : ""}
