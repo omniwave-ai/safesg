@@ -6,20 +6,6 @@
     ],
     "reason": "The listed Ezynetic website did not supply verifiable artwork. The lenders have different brands."
   },
-  "Stylez": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-3143"
-    ],
-    "reason": "The current Stylez website represents a different business from the iCompare renovation service."
-  },
-  "Singapore Accountancy Commission": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-3257"
-    ],
-    "reason": "The commission merged into ACRA. Its current agency branding would misidentify the earlier organisation."
-  },
   "MCST 4375": {
     "reviewed": "2026-12-28",
     "incidents": [
@@ -33,21 +19,6 @@
       "SG-3088"
     ],
     "reason": "No verified image of the Singapore gaming centre was available."
-  },
-  "Toh-Shi Printing Singapore": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-3125",
-      "SG-3126"
-    ],
-    "reason": "The printer is distinct from the two clients named in the decisions. No original printer mark was verified."
-  },
-  "K Box Entertainment Group": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-3081"
-    ],
-    "reason": "The former karaoke domain now hosts an unrelated blog."
   },
   "Advance Home Tutors": {
     "reviewed": "2026-12-28",
@@ -97,13 +68,6 @@
       "SG-3178"
     ],
     "reason": "The charity website did not provide a verifiable mark for this review."
-  },
-  "Chizzle": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-5186"
-    ],
-    "reason": "The education app could not be matched to a current publisher icon."
   },
   "D’League": {
     "reviewed": "2026-12-28",

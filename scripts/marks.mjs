@@ -1,3 +1,5 @@
+import { anchor } from "./archive-mark.mjs";
+import { markFor } from "../src/marks.js";
 import { records, release } from "./load.mjs";
 import reviews from "../src/mark-reviews.json" with { type: "json" };
 import icons from "../src/brands.json" with { type: "json" };
@@ -6,18 +8,20 @@ import { tableCSV, shift } from "../src/model.js";
 // A local, reproducible worklist. Never look up site visitors' searches remotely.
 const remaining = new Map();
 for (const r of records) {
-  if (Object.hasOwn(icons, r.organisation)) continue;
+  if (markFor(icons, r.organisation, r.id)) continue;
   const date = r.disclosed?.slice(0, 10);
   const priority =
     date && date >= shift(release.through, -364) ? 0 : date ? 1 : 2;
   const entry = remaining.get(r.organisation) || {
     priority,
     ids: [],
+    anchors: [],
     related: new Set(),
     date: "",
   };
   entry.priority = Math.min(priority, entry.priority);
   entry.ids.push(r.id);
+  entry.anchors.push(r.id + " " + anchor(r));
   for (const name of r.related) entry.related.add(name);
   if (date && date > entry.date) entry.date = date;
   remaining.set(r.organisation, entry);
@@ -39,6 +43,7 @@ process.stdout.write(
       "reviewed",
       "reason",
       "needs_review",
+      "archive_search_dates",
     ],
     ...entries.map(([name, r]) => [
       name,
@@ -51,6 +56,7 @@ process.stdout.write(
       r.ids.some((id) => !reviews[name]?.incidents?.includes(id))
         ? "yes"
         : "no",
+      r.anchors.join(" | "),
     ]),
   ]),
 );

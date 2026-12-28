@@ -145,7 +145,20 @@ Find an earlier notice for an incident with a regulatory publication alone, veri
 
 Run `node scripts/marks.mjs > .local/marks-to-review.csv` after adding incidents. It lists organisations without verified artwork, with recent disclosures first. Check every new match in the register and review rows marked `yes`, including repeat appearances under an earlier exception. Keep the generated worklist local. Check the exact entity, service and period against the incident sources. Supply an official website or app listing, a link to the original artwork and any usage conditions. A new owner of a former domain may be unrelated.
 
-For approved artwork, add a local PNG, JPEG, WebP or ICO data URI to `src/brands.json` keyed by the exact organisation. Include the HTTPS asset URL in `source` and the publisher page in `page` if different. Use `dark` only for a white mark that needs contrast. Run the site checks and inspect its size on mobile. When artwork cannot be verified, record the exact name, incident IDs, review date and reason in `src/mark-reviews.json`. The reader shows neutral initials. Remove that entry when adding an official mark. Release review and build both reject missing decisions, stale exceptions, unsafe source URLs and unreadable artwork. Third-party marks are excluded from the open licences.
+Check the current official website or app listing first. When ownership, branding or availability has changed, use the historical domain from the evidence. Search the Wayback Machine before accepting initials if a historical URL is known. The worklist supplies a starting date per incident. Prefer an actual event date from the evidence over discovery, notification, disclosure or a later regulatory publication.
+
+Run the first command to inspect a page capture. From the archived page identify the original image URL, then run the second command to stage the artwork and provenance privately.
+
+```sh
+node scripts/archive-mark.mjs SG-5186 https://chizzle.com/
+node scripts/archive-mark.mjs SG-5186 https://chizzle.com/ https://chizzle.com/release/img/logo.png
+```
+
+An optional last argument supplies a documented YYYY-MM-DD date. Use `-` for the image argument during a page-only search. The lookup uses the nearest capture, preferring six months either side and extending to two years. It checks the image capture date independently. Inspect both the page and the staged PNG in `.local/marks/`. Verify ownership, service, period and usage conditions. Reject unrelated namesakes, affiliates and successor brands. Retry service errors later. Keep searches out of builds and reader sessions.
+
+For approved artwork, add a local PNG, JPEG, WebP or ICO data URI to `src/brands.json` keyed by the exact organisation. Include the HTTPS asset URL in `source` and the publisher page in `page` if different. For historical marks use the two dated Wayback URLs, the matching `incident` ID and `reviewed` date. Use the latest reviewed artwork as the main entry and put earlier full entries in its `variants` array. Each historical image requires an explicit incident match. Use `dark` for white marks. Inspect the small-screen register, incident page and social preview.
+
+For unresolved records log the exact organisation, uncovered incident IDs, review date and reason in `src/mark-reviews.json`. Include the domain and lookup outcome or explain why no reliable site was found. Keep initials until verified. Remove resolved IDs and delete empty exceptions. Release review and build both check assignments, provenance URLs and image decoding. Third-party marks are excluded from the open licences.
 
 ## Check what a reader can act on
 

@@ -1,3 +1,4 @@
+import { markFor } from "../src/marks.js";
 import {headline,editorial} from "../src/newsroom.js";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
@@ -103,7 +104,7 @@ export async function buildSocial(dir, records, logos, hubs = []) {
       ctx.fillRect(60, 170, 1080, 94);
       ctx.fillStyle = blue;
       ctx.fillRect(60, 170, 7, 94);
-      const mark = Object.hasOwn(logos, name) && logos[name];
+      const mark = markFor(logos, name, key.startsWith("SG-") ? key : undefined);
       if (mark) {
         const img = await loadImage(mark.icon);
         const ratio = Math.min(78 / img.width, 70 / img.height);

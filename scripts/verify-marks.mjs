@@ -1,3 +1,4 @@
+import { markFor } from "../src/marks.js";
 import assert from "node:assert/strict";
 import { loadImage } from "@napi-rs/canvas";
 import icons from "../src/brands.json" with { type: "json" };
@@ -11,7 +12,7 @@ export async function verifyMarks(
 ) {
   const names = new Set(records.map((r) => r.organisation));
   for (const { id, organisation: name } of records) {
-    if (Object.hasOwn(library, name)) continue;
+    if (markFor(library, name, id)) continue;
     const entry = Object.hasOwn(exceptions, name) && exceptions[name];
     assert(
       entry &&
@@ -24,48 +25,78 @@ export async function verifyMarks(
   }
   for (const [name, entry] of Object.entries(exceptions)) {
     assert(
-      !Object.hasOwn(library, name),
+      !Object.hasOwn(library, name) || library[name].incident,
       "Remove completed mark review for " + name,
     );
     assert.deepEqual(
       [...entry.incidents].sort(),
       records
-        .filter((r) => r.organisation === name)
+        .filter((r) => r.organisation === name && !markFor(library, name, r.id))
         .map((r) => r.id)
         .sort(),
       "Stale logo review for " + name,
     );
   }
-  for (const [name, mark] of Object.entries(library)) {
-    assert(names.has(name), "Unmatched logo for " + name);
-    for (const url of [mark.source, ...(mark.page ? [mark.page] : [])]) {
-      const parsed = new URL(url);
+  for (const [name, base] of Object.entries(library)) {
+    const seen = new Set();
+    for (const mark of [base, ...(base.variants ?? [])]) {
+      if (
+        mark.incident ||
+        base.variants ||
+        new URL(mark.source).hostname === "web.archive.org"
+      ) {
+        assert(
+          records.some(
+            (r) => r.id === mark.incident && r.organisation === name,
+          ) && !seen.has(mark.incident),
+          "Invalid historical logo assignment for " + name,
+        );
+        seen.add(mark.incident);
+        assert(mark === base || !mark.variants, "Nested variants");
+        assert(
+          /^\d{4}-\d{2}-\d{2}$/.test(mark.reviewed) &&
+            Number.isFinite(Date.parse(mark.reviewed)),
+          "Missing logo verification date",
+        );
+        for (const url of [mark.page, mark.source]) {
+          assert(
+            /^https:\/\/web\.archive\.org\/web\/\d{14}(?:id_)?\/https?:\/\/.+/.test(
+              url,
+            ),
+            "Missing dated archive capture for " + name,
+          );
+        }
+      }
+      assert(names.has(name), "Unmatched logo for " + name);
+      for (const url of [mark.source, ...(mark.page ? [mark.page] : [])]) {
+        const parsed = new URL(url);
+        assert(
+          parsed.protocol === "https:" && !parsed.username && !parsed.password,
+          "Invalid logo source for " + name,
+        );
+      }
+      const match =
+        /^data:image\/(png|jpeg|webp|x-icon);base64,([a-zA-Z0-9+/]+=*)$/.exec(
+          mark.icon,
+        );
+      assert(match, "Expected local logo for " + name);
+      const bytes = Buffer.from(match[2], "base64");
+      const sig = {
+        png: "89504e470d0a1a0a",
+        jpeg: "ffd8ff",
+        webp: "52494646",
+        "x-icon": "00000100",
+      };
       assert(
-        parsed.protocol === "https:" && !parsed.username && !parsed.password,
-        "Invalid logo source for " + name,
+        bytes.subarray(0, 8).toString("hex").startsWith(sig[match[1]]),
+        "Incorrect logo format for " + name,
       );
+      const img = await loadImage(bytes);
+      assert(img.width && img.height, "Unreadable logo for " + name);
     }
-    const match =
-      /^data:image\/(png|jpeg|webp|x-icon);base64,([a-zA-Z0-9+/]+=*)$/.exec(
-        mark.icon,
-      );
-    assert(match, "Expected local logo for " + name);
-    const bytes = Buffer.from(match[2], "base64");
-    const sig = {
-      png: "89504e470d0a1a0a",
-      jpeg: "ffd8ff",
-      webp: "52494646",
-      "x-icon": "00000100",
-    };
-    assert(
-      bytes.subarray(0, 8).toString("hex").startsWith(sig[match[1]]),
-      "Incorrect logo format for " + name,
-    );
-    const img = await loadImage(bytes);
-    assert(img.width && img.height, "Unreadable logo for " + name);
   }
   return {
-    logos: Object.keys(library).length,
+    logos: names.size - Object.keys(exceptions).length,
     initials: Object.keys(exceptions).length,
   };
 }

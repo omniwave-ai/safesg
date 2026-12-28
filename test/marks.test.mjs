@@ -47,3 +47,43 @@ test("Review rejects broken or remotely loaded artwork and conflicting entries",
     /Remove completed/,
   );
 });
+
+import { anchor, windowFor } from "../scripts/archive-mark.mjs";
+test("Use event dates before publication, allowing documented date overrides", () => {
+  assert.equal(
+    anchor({ occurred: "2016-03-08", disclosed: "2016-04-01" }),
+    "2016-03-08",
+  );
+  assert.equal(
+    anchor({ regulatory: { published: "2020-02-01" } }, "2018-03-01"),
+    "2018-03-01",
+  );
+  assert.equal(windowFor("2024-08-31", "20250228235959"), 6);
+  assert.equal(windowFor("2024-08-31", "20250301000000"), 24);
+  assert.throws(() => windowFor("2024-08-31", "20220830120000"), /Outside/);
+});
+test("Historical artwork requires a dated page, image and matching incident", async () => {
+  const name = "Toh-Shi Printing Singapore",
+    rows = records.filter((r) => r.organisation === name);
+  assert.equal(rows.length, 2);
+  const base = icons[name];
+  for (const row of rows) {
+    const expected = row.id === "SG-3125" ? base.variants[0] : base;
+    assert.equal(expected.incident, row.id);
+    assert(brand(row).includes(expected.icon));
+  }
+  const next = { id: "SG-9999", organisation: name };
+  assert.match(brand(next), /initials/);
+  await assert.rejects(
+    verifyMarks([...rows, next], { [name]: base }, {}),
+    /needs logo review/,
+  );
+  for (const changes of [
+    { page: undefined },
+    { source: "https://example.com/logo.png" },
+    { reviewed: "" },
+  ])
+    await assert.rejects(
+      verifyMarks(rows, { [name]: { ...base, ...changes } }, {}),
+    );
+});

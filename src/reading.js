@@ -1,3 +1,4 @@
+import { markFor } from "./marks.js";
 import {headline,editorial} from "./newsroom.js";
 import icons from "./brands.json" with { type: "json" };
 import {
@@ -21,7 +22,7 @@ export function resetButton(id = "reset") {
 // Only reviewed organisation matches use local website icons. No requests to logo services.
 export function brand(r, { eager = false, library = icons } = {}) {
   const name = r.organisation;
-  const mark = Object.hasOwn(library, name) && library[name];
+  const mark = markFor(library, name, r.id);
   if (!mark && r.id) {
     const initials = name.replace(/^The /i, "").match(/[\p{L}\p{N}]+/gu)
       ?.slice(0, 2).map(word => Array.from(word)[0]).join("").toUpperCase();

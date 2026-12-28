@@ -191,7 +191,7 @@ write(
 );
 const marks = {};
 fs.mkdirSync(dir + "marks", { recursive: true });
-for (const [name, { icon, dark }] of Object.entries(logos)) {
+function hostedMark({ icon, dark, incident, variants }) {
   const [, mime, body] = icon.match(
     /^data:image\/(png|x-icon|jpeg|webp);base64,(.+)$/,
   );
@@ -202,8 +202,9 @@ for (const [name, { icon, dark }] of Object.entries(logos)) {
     "." +
     (mime === "x-icon" ? "ico" : mime);
   write(path, bytes);
-  marks[name] = { icon: path, dark };
+  return { icon: path, dark, incident, variants: variants?.map(hostedMark) };
 }
+for (const [name, logo] of Object.entries(logos)) marks[name] = hostedMark(logo);
 const json = (o) => JSON.stringify(o, null, 2) + "\n";
 const clock = (
   await build({
@@ -413,8 +414,9 @@ for (const file of fs.readdirSync(dir + "reports")) {
 const orgGroups = organisations(records);
 const paths = new Set();
 fs.mkdirSync(dir + "organisations", { recursive: true });
+const relativeMark = (mark) => ({ ...mark, icon: "../" + mark.icon, variants: mark.variants?.map(relativeMark) });
 const historyMarks = Object.fromEntries(
-  Object.entries(marks).map(([k, v]) => [k, { ...v, icon: "../" + v.icon }]),
+  Object.entries(marks).map(([k, v]) => [k, relativeMark(v)]),
 );
 for (const [name, rows] of orgGroups) {
   const slug = organisationSlug(name);
@@ -490,7 +492,7 @@ write(
   "THIRD-PARTY.txt",
   notices +
     "\nWebsite and app icons for identification only. Marks remain with their owners.\n" +
-    Object.entries(JSON.parse(read("src/brands.json")))
+    Object.entries(logos).flatMap(([name, logo]) => [logo, ...(logo.variants || [])].map(x => [name + (x.incident ? " " + x.incident : ""), x]))
       .map(
         ([name, x]) => name + " · " + x.source + (x.page ? " · " + x.page : ""),
       )
