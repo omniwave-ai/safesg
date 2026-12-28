@@ -681,7 +681,8 @@ for (const page of [
         "</article>";
   const site = pageHTML(preview, web, hostedJS)
     .replace(/<title>.*?<\/title>/, () =>
-      metadata(key, null, null, null, release),
+      metadata(key, null, null, null, release) +
+      (page === "index" ? '<meta name="msvalidate.01" content="9082FC0091B1C79E6638F89D990B6990" />' : ""),
     )
     .replace(
       /<header>.*?<\/header>/s,
