@@ -135,7 +135,7 @@ Check the named parties, event date, group, data involved and the source’s own
 
 ## Working from the source index
 
-Use the unlinked filter to find research leads. A ruling that found no breach of the law, a discontinued investigation or a review stays separate from incident outcomes. Read the linked material before proposing any record. See the [collector guide](collectors/README.md) for optional automated screening.
+Use the unlinked filter to find research leads. Assess the event before legal liability. Where the facts document personal data loss, unauthorised disclosure or access, use Confirmed even if the PDPC found reasonable safeguards. Use Reported for credible possible effects under step 6. Link the decision with outcome “No PDPA breach found” and no fine when that is the finding. Cite the factual passages separately from the legal conclusion. For distinct events dated only to a month, use occurred_month and leave occurred empty. A lawful disclosure alone, review or discontinuation does not establish an incident. Read the linked material before proposing any record. See the [collector guide](collectors/README.md) for optional automated screening.
 
 ## First improvements
 

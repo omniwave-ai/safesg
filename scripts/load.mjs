@@ -24,10 +24,18 @@ export function validate(rows, edition = release) {
     assert(check(r), r.id + " " + JSON.stringify(check.errors));
     checkProfile(r, edition.through);
     assert(r.disclosed || r.regulatory, r.id + " missing both dates");
+    if (r.occurred_month)
+      assert(
+        !r.occurred &&
+          r.regulatory &&
+          r.occurred_month <= r.regulatory.published.slice(0, 7),
+        r.id + " invalid decision month",
+      );
     const key = [
       r.organisation.toLowerCase(),
       r.disclosed ||
         r.occurred ||
+        r.occurred_month ||
         r.regulatory.notified_pdpc ||
         r.regulatory.publication_url,
     ].join("/");
@@ -324,8 +332,12 @@ for (const { regulatory: g } of records) {
     "Missing or undated publication " + g.publication_url,
   );
   assert(
-    ["Decision", "Undertaking"].includes(entry.type),
+    ["Decision", "Undertaking", "No breach found by PDPC"].includes(entry.type),
     "unexpected regulatory linkage",
+  );
+  assert.equal(
+    entry.type === "No breach found by PDPC",
+    g.outcome === "No PDPA breach found",
   );
   assert.equal(
     entry.type === "Undertaking",
@@ -340,7 +352,9 @@ for (const r of records)
     assert(
       entry &&
         entry.published === s.published &&
-        ["Decision", "Undertaking"].includes(entry.type),
+        ["Decision", "Undertaking", "No breach found by PDPC"].includes(
+          entry.type,
+        ),
       r.id + " invalid PDPC source",
     );
     if (s.url !== r.regulatory?.publication_url)

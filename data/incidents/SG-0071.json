@@ -1,0 +1,94 @@
+{
+  "id": "SG-0071",
+  "uuid": "a28dfc67-616f-46ba-a73d-4f3d9d25a0e2",
+  "organisation": "Royal Caribbean Cruises (Asia)",
+  "related": [],
+  "sector": "Travel",
+  "title": "Cruise payment reminders revealed other travellers’ booking details",
+  "summary": "Between 8 February and 4 April 2018, Royal Caribbean emailed payment reminders containing 526 people’s details to unintended recipients.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [
+    "Names",
+    "Orders and bookings",
+    "Travel",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 526,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "occurred": "2018-02-08",
+  "discovered": null,
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2022-05-19",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises",
+      "published": "2022-05-19",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1–2. Reminders included names, booking identifiers, sailing dates, payments and outstanding balances."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises",
+    "basis": "The PDPC decision concerns Royal Caribbean Cruises (Asia) in Singapore. It gives no separate count by residence.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Reminders included names, booking identifiers, sailing dates, payments and outstanding balances.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises"
+      }
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 526,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity",
+      "Travel & location",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  }
+}

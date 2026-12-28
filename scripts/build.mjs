@@ -591,7 +591,7 @@ const hostedLinks = (markup) =>
     'href="$1',
   );
 const publicationIndex = `<article id="archive"><h1>PDPC index</h1>
-<p>Dates show when the PDPC published each outcome. Some publications cover multiple incidents or findings of no breach. <a href="publications.json" download>Download the index (JSON)</a></p>
+<p>Dates show when the PDPC published each outcome. One decision can cover several incidents. A finding that an organisation complied with the PDPA does not rule out a data incident. <a href="publications.json" download>Download the index (JSON)</a></p>
 <ul>${archive
   .map(
     (item) =>

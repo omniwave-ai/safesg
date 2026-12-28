@@ -9,16 +9,6 @@
     "reason": "Malware sent phishing emails. The decision says no other customer information was disclosed in those emails.",
     "digest": "34e7d1037d2168b211d9bbe89d5dfe4f64bd354408528ed21493367441e72e86"
   },
-  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd": {
-    "result": "hold",
-    "reason": "The hosting incident disrupted customers. The undertaking describes likely client data on affected servers and excludes the provider’s staff records. Confirm which personal records lost availability.",
-    "digest": "6ebc277f7854993c10703cf8a566d515fad24556a92633a5c298c4fd38333f71"
-  },
-  "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited": {
-    "result": "hold",
-    "reason": "The charity reported a website compromise and 550 volunteers at risk. Investigators found no evidence of data loss or third-party access to those records.",
-    "digest": "6ad19385ef12c0eb5985db6ff6d7c01fb842f1a42d16b1c7c67a7e1ab08e996b"
-  },
   "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-accountability-obligation-by-acl-construction": {
     "result": "context",
     "reason": "The PDPC found only business contact information affected and no personal data involved in the construction incident.",

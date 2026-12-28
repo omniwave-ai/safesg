@@ -18876,5 +18876,245 @@
         "locator": "Intraco announcement, assessment of customer data"
       }
     ]
+  },
+  "SG-0065": {
+    "revision": "d10435d7994da7250c7d639e8e2c6c28ed56e8a2aaa791106db8341a89424c68",
+    "uuid": "bee37b08-3dd1-4a9e-a660-20314bb11a31",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "Client databases required separate credentials. Axxis kept its own employee records outside the affected environment and said they were unaffected.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd",
+        "locator": "Background and voluntary undertaking"
+      }
+    ]
+  },
+  "SG-0066": {
+    "revision": "6ae71ce3c3ede83a393b63f4e71afd12a996542f56005e90b225ad970fff4a0e",
+    "uuid": "8c8c5555-633c-4b90-833c-6b25eb0a93e0",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "Wego said it blocked the source of the access and fixed the flaw. It warned that someone quoting a genuine reservation could ask a guest to pay again.",
+        "url": "https://www.asiaone.com/singapore/wego-data-security-incident",
+        "locator": "Customer email reviewed by AsiaOne"
+      },
+      {
+        "kind": "unknown",
+        "text": "Wego names its Singapore company as the controller for information it collects. That policy does not show which travellers were in the affected bookings.",
+        "url": "https://company.wego.com/data-privacy-policy/",
+        "locator": "Privacy policy, data controller"
+      }
+    ]
+  },
+  "SG-0067": {
+    "revision": "872a0d627e76e3ab5255724df69780830b06afcec5c17c132964a46df1056f90",
+    "uuid": "5dfff862-91ae-42ad-a86c-3938be774cf2",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "Both shoppers registered at Jurong Point on 26 December 2016. After a tablet stopped responding, a staff member switched one registration to a paper form.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore",
+        "locator": "Decision, paragraphs 2 and 10–16"
+      },
+      {
+        "kind": "impact",
+        "text": "The shopper’s phone number and email address were linked to the other member’s account. A password reset then gave the shopper access to that account.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore",
+        "locator": "Decision, paragraphs 14–16"
+      }
+    ]
+  },
+  "SG-0068": {
+    "revision": "9f62a153ccededd4d1f718d9f0fdc388bed9e36f7c63beaaac609faa3e656a43",
+    "uuid": "8286ccc6-ee5f-4ea2-a19e-e0f6ea57fad1",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The UK processor produced the letters for Cigna. It did not initially tell Cigna about the January mailing.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-cigna-europe-insurance-company-s-a-n-v",
+        "locator": "Decision, paragraphs 1–5"
+      }
+    ]
+  },
+  "SG-0069": {
+    "revision": "241ec164f7525cb296151e0cf6abb6933e491d0581b0091629e29fe06023108a",
+    "uuid": "dbd643d7-eba3-4e9f-bb1d-721959a1ab20",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The UK processor produced the letters for Cigna. Cigna notified the PDPC on 1 June 2018 about the two separate mailings.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-cigna-europe-insurance-company-s-a-n-v",
+        "locator": "Decision, paragraphs 1–5"
+      }
+    ]
+  },
+  "SG-0070": {
+    "revision": "139d39ffce306c0c1d374a8923f716cbd9642395b5cd35126f2e198056214ce7",
+    "uuid": "e3019fe5-69f3-4bea-b742-8c721986257d",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The printer alerted the PDPC. Both printing companies already owed the customer a duty of confidentiality.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nec-asia-pacific-pte-ltd",
+        "locator": "Undertaking, background"
+      }
+    ]
+  },
+  "SG-0071": {
+    "revision": "b29118c9459a271200b78d60f512bbc1a20b1685750b65b06d6e0fd34499d1ee",
+    "uuid": "a28dfc67-616f-46ba-a73d-4f3d9d25a0e2",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "A recipient complained after a reminder showed details belonging to unrelated people. The PDPC began investigating on 5 April 2018.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-royal-caribbean-cruises",
+        "locator": "Decision, paragraphs 1–2"
+      }
+    ]
+  },
+  "SG-0072": {
+    "revision": "68bc3193570ca0290aa235490776b196c688e2dc1411b243fbc8ab15e9b842ae",
+    "uuid": "0f6345af-0010-4568-b290-8302f18cc40c",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The app retrieved both active and reassigned numbers after a software change. Singtel blocked app access and deployed a fix the next day.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel",
+        "locator": "Decision, paragraphs 1 and 6–7"
+      },
+      {
+        "kind": "response",
+        "text": "Singtel reversed five erroneous transactions for roaming and caller ID services.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel",
+        "locator": "Decision, paragraph 7"
+      }
+    ]
+  },
+  "SG-0073": {
+    "revision": "e87c118a04b7b18e1baaa0e3fc923ec28e466f40b4b782015ffe361effbb0263",
+    "uuid": "f28149c0-2e8f-44e5-ba80-614c76cddc31",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The two systems served different groups. The PDPC described the affected information as encrypted and did not establish theft of the records.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano",
+        "locator": "Decision, paragraphs 1–4"
+      }
+    ]
+  },
+  "SG-0074": {
+    "revision": "69e2f958672754f168829cc0d8829d6793b713d1dcac7ebb868c2a7f827d569f",
+    "uuid": "2ab2bbea-2d21-44f3-bd67-8de41cd29022",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "SingCERT notified the PDPC in December 2020. Aman brought in an external cybersecurity company to investigate.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group",
+        "locator": "Decision, paragraphs 1–3"
+      },
+      {
+        "kind": "unknown",
+        "text": "Investigators could not link the sample files to the Singapore database. Aman said the encryption and file format made the information difficult to read. The Singapore office did not control the data on those servers.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group",
+        "locator": "Decision, paragraphs 5–8"
+      }
+    ]
+  },
+  "SG-0075": {
+    "revision": "f27fabdc62040010297bd0793e34dd2a0464d541c10659b66590a20bb93e1699",
+    "uuid": "0a94eb02-5994-4a1d-b01f-b9b572a478fd",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The affected customer records also included messaging identifiers. QCP notified the PDPC on 30 August 2021.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital",
+        "locator": "Decision, paragraphs 1–2"
+      },
+      {
+        "kind": "response",
+        "text": "QCP notified the affected people and introduced hardware keys for authentication.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital",
+        "locator": "Decision, paragraph 5"
+      }
+    ]
+  },
+  "SG-0076": {
+    "revision": "7d8050dea7955cceac823a84b7d0cd4db537a7557560cadeba016a5597a8fc12",
+    "uuid": "eafb51ce-4fbc-4dac-8967-0479643c65c7",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The PDPC traced the incident to a Log4j vulnerability. Sembcorp Marine notified the regulator on 25 July 2022, before publicly disclosing the incident in August.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine",
+        "locator": "Decision, paragraphs 1–4"
+      },
+      {
+        "kind": "signal",
+        "text": "The August announcement identified incoming, current and former employees. The PDPC later gave the number of people affected.",
+        "url": "https://links.sgx.com/FileOpen/Announcement.ashx?App=Announcement&FileID=730539",
+        "locator": "Company announcement, 31 August 2022"
+      },
+      {
+        "kind": "response",
+        "text": "The PDPC found that Sembcorp Marine had applied patches as vendors released them and had met its obligation to protect personal data.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine",
+        "locator": "Decision, paragraphs 5–7"
+      }
+    ]
+  },
+  "SG-0077": {
+    "revision": "2d60dcae424901f09b30c7ee8d2eb3ef58d1bd51ec4c8c2b5f3da22052a977c7",
+    "uuid": "71adeb9c-a47a-4910-b687-b01ab0173798",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "A configuration file had been left in a public directory without protection. An intruder changed the file and gained access to the website management system.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited",
+        "locator": "Undertaking, background"
+      },
+      {
+        "kind": "impact",
+        "text": "The details at risk included email and home addresses, dates of birth, volunteering experience and interests.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited",
+        "locator": "Undertaking, background"
+      }
+    ]
+  },
+  "SG-0078": {
+    "revision": "4f39d5556310b6c2a529679be394034075216f0404f8cfb942b3edfdc69f36af",
+    "uuid": "246eacdd-7693-4b46-b36a-77eb5ad6cd9b",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "Some subscribers temporarily lost control of their accounts. Singtel suspended the compromised staff accounts and reset passwords.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications-limited",
+        "locator": "Decision, paragraphs 1–5"
+      }
+    ]
+  },
+  "SG-0079": {
+    "revision": "af5c4a00507a938ee367e27913f7902e16fd25707e607e41bf05b77365152e13",
+    "uuid": "762b43cd-cba4-4631-af7c-33946b542dc3",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "A user alerted Carousell to an attempted purchase in April. A further report in June involved unauthorised purchases. Investigators found no known access to other accounts in the database.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-carousell",
+        "locator": "Decision, paragraphs 1–4"
+      }
+    ]
+  },
+  "SG-0080": {
+    "revision": "5b8c765bb4d740576788613e1088a27b7ce10f779893c13cba44e6315c4c7584",
+    "uuid": "cef4a6d9-77d9-4a65-9925-2a00ddf55550",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The company reported the incident to privacy regulators in Singapore and Japan while it investigated the extent of the damage.",
+        "url": "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html",
+        "locator": "Company announcement of 19 May 2022"
+      }
+    ]
   }
 }

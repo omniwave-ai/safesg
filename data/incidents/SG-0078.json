@@ -1,0 +1,81 @@
+{
+  "id": "SG-0078",
+  "uuid": "246eacdd-7693-4b46-b36a-77eb5ad6cd9b",
+  "organisation": "Singtel",
+  "related": [],
+  "sector": "Telecommunications",
+  "title": "Attackers took control of Singtel subscriber accounts",
+  "summary": "In July 2020, attackers used compromised staff accounts to access 17 subscriber accounts. They requested replacement SIM cards, call forwarding or service cancellations.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Account information"
+  ],
+  "impact": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2021-08-12",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": "2020-07-15",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications-limited"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications-limited",
+      "published": "2021-08-12",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1–5. Access to personal records remains uncertain. Singtel found no evidence that data was taken."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Social",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications-limited"
+  },
+  "citations": {},
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications-limited",
+    "basis": "The PDPC decision concerns Singtel in Singapore. It gives no separate count by residence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Access to personal records remains uncertain. Singtel found no evidence that data was taken.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications-limited"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Account access"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications-limited",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications-limited",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

@@ -75,14 +75,14 @@ def export(db):
             task = "Recover source"
         elif row["disposition"] in ("hold", "legacy-hold"):
             task = "Resolve uncertainty"
-        elif kind in (
-            "Review",
-            "Investigation discontinued",
-            "No breach found by PDPC",
-        ):
-            task = "Check regulatory context"
         elif result["triage"] == "possible":
             task = "Review for Reported"
+        elif pdpc and result["triage"] == "exposure":
+            task = "Verify event identity" if names else "Check possible incident"
+        elif pdpc and result["triage"] != "other":
+            task = "Read full decision"
+        elif kind in ("Review", "Investigation discontinued", "No breach found by PDPC"):
+            task = "Check regulatory context"
         elif result["possible_ids"]:
             task = "Verify event identity"
         elif not pdpc and result["triage"] == "other":

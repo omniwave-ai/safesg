@@ -1,0 +1,76 @@
+{
+  "id": "SG-0080",
+  "uuid": "cef4a6d9-77d9-4a65-9925-2a00ddf55550",
+  "organisation": "Nikkei Group Asia",
+  "related": [
+    "Nikkei"
+  ],
+  "sector": "Media",
+  "title": "Nikkei says ransomware hit a server that may have held customer information",
+  "summary": "Nikkei detected unauthorised access to a server at its Singapore subsidiary on 13 May 2022. It found ransomware on the server.",
+  "status": "Reported",
+  "category": "Ransomware",
+  "information": [],
+  "impact": null,
+  "occurred": null,
+  "discovered": "2022-05-13",
+  "notified": null,
+  "disclosed": "2022-05-19",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Nikkei",
+      "url": "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html",
+      "published": "2022-05-19",
+      "role": "Organisation notice",
+      "scope": "Company announcement of 19 May 2022. Nikkei said the server might have held customer information. Its announcement did not establish access to personal records."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html"
+  },
+  "citations": {
+    "disclosed": "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html",
+    "discovered": "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html"
+  },
+  "geography": {
+    "source": "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html",
+    "basis": "The affected subsidiary is based in Singapore. The notice did not establish where customers lived.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Nikkei said the server might have held customer information. Its announcement did not establish access to personal records.",
+        "source": "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

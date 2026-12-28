@@ -536,5 +536,27 @@
       "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf",
       "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/"
     ]
+  },
+  "SG-0066": {
+    "reviewed": "2026-12-28",
+    "stage": "Contact confirmed",
+    "who": "People who booked hotel stays through Wego.",
+    "what": "The notice excluded passwords and full card numbers. The report did not identify the number of Singapore customers affected.",
+    "action": "Check any request to reconfirm a stay or pay again through the Wego app or website.",
+    "help": null,
+    "sources": [
+      "https://www.asiaone.com/singapore/wego-data-security-incident"
+    ]
+  },
+  "SG-0080": {
+    "reviewed": "2026-12-28",
+    "stage": "Public statement",
+    "who": "Customers whose details Nikkei Group Asia may have held on the server.",
+    "what": "Nikkei said the server might have held customer information. Its announcement did not establish access to personal records.",
+    "action": "Check unexpected requests for account information directly with Nikkei.",
+    "help": null,
+    "sources": [
+      "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html"
+    ]
   }
 }

@@ -1,0 +1,113 @@
+{
+  "id": "SG-0076",
+  "uuid": "eafb51ce-4fbc-4dac-8967-0479643c65c7",
+  "organisation": "Sembcorp Marine",
+  "related": [
+    "Seatrium"
+  ],
+  "sector": "Engineering",
+  "title": "Intruders took personal data of 25,925 people from Sembcorp Marine",
+  "summary": "Investigators traced unauthorised server access as far back as 4 January 2022. The intruders took personal data between 10 and 23 June and deployed ransomware on 28 June.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Addresses",
+    "Email addresses",
+    "Identity documents",
+    "Contact details",
+    "Images and video",
+    "Dates of birth",
+    "Bank details",
+    "Employment",
+    "Financial data",
+    "Health context"
+  ],
+  "impact": {
+    "value": 25925,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": "2022-08-31",
+  "regulatory": {
+    "published": "2023-03-10",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": "2022-07-25",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine",
+      "published": "2023-03-10",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1–7. The information included bank details, salaries and medical screening results. The decision does not say which fields applied to each person."
+    },
+    {
+      "publisher": "Sembcorp Marine",
+      "url": "https://links.sgx.com/FileOpen/Announcement.ashx?App=Announcement&FileID=730539",
+      "published": "2022-08-31",
+      "role": "Issuer filing",
+      "scope": "The company reported an intrusion involving information about incoming, current and former employees."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Hacking",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine"
+  },
+  "citations": {
+    "disclosed": "https://links.sgx.com/FileOpen/Announcement.ashx?App=Announcement&FileID=730539",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine",
+    "basis": "The PDPC decision concerns Sembcorp Marine in Singapore. It gives no separate count by residence.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The information included bank details, salaries and medical screening results. The decision does not say which fields applied to each person.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine"
+      },
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Very large",
+      "basis": "Reported population",
+      "people": 25925,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Health",
+      "Contact & identity",
+      "Work & education",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-pdpa-by-sembcorp-marine",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents, bank details, financial data and health context, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Disclosure of private health information"
+  }
+}

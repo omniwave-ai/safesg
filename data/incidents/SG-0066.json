@@ -1,0 +1,95 @@
+{
+  "id": "SG-0066",
+  "uuid": "8c8c5555-633c-4b90-833c-6b25eb0a93e0",
+  "organisation": "Wego",
+  "related": [
+    "Wego Pte Ltd"
+  ],
+  "sector": "Travel",
+  "title": "Wego tells customers someone viewed hotel booking records",
+  "summary": "AsiaOne saw an email in which Wego said someone used a flaw in its booking system on 22 December to view hotel reservations. The notice described names, contact details, nationality, hotel stays and the last four digits of payment cards.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Orders and bookings",
+    "Travel",
+    "Financial data"
+  ],
+  "impact": null,
+  "occurred": "2026-12-22",
+  "discovered": null,
+  "notified": null,
+  "disclosed": "2026-12-27",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "AsiaOne",
+      "url": "https://www.asiaone.com/singapore/wego-data-security-incident",
+      "published": "2026-12-27",
+      "role": "Original investigation",
+      "scope": "Customer email reviewed by AsiaOne. The notice excluded passwords and full card numbers. The report did not identify the number of Singapore customers affected."
+    },
+    {
+      "publisher": "Wego",
+      "url": "https://company.wego.com/data-privacy-policy/",
+      "published": null,
+      "role": "Supporting document",
+      "scope": "Wego identifies Wego Pte Ltd in Singapore as controller for information it collects. The policy does not identify which travellers were affected."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.asiaone.com/singapore/wego-data-security-incident"
+  },
+  "citations": {
+    "disclosed": "https://www.asiaone.com/singapore/wego-data-security-incident",
+    "occurred": "https://www.asiaone.com/singapore/wego-data-security-incident"
+  },
+  "geography": {
+    "source": "https://www.asiaone.com/singapore/wego-data-security-incident",
+    "basis": "Wego names its Singapore company as controller for information it collects. The notice does not specify the affiliate or a Singapore customer count.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The notice excluded passwords and full card numbers. The report did not identify the number of Singapore customers affected.",
+        "source": "https://www.asiaone.com/singapore/wego-data-security-incident"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity",
+      "Travel & location",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Possible",
+    "source": "https://www.asiaone.com/singapore/wego-data-security-incident",
+    "information_source": "https://www.asiaone.com/singapore/wego-data-security-incident",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

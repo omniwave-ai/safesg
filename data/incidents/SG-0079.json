@@ -1,0 +1,83 @@
+{
+  "id": "SG-0079",
+  "uuid": "762b43cd-cba4-4631-af7c-33946b542dc3",
+  "organisation": "Carousell",
+  "related": [],
+  "sector": "Technology",
+  "title": "Carousell account takeovers put user information at risk",
+  "summary": "In 2021, intruders used credentials exposed on another service to sign in to Carousell accounts. The logins let them act as the account holders.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Account information"
+  ],
+  "impact": null,
+  "occurred": null,
+  "discovered": "2021-04-26",
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2021-09-21",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": "2021-05-14",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-carousell"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-carousell",
+      "published": "2021-09-21",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1–4. The intruders could reach account data. The decision does not identify which personal details they viewed."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Hacking",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-carousell"
+  },
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-carousell"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-carousell",
+    "basis": "The PDPC decision concerns Carousell in Singapore. It gives no separate count by residence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The intruders could reach account data. The decision does not identify which personal details they viewed.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-carousell"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Account access"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-carousell",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-carousell",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

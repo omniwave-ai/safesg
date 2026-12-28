@@ -44,7 +44,7 @@ def reconcile(db, index, incidents, aliases):
             issues.append("publication date differs")
         if kind(title) != entry["type"]:
             issues.append("publication type differs")
-        if url in linked and kind(title) not in ("Decision", "Undertaking"):
+        if url in linked and kind(title) not in ("Decision", "Undertaking", "No breach found by PDPC"):
             issues.append("check regulatory linkage")
         if issues:
             report["conflicts"].append(

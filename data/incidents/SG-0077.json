@@ -1,0 +1,87 @@
+{
+  "id": "SG-0077",
+  "uuid": "71adeb9c-a47a-4910-b687-b01ab0173798",
+  "organisation": "Thye Hua Kwan Moral Charities",
+  "related": [
+    "THKMC"
+  ],
+  "sector": "Community",
+  "title": "Website intrusion put volunteer details at risk",
+  "summary": "Intruders gained access to the charity’s website management system. The PDPC identified a risk to the personal data of 550 volunteers.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Addresses",
+    "Dates of birth"
+  ],
+  "impact": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2021-07-12",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2020-04-11",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited",
+      "published": "2021-07-12",
+      "role": "Official finding",
+      "scope": "Undertaking, background. Investigators found no evidence that visitors accessed the data or that the charity lost it. The figure describes volunteers at risk."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited"
+  },
+  "citations": {},
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited",
+    "basis": "The PDPC decision concerns Thye Hua Kwan Moral Charities in Singapore. It gives no separate count by residence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Investigators found no evidence that visitors accessed the data or that the charity lost it. The figure describes volunteers at risk.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-thye-hua-kwan-moral-charities-limited",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

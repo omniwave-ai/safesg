@@ -101,6 +101,7 @@ const outcomes = [
   "Financial penalty",
   "Warning",
   "Directions",
+  "No PDPA breach found",
 ];
 const all = (mode) => select(records, through, { mode });
 const move = (el, frames, duration = 0.22) => {
@@ -473,7 +474,7 @@ function showArchive(p, resume) {
   let year = years.includes(p.year) ? p.year : "";
   content.innerHTML = `<section class="intro">
   <h1>PDPC publication index</h1>
-  <p>${linked.size} of ${archive.length} decisions and undertakings link to incidents in SafeSG. Some cover other privacy issues.</p></section>
+  <p>${linked.size} of ${archive.length} decisions and undertakings link to incidents in SafeSG. A decision can document a data incident even when the PDPC found no breach of the law.</p></section>
   <div class="archive-tools filter-row">${searchBox("q", "publications")}
   <select id=state aria-label="Incident link"><option value="">All publications</option><option value="linked">Linked to incident</option><option value="unlinked">No incident linked</option></select>${resetButton()}</div>
   <div id=chart><div class="split caption"><b>Publications by year</b><div class=legend><span>Linked</span><span>No link</span></div></div><div class="plot annual" id=bars></div></div>
@@ -535,7 +536,7 @@ function showArchive(p, resume) {
         const ids = linked.get(x.url) || [];
         const node = document.createElement("div");
         node.className = "publication";
-        node.innerHTML = `<time datetime="${x.published}">${format(x.published)}</time><div><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.subject)} ↗</a><small>${x.type}</small></div><div>${ids.length ? ids.map((id) => '<a href="#' + id + '">' + id + " →</a>").join(" ") : "No incident linked"}</div>`;
+        node.innerHTML = `<time datetime="${x.published}">${format(x.published)}</time><div><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.subject)} ↗</a><small>${x.type === "No breach found by PDPC" ? "No PDPA breach found" : x.type}</small></div><div>${ids.length ? ids.map((id) => '<a href="#' + id + '">' + id + " →</a>").join(" ") : "No incident linked"}</div>`;
         return { node, target: node.querySelector("a") };
       },
       resume,

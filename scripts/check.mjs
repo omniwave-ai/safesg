@@ -733,6 +733,7 @@ try {
     for (const outcome of [
       "Warning",
       "Directions",
+      "No PDPA breach found",
       "Financial penalty",
       "Voluntary undertaking",
     ]) {

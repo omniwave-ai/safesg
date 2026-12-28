@@ -1,0 +1,97 @@
+{
+  "id": "SG-0074",
+  "uuid": "2ab2bbea-2d21-44f3-bd67-8de41cd29022",
+  "organisation": "Aman Group",
+  "related": [
+    "Amanresort International",
+    "Aman"
+  ],
+  "sector": "Travel",
+  "title": "Intruders took personal data from Aman systems",
+  "summary": "The PDPC documented theft of files containing personal data in an attack on nine London and two Singapore servers. About 2,500 people were affected across the group.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Dates of birth",
+    "Addresses",
+    "Email addresses",
+    "Contact details",
+    "Employment"
+  ],
+  "impact": {
+    "value": 2500,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Multiple markets"
+  },
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2022-06-16",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": "2020-12-05",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group",
+      "published": "2022-06-16",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1–6 and 8. Investigators could not tell whether files left a Singapore server. Aman said the data was encrypted and unlikely to be readable. No Singapore count was established."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Hacking",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group",
+    "basis": "The two Singapore servers were part of the group incident. The Singapore office did not control those records. The figure covers the group.",
+    "comparisons": [],
+    "scope": "Multiple markets",
+    "population_scope": "Multiple markets"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Investigators could not tell whether files left a Singapore server. Aman said the data was encrypted and unlikely to be readable. No Singapore count was established.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group"
+      },
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 2500,
+      "qualifier": "about",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group"
+    },
+    "groups": [
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-aman-group",
+    "severity": "Moderate",
+    "reason": "The reported fields include names, dates of birth, addresses, email addresses, contact details and employment. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  }
+}

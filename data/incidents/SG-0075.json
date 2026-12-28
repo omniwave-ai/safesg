@@ -1,0 +1,98 @@
+{
+  "id": "SG-0075",
+  "uuid": "0a94eb02-5994-4a1d-b01f-b9b572a478fd",
+  "organisation": "QCP Capital",
+  "related": [],
+  "sector": "Finance",
+  "title": "Intruders took personal data of 675 QCP Capital customers",
+  "summary": "Someone accessed employee accounts without permission and took customer information including identity documents and trading records. QCP notified affected individuals.",
+  "status": "Confirmed",
+  "category": "Data theft",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Addresses",
+    "Images and video",
+    "Email addresses",
+    "Contact details",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 675,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2022-10-25",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": "2021-08-30",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital",
+      "published": "2022-10-25",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1–5. The PDPC identified 675 people. The information included passport scans, photographs, account balances and trading activity."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Hacking",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital",
+    "basis": "The PDPC decision concerns QCP Capital in Singapore. It gives no separate count by residence.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The PDPC identified 675 people. The information included passport scans, photographs, account balances and trading activity.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital"
+      },
+      "distribution": "Copied or taken"
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 675,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-qcp-capital",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
+  }
+}

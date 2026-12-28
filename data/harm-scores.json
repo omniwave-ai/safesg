@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-25.8",
+  "basis_edition": "2026-12-27.1",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -6866,6 +6866,236 @@
           "score": null,
           "sources": [
             1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0065": {
+      "revision": "d10435d7994da7250c7d639e8e2c6c28ed56e8a2aaa791106db8341a89424c68",
+      "groups": [
+        {
+          "group": "People whose personal data may have been on servers encrypted by ransomware",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-0066": {
+      "revision": "6ae71ce3c3ede83a393b63f4e71afd12a996542f56005e90b225ad970fff4a0e",
+      "groups": [
+        {
+          "group": "Customers whose hotel reservations may have been viewed without permission",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0067": {
+      "revision": "872a0d627e76e3ab5255724df69780830b06afcec5c17c132964a46df1056f90",
+      "groups": [
+        {
+          "group": "Rewards member whose home address, date of birth and income range another shopper saw",
+          "score": 53,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0068": {
+      "revision": "9f62a153ccededd4d1f718d9f0fdc388bed9e36f7c63beaaac609faa3e656a43",
+      "groups": [
+        {
+          "group": "Insurance members whose settlement letters were sent to other members",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0069": {
+      "revision": "241ec164f7525cb296151e0cf6abb6933e491d0581b0091629e29fe06023108a",
+      "groups": [
+        {
+          "group": "Insurance members whose settlement or payment letters went to unintended recipients",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0070": {
+      "revision": "139d39ffce306c0c1d374a8923f716cbd9642395b5cd35126f2e198056214ce7",
+      "groups": [
+        {
+          "group": "People whose personal information was sent to the wrong printing company",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0071": {
+      "revision": "b29118c9459a271200b78d60f512bbc1a20b1685750b65b06d6e0fd34499d1ee",
+      "groups": [
+        {
+          "group": "Customers whose booking and payment details were emailed to unintended recipients",
+          "score": 53,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0072": {
+      "revision": "68bc3193570ca0290aa235490776b196c688e2dc1411b243fbc8ab15e9b842ae",
+      "groups": [
+        {
+          "group": "Current subscribers whose account information former number holders could see",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        },
+        {
+          "group": "Broadband and TV subscribers whose account information and installation addresses former number holders could see",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0073": {
+      "revision": "e87c118a04b7b18e1baaa0e3fc923ec28e466f40b4b782015ffe361effbb0263",
+      "groups": [
+        {
+          "group": "Members whose phone numbers and partial birth dates were encrypted",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        },
+        {
+          "group": "Employees whose identity numbers and salary details were encrypted",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "disruption"
+        }
+      ]
+    },
+    "SG-0074": {
+      "revision": "69e2f958672754f168829cc0d8829d6793b713d1dcac7ebb868c2a7f827d569f",
+      "groups": [
+        {
+          "group": "People whose personal data was in stolen files",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People whose files may have been taken from a Singapore server",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0075": {
+      "revision": "f27fabdc62040010297bd0793e34dd2a0464d541c10659b66590a20bb93e1699",
+      "groups": [
+        {
+          "group": "Customers whose passport scans, photographs, account balances and trading records were taken",
+          "score": 95,
+          "sources": [
+            0
+          ]
+        }
+      ]
+    },
+    "SG-0076": {
+      "revision": "7d8050dea7955cceac823a84b7d0cd4db537a7557560cadeba016a5597a8fc12",
+      "groups": [
+        {
+          "group": "Incoming, current and former employees whose personal information was taken",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0077": {
+      "revision": "2d60dcae424901f09b30c7ee8d2eb3ef58d1bd51ec4c8c2b5f3da22052a977c7",
+      "groups": [
+        {
+          "group": "Volunteers whose personal details were at risk after intruders accessed the website management system",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0078": {
+      "revision": "4f39d5556310b6c2a529679be394034075216f0404f8cfb942b3edfdc69f36af",
+      "groups": [
+        {
+          "group": "Subscribers whose accounts attackers accessed",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0079": {
+      "revision": "af5c4a00507a938ee367e27913f7902e16fd25707e607e41bf05b77365152e13",
+      "groups": [
+        {
+          "group": "Account holders whose account information intruders could access",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0080": {
+      "revision": "5b8c765bb4d740576788613e1088a27b7ce10f779893c13cba44e6315c4c7584",
+      "groups": [
+        {
+          "group": "Customers whose information may have been on the compromised server",
+          "score": null,
+          "sources": [
+            0
           ],
           "gap": "exposure"
         }

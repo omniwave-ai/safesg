@@ -1,0 +1,78 @@
+{
+  "id": "SG-0070",
+  "uuid": "e3019fe5-69f3-4bea-b742-8c721986257d",
+  "organisation": "NEC Asia Pacific",
+  "related": [
+    "NEC"
+  ],
+  "sector": "Technology",
+  "title": "NEC sent a print attachment to the wrong vendor",
+  "summary": "An employee sent an unencrypted attachment containing personal information to the wrong printing company when confirming a print job.",
+  "status": "Confirmed",
+  "category": "Misdirected email",
+  "information": [],
+  "impact": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2021-01-14",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2017-08-28",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nec-asia-pacific-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nec-asia-pacific-pte-ltd",
+      "published": "2021-01-14",
+      "role": "Official finding",
+      "scope": "Undertaking, background. The recipient was another authorised printer for the same customer. The PDPC found no wider disclosure."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Email",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nec-asia-pacific-pte-ltd"
+  },
+  "citations": {},
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nec-asia-pacific-pte-ltd",
+    "basis": "The PDPC decision concerns NEC Asia Pacific in Singapore. It gives no separate count by residence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The recipient was another authorised printer for the same customer. The PDPC found no wider disclosure.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nec-asia-pacific-pte-ltd"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-nec-asia-pacific-pte-ltd",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The data types are missing or too broad to assess.",
+    "possible": null
+  }
+}

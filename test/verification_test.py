@@ -114,7 +114,7 @@ class TestTriage(unittest.TestCase):
             self.assertNotIn("Unsupported sample quote", model.call_args.args[1])
             self.assertEqual(verify.screen(self.db, 1, include_impact=True), 0)
 
-    def test_triage_cannot_override_no_breach(self):
+    def test_incident_review_is_independent_of_pdpa_finding(self):
         verify.save(
             self.db, URL, DATE, "No Breach of Protection Obligation by Test", SUMMARY
         )
@@ -132,7 +132,11 @@ class TestTriage(unittest.TestCase):
             },
         )
         row = pipeline.export(self.db)[0]
-        self.assertEqual(row["next_step"], "Check regulatory context")
+        self.assertEqual(row["publication_type"], "No breach found by PDPC")
+        self.assertEqual(row["next_step"], "Check possible incident")
+        for label, step in [("possible", "Review for Reported"), ("unclear", "Read full decision"), ("other", "Check regulatory context")]:
+            self.db.execute("UPDATE screenings SET classification=?", (label,))
+            self.assertEqual(pipeline.export(self.db)[0]["next_step"], step)
         self.assertEqual(pipeline.spreadsheet_text(" =SUM(1)"), "' =SUM(1)")
 
     def test_replay_and_invalidation(self):
@@ -177,6 +181,8 @@ class TestTriage(unittest.TestCase):
         )
         rows = [{"id": "test", "regulatory": {"publication_url": URL}}]
         self.assertTrue(audit.reconcile(self.db, [entry], rows, {})["conflicts"])
+        entry["type"] = "No breach found by PDPC"
+        self.assertFalse(audit.reconcile(self.db, [entry], rows, {})["conflicts"])
 
     def test_offline_failure_does_not_change_register(self):
         with patch.object(discover, "main", return_value=1), patch.object(

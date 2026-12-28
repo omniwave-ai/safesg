@@ -1,0 +1,97 @@
+{
+  "id": "SG-0067",
+  "uuid": "5dfff862-91ae-42ad-a86c-3938be774cf2",
+  "organisation": "BHG Singapore",
+  "related": [
+    "BHG",
+    "BHG Rewards"
+  ],
+  "sector": "Retail",
+  "title": "BHG shopper opened another member’s loyalty account",
+  "summary": "A shopper resetting a password for what she thought was her BHG Rewards account saw another customer’s personal details.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Dates of birth",
+    "Addresses",
+    "Financial data",
+    "Membership details"
+  ],
+  "impact": {
+    "value": 1,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "occurred": "2016-12-26",
+  "discovered": null,
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2017-11-15",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": null,
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore",
+      "published": "2017-11-15",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 2 and 10–16. One member’s profile included a home address, date of birth and income range."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore",
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore",
+    "basis": "The PDPC decision concerns BHG Singapore in Singapore. It gives no separate count by residence.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "One member’s profile included a home address, date of birth and income range.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore"
+      }
+    },
+    "scale": {
+      "band": "Individual",
+      "basis": "Reported population",
+      "people": 1,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-bhg-singapore",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "SG-0072",
+  "uuid": "0f6345af-0010-4568-b290-8302f18cc40c",
+  "organisation": "Singtel",
+  "related": [
+    "My Singtel",
+    "MySingtel"
+  ],
+  "sector": "Telecommunications",
+  "title": "MySingtel showed usage details to previous holders of reassigned numbers",
+  "summary": "A change to MySingtel let former holders of service numbers see information about the current subscribers. Singtel identified 384 affected customers. Singtel reversed five transactions involving roaming and caller ID.",
+  "status": "Confirmed",
+  "category": "Unauthorised access",
+  "information": [
+    "Account information",
+    "Addresses"
+  ],
+  "impact": {
+    "value": 384,
+    "unit": "customers at risk",
+    "qualifier": "exact",
+    "scope": "Singapore service"
+  },
+  "occurred": "2019-03-28",
+  "discovered": "2019-03-28",
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2020-09-10",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": "2019-04-17",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel",
+      "published": "2020-09-10",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1 and 6–7. The 384 customers were at risk. The decision does not establish how many records others viewed. Installation addresses applied to broadband and TV subscribers."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel"
+  },
+  "citations": {
+    "occurred": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel",
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel",
+    "basis": "The PDPC decision concerns Singtel in Singapore. It gives no separate count by residence.",
+    "comparisons": [],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The 384 customers were at risk. The decision does not establish how many records others viewed. Installation addresses applied to broadband and TV subscribers.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Possible number or upper bound",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel"
+    },
+    "groups": [
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singtel",
+    "severity": "Moderate",
+    "reason": "The reported fields include account information and addresses. They may identify someone or reveal personal activity.",
+    "possible": "Unwanted contact or targeted impersonation"
+  }
+}

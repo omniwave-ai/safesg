@@ -137,15 +137,37 @@ test("Historical coverage and publication-only decisions", () => {
   assert(pdpc.some((r) => r.id === "SG-2016"));
   assert(archive.some((e) => e.type === "No breach found by PDPC"));
   for (const x of archive.filter((e) => e.type === "No breach found by PDPC")) {
-    assert(!pdpc.some((r) => r.regulatory.publication_url === x.url));
+    for (const r of pdpc.filter(
+      (r) => r.regulatory.publication_url === x.url,
+    )) {
+      assert.equal(r.regulatory.outcome, "No PDPA breach found");
+      assert.equal(r.regulatory.penalty_sgd, null);
+    }
   }
 });
 
 test("A decision can cover multiple events and outcomes stay filterable", () => {
   const linked = list("pdpc");
-  const names = ["Carousell", "Inmagine Lab", "Larsen & Toubro Infotech"];
+  const cleared = linked.filter(
+    (r) => r.regulatory.outcome === "No PDPA breach found",
+  );
+  assert(cleared.some((r) => r.status === "Confirmed"));
+  assert(cleared.some((r) => r.status === "Reported"));
+  const names = [
+    "Cigna Europe",
+    "Carousell",
+    "Inmagine Lab",
+    "Larsen & Toubro Infotech",
+  ];
   for (const name of names) {
-    const rows = linked.filter((r) => r.organisation === name);
+    const events = linked.filter((r) => r.organisation === name);
+    const rows = events.filter((r) =>
+      events.some(
+        (other) =>
+          other.id !== r.id &&
+          other.regulatory.publication_url === r.regulatory.publication_url,
+      ),
+    );
     assert.equal(rows.length, 2);
     assert.equal(
       new Set(rows.map((r) => r.regulatory.publication_url)).size,
@@ -158,6 +180,7 @@ test("A decision can cover multiple events and outcomes stay filterable", () => 
     "Financial penalty",
     "Warning",
     "Directions",
+    "No PDPA breach found",
   ].map((status) => list("pdpc", 0, { status }).length);
   assert.equal(
     counts.reduce((a, b) => a + b),

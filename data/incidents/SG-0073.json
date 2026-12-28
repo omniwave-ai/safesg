@@ -1,0 +1,100 @@
+{
+  "id": "SG-0073",
+  "uuid": "f28149c0-2e8f-44e5-ba80-614c76cddc31",
+  "organisation": "Giordano Originals",
+  "related": [
+    "Giordano"
+  ],
+  "sector": "Retail",
+  "title": "Ransomware affected Giordano member and employee data",
+  "summary": "An intrusion in July 2020 affected two systems holding encrypted personal information for 790,000 members and 184 employees.",
+  "status": "Confirmed",
+  "category": "Ransomware",
+  "information": [
+    "Names",
+    "Contact details",
+    "Dates of birth",
+    "Identity documents",
+    "Addresses",
+    "Email addresses",
+    "Education",
+    "Employment",
+    "Financial data"
+  ],
+  "impact": {
+    "value": 790000,
+    "unit": "members",
+    "qualifier": "exact",
+    "scope": "Unknown"
+  },
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2021-11-11",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": "2020-12-03",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano",
+      "published": "2021-11-11",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1–4. Members’ records included phone numbers and partial birth dates. Only some included names. Employee records included NRIC numbers and salary details."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano"
+  },
+  "citations": {
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano",
+    "basis": "The headline figure covers members only. Employees are counted separately. The investigation identified no impact beyond the Singapore network.",
+    "comparisons": [],
+    "scope": "Unknown",
+    "population_scope": "Unknown"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Members’ records included phone numbers and partial birth dates. Only some included names. Employee records included NRIC numbers and salary details.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano"
+      }
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 790000,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano"
+    },
+    "groups": [
+      "Identity documents",
+      "Finance",
+      "Contact & identity",
+      "Work & education"
+    ],
+    "exposure": "Loss of access",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano",
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  }
+}

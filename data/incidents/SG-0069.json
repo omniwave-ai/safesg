@@ -1,0 +1,83 @@
+{
+  "id": "SG-0069",
+  "uuid": "dbd643d7-eba3-4e9f-bb1d-721959a1ab20",
+  "organisation": "Cigna Europe",
+  "related": [
+    "Cigna"
+  ],
+  "sector": "Finance",
+  "title": "Cigna claims letters went to the wrong members in May 2018",
+  "summary": "A technical problem at Cigna’s UK claims processor sent settlement letters to other insurance members in May 2018. Letters accompanying payments also went to unintended recipients.",
+  "status": "Confirmed",
+  "category": "Unauthorised disclosure",
+  "information": [
+    "Health context"
+  ],
+  "impact": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2019-06-20",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": "2018-06-01",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-cigna-europe-insurance-company-s-a-n-v"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-cigna-europe-insurance-company-s-a-n-v",
+      "published": "2019-06-20",
+      "role": "Official finding",
+      "scope": "Decision, paragraphs 1–5. The decision documents misdirected insurance correspondence without listing the personal details in each letter."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Error",
+    "asset": "Paper",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-cigna-europe-insurance-company-s-a-n-v"
+  },
+  "citations": {},
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-cigna-europe-insurance-company-s-a-n-v",
+    "basis": "Cigna Europe provides cover through its Singapore branch. The decision does not identify members by residence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The decision documents misdirected insurance correspondence without listing the personal details in each letter.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-cigna-europe-insurance-company-s-a-n-v"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Health"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-cigna-europe-insurance-company-s-a-n-v",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-protection-obligation-by-cigna-europe-insurance-company-s-a-n-v",
+    "severity": "Moderate",
+    "reason": "The reported fields include health context. They may identify someone or reveal personal activity.",
+    "possible": "Disclosure of private health information"
+  },
+  "occurred_month": "2018-05"
+}

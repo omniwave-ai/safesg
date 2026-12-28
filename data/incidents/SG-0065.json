@@ -1,0 +1,81 @@
+{
+  "id": "SG-0065",
+  "uuid": "bee37b08-3dd1-4a9e-a660-20314bb11a31",
+  "organisation": "Axxis Consulting",
+  "related": [
+    "Axxis Consulting (S)"
+  ],
+  "sector": "Technology",
+  "title": "Ransomware blocked access to Axxis systems likely to hold personal data",
+  "summary": "On 22 June 2024, Axxis discovered that ransomware had encrypted nine servers. The attack cut off access to business software for 74 corporate clients, including 54 in Singapore.",
+  "status": "Reported",
+  "category": "Ransomware",
+  "information": [],
+  "impact": null,
+  "occurred": null,
+  "discovered": "2024-06-22",
+  "notified": null,
+  "disclosed": null,
+  "regulatory": {
+    "published": "2025-12-04",
+    "outcome": "Voluntary undertaking",
+    "penalty_sgd": null,
+    "notified_pdpc": "2024-07-12",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd"
+  },
+  "sources": [
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd",
+      "published": "2025-12-04",
+      "role": "Official finding",
+      "scope": "Background and voluntary undertaking. The servers likely held client personal data. The PDPC considered access to or theft of that data unlikely. The client numbers count companies."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Availability"
+    ],
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd"
+  },
+  "citations": {
+    "discovered": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd"
+  },
+  "geography": {
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd",
+    "basis": "The affected companies included 54 based in Singapore. No count of individuals was established.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The servers likely held client personal data. The PDPC considered access to or theft of that data unlikely. The client numbers count companies.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Loss of access",
+    "confidence": "Possible",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-axxis-consulting-s-pte-ltd",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "Loss of use is documented. A privacy harm rating needs separate evidence of exposure.",
+    "possible": null
+  }
+}
