@@ -1,0 +1,98 @@
+{
+  "id": "SG-0062",
+  "uuid": "99c56548-bde7-49ba-9e7e-b6a02854621a",
+  "organisation": "Rolex Singapore",
+  "related": [
+    "Rolex"
+  ],
+  "sector": "Retail",
+  "title": "Rolex Singapore warns customers their personal details may have been taken",
+  "summary": "Rolex Singapore told customers that an intruder had copied data from systems run by its Swiss headquarters. The notice said names, phone numbers, email addresses and partial identity document numbers may have been included. It excluded passwords and banking details.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Contact details",
+    "Email addresses",
+    "Identity documents"
+  ],
+  "impact": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": "2026-12-20",
+  "disclosed": "2026-12-20",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261220-10182791",
+      "published": "2026-12-20",
+      "role": "Original investigation",
+      "scope": "The newspaper reported a notification sent to customers on 20 December."
+    },
+    {
+      "publisher": "8world",
+      "url": "https://www.8world.com/singapore/rolex-cybersecurity-incident-3376451",
+      "published": "2026-12-21",
+      "role": "Original investigation",
+      "scope": "The report describes a Rolex Singapore email about information copied from systems in Switzerland. The fields potentially involved varied by customer."
+    },
+    {
+      "publisher": "Le Temps",
+      "url": "https://www.letemps.ch/en/cyber/cybersecurity/rolex-the-latest-victim-of-an-unprecedented-wave-of-data-theft-sweeping-switzerland",
+      "published": "2026-12-19",
+      "role": "Original investigation",
+      "scope": "A Rolex spokeswoman confirmed a personal data breach at group level. This does not establish which Singapore records were involved."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.8world.com/singapore/rolex-cybersecurity-incident-3376451"
+  },
+  "citations": {
+    "disclosed": "https://www.zaobao.com.sg/news/singapore/story20261220-10182791",
+    "notified": "https://www.zaobao.com.sg/news/singapore/story20261220-10182791"
+  },
+  "geography": {
+    "source": "https://www.8world.com/singapore/rolex-cybersecurity-incident-3376451",
+    "basis": "Rolex Singapore notified customers. No count or breakdown by residence was given.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The notice described possible exposure of contact details and partial identity document numbers. Passwords and banking details were excluded.",
+        "source": "https://www.8world.com/singapore/rolex-cybersecurity-incident-3376451"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.8world.com/singapore/rolex-cybersecurity-incident-3376451",
+    "information_source": "https://www.8world.com/singapore/rolex-cybersecurity-incident-3376451",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

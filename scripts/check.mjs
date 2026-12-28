@@ -635,6 +635,7 @@ try {
       if (!(await p.isVisible("#sort"))) await p.click("#filters");
       for (const order of ["updated", "largest", "name", "oldest", "newest"]) {
         await p.selectOption("#sort", order);
+        await expand("#rows");
         const actual = await ids();
         assert.deepEqual(
           actual,

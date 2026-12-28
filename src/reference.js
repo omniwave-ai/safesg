@@ -6,6 +6,7 @@ export const contact =
 export const editorial = `<h2>Who is responsible?</h2>
 <p>The SafeSG maintainers set the publication rules and review disputed cases. 01 Digital supports the project. SafeSG has no government affiliation.</p>
 <p>Codex can add confirmed cases and correct existing ones after checking public evidence. We look for direct confirmation from the organisation or an authority, or two independent reports that establish the same fact. Copies of one statement count once.</p>
+<p>Editors review possible exposures separately. A filing that identifies personal data on affected systems, a customer notice describing possible exposure or an original investigation that verifies personal details can support a Reported entry. We explain what remains uncertain and revisit the entry when evidence changes.</p>
 <p>We compare the organisation, affected service and dates. A later report about the same event updates the original entry. Retailers with separate customer notices can have separate entries for a shared supplier breach. Listing totals can therefore exceed the number of attacks.</p>
 <details class="explain"><summary>Review, conflicts and corrections</summary>
 <p>A person reviews uncertain matches, possible exposures, outside submissions, merges, changes to the scoring rules and original research. The <a href="${origin}methodology/personal-harm">SafeSG harm score</a> estimates the potential consequences for one person in an affected group. We cite reports of actual harm separately.</p>

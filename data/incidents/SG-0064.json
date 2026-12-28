@@ -1,0 +1,85 @@
+{
+  "id": "SG-0064",
+  "uuid": "5321d0bf-d7cf-4d07-92eb-99e1ee3ac805",
+  "organisation": "iChange",
+  "related": [
+    "Intraco",
+    "Intraco Limited",
+    "iChange Pte Ltd"
+  ],
+  "sector": "Finance",
+  "title": "iChange investigates possible access to customer information",
+  "summary": "Intraco said someone accessed database environments at its payments subsidiary iChange without permission. The company temporarily suspended services on 4 December. It was investigating whether anyone had accessed customer information.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [],
+  "impact": null,
+  "occurred": null,
+  "discovered": "2026-12-04",
+  "notified": null,
+  "disclosed": "2026-12-06T22:38:59+08:00",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Intraco",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/",
+      "published": "2026-12-06",
+      "role": "Issuer filing",
+      "scope": "SGX records the time of the announcement."
+    },
+    {
+      "publisher": "Intraco",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf",
+      "published": "2026-12-06",
+      "role": "Issuer filing",
+      "scope": "Section 4 identifies unauthorised access to database environments. Access to customer information remained under investigation."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf"
+  },
+  "citations": {
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/",
+    "discovered": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf"
+  },
+  "geography": {
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf",
+    "basis": "The service operates in Singapore. Intraco did not give a count or the residence of customers involved.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Customer data access was uncertain. iChange said it did not store full card numbers, security codes or PINs in its databases.",
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

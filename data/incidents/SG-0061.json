@@ -1,0 +1,83 @@
+{
+  "id": "SG-0061",
+  "uuid": "7d56410c-cf82-4ec3-b58d-5bc4c4edcbc7",
+  "organisation": "Mustafa Group",
+  "related": [
+    "Mustafa Centre",
+    "Mustafa"
+  ],
+  "sector": "Retail",
+  "title": "Mustafa investigates reports of exposed personal details",
+  "summary": "The Straits Times saw files containing names, NRIC numbers and home addresses that an attacker attributed to Mustafa. The PDPC said it was investigating. Mustafa said it had called in specialists to review its systems.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Addresses"
+  ],
+  "impact": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": "2024-05-23",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks",
+      "published": "2024-05-23",
+      "role": "Original investigation",
+      "scope": "The newspaper inspected the files and obtained responses from Mustafa and the PDPC. The origin of the files remained uncertain."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks"
+  },
+  "citations": {
+    "disclosed": "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks"
+  },
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks",
+    "basis": "The report concerns the Singapore retailer. No verified number of people or breakdown by residence was available.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The newspaper saw personal details. Whether the files came from Mustafa remains unconfirmed.",
+        "source": "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks",
+    "information_source": "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks",
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

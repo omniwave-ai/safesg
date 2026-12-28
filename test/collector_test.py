@@ -256,5 +256,71 @@ class TestQueue(unittest.TestCase):
         )
 
 
+class ReportedReview(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.db.row_factory = sqlite3.Row
+        verify.prepare(self.db)
+        self.addCleanup(self.db.close)
+        self.db.execute("insert into candidates values(?,?,?,'review')",
+                        (STORY, "ms_news", STAMP))
+
+    def test_possible_routes_to_editor_without_changing_disposition(self):
+        for label, passage, task in [
+            ("possible", "The affected servers held personal records", "Review for Reported"),
+            ("possible", "Investigators are checking access to customer information", "Review for Reported"),
+            ("possible", "Reporters saw identity numbers but the origin is disputed", "Review for Reported"),
+            ("possible", "The Singapore notice warned that names may have been copied", "Review for Reported"),
+            ("unclear", "An anonymous attacker made an unverified claim", "Review new source"),
+            ("other", "The bank reported only a temporary interruption", "Check context"),
+            ("exposure", "The company confirmed that personal data was copied", "Check possible incident"),
+        ]:
+            with self.subTest(passage=passage):
+                verify.save(self.db, STORY, DAY, "Example", passage + ". This occurred in Singapore.")
+                verify.screen(self.db, 1, lambda items: dict(items=[
+                    dict(id=items[0]["id"], classification=label, evidence=passage)
+                ]))
+                row, = pipeline.export(self.db)
+                self.assertEqual(row["next_step"], task)
+                self.assertEqual(row["disposition"], "review")
+                if label == "possible":
+                    self.assertIn(DAY, row["notice_check"])
+                    self.assertIn("other publishers", row["notice_check"])
+        self.db.execute("update candidates set disposition='legacy-hold'")
+        row, = pipeline.export(self.db)
+        self.assertEqual(row["next_step"], "Resolve uncertainty")
+        self.assertIn("other publishers", row["notice_check"])
+
+    def test_sgx_uses_same_review_and_rejects_ungrounded_suggestion(self):
+        passage = "Access to customer records is under investigation"
+        text = "A Singapore issuer confirmed access to its database. " + passage
+        item = dict(id=1, classification="possible", evidence=passage)
+        with patch.object(verify, "classify", return_value=dict(items=[item])) as model:
+            self.assertEqual(verify.screen_filing(text), "possible")
+            self.assertEqual(model.call_args.args[1], verify.ARTICLE_PROMPT)
+            item["evidence"] = "A claim absent from the document"
+            with self.assertRaises(verify.UngroundedQuote):
+                verify.screen_filing(text)
+
+    def test_late_evidence_in_roundup_stays_bounded_and_cannot_splice_quotes(self):
+        body = ("An unrelated service was interrupted. " * 65
+                + "Separately, reporters saw personal data in files of uncertain origin. "
+                + "Contact example@example.com. " + "Additional context. " * 60)
+        verify.save(self.db, STORY, DAY, "Two events", body)
+        row, = verify.pending_review(self.db)
+        excerpt = row["excerpt"]
+        self.assertLessEqual(len(excerpt), 1600)
+        self.assertTrue(excerpt.startswith("An unrelated service"))
+        self.assertIn("reporters saw personal data", excerpt)
+        self.assertNotIn("@", excerpt)
+        start = excerpt.index(verify.BREAK)
+        quote = excerpt[start-20:start+20]
+        with self.assertRaises(verify.UngroundedQuote):
+            verify.validate_and_save(self.db, [row], dict(items=[
+                dict(id=row["id"], classification="possible", evidence=quote)
+            ]), False)
+        self.assertEqual(self.db.execute("select count(*) from screenings").fetchone()[0], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -201,7 +201,7 @@ def main(*, sample=None):
             [(v,) for v in indexed],
         )
         db.executemany(
-            "update candidates set disposition='matched' where url=? and disposition in ('review','indexed','hold','retry')",
+            "update candidates set disposition='matched' where url=? and disposition in ('review','indexed','hold','legacy-hold','retry')",
             [(v,) for v in known],
         )
     report = early.sync(db, target, known, indexed)

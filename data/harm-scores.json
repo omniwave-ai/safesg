@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-25.7",
+  "basis_edition": "2026-12-25.8",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -6810,6 +6810,59 @@
       "groups": [
         {
           "group": "App users whose personal information may have been extracted",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0061": {
+      "revision": "a977b617d5de7876cd02bf53ee59cb9cff624901ee2622a919faaeafe4f5e9c7",
+      "groups": [
+        {
+          "group": "People whose names, NRIC numbers and home addresses may have been exposed",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0062": {
+      "revision": "197fa2cc75c0b6b78af92560b2cd1626085b995dab10026e2808827925d9bf3e",
+      "groups": [
+        {
+          "group": "Customers whose names, contact details or partial identity document numbers may have been copied",
+          "score": null,
+          "sources": [
+            1,
+            2
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0063": {
+      "revision": "5e05bfcacc51b3393eda06d934f58baa2fed18fc973e689967f0787b4fae5ac7",
+      "groups": [
+        {
+          "group": "People whose personal data may have been accessed on the affected servers",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0064": {
+      "revision": "00a5498662c21734a3f1ad27abb4dcf265fb6c848be9fffbe373d84e3550aad6",
+      "groups": [
+        {
+          "group": "Customers whose information may have been accessed without permission",
           "score": null,
           "sources": [
             1

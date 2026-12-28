@@ -33,7 +33,7 @@ def export(db):
         """SELECT c.url, c.source, c.first_seen, c.disposition, e.checked,
                             e.published, e.title, e.digest, e.excerpt, e.error
                             FROM candidates c LEFT JOIN evidence e USING(url)
-                            WHERE c.disposition IN ('review','hold','indexed','retry')
+                            WHERE c.disposition IN ('review','hold','legacy-hold','indexed','retry')
                             ORDER BY c.first_seen DESC, c.url"""
     ):
         result = dict(row)
@@ -73,7 +73,7 @@ def export(db):
             task = "Resolve date conflict"
         elif row["error"] or row["disposition"] == "retry":
             task = "Recover source"
-        elif row["disposition"] == "hold":
+        elif row["disposition"] in ("hold", "legacy-hold"):
             task = "Resolve uncertainty"
         elif kind in (
             "Review",
@@ -81,6 +81,8 @@ def export(db):
             "No breach found by PDPC",
         ):
             task = "Check regulatory context"
+        elif result["triage"] == "possible":
+            task = "Review for Reported"
         elif result["possible_ids"]:
             task = "Verify event identity"
         elif not pdpc and result["triage"] == "other":
@@ -96,6 +98,7 @@ def export(db):
         result["next_step"] = task
         entries.append(result)
     order = [
+        "Review for Reported",
         "Review new source",
         "Check possible incident",
         "Verify event identity",

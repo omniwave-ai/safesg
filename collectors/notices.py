@@ -20,12 +20,14 @@ def followups(grouped, report):
                 continue
             day = max([str(r.get("disclosed") or "")[:10], source["published"]]
                       + [u["date"] for u in r["updates"] if u["source"] == source["url"]])
-            if url not in changed and not since <= day <= today.isoformat():
+            if url not in changed and (day > today.isoformat() or (day < since and r.get("status") != "Reported")):
                 continue
             review = notes.get(r["id"], {})
             stage = review.get("stage", "Unreviewed")
             if url in changed:
                 rank, action = 0, "Read changed source and recheck public advice"
+            elif r.get("status") == "Reported":
+                rank, action = (4 if day < since else 1), "Recheck original, other publishers and issuer findings for confirmation or correction"
             elif not review or review["reviewed"] < day:
                 rank, action = 1, CHECK
             elif stage in ("Contact planned", "Airline coordination", "Contact in stages"):
@@ -48,6 +50,12 @@ def prioritise(rows, stamp):
     start = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
     for r in rows:
         r["notice_check"] = CHECK if r["triage"] != "other" and r["source_class"] != "regulator" else ""
+        if r["disposition"] in ("hold", "legacy-hold") or r["triage"] in ("possible", "unclear"):
+            r["notice_check"] = (
+                "Reopen original and search other publishers, SGX and regulators from "
+                + (r.get("published") or "first disclosure")
+                + ". Check each organisation, Singapore link, personal records, contrary findings and existing IDs."
+            )
         try:
             seen = datetime.fromisoformat(r["first_seen"].replace("Z", "+00:00"))
         except (ValueError, AttributeError):

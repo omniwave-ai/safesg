@@ -489,5 +489,52 @@
       "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf",
       "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/0f5059579fcfddcdd024bdfceae726e5ce77f0807e89ae176e4dc1095bd369ea"
     ]
+  },
+  "SG-0061": {
+    "reviewed": "2026-12-28",
+    "stage": "Public statement",
+    "who": "The claim concerned Mustafa customers and employees. Neither group has been confirmed as affected.",
+    "what": "The newspaper saw personal details. Whether the files came from Mustafa remains unconfirmed.",
+    "action": "If someone quotes your NRIC or address, verify their identity through a contact number you find yourself.",
+    "help": null,
+    "sources": [
+      "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks"
+    ]
+  },
+  "SG-0062": {
+    "reviewed": "2026-12-28",
+    "stage": "Direct notice",
+    "who": "Rolex Singapore customers who received a notice may have had different details involved.",
+    "what": "The notice described possible exposure of contact details and partial identity document numbers. Passwords and banking details were excluded.",
+    "action": "Be wary of anyone invoking the breach to ask for payment, passwords or bank details. Contact Rolex through its official website.",
+    "help": null,
+    "sources": [
+      "https://www.8world.com/singapore/rolex-cybersecurity-incident-3376451",
+      "https://www.zaobao.com.sg/news/singapore/story20261220-10182791"
+    ]
+  },
+  "SG-0063": {
+    "reviewed": "2026-12-28",
+    "stage": "Public statement",
+    "who": "MoneyMax has not identified which people, if any, had personal information exposed.",
+    "what": "MoneyMax confirmed server access. It had yet to establish whether the intruder viewed personal records.",
+    "action": "Verify unexpected requests for financial or personal details directly with your branch.",
+    "help": null,
+    "sources": [
+      "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/916645_MoneyMax_Cybersecurity%20Incident.pdf",
+      "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/"
+    ]
+  },
+  "SG-0064": {
+    "reviewed": "2026-12-28",
+    "stage": "Public statement",
+    "who": "The investigation concerns iChange customers. A service interruption alone does not show that your data was accessed.",
+    "what": "Customer data access was uncertain. iChange said it did not store full card numbers, security codes or PINs in its databases.",
+    "action": "Check your transaction history and report any unfamiliar payments directly to iChange using its official support channel.",
+    "help": null,
+    "sources": [
+      "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf",
+      "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/"
+    ]
   }
 }

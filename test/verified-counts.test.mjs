@@ -2792,3 +2792,33 @@ test("Minmed follow-up and two reported SGX filings preserve earlier records", (
     assert.equal(row.impact, null);
   }
 });
+
+test("four Reported additions preserve prior records and leave harm unscored", () => {
+  const editionRows = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const prior = editionRows("2026-12-25.7");
+  const next = editionRows("2026-12-25.8");
+  assert.equal(next.size, 422);
+  for (const [id, row] of prior) assert.deepEqual(next.get(id), row, id);
+  const harm = JSON.parse(gunzipSync(readFileSync("data/assessment-editions/2026-12-25.8.json.gz")));
+  for (const [id, organisation] of Object.entries({
+    "SG-0061": "Mustafa Group",
+    "SG-0062": "Rolex Singapore",
+    "SG-0063": "MoneyMax",
+    "SG-0064": "iChange",
+  })) {
+    const row = next.get(id);
+    assert.equal(row.organisation, organisation);
+    assert.equal(row.status, "Reported");
+    assert.equal(row.profile.facts.uncertain, true);
+    assert.equal(row.impact, null);
+    assert.equal(row.profile.severity, "Unassessed");
+    const groups = JSON.parse(harm.exports["harm.json"]).groups.filter((g) => g.incident_id === id);
+    assert.ok(groups.length);
+    assert.ok(groups.every((g) => g.score === null && g.band === null && g.missing_reason));
+  }
+  assert.equal(next.get("SG-0062").notified, "2026-12-20");
+  for (const id of ["SG-0063", "SG-0064"]) assert.deepEqual(next.get(id).information, []);
+});

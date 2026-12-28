@@ -78,3 +78,13 @@ class NoticeTests(unittest.TestCase):
             db.execute("UPDATE revisions SET checked=?", ((datetime.fromisoformat(verify.now()) - timedelta(hours=5)).isoformat(),))
             result = recheck.run(db, grouped, 1)
             self.assertEqual((result["recent_attempts"], result["attempts"]), (1, 1))
+
+    def test_older_reported_cases_still_have_one_followup(self):
+        base = dict(organisation="Example", updates=[], disclosed="2024-05-23")
+        u = "https://example.com/statement"
+        source = dict(url=u, published="2024-05-23")
+        rows = [(source, dict(base, id="SG-9998", status="Reported")),
+                (source, dict(base, id="SG-9999", status="Confirmed"))]
+        jobs = notices.followups({u: rows}, dict(started="2026-12-28T05:00:00Z"))
+        self.assertEqual([j["id"] for j in jobs], ["SG-9998"])
+        self.assertIn("other publishers", jobs[0]["next_step"])

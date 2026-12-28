@@ -18792,5 +18792,89 @@
         "locator": "SGX announcement, paragraphs 2–4"
       }
     ]
+  },
+  "SG-0061": {
+    "revision": "a977b617d5de7876cd02bf53ee59cb9cff624901ee2622a919faaeafe4f5e9c7",
+    "uuid": "7d56410c-cf82-4ec3-b58d-5bc4c4edcbc7",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "An attacker claimed in April that the files belonged to Mustafa. Journalists at The Straits Times examined files containing names, identity numbers and home addresses. Seeing those details did not establish where the files came from.",
+        "url": "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks",
+        "locator": "The Straits Times, section on Mustafa and the files reviewed"
+      },
+      {
+        "kind": "response",
+        "text": "Mustafa said it had engaged cybersecurity specialists and an auditor. The Personal Data Protection Commission told the newspaper it had contacted the group and was investigating.",
+        "url": "https://www.straitstimes.com/singapore/courts-crime/jumbo-group-mustafa-hit-by-cyber-attacks",
+        "locator": "The Straits Times, responses from Mustafa and the PDPC"
+      }
+    ]
+  },
+  "SG-0062": {
+    "revision": "197fa2cc75c0b6b78af92560b2cd1626085b995dab10026e2808827925d9bf3e",
+    "uuid": "99c56548-bde7-49ba-9e7e-b6a02854621a",
+    "facts": [
+      {
+        "kind": "signal",
+        "text": "A Rolex spokeswoman confirmed to Le Temps that the company had identified a personal data breach in early December. That statement covered the wider group.",
+        "url": "https://www.letemps.ch/en/cyber/cybersecurity/rolex-the-latest-victim-of-an-unprecedented-wave-of-data-theft-sweeping-switzerland",
+        "locator": "Le Temps, response from Rolex"
+      },
+      {
+        "kind": "response",
+        "text": "On 20 December, customers received an email warning them about the incident and advising them to be cautious about unexpected messages.",
+        "url": "https://www.zaobao.com.sg/news/singapore/story20261220-10182791",
+        "locator": "Lianhe Zaobao, 20 December report"
+      },
+      {
+        "kind": "unknown",
+        "text": "The Singapore notice linked the incident to systems operated by the Swiss headquarters. It described different possible combinations of details for different customers and said the company had seen no indication of misuse at the time.",
+        "url": "https://www.8world.com/singapore/rolex-cybersecurity-incident-3376451",
+        "locator": "8world, account of the Singapore email"
+      }
+    ]
+  },
+  "SG-0063": {
+    "revision": "5e05bfcacc51b3393eda06d934f58baa2fed18fc973e689967f0787b4fae5ac7",
+    "uuid": "7742419f-66c5-4846-8b89-898d3e0fd40a",
+    "facts": [
+      {
+        "kind": "signal",
+        "text": "MoneyMax became aware of the incident on 16 December. It isolated the affected servers and changed access codes.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/916645_MoneyMax_Cybersecurity%20Incident.pdf",
+        "locator": "SGX attachment, opening paragraphs and system isolation"
+      },
+      {
+        "kind": "unknown",
+        "text": "The servers held personal information. The forensic investigation still had to establish whether the intruder reached that information. The filing did not identify specific records or an affected population.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/916645_MoneyMax_Cybersecurity%20Incident.pdf",
+        "locator": "SGX attachment, investigation into personal data access"
+      }
+    ]
+  },
+  "SG-0064": {
+    "revision": "00a5498662c21734a3f1ad27abb4dcf265fb6c848be9fffbe373d84e3550aad6",
+    "uuid": "5321d0bf-d7cf-4d07-92eb-99e1ee3ac805",
+    "facts": [
+      {
+        "kind": "signal",
+        "text": "An infrastructure provider alerted iChange on 4 December. The company suspended card payments, remittances and wallet access as a precaution.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf",
+        "locator": "Intraco announcement, section 2"
+      },
+      {
+        "kind": "response",
+        "text": "By the time Intraco reported the incident, customers could use the app, wallets and remittance services again. Work to restore card services was continuing.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf",
+        "locator": "Intraco announcement, service restoration"
+      },
+      {
+        "kind": "unknown",
+        "text": "Intraco said investigators still needed to establish whether anyone had accessed customer information. It said the databases did not hold full card numbers, security codes or PINs.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/ZT7QSN9Q5QCWMRWT/914568_Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.pdf",
+        "locator": "Intraco announcement, assessment of customer data"
+      }
+    ]
   }
 }

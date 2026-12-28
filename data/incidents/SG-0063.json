@@ -1,0 +1,84 @@
+{
+  "id": "SG-0063",
+  "uuid": "7742419f-66c5-4846-8b89-898d3e0fd40a",
+  "organisation": "MoneyMax",
+  "related": [
+    "MoneyMax Financial Services",
+    "MoneyMax Financial Services Ltd"
+  ],
+  "sector": "Finance",
+  "title": "MoneyMax investigates possible access to personal data on its servers",
+  "summary": "MoneyMax learnt of a security incident on 16 December. It confirmed that someone had accessed its servers without permission. Investigators were checking whether the intruder also accessed personal data stored there.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [],
+  "impact": null,
+  "occurred": null,
+  "discovered": "2026-12-16",
+  "notified": null,
+  "disclosed": "2026-12-18T22:07:13+08:00",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "MoneyMax",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/",
+      "published": "2026-12-18",
+      "role": "Issuer filing",
+      "scope": "SGX records the time of the announcement."
+    },
+    {
+      "publisher": "MoneyMax",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/916645_MoneyMax_Cybersecurity%20Incident.pdf",
+      "published": "2026-12-18",
+      "role": "Issuer filing",
+      "scope": "The issuer confirmed unauthorised server access and was investigating access to personal data on the affected servers."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/916645_MoneyMax_Cybersecurity%20Incident.pdf"
+  },
+  "citations": {
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/",
+    "discovered": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/916645_MoneyMax_Cybersecurity%20Incident.pdf"
+  },
+  "geography": {
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/916645_MoneyMax_Cybersecurity%20Incident.pdf",
+    "basis": "The Singapore pawnbroker gave no total or breakdown by residence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "MoneyMax confirmed server access. It had yet to establish whether the intruder viewed personal records.",
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/916645_MoneyMax_Cybersecurity%20Incident.pdf"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/LNPX51R27H41W6DU/916645_MoneyMax_Cybersecurity%20Incident.pdf",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}
