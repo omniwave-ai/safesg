@@ -73,7 +73,7 @@ The [notice comparison](https://breaches.01-digital.com/notices.html) covers the
 
 Each incident has a short reader section, including loss-of-access cases. The linked incident advice and general precautions are labelled separately. See [CSA’s breach guidance](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2020-009/), [ScamShield’s helpline](https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/) and [bank contacts](https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/). The site collects no personal details. No alert is sent.
 
-Website and app icons in `src/brands.json` have exact organisation matches, embedded image bytes and source URLs. They remain third-party marks outside the open licences. The site shows names alone for all other organisations and performs no external icon lookups. Review permission and attribution before publication.
+Website and app icons in `src/brands.json` have exact organisation matches, embedded image bytes and source URLs. They remain third-party marks outside the open licences. Where a verified mark is unavailable the site uses initials. The release checks require a documented review and the reader performs no external icon lookups. Review permission and attribution before publication.
 
 ## Reproduce a finding
 

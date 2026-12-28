@@ -2,8 +2,10 @@ import { chromium } from "playwright";
 import { records } from "./load.mjs";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-const browser = await chromium.launch();
+import reviews from "../src/mark-reviews.json" with { type: "json" };
+const initials = Object.values(reviews).flatMap(r => r.incidents);
 const failures = [];
+const browser = await chromium.launch();
 try {
   await Promise.all(
     [320, 390, 1280].map(async (width) => {
@@ -13,7 +15,7 @@ try {
       for (const { id, sources } of records) {
         await page.goto(pathToFileURL("dist/incidents/" + id + ".html").href);
         await page.locator(".case-cover .story-plate img").evaluate((img) => img.decode(), undefined, { timeout: 4000 });
-        const issues = await page.evaluate((count) => {
+        const issues = await page.evaluate(async ({count, id, initials}) => {
           const problems = [];
           if (!document.querySelector(".case-notes .cite"))
             problems.push("missing context");
@@ -72,9 +74,23 @@ try {
           if (document.querySelector('[aria-controls="record-evidence"]') ||
               !(peers.compareDocumentPosition(document.querySelector(".record-tools")) & Node.DOCUMENT_POSITION_FOLLOWING))
             problems.push("unexpected quick navigation");
-          for (const peer of peers.querySelectorAll("li a")) {
-            if (!peer.querySelector(".brand img, .peer-initials")) problems.push("missing mark");
-          }
+          const checkMark = async (container, key) => {
+            if (!key) return problems.push("missing record ID");
+            if (initials.includes(key)) {
+              if (!container.querySelector(".brand.initials")?.textContent.trim())
+                problems.push("missing initials " + key);
+            } else {
+              const logo = container.querySelector(".brand.official img");
+              if (!logo) return problems.push("missing logo " + key);
+              // A lazy peer may be several screens below the mobile viewport.
+              logo.loading = "eager";
+              try { await logo.decode(); }
+              catch { problems.push("broken logo " + key); }
+            }
+          };
+          await checkMark(document.querySelector(".case-cover .identity"), id);
+          for (const peer of peers.querySelectorAll("li a"))
+            await checkMark(peer, peer.href.match(/SG-\d+/)?.[0]);
           if ([...refs].some(link => link.target !== "_blank" || !link.relList.contains("noopener")))
             problems.push("citation replaces story");
           // Catch a script intercepting the publisher link without opening a real tab.
@@ -88,7 +104,7 @@ try {
             ref.click();
           }
           return [...new Set(problems)];
-        }, sources.length);
+        }, {count:sources.length, id, initials});
         if (issues.length) failures.push([id, width, issues]);
       }
       console.log(width, records.length, "pages checked");

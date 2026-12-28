@@ -56,11 +56,17 @@ test("First paint, compact timeline and full records show the same harm score an
     const last = rated.at(-1)?.band;
     const band = first === last ? first : first + " to " + last.toLowerCase();
     const summary =
-      score ||
-      (rated.length
-        ? `${band} (${rated.length} of ${sorted.length} groups rated)`
-        : "Unknown");
+      record.status === "Reported"
+        ? "Not rated"
+        : score ||
+          (rated.length
+            ? `${band} (${rated.length} of ${sorted.length} groups rated)`
+            : "Unknown");
     assert(item.includes("Potential harm · " + summary));
+    assert.equal(
+      item.includes('class="report-label"'),
+      record.status === "Reported",
+    );
     assert.doesNotMatch(item, /class="tag/);
     if (complete) assert(item.includes("Potential harm · " + score));
     if (!record.disclosed) continue;
@@ -75,6 +81,10 @@ test("First paint, compact timeline and full records show the same harm score an
       );
     const html = render(row);
     assert.equal(html, render(record));
+    assert.equal(
+      html.includes('class="report-label"'),
+      record.status === "Reported",
+    );
     assert(html.includes('href="' + incidentPath(record) + '"'));
     assert(
       html
@@ -93,6 +103,7 @@ test("Insufficient information never becomes zero or a low rating", () => {
   const r = {
     ...records[0],
     id: "SG-999999",
+    status: "Confirmed",
     disclosed: "2026-12-19",
     title: "A & B <report>",
     organisation: "A <company>",
@@ -103,4 +114,29 @@ test("Insufficient information never becomes zero or a low rating", () => {
   assert.match(html, /A &amp; B &lt;report&gt;/);
   assert.match(html, /Potential harm<\/span> Unknown/);
   assert.doesNotMatch(html, /0\/100|>Low</);
+});
+
+test("Reported cards explain the uncertainty even before a short summary is written", () => {
+  const r = timelineRow(records.find((r) => r.id === "SG-0066"));
+  for (const markup of [
+    story(r, {}),
+    heading([r], "", [{ record: r, date: r.disclosed }]),
+  ]) {
+    assert.match(markup, /Reported<\/span>/);
+    assert.match(
+      markup,
+      /Whether Singapore travellers were affected remains unclear/,
+    );
+    assert.match(markup, /Not rated/);
+  }
+  const next = {
+    ...r,
+    title: "Another report",
+    summary: "Evidence <pending> for the affected service.",
+  };
+  assert.match(story(next, {}), /Evidence &lt;pending&gt;/);
+  assert.match(
+    heading([next], "", [{ record: next, date: r.disclosed }]),
+    /Evidence &lt;pending&gt;/,
+  );
 });

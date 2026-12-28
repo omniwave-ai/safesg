@@ -143,6 +143,7 @@ function checkRelease(previous, current, edition, files, verified) {
       "data/incident-context.json",
       "data/publishers.json",
       "src/brands.json",
+      "src/mark-reviews.json",
     ])
       allowed.add(file);
   }

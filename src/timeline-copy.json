@@ -17,11 +17,11 @@
   "Robinsons warns loyalty customers about possible exposure at Yotpo": {
     "headline": "Robinsons warns loyalty members their data may have been exposed at Yotpo",
     "caption": "The breach at Yotpo may have exposed members’ contact and order details",
-    "recent": "Loyalty members’ contact and order details may have been exposed"
+    "recent": "A breach at loyalty provider Yotpo may have exposed members’ contact and order details."
   },
   "Drinkies.sg breach may affect about 38,000 people": {
     "caption": "The company could not confirm whether the download included personal data",
-    "recent": "About 38,000 people may be affected. Personal data exposure is unconfirmed."
+    "recent": "Someone downloaded files from cloud storage. The operator could not confirm whether they included personal data."
   },
   "Booking system breach affects about 80,000 Chan Brothers customers": {
     "caption": "Customer data was taken from a provider’s booking system",
@@ -58,5 +58,68 @@
   },
   "Recruitment agency undertaking covers candidate and employee records": {
     "caption": "Ransomware affected candidate and employee records"
+  },
+  "Student accommodation operator reports access to its Campus website database": {
+    "recent": "Someone accessed the Campus website database. Which personal details they viewed remains unclear."
+  },
+  "YMCA investigates possible exposure through Youth For Causes portal": {
+    "recent": "Someone entered the Youth For Causes portal. YMCA could not establish whether they saw or copied participant data."
+  },
+  "Fashion retailer warns customers about possible access to sales records": {
+    "recent": "The retailer warned that delivery addresses and purchase details may have been exposed."
+  },
+  "AIC flags possible access to care planning staff details": {
+    "recent": "Staff names, NRIC numbers and contact details may have been accessed. AIC found no sign of patient data exposure."
+  },
+  "CARA app members warned of possible data exposure": {
+    "recent": "Unauthorised CARA notifications raised concerns about member IDs and contact details. The agency ruled out NRIC numbers."
+  },
+  "MUIS confirms Avelogic payroll incident affecting mosques and madrasahs": {
+    "recent": "The payroll system held employee records. How much personal information anyone accessed remains unclear."
+  },
+  "Authorities investigate possible exposure of school data": {
+    "recent": "The school operator restored its systems. Claims that someone took student records remain unverified."
+  },
+  "PCF Sparkletots reports access to part of its pupil management system": {
+    "recent": "A compromised LittleLives account gave access to part of the pupil system. PCF ruled out exposure of photos and bank details."
+  },
+  "Travelite ransomware attack puts employee and customer information at possible risk": {
+    "recent": "Ransomware hit servers holding staff and customer data. The company did not say which records were affected."
+  },
+  "Aspial Lifestyle reports app data taken, with customer exposure still uncertain": {
+    "recent": "Someone took app user information. Aspial was still checking whether it included customer records."
+  },
+  "Mustafa investigates reports of exposed personal details": {
+    "recent": "Journalists saw files with names, NRIC numbers and addresses. Their link to Mustafa remains unverified."
+  },
+  "Rolex Singapore warns customers their personal details may have been taken": {
+    "recent": "A customer notice warned that contact details and partial ID numbers may have been taken."
+  },
+  "MoneyMax investigates possible access to personal data on its servers": {
+    "recent": "An intruder reached servers holding personal data. MoneyMax was still checking whether anyone viewed those records."
+  },
+  "iChange investigates possible access to customer information": {
+    "recent": "Someone accessed database systems without permission. Access to customer records remains unconfirmed."
+  },
+  "Ransomware blocked access to Axxis systems likely to hold personal data": {
+    "recent": "Ransomware blocked access to servers likely to hold personal data. The PDPC considered theft unlikely."
+  },
+  "Wego tells customers someone viewed hotel booking records": {
+    "recent": "Wego said an intruder viewed hotel guests’ contact details and stay dates. Whether Singapore travellers were affected remains unclear."
+  },
+  "Website intrusion put volunteer details at risk": {
+    "recent": "A website intrusion put 550 volunteers’ details at risk. Investigators found no evidence that visitors accessed them."
+  },
+  "Attackers took control of Singtel subscriber accounts": {
+    "recent": "Attackers took control of 17 subscriber accounts. Singtel found no evidence that they took data."
+  },
+  "Carousell account takeovers put user information at risk": {
+    "recent": "Intruders could reach personal information in hijacked accounts. Which details they viewed remains unclear."
+  },
+  "Nikkei says ransomware hit a server that may have held customer information": {
+    "recent": "Ransomware hit a server at Nikkei’s Singapore subsidiary. Nikkei could not confirm whether it held customer details."
+  },
+  "R&B Tea warns members about access to a customer system": {
+    "recent": "A service provider’s breach may have exposed members’ contact details and encrypted passwords."
   }
 }

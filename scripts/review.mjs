@@ -1,3 +1,4 @@
+import { verifyMarks } from "./verify-marks.mjs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { records, release, mergedRecords, merges } from "./load.mjs";
@@ -10,6 +11,7 @@ import {
   checkResearchScope,
 } from "./compare.mjs";
 import { checkHarmChange } from "./harm-release.mjs";
+await verifyMarks(records);
 const base = process.argv[2];
 assert(/^[a-f0-9]{40}$/.test(base), "Provide the full base commit SHA");
 assert(
@@ -137,6 +139,18 @@ if (strict) {
       prior("data/notice-requests.json", []),
       read("data/notice-requests.json"),
     );
+    const oldReviews = prior("src/mark-reviews.json", {});
+    const reviewsByName = read("src/mark-reviews.json");
+    for (const name of new Set([
+      ...Object.keys(oldReviews),
+      ...Object.keys(reviewsByName),
+    ]))
+      if (!touched.some((r) => r.organisation === name))
+        assert.deepEqual(
+          reviewsByName[name],
+          oldReviews[name],
+          "Unrelated mark review " + name,
+        );
     const oldNotices = prior("data/notices.json", {});
     for (const host of oldHosts)
       assert(hosts.includes(host), "Removed publisher");

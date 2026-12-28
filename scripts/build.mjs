@@ -1,3 +1,4 @@
+import { verifyMarks } from "./verify-marks.mjs";
 import { homeReading, readerIntro } from "../src/register-links.js";
 import { collections } from "../src/collections.js";
 import { collectionHTML } from "./web-pages.mjs";
@@ -146,6 +147,7 @@ const write = (p, t) => fs.writeFileSync(dir + p, t);
 fs.mkdirSync(dir + "api/v2", { recursive: true });
 const notesHash=publishNotes(records,release,notes,write);
 const harm = publishHarm(write, records, release);
+console.log("Organisation marks", await verifyMarks(records));
 const logos = JSON.parse(read("src/brands.json"));
 // Keep the welcome message in sync with each published register.
 const recentDisclosures = records
@@ -184,7 +186,7 @@ const marks = {};
 fs.mkdirSync(dir + "marks", { recursive: true });
 for (const [name, { icon, dark }] of Object.entries(logos)) {
   const [, mime, body] = icon.match(
-    /^data:image\/(png|x-icon|jpeg);base64,(.+)$/,
+    /^data:image\/(png|x-icon|jpeg|webp);base64,(.+)$/,
   );
   const bytes = Buffer.from(body, "base64");
   const path =

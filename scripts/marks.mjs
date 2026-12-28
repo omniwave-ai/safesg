@@ -1,4 +1,5 @@
 import { records, release } from "./load.mjs";
+import reviews from "../src/mark-reviews.json" with { type: "json" };
 import icons from "../src/brands.json" with { type: "json" };
 import { tableCSV, shift } from "../src/model.js";
 
@@ -35,6 +36,9 @@ process.stdout.write(
       "related_names",
       "latest_disclosure",
       "review_group",
+      "reviewed",
+      "reason",
+      "needs_review",
     ],
     ...entries.map(([name, r]) => [
       name,
@@ -42,6 +46,11 @@ process.stdout.write(
       [...r.related].join(" | "),
       r.date,
       ["Last 365 days", "Earlier disclosures", "PDPC only"][r.priority],
+      reviews[name]?.reviewed || "",
+      reviews[name]?.reason || "",
+      r.ids.some((id) => !reviews[name]?.incidents?.includes(id))
+        ? "yes"
+        : "no",
     ]),
   ]),
 );

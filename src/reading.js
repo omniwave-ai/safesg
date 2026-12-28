@@ -21,6 +21,11 @@ export function resetButton(id = "reset") {
 export function brand(r, { eager = false, library = icons } = {}) {
   const name = r.organisation;
   const mark = Object.hasOwn(library, name) && library[name];
+  if (!mark && r.id) {
+    const initials = name.replace(/^The /i, "").match(/[\p{L}\p{N}]+/gu)
+      ?.slice(0, 2).map(word => Array.from(word)[0]).join("").toUpperCase();
+    return `<span class="brand initials" aria-hidden="true">${esc(initials || "·")}</span>`;
+  }
   return mark
     ? `<span class="brand official${mark.dark ? " reversed" : ""}" aria-hidden="true"><img width="30" height="30" loading="${eager || mark.icon.startsWith("data:") ? "eager" : "lazy"}" decoding="async" alt="" src="${esc(mark.icon)}"></span>`
     : "";

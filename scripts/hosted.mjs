@@ -478,13 +478,13 @@ try {
     for (const [i, x] of highlights(records, release.through).entries()) {
       const a = links.nth(i);
       assert.equal(await a.getAttribute("href"), "/incidents/" + x.record.id);
-      assert.equal(await a.locator(".recent-status").count(), 0);
+      assert.equal(await a.locator(".report-label").count(), x.record.status === "Reported" ? 1 : 0);
       assert.equal(
         await a.locator("time").innerText(),
         format(x.record.disclosed, false),
       );
       assert((await a.locator(".recent-effect").innerText()).trim());
-      const score = timelineScore(x.record) || "Unknown";
+      const score = x.record.status === "Reported" ? "Not rated" : timelineScore(x.record) || "Unknown";
       assert.equal(await a.locator(".recent-rating").count(), 1);
       assert.equal(await a.locator(".recent-rating").textContent(), "Potential harm " + score);
     }

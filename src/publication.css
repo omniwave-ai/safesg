@@ -516,3 +516,27 @@ h2 {
   line-height: 1.55;
 }
 .quarterly-invite a {font-weight:630;white-space:nowrap;margin-right:6px}
+
+.brand.initials {
+  border-radius: 8px;
+  background: #eaf0f7;
+  color: #405878;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+.report-label {
+  display: inline-block;
+  vertical-align: .08em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: #754700;
+  background: #fff2d4;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 620;
+  white-space: nowrap;
+}
+.recent-effect .report-label {
+  margin-right: 3px;
+}

@@ -141,11 +141,11 @@ Use the unlinked filter to find research leads. Assess the event before legal li
 
 Find an earlier notice for an incident with a regulatory publication alone, verify the date of a customer notice, or improve accessibility with a regression test. A full fork should remain usable without paid services. Keep raw material, inboxes and local collector state outside the public history.
 
-## Contribute an organisation mark
+## Verify organisation marks before publication
 
-Run `node scripts/marks.mjs > marks-to-review.csv` after installing dependencies. It lists organisations still shown as text, with recent disclosures first. Keep the generated worklist local. Check the exact entity, service and period against the incident sources. Supply an official website or app listing, a link to the original artwork and any usage conditions. A new owner of a former domain may be unrelated.
+Run `node scripts/marks.mjs > .local/marks-to-review.csv` after adding incidents. It lists organisations without verified artwork, with recent disclosures first. Check every new match in the register and review rows marked `yes`, including repeat appearances under an earlier exception. Keep the generated worklist local. Check the exact entity, service and period against the incident sources. Supply an official website or app listing, a link to the original artwork and any usage conditions. A new owner of a former domain may be unrelated.
 
-For approved artwork, add a local PNG, JPEG, WebP or ICO data URI to `src/brands.json` keyed by the exact organisation. Include the HTTPS asset URL in `source` and the publisher page in `page` if different. Use `dark` only for a white mark that needs contrast. Run the site checks and inspect its size on mobile. Keep uncertain names as plain text. Third-party marks are excluded from the open licences.
+For approved artwork, add a local PNG, JPEG, WebP or ICO data URI to `src/brands.json` keyed by the exact organisation. Include the HTTPS asset URL in `source` and the publisher page in `page` if different. Use `dark` only for a white mark that needs contrast. Run the site checks and inspect its size on mobile. When artwork cannot be verified, record the exact name, incident IDs, review date and reason in `src/mark-reviews.json`. The reader shows neutral initials. Remove that entry when adding an official mark. Release review and build both reject missing decisions, stale exceptions, unsafe source URLs and unreadable artwork. Third-party marks are excluded from the open licences.
 
 ## Check what a reader can act on
 

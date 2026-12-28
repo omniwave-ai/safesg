@@ -590,7 +590,7 @@ try {
     )
       assert.equal(
         await p.locator(".story .brand img").count(),
-        list(365).slice(0, 25).filter(brand).length,
+        list(365).slice(0, 25).filter(r => brand(r).includes("<img")).length,
       );
     assert.equal(await p.locator(".plot .day").count(), monthly.length);
     await fit();
@@ -1018,7 +1018,7 @@ try {
         ]),
       );
     for (const [id, marked] of displayed)
-      assert.equal(marked, !!brand(records.find((r) => r.id === id)));
+      assert.equal(marked, brand(records.find((r) => r.id === id)).includes("<img"));
     await p
       .locator(".data-link img")
       .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
