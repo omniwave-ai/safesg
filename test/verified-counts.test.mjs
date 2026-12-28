@@ -2765,3 +2765,30 @@ test("Tat Hong’s undertaking dates the attack and regulator notification to th
   for (const key of ["uuid", "profile", "regulatory", "impact", "geography"])
     assert.deepEqual(row[key], before.get(id)[key]);
 });
+
+test("Minmed follow-up and two reported SGX filings preserve earlier records", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-25.6");
+  const after = snapshot("2026-12-25.7");
+  assert.equal(after.size, before.size + 3);
+  for (const [key, prior] of before) assert.deepEqual(after.get(key), prior, key);
+  const minmed = after.get("SG-0058");
+  assert.equal(minmed.status, "Confirmed");
+  assert.equal(minmed.disclosed, "2026-11-11");
+  assert.equal(minmed.notified, "2026-11-16");
+  const update = minmed.sources.find((s) => s.url === minmed.citations.notified);
+  assert.equal(update.publisher, "The Straits Times");
+  assert.equal(update.date_basis, "Page updated");
+  assert.equal(update.published, minmed.notified);
+  assert.equal(minmed.impact, null);
+  for (const key of ["SG-0059", "SG-0060"]) {
+    const row = after.get(key);
+    assert.equal(row.status, "Reported");
+    assert.equal(row.profile.facts.uncertain, true);
+    assert.deepEqual(row.information, []);
+    assert.equal(row.impact, null);
+  }
+});

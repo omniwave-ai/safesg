@@ -1,0 +1,93 @@
+{
+  "id": "SG-0058",
+  "uuid": "af1acb0e-e003-4815-a6c6-e14ba76d8a89",
+  "organisation": "Minmed Group",
+  "related": [
+    "Minmed"
+  ],
+  "sector": "Healthcare",
+  "title": "Minmed confirms personal data was affected in teleconsultation and screening incident",
+  "summary": "Minmed reported a security incident on 11 November. In a 16 November email to affected users, it listed names, NRIC numbers, dates of birth, gender, nationality, ethnic group, email addresses, mobile numbers and postal addresses. Minmed said clinical records were unaffected.",
+  "status": "Confirmed",
+  "category": "Cybersecurity incident",
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Email addresses",
+    "Contact details",
+    "Addresses"
+  ],
+  "impact": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": "2026-11-16",
+  "disclosed": "2026-11-11",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/minmed-cybersecurity-data-breach-healthcare-6542761",
+      "published": "2026-11-11",
+      "role": "Original investigation",
+      "scope": "Minmed identified a standalone system supporting teleconsultations and health screenings in its public statement."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services",
+      "published": "2026-11-16",
+      "date_basis": "Page updated",
+      "role": "Original investigation",
+      "scope": "The 16 November update cites Minmed’s email to affected users and identifies the personal details involved. The original report appeared on 11 November."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services"
+  },
+  "citations": {
+    "disclosed": "https://www.channelnewsasia.com/singapore/minmed-cybersecurity-data-breach-healthcare-6542761",
+    "notified": "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services"
+  },
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services",
+    "basis": "The system supported Minmed’s Singapore services. The company did not give a user count or a breakdown by residence.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Minmed excluded clinical records. The notice did not establish whether anyone downloaded the personal information.",
+        "source": "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services",
+    "information_source": "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  }
+}

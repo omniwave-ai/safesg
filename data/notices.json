@@ -453,5 +453,41 @@
       "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
       "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
     ]
+  },
+  "SG-0058": {
+    "reviewed": "2026-12-28",
+    "stage": "Direct notice",
+    "who": "The notice concerned users of Minmed’s teleconsultation and health screening system.",
+    "what": "Minmed excluded clinical records. The notice did not establish whether anyone downloaded the personal information.",
+    "action": "If someone quotes your NRIC number or appointment details, end the call and contact the clinic using its published number.",
+    "help": null,
+    "sources": [
+      "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services",
+      "https://www.channelnewsasia.com/singapore/minmed-cybersecurity-data-breach-healthcare-6542761"
+    ]
+  },
+  "SG-0059": {
+    "reviewed": "2026-12-28",
+    "stage": "Public statement",
+    "who": "Travelite held both employee and customer information on its systems.",
+    "what": "The filing identifies personal data on the systems but does not establish exposure of any particular record.",
+    "action": "If you receive a request to update payroll or payment details, check it with Travelite through a contact you already know.",
+    "help": null,
+    "sources": [
+      "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/803090_240512%20Travelite%20Annc%20-%20Cybersecurity%20Incident.pdf",
+      "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/"
+    ]
+  },
+  "SG-0060": {
+    "reviewed": "2026-12-28",
+    "stage": "Public statement",
+    "who": "The company has not identified which customers, if any, had personal data exposed.",
+    "what": "Aspial confirmed extraction of app user information without identifying individual data fields.",
+    "action": "Verify unexpected requests for personal or financial details directly with Aspial Lifestyle using its official contact channels.",
+    "help": null,
+    "sources": [
+      "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf",
+      "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/0f5059579fcfddcdd024bdfceae726e5ce77f0807e89ae176e4dc1095bd369ea"
+    ]
   }
 }

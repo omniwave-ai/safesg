@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-25.6",
+  "basis_edition": "2026-12-25.7",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -6777,6 +6777,44 @@
           "sources": [
             0
           ]
+        }
+      ]
+    },
+    "SG-0058": {
+      "revision": "4cc7aa5381894f4af5324c87c950b5f232f158b2db0f444668e69e0fc8d07f6e",
+      "groups": [
+        {
+          "group": "Users whose identity numbers and personal details were accessed",
+          "score": 79,
+          "sources": [
+            1
+          ]
+        }
+      ]
+    },
+    "SG-0059": {
+      "revision": "324a9a411d7f360eeb39bb258c766a6af921a98eef33bf90ac37edb15b49f831",
+      "groups": [
+        {
+          "group": "Employees and customers whose personal data was stored on systems hit by ransomware",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0060": {
+      "revision": "5d0d169958363bd84f19fed84186e4b3c755fd1f9f1c75c833f4315e35a2a47c",
+      "groups": [
+        {
+          "group": "App users whose personal information may have been extracted",
+          "score": null,
+          "sources": [
+            1
+          ],
+          "gap": "exposure"
         }
       ]
     }

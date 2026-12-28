@@ -1,0 +1,82 @@
+{
+  "id": "SG-0059",
+  "uuid": "7fafbb1e-5dcf-428f-a133-91b1214d0e53",
+  "organisation": "Travelite Holdings",
+  "related": [
+    "Travelite"
+  ],
+  "sector": "Retail",
+  "title": "Travelite ransomware attack puts employee and customer information at possible risk",
+  "summary": "Travelite said ransomware hit servers and systems that held employee and customer personal data. It disconnected some systems and began restoring them. The company did not say which personal records, if any, were accessed, encrypted or copied.",
+  "status": "Reported",
+  "category": "Ransomware",
+  "information": [],
+  "impact": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": "2024-05-12T21:53:16+08:00",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Travelite Holdings",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/",
+      "published": "2024-05-12",
+      "role": "Issuer filing",
+      "scope": "SGX records the date and time of the public announcement."
+    },
+    {
+      "publisher": "Travelite Holdings",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/803090_240512%20Travelite%20Annc%20-%20Cybersecurity%20Incident.pdf",
+      "published": "2024-05-12",
+      "role": "Issuer filing",
+      "scope": "Travelite identified the systems attacked and the information stored on them. It was still assessing the effects of the attack."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Malware",
+    "asset": "Server",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/803090_240512%20Travelite%20Annc%20-%20Cybersecurity%20Incident.pdf"
+  },
+  "citations": {
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/"
+  },
+  "geography": {
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/803090_240512%20Travelite%20Annc%20-%20Cybersecurity%20Incident.pdf",
+    "basis": "The Singapore company notified the PDPC. The filing gives no count or location for the employees or customers whose details were stored.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The filing identifies personal data on the systems but does not establish exposure of any particular record.",
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/803090_240512%20Travelite%20Annc%20-%20Cybersecurity%20Incident.pdf"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/803090_240512%20Travelite%20Annc%20-%20Cybersecurity%20Incident.pdf",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

@@ -18720,5 +18720,77 @@
         "text": "NHG Health and Synapxe disabled the account involved and took the surveys offline. They reported the incident to the police, the Cyber Security Agency of Singapore and the Personal Data Protection Commission."
       }
     ]
+  },
+  "SG-0058": {
+    "revision": "4cc7aa5381894f4af5324c87c950b5f232f158b2db0f444668e69e0fc8d07f6e",
+    "uuid": "af1acb0e-e003-4815-a6c6-e14ba76d8a89",
+    "facts": [
+      {
+        "kind": "signal",
+        "text": "Minmed first identified the system involved on 11 November. It supported both remote consultations and health screenings. The initial statement left the extent of the incident open.",
+        "url": "https://www.channelnewsasia.com/singapore/minmed-cybersecurity-data-breach-healthcare-6542761",
+        "locator": "CNA, 11 November statement"
+      },
+      {
+        "kind": "finding",
+        "text": "Five days later, Minmed emailed affected users. The email listed identity and contact details, including NRIC numbers and dates of birth. Minmed said clinical records were unaffected.",
+        "url": "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services",
+        "locator": "The Straits Times, 16 November update, paragraphs 2–3"
+      },
+      {
+        "kind": "unknown",
+        "text": "The published account of the email gives no total for the number of users affected.",
+        "url": "https://www.straitstimes.com/singapore/healthcare-group-minmed-reports-cybersecurity-incident-affecting-teleconsultation-screening-services",
+        "locator": "The Straits Times, 16 November update"
+      }
+    ]
+  },
+  "SG-0059": {
+    "revision": "324a9a411d7f360eeb39bb258c766a6af921a98eef33bf90ac37edb15b49f831",
+    "uuid": "7fafbb1e-5dcf-428f-a133-91b1214d0e53",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "Travelite said the systems hit by ransomware held employee and customer records alongside product pricing and financial information.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/803090_240512%20Travelite%20Annc%20-%20Cybersecurity%20Incident.pdf",
+        "locator": "SGX announcement, paragraphs 1–2"
+      },
+      {
+        "kind": "response",
+        "text": "The group took some systems offline and called in its IT provider and a cybersecurity specialist to help restore them.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/803090_240512%20Travelite%20Annc%20-%20Cybersecurity%20Incident.pdf",
+        "locator": "SGX announcement, paragraph 4"
+      },
+      {
+        "kind": "unknown",
+        "text": "Travelite was still assessing the impact. Its account of what the systems held leaves open whether anyone saw or copied personal records.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/442ALTNPRJB0LD4T/803090_240512%20Travelite%20Annc%20-%20Cybersecurity%20Incident.pdf",
+        "locator": "SGX announcement, paragraphs 2–3"
+      }
+    ]
+  },
+  "SG-0060": {
+    "revision": "5d0d169958363bd84f19fed84186e4b3c755fd1f9f1c75c833f4315e35a2a47c",
+    "uuid": "ea526544-22f0-4de8-b7ab-c50f70338dcb",
+    "facts": [
+      {
+        "kind": "signal",
+        "text": "Aspial noticed signs of possible unauthorised access around 12 December. Preliminary findings reached the company on 17 December.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf",
+        "locator": "SGX announcement, paragraph 1"
+      },
+      {
+        "kind": "finding",
+        "text": "The investigation established that someone had taken information about applications and their users. Aspial had yet to establish whether this included customer personal data.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf",
+        "locator": "SGX announcement, paragraph 1"
+      },
+      {
+        "kind": "response",
+        "text": "Aspial brought in external cybersecurity specialists and urged people to be cautious about unexpected requests for personal or financial details.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf",
+        "locator": "SGX announcement, paragraphs 2–4"
+      }
+    ]
   }
 }

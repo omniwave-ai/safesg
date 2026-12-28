@@ -1,0 +1,82 @@
+{
+  "id": "SG-0060",
+  "uuid": "ea526544-22f0-4de8-b7ab-c50f70338dcb",
+  "organisation": "Aspial Lifestyle",
+  "related": [
+    "Aspial Lifestyle Limited"
+  ],
+  "sector": "Retail",
+  "title": "Aspial Lifestyle reports app data taken, with customer exposure still uncertain",
+  "summary": "Aspial Lifestyle detected unusual activity around 12 December. On 17 December it learned that someone had extracted information about its applications and their users. The company was still investigating whether the data included customers’ personal information.",
+  "status": "Reported",
+  "category": "Unauthorised access",
+  "information": [],
+  "impact": null,
+  "occurred": null,
+  "discovered": null,
+  "notified": null,
+  "disclosed": "2026-12-21T07:24:48+08:00",
+  "regulatory": null,
+  "sources": [
+    {
+      "publisher": "Aspial Lifestyle",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/0f5059579fcfddcdd024bdfceae726e5ce77f0807e89ae176e4dc1095bd369ea",
+      "published": "2026-12-21",
+      "role": "Issuer filing",
+      "scope": "SGX records the date and time of the public announcement."
+    },
+    {
+      "publisher": "Aspial Lifestyle",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf",
+      "published": "2026-12-21",
+      "role": "Issuer filing",
+      "scope": "The issuer confirmed extraction of application and user information and left the extent of customer personal data involvement open."
+    }
+  ],
+  "updates": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf"
+  },
+  "citations": {
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/0f5059579fcfddcdd024bdfceae726e5ce77f0807e89ae176e4dc1095bd369ea"
+  },
+  "geography": {
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf",
+    "basis": "The Singapore issuer did not report a user count or identify where the users lived.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Aspial confirmed extraction of app user information without identifying individual data fields.",
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf"
+      },
+      "uncertain": true
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/916659_2026-12-20-ALL-Cybersecurity%20Incident.pdf",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}
