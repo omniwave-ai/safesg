@@ -20,6 +20,9 @@ const definitions = [
     pair: ["SG-0057", "SG-0013"],
     compare: (a, b) =>
       `The ${link(a, "NHG Health customer service system")} held chronic disease codes alongside contact details. NHG Health said the intruder did not access patient medical records. At the ${link(b, "Agency for Integrated Care")}, the notice concerned possible access to staff information. The agency found no indication that patient data was affected.`,
+    audience: "healthcare teams",
+    question:
+      "If someone accessed a support account, which logs would show whether they opened a patient record?",
     rule: "Includes records classified under Healthcare, including incidents involving staff. A sector label alone cannot tell us whose details were involved.",
   },
   {
@@ -34,6 +37,9 @@ const definitions = [
     pair: ["SG-0050", "SG-3353"],
     compare: (a, b) =>
       `For some former ${link(a, "Seedly users")} who linked financial accounts, the exposed data included balances and transactions. A different kind of financial history travelled on a ${link(b, "Manulife adviser’s lost drive")}. Files relating to 104 people included medical reports and insurance claims.`,
+    audience: "financial services teams",
+    question:
+      "Can you trace where advisers store copies of client documents after an application closes?",
     rule: "Includes organisations classified under Finance. The records distinguish the loss of a device from confirmed access to its files.",
   },
   {
@@ -48,6 +54,9 @@ const definitions = [
     pair: ["SG-2027", "SG-2033"],
     compare: (a, b) =>
       `In ${link(a, "April 2024")}, the Ministry of Education emailed about 67,000 parents and 22,000 staff after someone accessed its provider’s portal. The number of records viewed remains unclear. In ${link(b, "August")}, a separate incident affected about 13,000 students. The ministry later said about one in six lost some data.`,
+    audience: "schools",
+    question:
+      "How would you count affected students if some use more than one device?",
     rule: "Includes records classified under Education. A school and its service provider may appear together in a single record.",
   },
   {
@@ -62,6 +71,9 @@ const definitions = [
     pair: ["SG-0032", "SG-0035"],
     compare: (a, b) =>
       `${link(a, "COURTS")} found no evidence that anyone downloaded or published the affected data. In the ${link(b, "Olam incident")}, an intruder copied files containing information about 42,351 people. The difference matters when assessing the risk to people after services resume.`,
+    audience: "incident responders",
+    question:
+      "What evidence would distinguish files that someone encrypted from files they also copied?",
     rule: "Includes incidents classified as ransomware. Encryption alone does not establish that someone copied personal information.",
   },
   {
@@ -76,6 +88,9 @@ const definitions = [
     pair: ["SG-0020", "SG-0027"],
     compare: (a, b) =>
       `The ${link(a, "Singapore Airlines notice")} concerned bookings held by Amadeus. A smaller group of bookings may also have exposed travel document details. The ${link(b, "Singapore Land Authority notice")} identified IBM’s role in land registration systems and reported exposure of identity numbers and addresses.`,
+    audience: "service owners",
+    question:
+      "Which records does each provider hold, and how quickly could it identify people affected by a breach?",
     rule: "Includes records with a named provider and a cited service relationship. Each incident appears once. Naming a provider does not assign fault, and multiple notices can describe one event.",
   },
   {
@@ -91,6 +106,9 @@ const definitions = [
     pair: ["SG-0031", "SG-0032"],
     compare: (a, b) =>
       `The PDPC published a voluntary undertaking for ${link(a, "Cycle & Carriage Industries")} after an intruder downloaded customer information. In the ${link(b, "COURTS case")}, the commission imposed a financial penalty. The original publications below set out the circumstances of each outcome.`,
+    audience: "compliance teams",
+    question:
+      "Which changes did each organisation make before the PDPC published its decision or undertaking?",
     rule: "Grouped by PDPC publication year. Counts describe incident records with published outcomes. A single publication can cover more than one incident.",
   },
   {
@@ -105,6 +123,9 @@ const definitions = [
     pair: ["SG-0001", "SG-0004"],
     compare: (a, b) =>
       `${link(a, "Parking.sg")} reported access to 47,820 sessions involving 38,679 vehicle numbers. ${link(b, "Changi Airport Group")} reported about 1.7 million passengers and did not establish a Singapore resident count in the cited sources. Adding the two headline figures would mix sessions and people.`,
+    audience: "researchers",
+    question:
+      "How would the comparison change if you counted only incidents with a known disclosure date?",
     rule: "Uses the public disclosure date where known and the PDPC publication date otherwise. An incident listed in 2026 may have happened earlier.",
   },
 ];
@@ -165,7 +186,8 @@ function comparison(d, rows, related) {
     : "with a known disclosure date";
   return `<div class="collection-analysis"><div>
  ${pair.every(Boolean) ? `<h2>${esc(d.heading)}</h2><p>${d.compare(...pair)}</p>` : ""}
- <p class="collection-note">${esc(d.rule)} <a href="/methodology">Methodology</a></p></div>
+ <p class="collection-note">${esc(d.rule)} <a href="/methodology">Methodology</a></p>
+ <details class="collection-question"><summary>For ${esc(d.audience)}</summary><p>${esc(d.question)}</p></details></div>
  <aside><a href="#records"><strong>${rows.length}</strong> incident records ↓</a>
  <p>${count} ${label}</p>
  ${related ? `<a href="${related.path}">${related.name} · ${related.count} shared ${related.count === 1 ? "record" : "records"} →</a>` : ""}</aside></div>`;

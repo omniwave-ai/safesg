@@ -1,13 +1,30 @@
 /* Without JS the sections remain readable in the regular article flow. */
 .record-tools {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+html:not(.copy-enabled) .record-tools button {
   display: none;
 }
-.copy-enabled .record-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 16px;
-  margin: -3px 0 10px;
-  border-bottom: 1px solid var(--line);
+.detail .record-tools .record-citation {
+  margin: 0;
+}
+.detail .record-tools .record-citation summary {
+  width: fit-content;
+  padding-block: 13px;
+  font-size: var(--label-size);
+  font-weight: 550;
+  color: var(--blue);
+}
+.detail .record-tools .record-citation[open] {
+  padding-bottom: 12px;
+}
+.record-tools .downloads {
+  margin: 0;
+}
+.record-tools .downloads a {
+  display: inline-block;
+  padding-block: 10px;
 }
 .record-tools button {
   height: auto;
@@ -21,6 +38,7 @@
   box-shadow: none;
   background: none;
 }
+.record-tools summary:hover,
 .record-tools button:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -29,7 +47,6 @@
   display: none;
 }
 .record-tools .link-result {
-  flex: 1 0 100%;
   min-width: 0;
   font-size: var(--meta-size);
   color: var(--muted);
@@ -48,11 +65,11 @@
   scroll-margin-top: 24px;
 }
 #record-evidence ol,
-#record-corrections ul {
+.revisions ul {
   padding-inline-start: 22px;
 }
 #record-evidence li + li,
-#record-corrections li + li {
+.revisions li + li {
   margin-top: 12px;
 }
 #record-evidence li > a,

@@ -259,3 +259,20 @@ body main .collection-page .collection-group li > a {
     padding: 4px 0;
   }
 }
+.collection-question {
+  margin-top: 12px;
+}
+.collection-question summary {
+  width: fit-content;
+  padding-block: 8px;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+}
+.collection-question summary:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+.collection-question p {
+  margin-top: 0;
+}

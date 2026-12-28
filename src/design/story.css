@@ -76,7 +76,7 @@ body:is([data-view="incident"], [data-view="organisation"]) .story-plate {
 body[data-view="incident"]
   .detail
   > .case-cover
-  ~ :is(.story-split, .record-tools) {
+  ~ .story-split {
   max-width: none;
   width: 100%;
   margin-inline: 0;
@@ -106,6 +106,13 @@ body[data-view="incident"] .detail .story-split h2 {
   font-size: clamp(22px, 2vw, 26px);
   line-height: 1.2;
 }
+body[data-view="incident"] .detail .story-split .case-notes h2 {
+  margin-bottom: 10px;
+  text-wrap: pretty;
+}
+body[data-view="incident"] .detail .story-split .case-notes p + h2 {
+  margin-top: 24px;
+}
 body[data-view="incident"] .detail .story-split .reader {
   box-shadow: none;
   background: none;
@@ -128,7 +135,7 @@ body[data-view="incident"] .detail .market-summary > div:not(.scope-label) {
   font-weight: 500;
   margin: 0 0 8px;
 }
-body[data-view="incident"] .detail .market-summary .story-amount {
+body[data-view="incident"] .detail :is(.ip-card,.story-population) .market-summary .story-amount {
   display: block;
   font:
     normal clamp(36px, 3.65vw, 50px)/1.12 Georgia,
@@ -144,11 +151,19 @@ body[data-view="incident"]
   gap: 3px 12px;
   padding-block: 12px;
 }
+body[data-view="incident"] .detail .ip-card .exposure-list:first-child li:first-child,
+body[data-view="incident"] .detail .ip-card .single-level:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
 body[data-view="incident"] .detail .ip-card .harm-level {
   min-width: 0;
 }
 body[data-view="incident"] .detail .ip-card .ip-title {
   margin-top: 26px;
+}
+body[data-view="incident"] .detail .ip-card .ip-title:first-child {
+  margin-top: 0;
 }
 body[data-view="incident"] .detail .ip-card .ip-title h2 {
   margin-bottom: 0;
@@ -204,10 +219,10 @@ body[data-view="organisation"] .library .history-event {
     display: block;
     margin-top: 16px;
   }
-  body[data-view="incident"] .detail .story-copy > .lead {
+  body[data-view="incident"] .detail .case-cover .lead {
     font-size: 16px;
     line-height: 1.5;
-    margin-bottom: 18px;
+    margin-bottom: 0;
     color: #233951;
   }
   body[data-view="incident"] .detail .story-split .ip-card {
@@ -215,6 +230,10 @@ body[data-view="organisation"] .library .history-event {
     border-block: 1px solid var(--line);
     padding: 20px 0;
     margin-top: 28px;
+  }
+  body[data-view="incident"] .detail .story-split .ip-card:has(+ .notice-information) {
+    border-bottom: 0;
+    padding-bottom: 6px;
   }
   body[data-view="incident"] .detail .story-split .ip-card:not(:has(> *)) {
     display: none;
@@ -237,6 +256,13 @@ body[data-view="organisation"] .library .history-event {
   }
   body[data-view="incident"] .detail .case-cover .identity {
     margin-bottom: 8px;
+    gap: 3px 12px;
+  }
+  body[data-view="incident"] .detail .case-cover .identity .sg-sector::before {
+    content: none;
+  }
+  body[data-view="incident"] .detail .case-cover .identity .org-link {
+    flex-basis: 100%;
   }
   body[data-view="incident"]
     .detail
@@ -324,7 +350,29 @@ body:is([data-view="incident"], [data-view="organisation"]):has(.sg-crumbs)
     font-size: 27px;
     line-height: 1.14;
   }
-  body[data-view="incident"] .detail .story-split .ip-title:first-child {
-    margin-top: 0;
-  }
+}
+
+/* Source numbers and the publisher arrow already identify these links. */
+body .detail a.cite,
+body .detail #record-evidence li > div > a,
+body .detail .case-comparison li a {
+  text-decoration: none;
+}
+body .detail a.cite {
+  color: #48617a;
+  font-size: 13px;
+  font-weight: 500;
+}
+body .detail a.cite:is(:hover, :focus-visible),
+body .detail #record-evidence li > div > a:is(:hover, :focus-visible) {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body .detail .record-tools {
+  margin: 0 auto;
+  border-block: 0;
+}
+body .detail .record-tools + .research-detail {
+  margin-top: 0;
 }

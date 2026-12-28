@@ -31,7 +31,7 @@
  <div class="sg-subscribe">
  <p class="sg-kicker">SafeSG · Free email alerts</p>
  <h2 id="alert-heading">Stay ahead of data breaches in Singapore</h2>
- <p>When SafeSG publishes a newly disclosed breach, we’ll email you who was affected, what happened and where to check the source.</p>
+ <p>Each email explains what happened, who may be affected and where to find the original sources.</p>
  <form action="/alerts/subscribe" method="post">
  <label for="alert-email">Email address</label>
  <input id="alert-email" name="email" required type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="alert-consent">
@@ -102,11 +102,7 @@
     b.setAttribute("aria-haspopup", "dialog");
     b.onclick = () => {
       form.elements.source.value =
-        style === "sg-nav-alert"
-          ? "Header"
-          : style === "sg-recent-alert"
-            ? "Recent disclosures"
-            : "Footer";
+        style === "sg-nav-alert" ? "Header" : "Footer";
       dialog.showModal();
       dialog.scrollTop = 0;
     };
@@ -121,16 +117,22 @@
     const strip = document.createElement("aside");
     strip.className = "sg-mail-strip";
     strip.setAttribute("aria-label", "Free breach alerts");
-    strip.innerHTML =
-      `<img alt="" src="${art}" loading="lazy" width="100" height="100"><div><strong>Singapore breach alerts</strong><p>Get an email when we publish a new breach, with the facts and original sources.</p></div>`;
+    strip.innerHTML = `<img alt="" src="${art}" loading="lazy" width="100" height="100"><div><strong></strong><p></p></div>`;
     strip.append(button("Get alerts", "sg-signup-alert"));
     footer.before(strip);
+    // The register swaps views without reloading its header or footer.
+    let onIncident;
+    window.sgEnrol = (_, view) => {
+      const incident = view === "incident";
+      if (incident === onIncident) return;
+      onIncident = incident;
+      strip.querySelector("strong").textContent = incident
+        ? "Know when the next breach happens"
+        : "Singapore breach alerts";
+      strip.querySelector("p").textContent = incident
+        ? "Get an email as soon as SafeSG reports a new breach in Singapore. See who may be affected and read the original sources."
+        : "We’ll email you when we report a new breach, with a short summary and links to the original sources.";
+    };
+    window.sgEnrol(null, document.body.dataset.view);
   }
-  window.sgEnrol = (main) => {
-    const head = main.querySelector(".recent-head");
-    if (head && !head.querySelector(".sg-alert"))
-      head.append(button("Get alerts", "sg-recent-alert"));
-  };
-  const main = document.querySelector("main");
-  if (main) window.sgEnrol(main);
 })();

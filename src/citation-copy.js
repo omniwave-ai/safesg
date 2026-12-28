@@ -21,7 +21,7 @@ document.addEventListener("click", async (event) => {
   const container = button.closest(".record-citation");
   copy(
     container.querySelector(".citation-text").textContent,
-    container.querySelector('[role="status"]'),
+    container.querySelector('[role="status"]:not(.link-result)'),
     "Citation copied.",
   );
 });

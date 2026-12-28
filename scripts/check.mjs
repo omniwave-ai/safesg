@@ -1,3 +1,4 @@
+import { followNavigation } from "./navigation-test.mjs";
 import { orderRows, brand } from "../src/reading.js";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -399,7 +400,7 @@ try {
           .locator(".ip-geo")
           .evaluate((n) => n.getBoundingClientRect().top < innerHeight),
       );
-      await p.locator('footer .foot-links a[href="#method"]').click();
+      await followNavigation(p, 'footer .foot-links a[href="#method"]');
       await p.waitForSelector("article h1");
       await fit();
     }
@@ -448,8 +449,9 @@ try {
       health.checks.length,
     );
     assert.equal(await p.locator(".intro .checkline").count(), 0);
-    assert.equal(await p.locator("header nav a").count(), 6);
-    assert.equal(await p.locator("footer .foot-links a").count(), 15);
+    assert.deepEqual(await p.locator("header nav summary").allTextContents().then(labels => labels.map(label => label.trim())), ["Advice", "Research", "About"]);
+    assert.equal(await p.locator('header a[href$="/collections"]').count(), 1);
+    assert.equal(await p.locator("footer .foot-links a").count(), 19);
     assert.equal(await p.locator('header a[href$="/quarterly"],footer a[href$="/quarterly"]').count(), 2);
     assert.equal(
       await p
@@ -465,7 +467,7 @@ try {
       await p.locator("body").innerText(),
       /Older scan|Scan delayed/,
     );
-    await p.locator("footer .foot-links a[href='#notices']").press("Enter");
+    await followNavigation(p, "footer .foot-links a[href='#notices']");
     await p.waitForSelector(".notice-page");
     assert.equal(await p.locator(".notice-page .quality").count(), 0);
     await p.fill("#notice-finder", "MyRepublic");
@@ -744,7 +746,7 @@ try {
     await count(list(28).length);
     await p.click('.period[data-h="90"]');
     await count(list(90).length);
-    await p.click('nav a[href^="#patterns"]');
+    await followNavigation(p, 'header nav a[href^="#patterns"]');
     await p.waitForSelector(".weeks");
     await compareType();
     const secondaryControl = await searchMetrics();
@@ -780,7 +782,7 @@ try {
     await p.waitForSelector(".item");
     await count(expected);
     await p.click("#reset");
-    await p.click('nav a[href^="#patterns"]');
+    await followNavigation(p, 'header nav a[href^="#patterns"]');
     await p.waitForSelector(".sectorbar");
     assert.equal(
       await p
@@ -814,7 +816,7 @@ try {
     await count(list(0).length);
     assert(await firstAnnual.evaluate((el) => document.activeElement === el));
     await fit();
-    await p.click('footer .foot-links a[href="#archive"]');
+    await followNavigation(p, 'footer .foot-links a[href="#archive"]');
     await p.waitForSelector(".publication");
     assert.equal(
       await p.locator(".publication").count(),
@@ -876,10 +878,12 @@ try {
     );
     await fit();
     await p.goto(file + "#SG-0031");
-    await p.click('[aria-controls="record-corrections"]');
+    assert.equal(await p.locator('[aria-controls="record-evidence"]').count(), 0);
+    assert(await p.isVisible("#record-evidence h2"));
     assert(await p.isVisible("#record-corrections a"));
-    assert.equal(await p.locator(".revisions[open]").count(), 0);
-    await p.locator(".revisions summary").press("Enter");
+    assert(await p.isHidden(".revisions"));
+    await p.locator(".research-detail > summary").press("Enter");
+    assert(await p.isVisible(".revisions"));
     assert.equal(
       await p.locator(".revisions a").count(),
       new Set(records.find((r) => r.id === "SG-0031").revisions.map(c=>JSON.stringify([c.edition,c.reason,c.source]))).size,
@@ -929,7 +933,7 @@ try {
       [...requests].sort(),
     );
     await fit();
-    await p.click('nav a[href="#sources"]');
+    await followNavigation(p, 'footer .foot-links a[href="#sources"]');
     await p.waitForSelector(".sourceList");
     await compareType();
     if (width === 390 || width === 1440) {
@@ -988,7 +992,7 @@ try {
       health.checks.length,
     );
     await fit();
-    await p.click('nav a[href="#about"]');
+    await followNavigation(p, 'header nav a[href="#about"]');
     await p.waitForSelector('article a[href*="verisframework"]');
     const about = await typography();
     assert.equal(about.title[2], reference.title[2]);
@@ -996,7 +1000,7 @@ try {
     assert(parseFloat(about.intro[0]) >= 16);
     for (const heading of about.sections) assert.deepEqual(heading, reference.sections[0]);
     await fit();
-    await p.click('nav a[href="#data"]');
+    await followNavigation(p, 'header nav a[href="#data"]');
     await p.waitForSelector("[data-file]", { state: "attached" });
     await fit();
     await p.waitForSelector(".data-scroll");
@@ -1185,7 +1189,7 @@ try {
   for (const width of [320, 390, 760, 761, 1024, 1360]) {
     await p.setViewportSize({ width, height: 880 });
     await p.goto(file + "#data");
-    await p.locator('footer .foot-links a[href="#organisations"]').click();
+    await followNavigation(p, 'footer .foot-links a[href="#organisations"]');
     await p.waitForSelector(".library-link");
     await p.selectOption("#library-mode", "repeat");
     await p.fill("#library-q", "lovebonito");
@@ -1202,14 +1206,14 @@ try {
     await returnToList();
     await p.waitForSelector("#library-q");
     assert.equal(await p.inputValue("#library-q"), "lovebonito");
-    await p.locator('footer .foot-links a[href="#releases"]').click();
+    await followNavigation(p, 'footer .foot-links a[href="#releases"]');
     await p.waitForSelector(".edition");
     await p.click(".merge-notes summary");
     await fit();
-    await p.locator('footer .foot-links a[href="#api"]').click();
+    await followNavigation(p, 'footer .foot-links a[href="#api"]');
     await p.waitForSelector(".api-code");
     await fit();
-    await p.locator('footer .foot-links a[href="#worklists"]').click();
+    await followNavigation(p, 'footer .foot-links a[href="#worklists"]');
     await p.waitForSelector(".library-entry");
     for (const key of [
       "geography",
@@ -1286,7 +1290,7 @@ try {
     assert(
       html.includes('class="wrap site-footer"') &&
         html.includes('href="/notices" data-file-href="../index.html#notices"') &&
-        html.includes('data-record="' + r.id + '"'),
+        html.includes('contribute?id=' + r.id + '"'),
     );
     assert(
       html.includes('class="ip-card"') &&

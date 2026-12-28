@@ -209,6 +209,14 @@ test("Shared decision locators retain gaps and named sections", () => {
     "PDPC undertaking, Background · Voluntary Undertaking · Remedial Actions",
   );
   assert.equal(
+    locationText(["Joint statement, paragraphs 1–3", "Joint statement, paragraph 2", "Joint statement, paragraphs 6–7"]),
+    "Joint statement, paragraphs 1–3, 6–7",
+  );
+  assert.equal(
+    locationText(["Joint statement, paragraph 1", "PDPC decision, paragraph 2"]),
+    "Joint statement, paragraph 1 · PDPC decision, paragraph 2",
+  );
+  assert.equal(
     locationText(["Opening statement", "Page 2"]),
     "Opening statement · Page 2",
   );

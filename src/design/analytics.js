@@ -19,11 +19,9 @@
   region.setAttribute("aria-label", "Optional analytics");
   region.className = "sg-consent";
   region.innerHTML = `
-    <div><strong>Analytics cookies</strong>
-    <p id="sg-cookie-note">Optional. Help us understand how people use SafeSG.</p>
+    <label><input type="checkbox" role="switch">Allow Google Analytics cookies</label>
     <details><summary>What we measure</summary>
-    <p>Google Analytics counts section views, search results opened, source clicks and signup requests. We exclude search terms, incident names and form entries. Switch off to stop measurement and clear these cookies. <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">How Google uses data</a></p></details></div>
-    <label><input type="checkbox" role="switch" aria-describedby="sg-cookie-note">Allow Google Analytics cookies</label>`;
+    <p>Google Analytics counts section views, search results opened, source clicks and signup requests. We exclude search terms, incident names and form entries. Switch off to stop measurement and clear these cookies. <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">How Google uses data</a></p></details>`;
   const input = region.querySelector("input");
   function send(event) {
     if (ready && input.checked && last)

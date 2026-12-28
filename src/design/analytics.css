@@ -1,17 +1,16 @@
 .sg-consent {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 32px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0 24px;
   flex-wrap: wrap;
   width: var(--page-width);
   margin: 0 auto 24px;
-  padding-block: 18px;
+  padding-block: 8px;
   border-top: 1px solid var(--line);
   color: var(--ink);
   font: 14px/1.5 "Public Sans", sans-serif;
 }
-.sg-consent > div { flex: 1 1 25rem; }
 .sg-consent p {
   max-width: 65ch;
   margin: 4px 0 0;
@@ -56,9 +55,13 @@
   color: #134f94;
   font: inherit;
   font-weight: 600;
-  padding: 10px 0;
+  padding: 12px 0;
   cursor: pointer;
   width: fit-content;
+}
+@media (max-width: 640px) {
+  .sg-consent { display: block; }
+  .sg-consent summary { margin-left: 50px; }
 }
 @media print {
   .sg-consent { display: none; }

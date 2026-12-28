@@ -54,27 +54,30 @@ export function scannerFooter(health, id = "", live = false, nested = !!id) {
     <a class="scan-result" href="${base}#sources">${ticks}${result} ↗</a></div>
     ${state.deadline === null ? "" : `<noscript><p class="scan-limit">This snapshot does not refresh without JavaScript.</p></noscript>`}
     <nav class="foot-links" aria-label="Footer">
-    <div><strong>Explore</strong>
+    <details open><summary>Browse</summary><div>
+      <a href="${base}#register">Timeline</a>
+      <a href="${nested ? "../" : ""}collections.html">Collections</a>
+      <a href="${base}#organisations">Organisations</a>
       <a href="${base}#notices">Advice &amp; notices</a>
       <a href="${base}#guide">Breach guide</a>
-      <a href="${base}#organisations">Organisations</a></div>
-    <div><strong>Evidence</strong>
-      <a href="${base}#sources">Sources &amp; coverage</a>
-      <a href="${base}#archive">PDPC index</a>
+      <a href="${base}#archive">PDPC index</a></div></details>
+    <details open><summary>Research &amp; data</summary><div>
+      <a href="https://breaches.01-digital.com/quarterly">SafeSG Quarterly</a>
+      <a href="${base}#research">Research resources</a>
       <a href="${base}#method">Methodology</a>
-      <a href="${base}#newsroom">For journalists</a></div>
-    <div><strong>Data</strong>
+      <a href="${base}#sources">Sources &amp; coverage</a>
       <a href="${base}#data">Open data</a>
       <a href="${base}#releases">Dataset releases</a>
-      <a href="${base}#api">API</a>
-      <a href="${base}#research">Research</a></div>
-    <div><strong>Project</strong>
-      <a href="https://breaches.01-digital.com/quarterly">SafeSG Quarterly</a>
+      <a href="${base}#api">API</a></div></details>
+    <details open><summary>Project</summary><div>
+      <a href="${base}#about">About SafeSG</a>
+      <a href="${base}#contribute">Contribute</a>
       <a href="${base}#worklists">Contributor tasks</a>
+      <a href="${base}#newsroom">For journalists</a>
       <a href="https://github.com/omniwave-ai/safesg">GitHub ↗</a>
-      <a href="${nested ? "../" : ""}disclosures.xml">RSS feed</a></div>
+      <a href="${nested ? "../" : ""}disclosures.xml">RSS feed</a></div></details>
     </nav>
-    <div class="credit"><span>SafeSG · Independent project supported by <a href="https://01-digital.com/">01 Digital</a></span>
-    <a class="correction" href="${base}#contribute"${id ? ` data-record="${encodeURIComponent(id)}"` : ""}>Suggest a correction →</a></div>
+    <div class="credit"><span>SafeSG · Supported by <a href="https://01-digital.com/">01 Digital</a></span>
+    ${id ? "" : `<a class="correction" href="${base}#contribute">Suggest a correction →</a>`}</div>
   </footer>`;
 }

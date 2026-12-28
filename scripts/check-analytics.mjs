@@ -55,6 +55,18 @@ try {
     assert.equal(await consent.isChecked(), false);
     assert.equal((await p.locator(".sg-nav-alert").textContent()).trim(), "Get alerts");
     assert.equal(await p.locator(".credit a[href='https://01-digital.com/']").count(), 1);
+    assert.equal(await p.locator(".sg-alert").count(), 2);
+    assert.equal(await p.innerText(".sg-mail-strip strong"), "Singapore breach alerts");
+    const menu = p.locator("header .sg-menu > summary");
+    const research = p.locator("header nav summary").filter({ hasText: "Research" });
+    if (width === 390) await menu.press("Enter");
+    await research.press("Enter");
+    await p.keyboard.press("Escape");
+    assert(await research.evaluate(el => el === document.activeElement && !el.parentElement.open));
+    if (width === 390) {
+      await p.keyboard.press("Escape");
+      assert(await menu.evaluate(el => el === document.activeElement && !el.parentElement.open));
+    }
     await p.locator(".sg-consent summary").click();
     assert.equal(await consent.isChecked(), false);
     assert.deepEqual(tags, []);
@@ -82,6 +94,11 @@ try {
     await p.click('#rows .item[href*="SG-3225"]');
     await expectEvent("search_result_open");
     await p.waitForSelector(".story-intro");
+    assert.equal(await p.innerText(".sg-mail-strip strong"), "Know when the next breach happens");
+    await p.click(".sg-signup-alert");
+    assert.equal(await p.inputValue('.sg-mail [name="source"]'), "Footer");
+    await p.keyboard.press("Escape");
+    assert(await p.locator(".sg-signup-alert:focus").count());
     await p.evaluate(() =>
       document.addEventListener("click", (e) => e.preventDefault(), {
         once: true,

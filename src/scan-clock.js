@@ -1,5 +1,3 @@
-import { jumpToRecordSection } from "./record-citation.js";
-document.addEventListener("click", jumpToRecordSection);
 import "./citation-copy.js";
 import { refreshRecent } from "./recent.js";
 import { recentDays } from "./reading.js";
@@ -10,9 +8,6 @@ import { scanStatus, scannerFooter } from "./scanner.js";
 // Start with the edition snapshot. Offline copies never contact the service.
 const row = document.querySelector(".scan-row");
 const status = row.querySelector(".site-status");
-const correction = document.querySelector("footer .correction");
-if (correction.dataset.record)
-  correction.href += "?id=" + correction.dataset.record;
 const editionTime = Date.parse(row.querySelector("time")?.dateTime);
 let ageTimer,
   pollTimer,

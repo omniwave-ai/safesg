@@ -1,3 +1,4 @@
+import { followNavigation } from "./navigation-test.mjs";
 // Exercise the hosted build in a closed browser context. No live requests.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -259,13 +260,14 @@ try {
     mode = "delay";
     await rows.first().click();
     await p.waitForSelector(".load-message:visible");
-    await p.click('header a[href="#about"]');
+    await followNavigation(p, 'header a[href="#about"]');
     await p.waitForTimeout(560);
     assert.match(await p.innerText("main h1"), /About/);
     mode = "mixed";
     await go(all[0].id, ".detail");
     await p.waitForSelector(".detail .case-notes .cite");
-    assert.match(await p.innerText(".detail"), new RegExp(all[0].id));
+    assert.equal(await p.textContent(".detail .record-id"), all[0].id);
+    assert.match(await p.textContent(".citation-text"), new RegExp(all[0].id));
     mode = "";
     await go("data", ".data-scroll");
     assert.equal(await p.locator("#data-note").count(), 0);
@@ -579,22 +581,22 @@ try {
     "Static reader must directly link every canonical incident exactly once",
   );
   await checkNavigation();
-  await p.click('footer a[href="#archive"]');
+  await followNavigation(p, 'footer a[href="#archive"]');
   assert.equal(await p.locator("#archive:target li a").count(), archive.length);
-  await p.click('header a[href="about"]');
+  await followNavigation(p, 'header a[href="about"]');
   await checkNavigation();
-  await p.click('header a[href="contribute"]');
+  await followNavigation(p, 'header a[href="contribute"]');
   assert.equal(new URL(p.url()).pathname, "/contribute");
-  await p.click('footer a[href="newsroom"]');
+  await followNavigation(p, 'footer a[href="newsroom"]');
   assert.equal(new URL(p.url()).pathname, "/newsroom");
-  await p.click('footer a[href="research"]');
+  await followNavigation(p, 'footer a[href="research"]');
   assert.equal(new URL(p.url()).pathname, "/research");
-  await p.click('footer a[href="api"]');
+  await followNavigation(p, 'footer a[href="api"]');
   assert.equal(
     await p.locator('main a[href="api/v1/incidents.json"]').count(),
     1,
   );
-  await p.click('footer a[href="read#archive"]');
+  await followNavigation(p, 'footer a[href="read#archive"]');
   assert.equal(await p.locator("#archive:target li a").count(), archive.length);
   await p.close();
   assert.deepEqual(errors, []);

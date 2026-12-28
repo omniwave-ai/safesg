@@ -17,6 +17,19 @@ try {
           const problems = [];
           if (!document.querySelector(".case-notes .cite"))
             problems.push("missing context");
+          const evidence = document.querySelector("#record-evidence");
+          const peers = document.querySelector(".case-comparison");
+          if (!peers || !(evidence.compareDocumentPosition(peers) & Node.DOCUMENT_POSITION_FOLLOWING))
+            problems.push("missing related incidents after sources");
+          if (!document.querySelector("#record-citation .downloads a[download]") ||
+              !document.querySelector("#record-citation .copy-link") ||
+              !document.querySelector(".research-detail .source-history"))
+            problems.push("missing research tools");
+          if (document.querySelectorAll("#record-corrections a, footer .correction").length !== 1)
+            problems.push("correction count");
+          const tools = document.querySelector(".record-tools");
+          if (tools.getBoundingClientRect().left !== peers.getBoundingClientRect().left)
+            problems.push("related links and tools misaligned");
           const art = document.querySelector(".case-cover .story-plate img");
           if (!art?.naturalWidth) problems.push("missing cover");
           if (art?.getBoundingClientRect().width) {
@@ -37,7 +50,7 @@ try {
             if (document.documentElement.scrollWidth > innerWidth + 1)
               problems.push("page overflow");
             for (const el of document.querySelectorAll(
-              ".case-cover,.case-cover h1,.customer-chart,.milestone,.case-notes,#record-evidence li,.research-detail,.revisions,.ip-card",
+              ".record-tools,.record-citation,.case-cover,.case-cover h1,.customer-chart,.milestone,.case-notes,#record-evidence li,.research-detail,.revisions,.ip-card",
             )) {
               if (el.clientWidth && el.scrollWidth > el.clientWidth + 2)
                 problems.push(el.className + " overflow");
@@ -56,9 +69,24 @@ try {
           for (const d of document.querySelectorAll(".detail details"))
             d.open = true;
           check();
-          refs[0]?.click();
-          if (document.activeElement.id !== "source-" + refs[0]?.dataset.source)
-            problems.push("focus");
+          if (document.querySelector('[aria-controls="record-evidence"]') ||
+              !(peers.compareDocumentPosition(document.querySelector(".record-tools")) & Node.DOCUMENT_POSITION_FOLLOWING))
+            problems.push("unexpected quick navigation");
+          for (const peer of peers.querySelectorAll("li a")) {
+            if (!peer.querySelector(".brand img, .peer-initials")) problems.push("missing mark");
+          }
+          if ([...refs].some(link => link.target !== "_blank" || !link.relList.contains("noopener")))
+            problems.push("citation replaces story");
+          // Catch a script intercepting the publisher link without opening a real tab.
+          const ref = refs[0];
+          if (ref) {
+            const top = scrollY;
+            window.addEventListener("click", event => {
+              if (event.defaultPrevented || scrollY !== top) problems.push("citation jump");
+              event.preventDefault();
+            }, { once: true });
+            ref.click();
+          }
           return [...new Set(problems)];
         }, sources.length);
         if (issues.length) failures.push([id, width, issues]);

@@ -72,3 +72,16 @@ test("Collection membership respects PDPC publication dates, listing dates and c
       cohort((r) => r.sector === sector),
     );
 });
+
+test("Each collection offers a distinct optional review question without hiding its records", () => {
+  const questions = new Set();
+  for (const page of pages) {
+    const prompt = page.html.match(
+      /<details class="collection-question"><summary>For [^<]+<\/summary><p>([^<]+\?)<\/p><\/details>/,
+    );
+    assert.ok(prompt, page.path);
+    questions.add(prompt[1]);
+    assert.ok(prompt.index < page.html.indexOf('<h2 id="records">'));
+  }
+  assert.equal(questions.size, pages.length);
+});

@@ -326,3 +326,261 @@ body :is(button, a, input, select, summary) {
     font-size: 11px;
   }
 }
+
+/* Shared masthead. Disclosures are usable without the application script. */
+header .top {
+  gap: 16px;
+  flex-wrap: nowrap;
+  padding: 0;
+}
+header .top .project-links .sg-nav-alert {
+  font-size: 14px;
+  min-height: 40px;
+  padding: 10px 16px;
+}
+header .top .sg-menu, header .top .project-links:empty {
+  display: none;
+}
+header .top nav {
+  gap: clamp(16px, 2.4vw, 32px);
+  flex-wrap: nowrap;
+}
+header .top details, .site-footer .foot-links details {
+  position: relative;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+header .top summary, header .top nav a, .site-footer .foot-links summary {
+  font: 550 15px/1.35 "Public Sans", system-ui, sans-serif;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  list-style: none;
+  letter-spacing: -0.015em;
+  padding: 0;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+header summary::-webkit-details-marker, .foot-links summary::-webkit-details-marker {
+  display: none;
+}
+header .top summary::after, .foot-links summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+header details[open] > summary::after, .foot-links details[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+header .top nav details > div {
+  position: absolute;
+  z-index: 35;
+  top: 100%;
+  left: -18px;
+  min-width: 206px;
+  background: #fdfcf8;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 14px #10244312;
+  padding: 6px;
+}
+header .top nav details a {
+  padding: 0 12px;
+  font-size: 14px;
+}
+header .top nav details a:is(:hover,:focus-visible) {
+  background: #eaf2f9;
+}
+header .top nav a[aria-current], header .top nav details:has(a[aria-current]) summary {
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-color: #ac321f;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+header .top :is(summary:hover,nav a:hover), .site-footer .foot-links summary:hover {
+  color: var(--blue);
+}
+@media (max-width: 800px) {
+  header .top {
+    flex-wrap: wrap;
+    gap: 0 10px;
+    min-height: 64px;
+    padding: 10px 0;
+  }
+  header .top .logo {
+    margin-right: auto;
+    font-size: 22px;
+  }
+  header .top .sg-menu {
+    display: block;
+    order: 2;
+    margin-right: -8px;
+  }
+  header .top .sg-menu summary {
+    width: 44px;
+    justify-content: center;
+    border-radius: 6px;
+  }
+  header .top .sg-menu summary::after { display: none; }
+  header .top .sg-menu summary span {
+    width: 22px;
+    display: grid;
+    gap: 5px;
+  }
+  header .sg-menu summary span::before,
+  header .sg-menu summary span::after {
+    content: "";
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+  header .sg-menu[open] summary span::before { transform: translateY(3.5px) rotate(45deg); }
+  header .sg-menu[open] summary span::after { transform: translateY(-3.5px) rotate(-45deg); }
+  header .top .sg-menu summary:is(:hover, :focus-visible) { background: #edf3f8; }
+  header .top nav {
+    display: block;
+    width: 100%;
+    order: 3;
+    border-top: 1px solid var(--line);
+    margin-top: 10px;
+    padding-top: 6px;
+  }
+  header .sg-menu:not([open]) + nav {
+    display: none;
+  }
+  header .top nav details > div {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    margin: 0 0 8px;
+  }
+  header .top nav a:nth-child(n), header .top nav summary {
+    justify-content: flex-start;
+    min-height: 46px;
+  }
+  header .top nav > a, header .top nav summary {
+    font-size: 17px;
+    font-weight: 650;
+  }
+  header .top nav details > div a:nth-child(n) {
+    padding: 6px 6px 6px 0;
+    font-size: 15px;
+    color: var(--blue);
+    white-space: normal;
+  }
+  header .top nav > details { border-top: 1px solid var(--line); }
+  header .top nav > a + a { border-top: 1px solid var(--line); }
+  header .top nav summary {
+    justify-content: space-between;
+    padding-right: 5px;
+  }
+  header .top .project-links .sg-nav-alert {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 370px) {
+  header .top { column-gap: 10px; }
+  header .top .logo { font-size: 20px; gap: 5px; }
+  header .top .project-links .sg-nav-alert svg { display: none; }
+}
+
+/* Preserve scan details on failure, keep routine status to a short line. */
+body footer.site-footer {
+  padding: 10px 0;
+}
+.site-footer .scan-row:not(.scan-issue) .check-bars {
+  display: none;
+}
+.site-footer .scan-row {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0 16px;
+}
+.site-footer .scan-row.scan-issue {
+  padding: 10px 14px;
+  background: #fff0db;
+}
+.site-footer .foot-links {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 6px 0 12px;
+  padding: 8px 0 0;
+}
+.site-footer .foot-links details > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.site-footer .foot-links summary {
+  font-size: 14px;
+  font-weight: 650;
+}
+.site-footer .foot-links a {
+  min-height: 32px;
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .site-footer .foot-links a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 640px) {
+  .site-footer .foot-links {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  .site-footer .foot-links details {
+    border-top: 1px solid var(--line);
+  }
+  .site-footer .foot-links summary {
+    justify-content: space-between;
+    min-height: 48px;
+    padding-right: 5px;
+  }
+  .site-footer .foot-links details > div {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 12px;
+    padding-bottom: 8px;
+  }
+  .site-footer .scan-info {
+    gap: 4px 12px;
+  }
+  .site-footer .scan-info > span:last-child {
+    flex-basis: auto;
+  }
+  .site-footer .scan-info, .site-footer .scan-result {
+    font-size: 12px;
+  }
+  .site-footer .credit {
+    margin: 0;
+    padding: 10px 0 0;
+  }
+}
+@media (min-width: 1050px) {
+  .site-footer .foot-links details > div {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 10px;
+  }
+  .site-footer .foot-links {
+    gap: 40px;
+  }
+}
+.scan-pending .site-footer .scan-row {
+  min-height: 48px;
+}

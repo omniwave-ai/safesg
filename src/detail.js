@@ -53,7 +53,7 @@ function revisionHistory(r, cite) {
     ({ edition, reason, links }) =>
       `<li><b>Edition ${esc(edition)}</b><br>${esc(reason)}<div class="revision-links">${[...links.values()].join("")}</div></li>`,
   );
-  return `<div class="revision-log"><details class="revisions"><summary>Changes to this record (${entries.length})</summary><ul>${entries.join("")}</ul></details></div>`;
+  return `<section class="revisions"><h3>Changes to this record (${entries.length})</h3><ul>${entries.join("")}</ul></section>`;
 }
 function sourceDates(r, citation) {
   if (!citation) return "";
@@ -81,9 +81,11 @@ export function locationText(locations) {
     return prefix + [...new Set(sections)].join(" · ");
   }
   // Merge overlapping paragraph ranges only when every reference follows
-  // the same decision format. Preserve each original locator in the export.
+  // the same document format. Preserve each original locator in the export.
+  const documentName = locations[0]?.split(", ")[0];
   if (locations.length < 2 || !locations.every((t) =>
-    /^PDPC decision, paragraphs? \d+(?:–\d+)?(?:, \d+(?:–\d+)?)*$/.test(t)
+    t.startsWith(documentName + ", ") &&
+    /^(?:PDPC decision|Joint statement), paragraphs? \d+(?:–\d+)?(?:, \d+(?:–\d+)?)*$/.test(t)
   )) return locations.join(" · ");
   const ranges = locations.flatMap((t) => [...t.matchAll(/(\d+)(?:–(\d+))?/g)]);
   const merged = [];
@@ -96,11 +98,11 @@ export function locationText(locations) {
     else merged.push([+first, Number(end || first)]);
   }
   return (
-    "PDPC decision, paragraphs " +
+    documentName + ", paragraphs " +
     merged.map(([a, b]) => (a === b ? a : a + "–" + b)).join(", ")
   );
 }
-export function detail(r, edition, records = [], citations = [], note = null) {
+export function detail(r, edition, records = [], citations = [], note = null, marks) {
   if (note && note.uuid !== r.uuid) note = null;
   const g = r.regulatory;
   const possible =
@@ -160,25 +162,23 @@ export function detail(r, edition, records = [], citations = [], note = null) {
  ${audience ? `<p class="audience">${esc(audience)}</p>` : ""}
  <p class=lead>${esc(incidentLead(r, incidentIntro(r)))}</p>
  </div>
- <div class="record-tools" role="group" aria-label="Incident tools">
- <button type="button" aria-controls="record-citation">Cite</button>
- <button type="button" class="copy-link">Copy link</button>
- <button type="button" aria-controls="record-evidence">Sources</button>
- <button type="button" aria-controls="record-corrections">Corrections</button>
- <span class="record-id">${esc(r.id)}</span><span class="link-result" role="status"></span>
- </div>
  ${context(r, cite, note)}
  ${profileDetail(r, cite)}
  ${noticeInformation(r, cite)}
  ${noticeDetail(r, cite, edition)}
  ${chronology(r, cite)}
  ${notices}
- ${comparisonSection(r, records, notices)}
  <section id="record-evidence"><h2 tabindex="-1">Sources</h2>
  <ol>${sources}</ol>
- ${history.size ? '<details class="source-history"><summary>Source history</summary>' + [...history].map(([dates, refs]) => "<p>" + (refs.length === r.sources.length ? "" : refs.join(" ") + " ") + dates + "</p>").join("") + "</details>" : ""}
  </section>
- <details class="explain research-detail"><summary>Research notes and methodology</summary>
+ ${comparisonSection(r, records, notices, marks)}
+ <div class="record-tools" role="group" aria-label="Incident tools">
+ ${recordCitation(r, edition)}
+ <span class="record-id" hidden>${esc(r.id)}</span>
+ </div>
+ <details class="explain research-detail"><summary>Record history &amp; methods</summary>
+ ${history.size ? '<section class="source-history"><h3>Source history</h3>' + [...history].map(([dates, refs]) => "<p>" + (refs.length === r.sources.length ? "" : refs.join(" ") + " ") + dates + "</p>").join("") + "</section>" : ""}
+ ${revisionHistory(r, cite)}
  ${assessmentDetail(r, cite)}
  <dl>${[
    ["Sector", r.sector],
@@ -209,9 +209,7 @@ export function detail(r, edition, records = [], citations = [], note = null) {
      : ""
  }
  </details>
- ${recordCitation(r, edition)}
  <section id="record-corrections"><h2 tabindex="-1"><a href="#contribute?id=${r.id}">Suggest a correction</a></h2>
  ${creditLine(r)}
- ${revisionHistory(r, cite)}
  </section>`;
 }

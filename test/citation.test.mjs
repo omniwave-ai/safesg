@@ -47,17 +47,11 @@ test("Incident tools point to focusable local sections and preserve the record I
   for (const row of [r, { ...r, revisions: undefined }]) {
     const html = detail(row, release.version);
     const tools = html.match(/class="record-tools"[^>]*>([\s\S]*?)<\/div>/)[1];
-    assert.deepEqual(
-      [...tools.matchAll(/aria-controls="([^"]+)">([^<]+)/g)].map((m) =>
-        m.slice(1),
-      ),
-      [
-        ["record-citation", "Cite"],
-        ["record-evidence", "Sources"],
-        ["record-corrections", "Corrections"],
-      ],
-    );
-    assert.doesNotMatch(tools, /href=/);
+    assert.doesNotMatch(tools, /aria-controls="record-evidence"/);
+    assert.ok(html.indexOf('id="record-evidence"') < html.indexOf('class="record-tools"'));
+    assert.match(tools, /id="record-citation"><summary>Share &amp; cite<\/summary>/);
+    assert.match(tools, /class="record-id" hidden>SG-3225/);
+    assert.equal(html.split("Suggest a correction").length, 2);
     assert.match(tools, /class="copy-link">Copy link/);
     assert.match(tools, /class="link-result" role="status"/);
     assert.match(html, /id="record-citation"><summary>/);
@@ -99,7 +93,7 @@ test("Corrections retain every distinct source while grouping identical explanat
   const r = record("SG-3225");
   const before = structuredClone(r.revisions);
   const html = render(r.id);
-  const list = html.split('class="revisions"')[1].split("</details>")[0];
+  const list = html.split('class="revisions"')[1].split("</section>")[0];
   assert.equal((list.match(/<a /g) || []).length, new Set(before.map(c=>JSON.stringify([c.edition,c.reason,c.source]))).size);
   assert.equal(
     (list.match(/<li>/g) || []).length,

@@ -37,15 +37,12 @@
     const split = root.querySelector(".story-split");
     const facts = split?.querySelector(".ip-card");
     const intro = root.querySelector(".story-intro");
-    const lead = root.querySelector(".lead");
     const notes = split?.querySelector(".case-notes");
-    if (!facts || !lead || !intro || !notes) return;
+    if (!facts || !intro || !notes) return;
     const active = document.activeElement;
     const early = root.querySelector(".story-population");
     if (compact.matches) {
-      // Keep the source tools near the title even when the lead is long.
       // Put the detailed assessment after the opening account.
-      notes.before(lead);
       notes.after(facts);
       const market = facts.querySelector(":scope > .market-summary");
       const heading = market?.previousElementSibling;
@@ -60,7 +57,6 @@
         facts.prepend(...early.children);
         early.remove();
       }
-      intro.append(lead);
       split.append(facts);
     }
     if (root.contains(active) && document.activeElement !== active)
@@ -70,6 +66,52 @@
     const current = document.querySelector("article.detail");
     if (current) placeFacts(current);
   });
+  // Only condense a single, confirmed amount with the same qualifier and
+  // unit in the title. Keep market breakdowns and uncertain figures intact.
+  function condenseHeadline(root, intro, market) {
+    const heading = market?.previousElementSibling;
+    const scope = market?.querySelector(".scope-label");
+    const figure = market?.querySelector("strong");
+    const cite = market?.querySelector(".cite");
+    if (
+      !scope || !figure || !cite ||
+      market.children.length !== 2 ||
+      heading?.textContent !== "Who was affected"
+    ) return;
+    const normalize = (text) => text.toLowerCase().replaceAll(",", "")
+      .replace(/\b(\d+)(?:\.(\d{1,6}))? million\b/g,
+        (_, whole, fraction = "") => whole + fraction.padEnd(6, "0"));
+    const headline = normalize(intro.querySelector("h1").textContent);
+    const amount = normalize(figure.textContent);
+    if (!(" " + headline + " ").includes(" " + amount + " ")) return;
+    // The source number and geographic limit stay with the headline.
+    // The cited numeric presentation remains available in the record notes.
+    const notes = root.querySelector(".research-detail > summary");
+    if (!notes) return;
+    const line = make("headline-scope");
+    line.append("Scope · ", scope.textContent, " ", cite.cloneNode(true));
+    intro.append(line);
+    notes.after(heading, market);
+  }
+  // Authored headings already describe the story. Keep the generic heading
+  // only for accounts structured as paragraphs, not a run of subsections.
+  function storyHeadings(notes) {
+    const generic = notes.querySelector(":scope > h2:first-child");
+    if (!generic?.nextElementSibling?.matches("h3")) return;
+    const shared = generic.querySelector(".cite");
+    for (const subject of notes.querySelectorAll(":scope > h3")) {
+      const heading = document.createElement("h2");
+      heading.append(...subject.childNodes);
+      if (shared) {
+        const link = shared.cloneNode(true);
+        link.setAttribute("aria-label", link.getAttribute("aria-label")
+          .replace("How events unfolded", heading.textContent));
+        heading.append(" ", link);
+      }
+      subject.replaceWith(heading);
+    }
+    generic.remove();
+  }
   function incident(main) {
     const cover = main.querySelector(".case-cover");
     if (!cover || cover.querySelector(".story-intro")) return;
@@ -83,9 +125,13 @@
     cover.append(title);
     const recordId = root.querySelector(".record-id")?.textContent.trim();
     illustrate(cover, recordId === "SG-3225" ? "Love, Bonito" : sector);
+    const downloads = root.querySelector(":scope > .downloads");
+    const share = root.querySelector("#record-citation");
+    if (downloads && share) share.append(downloads);
     const notes = root.querySelector(".case-notes");
     const facts = root.querySelector(".ip-card");
     if (!notes || !facts) return;
+    storyHeadings(notes);
     const split = make("story-split"),
       copy = make("story-copy");
     notes.before(split);
@@ -99,6 +145,7 @@
     // Lead with the Singapore subgroup only when the saved figures describe
     // the same people and the local count is explicitly included in the total.
     const market = facts.querySelector(".market-summary");
+    condenseHeadline(root, title, market);
     if (
       recordId === "SG-3225" &&
       market?.children.length === 2 &&

@@ -74,6 +74,7 @@ function start() {
   if (location.protocol === "file:")
     for (const a of document.querySelectorAll("a[data-file-href]"))
       a.setAttribute("href", a.dataset.fileHref);
+  navigation();
   paint();
   const focus = document.activeElement;
   if (focus?.matches("#rows .item")) focus.scrollIntoView({ block: "nearest" });
@@ -82,6 +83,57 @@ function start() {
   if (m) new MutationObserver(paint).observe(m, { childList: true });
 }
 window.addEventListener("hashchange", () => setTimeout(paint, 60));
+// Native disclosures keep every destination available before scripting starts.
+function navigation() {
+  const menu = document.querySelector("header .sg-menu");
+  if (!menu) return;
+  const nav = menu.nextElementSibling;
+  const actions = document.querySelector("header .project-links");
+  const mobile = matchMedia("(max-width: 800px)");
+  const groups = nav.querySelectorAll("details");
+  function close() {
+    menu.open = false;
+    for (const group of groups) group.open = false;
+  }
+  function align() {
+    close();
+    if (mobile.matches) menu.before(actions);
+    else nav.after(actions);
+  }
+  mobile.addEventListener("change", align);
+  align();
+  menu.addEventListener("toggle", () => {
+    if (!menu.open) close();
+  });
+  function leave(event) {
+    if (!menu.contains(event.target) && !nav.contains(event.target)) close();
+    else for (const group of groups)
+      if (!group.contains(event.target)) group.open = false;
+  }
+  document.addEventListener("focusin", leave);
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("a")) close();
+    else leave(event);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const active = nav.querySelector("details[open]") || (menu.open && menu);
+    if (!active) return;
+    active.open = false;
+    active.querySelector("summary").focus();
+  });
+  const compact = matchMedia("(max-width: 640px)");
+  function footerGroups() {
+    for (const section of document.querySelectorAll(".foot-links details"))
+      section.open = !compact.matches || section.contains(document.activeElement);
+  }
+  compact.addEventListener("change", footerGroups);
+  footerGroups();
+  if (document.querySelector(".collection-page")) {
+    const link = nav.querySelector('a[href$="/collections"],a[href$="collections.html"]');
+    link?.setAttribute("aria-current", location.pathname === "/collections" ? "page" : "true");
+  }
+}
 function trail(main, view) {
   const old = document.querySelector(".sg-crumbs"),
     labels = {
@@ -150,15 +202,13 @@ function trail(main, view) {
     label = main.querySelector("h1").textContent;
   }
   if (view === "incident") {
-    const org = main.querySelector(".identity a"),
-      back = main.querySelector("a.return");
+    const back = main.querySelector("a.return");
     const from = back?.textContent
       .replace(/[←→]/g, "")
       .trim()
       .replace(/^Back to (SafeSG )?/i, "");
     if (back && from)
       parts.push([from[0].toUpperCase() + from.slice(1), back.href]);
-    if (org) parts.push([org.textContent.replace("→", "").trim(), org.href]);
     label = main.querySelector(".record-id")?.textContent || "Incident";
     const sector = main.querySelector(".sg-art")?.dataset.sector,
       identity = main.querySelector(".identity");

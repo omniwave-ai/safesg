@@ -1,3 +1,4 @@
+import { followNavigation } from "./navigation-test.mjs";
 // Exercise the generated, offline register with touch events in both engines.
 import { chromium, webkit } from "playwright";
 import assert from "node:assert/strict";
@@ -186,7 +187,7 @@ async function check(browser, width, height) {
     await fit();
     await p.tap("#impact-grid td button:enabled >> nth=0");
     await p.waitForSelector(".ip-results");
-    await p.tap('header nav a[href="#notices"]');
+    await followNavigation(p, 'header nav a[href="#notices"]', "tap");
     await p.fill("#notice-finder", "lovebonito");
     await p.waitForSelector("#notice-matches a");
     await fit();

@@ -160,11 +160,12 @@ await buildMailArt(dir);
 const metadata = (...args) => pageMetadata(social, ...args);
 const recordNav = template
   .match(/<header>[\s\S]*?<\/header>/)[0]
+  .replace('href="collections.html"', 'href="../collections.html"')
   .replace(/ICON_(\w+)/g, (_, name) => markup(name))
   .replace(
     /href="#([a-z]+)"/g,
     (_, path) =>
-      `href="../${path === "register" ? "index.html" : path + ".html"}"`,
+      `href="../${path === "register" ? "index.html" : path === "method" ? "methodology.html" : path + ".html"}"`,
   );
 // The scoring method and worked example have their own permanent link.
 fs.mkdirSync(dir + "methodology", { recursive: true });
@@ -437,6 +438,7 @@ for (const r of records)
       records,
       citations[r.id],
       notes[r.id],
+      historyMarks,
     )
       .replace(/href="#(SG-\d+)"/g, 'href="../incidents/$1.html"')
       .replace(
@@ -571,7 +573,9 @@ const pageHTML = (fallback, payload, js) =>
     );
 write(
   "offline.html",
-  pageHTML(offline, complete, await script()).replace(
+  pageHTML(offline, complete, await script()).replaceAll(
+    'href="collections.html"', 'href="https://breaches.01-digital.com/collections"',
+  ).replace(
     "<title>",
     '<meta name="robots" content="noindex"><title>',
   ) +
@@ -606,7 +610,7 @@ write(
           () =>
             offline.replace(/^<noscript>|<\/noscript>$/g, "").replace(registerLead, () => readerIntro(records.length, format(release.through))) + publicationIndex,
         )
-        .replace(/href="#(about|patterns|impact|releases)"/g, 'href="$1"'),
+        .replace(/href="#(about|patterns|impact|releases|research|guide)"/g, 'href="$1"'),
     ),
   ),
 );

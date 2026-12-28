@@ -1,3 +1,4 @@
+import { brand } from "./reading.js";
 import { esc, format, listingDate } from "./model.js";
 import { incidentHeadline, origin } from "./pages.js";
 
@@ -6,56 +7,53 @@ import { incidentHeadline, origin } from "./pages.js";
 const review = new Map([
   [
     "Financial adviser misplaced a portable drive",
-    "If a portable drive goes missing, how would your team verify which files it held and whether they were encrypted?",
+    {
+      label: "Review portable drive security",
+      question:
+        "If a portable drive goes missing, how would your team verify which files it held and whether they were encrypted?",
+    },
   ],
   [
     "Koufu traces exposure to an old app backup held by a former vendor",
-    "When a vendor contract ends, who verifies that backups and test copies have been deleted or are still needed?",
+    {
+      label: "Review vendor handovers",
+      question:
+        "When a vendor contract ends, who verifies that backups and test copies have been deleted or are still needed?",
+    },
   ],
   [
     "Student devices remotely wiped in a separate August incident",
-    "If a school device is wiped, which student files can be recovered without access to that device?",
+    {
+      label: "Check student file recovery",
+      question:
+        "If a school device is wiped, which student files can be recovered without access to that device?",
+    },
   ],
   [
     "School device portal exposed parent and staff information",
-    "Can the school distinguish the people it contacted from those whose records someone actually viewed?",
+    {
+      label: "Check school notification lists",
+      question:
+        "Can the school distinguish the people it contacted from those whose records someone actually viewed?",
+    },
   ],
   [
     "Guest checkout could show an existing customer’s information",
-    "What can a guest see at checkout if they enter another customer’s email address?",
+    {
+      label: "Review guest checkout privacy",
+      question:
+        "What can a guest see at checkout if they enter another customer’s email address?",
+    },
   ],
   [
     "Online store breach exposed customer order information in 2019",
-    "Can your team distinguish customers whose order details were accessed from those whose payment details were also taken?",
+    {
+      label: "Check which order details were exposed",
+      question:
+        "Can your team distinguish customers whose order details were accessed from those whose payment details were also taken?",
+    },
   ],
 ]);
-const byCategory = {
-  Ransomware:
-    "What evidence would let you distinguish files that were encrypted from files that someone copied?",
-  "Misdirected email":
-    "Before a message leaves, who checks that the recipient and attachment belong together?",
-  "Email disclosure":
-    "Which recipients can see the other addresses and attachments in a bulk message?",
-  "Public exposure":
-    "Could someone outside your organisation reach the same information without signing in?",
-  "Data encryption":
-    "When did your team last restore an encrypted system from a clean copy and check the recovered files?",
-  "Under investigation":
-    "What evidence would confirm whether personal information was accessed?",
-  "Database access":
-    "Which logs show the records a database user viewed or exported?",
-  "Data loss":
-    "If the original records disappear, how would you identify what was lost and what can be recovered?",
-  "Data theft":
-    "Which records left the organisation, and what evidence supports that conclusion?",
-  "Unauthorised disclosure":
-    "How could your team verify who received the information and what they could see?",
-  "Unauthorised access":
-    "Could your team establish which accounts and records were accessed, and when?",
-  "Checkout fraud":
-    "Who checks for unexpected changes to the payment page that customers see?",
-};
-
 // Prefer the same sector AND category. Link adjacent listings in each
 // cohort so older records remain reachable, even as new ones arrive.
 // Only use fields shared by the full and compact readers.
@@ -103,18 +101,20 @@ export function comparisons(r, records) {
   ].slice(0, 2);
 }
 
-export function comparisonSection(r, records, notices) {
+function peerMark(record, library) {
+  const logo = brand(record, { library });
+  if (logo) return logo;
+  const initials = record.organisation.replace(/^The /i, "").match(/[\p{L}\p{N}]+/gu)
+    ?.slice(0, 2).map(word => Array.from(word)[0]).join("").toUpperCase();
+  return `<span class="peer-initials" aria-hidden="true">${esc(initials || "·")}</span>`;
+}
+
+export function comparisonSection(r, records, notices, marks) {
   const links = comparisons(r, records).filter(
     (x) => !notices.includes('href="#' + x.id + '"'),
   );
   if (!links.length) return "";
-  const question = review.get(r.title) || byCategory[r.category];
-  const sector = records.filter((x) => x.sector === r.sector);
-  const count = sector.filter((x) => x.category === r.category).length;
-  const comparison =
-    count === 1
-      ? `This is the only one of ${sector.length} ${r.sector.toLowerCase()} records in this edition classified as “${r.category.toLowerCase()}”.`
-      : `SafeSG classifies ${count} of the ${sector.length} ${r.sector.toLowerCase()} records in this edition as “${r.category.toLowerCase()}”.`;
+  const prompt = review.get(r.title);
   const base = globalThis.location?.protocol === "file:" ? origin : "/";
   const sectorPath = {
     Healthcare: "healthcare",
@@ -141,9 +141,7 @@ export function comparisonSection(r, records, notices) {
           ? "incidents listed in 2026"
           : "sector and topic collections";
   return `<section class="case-comparison">
-    <h2>Compare incidents</h2>
-    <p>${esc(comparison)}</p>
-    ${question ? `<p class="compare-question"><strong>For teams reviewing this case</strong> ${esc(question)}</p>` : ""}
+    <h2>Related incidents</h2>
     <ul>${links
       .map((x) => {
         const match = [
@@ -152,9 +150,10 @@ export function comparisonSection(r, records, notices) {
         ]
           .filter(Boolean)
           .join(" · ");
-        return `<li><a href="#${esc(x.id)}"><span class="compare-label">${esc(match)} · ${x.disclosed ? "Disclosed" : "PDPC publication"} ${format(listingDate(x))}</span><span>${esc(incidentHeadline(x))} <span aria-hidden="true">→</span></span></a></li>`;
+        return `<li><a href="#${esc(x.id)}">${peerMark(x, marks)}<span class="compare-label">${esc(match)} · ${x.disclosed ? "Disclosed" : "PDPC publication"} ${format(listingDate(x))}</span><span>${esc(incidentHeadline(x))} <span aria-hidden="true">→</span></span></a></li>`;
       })
       .join("")}</ul>
     <a class="compare-collections" href="${base}${collection}">Browse all ${esc(label)} →</a>
+    ${prompt ? `<details class="compare-question"><summary>${esc(prompt.label)}</summary><p>${esc(prompt.question)}</p></details>` : ""}
   </section>`;
 }

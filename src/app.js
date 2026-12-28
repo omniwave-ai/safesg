@@ -203,7 +203,7 @@ const pages = {
  <h2>How we count</h2><p>The timeline shows ${all("news").length} incidents by public disclosure date and ${records.length - all("news").length} by PDPC publication date. We know when ${all("occurred").length} incidents happened.</p>
  <p>These are selected public records. Some incidents never become public. <a href="#method">How we verify dates and figures →</a></p>
  <div id=health></div><h2>Where the evidence comes from</h2><p>We use company notices, public filings, government statements, <a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> and independent reporting.</p>
- <details class="explain"><summary>How we check sources and outages</summary><p>The scanner checks news feeds every 15 minutes. The four-hour review gathers evidence for possible additions. The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex checks original sources and compares each report with earlier cases before publishing. We hold uncertain matches for human review.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Each footer bar represents one source check. Scanner online means the source checks and core processing finished successfully within eight hours. Individual articles can still be unavailable. The archive and downloads keep the scan recorded with each edition.</p></details>
+ <details class="explain"><summary>How we check sources and outages</summary><p>The scanner checks news feeds every 15 minutes. The four-hour review gathers evidence for possible additions. The scanner reads publishers directly, including <a href="https://www.channelnewsasia.com/rss">CNA</a>, <a href="https://www.straitstimes.com/singapore">The Straits Times</a>, <a href="https://mothership.sg/">Mothership</a> and <a href="https://mustsharenews.com/">MS News</a>. Codex checks original sources and compares each report with earlier cases before publishing. We hold uncertain matches for human review.</p><p>Service monitors help us spot outages. An outage alone cannot establish a data breach. We keep outage observations separate from incident counts.</p><p>Scanner online means the source checks and core processing finished successfully within eight hours. Individual articles can still be unavailable. The archive and downloads keep the scan recorded with each edition.</p></details>
  <div class="sourceList">${sourceCounts
    .map(
      ([p, n]) =>
@@ -600,30 +600,19 @@ function present(page, p, r) {
     returnTo = history.state.reader;
   const resume = returnTo?.url === location.hash ? returnTo.shown : 0;
 
-  document
-    .querySelectorAll("header nav a")
-    .forEach((a) =>
-      a.hash.split("?")[0] ===
-      "#" +
-        (page === "guide" || (r && p.from === "notices")
-          ? "notices"
-          : page === "worklists" ||
-              (r && ["worklists", "contribute"].includes(p.from))
-            ? "contribute"
-            : page === "newsroom"
-              ? "about"
-              : page === "research" ||
-                  libraryPages.includes(page) ||
-                  (r && ["data", "organisations", "releases"].includes(p.from))
-                ? "data"
-                : (r && p.from === "impact") || page === "method"
-                  ? "impact"
-                  : r
-                    ? "register"
-                    : page)
-        ? a.setAttribute("aria-current", "page")
-        : a.removeAttribute("aria-current"),
-    );
+  const section = r ? p.from || "register" : page;
+  const current = section === "worklists"
+    ? "contribute"
+    : section === "newsroom"
+      ? "about"
+      : libraryPages.includes(section)
+        ? "data"
+        : section;
+  for (const a of document.querySelectorAll("header nav a")) {
+    if (a.hash.split("?")[0] === "#" + current)
+      a.setAttribute("aria-current", page === current ? "page" : "true");
+    else a.removeAttribute("aria-current");
+  }
   if (libraryPages.includes(page)) {
     mountLibrary(content, page, {
       records,
@@ -661,7 +650,7 @@ function present(page, p, r) {
   }
   window.sgPaint?.();
   const correction = r ? contributionLink(r, p, pack) : "#contribute";
-  document.querySelector("footer .correction").href = correction;
+  document.querySelector("footer .correction").hidden = !!r;
   if (r) {
     for (const link of content.querySelectorAll(
       '.detail a[href^="#contribute"]',

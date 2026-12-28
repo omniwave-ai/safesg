@@ -298,8 +298,34 @@
 .detail .source-history p {
   font-size: var(--label-size);
 }
-.detail .source-history summary {
-  padding-block: 10px;
+.detail .research-detail .revisions {
+  font-size: var(--label-size);
+  line-height: 1.55;
+}
+.detail #record-corrections h2 {
+  margin: 0;
+  font-size: var(--label-size);
+  font-weight: 550;
+}
+.detail #record-corrections h2 a {
+  display: inline-block;
+  padding-block: 12px;
+}
+.detail .headline-scope {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: var(--label-size);
+}
+.detail .research-detail {
+  border-top: 1px solid var(--line);
+}
+.detail .research-detail > summary {
+  padding-block: 14px;
+}
+.detail .research-detail .market-summary .story-amount {
+  display: inline;
+  font: inherit;
+  letter-spacing: normal;
 }
 .detail .market-summary + .ip-title,
 .detail .ip-card p + .ip-title {
@@ -365,16 +391,6 @@ article.detail:has(> .case-cover) {
   max-height: 100%;
   top: 50%;
   transform: translateY(-50%);
-}
-.detail .case-cover + .record-tools {
-  margin: 0 auto;
-  border-top: 0;
-}
-.detail .case-cover + .record-tools button {
-  min-height: 48px;
-}
-.detail .case-cover + .record-tools .record-id {
-  font-family: Jet, monospace;
 }
 @media (min-width: 860px) {
   .detail .case-cover {
@@ -509,7 +525,8 @@ article.detail:has(> .case-cover) {
 }
 .detail .case-comparison li a {
   display: grid;
-  gap: 4px;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 3px 14px;
   padding: 14px 0;
   font-size: var(--text-size);
   line-height: 1.45;
@@ -518,6 +535,20 @@ article.detail:has(> .case-cover) {
   font-weight: 650;
   text-wrap: pretty;
   overflow-wrap: anywhere;
+}
+.detail .case-comparison li :is(.brand, .peer-initials) {
+  grid-row: 1 / 3;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+.detail .case-comparison .peer-initials {
+  background: #edf2f6;
+  border-radius: 50%;
+  color: #425671;
+  font: 650 14px/1 "Public Sans", sans-serif;
 }
 .detail .case-comparison li a:is(:hover, :focus-visible) > span:last-child {
   text-decoration: underline;
@@ -532,8 +563,9 @@ article.detail:has(> .case-cover) {
   padding-block: 12px;
   font-size: var(--label-size);
 }
-.detail .case-comparison .compare-question strong {
-  display: block;
+.detail .case-comparison .compare-question summary {
+  padding-block: 11px;
+  font-weight: 600;
   color: var(--blue);
   font-size: var(--label-size);
   margin-bottom: 4px;
