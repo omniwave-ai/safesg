@@ -2822,3 +2822,30 @@ test("four Reported additions preserve prior records and leave harm unscored", (
   assert.equal(next.get("SG-0062").notified, "2026-12-20");
   for (const id of ["SG-0063", "SG-0064"]) assert.deepEqual(next.get(id).information, []);
 });
+
+test("MyRepublic’s broadband correction is a subset of the December incident", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const previous = snapshot("2026-12-27.2");
+  const current = snapshot("2026-12-28.1");
+  assert.equal(current.size, 438);
+  assert.equal(previous.size, current.size);
+  for (const [id, row] of previous)
+    if (id !== "SG-0049") assert.deepEqual(current.get(id), row, id);
+  const row = current.get("SG-0049");
+  assert.equal(row.impact, null);
+  assert.equal(row.disclosed, "2026-12-18");
+  assert.equal(row.notified, "2026-12-17");
+  assert.equal(row.updates.length, 1);
+  assert.equal(row.updates[0].date, "2026-12-28");
+  assert.equal(row.sources.find((s) => s.url === row.citations.notified).published, "2026-12-28");
+  assert.deepEqual(row.figures.map((f) => f.value), [18450, 4]);
+  assert.match(row.figures[1].label, /NRIC/);
+  for (const f of row.figures) {
+    assert.equal(f.scope, "Singapore service");
+    assert.equal(f.unit, "customers");
+    assert.equal(f.source, row.updates[0].source);
+  }
+});

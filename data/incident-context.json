@@ -2248,7 +2248,7 @@
     ]
   },
   "SG-0049": {
-    "revision": "f13826c4854947c4273d84313243f7f953d5feebf948e925cdb2ea1cc08a146d",
+    "revision": "d745ce339572b5df55a72dcd81c015fa896ed424d9e0f2b4f3cb8926df0fbb68",
     "uuid": "c343d1cc-b120-44ec-901a-9a337d86b9ee",
     "facts": [
       {
@@ -2256,24 +2256,25 @@
         "text": "The affected service stored information from customer support interactions. MyRepublic explained that someone who signed up previously could still appear in its records after their connection ended. An active subscription was therefore a poor guide to whether someone was affected.",
         "url": "https://myrepublic.net/sg/data-breach-faq/",
         "locator": "MyRepublic FAQ, Why was I affected even though I’m not currently a customer?",
-        "heading": "A closed mobile account could still have a support record"
+        "heading": "Why former customers could be affected"
       },
       {
         "kind": "impact",
-        "locator": "18 December statement, affected customers",
-        "text": "MyRepublic said broadband customers without mobile lines were unaffected. It also ruled out exposure of customer passwords and financial information.",
-        "url": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/"
+        "heading": "How broadband customers were affected",
+        "text": "MyRepublic told Lianhe Zaobao that its support provider still held old records for 18,450 broadband-only customers. Most may have had their names, mobile numbers and email addresses exposed. Four had their NRIC numbers exposed.",
+        "url": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930",
+        "locator": "MyRepublic spokesperson, provider investigation and customer breakdown"
       },
       {
         "kind": "response",
         "url": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
-        "text": "MyRepublic said it had contained the breach of the support system. Its estimate of fewer than 20 customers referred specifically to uploaded documents.",
+        "text": "On 18 December MyRepublic said it had contained the breach and initially ruled out customers with broadband alone. Its estimate of fewer than 20 customers referred to those whose uploaded documents leaked.",
         "locator": "18 December statement",
         "heading": "The document count covered only one group"
       },
       {
         "kind": "response",
-        "text": "The company said it needed time to match the information taken to particular customers. It emailed affected people on 17 December with details of their own exposure and offered to check individual accounts through its support team.",
+        "text": "MyRepublic said it emailed affected mobile customers on 17 December. It said it would email affected broadband customers on 28 December. Its support team can check individual accounts.",
         "url": "https://myrepublic.net/sg/data-breach-faq/",
         "locator": "MyRepublic FAQ, customer notifications"
       }

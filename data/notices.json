@@ -241,17 +241,18 @@
     ]
   },
   "SG-0049": {
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-28",
     "stage": "Direct notice",
-    "who": "MyRepublic says it emailed affected current and former mobile customers on 17 December. Customers with broadband only were unaffected.",
-    "what": "Names, NRIC or FIN numbers, phone numbers and email addresses. Some uploaded documents also leaked. MyRepublic said banking information, card details and passwords were unaffected.",
+    "who": "MyRepublic says it emailed affected current and former mobile customers on 17 December. It planned to email affected broadband customers on 28 December. The breach affected 18,450 broadband-only customers.",
+    "what": "The mobile records included names, NRIC or FIN numbers, contact details and some uploaded documents. Most affected broadband customers may have had contact details exposed. Four had NRIC numbers exposed. MyRepublic ruled out passwords and payment details.",
     "action": "If a message refers to this incident, check it through MyRepublic’s usual support channel before giving anyone details. Check your account for unfamiliar activity.",
-    "help": "Use the FAQ linked in MyRepublic’s mobile breach notice or contact its support team directly.",
+    "help": "The MyRepublic FAQ lists live chat hours. Ask support which details were involved, even if you have closed your account.",
     "sources": [
       "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
       "https://www.asiaone.com/singapore/myrepublic-security-data-breach",
       "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
-      "https://myrepublic.net/sg/data-breach-faq/"
+      "https://myrepublic.net/sg/data-breach-faq/",
+      "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
     ]
   },
   "SG-0050": {

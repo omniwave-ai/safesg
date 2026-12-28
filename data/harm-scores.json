@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-27.2",
+  "basis_edition": "2026-12-28.1",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -817,19 +817,39 @@
       ]
     },
     "SG-0049": {
-      "revision": "f13826c4854947c4273d84313243f7f953d5feebf948e925cdb2ea1cc08a146d",
+      "revision": "d745ce339572b5df55a72dcd81c015fa896ed424d9e0f2b4f3cb8926df0fbb68",
       "groups": [
         {
-          "group": "Mobile customers with names and NRIC or FIN numbers",
+          "group": "Mobile customers whose names, identity numbers and contact details were exposed",
           "score": 79,
           "sources": [
             0
           ]
         },
         {
-          "group": "Fewer than 20 mobile customers with exposed uploads",
+          "group": "Customers whose uploaded documents were exposed",
           "score": null,
           "sources": [
+            0,
+            1
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Broadband-only customers whose identity numbers were exposed",
+          "score": 79,
+          "sources": [
+            3,
+            0,
+            4
+          ]
+        },
+        {
+          "group": "Other broadband-only customers affected by unauthorised access",
+          "score": null,
+          "sources": [
+            3,
+            4,
             0
           ],
           "gap": "details"

@@ -6,15 +6,24 @@
     "MyRepublic Mobile"
   ],
   "sector": "Telecommunications",
-  "title": "MyRepublic mobile customer support breach exposes identity and contact details",
-  "summary": "MyRepublic detected unauthorised access to its customer support system on 14 December. Records of some current and former mobile customers included names, NRIC or FIN numbers, phone numbers and email addresses. Fewer than 20 customers also had uploaded documents leaked. The total number affected is unknown.",
+  "title": "MyRepublic support breach affects mobile and broadband customers",
+  "summary": "MyRepublic detected unauthorised access to its customer support system on 14 December. The records included names, NRIC or FIN numbers and contact details of current and former mobile customers. Fewer than 20 customers had uploaded documents exposed. MyRepublic did not identify the types of documents. MyRepublic later confirmed that the same breach affected 18,450 broadband-only customers. The overall number affected remains unknown.",
   "status": "Confirmed",
   "impact": null,
   "category": "Unauthorised access",
   "occurred": "2026-12-14",
   "discovered": "2026-12-14",
   "regulatory": null,
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-12-28",
+      "text": "MyRepublic confirmed that the breach also affected 18,450 broadband-only customers. Four of them had their NRIC numbers exposed.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930",
+      "reporting": [
+        "https://myrepublic.net/sg/data-breach-faq/"
+      ]
+    }
+  ],
   "information": [
     "Names",
     "Identity documents",
@@ -29,7 +38,7 @@
       "url": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
       "published": "2026-12-18",
       "role": "Organisation notice",
-      "scope": "MyRepublic’s 18 December statement dates the incident and identifies the affected mobile service. The figure below 20 applies only to customers with uploaded documents exposed."
+      "scope": "MyRepublic confirmed exposure of NRIC or FIN numbers. It did not specify what the fewer than 20 customers’ uploaded documents contained. It later corrected its initial exclusion of broadband-only customers."
     },
     {
       "publisher": "AsiaOne",
@@ -48,10 +57,17 @@
     {
       "publisher": "MyRepublic",
       "url": "https://myrepublic.net/sg/data-breach-faq/",
-      "published": "2026-12-19",
+      "published": "2026-12-28",
       "role": "Organisation notice",
-      "scope": "The customer FAQ says MyRepublic emailed affected mobile customers on 17 December. The date shown here is the FAQ update in Singapore time. The company dated its public statement 18 December.",
+      "scope": "The updated FAQ gives 17 December for mobile customer emails and 28 December for planned broadband emails. The date shown is the page update in Singapore time.",
       "date_basis": "Page updated"
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930",
+      "published": "2026-12-28",
+      "role": "Original investigation",
+      "scope": "MyRepublic confirmed that the same breach affected 18,450 broadband-only customers. Four of them had NRIC numbers exposed. The provider found older records during its investigation."
     }
   ],
   "assessment": {
@@ -70,30 +86,35 @@
     "notified": "https://myrepublic.net/sg/data-breach-faq/"
   },
   "geography": {
-    "source": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/",
-    "basis": "The statement covers MyRepublic’s Singapore mobile service. No overall count or country of residence breakdown was given.",
+    "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930",
+    "basis": "The figures cover part of MyRepublic’s Singapore service. MyRepublic gave no combined total for mobile and broadband or breakdown by country of residence.",
     "comparisons": [
       {
         "source": "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
         "relation": "Context",
         "note": "The report also mentions a 2021 incident. Its subscriber count belongs to that earlier case."
+      },
+      {
+        "source": "https://myrepublic.net/sg/data-breach-faq/",
+        "relation": "Context",
+        "note": "The updated FAQ distinguishes mobile and broadband notifications for the same incident."
       }
     ],
-    "scope": "Undisclosed",
-    "population_scope": "Undisclosed"
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
   },
   "profile": {
     "method": "SafeSG 1.0",
     "review": "Pending independent review",
     "facts": {
       "scope_note": {
-        "label": "Fewer than 20 customers had uploaded documents exposed. MyRepublic said broadband customers without mobile lines were unaffected.",
-        "source": "https://myrepublic.net/sg/disclosure-cybersecurity-attack-and-data-breach/"
+        "label": "The 18,450 broadband-only customers include four whose NRIC numbers were exposed. The mobile customer count is unknown.",
+        "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
       }
     },
     "scale": {
       "band": "Unknown",
-      "basis": "No total reported",
+      "basis": "Separate groups only",
       "people": null,
       "qualifier": null,
       "source": null
@@ -116,6 +137,60 @@
       "field": "notified",
       "reason": "The updated FAQ dates customer emails to 17 December. The public statement dated 18 December described plans to email customers without giving a send date.",
       "source": "https://myrepublic.net/sg/data-breach-faq/"
+    },
+    {
+      "edition": "2026-12-28.1",
+      "field": "title",
+      "reason": "MyRepublic expanded the affected services to include broadband.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
+    },
+    {
+      "edition": "2026-12-28.1",
+      "field": "summary",
+      "reason": "The provider found records for broadband-only customers during its investigation.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
+    },
+    {
+      "edition": "2026-12-28.1",
+      "field": "geography",
+      "reason": "The new counts refer to broadband customers of the Singapore service. Their countries of residence are unknown.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
+    },
+    {
+      "edition": "2026-12-28.1",
+      "field": "figures",
+      "reason": "Four customers with NRIC numbers exposed are included in the broadband count of 18,450.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
+    },
+    {
+      "edition": "2026-12-28.1",
+      "field": "profile",
+      "reason": "The company corrected its earlier exclusion of broadband-only customers. The overall total remains unknown.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
+    },
+    {
+      "edition": "2026-12-28.1",
+      "field": "updates",
+      "reason": "The 28 December confirmation concerns the same 14 December breach.",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
+    }
+  ],
+  "figures": [
+    {
+      "value": 18450,
+      "unit": "customers",
+      "label": "Broadband-only customers",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
+    },
+    {
+      "value": 4,
+      "unit": "customers",
+      "label": "Broadband-only customers whose NRIC numbers were exposed",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "source": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930"
     }
   ]
 }
