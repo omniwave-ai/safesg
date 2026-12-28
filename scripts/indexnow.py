@@ -6,6 +6,8 @@ The first baseline is the edition whose entire sitemap was accepted on
 """
 import argparse
 import fcntl
+import html
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -66,6 +68,26 @@ def changes(folder, previous, current):
     return urls
 
 
+def editorial_state(root):
+    # Track reader copy separately from immutable research editions.
+    source = root / "src/newsroom.json"
+    if not source.exists():
+        return {}
+    dist = root / "dist"
+    entries = json.loads(source.read_bytes())
+    state = {}
+    for record in json.loads((dist / "incidents.json").read_bytes())["records"]:
+        key = record["id"]
+        require(re.fullmatch(r"SG-\d+", key), "Invalid incident ID")
+        entry = entries[key]
+        page = (dist / "incidents" / (key + ".html")).read_text()
+        title = re.search(r"<h1>(.*?)</h1>", page)
+        require(title and html.unescape(title[1]) == entry["headline"], "Rebuild " + key)
+        fields = {k: v for k, v in entry.items() if k not in ("original", "revision")}
+        state[key] = digest(json.dumps(fields, sort_keys=True).encode())
+    return state
+
+
 def save(path, value):
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(value, indent=2) + "\n")
@@ -81,17 +103,32 @@ def publish(root, session, submit=False):
         pending = state / "pending.json"
         require(not pending.exists(), "Inspect unresolved IndexNow request before retrying")
         checkpoint = state / "latest.json"
-        previous = json.loads(checkpoint.read_bytes())["version"] if checkpoint.exists() else BASELINE
+        prior = json.loads(checkpoint.read_bytes()) if checkpoint.exists() else {}
+        previous = prior.get("version", BASELINE)
         manifest = (dist / "manifest.json").read_bytes()
         version = json.loads(manifest)["version"]
         require(version == json.loads((root / "data/release.json").read_bytes())["version"],
                 "Build does not match checkout")
-        if version == previous:
+        editorial = editorial_state(root)
+        require(editorial or not prior.get("editorial"), "Missing newsroom copy")
+        edited = [SITE + "/incidents/" + key for key, value in editorial.items()
+                  if prior.get("editorial", {}).get(key) != value]
+        if version == previous and not edited:
             return {"version": version, "status": "unchanged"}
         releases = dist / "releases"
-        urls = changes(releases, previous, version)
+        urls = changes(releases, previous, version) if previous != version else []
+        if edited:
+            urls = sorted(set(urls + edited + [SITE + "/"]))
+        require(len(urls) <= 10000, "Split large update before submitting")
         require(manifest == (releases / version / "manifest.json").read_bytes(), "Unfrozen release")
-        require(not (state / (version + ".json")).exists(), "Check saved receipt before retrying")
+        target = state / (version + ".json")
+        if version == previous:
+            # Keep the edition receipt and each later editorial submission.
+            sequence = prior.get("sequence", 0) + 1
+            target = state / (version + "-copy-" + str(sequence) + ".json")
+        else:
+            sequence = 0
+        require(not target.exists(), "Check saved receipt before retrying")
 
         def get(url):
             response = session.get(url, timeout=20, allow_redirects=False)
@@ -107,12 +144,14 @@ def publish(root, session, submit=False):
         sitemap = ET.fromstring(get(SITE + "/sitemap.xml"))
         allowed = {element.text for element in sitemap.findall(".//{*}loc")}
         require(set(urls) <= allowed, "Some URLs are absent from the live sitemap")
-        for url in urls:
+        def verify(url):
             local = (dist / ((url[len(SITE) + 1:] or "index") + ".html")).read_bytes()
             # Cloudflare can append a performance beacon before the closing html tag.
             page = get(url)
             require(b'<link rel="canonical" href="' + url.encode() + b'">' in page and
                     local.split(b"</html>")[0] in page, "Live page mismatch " + url)
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            list(pool.map(verify, urls))
         require(get(SITE + "/manifest.json") == manifest, "Live manifest mismatch")
         receipt = {"previous": previous, "version": version, "urls": urls,
                    "at": datetime.now(timezone.utc).isoformat(), "status": "verified"}
@@ -133,8 +172,9 @@ def publish(root, session, submit=False):
             receipt["status"] = "accepted" if code == 200 else "accepted-pending-key-check"
         else:
             receipt["status"] = "no-incident-changes"
-        save(state / (version + ".json"), receipt)
-        save(checkpoint, receipt)
+        snapshot = {**receipt, "editorial": editorial, "sequence": sequence}
+        save(target, snapshot)
+        save(checkpoint, snapshot)
         pending.unlink(missing_ok=True)
         return receipt
 

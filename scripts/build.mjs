@@ -161,7 +161,7 @@ const recentDisclosures = records
   .filter(r => r.disclosed && r.disclosed.slice(0,10) <= release.through)
   .sort((a,b) => b.disclosed.localeCompare(a.disclosed) || b.id.localeCompare(a.id))
   .slice(0,3)
-  .map(({id,title,disclosed}) => ({id,title,disclosed:disclosed.slice(0,10)}));
+  .map(r => ({id:r.id,title:headline(r),disclosed:r.disclosed.slice(0,10)}));
 fs.writeFileSync(dir + "welcome.json", JSON.stringify(recentDisclosures));
 const hubs = collections(records);
 const social = await buildSocial(dir, records, logos, hubs);

@@ -23,7 +23,7 @@ test("NHG review links and the published notice appear in both email formats", (
     assert(body.includes(origin + "/alerts/unsubscribe?token="));
   }
   assert(message.html.includes("/mail/healthcare.png"));
-  assert(message.text.includes("22 December.\n\nThe information"));
+  assert(message.text.includes("An intruder accessed NRIC numbers"));
   assert.equal(
     message.headers["List-Unsubscribe-Post"],
     "List-Unsubscribe=One-Click",
@@ -84,4 +84,18 @@ test("Quarterly preview links to public stories without an active mailing token"
   assert.match(html, /95,364 people/);
   assert.match(html, /Unsubscribe from SafeSG Quarterly/);
   assert.doesNotMatch(html, /token=|Unsubscribe from breach alerts/);
+});
+
+test("New alerts use reviewed subjects and copy, without changing queued messages", async () => {
+  const {editorial}=await import("../src/newsroom.js");
+  for(const id of ["SG-0057","SG-0066","SG-0049","SG-0056"]){
+    const r=JSON.parse(readFileSync("data/incidents/"+id+".json","utf8"));
+    const e=editorial(r), msg=notice(r);
+    assert.equal(msg.subject,e.headline);
+    for (const text of [e.headline,e.deck,e.uncertainty,e.advice].filter(Boolean)){
+      assert(msg.text.includes(text));
+      assert(msg.html.includes(text.replaceAll("&","&amp;")));
+    }
+    assert.equal(notice({...r,title:"Revised evidence"}).subject.includes(e.headline),false);
+  }
 });

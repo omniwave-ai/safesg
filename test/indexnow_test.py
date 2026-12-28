@@ -115,3 +115,21 @@ class ReleaseNotifications(unittest.TestCase):
             with self.assertRaises(BlockingIOError):
                 self.publish()
         self.session.post.assert_not_called()
+
+    def test_same_edition_edit_and_reversion_preserve_receipts(self):
+        page = self.dist / "incidents/SG-0002.html"
+        url = notify.SITE + "/incidents/SG-0002"
+        self.write(self.dist / "incidents.json", {"records": [{"id":"SG-0002"}]})
+        def edit(title, deck="First"):
+            self.write(self.root / "src/newsroom.json", {"SG-0002":{"headline": title,"deck":deck}})
+            self.remote[url] = self.write(page, f'<link rel="canonical" href="{url}"><h1>{title}</h1><p>{deck}</p></html>'.encode())
+        edit("Original")
+        self.publish()
+        original = (self.state / (self.current + ".json")).read_bytes()
+        for title, deck in [("New","First"),("New","Second"),("Original","First")]:
+            edit(title, deck)
+            self.assertEqual(self.publish()["urls"], [notify.SITE+"/",url])
+            self.assertEqual(self.publish()["status"], "unchanged")
+        self.assertEqual((self.state / (self.current + ".json")).read_bytes(), original)
+        self.assertEqual(len(list(self.state.glob("*-copy-*.json"))),3)
+        self.assertEqual(self.session.post.call_count,4)

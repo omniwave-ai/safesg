@@ -1,3 +1,4 @@
+import { editorial } from "./newsroom.js";
 export const origin = "https://breaches.01-digital.com";
 const escapeHTML = (value) =>
   value
@@ -74,7 +75,8 @@ export function incidentNotice(r) {
     typeof r.organisation === "string"
       ? r.organisation.replace(/\s+/g, " ").trim()
       : "";
-  let title =
+  const reviewed = editorial(r);
+  const title = reviewed.headline || (
     name &&
     ![name, ...(r.related || [])].some(
       (alias) =>
@@ -83,7 +85,7 @@ export function incidentNotice(r) {
         r.title.toLowerCase().includes(alias.toLowerCase()),
     )
       ? name + " · " + r.title
-      : r.title;
+      : r.title);
   const sector = mailSectors.includes(r.sector) ? r.sector : "";
   const source = sourceFor(r.sources);
   const day = r.disclosed.slice(0, 10);
@@ -102,16 +104,14 @@ export function incidentNotice(r) {
     summary.includes("codes for chronic diseases") &&
     summary.includes("did not access patient medical records")
   ) {
-    title = "NHG Health breach affects about 1.1 million people";
-    copy = [
-      "NHG Health detected unauthorised access to its customer service system on 22 December.",
-      "The information accessed included names, contact details, NRIC numbers, ages and administrative codes for chronic diseases.",
-      "NHG Health and Synapxe said the intruder did not access patient medical records, credit card details or banking information. Those were held in separate systems.",
-    ];
+
     source.label = "Joint statement by " + source.label;
     question =
       "How should we classify chronic disease codes when the medical records themselves weren’t accessed?";
   }
+  if (reviewed.deck) copy = [reviewed.deck];
+  if (reviewed.uncertainty) copy.push(reviewed.uncertainty + ".");
+  if (reviewed.advice) copy.push(reviewed.advice);
   return {
     id: r.id,
     day,

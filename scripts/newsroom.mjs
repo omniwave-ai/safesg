@@ -17,7 +17,7 @@ export function checkNewsroom(records, through, entries = copy) {
       message,
     );
     assert(
-      e.headline.trim().length > 0 &&
+      e.headline.trim().length > 0 && !/[\r\n]/.test(e.headline) &&
         e.headline.length <= 115 &&
         !/[.!?]$|^Someone |\. [A-Z][a-z]+ /.test(
           e.headline.replaceAll("St. ", "St ").replaceAll("C. ", "C "),
