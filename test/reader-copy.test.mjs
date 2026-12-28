@@ -71,9 +71,12 @@ test("Numerical qualifications, units and alternatives survive copy edits", () =
   );
 });
 
-test("Service exclusions and customer notification dates are separate", () => {
+test("The broadband correction supersedes the exclusion and keeps both notification dates", () => {
   const mobile = get("SG-0049");
-  assert.match(audienceLine(mobile), /broadband only were unaffected/);
+  assert.doesNotMatch(audienceLine(mobile), /broadband only were unaffected/);
+  const notice = remainingNotice(mobile, notices[mobile.id].who);
+  assert.match(notice, /18,450 broadband-only customers/);
+  assert.match(notice, /planned to email affected broadband customers on 28 December/);
   assert.match(
     remainingNotice(mobile, notices[mobile.id].who),
     /emailed affected current and former mobile customers on 17 December/,

@@ -96,7 +96,8 @@ test("Top-level language preserves exposure uncertainty, local scope and populat
       records.find((r) => r.id === "SG-" + id),
       release.version,
     ).split('class="reader"')[0];
-  assert.match(show("0049"), /broadband only were unaffected/);
+  assert.match(show("0049"), /18,450 broadband-only customers/);
+  assert.doesNotMatch(show("0049"), /broadband only were unaffected/);
   assert.match(show("0048"), /38,000 people may be affected/);
   for (const id of ["0043", "0009", "3344", "5354"])
     assert.match(show(id), /Who may be affected/, id);
