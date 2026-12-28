@@ -2740,3 +2740,28 @@ test("COURTS guest checkout exposure has a start date and no established public 
       assert.deepEqual(r[key], prior[key]);
   }
 });
+
+test("Tat Hong’s undertaking dates the attack and regulator notification to the same day", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    return new Map(JSON.parse(files["incidents.json"]).records.map((r) => [r.id, r]));
+  };
+  const before = snapshot("2026-12-25.5");
+  const after = snapshot("2026-12-25.6");
+  assert.equal(before.size, after.size);
+  const id = "SG-5399";
+  assert.equal(before.get(id).occurred, null);
+  for (const [key, prior] of before) {
+    if (key !== id) assert.deepEqual(after.get(key), prior, key);
+  }
+  const row = after.get(id);
+  assert.equal(row.occurred, "2022-07-11");
+  assert.equal(row.citations.occurred, row.regulatory.publication_url);
+  assert.equal(row.regulatory.notified_pdpc, "2022-07-11");
+  assert.equal(row.regulatory.published, "2023-04-17");
+  assert.equal(row.disclosed, null);
+  assert.equal(row.discovered, null);
+  assert.equal(row.notified, null);
+  for (const key of ["uuid", "profile", "regulatory", "impact", "geography"])
+    assert.deepEqual(row[key], before.get(id)[key]);
+});

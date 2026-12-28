@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-25.5",
+  "basis_edition": "2026-12-25.6",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -6663,7 +6663,7 @@
       ]
     },
     "SG-5399": {
-      "revision": "a7cd054994ac613d5c6dc87468bf7fe17ddc4aecb0ccefd8c0e28d904360d40a",
+      "revision": "aaee00b4300958d642578d1db9a7ee3dc0ab1056d4464e9fd9ae508c7f7127ee",
       "groups": [
         {
           "group": "Employees and family contacts in recovered records",

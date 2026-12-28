@@ -18433,14 +18433,14 @@
     ]
   },
   "SG-5399": {
-    "revision": "a7cd054994ac613d5c6dc87468bf7fe17ddc4aecb0ccefd8c0e28d904360d40a",
+    "revision": "aaee00b4300958d642578d1db9a7ee3dc0ab1056d4464e9fd9ae508c7f7127ee",
     "uuid": "eeb2373f-eae5-5355-8775-b4ab45f945a0",
     "facts": [
       {
         "kind": "finding",
-        "text": "The ransomware affected 43 virtual machines, four physical servers, three staff computers and shared storage. Investigators found no evidence of personal data leaving the company.",
+        "text": "On 11 July 2022, a ransomware attack affected 43 virtual machines, four physical servers, three staff computers and shared storage at Tat Hong. Investigators found no evidence that anyone took personal data.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tat-hong-heavyequipment-pte-ltd",
-        "locator": "PDPC undertaking, Background",
+        "locator": "PDPC undertaking, Schedule A, paragraphs 1 and 2",
         "heading": "Ransomware reached both servers and staff computers"
       },
       {
