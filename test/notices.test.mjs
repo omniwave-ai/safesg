@@ -20,7 +20,7 @@ const row = (id) => records.find((r) => r.id === "SG-" + id);
 const news = select(records, release.through, { mode: "news", period: 28 });
 test("Timeline captions preserve units, uncertainty and revised headlines", () => {
   assert.match(caption(row("0001")), /47,820 parking sessions/);
-  assert.match(caption(row("0051")), /may have exposed/);
+  assert.match(caption(row("0051")), /may have been exposed/);
   assert.match(caption(row("0052")), /Singapore shoppers/);
   const display = (r) => highlights([r], r.disclosed.slice(0, 10))[0].text;
   assert.match(display(row("0051")), /may have been exposed/);

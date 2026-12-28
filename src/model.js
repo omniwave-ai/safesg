@@ -1,3 +1,5 @@
+import {harmSummary,harmCoverage,harmVersion} from "./harm-label.js";
+import {headline,editorial} from "./newsroom.js";
 import timelineCopy from "./timeline-copy.json" with { type: "json" };
 import { measures, scopeReason, overviewScope } from "./geography.js";
 import { claims, intervals, timings } from "./claims.js";
@@ -91,7 +93,7 @@ export function searchRecords(q) {
     const copy = timelineWording(r);
     const text = [
       ...names,
-      r.title,
+      r.title, headline(r), editorial(r).deck,
       copy?.headline,
       copy?.caption,
       copy?.recent,
@@ -381,8 +383,9 @@ export function impactCSV(records) {
       "known_effects",
       "reported_consequences",
       "potential_harm",
+      "harm_coverage", "harm_method", "legacy_profile_rating",
       "possible_consequence",
-      "reason",
+      "legacy_profile_reason",
       "supplier_links",
       "scale_source",
       "exposure_source",
@@ -424,7 +427,7 @@ export function impactCSV(records) {
         r.information.join(" | "),
         r.assessment.attributes.join(" | "),
         (f.consequences || []).map((n) => n.label).join(" | "),
-        p.severity,
+        harmSummary(r).band || "Unassessed", harmCoverage(r), harmVersion, p.severity,
         p.possible,
         p.reason,
         (f.suppliers || [])

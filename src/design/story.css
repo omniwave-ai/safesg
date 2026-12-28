@@ -229,7 +229,7 @@ body[data-view="organisation"] .library .history-event {
     border: 0;
     border-block: 1px solid var(--line);
     padding: 20px 0;
-    margin-top: 28px;
+    margin: 16px 0 22px;
   }
   body[data-view="incident"] .detail .story-split .ip-card:has(+ .notice-information) {
     border-bottom: 0;

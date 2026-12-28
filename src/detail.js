@@ -1,3 +1,4 @@
+import {headline,editorial} from "./newsroom.js";
 import { comparisonSection } from "./case-comparison.js";
 import { caseArt } from "./case-art.js";
 import { creditLine } from "./credit.js";
@@ -156,14 +157,16 @@ export function detail(r, edition, records = [], citations = [], note = null, ma
     })
     .join("");
   return `<div class="case-cover">
- ${caseArt(r.category)}
+
  <div class="identity"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}">${brand(r)}${esc(r.organisation)} →</a>${listed ? `<time datetime="${esc(listed)}">${r.disclosed ? "Disclosed" : g.outcome === "Voluntary undertaking" ? "PDPC undertaking published" : "PDPC decision published"} ${format(listed)}</time>` : ""}</div>
- <h1>${esc(r.title)}</h1>
+ ${editorial(r).uncertainty ? '<p class="uncertain">'+esc(editorial(r).uncertainty)+'</p>' : ""}
+ <h1>${esc(headline(r))}</h1>
  ${audience ? `<p class="audience">${esc(audience)}</p>` : ""}
- <p class=lead>${esc(incidentLead(r, incidentIntro(r)))}</p>
+ <p class=lead>${esc(editorial(r).lead || incidentLead(r, incidentIntro(r)))}</p>
  </div>
+ ${editorial(r).advice ? `<aside class="reader-action"><b>What you can do</b><p>${esc(editorial(r).advice)} <a href="#guide">See the breach guide →</a></p></aside>` : ""}
+ ${profileDetail(r,cite)}
  ${context(r, cite, note)}
- ${profileDetail(r, cite)}
  ${noticeInformation(r, cite)}
  ${noticeDetail(r, cite, edition)}
  ${chronology(r, cite)}

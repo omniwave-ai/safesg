@@ -49,14 +49,14 @@ async function check(browser, width, height) {
     await p.evaluate(() => document.fonts.ready);
     assert.equal(await p.locator(".intro .safety-note").count(), 0);
     assert.equal(await p.locator(".followups a:visible").count(), await p.locator(".followups a").count());
-    const latest = p.locator(".followups a").first();
+    const latest = p.locator("#rows .item").first();
     if (await latest.count()) {
       const id = (await latest.getAttribute("href")).split("?")[0];
       await latest.tap();
       await p.waitForSelector(".detail");
       assert(p.url().includes(id));
       await p.locator('.sg-crumbs a[href*="#register?"]').tap();
-      await p.waitForSelector(".followups a:focus");
+      await p.waitForSelector("#rows .item:focus");
       assert.match(p.url(), /days=7/);
     }
     await p.fill("#q", "LingoAce");

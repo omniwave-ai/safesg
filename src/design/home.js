@@ -8,6 +8,19 @@ window.sgHome = function (main) {
     query.dataset.enhanced
   )
     return;
+  const panel=main.querySelector(".timeline-panel");
+  if(panel){
+    const toggle=document.createElement("button");
+    toggle.type="button";toggle.className="compact-toggle";toggle.textContent="Compact view";
+    toggle.setAttribute("aria-pressed","false");
+    main.classList.remove("compact-news");
+    toggle.onclick=()=>{
+      const compact=main.classList.toggle("compact-news");
+      toggle.setAttribute("aria-pressed",String(compact));
+      toggle.textContent=compact?"Show summaries":"Compact view";
+    };
+    panel.after(toggle);
+  }
   query.dataset.enhanced = "true";
   query.placeholder = "Name or ID";
   query.setAttribute("aria-label", "Search by organisation or incident ID");

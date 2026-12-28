@@ -1,3 +1,4 @@
+import {headline,editorial} from "../src/newsroom.js";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
@@ -159,12 +160,12 @@ export async function buildSocial(dir, records, logos, hubs = []) {
     const name = r.organisation;
     await draw(
       r.id,
-      r.title,
+      headline(r),
       name,
       r.disclosed
         ? "Disclosed " + format(r.disclosed)
         : "PDPC publication · " + format(r.regulatory.published),
-      r.status,
+      editorial(r).uncertainty || r.status,
     );
     const slug = "org-" + organisationSlug(name);
     if (!images.has(slug))

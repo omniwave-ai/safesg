@@ -42,8 +42,8 @@
     const active = document.activeElement;
     const early = root.querySelector(".story-population");
     if (compact.matches) {
-      // Put the detailed assessment after the opening account.
-      notes.after(facts);
+      // Keep the assessment and its scope together before the full account.
+      notes.before(facts);
       const market = facts.querySelector(":scope > .market-summary");
       const heading = market?.previousElementSibling;
       if (market && heading?.matches("h2") && !early) {

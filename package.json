@@ -28,7 +28,8 @@
     "check": "node scripts/check.mjs && node scripts/status.mjs",
     "check:hosted": "node scripts/search-check.mjs && node scripts/hosted.mjs",
     "check:live": "node scripts/smoke.mjs",
-    "check:mobile": "node scripts/mobile.mjs"
+    "check:mobile": "node scripts/mobile.mjs",
+    "editorial": "node scripts/editorial.mjs"
   },
   "devDependencies": {
     "playwright": "^1.62.1",

@@ -1,3 +1,4 @@
+import {headline,editorial} from "./newsroom.js";
 import {
   esc,
   format,
@@ -93,7 +94,7 @@ export function historyPage(
          esc(scopeLabel(r.impact.scope))
        : esc(rankedCount(r));
      return `<section class=org-history><div class=k>${r.id} · ${stamp(r)}</div>
-   <h2><a class=history-link href="${esc(incident(r))}">${esc(r.title)} →</a></h2>
+   <h2><a class=history-link href="${esc(incident(r))}">${esc(headline(r))} →</a></h2>
    <p>${esc(incidentIntro(r))}</p>
    <p class=note>${amount}${level(r) ? " · Potential harm · " + esc(level(r)) : ""} · <span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
    ${suppliers.map((x) => `<p class=note>Service provider · ${link(x.provider)} · ${evidence(x.source, x.service)}</p>`).join("")}

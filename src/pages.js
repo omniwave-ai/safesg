@@ -1,3 +1,4 @@
+import {headline,editorial} from "./newsroom.js";
 // Human-readable titles for both server-rendered pages and in-page navigation.
 export const origin = "https://breaches.01-digital.com/";
 export const canonicalIncident = (r) => origin + "incidents/" + r.id;
@@ -94,6 +95,7 @@ export const pagesMeta = {
 // The displayed headline is already reviewed, including exposure qualifiers.
 // Keep publication status in structured metadata and in the dated article label.
 export function incidentHeadline(r) {
+  if(editorial(r).headline) return headline(r);
   if (
     r.title === "Financial adviser misplaced a portable drive" &&
     r.id === "SG-3353" &&

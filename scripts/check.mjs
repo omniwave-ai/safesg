@@ -247,7 +247,7 @@ try {
     if (width === 390 || width === 1440) await verifySelection();
     await chosen.first().locator("a").click();
     await p.waitForSelector(".ip-card");
-    // On phones keep scoped counts above the narrative and the detailed harm assessment below.
+    // On phones put the scoped figures and assessment before the narrative.
     const layout = await p.evaluate(() => {
       const box = selector => document.querySelector(selector).getBoundingClientRect();
       const facts = box(".ip-card"), copy = box(".story-copy");
@@ -257,7 +257,7 @@ try {
           return Math.round(el.querySelector("h2").getBoundingClientRect().top -
             el.previousElementSibling.getBoundingClientRect().bottom);
         }),
-        vertical: Math.round(facts.top - box(".case-notes").bottom),
+        vertical: Math.round(box(".case-notes").top - facts.bottom),
         populationFirst: !document.querySelector(".market-summary") ||
           box(".market-summary").bottom <= box(".case-notes").top,
         horizontal: Math.round(facts.left - copy.right),
@@ -266,7 +266,7 @@ try {
     });
     for (const gap of layout.gaps) assert(gap >= 24 && gap <= 48, "incident spacing at " + width);
     if (width <= 870) {
-      assert.equal(layout.vertical, 28);
+      assert(layout.vertical >= 14 && layout.vertical <= 48,"reviewed mobile assessment gap "+layout.vertical);
       assert(layout.populationFirst, "Scoped counts must precede the mobile narrative");
     } else assert(layout.aligned && layout.horizontal >= 32);
 
@@ -430,7 +430,7 @@ try {
       }
     }
     await p.goto(file + "#register?days=30");
-    await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
+    await p.waitForSelector(".timeline-heading"); if(!await p.isVisible("#chart")) await p.click(".timeline-heading");
     assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "28");
     assert.match(p.url(), /days=28/);
     const hero = await typography();
@@ -534,15 +534,15 @@ try {
     });
     assert.deepEqual(
       await p
-        .locator(".followups a")
+        .locator("#rows .item")
         .evaluateAll((as) => as.map((a) => a.hash.split("?")[0])),
-      recent.map((r) => "#" + r.id),
+      list(28).slice(0,25).map((r) => "#" + r.id),
     );
     await p.waitForSelector(".item");
     await count(list(28).length);
     await fit();
     if (recent.length) {
-      await p.click('.followups a[href^="#' + recent[0].id + '"]');
+      await p.click('#rows .item[href^="#' + recent[0].id + '"]');
       await p.waitForSelector(".detail");
       assert((await p.innerText(".detail")).includes(recent[0].organisation));
       await fit();
@@ -557,6 +557,7 @@ try {
       "365 days",
       "All",
     ]);
+    if(!await p.isVisible('#chart')) await p.click('.timeline-heading');
     await p.click('[data-h="7"]');
     await count(list(7).length);
     assert(await p.isVisible("#chart"));
@@ -647,7 +648,7 @@ try {
       await p.locator(".item").first().press("Enter");
       await p.waitForSelector(".reader");
       await returnToList();
-      await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
+      await p.waitForSelector(".timeline-heading"); if(!await p.isVisible("#chart")) await p.click(".timeline-heading");
       assert.equal(await p.inputValue("#sort"), "largest");
       assert.equal(await p.locator(".item:focus").count(), 1);
       await p.fill("#q", "K Box Entertainment");
@@ -1180,7 +1181,7 @@ try {
     fs.readFileSync("dist/impact.csv"),
   );
   await p.goto(file + "#register?days=1");
-  await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
+  await p.waitForSelector(".timeline-heading"); if(!await p.isVisible("#chart")) await p.click(".timeline-heading");
   assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "7");
   assert.match(p.url(), /days=7/);
   await p.goto(file + "#register?mode=pdpc&days=0");

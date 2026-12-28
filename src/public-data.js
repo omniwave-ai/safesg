@@ -1,3 +1,4 @@
+import {harmSummary} from "./harm-label.js";
 import { listingDate, tableCSV } from "./model.js";
 import { editionIncident } from "./record-citation.js";
 export { listingDate };
@@ -66,7 +67,7 @@ export const workTypes = {
       "Find a dated public disclosure for this incident. A private notification or PDPC decision may have a different date.",
   },
 };
-const risk = ["Very high", "High", "Moderate", "Low", "Unassessed"];
+const risk = ["Very high", "High", "Moderate", "Limited", "Unassessed"];
 export function worklists(records, requests) {
   const requested = new Set(requests);
   const largest = (a, b) =>
@@ -81,7 +82,7 @@ export function worklists(records, requests) {
       .filter((r) => r.profile.scale.people == null)
       .sort(
         (a, b) =>
-          risk.indexOf(a.profile.severity) - risk.indexOf(b.profile.severity) ||
+          risk.indexOf(harmSummary(a).band.split(" to ")[0] || "Unassessed") - risk.indexOf(harmSummary(b).band.split(" to ")[0] || "Unassessed") ||
           byLatest(a, b),
       ),
     corroborate: records.filter((r) => r.sources.length === 1).sort(largest),
@@ -102,7 +103,7 @@ export function workCSV(rows, key, version) {
       "people",
       "qualifier",
       "population_scope",
-      "provisional_rating",
+      "personal_harm",
       "source_urls",
       "scale_basis",
       "reported_value",
@@ -120,7 +121,7 @@ export function workCSV(rows, key, version) {
       r.profile.scale.people,
       r.profile.scale.qualifier,
       r.geography.population_scope,
-      r.profile.severity,
+      harmSummary(r).label || "Unassessed",
       r.sources.map((s) => s.url).join(" | "),
       r.profile.scale.basis,
       r.impact?.value,

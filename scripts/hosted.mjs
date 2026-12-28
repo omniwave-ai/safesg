@@ -1,3 +1,4 @@
+import {headline} from "../src/newsroom.js";
 import { followNavigation } from "./navigation-test.mjs";
 // Exercise the hosted build in a closed browser context. No live requests.
 import { chromium } from "playwright";
@@ -135,6 +136,7 @@ try {
           );
           assert.equal(await link.count(), 1);
         }
+        if (!await p.isVisible('#chart')) await p.click('.timeline-heading');
         await p.click('.period[data-h="28"]');
         assert(await p.isVisible('#chart'));
         await p.locator("#chart .day:enabled").first().click();
@@ -278,7 +280,7 @@ try {
     ]);
     assert.equal(
       saved.url(),
-      origin + "releases/" + release.version + "/incidents.csv",
+      origin + (fs.existsSync("data/editions/"+release.version+".json.gz") ? "releases/" + release.version + "/" : "") + "incidents.csv",
     );
     assert.deepEqual(
       fs.readFileSync("dist/" + saved.url().slice(origin.length)),
@@ -432,25 +434,14 @@ try {
     await p.clock.setFixedTime(new Date(release.through + "T23:59:00+08:00"));
     await p.goto(origin);
     await p.waitForSelector("#rows .item");
-    const links = p.locator(".followups a");
-    if (await links.count()) {
-      assert.equal(await p.locator("#density").count(),0);
-      const alignedDates = async () => {
-        const edges = await links.evaluateAll((rows) =>
-          rows.map((row) =>
-            Math.round(row.querySelector("time").getBoundingClientRect().left),
-          ),
-        );
-        assert.equal(
-          new Set(edges).size,
-          1,
-          "Disclosure dates must stay aligned",
-        );
-      };
-      await alignedDates();
-      for (const row of await links.all()) assert(await row.locator(".recent-effect").isVisible());
-    }
-
+    assert.equal(await p.locator(".followups").count(),0);
+    assert(await p.isHidden("#chart"));
+    const firstStory=p.locator("#rows .item").first();
+    await p.click(".compact-toggle");
+    assert(await firstStory.locator(".story-title").isHidden());
+    await p.click(".compact-toggle");
+    await p.click(".timeline-heading");
+    assert(await p.isVisible("#chart"));
     const search = p.getByRole("searchbox", { name: "Search by organisation or incident ID" });
     const inputTop = () =>
       search.evaluate((el) => el.getBoundingClientRect().top + scrollY);
@@ -474,60 +465,23 @@ try {
     );
     await search.scrollIntoViewIfNeeded();
     const top = await inputTop();
-    const highlightsBefore = await links.allTextContents();
-    for (const [i, x] of highlights(records, release.through).entries()) {
-      const a = links.nth(i);
-      assert.equal(await a.getAttribute("href"), "/incidents/" + x.record.id);
-      assert.equal(await a.locator(".report-label").count(), x.record.status === "Reported" ? 1 : 0);
-      assert.equal(
-        await a.locator("time").innerText(),
-        format(x.record.disclosed, false),
-      );
-      assert((await a.locator(".recent-effect").innerText()).trim());
-      const score = x.record.status === "Reported" ? "Not rated" : timelineScore(x.record) || "Unknown";
-      assert.equal(await a.locator(".recent-rating").count(), 1);
-      assert.equal(await a.locator(".recent-rating").textContent(), "Potential harm " + score);
+    const firstLinks=await p.locator("#rows .item").evaluateAll(rows=>rows.map(r=>r.pathname));
+    assert.equal(firstLinks.length,new Set(firstLinks).size);
+    for(const x of highlights(records, release.through)) {
+      const a=p.locator('#rows .item[href="/incidents/'+x.record.id+'"]');
+      assert.equal(await a.count(),1);
+      assert.equal(await a.locator(".uncertain").count(), x.record.status==="Reported"?1:0);
+      assert.equal(await a.locator("strong").innerText(),headline(x.record));
     }
     await search.fill("no-such-incident-xyz");
     assert.equal(await p.locator("#rows .item").count(), 0);
     assert.equal(await p.locator("#chart .day:enabled").count(), 0);
-    assert.deepEqual(await links.allTextContents(), highlightsBefore);
-    assert.equal(
-      await p.locator(".followups a:visible").count(),
-      highlightsBefore.length,
-    );
     assert.equal(await inputTop(), top);
     assert(await search.evaluate((el) => el === document.activeElement));
     await p.click(".clear-empty");
     assert.equal(await search.inputValue(), "");
     assert(await p.isVisible("#rows .item"));
-    for (let offset = 0; offset <= recentDays; offset++) {
-      const date = shift(release.through, offset);
-      if (offset) {
-        await p.clock.setFixedTime(new Date(date + "T00:00:01+08:00"));
-        await p.evaluate(() =>
-          document.dispatchEvent(new Event("visibilitychange")),
-        );
-      }
-      if (await links.count()) {
-        assert.equal(
-          Number(await p.innerText(".disclosure-count strong")),
-          await links.count(),
-        );
-      }
-      assert.deepEqual(
-        await links.evaluateAll((as) => as.map((a) => a.pathname)),
-        highlights(records, date).map((x) => "/incidents/" + x.record.id),
-      );
-      assert.equal(
-        await p.locator(".recent-summary,.scan-warning,.register-size").count(),
-        0,
-      );
-      assert(await p.isVisible("#chart"));
-      assert.equal(await p.locator("#trend").count(), 0);
-    }
-    assert.equal(await p.locator(".followups").count(), 0);
-    assert(await p.isVisible("#chart + .tools #q"));
+    assert(await p.isVisible(".timeline-panel ~ .tools #q"));
     const pilot = "https://breaches.01-digital.com/methodology/personal-harm";
     await go("method", ".harm-pilot");
     assert.equal(await p.getAttribute(".harm-pilot a", "href"), pilot);
@@ -570,7 +524,7 @@ try {
       `First incident moved at ${width}px from ${starter.top} to ${live.top}`,
     );
   }
-  assert(await p.isVisible("#starter #chart + .first-load"));
+  assert(await p.isVisible("#starter .timeline-panel + .first-load"));
   await p.click('.first-load [href="read#register"]');
   const incidentLinks = await p
     .locator('#register a[href^="incidents/"]')

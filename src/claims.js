@@ -106,7 +106,7 @@ export function claims(r) {
         url: p.information_source,
       });
     for (const url of new Set([p.source, p.information_source].filter(Boolean)))
-      rows.push({ key: "provisional_harm", value: p.severity, url });
+      rows.push({ key: "legacy_profile_rating", value: p.severity, url });
     for (const x of p.facts.consequences || [])
       rows.push({ key: "observed_effect", value: x.label, url: x.source });
     for (const x of p.facts.suppliers || [])

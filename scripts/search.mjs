@@ -1,3 +1,4 @@
+import {headline} from "../src/newsroom.js";
 import { editionDay } from "./editions.mjs";
 import briefs from "../data/briefs.json" with { type: "json" };
 import { starters, contributionData, contributionHub, contributionSpotlight } from "../src/contribute.js";
@@ -63,7 +64,7 @@ export function metadata(images, key, r, modified, history, release, hub) {
         ]
       : hub ? [hub.title, hub.description] : pagesMeta[key];
   const shareTitle =
-    r?.title || (key === "register" ? "Singapore data breaches" : title);
+    (r && headline(r)) || (key === "register" ? "Singapore data breaches" : title);
   const imageKey = history
     ? "org-" + organisationSlug(history[0].organisation)
     : r?.id || key.replaceAll("/", "-");
@@ -79,7 +80,7 @@ export function metadata(images, key, r, modified, history, release, hub) {
   if (r) {
     if (modified) page.dateModified = modified;
     page.citation = r.sources.map((s) => s.url);
-    page.about = { "@type": "Thing", name: r.title };
+    page.about = { "@type": "Thing", name: headline(r) };
   }
   if (hub) {
     page["@type"] = "CollectionPage";
@@ -180,7 +181,7 @@ export function sectionPreview(key, records, release) {
     '.html">' +
     esc(r.organisation) +
     " · " +
-    esc(r.title) +
+    esc(headline(r)) +
     "</a>";
   const news = records
     .filter((r) => r.disclosed)

@@ -1,3 +1,4 @@
+import {editorial} from "./newsroom.js";
 import {
   harmCoverage,
   harmGroups,
@@ -141,7 +142,7 @@ export function profileDetail(r, cite) {
   const commonSource = groups.length && groups.every(a=>a.urls[0]===groups[0].urls[0]) ? groups[0].urls[0] : null;
   const rows = groups.map((a) => {
     const evidence = (!commonSource || !hasLevel) && a.urls[0] ? cite(a.urls[0], "Exposure") : "";
-    return `<li>${a.band ? mark(a.band) : ""}<span>${esc(a.group)}${evidence}${!sharedReason && a.reason && (groups.length > 1 || r.status !== "Reported") ? `<small>${esc(a.reason)}</small>` : ""}</span></li>`;
+    return `<li>${a.band ? mark(a.band) : ""}<span>${esc(a.group)}${evidence}${!editorial(r).why && !sharedReason && a.reason && (groups.length > 1 || r.status !== "Reported") ? `<small>${esc(a.reason)}</small>` : ""}</span></li>`;
   });
   const sameLevel = common && new Set(groups.map((x) => x.band)).size === 1;
   const harm =
@@ -171,10 +172,11 @@ export function profileDetail(r, cite) {
   ${resets ? `<p>Account holders whose passwords were reset · ${number(resets.value)} users${cite(resets.source, "Password resets")}</p>` : ""}
   ${!ratings ? chart : ""}
   ${hasLevel ? `<div class="ip-title"><h2>Potential harm${commonSource ? cite(commonSource,"Exposure") : ""}</h2><a href="${origin + personalHarmPath}">How we rate harm →</a></div>` : ""}
+  ${editorial(r).why ? `<p class="rating-note">${esc(editorial(r).why)}</p>` : ""}
   ${sharedRating ? `<div class="single-level">${mark(common)}<span>All three customer groups</span></div>${chart}` : ratings && chart ? chart : harm}
   ${sharedReason ? `<p class="note">${esc(sharedReason)}</p>` : ""}
   ${!harm && !primary && !subset ? `<p>${esc(r.information.join(" · ") || r.category)}</p>` : ""}
-  ${possible && possible!=="Loss of personal privacy" && hasLevel ? `<p class="possible">What to watch for · ${esc(possible)}.</p>` : ""}
+  ${!editorial(r).why && possible && possible!=="Loss of personal privacy" && hasLevel ? `<p class="possible">What to watch for · ${esc(possible)}.</p>` : ""}
   ${(facts.consequences || []).map((n) => `<p>${esc(n.label)}${cite(n.source, "Documented effect")}</p>`).join("")}
 </section>`;
 }
@@ -186,6 +188,7 @@ export function assessmentDetail(r, cite) {
   const f = p.facts;
   const shared=groups.length>1 && groups.every(a=>JSON.stringify(a.urls)===JSON.stringify(groups[0].urls));
   return `<h3>Personal harm assessment${shared?groups[0].urls.map(u=>cite(u,"Harm score")).join(""):""}</h3>
+  ${groups.some(a=>a.band) ? "<p>SafeSG’s provisional score estimates potential harm to one person. It does not measure the likelihood of fraud or the organisation’s security.</p>" : ""}
   ${groups.length ? groups.map((a) => `<p class="assessed-group"><b>${esc(a.group)}</b> · ${esc(scoreLabel(a.score))}${a.reason ? " · " + esc(a.reason) : ""}${shared?"":a.urls.map((u) => cite(u, "Harm score")).join("")}</p>`).join("") : "<p>No current assessment for this version of the record.</p>"}
   <p><a href="${origin + personalHarmPath}">How SafeSG assesses personal harm</a> · <a href="#method">Methodology</a></p>
   <h3>Exposure and scope</h3>

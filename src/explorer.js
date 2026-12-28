@@ -1,3 +1,4 @@
+import {headline,editorial} from "./newsroom.js";
 import { copy } from "./copy.js";
 import { listingDate } from "./public-data.js";
 import { esc, format, searchRecords } from "./model.js";
@@ -126,7 +127,7 @@ const columns = [
     "title",
     "Headline",
     "Text",
-    (r) => r.title,
+    (r) => headline(r),
     "Short description of the incident as reported.",
   ],
   [

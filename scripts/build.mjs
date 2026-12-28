@@ -1,3 +1,5 @@
+import {checkNewsroom} from "./newsroom.mjs";
+import {headline} from "../src/newsroom.js";
 import { verifyMarks } from "./verify-marks.mjs";
 import { homeReading, readerIntro } from "../src/register-links.js";
 import { collections } from "../src/collections.js";
@@ -86,6 +88,7 @@ const css = [
   "customer-chart",
   "secondary",
   "publication",
+  "newsroom",
 ]
   .map((n) => read("src/" + n + ".css"))
   .join("\n")
@@ -110,6 +113,9 @@ const script = async (marks) =>
             {
               name: "web-logos",
               setup(build) {
+                build.onLoad({filter:/newsroom\.json$/},({path})=>({
+                  contents:JSON.stringify(JSON.parse(read(path)),(k,v)=>k==="revision" || k==="original"?undefined:v),loader:"json"
+                }));
                 build.onLoad({ filter: /brands\.json$/ }, () => ({
                   contents: JSON.stringify(marks),
                   loader: "json",
@@ -130,6 +136,7 @@ const markup = (name) =>
 // A contributor can preview unfinished work. The editorial build must be complete.
 if (fs.existsSync(".local/harm-review.json") || process.env.CI)
   validateHarmRelease(records, release.version);
+checkNewsroom(records,release.through);
 const notes=loadNotes();
 validateNotes(records,notes);
 const data = { release, records, merges };
@@ -295,7 +302,7 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
 ${select(records, release.through, { mode: "news" })
   .map(
     (r) =>
-      `<item><title>${r.disclosed.slice(0, 10)} · ${esc(r.title)}</title><link>${canonicalIncident(r)}</link><guid isPermaLink="false">urn:uuid:${r.uuid}</guid><description>${esc(r.summary)}</description>${r.disclosed.includes("T") ? "<pubDate>" + new Date(r.disclosed).toUTCString() + "</pubDate>" : ""}</item>`,
+      `<item><title>${r.disclosed.slice(0, 10)} · ${esc(headline(r))}</title><link>${canonicalIncident(r)}</link><guid isPermaLink="false">urn:uuid:${r.uuid}</guid><description>${esc(r.summary)}</description>${r.disclosed.includes("T") ? "<pubDate>" + new Date(r.disclosed).toUTCString() + "</pubDate>" : ""}</item>`,
   )
   .join("\n")}
 </channel></rss>\n`;
@@ -522,10 +529,10 @@ const groups = Map.groupBy(recent.slice(0, 25), (r) =>
   listingDate(r).slice(0, 7),
 );
 const starter = `<div id="starter">${first}
-<h2 class="timeline-heading">Timeline</h2>
+<details class="timeline-panel"><summary class="timeline-heading">Explore the timeline</summary>
 <div class="switch"><div class="static-period">4 weeks</div></div>
 <div id="chart">${timelineChart(daily, { through: release.through, mode: "listed", period: fourWeeks, interactive: false })}</div>
-<div class="first-load"><a href="read#register">Browse all incidents →</a></div>
+</details><div class="first-load"><a href="read#register">Browse all incidents →</a><a href="${origin}methodology/personal-harm">How we assess harm</a></div>
 <div class="static-summary">${recent.length} ${recent.length === 1 ? "incident" : "incidents"} in 4 weeks</div>
 <div class="initial-list">${
   [...groups]

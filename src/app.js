@@ -217,9 +217,9 @@ const pages = {
     return `<details class="explain all-files"><summary>All files and download options</summary><p>All ${countLabel(records.length, "incident")} through ${end} · Edition ${release.version}</p>
  <p><a href="#research">Research downloads</a> · <a href="#api">Build with the API</a> · <a href="#newsroom">For journalists</a> · <a href="#releases">Compare editions</a> · <a href="#method">Methodology</a></p>
  <p><b>Incident accounts</b> · <button data-file="incident-context.csv">CSV ↓</button> <button data-file="incident-context.json">JSON ↓</button></p>
- <p><b>Personal harm scores</b> · <a href="${origin}harm.csv" download>CSV ↓</a> · <a href="${origin}api/v2/harm.json">JSON</a><br>Count distinct incident IDs. One incident can have several groups. The original incident ratings remain in the v1 files.</p>
+ <p><b>Personal harm scores</b> · <a href="${origin}harm.csv" download>CSV ↓</a> · <a href="${origin}api/v2/harm.json">JSON</a><br>Count distinct incident IDs. One incident can have several groups. The Impact CSV uses these bands for rated groups. See harm.csv for each group. Original profile ratings are retained separately as legacy_profile_rating and in the archived v1 records.</p>
  ${briefs.length ? `<p><a href="${location.protocol === "file:" ? "https://breaches.01-digital.com/" : ""}reports/${briefs[0].quarter.toLowerCase()}">Quarterly brief · ${esc(briefs[0].headline)} →</a></p>` : ""}
- <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV (v1)", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
+ <div class=downloads>${["incidents.json", "incidents.csv", "disclosures.xml", "schema.json", "manifest.json", "publications.json", "evidence.csv", "health.json", "revisions.csv", "intervals.csv", "impact.csv", "geography.csv", "notices.json"].map((f, i) => `<button data-file="${f}">ICON_Download01 ${["Full JSON", "CSV", "RSS snapshot", "JSON Schema", "Checksums", "PDPC index", "Evidence CSV", "Collection history", "Revision log", "Intervals CSV", "Impact CSV", "Geography CSV", "Notice reviews"][i]}</button>`).join("")}</div>
  <details class="explain"><summary>How to use the files and CSVs</summary>
  <p>The filtered CSV respects your selection. Full downloads cover the whole edition. Dashes and blank values mean unknown.</p>
  <p>Use stable IDs to join versions. For merged records, follow the <code>into</code> ID under <code>merges</code>. The revision log tracks selected changes since edition 2026-12-14.4.</p>
@@ -736,8 +736,8 @@ function directory(page, p, resume) {
   const latest = patterns ? [] : highlights(records, recentDay());
   title(patterns ? "Patterns in the data" : "Singapore data breaches");
   content.innerHTML = `${heading(records, end, latest, patterns, undefined, !!payload.compact)}
- ${patterns ? "" : "<h2 class=timeline-heading>Timeline</h2>"}<div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
- <div id="chart"></div>
+ ${patterns ? "" : `<details class="timeline-panel" ${bin || p.days || p.mode?"open":""}><summary class="timeline-heading">Explore the timeline</summary>`}<div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
+ <div id="chart"></div>${patterns?"":"</details>"}
  <div class="tools filter-row">${searchBox()}
  <button id=filters aria-expanded="false" aria-controls="timeline-filters" aria-label="More filters">Filters</button>
  <div id=timeline-filters>
@@ -786,6 +786,8 @@ function directory(page, p, resume) {
     const pdpc = basis.value === "pdpc";
     state.setAttribute("aria-label", pdpc ? "Outcome" : "Status");
     state.innerHTML = `<option value="">${pdpc ? "All outcomes" : "All statuses"}</option>${options(pdpc ? outcomes : statuses, value)}`;
+    const uncertain=state.querySelector('option[value="Reported"]');
+    if(uncertain) uncertain.textContent="Some facts unconfirmed";
   }
   setStatuses(p.status);
   toggle(
@@ -1174,7 +1176,7 @@ function directory(page, p, resume) {
         link.innerHTML = story(r, { mode, sort, period });
         if (q.value.trim())
           link
-            .querySelector(".story-title")
+            .querySelector(".story-head")
             .insertAdjacentHTML("beforebegin", relatedMatch(r, q.value));
         return { parent: section, node: link, target: link };
       },

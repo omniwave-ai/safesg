@@ -1,3 +1,4 @@
+import {headline,editorial} from "./newsroom.js";
 import icons from "./brands.json" with { type: "json" };
 import {
   newestFirst,
@@ -6,7 +7,7 @@ import {
   esc,
   shift,
   impact,
-  timelineWording,
+
 } from "./model.js";
 import { populationText, scopeLabel } from "./geography.js";
 
@@ -45,7 +46,7 @@ export function readerSummary({ summary }) {
 
 // Avoid dropping the subject of headlines that start with an organisation.
 export function caption(record) {
-  return timelineWording(record)?.caption ?? record.title;
+  return headline(record);
 }
 
 export const orders = {
@@ -117,7 +118,7 @@ export function highlights(records, today) {
     .sort((a, b) => newestFirst(a, b, "news"))
     .map((record) => {
       const { organisation } = record;
-      const title = timelineWording(record)?.headline ?? record.title;
+      const title = headline(record);
       const named =
         title.includes(organisation) ||
         title.includes(organisation.split(" ").slice(0, 2).join(" "));
