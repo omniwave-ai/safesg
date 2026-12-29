@@ -200,7 +200,7 @@ def review_excerpt(filtered):
     return filtered[:1600 - width - len(BREAK)] + BREAK + filtered[start:start + width]
 
 
-def filtered_excerpt(text, *, article):
+def filtered_excerpt(text, *, article, full=False):
     text_to_screen = re.sub(
         r"[^.!?\n]*\b(?:password|passcode|credential|api key)\b[^.!?\n]*",
         "[removed]",
@@ -213,7 +213,7 @@ def filtered_excerpt(text, *, article):
         text_to_screen,
         flags=re.I,
     )
-    return review_excerpt(excerpt)
+    return excerpt if full and article else review_excerpt(excerpt)
 
 
 def save(db, url, published, title, text):
