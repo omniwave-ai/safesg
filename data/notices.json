@@ -559,5 +559,17 @@
     "sources": [
       "https://www.nikkei.co.jp/nikkeiinfo/en/news/announcements/954.html"
     ]
+  },
+  "SG-0081": {
+    "reviewed": "2026-12-29",
+    "stage": "Direct notice",
+    "who": "Endowus clients who received the 29 December breach email.",
+    "what": "Names and email addresses appeared in the files. Some also included broker account numbers, funding sources or amounts invested or deposited.",
+    "action": "If a caller quotes your investments, hang up and contact Endowus through its app or website. A genuine figure can make an impersonation convincing.",
+    "help": "Use the contact details in the Endowus app or on its official website.",
+    "sources": [
+      "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586",
+      "https://www.asiaone.com/singapore/endowus-clients-personal-info-exposed-nightfall-security-incident"
+    ]
   }
 }

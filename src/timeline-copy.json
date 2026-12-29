@@ -121,5 +121,8 @@
   },
   "R&B Tea warns members about access to a customer system": {
     "recent": "A service provider’s breach may have exposed members’ contact details and encrypted passwords."
+  },
+  "Endowus client files downloaded through Nightfall’s access": {
+    "recent": "Someone downloaded Endowus client files, including investment amounts for some clients. Endowus found no sign of access to their funds."
   }
 }

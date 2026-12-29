@@ -374,6 +374,7 @@ def story_dates(url, soup):
         sgt_day(meta["content"])
         for meta in soup.select('meta[property="article:published_time"][content]')
     }
+    structured = set()
     for script in soup.select('script[type="application/ld+json"]'):
         try:
             item = json.loads(script.string or "")
@@ -388,9 +389,24 @@ def story_dates(url, soup):
             value = item["datePublished"]
             if urlsplit(url).hostname == "sgkopitiam.com" and re.fullmatch(r"20\d{2}-\d{2}-\d{2}", value):
                 # Older SG Kopitiam articles explicitly give only a local date.
-                dates.add(datetime.strptime(value, "%Y-%m-%d").date().isoformat())
+                structured.add(datetime.strptime(value, "%Y-%m-%d").date().isoformat())
             else:
-                dates.add(sgt_day(value))
+                structured.add(sgt_day(value))
+    # SG Kopitiam sometimes retains an older social-card timestamp. Require
+    # the article's labelled byline, machine time and canonical JSON-LD to agree.
+    if (urlsplit(url).hostname == "sgkopitiam.com" and len(dates) == 1
+            and len(structured) == 1 and min(dates) < min(structured)):
+        stamps = soup.select("article header .dates span > time[datetime]")
+        if len(stamps) == 1:
+            stamp = stamps[0]
+            label = stamp.parent.get_text(" ", strip=True)
+            try:
+                day = datetime.strptime(label, "Published %d %b %Y, %H:%M SGT").date().isoformat()
+                if day in structured and sgt_day(stamp["datetime"]) == day:
+                    dates.clear()
+            except (ValueError, OverflowError):
+                pass
+    dates.update(structured)
     if not dates:
         raise ValueError("missing article date")
     if max(dates) > datetime.now(SGT).date().isoformat():

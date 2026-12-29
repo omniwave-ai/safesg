@@ -1,0 +1,122 @@
+{
+  "id": "SG-0081",
+  "uuid": "3d511c41-cfce-48e5-b2f3-260dc6f5fc3f",
+  "organisation": "Endowus",
+  "related": [
+    "Nightfall"
+  ],
+  "sector": "Finance",
+  "title": "Endowus client files downloaded through Nightfall’s access",
+  "summary": "Endowus said someone used its vendor Nightfall’s access to download client files on 24 December. The files included names and email addresses. Some clients also had broker account numbers or investment amounts exposed. Endowus found no sign that anyone accessed clients’ accounts, investments or cash.",
+  "status": "Confirmed",
+  "impact": null,
+  "category": "Data theft",
+  "occurred": "2026-12-24",
+  "discovered": "2026-12-24",
+  "regulatory": null,
+  "updates": [],
+  "information": [
+    "Names",
+    "Email addresses",
+    "Financial data",
+    "Account information"
+  ],
+  "disclosed": "2026-12-29",
+  "notified": "2026-12-29",
+  "sources": [
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586",
+      "published": "2026-12-29",
+      "role": "Original investigation",
+      "scope": "Endowus said the files included names, email addresses and, for some clients, broker account numbers, investment or deposit amounts, residency status, funding sources and account status. It said the incident came to light on 24 December."
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/endowus-latest-be-hit-data-breach-amid-wave-cyberattacks",
+      "published": "2026-12-29",
+      "role": "Original investigation",
+      "scope": "Endowus emailed affected clients on 29 December about files downloaded on 24 December. The company said it had notified MAS and the PDPC."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor",
+      "published": "2026-12-29",
+      "role": "Original investigation",
+      "scope": "The newspaper saw customer emails describing broker account numbers and funding sources. Endowus said the files were separate from its investment platform and described the steps taken to revoke access."
+    },
+    {
+      "publisher": "AsiaOne",
+      "url": "https://www.asiaone.com/singapore/endowus-clients-personal-info-exposed-nightfall-security-incident",
+      "published": "2026-12-29",
+      "role": "Original investigation",
+      "scope": "The email described by AsiaOne listed names, email addresses, account status and amounts invested or deposited. Earlier emails covered security precautions and maintenance."
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/finance/singapore/story20261229-10217881",
+      "published": "2026-12-29",
+      "role": "Original investigation",
+      "scope": "The report describes the Singapore platform’s notice about the vendor’s access, broker account numbers, residency status and funding sources."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586"
+  },
+  "citations": {
+    "disclosed": "https://www.businesstimes.com.sg/companies-markets/endowus-latest-be-hit-data-breach-amid-wave-cyberattacks",
+    "notified": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor",
+    "occurred": "https://www.businesstimes.com.sg/companies-markets/endowus-latest-be-hit-data-breach-amid-wave-cyberattacks",
+    "discovered": "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586"
+  },
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor",
+    "basis": "Endowus operates in Singapore and Hong Kong. It notified Singapore’s financial and data protection regulators. The reports give no number of affected clients or breakdown by country.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "The details varied by client. Endowus found no passwords or one-time passwords in the files it reviewed.",
+        "source": "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586"
+      },
+      "suppliers": [
+        {
+          "provider": "Nightfall",
+          "service": "Detection of sensitive information in internal files",
+          "source": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor"
+        }
+      ]
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [
+      "Finance",
+      "Account access",
+      "Contact & identity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Attributed report",
+    "source": "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586",
+    "information_source": "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586",
+    "severity": "High",
+    "reason": "The reported fields include financial data, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  }
+}

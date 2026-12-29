@@ -19130,5 +19130,29 @@
         "locator": "Company announcement of 19 May 2022"
       }
     ]
+  },
+  "SG-0081": {
+    "revision": "a6108128dd2d4d9868229cbd2d386cf8889c855f49e8e591aee768bc685c62b9",
+    "uuid": "3d511c41-cfce-48e5-b2f3-260dc6f5fc3f",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "Nightfall checks internal files for sensitive information. On 24 December someone used its access to download files from Endowus’s document storage. Endowus keeps these files separate from the app and website clients use to manage investments.",
+        "url": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor",
+        "locator": "Affected clients’ emails and the description of document storage"
+      },
+      {
+        "kind": "response",
+        "text": "Nightfall disabled the key that day. Endowus then withdrew the vendor’s remaining access and notified the Monetary Authority of Singapore and the Personal Data Protection Commission.",
+        "url": "https://www.businesstimes.com.sg/companies-markets/endowus-latest-be-hit-data-breach-amid-wave-cyberattacks",
+        "locator": "Endowus’s response and regulatory notifications"
+      },
+      {
+        "kind": "signal",
+        "text": "The 23 and 26 December emails discussed scams, maintenance and account security. The 29 December email told clients that someone had downloaded their information.",
+        "url": "https://www.asiaone.com/singapore/endowus-clients-personal-info-exposed-nightfall-security-incident",
+        "locator": "Comparison with earlier client emails"
+      }
+    ]
   }
 }

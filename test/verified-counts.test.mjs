@@ -2884,3 +2884,25 @@ test("The PDPC total for the Singtel transfer breach includes more than the init
   assert.equal(r.figures[0].scope, "Singapore service");
   assert.equal(r.figures[0].unit, "customers");
 });
+
+test("Endowus customer notices and follow-up coverage add one Nightfall breach", () => {
+  const snapshot = (name) =>
+    JSON.parse(unpack("data/editions/" + name + ".json.gz").files["incidents.json"]).records;
+  const before = snapshot("2026-12-29.2");
+  const after = snapshot("2026-12-29.3");
+  const rows = after.filter((r) => r.organisation === "Endowus");
+  assert.equal(rows.length, 1);
+  const [r] = rows;
+  assert.equal(r.id, "SG-0081");
+  assert.deepEqual(after.filter((item) => item.id !== r.id), before);
+  assert.equal(r.occurred, "2026-12-24");
+  assert.equal(r.disclosed, "2026-12-29");
+  assert.equal(r.notified, r.disclosed);
+  assert.equal(r.sources.length, 5);
+  assert.equal(r.profile.facts.suppliers[0].provider, "Nightfall");
+  assert.equal(r.impact, null);
+  assert.equal(r.profile.scale.people, null);
+  assert.deepEqual(r.updates, []);
+  assert.ok(!r.information.includes("Password data"));
+  assert.ok(!r.sources.some((s) => s.url.includes("live-blog")));
+});

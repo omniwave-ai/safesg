@@ -94,6 +94,18 @@ class ArticleAccess(unittest.TestCase):
         self.assertEqual((clear["fetched"], clear["article_dates"]["unresolved"]), (1, 0))
         self.assertEqual(pipeline.export(self.db)[0]["published"], "2026-11-14")
 
+    def test_older_social_card_requires_agreement_with_visible_and_structured_date(self):
+        page = STORY_BODY.replace("2026-11-14T", "2026-11-09T").replace(
+            '2026-11-09"}', '2026-11-14"}'
+        ).replace("<h1>", '<header><div class="dates"><span>Published '
+                  '<time datetime="2026-11-14T00:49:00+08:00">14 Nov 2026, 00:49 SGT</time>'
+                  '</span></div></header><h1>')
+        self.assertEqual(direct.article(STORY, page)[0], "2026-11-14")
+        for old, new in [("Published ", "Updated "), ("14 Nov", "13 Nov"),
+                         ("14T00:", "12T00:"), ("09T11:", "15T11:")]:
+            with self.subTest(change=new), self.assertRaises(direct.ArticleDateConflict):
+                direct.article(STORY, page.replace(old, new))
+
     def test_date_conflict_cannot_mask_broken_pages_or_failed_sources(self):
         self.add(STORY, "sgkopitiam")
         _, snapshot, _ = self.run_cycle(lambda url: STORY_BODY, feed_error=True)

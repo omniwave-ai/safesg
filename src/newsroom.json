@@ -20064,5 +20064,58 @@
         }
       }
     }
+  },
+  "SG-0081": {
+    "revision": "a6108128dd2d4d9868229cbd2d386cf8889c855f49e8e591aee768bc685c62b9",
+    "headline": "Endowus breach exposes client details and investment amounts",
+    "original": "Endowus client files downloaded through Nightfall’s access",
+    "deck": "Endowus found no sign that anyone had accessed clients’ accounts, investments or cash.",
+    "lead": "On 24 December, someone used a supplier’s access to download files from Endowus. The files contained clients’ names and email addresses. Some also showed broker account numbers, funding sources or how much a client had invested or deposited.",
+    "advice": "If someone calls about the breach and knows how much you invested, hang up. Open the Endowus app yourself to contact support.",
+    "reader": {
+      "leadRefs": [
+        1,
+        3,
+        4
+      ],
+      "evidence": "d79f0294e40c024067d6341a2c8af716c3563bbe87773f599c29f029e7472fbb",
+      "sections": [
+        {
+          "heading": "How the files were taken",
+          "text": "Endowus uses Nightfall to find sensitive information in internal documents. Someone used Nightfall’s access to download files from that storage system. Endowus keeps those documents separate from the app and website clients use to invest.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "heading": "What Endowus checked",
+          "text": "Endowus said it found no passwords or one-time codes in the files it examined. Nightfall disabled the access key on 24 December. Endowus then cut off the supplier’s remaining access and notified Singapore’s financial and data protection regulators.",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "heading": "When clients found out",
+          "text": "Endowus emailed affected clients on 29 December. Earlier emails on 23 and 26 December covered scams, maintenance and account security. Endowus has not said how many clients were affected.",
+          "refs": [
+            2,
+            4
+          ]
+        }
+      ],
+      "groups": {
+        "Clients whose names and email addresses were downloaded": {
+          "label": "Clients whose names and email addresses were in the files",
+          "why": "Someone could address you by name and send a convincing email about your Endowus account."
+        },
+        "Clients whose financial and account details were downloaded": {
+          "label": "Clients whose financial details were in the files",
+          "why": "A caller who knows your broker account number or how much you invested could sound like an Endowus employee. Those details alone do not let someone withdraw money."
+        }
+      }
+    }
   }
 }

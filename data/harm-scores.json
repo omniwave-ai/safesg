@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-29.2",
+  "basis_edition": "2026-12-29.3",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -7144,6 +7144,28 @@
             0
           ],
           "gap": "exposure"
+        }
+      ]
+    },
+    "SG-0081": {
+      "revision": "a6108128dd2d4d9868229cbd2d386cf8889c855f49e8e591aee768bc685c62b9",
+      "groups": [
+        {
+          "group": "Clients whose names and email addresses were downloaded",
+          "score": 52,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Clients whose financial and account details were downloaded",
+          "score": 75,
+          "sources": [
+            0,
+            2,
+            3,
+            4
+          ]
         }
       ]
     }
