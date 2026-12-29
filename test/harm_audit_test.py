@@ -1,4 +1,4 @@
-"""Read-only assessment checks on the four-hour scanner, including quiet runs."""
+"""Read-only assessment checks on the two-hour scanner, including quiet runs."""
 from hashlib import sha256
 import json
 from pathlib import Path

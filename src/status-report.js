@@ -1,5 +1,6 @@
 // Only the public source roster, timestamps and check outcomes cross this boundary.
 // Candidate identifiers, text, URLs, errors and incident counts have no wire fields.
+import schedule from "../data/scan-schedule.json" with { type: "json" };
 import baseline from "../data/health.json" with { type: "json" };
 
 function check(condition) {
@@ -34,9 +35,14 @@ export function decodeReport(value, now = Date.now()) {
   return {
     completed,
     cycle_ok,
-    interval_hours: baseline.interval_hours,
+    interval_hours: schedule.interval_hours,
     checks,
   };
+}
+
+// Cadence is deployment configuration. Keep the last signed result and its time.
+export function currentSchedule(scan) {
+  return scan == null ? null : { ...scan, interval_hours: schedule.interval_hours };
 }
 
 // Compare the immutable scan time, never the request time or the deployment time.
@@ -44,7 +50,7 @@ export function recordLatest(store, report) {
   const last = store.get("latest");
   if (last && last.completed >= report.completed) {
     return last.completed === report.completed &&
-      JSON.stringify(last) === JSON.stringify(report)
+      JSON.stringify(currentSchedule(last)) === JSON.stringify(report)
       ? "duplicate"
       : "conflict";
   }

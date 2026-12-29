@@ -5,7 +5,7 @@ import { subscribe, expireRequests } from "./quarterly-signup.js";
 import { snapshotPath, snapshotResponse } from "./snapshot.js";
 import { collect, privateBatch } from "./discovery.js";
 import { DurableObject } from "cloudflare:workers";
-import { decodeReport, recordLatest } from "./status-report.js";
+import { currentSchedule, decodeReport, recordLatest } from "./status-report.js";
 import release from "../data/release.json" with { type: "json" };
 
 // SQLite-backed synchronous storage keeps the comparison and write together.
@@ -101,7 +101,7 @@ export default {
     if (url.pathname !== "/status.json") return env.ASSETS.fetch(request);
     const scanner = env.SCANNER.getByName("source-checks");
     if (request.method === "GET" || request.method === "HEAD") {
-      const scan = await scanner.read();
+      const scan = currentSchedule(await scanner.read());
       return reply({ site: "SafeSG", edition: release.version, scan });
     }
     if (request.method !== "POST")

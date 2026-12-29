@@ -1,10 +1,21 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decodeReport, recordLatest } from "../src/status-report.js";
+import { currentSchedule, decodeReport, recordLatest } from "../src/status-report.js";
 import health from "../data/health.json" with { type: "json" };
 
 const end = Date.parse(health.completed);
 const first = health.checks[0].source;
+test("A schedule change preserves the signed scan, its timestamp and retry semantics", () => {
+  const expected = decodeReport(fixture(), end);
+  const old = { ...expected, interval_hours: 4 };
+  assert.deepEqual(currentSchedule(old), expected);
+  assert.equal(old.interval_hours, 4);
+  assert.equal(currentSchedule(null), null);
+  const store = { get: () => old, put: () => assert.fail("unexpected write") };
+  assert.equal(recordLatest(store, expected), "duplicate");
+  assert.equal(recordLatest(store, { ...expected, cycle_ok: false }), "conflict");
+});
+
 function fixture() {
   return [
     end,
@@ -17,7 +28,7 @@ function fixture() {
 test("Status accepts the fixed source roster and projects public fields only", () => {
   const report = decodeReport(fixture(), end);
   assert.equal(report.completed, new Date(end).toISOString());
-  assert.equal(report.interval_hours, 4);
+  assert.equal(report.interval_hours, 2);
   assert.equal(report.checks.length, health.checks.length);
   assert.deepEqual(Object.keys(report), [
     "completed",

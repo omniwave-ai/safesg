@@ -1,4 +1,4 @@
-import { shortStamp, scanStatus } from "./scanner.js";
+import { shortStamp, scanStatus, scanIntervalHours } from "./scanner.js";
 import { dayOf, esc, format } from "./model.js";
 import { intervals, timings } from "./claims.js";
 
@@ -29,7 +29,7 @@ export function healthHTML(h, now = Date.now(), live = false) {
   <p>${state.stamp ? `${live ? "Last scan" : "Snapshot"} · ${state.stamp}<br>` : ""}${summary} passed.${note}${!state.stamp ? " Scan time unavailable." : ""} <strong class="${live && state.older ? "stale" : "scan-age stale"}">The last full scan was over eight hours ago.</strong></p>
   <details><summary>Check each source</summary>
   <table><thead><tr><th scope=col>Source</th><th scope=col>Result</th><th scope=col>Last success (SGT)</th></tr></thead><tbody>${h.checks.map((c) => `<tr><td>${esc(c.source)}${c.kind === "Availability" ? " · service" : ""}</td><td>${!c.checked ? "Missed" : c.ok ? "Passed" : "Failed"}</td><td>${shortStamp(c.last_success)}</td></tr>`).join("")}</tbody></table>
-  <p>We check news feeds every 15 minutes and verify reports every ${h.interval_hours} hours. We exclude articles we can’t read from the verified results. When a report adds details to an existing case, we update that listing.</p>
+  <p>We check news feeds every 15 minutes and verify reports every ${scanIntervalHours} hours. We exclude articles we can’t read from the verified results. When a report adds details to an existing case, we update that listing.</p>
   </details></section>`;
 }
 const stamp = (day) => `<time datetime="${day}">${format(day)}</time>`;

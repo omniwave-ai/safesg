@@ -1,3 +1,6 @@
+import schedule from "../data/scan-schedule.json" with { type: "json" };
+export const scanIntervalHours = schedule.interval_hours;
+
 // The live report and the frozen edition share one clock and display format.
 const stamp = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Singapore",
@@ -20,7 +23,7 @@ export function scanStatus(health, now = Date.now()) {
   const time = Date.parse(health?.completed);
   const hasTime = Number.isFinite(time);
   const deadline = hasTime
-    ? time + 2 * (health.interval_hours || 4) * 3600000
+    ? time + 2 * (health.interval_hours || scanIntervalHours) * 3600000
     : null;
   // A feed can respond even when an individual article cannot be verified.
   const sourceGaps = passed !== checks.length;

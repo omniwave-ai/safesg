@@ -1,4 +1,4 @@
-"""Run the full pipeline once in each four-hour Singapore slot on the scanner host."""
+"""Run the full pipeline once in each two-hour Singapore slot on the scanner host."""
 import argparse
 import fcntl
 import json
@@ -10,13 +10,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SGT = timezone(timedelta(hours=8))
+INTERVAL_HOURS = json.loads((ROOT / "data/scan-schedule.json").read_bytes())["interval_hours"]
+if type(INTERVAL_HOURS) is not int or INTERVAL_HOURS <= 0 or 24 % INTERVAL_HOURS:
+    raise ValueError("The scan interval must divide a Singapore day evenly")
+REPORT_LIMIT = 14 * (24 // INTERVAL_HOURS)
 
 
 def slot(now):
-    # Centre each run in its four-hour discovery window, before editorial checks.
+    # Anchor to Singapore midnight even after a late wake or a manual retry.
     local = now.astimezone(SGT)
-    return local.replace(minute=0, second=0, microsecond=0) - timedelta(
-        hours=(local.hour - 2) % 4
+    return local.replace(
+        hour=local.hour - local.hour % INTERVAL_HOURS, minute=0, second=0, microsecond=0
     )
 
 
@@ -85,7 +89,7 @@ def run(local, now, execute, *, retry_incomplete=None):
             history.mkdir(mode=0o700, exist_ok=True)
             name = datetime.fromisoformat(finished).astimezone(SGT).strftime("%Y%m%d-%H%M%S")
             write(history / (name + ".json"), report)
-            for old in sorted(history.glob("????????-??????.json"))[:-84]:
+            for old in sorted(history.glob("????????-??????.json"))[:-REPORT_LIMIT]:
                 old.unlink()
         ok = delivered(local, finished)
         write(local / "scheduler.json", dict(

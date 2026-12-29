@@ -4,6 +4,7 @@ from contextlib import contextmanager, closing
 from pathlib import Path
 import discover
 import direct
+from scheduled import INTERVAL_HOURS
 
 LABELS = {
     "pdpc": "PDPC decisions",
@@ -49,7 +50,7 @@ def snapshot(db, report):
     audit = report["article_audit"]
     return dict(
         completed=report["finished"],
-        interval_hours=4,
+        interval_hours=INTERVAL_HOURS,
         cycle_ok=not report["errors"] and all(c["ok"] for c in checks),
         checks=checks,
         citations={

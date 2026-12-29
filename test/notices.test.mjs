@@ -124,11 +124,12 @@ test("Scan age uses two intervals from completion, independent of site reachabil
   const t = Date.parse(health.completed);
   const ok = {
     ...health,
+    interval_hours: 2,
     cycle_ok: true,
     checks: [{ ...health.checks[0], ok: true, checked: health.completed }],
   };
-  assert.equal(scanStatus(ok, t + 8 * 3600000).older, false);
-  assert.equal(scanStatus(ok, t + 8 * 3600000 + 1).older, true);
+  assert.equal(scanStatus(ok, t + 4 * 3600000).older, false);
+  assert.equal(scanStatus(ok, t + 4 * 3600000 + 1).older, true);
   assert.match(scannerFooter(ok), /1 of 1 checks passed/);
   assert.doesNotMatch(scannerFooter(ok), /scan-issue/);
   assert.equal(
@@ -159,7 +160,7 @@ test("Scan age uses two intervals from completion, independent of site reachabil
     assert.doesNotMatch(scannerFooter(failed), /checks passed/);
     assert.match(healthHTML(failed), /Some sources could not be checked/);
     assert.match(healthHTML(failed), row.checked ? /Failed/ : /Missed/);
-    assert.equal(scanStatus(failed, t + 8 * 3600000 + 1).older, true);
+    assert.equal(scanStatus(failed, t + 4 * 3600000 + 1).older, true);
   }
 });
 test("An absent scan time never implies success", () => {

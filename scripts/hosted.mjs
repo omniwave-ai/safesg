@@ -5,6 +5,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { gzipSync } from "node:zlib";
+import { scanIntervalHours } from "../src/scanner.js";
 import { records, archive, release, health } from "./load.mjs";
 import { format, select, fourWeeks, shift } from "../src/model.js";
 import { prepareHarm } from "./harm-scores.mjs";
@@ -46,7 +47,7 @@ const hasRecent =
 const enhanced = new Map();
 const status = {
   site: "SafeSG",
-  scan: { ...health, completed: new Date().toISOString() },
+  scan: { ...health, interval_hours: scanIntervalHours, completed: new Date().toISOString() },
 };
 try {
   for (const width of [390, 1360]) {

@@ -2,8 +2,9 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { health } from "./load.mjs";
-import { scannerFooter } from "../src/scanner.js";
+import { health as snapshot } from "./load.mjs";
+import { scannerFooter, scanIntervalHours } from "../src/scanner.js";
+const health = { ...snapshot, interval_hours: scanIntervalHours };
 const b = await chromium.launch(
   process.env.BROWSER_CHANNEL === "chromium" ? {} : { channel: "chrome" },
 );
@@ -83,7 +84,7 @@ try {
       await wait("warning");
       assert.equal(await p.locator(".scan-warning").count(), 0);
       assert.equal(await status.innerText(), "Scan delayed");
-      const latest = new Date(start + 8 * 3600000).toISOString();
+      const latest = new Date(start + 2 * health.interval_hours * 3600000).toISOString();
       scan = {
         ...complete,
         completed: new Date(Date.parse(latest) - 60000).toISOString(),

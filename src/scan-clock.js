@@ -3,7 +3,7 @@ import { refreshRecent } from "./recent.js";
 import { recentDays } from "./reading.js";
 import { shift } from "./model.js";
 import { singaporeDay } from "./advisories.js";
-import { scanStatus, scannerFooter } from "./scanner.js";
+import { scanIntervalHours, scanStatus, scannerFooter } from "./scanner.js";
 
 // Start with the edition snapshot. Offline copies never contact the service.
 const row = document.querySelector(".scan-row");
@@ -43,7 +43,7 @@ function apply({ site, scan }) {
     time < editionTime ||
     time < Date.parse(window.safeSGScan?.completed) ||
     typeof scan.cycle_ok !== "boolean" ||
-    scan.interval_hours !== 4 ||
+    scan.interval_hours !== scanIntervalHours ||
     !Array.isArray(scan.checks) ||
     !scan.checks.length ||
     !scan.checks.every(

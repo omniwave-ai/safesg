@@ -1,3 +1,4 @@
+import { scanIntervalHours } from "../src/scanner.js";
 import { checkProfile } from "./profiles.mjs";
 import { claims } from "../src/claims.js";
 import fs from "node:fs";
@@ -390,7 +391,7 @@ export function verifyHealth(h) {
     Number.isFinite(Date.parse(v));
   assert(
     stamp(h.completed) &&
-      h.interval_hours === 4 &&
+      [4, scanIntervalHours].includes(h.interval_hours) && // Earlier editions used four-hour scans.
       typeof h.cycle_ok === "boolean",
   );
   assert(
