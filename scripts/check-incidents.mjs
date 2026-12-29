@@ -29,6 +29,15 @@ try {
             problems.push("missing research tools");
           if (document.querySelectorAll("#record-corrections a, footer .correction").length !== 1)
             problems.push("correction count");
+          const onward = peers.querySelectorAll(".sg-wider .sg-way");
+          if (onward.length !== 2) problems.push("missing onward links");
+          for (const link of onward) {
+            const art = link.querySelector(".sg-spot").getBoundingClientRect();
+            const text = link.querySelector("div").getBoundingClientRect();
+            const arrow = link.querySelector(".sg-arrow").getBoundingClientRect();
+            if (art.right > text.left || text.right > arrow.left || link.clientHeight < 44)
+              problems.push("misaligned onward link");
+          }
           const tools = document.querySelector(".record-tools");
           if (tools.getBoundingClientRect().left !== peers.getBoundingClientRect().left)
             problems.push("related links and tools misaligned");

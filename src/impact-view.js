@@ -325,7 +325,8 @@ export function impactPage(
  <button id="impact-ratings">Harm ratings (CSV) ↓</button></div>
  <div id="impact-body"></div>
  <div class="impact-downloads"><a href="${origin}releases/${release.version}/harm.csv" download>All harm ratings (CSV) ↓</a>
- <button class="ip-save">All incident ratings, v1 (CSV) ↓</button></div>`;
+ <button class="ip-save">All incident ratings, v1 (CSV) ↓</button></div>
+ <div class="sg-onward"><a href="${location.protocol === "file:" ? origin : "/"}${personalHarmPath}">How we assess personal harm →</a><a href="#register">Browse the incident timeline →</a></div>`;
   const $ = (sel) => root.querySelector(sel);
   const body = $("#impact-body");
   const state = () => ({

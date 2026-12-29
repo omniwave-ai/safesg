@@ -697,3 +697,83 @@ body main :is(p, li) a:not(.btn, .item):is(:hover, :focus-visible) {
     }
   }
 }
+
+/* Keep wide disclosures within the masthead, including at tablet widths. */
+header .top nav details > .sg-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px 12px 12px;
+}
+header .top nav .sg-collections > .sg-groups > a {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+header .top nav .sg-groups > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+header .top nav .sg-groups strong {
+  display: block;
+  margin: 0 12px 8px;
+  color: var(--ink);
+  font: 400 22px/1.2 Georgia, serif;
+  letter-spacing: -0.025em;
+}
+header .top nav details .sg-groups a,
+header .top nav details .sg-choices-menu a {
+  color: var(--blue);
+  white-space: normal;
+  font-weight: 650;
+}
+header .top nav details .sg-choices-menu a {
+  display: block;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+header .top nav .sg-choices-menu span {
+  display: block;
+  font: 400 14px/1.4 "Public Sans", system-ui, sans-serif;
+  margin-top: 3px;
+  color: var(--muted);
+}
+header .top nav .sg-choices-menu a[aria-current] {
+  text-decoration: none;
+  background-color: #edf3f8;
+}
+@media (min-width: 801px) {
+  header .top { position: relative; }
+  header .top nav :is(.sg-collections,.sg-research) { position: static; }
+  header .top nav details > .sg-groups {
+    width: min(100%, 690px);
+    /* The opening animation owns transform. Keep centring independent. */
+    inset-inline: 0;
+    margin-inline: auto;
+    max-height: calc(100dvh - 94px);
+    overflow-y: auto;
+    top: calc(50% + 24px);
+  }
+  header .top nav .sg-collections > .sg-groups {
+    grid-template-columns: 1fr 1.1fr 1fr;
+  }
+  header .top nav .sg-advice > div { width: 304px; left: -84px; }
+  header .top nav details:last-child > div { left: auto; right: -16px; }
+  header .top nav > details summary { white-space: nowrap; }
+}
+@media (min-width: 801px) and (max-width: 940px) {
+  header .top nav { gap: 14px; }
+  header .top nav summary, header .top nav > a { font-size: 14px; gap: 6px; }
+  header .top .project-links .sg-nav-alert { padding-inline: 10px; }
+}
+@media (max-width: 800px) {
+  header .top nav details > :is(.sg-groups,.sg-choices-menu) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 6px 0 0 12px;
+  }
+  header .top nav .sg-groups > div + div { border: 0; padding: 0; }
+  header .top nav .sg-groups strong { margin: 4px 0; font-size: 21px; }
+  header .top nav details > .sg-choices-menu a:nth-child(n) { padding: 9px 4px; }
+  header .top nav .sg-choices-menu span { margin-top: 2px; }
+}

@@ -47,18 +47,34 @@ async function check(browser, width, height) {
           500,
       );
     if (touch) await act(".sg-menu summary");
-    const advice = "header nav details:first-of-type summary";
+    const advice = "header nav .sg-advice summary";
     if (!touch) {
-      const link = page.locator("header nav > a").nth(1);
+      const link = page.locator("header nav .sg-collections summary");
       const underline = () =>
         link.evaluate((el) => getComputedStyle(el, "::before").transform);
       const before = await underline();
       await link.hover();
       await page.waitForTimeout(240);
       assert.notEqual(await underline(), before);
+      await link.click();
+      // Check every rendered frame. A centred panel must not slide off the
+      // viewport while the menu fades in, even one pixel above mobile.
+      const panel = page.locator("header .sg-collections .sg-groups");
+      assert(await panel.evaluate(async (el) => {
+        let first;
+        for (let i = 0; i < 18; i++) {
+          await new Promise(requestAnimationFrame);
+          const { left, right } = el.getBoundingClientRect();
+          first ??= left;
+          if (left < 0 || right > innerWidth || Math.abs(first - left) > 1) return false;
+        }
+        return true;
+      }));
+      await link.click();
     }
+    if (touch) await act("header nav .sg-collections summary");
     await act(advice);
-    await page.waitForSelector("header nav details[open] a");
+    await page.waitForSelector("header nav .sg-advice[open] a");
     await page.keyboard.press("Escape");
     assert(await page.isVisible(advice + ":focus"));
     if (touch) await act(".sg-menu summary");

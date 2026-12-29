@@ -9,6 +9,7 @@ import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
 import { batches, batchSize, cancelPreload } from "./batches.js";
 import { dateLabel, statuses, timelineChart } from "./timeline-chart.js";
+import { exploreRegister } from "./pathways.js";
 import { homeReading } from "./register-links.js";
 import { heading, incidentPath, story } from "./heading.js";
 import { mountLibrary, libraryPages } from "./library.js";
@@ -613,11 +614,9 @@ function present(page, p, r) {
   const section = r ? p.from || "register" : page;
   const current = section === "worklists"
     ? "contribute"
-    : section === "newsroom"
-      ? "about"
-      : libraryPages.includes(section)
-        ? "data"
-        : section;
+    : libraryPages.includes(section)
+      ? "data"
+      : section;
   for (const a of document.querySelectorAll("header nav a")) {
     if (a.hash.split("?")[0] === "#" + current)
       a.setAttribute("aria-current", page === current ? "page" : "true");
@@ -1153,6 +1152,16 @@ function directory(page, p, resume) {
       rows.innerHTML = "<p>No matching incidents in this period.</p>";
     const ordered = orderRows(visible, mode, sort);
     const byMonth = ["newest", "oldest"].includes(sort);
+    const plain =
+      !patterns &&
+      listed &&
+      period === defaultPeriod &&
+      sort === "newest" &&
+      !bin &&
+      !sector.value &&
+      !state.value &&
+      !field.value &&
+      !q.value.trim();
     let last, section;
     batches(
       rows,
@@ -1190,16 +1199,6 @@ function directory(page, p, resume) {
         link.className = "item";
         // A filtered list keeps its context on return. The default timeline goes
         // to the same permalink readers find in the sitemap.
-        const plain =
-          !patterns &&
-          listed &&
-          period === defaultPeriod &&
-          sort === "newest" &&
-          !bin &&
-          !sector.value &&
-          !state.value &&
-          !field.value &&
-          !q.value.trim();
         link.href =
           payload.compact && plain ? incidentPath(r) : pack(r.id, params());
         link.innerHTML = story(r, { mode, sort, period });
@@ -1212,6 +1211,10 @@ function directory(page, p, resume) {
       initial,
       { automatic: true, older: canExtend ? seeOlder : null },
     );
+    if (plain && ordered.length >= 3) {
+      const third = rows.querySelectorAll("a.item")[2];
+      third?.insertAdjacentHTML("afterend", exploreRegister(records, through, !payload.compact));
+    }
     move(rows, { opacity: [0.55, 1] }, 0.14);
   }
   if ($("sort"))

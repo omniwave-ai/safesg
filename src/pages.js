@@ -145,5 +145,6 @@ export const guide = `<h1>What to do after a data breach in Singapore</h1>
 <h2>If your identity or travel documents were involved</h2>
 <p>Ask the organisation which fields or images were involved. Contact the issuing authority through its normal channels if you need advice. Keep identity numbers and document images out of public reports.</p>
 <h2>Keep checking for updates</h2>
-<p>Look for corrections to the original notice and check account activity. See <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2020-009/">CSA’s data breach guidance</a> and <a href="#register">recent disclosures</a>.</p>
+<p>Look for corrections to the original notice and check account activity. See <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2020-009/">CSA’s data breach guidance</a>.</p>
+<div class="sg-onward"><a href="#notices">Check a company notice →</a><a href="#register">Browse recent incidents →</a></div>
 <p class="note">Reviewed 16 December 2026 · SafeSG is an independent public resource.</p>`;

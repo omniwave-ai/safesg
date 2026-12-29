@@ -190,7 +190,8 @@ function comparison(d, rows, related) {
  <details class="collection-question"><summary>For ${esc(d.audience)}</summary><p>${esc(d.question)}</p></details></div>
  <aside><a href="#records"><strong>${rows.length}</strong> incident records ↓</a>
  <p>${count} ${label}</p>
- ${related ? `<a href="${related.path}">${related.name} · ${related.count} shared ${related.count === 1 ? "record" : "records"} →</a>` : ""}</aside></div>`;
+ ${related ? `<a href="${related.path}">${related.name} · ${related.count} shared ${related.count === 1 ? "record" : "records"} →</a>` : ""}
+ <a href="/patterns${d.path.startsWith("/sectors/") ? "#patterns?mode=news&amp;days=0&amp;sector=" + encodeURIComponent(rows[0].sector) : ""}">Explore disclosure trends →</a></aside></div>`;
 }
 export function collections(records) {
   const vendors = new Map();

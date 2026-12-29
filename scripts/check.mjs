@@ -449,7 +449,7 @@ try {
       health.checks.length,
     );
     assert.equal(await p.locator(".intro .checkline").count(), 0);
-    assert.deepEqual(await p.locator("header nav summary").allTextContents().then(labels => labels.map(label => label.trim())), ["Advice", "Research", "About"]);
+    assert.deepEqual(await p.locator("header nav summary").allTextContents().then(labels => labels.map(label => label.trim())), ["Collections", "Advice", "Research & data", "About"]);
     assert.equal(await p.locator('header a[href$="/collections"]').count(), 1);
     assert.equal(await p.locator("footer .foot-links a").count(), 19);
     assert.equal(await p.locator('header a[href$="/quarterly"],footer a[href$="/quarterly"]').count(), 2);

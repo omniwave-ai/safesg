@@ -80,7 +80,8 @@ export function columns(points, unit = "") {
 export function readingLinks(offline = false) {
   const story = analysis[0];
   const href = (path) => (offline ? path + ".html" : "/" + path);
-  return `<nav class="pattern-reading" aria-label="Further reading">
+  return `<div class="sg-onward"><a href="${offline ? "#impact" : "/impact"}">Compare potential harm →</a><a href="${offline ? "#data" : "/data"}">Explore the underlying records →</a></div>
+  <nav class="pattern-reading" aria-label="Further reading">
   <div><h2><a href="${href("analysis")}">SafeSG Analysis</a></h2>
   <p>Latest · ${format(story.date)}</p><a href="${href("analysis/" + story.slug)}">${esc(story.title)} →</a></div>
   <div><h2><a href="${href("quarterly")}">SafeSG Quarterly</a></h2><p>One investigation every three months.</p>

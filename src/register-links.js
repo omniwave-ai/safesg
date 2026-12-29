@@ -1,3 +1,5 @@
+import { issueFeature } from "./pathways.js";
+
 // Shared by the hosted timeline and its pre-rendered starter. Keep links
 // out of the portable edition, which has no local collection pages.
 export function homeReading() {
@@ -24,7 +26,7 @@ export function homeReading() {
       </div>
     </div>
     <div class="sg-reading-foot"><a href="/read">Full incident list</a><a href="/research">Research questions and downloads</a><a href="/methodology">How we verify reports</a></div>
-  </section>`;
+  </section>${issueFeature()}`;
 }
 
 export function readerIntro(count, through) {

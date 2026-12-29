@@ -1,3 +1,5 @@
+import { comparisons } from "./case-comparison.js";
+import { widerPicture } from "./pathways.js";
 import {profileSummary} from "./developments.js";
 import {headline,editorial} from "./newsroom.js";
 import {
@@ -51,6 +53,10 @@ export function historyPage(
     groups.has(n) && n !== name
       ? `<a href="${esc(organisation(groups.get(n)[0]))}">${esc(n)} →</a>`
       : esc(n);
+  const records = Array.from(groups.values()).flat();
+  const peer = comparisons(first, records).find(
+    (x) => x.organisation !== name && x.sector === first.sector,
+  );
   const providers = new Set(rows.flatMap(providerNames));
   const related = [...new Set(rows.flatMap((r) => r.related))].filter(
     (n) => n !== name && !providers.has(n),
@@ -105,5 +111,6 @@ export function historyPage(
    ${Array.from(days, ([date, lines]) => `<div class=history-event><time datetime="${esc(date)}">${format(date)}</time><span>${lines.join("<br>")}</span></div>`).join("")}</details></section>`;
    })
    .join("")}
- ${inbound.length ? `<section class=org-mentions><h2>Mentioned in other histories</h2><p class=note>These references are separate from the incident count above.</p><p>${inbound.map(([n]) => link(n)).join(" · ")}</p></section>` : ""}`;
+ ${inbound.length ? `<section class=org-mentions><h2>Mentioned in other histories</h2><p class=note>These references are separate from the incident count above.</p><p>${inbound.map(([n]) => link(n)).join(" · ")}</p></section>` : ""}
+ ${widerPicture(first, records, peer && {record: peer, href: incident(peer)})}`;
 }

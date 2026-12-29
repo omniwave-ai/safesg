@@ -3,6 +3,7 @@ import { buildAnalysis } from "./analysis.mjs";
 import {checkNewsroom} from "./newsroom.mjs";
 import {headline} from "../src/newsroom.js";
 import { verifyMarks } from "./verify-marks.mjs";
+import { exploreRegister } from "../src/pathways.js";
 import { homeReading, readerIntro } from "../src/register-links.js";
 import { collections } from "../src/collections.js";
 import { collectionHTML } from "./web-pages.mjs";
@@ -554,7 +555,7 @@ const starter = `<div id="starter">${first}
       const count = recent.filter((r) =>
         listingDate(r).startsWith(month),
       ).length;
-      return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="${incidentPath(r)}">${story(r, { eager: i < 2, library: marks })}</a>`).join("")}</section>`;
+      return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="${incidentPath(r)}">${story(r, { eager: i < 2, library: marks })}</a>${r === recent[2] ? exploreRegister(records, release.through) : ""}`).join("")}</section>`;
     })
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div>${homeReading()}</div>`;
@@ -594,6 +595,8 @@ write(
   "offline.html",
   pageHTML(offline, complete, await script()).replaceAll(
     'href="collections.html"', 'href="https://breaches.01-digital.com/collections"',
+  ).replace(/<header>[\s\S]*?<\/header>/, header =>
+    header.replaceAll('href="/', 'href="' + origin),
   ).replace(
     "<title>",
     '<meta name="robots" content="noindex"><title>',
@@ -629,7 +632,7 @@ write(
           () =>
             offline.replace(/^<noscript>|<\/noscript>$/g, "").replace(registerLead, () => readerIntro(records.length, format(release.through))) + publicationIndex,
         )
-        .replace(/href="#(about|patterns|impact|releases|research|guide)"/g, 'href="$1"'),
+        .replace(/href="#(about|patterns|impact|releases|research|guide|newsroom)"/g, 'href="$1"'),
     ),
   ),
 );

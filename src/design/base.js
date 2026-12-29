@@ -111,7 +111,17 @@ function navigation() {
     else for (const group of groups)
       if (!group.contains(event.target)) group.open = false;
   }
-  document.addEventListener("focusin", leave);
+  document.addEventListener("focusin", (event) => {
+    // A tap focuses the next summary before click. Collapsing the group
+    // above it at that point moves the target out from under the finger.
+    if (mobile.matches && event.target.closest("header nav summary")) return;
+    leave(event);
+  });
+  for (const group of groups)
+    group.addEventListener("toggle", () => {
+      if (mobile.matches && group.open)
+        group.querySelector("summary").scrollIntoView({ block: "nearest" });
+    });
   document.addEventListener("click", (event) => {
     if (event.target.closest("a")) close();
     else leave(event);
@@ -130,9 +140,15 @@ function navigation() {
   }
   compact.addEventListener("change", footerGroups);
   footerGroups();
-  if (document.querySelector(".collection-page")) {
-    const link = nav.querySelector('a[href$="/collections"],a[href$="collections.html"]');
-    link?.setAttribute("aria-current", location.pathname === "/collections" ? "page" : "true");
+  // Static sections have no app router to mark the active destination.
+  if (!document.querySelector("#content")) {
+    const current = location.pathname.replace(/\.html$/, "");
+    for (const a of nav.querySelectorAll("a")) {
+      const path = new URL(a.href).pathname.replace(/\.html$/, "");
+      if (path === current) a.setAttribute("aria-current", "page");
+      else if (path === "/analysis" && current.startsWith("/analysis/"))
+        a.setAttribute("aria-current", "true");
+    }
   }
 }
 function trail(main, view) {

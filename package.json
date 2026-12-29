@@ -30,6 +30,7 @@
     "check:hosted": "node scripts/search-check.mjs && node scripts/hosted.mjs",
     "check:live": "node scripts/smoke.mjs",
     "check:mobile": "node scripts/mobile.mjs",
+    "check:pathways": "node scripts/check-pathways.mjs",
     "check:ux": "node scripts/timeline-ux.mjs",
     "editorial": "node scripts/editorial.mjs"
   },

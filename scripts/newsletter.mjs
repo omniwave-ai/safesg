@@ -1,10 +1,11 @@
+import { upcoming } from "../src/issue.js";
 import { origin } from "../src/pages.js";
 import { esc } from "../src/model.js";
 
 // Only public announcements and published issues belong here. The editorial
 // working directory, recipient list and research drafts never enter the build.
 export const preview = {
-  title: "Does a bigger breach mean more harm for you?",
+  title: upcoming.title,
   description:
     "A poster at a worksite exposed the details of eight people. A marketing email revealed the email addresses of 95,364 customers. In January we’ll look at what a headcount tells you about your own exposure.",
   date: "Tue, 22 Dec 2026 07:00:00 GMT",
@@ -44,7 +45,7 @@ ${metadata}<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href=
 <p id="retry">We couldn’t save your request. Please try again in a few minutes.</p></noscript>
 </form>
 <section id="january" aria-labelledby="preview-title">
-<div class="edition-line">Issue 01 <span>·</span> January 2027</div>
+<div class="edition-line">Issue 01 <span>·</span> ${esc(upcoming.date)}</div>
 <h2 id="preview-title">${esc(preview.title)}</h2>
 <div class="cases">
 <a href="/incidents/SG-3139"><strong>8 <span>people</span></strong><span>Crane operators’ photos, names, NRIC and phone numbers appeared on a worksite poster.</span><b>Greatearth →</b></a>
@@ -53,6 +54,7 @@ ${metadata}<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href=
 <p>In January, we’ll look at whether the number of people affected tells you much about your own risk. We’ll show you which details to look for in the next breach notice you receive.</p>
 <aside class="quarterly-question"><h3>What would you measure beyond headcount?</h3>
 <p>How would you compare the risks of a photo on a public poster and an email address in someone’s inbox?</p>
+<a href="/impact">Compare potential harm across incidents →</a>
 <a href="/research">Review our research questions →</a></aside>
 </section>
 <div class="reading-options"><p>Every issue will be free to read here. You can also <a href="/quarterly.xml">follow Quarterly by RSS</a>.</p>

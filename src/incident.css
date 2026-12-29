@@ -558,11 +558,6 @@ article.detail:has(> .case-cover) {
   color: var(--muted);
   font-size: var(--label-size);
 }
-.detail .case-comparison .compare-collections {
-  display: inline-block;
-  padding-block: 12px;
-  font-size: var(--label-size);
-}
 .detail .case-comparison .compare-question summary {
   padding-block: 11px;
   font-weight: 600;

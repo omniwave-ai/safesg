@@ -11,6 +11,7 @@
     return;
   const art = new URL("plates/feature-1-448.webp", document.currentScript.src)
     .href;
+  const newsArt = new URL("plates/17.webp", document.currentScript.src).href;
   if (!local) {
     try {
       const res = await fetch("/alerts/status", {
@@ -117,7 +118,7 @@
     const strip = document.createElement("aside");
     strip.className = "sg-mail-strip";
     strip.setAttribute("aria-label", "Free breach alerts");
-    strip.innerHTML = `<img alt="" src="${art}" loading="lazy" width="100" height="100"><div><strong></strong><p></p></div>`;
+    strip.innerHTML = `<img alt="" src="${newsArt}" loading="lazy" width="100" height="100"><div><strong></strong><p></p></div>`;
     strip.append(button("Get alerts", "sg-signup-alert"));
     footer.before(strip);
     // The register swaps views without reloading its header or footer.

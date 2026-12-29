@@ -1,6 +1,7 @@
 import { brand } from "./reading.js";
 import { esc, format, listingDate } from "./model.js";
-import { incidentHeadline, origin } from "./pages.js";
+import { widerPicture } from "./pathways.js";
+import { incidentHeadline } from "./pages.js";
 
 // Prompts are questions for practitioners, never findings of fault. Key the
 // specific ones by the reviewed headline so a changed record retires the copy.
@@ -115,31 +116,6 @@ export function comparisonSection(r, records, notices, marks) {
   );
   if (!links.length) return "";
   const prompt = review.get(r.title);
-  const base = globalThis.location?.protocol === "file:" ? origin : "/";
-  const sectorPath = {
-    Healthcare: "healthcare",
-    Finance: "financial-services",
-    Education: "education",
-  }[r.sector];
-  const collection = sectorPath
-    ? "sectors/" + sectorPath
-    : r.category === "Ransomware"
-      ? "topics/ransomware"
-      : r.regulatory?.publication_url
-        ? "topics/pdpc-enforcement"
-        : listingDate(r).startsWith("2026")
-          ? "year/2026"
-          : "collections";
-  const label = sectorPath
-    ? (r.sector === "Finance" ? "financial services" : r.sector.toLowerCase()) +
-      " incidents"
-    : collection === "topics/ransomware"
-      ? "ransomware incidents"
-      : collection === "topics/pdpc-enforcement"
-        ? "PDPC decisions and undertakings"
-        : collection === "year/2026"
-          ? "incidents listed in 2026"
-          : "sector and topic collections";
   return `<section class="case-comparison">
     <h2>Related incidents</h2>
     <ul>${links
@@ -153,7 +129,7 @@ export function comparisonSection(r, records, notices, marks) {
         return `<li><a href="#${esc(x.id)}">${peerMark(x, marks)}<span class="compare-label">${esc(match)} · ${x.disclosed ? "Disclosed" : "PDPC publication"} ${format(listingDate(x))}</span><span>${esc(incidentHeadline(x))} <span aria-hidden="true">→</span></span></a></li>`;
       })
       .join("")}</ul>
-    <a class="compare-collections" href="${base}${collection}">Browse all ${esc(label)} →</a>
     ${prompt ? `<details class="compare-question"><summary>${esc(prompt.label)}</summary><p>${esc(prompt.question)}</p></details>` : ""}
+    ${widerPicture(r, records)}
   </section>`;
 }

@@ -252,8 +252,8 @@ export function sectionPreview(key, records, release) {
   }
   if (key === "guide")
     return guide
-      .replace('href="#notices"', 'href="notices"')
-      .replace('href="#register"', 'href="./"');
+      .replaceAll('href="#notices"', 'href="notices"')
+      .replaceAll('href="#register"', 'href="./"');
   if (key === "notices")
     content =
       guidanceList(release.through).replace(
