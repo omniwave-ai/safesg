@@ -29,6 +29,14 @@
       text.append(heading.nextElementSibling);
     heading.append(text);
     illustrate(heading, sectors[id]);
+    root.querySelectorAll('a[href^="#case-"]').forEach(a=>a.onclick=e=>{
+      const dest=document.getElementById(a.hash.slice(1));
+      if(!dest)return;
+      e.preventDefault();
+      dest.tabIndex=-1;
+      dest.focus({preventScroll:true});
+      dest.scrollIntoView({block:"start"});
+    });
   }
   // Keep the reading order of the original nodes in sync with the visible layout.
   // Never copy, recompute or separate a count from its scope and citation.

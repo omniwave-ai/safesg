@@ -89,6 +89,15 @@ try {
       await p.goto(origin);
       await p.waitForSelector("#rows .item");
       enhanced.set(width, await position(p, "#rows .item"));
+      if (await p.locator("[data-feed=updates]").count()) {
+        await p.click("[data-feed=updates]");
+        assert(await p.isVisible(".news-roll .dispatch"));
+        assert(!await p.isVisible("#rows"));
+        assert.equal(await p.locator(".news-roll .dispatch").count(), (html.split("<script id=payload")[0].match(/class="dispatch"/g)||[]).length);
+        await p.click("[data-feed=new]");
+        assert(await p.isVisible("#rows .item"));
+        assert(!await p.isVisible(".news-roll"));
+      }
       // Never trap readers in a short four-week window, including when the
       // period ends before the first 25-row batch fills up.
       const recent = select(records, release.through, {

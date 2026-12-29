@@ -6,7 +6,17 @@
     "advice": "Open Parking.sg to check whether your parking history was affected. The records included locations, parking times and fees.",
     "why": "A vehicle number linked to dates and locations could reveal a driver’s routine. A vehicle can have more than one driver.",
     "lead": "The 47,820 sessions showed parking locations, times and fees. Open Government Products said the breach did not expose names, contact details or payment credentials.",
-    "original": "Parking.sg reports access to 47,820 parking sessions"
+    "original": "Parking.sg reports access to 47,820 parking sessions",
+    "developments": {
+      "2026-12-16": {
+        "kind": "Security changes",
+        "title": "Parking.sg team plans tighter access controls for government portal"
+      },
+      "2026-12-15": {
+        "kind": "Revised figures",
+        "title": "Parking.sg identifies 38,679 vehicle numbers across 47,820 sessions"
+      }
+    }
   },
   "SG-0002": {
     "revision": "0b98d30c88e4067286220c2ba7e1bee355e159cea711f4557ab492210cd272c9",
@@ -27,21 +37,40 @@
     "headline": "Changi Airport Group says booking data for about 1.7 million passengers was stolen",
     "deck": "The bookings included passport details. The group did not give a separate figure for Singapore residents.",
     "advice": "Confirm any request to change a flight or pay an extra fee directly with the airline.",
-    "original": "Changi Airport Group says booking data for about 1.7 million passengers was taken"
+    "original": "Changi Airport Group says booking data for about 1.7 million passengers was taken",
+    "developments": {
+      "2026-12-15": {
+        "kind": "Travel dates",
+        "title": "Changi Airport Group rules out flights completed from 1 August onwards"
+      }
+    }
   },
   "SG-0005": {
     "revision": "91a46fc86b62847f1f6a5c0bdf807bdac54e7d51643c1d31e178265edbf66ea9",
     "headline": "Intruder accesses student and staff records at James Cook University Singapore",
     "deck": "The university said former students and employees were among those affected. It found no evidence of a bulk download.",
     "advice": "Check with the university through its official channels before sending a copy of an identity document.",
-    "original": "JCU Singapore confirms access to student and staff records"
+    "original": "JCU Singapore confirms access to student and staff records",
+    "developments": {
+      "2026-12-18": {
+        "kind": "Wider impact",
+        "title": "James Cook University Singapore says breach also affected staff",
+        "body": "The university said it contacted current and former employees after its investigation concluded on 16 December."
+      }
+    }
   },
   "SG-0006": {
     "revision": "1b47587b18484d09595a0011cdfe9eec215efe886e8da3cd57fad70567eed4d6",
     "headline": "Scammers use real orders to target diners after Atlas Kitchen breach",
     "deck": "The breach affected about 340,000 diners. The records included email addresses, order notes and the brands of cards used to pay.",
     "advice": "Check your order with the restaurant directly before paying a new deposit, even if the message includes your actual order.",
-    "original": "Atlas Kitchen reports order data accessed across 74 merchant accounts"
+    "original": "Atlas Kitchen reports order data accessed across 74 merchant accounts",
+    "developments": {
+      "2026-12-10": {
+        "kind": "Revised estimate",
+        "title": "Atlas Kitchen estimates breach affected 340,000 diners"
+      }
+    }
   },
   "SG-0007": {
     "revision": "4333ec1a138cc45f5c09c12d655351f19690f1cdc0d8829ebddc9010c15ddfb7",
@@ -56,27 +85,53 @@
     "headline": "Zero1 breach exposes subscribers’ NRIC numbers, addresses and birth dates",
     "deck": "The telco said the breach did not extend to payment card or banking details.",
     "advice": "Check any unexpected SIM change request directly with Zero1.",
-    "original": "Zero1 tells subscribers that identity and contact details were exposed"
+    "original": "Zero1 tells subscribers that identity and contact details were exposed",
+    "topic": "Subscriber data",
+    "overview": "Zero1 subscribers had their identity details exposed in one breach. Two other cases involved invoices sent to the wrong customers and links used to track SIM deliveries."
   },
   "SG-0009": {
     "revision": "4d30868415a65f92d41ecd7c912da7bd12631fb9602e159f7794646f1552323b",
     "headline": "UOB Kay Hian says data theft may affect 95,000 people",
     "deck": "The broker said the records varied by service and could include account balances, holdings and transactions.",
     "advice": "Sign in through your broker’s usual app to check account activity. Report unfamiliar trades directly to the broker.",
-    "original": "UOB Kay Hian reports client data taken from two services"
+    "original": "UOB Kay Hian reports client data taken from two services",
+    "developments": {
+      "2026-12-22": {
+        "kind": "Revised estimate",
+        "title": "UOB Kay Hian raises breach estimate by about 10,000 people",
+        "body": "The broker now estimates that about 95,000 people may be affected, up from 85,000. It said it had contacted the additional clients directly."
+      }
+    },
+    "lead": "The stolen data varied by service and may include account balances, holdings and transactions. The broker found no evidence of unauthorised trades or transfers."
   },
   "SG-0010": {
     "revision": "53dade31f1781fa47d9d64ed5e518deb854c822b73def3f38e6cec4ee0bf904c",
     "headline": "Data stolen from Azalea affects about 87,000 investors and bondholders",
     "deck": "MAS confirmed the theft. Azalea said the information could include identity numbers, addresses and phone numbers.",
     "advice": "Confirm requests for investment transfers directly with your usual adviser or financial institution.",
-    "original": "Azalea reports access to investor and bondholder data"
+    "original": "Azalea reports access to investor and bondholder data",
+    "developments": {
+      "2026-12-07": {
+        "kind": "Customer notices",
+        "title": "Azalea begins notifying retail bondholders by email and post"
+      },
+      "2026-12-03": {
+        "kind": "Investigation",
+        "title": "MAS confirms customer data was stolen from Azalea"
+      }
+    }
   },
   "SG-0011": {
     "revision": "cc22dfe6bf3842ef5a7aa7fccb0e8dfdacaa0e2ffdbad0bf624e9c2990c88581",
     "headline": "YMCA to contact more than 13,000 people after Youth For Causes portal intrusion",
     "uncertainty": "Portal data exposure unconfirmed",
-    "original": "YMCA investigates possible exposure through Youth For Causes portal"
+    "original": "YMCA investigates possible exposure through Youth For Causes portal",
+    "developments": {
+      "2026-12-10": {
+        "kind": "Customer notices",
+        "title": "YMCA sends text messages after emails fail to reach some recipients"
+      }
+    }
   },
   "SG-0012": {
     "revision": "d93bccac7fb50b267633a66d3e47982f39de9121e666ec7212c07f87084e4f65",
@@ -109,22 +164,40 @@
   "SG-0017": {
     "revision": "71f679e04145d6b9514a786701d1be4f589a6fdf9477ec8509badb8238160b24",
     "headline": "Fullerton Health portal breach affects about 140,000 migrant worker care records",
-    "original": "Migrant worker care portal breach affects about 140,000 records"
+    "original": "Migrant worker care portal breach affects about 140,000 records",
+    "developments": {
+      "2026-11-14": {
+        "kind": "Revised figures",
+        "title": "Fullerton Health says about 43,000 records involved expired or invalid work passes"
+      }
+    },
+    "topic": "Care portal",
+    "overview": "One breach affected migrant workers’ care records on Fullerton Health’s portal. The other involved a provider that handled appointments."
   },
   "SG-0018": {
     "revision": "93166c1529ca7581bceb88e73cdf1ebaf12548ab9f0d5cc2a8d2d7320585f52a",
     "headline": "M1 breach exposes subscribers’ NRIC or FIN numbers and contact details",
-    "original": "M1 confirms breach involving subscriber identity and address details"
+    "original": "M1 confirms breach involving subscriber identity and address details",
+    "topic": "Subscriber data",
+    "overview": "M1’s website showed 12 customers’ details during iPhone pre-orders. A separate breach exposed subscribers’ contact details and NRIC or FIN numbers."
   },
   "SG-0019": {
     "revision": "4c6e312788d3fbec93f7b43b797c668a011c9388bf688668ac4448a7310a7761",
     "headline": "Doctor Anywhere says breach exposed users’ personal information",
-    "original": "Doctor Anywhere confirms user information was exposed"
+    "original": "Doctor Anywhere confirms user information was exposed",
+    "developments": {
+      "2026-11-12": {
+        "kind": "Investigation",
+        "title": "MOH says it knows of no unauthorised access to patient health records in Doctor Anywhere case"
+      }
+    }
   },
   "SG-0020": {
     "revision": "9acfecb16d19bbb36b970869102b57ba332d357284ebfe22dea9e5e0b016f5ee",
     "headline": "Amadeus breach affects about 46,000 Singapore Airlines bookings",
-    "original": "Amadeus incident affects about 46,000 Singapore Airlines bookings"
+    "original": "Amadeus incident affects about 46,000 Singapore Airlines bookings",
+    "topic": "Amadeus bookings",
+    "overview": "Two service providers reported breaches. Amadeus held booking details, while the SITA incident affected frequent flyers."
   },
   "SG-0021": {
     "revision": "11838cb237188cdbd2aa6a1102a3040b7345a666dca9977d4c63a7a19936796f",
@@ -134,7 +207,13 @@
   "SG-0022": {
     "revision": "456b3b2276672e6586941450736a4cca04ff0b4e5bcc19cc14d8e33bfa1dc1ce",
     "headline": "Alliance Medinet breach affects about 110,000 members after intruder uses valid login",
-    "original": "Alliance Medinet breach affects about 110,000 members"
+    "original": "Alliance Medinet breach affects about 110,000 members",
+    "developments": {
+      "2026-12-11": {
+        "kind": "Investigation",
+        "title": "KPMG finds intruder used valid login to access Alliance Medinet records"
+      }
+    }
   },
   "SG-0023": {
     "revision": "7abd5f3a275cb998defa298999ce624cf3e76cb4295d41ad5464c9761f37f383",
@@ -155,12 +234,20 @@
   "SG-0026": {
     "revision": "70d2116deabe20c2e1e241d85bad58e7d50cce822a9c07adae19e663040d6749",
     "headline": "Love, Bonito says breach affected customer accounts",
-    "original": "Love, Bonito confirms customer account data incident"
+    "original": "Love, Bonito confirms customer account data incident",
+    "topic": "Customer accounts",
+    "overview": "The 2019 attack captured payment card details at checkout. In July 2026, Love, Bonito ruled out exposure of full card numbers and security codes."
   },
   "SG-0027": {
     "revision": "269b2ea34cb6e0c6048ebf9bc13e1c988082f84356cdeca20efa57301d8f7b70",
     "headline": "Breach at SLA contractor IBM affects about 70,000 people",
-    "original": "Land registration vendor incident affects about 70,000 people"
+    "original": "Land registration vendor incident affects about 70,000 people",
+    "developments": {
+      "2026-08-05": {
+        "kind": "Investigation",
+        "title": "IBM test system held personal data that had not been anonymised, says Ministry of Law"
+      }
+    }
   },
   "SG-0028": {
     "revision": "de8af3ba28da577507a634bf16f5801bcbcf4cd36feffc6d6e3494979555ba52",
@@ -172,7 +259,13 @@
     "revision": "3ddc6dd6a95acf362675a5f388384b680dfbdc0e9634763b7dfe877f2006600d",
     "headline": "Compromised LittleLives account gives access to PCF Sparkletots pupil system",
     "uncertainty": "Access to pupil records unclear",
-    "original": "PCF Sparkletots reports access to part of its pupil management system"
+    "original": "PCF Sparkletots reports access to part of its pupil management system",
+    "developments": {
+      "2026-06-07": {
+        "kind": "Investigation",
+        "title": "PCF links Sparkletots incident to vendor account"
+      }
+    }
   },
   "SG-0030": {
     "revision": "68699dd97531c06d743e6d7ff55b7fbd22e6a99153e057473ae366344ff1a6c7",
@@ -182,12 +275,21 @@
   "SG-0031": {
     "revision": "4c3b14996c6d22606ccbb5f7bb7b59c1730376c1ae74b558f286bb0789a142cc",
     "headline": "Cycle & Carriage says intruder downloaded data on 147,110 people",
-    "original": "Cycle & Carriage says an intruder downloaded customer information"
+    "original": "Cycle & Carriage says an intruder downloaded customer information",
+    "developments": {
+      "2026-05-04": {
+        "kind": "Customer notices",
+        "title": "Cycle & Carriage says it has notified all affected customers"
+      }
+    },
+    "decision": "PDPC accepts undertaking from Cycle & Carriage Industries"
   },
   "SG-0032": {
     "revision": "426531e4fb8506d115012aeaf08ecb3eb556506f0ea225b977ffd398965b6888",
     "headline": "Courts notified staff but left customers uninformed after ransomware attack",
-    "original": "Courts ransomware incident affected customers and employees"
+    "original": "Courts ransomware incident affected customers and employees",
+    "topic": "Ransomware",
+    "overview": "Courts notified employees after a ransomware attack but left customers uninformed. In a separate case, a promotional email let shoppers see another member’s details."
   },
   "SG-0033": {
     "revision": "e6a2894606dea764d98eb1009bf3482920c86449d069d3a550e8e5bfef5281e1",
@@ -217,22 +319,32 @@
   "SG-0038": {
     "revision": "33f3e880f1017f589c44811bfc2ebb1962ad406051d9e7dcc313d8b8c387f8d6",
     "headline": "Riverfront Residences owner receives two other owners’ details by email",
-    "original": "Misdirected email disclosed details of two property owners"
+    "original": "Misdirected email disclosed details of two property owners",
+    "developments": {
+      "2026-05-07": {
+        "kind": "PDPC decision",
+        "title": "PDPC issues separate directions to MCST 4869 over email disclosure",
+        "body": "The PDPC linked the email to the managing agent’s undertaking. Its directions applied separately to the management corporation."
+      }
+    }
   },
   "SG-0039": {
     "revision": "64afc5644f2637cecf59c2f3c462eb4d51090e07fd676e698249a8f5281344a5",
     "headline": "SESAMi Singapore breach affects records held for two businesses",
-    "original": "Shared incident affected records held for two businesses"
+    "original": "Shared incident affected records held for two businesses",
+    "decision": "PDPC fines SESAMi Singapore and Abecha over data protection lapses"
   },
   "SG-0040": {
     "revision": "199d0c99b011a3a5456fb11ba2358238f96559fd9f2213ff6d4ab18208efe095",
     "headline": "Air Sino-Euro booking system breach affects 336,759 people",
-    "original": "Booking system exposed personal and travel document data"
+    "original": "Booking system exposed personal and travel document data",
+    "decision": "PDPC fines Air Sino-Euro S$47,000 over booking system breach"
   },
   "SG-0041": {
     "revision": "cca7d7e2998d3ccb99625b9ebef11491590cda07e7128cf4ad7f78e6983e27e2",
     "headline": "Goldheart customer database published online",
-    "original": "Jewellery retailer’s customer database was published online"
+    "original": "Jewellery retailer’s customer database was published online",
+    "decision": "PDPC fines Goldheart S$58,000 after customer database leak"
   },
   "SG-0042": {
     "revision": "814489fb5f3a462619a4e534bda92654eef155867b928cea970e02f3679305ce",
@@ -242,12 +354,15 @@
   "SG-0043": {
     "revision": "ca87ea602d148d78c463f3f8848ce69fa1e5a761ab2e2930c8131ddb146a203b",
     "headline": "April breach at Singapore Data Hub puts about 689,000 people’s details at risk",
-    "original": "April 2024 incident put customer information at risk"
+    "original": "April 2024 incident put customer information at risk",
+    "topic": "April breach",
+    "overview": "An April breach put about 689,000 people’s details at risk. A second breach in June put health records at risk."
   },
   "SG-0044": {
     "revision": "3bf66085148e4ba4cbd90e8376f66da2cf942401563be5d0b976bfb019a60116",
     "headline": "June breach at Singapore Data Hub puts health records at risk",
-    "original": "June 2024 incident also put health information at risk"
+    "original": "June 2024 incident also put health information at risk",
+    "topic": "June breach"
   },
   "SG-0045": {
     "revision": "6f5b4a4661cfbc17ea7cd126ead1aac2ec855d78e95bc329596ecdcb9c057136",
@@ -262,7 +377,9 @@
     "deck": "The records may include passport details, phone numbers and email addresses. The travel group said bank and payment card details were unaffected.",
     "advice": "If a caller quotes your booking and asks for passport details, call the travel agency on its published number before sharing anything.",
     "why": "The agency has not said which customers had passport details exposed alongside their contact information.",
-    "original": "Booking system breach affects about 80,000 Chan Brothers customers"
+    "original": "Booking system breach affects about 80,000 Chan Brothers customers",
+    "topic": "Booking system",
+    "overview": "One incident exposed customer details in search results. In another, an intruder stole booking data on about 80,000 customers."
   },
   "SG-0047": {
     "revision": "74e4df670aad097bab22bb19ab14bf581e576ff5352111f01b00c1c9045aa533",
@@ -284,7 +401,18 @@
     "headline": "MyRepublic says breach also affected 18,450 broadband-only customers",
     "deck": "Four of them had their NRIC numbers exposed. MyRepublic initially said customers without a mobile line were unaffected.",
     "advice": "Ask MyRepublic through its official live chat which details were exposed, even if you have since closed your account.",
-    "original": "MyRepublic support breach affects mobile and broadband customers"
+    "original": "MyRepublic support breach affects mobile and broadband customers",
+    "developments": {
+      "2026-12-28": {
+        "kind": "Wider impact",
+        "title": "MyRepublic says 18,450 broadband-only customers were also affected",
+        "body": "MyRepublic initially said customers without a mobile line were unaffected. It now says four broadband-only customers had their NRIC numbers exposed."
+      }
+    },
+    "lead": "MyRepublic detected unauthorised access to its support system on 14 December. It began emailing mobile customers on 17 December and said it planned to email broadband customers on 28 December.",
+    "topic": "Customer support",
+    "overview": "In 2021, an attacker stole identity documents from cloud storage. Five years later, a breach of MyRepublic’s customer support system exposed identity numbers again.",
+    "noticeNote": "The 17 December emails went to mobile customers. MyRepublic said it planned to email broadband customers on 28 December."
   },
   "SG-0050": {
     "revision": "c7c136a2cb8733b2f6f0971cf1f2b99664f8acd16cc59868f2687cced3b8f124",
@@ -318,14 +446,27 @@
   "SG-0054": {
     "revision": "62b2503dcb041e1bad286f844d2ea2f5a3cb575dcb69e7c30389457760a0d11d",
     "headline": "Criminals use compromised Singpass accounts to change registered addresses",
-    "original": "Unauthorised changes to registered addresses through ICA’s online service"
+    "original": "Unauthorised changes to registered addresses through ICA’s online service",
+    "developments": {
+      "2026-12-17": {
+        "kind": "Court ruling",
+        "title": "Man jailed for eight years and nine months over unauthorised address changes",
+        "body": "Authorities linked him to 55 of the changes made through ICA’s online service."
+      },
+      "2025-02-04": {
+        "kind": "Revised figures",
+        "title": "ICA contacts all 99 people targeted in address change case"
+      }
+    }
   },
   "SG-0055": {
     "revision": "766bea80c060ab466e019d722c04eb48bad419106c5b018b702533d75d8fcb52",
     "headline": "Intruder takes IKEA Singapore customer reviews and order details from Yotpo",
     "deck": "The records held by Yotpo, which manages product reviews for IKEA, included email addresses, order numbers and dates.",
     "advice": "Check any refund offer against your purchase in IKEA’s order history. A real order number alone cannot verify the sender.",
-    "original": "IKEA Singapore customer reviews and order details stolen from Yotpo"
+    "original": "IKEA Singapore customer reviews and order details stolen from Yotpo",
+    "topic": "Customer reviews",
+    "overview": "A marketing email revealed 410 customers’ email addresses. A separate breach at Yotpo exposed reviews and order details."
   },
   "SG-0056": {
     "revision": "87e20330440a9b2dbdeef3f9975d2c8dec4d37dd14b044e324561db274e88a5e",
@@ -343,7 +484,9 @@
     "advice": "A caller may know your NRIC number or a health condition. If they ask for payment or a login code, hang up and call the clinic on its published number.",
     "why": "An NRIC number can link a name to a chronic disease code. That combination could reveal a health condition even without access to clinical notes.",
     "lead": "An intruder accessed names, NRIC numbers, ages, contact details and chronic disease codes in NHG Health’s customer service system. NHG Health and Synapxe said patient medical records, card details and banking information were unaffected.",
-    "original": "NHG Health reports unauthorised access to personal data of about 1.1 million people"
+    "original": "NHG Health reports unauthorised access to personal data of about 1.1 million people",
+    "topic": "Customer service",
+    "overview": "The 2018 case concerned a list found through Google. The 2026 breach involved a customer service system that held chronic disease codes."
   },
   "SG-0058": {
     "revision": "4cc7aa5381894f4af5324c87c950b5f232f158b2db0f444668e69e0fc8d07f6e",
@@ -417,12 +560,15 @@
   "SG-0068": {
     "revision": "9f62a153ccededd4d1f718d9f0fdc388bed9e36f7c63beaaac609faa3e656a43",
     "headline": "Cigna claims processor sends settlement letters to wrong members in January 2017",
-    "original": "Cigna claims letters went to the wrong members in January 2017"
+    "original": "Cigna claims letters went to the wrong members in January 2017",
+    "topic": "January 2017 claims",
+    "overview": "Cigna’s claims processor sent settlement letters to the wrong members in January 2017. It happened again in May 2018."
   },
   "SG-0069": {
     "revision": "241ec164f7525cb296151e0cf6abb6933e491d0581b0091629e29fe06023108a",
     "headline": "Cigna claims letters reach wrong members again in May 2018",
-    "original": "Cigna claims letters went to the wrong members in May 2018"
+    "original": "Cigna claims letters went to the wrong members in May 2018",
+    "topic": "May 2018 claims"
   },
   "SG-0070": {
     "revision": "139d39ffce306c0c1d374a8923f716cbd9642395b5cd35126f2e198056214ce7",
@@ -432,12 +578,16 @@
   "SG-0071": {
     "revision": "b29118c9459a271200b78d60f512bbc1a20b1685750b65b06d6e0fd34499d1ee",
     "headline": "Royal Caribbean payment reminders reveal other passengers’ bookings",
-    "original": "Cruise payment reminders revealed other travellers’ booking details"
+    "original": "Cruise payment reminders revealed other travellers’ booking details",
+    "topic": "Payment reminders",
+    "overview": "Payment reminders revealed other passengers’ bookings. In a separate incident, an attacker deleted receipt records affecting 6,004 customers."
   },
   "SG-0072": {
     "revision": "68bc3193570ca0290aa235490776b196c688e2dc1411b243fbc8ab15e9b842ae",
     "headline": "MySingtel shows usage details to previous owners of recycled phone numbers",
-    "original": "MySingtel showed usage details to previous holders of reassigned numbers"
+    "original": "MySingtel showed usage details to previous holders of reassigned numbers",
+    "topic": "Reassigned numbers",
+    "overview": "Two cases concerned what subscribers could see in the mobile app. In a separate incident, attackers used staff logins to take control of 17 subscriber accounts."
   },
   "SG-0073": {
     "revision": "e87c118a04b7b18e1baaa0e3fc923ec28e466f40b4b782015ffe361effbb0263",
@@ -457,7 +607,8 @@
   "SG-0076": {
     "revision": "7d8050dea7955cceac823a84b7d0cd4db537a7557560cadeba016a5597a8fc12",
     "headline": "Sembcorp Marine breach exposes data of 25,925 people despite reasonable safeguards",
-    "original": "Intruders took personal data of 25,925 people from Sembcorp Marine"
+    "original": "Intruders took personal data of 25,925 people from Sembcorp Marine",
+    "decision": "PDPC finds no breach of data protection law by Sembcorp Marine"
   },
   "SG-0077": {
     "revision": "2d60dcae424901f09b30c7ee8d2eb3ef58d1bd51ec4c8c2b5f3da22052a977c7",
@@ -469,13 +620,16 @@
     "revision": "4f39d5556310b6c2a529679be394034075216f0404f8cfb942b3edfdc69f36af",
     "headline": "Attackers use staff logins to take over 17 Singtel subscriber accounts",
     "uncertainty": "Personal data exposure unconfirmed",
-    "original": "Attackers took control of Singtel subscriber accounts"
+    "original": "Attackers took control of Singtel subscriber accounts",
+    "topic": "Account takeovers"
   },
   "SG-0079": {
     "revision": "af5c4a00507a938ee367e27913f7902e16fd25707e607e41bf05b77365152e13",
     "headline": "Intruders use credentials leaked elsewhere to access Carousell accounts",
     "uncertainty": "Personal data exposure unconfirmed",
-    "original": "Carousell account takeovers put user information at risk"
+    "original": "Carousell account takeovers put user information at risk",
+    "topic": "Account access",
+    "overview": "Carousell users’ details appeared in seller chats and account data surfaced for sale. In a separate attack, intruders used credentials leaked elsewhere to access accounts."
   },
   "SG-0080": {
     "revision": "5b8c765bb4d740576788613e1088a27b7ce10f779893c13cba44e6315c4c7584",
@@ -546,7 +700,14 @@
   "SG-1295": {
     "revision": "d90b4344da9ff8787f39e11a63cdd8e3adca892c94b33f75f61726f141dde794",
     "headline": "Ransomware encrypts Kingsmen Creatives employee files",
-    "original": "Ransomware encrypts files containing employee information"
+    "original": "Ransomware encrypts files containing employee information",
+    "developments": {
+      "2026-08-13": {
+        "kind": "Case closed",
+        "title": "Kingsmen says PDPC has closed its review"
+      }
+    },
+    "decision": "PDPC accepts undertaking from Kingsmen Creatives"
   },
   "SG-1296": {
     "revision": "bd60e576d5321557f1c575046d853283c4fa5fec35d647fe32be8241d4f62f52",
@@ -581,7 +742,8 @@
   "SG-2002": {
     "revision": "2bd200fa22ef8f40f7443fc05ac5727f80ca899fe436cea1d6c695dd6c2def2d",
     "headline": "M1 website reveals 12 customers’ details during iPhone pre-orders",
-    "original": "M1 website exposed the details of 12 customers during iPhone pre-orders"
+    "original": "M1 website exposed the details of 12 customers during iPhone pre-orders",
+    "topic": "iPhone pre-orders"
   },
   "SG-2003": {
     "revision": "ccc2fc282e8539e10cad715b0bbed8968d2a92af8c6e855482e7f36d5e4c4975",
@@ -591,7 +753,13 @@
   "SG-2004": {
     "revision": "e9b41fed0c6e6d06fbf3ef25d66844eebc684086993ebe3df28504b65c604260",
     "headline": "MINDEF says data on 854 service personnel and employees was stolen",
-    "original": "MINDEF reports theft of personal data from its internet system"
+    "original": "MINDEF reports theft of personal data from its internet system",
+    "developments": {
+      "2017-04-03": {
+        "kind": "Investigation",
+        "title": "MINDEF says intrusion went undetected for weeks"
+      }
+    }
   },
   "SG-2005": {
     "revision": "bd5dc118102ac01a3dcec23351ac3f6aa1a3626f0993fc72a56ac2aa87733201",
@@ -606,17 +774,25 @@
   "SG-2007": {
     "revision": "58ee112f3d8d9ab414ac5393aa5d1fa886a19d8adec61d3f2982edc268ca4a51",
     "headline": "Compromised HardwareZone forum account exposes member profiles",
-    "original": "A compromised forum account exposed member profiles"
+    "original": "A compromised forum account exposed member profiles",
+    "decision": "SPH Magazines fined S$26,000 over HardwareZone breach"
   },
   "SG-2008": {
     "revision": "1d196074d5428686443ce4d46177ade9c3bc63cda2aaf7f987d3e0985a202460",
     "headline": "Attackers copy personal data of about 1.5 million SingHealth patients",
-    "original": "SingHealth patient records copied in a cyberattack"
+    "original": "SingHealth patient records copied in a cyberattack",
+    "decision": "SingHealth and IHiS fined a combined S$1 million over patient data breach"
   },
   "SG-2009": {
     "revision": "b6be24c56588300f2144c895bf37e303b1b0ddd552080d4501e1a1a19fa53bfa",
     "headline": "SIAS discovers theft of members’ data dating back to 2013",
-    "original": "SIAS discovers a copy of member data was taken in 2013"
+    "original": "SIAS discovers a copy of member data was taken in 2013",
+    "developments": {
+      "2018-07-26": {
+        "kind": "Security changes",
+        "title": "SIAS takes database offline and plans to replace website"
+      }
+    }
   },
   "SG-2010": {
     "revision": "dc1880b4a9210bd6e1a8c85d13dcb1beba7a928aae9b1c2e232b3227a7f000bf",
@@ -626,7 +802,8 @@
   "SG-2011": {
     "revision": "b7d9e64a6280f53bf9d686314f1111cf221179804047951f70682640b75a70f7",
     "headline": "Singapore Red Cross website breach affects prospective blood donors",
-    "original": "Website breach affected potential blood donors"
+    "original": "Website breach affected potential blood donors",
+    "decision": "Singapore Red Cross fined S$5,000 over blood donor website breach"
   },
   "SG-2012": {
     "revision": "346bced674e03068afe126f9271df4fd0ae91e1f6a668354f0ef6e5142dc988c",
@@ -636,12 +813,14 @@
   "SG-2013": {
     "revision": "3204f4552991f1432066f65331bb0c0b2d4f766ade20e4b5add8c7f0add7dc82",
     "headline": "IKEA Singapore marketing email reveals 410 customers’ email addresses",
-    "original": "Promotional email revealed 410 customer email addresses"
+    "original": "Promotional email revealed 410 customer email addresses",
+    "topic": "Marketing email"
   },
   "SG-2014": {
     "revision": "02f91a639ceddd126c6fdcbb9e06451466e6c461b2487894663f8e5c8dd14229",
     "headline": "Call centre staff access Singtel business customers’ phone records",
-    "original": "Call centre employees accessed Singtel business customers’ phone records"
+    "original": "Call centre employees accessed Singtel business customers’ phone records",
+    "topic": "Call centre access"
   },
   "SG-2015": {
     "revision": "7f9fb43ba4af91781a6b0cbf6113fb68e644f6e8a403c14671fb89283da9cff8",
@@ -651,22 +830,35 @@
   "SG-2016": {
     "revision": "f7e6e28b28ffaf8ba77d7169871235cc0e1eb83883f5a698d42c2afb6e284597",
     "headline": "Courts promotional email takes shoppers to another member’s details",
-    "original": "Promotional email linked customers to another member’s details"
+    "original": "Promotional email linked customers to another member’s details",
+    "topic": "Email links"
   },
   "SG-2017": {
     "revision": "5e60a186b428292eb722ffee77c7a47962ed5a614030f6c61e6f3e3557637678",
     "headline": "Breach at file transfer provider exposes Singtel customer data",
-    "original": "File transfer provider breach exposed Singtel customer data"
+    "original": "File transfer provider breach exposed Singtel customer data",
+    "topic": "File transfer service"
   },
   "SG-2018": {
     "revision": "aaafdf95b0a739b194bcd986e67659a708ae288e0cb898838025db2e60338c9e",
     "headline": "SITA breach affects Singapore Airlines frequent flyers",
-    "original": "Breach at SITA affected frequent flyer programme members"
+    "original": "Breach at SITA affected frequent flyer programme members",
+    "topic": "SITA frequent flyers"
   },
   "SG-2019": {
     "revision": "38977c98cc2b9eacb8aad3bc588979a9c4299db1ef081ac1cab0e95b7ac8962b",
     "headline": "Former UOB officer jailed for giving customer details to scammer",
-    "original": "Former UOB officer jailed for sharing customer details with a scammer"
+    "original": "Former UOB officer jailed for sharing customer details with a scammer",
+    "developments": {
+      "2025-10-14": {
+        "kind": "Court ruling",
+        "title": "Former UOB employee convicted of 27 offences"
+      },
+      "2026-03-10": {
+        "kind": "Sentencing",
+        "title": "Former UOB officer jailed for one year and 24 weeks"
+      }
+    }
   },
   "SG-2020": {
     "revision": "a34334934190f2de18a99cf7135dcaa14c273a9061a3edbfd5b93f70a89baab3",
@@ -681,38 +873,66 @@
   "SG-2022": {
     "revision": "bd3ff2b6cd8081ff66c5d25a31aa664c0e4b3710eb0f511fe89f29af2118a71c",
     "headline": "MyRepublic subscribers’ identity documents stolen from cloud storage",
-    "original": "Mobile subscribers’ identity documents stolen from cloud storage"
+    "original": "Mobile subscribers’ identity documents stolen from cloud storage",
+    "decision": "MyRepublic fined S$60,000 over theft of subscribers’ identity documents",
+    "topic": "Identity documents",
+    "fineForOrganisation": true
   },
   "SG-2023": {
     "revision": "966bb73c11ba5492bfcd488a4f597bab8daa66b8d116b4768aa5c9637a4c5b22",
     "headline": "Breach at appointment provider affects Fullerton Health customers",
-    "original": "Appointment provider breach affected Fullerton customers"
+    "original": "Appointment provider breach affected Fullerton customers",
+    "decision": "PDPC fines Fullerton Healthcare and Agape over appointment data breach",
+    "topic": "Appointments"
   },
   "SG-2024": {
     "revision": "02bae5b1b3059789dde02b133f3b330faedb23224c67c8a0a1616ca088c2ea31",
     "headline": "Starbucks Singapore customer database compromised at service provider",
-    "original": "Starbucks customer database compromised at a service provider"
+    "original": "Starbucks customer database compromised at a service provider",
+    "developments": {
+      "2023-11-10": {
+        "kind": "PDPC decision",
+        "title": "PDPC fines Ascentis S$10,000 over Starbucks customer data breach"
+      }
+    },
+    "decision": "PDPC accepts undertaking from Starbucks Singapore"
   },
   "SG-2025": {
     "revision": "efbe154e642e19787d0c60b678edc26bde814ce46828d682f48446c9d853c468",
     "headline": "Regional breach exposes Shangri-La hotel guests’ details",
-    "original": "Hotel guest information accessed in a regional breach"
+    "original": "Hotel guest information accessed in a regional breach",
+    "decision": "PDPC accepts undertaking from Shangri-La Hotel"
   },
   "SG-2026": {
     "revision": "93696f8406d59efb8229a4a25223468cc2c70d670b4e5acb560afdda1751f517",
     "headline": "Intruders take Marina Bay Sands rewards programme data",
-    "original": "Rewards programme data taken from Marina Bay Sands"
+    "original": "Rewards programme data taken from Marina Bay Sands",
+    "developments": {
+      "2023-11-22": {
+        "kind": "Customer notices",
+        "title": "Marina Bay Sands has contacted people affected by breach, Parliament hears"
+      }
+    },
+    "decision": "Marina Bay Sands fined S$315,000 over rewards programme breach"
   },
   "SG-2027": {
     "revision": "9d2d7507da45dcef3d0b4c54f1d2bfd740c12e391c8051b6e0fbe43e8935fc35",
     "headline": "Mobile Guardian portal exposes parents’ and school staff’s details",
-    "original": "School device portal exposed parent and staff information"
+    "original": "School device portal exposed parent and staff information",
+    "topic": "School portal",
+    "overview": "One attack exposed parents’ and school staff’s details through a portal. The August attack wiped students’ devices remotely."
   },
   "SG-2028": {
     "revision": "328fd8409505a0150d251869a9a02c3f8a7b5cbb866e0612939e48e291c874c1",
     "headline": "R&B Tea warns members of unauthorised access to customer system",
     "uncertainty": "Member data exposure unconfirmed",
-    "original": "R&B Tea warns members about access to a customer system"
+    "original": "R&B Tea warns members about access to a customer system",
+    "developments": {
+      "2024-06-26": {
+        "kind": "Customer notices",
+        "title": "R&B Tea says it has notified all affected members"
+      }
+    }
   },
   "SG-2029": {
     "revision": "634a06c666f2e84a24f5b225c41d02146196a36ae82da79449f906f482d77214",
@@ -727,17 +947,30 @@
   "SG-2031": {
     "revision": "c1e6bdc3bb3243a476b15f1f2e6abf9abd4b87532800ab68f327b0cddfdeac7b",
     "headline": "Toppan Next Tech breach affects bank and police correspondence",
-    "original": "Printing provider breach affected bank correspondence and police mail"
+    "original": "Printing provider breach affected bank correspondence and police mail",
+    "developments": {
+      "2025-07-24": {
+        "kind": "Data online",
+        "title": "Police say about 1,300 names and addresses believed to be from Traffic Police records surfaced online"
+      }
+    }
   },
   "SG-2032": {
     "revision": "5c337f1b5e45e323c6dcd82bcb899025eae9d490925af9f5e8fe47bb0b0577e9",
     "headline": "Three Singpass accounts used to file six fraudulent work permit applications",
-    "original": "Possible access to sign-in details of 1,560 Singpass users"
+    "original": "Possible access to sign-in details of 1,560 Singpass users",
+    "developments": {
+      "2014-07-07": {
+        "kind": "Investigation",
+        "title": "MOM cancels six fraudulent work permit applications linked to three Singpass accounts"
+      }
+    }
   },
   "SG-2033": {
     "revision": "729be48d86916de40fceb2e25441469210ef8ed946291230dd5371f0894c3dfc",
     "headline": "Student devices wiped remotely in August Mobile Guardian attack",
-    "original": "Student devices remotely wiped in a separate August incident"
+    "original": "Student devices remotely wiped in a separate August incident",
+    "topic": "Device wipes"
   },
   "SG-3072": {
     "revision": "35955c6963e58558092f5e2ac86c7608305256d66d0a83d55646a113a4880803",
@@ -772,7 +1005,8 @@
   "SG-3081": {
     "revision": "9aba1256842ba986dfa4d0b516123d79e58bdf654a2efdd8f00b05714927c873",
     "headline": "K Box and IT provider fined S$60,000 in total over membership data breach",
-    "original": "Membership information disclosed without permission"
+    "original": "Membership information disclosed without permission",
+    "decision": "PDPC fines K Box and Finantech over membership data leak"
   },
   "SG-3082": {
     "revision": "1ac5f02af4abca1173c41ca84b208a53a49d3601aa8bf0e3226a4d69790918fb",
@@ -792,12 +1026,15 @@
   "SG-3085": {
     "revision": "2178fbb1c594d05aadddc555c736ff274756bf97db6a90fa01d7ca1fb0573c3c",
     "headline": "Aviva underwriting letters reveal policyholders’ details",
-    "original": "Underwriting letters exposed policyholder details"
+    "original": "Underwriting letters exposed policyholder details",
+    "topic": "Underwriting",
+    "overview": "One case involved underwriting letters. In the other, correspondence revealed a family’s insurance details."
   },
   "SG-3086": {
     "revision": "033ee63d40ac3b5266884f34d58f99f64ddda281c189e3e3115921d1d5ba96c7",
     "headline": "Aviva correspondence exposes family’s insurance details",
-    "original": "Insurance correspondence exposed information about a family"
+    "original": "Insurance correspondence exposed information about a family",
+    "topic": "Family insurance"
   },
   "SG-3087": {
     "revision": "af22034720d5d3b9f01dab9d0872e7bacce41fd05133cc9028f9b88133385f6f",
@@ -807,7 +1044,8 @@
   "SG-3088": {
     "revision": "a020249ab0fbb22f35409ab3c54440060be9f6ed925354587c129b3c54cf8874",
     "headline": "Club the Chambers displays copies of identity documents at gaming centre",
-    "original": "Gaming centre displayed copies of identity documents"
+    "original": "Gaming centre displayed copies of identity documents",
+    "decision": "Club the Chambers fined S$7,000 for displaying identity documents"
   },
   "SG-3089": {
     "revision": "43c927594093bd41cdf4c2baad6582be6e10c1c53b180d21fa471539e72c42ab",
@@ -842,17 +1080,21 @@
   "SG-3099": {
     "revision": "f4909d5528a60d8f80a3d266c7ba19f0b80f1b4d3dbce8d07e4bd35186b97253",
     "headline": "GrabHitch drivers can read each other’s suspension appeals",
-    "original": "GrabHitch drivers could read one another’s suspension appeals"
+    "original": "GrabHitch drivers could read one another’s suspension appeals",
+    "topic": "Driver appeals",
+    "overview": "Marketing emails exposed 120,747 customers’ details. Other incidents involved GrabHitch profiles, suspension appeals, passenger information and driver records sent to fleet partners."
   },
   "SG-3100": {
     "revision": "1de20610e5dc69f47ecc6773077a5bd461a10c02b2b46598f27fc075fc5acf63",
     "headline": "GrabHitch drivers share passenger details on social media",
-    "original": "GrabHitch drivers shared passenger details on social media"
+    "original": "GrabHitch drivers shared passenger details on social media",
+    "topic": "Social media"
   },
   "SG-3101": {
     "revision": "8ee6fc581af946ef2166c87f32b16dc5cc52df70298c057e7eea9f1f91d276c3",
     "headline": "GrabCar marketing emails expose 120,747 customers’ details",
-    "original": "GrabCar marketing emails exposed 120,747 customers’ details"
+    "original": "GrabCar marketing emails exposed 120,747 customers’ details",
+    "topic": "Marketing email"
   },
   "SG-3102": {
     "revision": "f1af15eec497198f3ed1f0930262729b834f1896cd6c340284ca4300cd1405e6",
@@ -862,7 +1104,8 @@
   "SG-3104": {
     "revision": "6ceda2d99851bbdfc250796c789a251fb03642c19e8e50f3121b628046f9c232",
     "headline": "InfoCorp online registration exposes participants’ details",
-    "original": "Online registration exposed participant information"
+    "original": "Online registration exposed participant information",
+    "decision": "InfoCorp fined S$6,000 over online registration leak"
   },
   "SG-3105": {
     "revision": "24bc47b7c3d4b6fd1f7749fa19cc84077bfba06b81ec028ca6ab2c20234bf1fe",
@@ -907,7 +1150,8 @@
   "SG-3122": {
     "revision": "b3bd53333fe85ac53dc9744910fe97d91438d2156181aefa114d1e4083bd6c9b",
     "headline": "Singtel customer’s details appear in other users’ accounts",
-    "original": "A Singtel customer’s details appeared in other users’ accounts"
+    "original": "A Singtel customer’s details appeared in other users’ accounts",
+    "decision": "Tech Mahindra fined S$10,000 over exposure of Singtel customer details"
   },
   "SG-3124": {
     "revision": "61cabf7430f1b648d9ea943a95981d21b3ada8af650941fd799ef62732e203e9",
@@ -917,12 +1161,16 @@
   "SG-3125": {
     "revision": "95371ff4c187b7fd49f051e24e0f5123f0dbd8d748645e15f71675fb7221fb14",
     "headline": "Toh-Shi printing error affects CDP records",
-    "original": "Printing error affected information processed for CDP"
+    "original": "Printing error affected information processed for CDP",
+    "decision": "Toh-Shi fined S$5,000 over CDP printing error",
+    "topic": "CDP records",
+    "overview": "Printing errors exposed records belonging to customers of two different organisations, the Central Depository and Aviva."
   },
   "SG-3126": {
     "revision": "7bca7a9368dc3e747b9cf18843801de17967c742d30b4d0cdf7658dcb0734b9c",
     "headline": "Toh-Shi printing process exposes Aviva records",
-    "original": "Printing process exposed information held for Aviva"
+    "original": "Printing process exposed information held for Aviva",
+    "topic": "Aviva records"
   },
   "SG-3127": {
     "revision": "586c1b6c202ae4a36591ee694dff10fe9ff617adcfb9aa9d644fdad5a3316028",
@@ -932,7 +1180,9 @@
   "SG-3128": {
     "revision": "9a991bf9ee881110c268b2c17f25e9d4a3ac4420f6e07c8e8ea720ecd7c00eee",
     "headline": "AIA shares policyholder’s bank details in request for medical report",
-    "original": "AIA shared a policyholder’s bank details when requesting a medical report"
+    "original": "AIA shared a policyholder’s bank details when requesting a medical report",
+    "topic": "Bank details",
+    "overview": "A request for a medical report included a policyholder’s bank details. In another case, AIA sent 244 letters to the wrong addresses."
   },
   "SG-3136": {
     "revision": "47ebcd24a703d44b633e86e3a652183a203fc309fda5b4bb9f0b85cca9969d75",
@@ -962,7 +1212,8 @@
   "SG-3143": {
     "revision": "761d73dcf4d5c611b92568c8e01ac90e35d6ec7f52a9e6e7b3a8fd85c90bcfca",
     "headline": "Renovation customers’ data stolen from Stylez test database",
-    "original": "Home renovation customer data taken from a test database"
+    "original": "Home renovation customer data taken from a test database",
+    "decision": "Stylez fined S$37,500 over theft of customer data from test database"
   },
   "SG-3149": {
     "revision": "cd506ca3e5d988fbf16915fb0cae302ee58a888a8d36a2016207b64b3a3b42c4",
@@ -977,17 +1228,22 @@
   "SG-3154": {
     "revision": "57b1c4c03dfefbb0a28a4c0f9f16bc14f1f28c386393d371d8c99de5968340ef",
     "headline": "Mall security footage circulated without permission at MCST 4375",
-    "original": "Mall security recording circulated without authorisation"
+    "original": "Mall security recording circulated without authorisation",
+    "decision": "PDPC issues directions over mall security footage"
   },
   "SG-3158": {
     "revision": "91c2022bebcee3977577fa01102b5dfb83446c22a11ca0c4e7d3c63a31781fed",
     "headline": "Larsen & Toubro sample forms reveal past job applicants’ details",
-    "original": "Past applicants’ information used in sample forms"
+    "original": "Past applicants’ information used in sample forms",
+    "topic": "Sample forms",
+    "overview": "Sample forms revealed past applicants’ details. A group email exposed other applicants’ information."
   },
   "SG-3165": {
     "revision": "8c68963aa4bc013a147fb258c65edc87b0ca51a8dcdda308eacc2162a7fd6df7",
     "headline": "Phishing emails sent from Tanah Merah Country Club mailbox",
-    "original": "Compromised club mailbox used to send phishing emails"
+    "original": "Compromised club mailbox used to send phishing emails",
+    "topic": "Phishing",
+    "overview": "Phishing emails came from a club mailbox. A separate incident involved unauthorised messages sent through the club’s mailing system."
   },
   "SG-3167": {
     "revision": "c276a6a773c738a761a7ea5da0d50897f64b75f240161fb6aa851971e5e39ac0",
@@ -1022,27 +1278,35 @@
   "SG-3179": {
     "revision": "26375968348ce9b09a08784e5d5463edc018622d960e8c38ecb7ae0f8cb85373",
     "headline": "Carousell chat reveals users’ details to sellers",
-    "original": "Marketplace chat disclosed user information to listing owners"
+    "original": "Marketplace chat disclosed user information to listing owners",
+    "topic": "Seller chat"
   },
   "SG-3180": {
     "revision": "9c0e2544fa706992c754739753fc84d13ea18317e490a0390aba14cf8d8bd5bf",
     "headline": "CDP sends dividend cheques to outdated addresses",
-    "original": "CDP sent dividend cheques to outdated addresses"
+    "original": "CDP sent dividend cheques to outdated addresses",
+    "topic": "Dividend cheques",
+    "overview": "CDP sent dividend cheques to outdated addresses. In another case, notices showed other account holders’ details."
   },
   "SG-3181": {
     "revision": "23edef17a66684e10bfb6b0487283285fda28055ec4bbd0c80c9b2799a9abb38",
     "headline": "CDP notices show other account holders’ details",
-    "original": "Printed notices contained other account holders’ details"
+    "original": "Printed notices contained other account holders’ details",
+    "topic": "Account notices"
   },
   "SG-3184": {
     "revision": "4d12a8bae86819c4d7450d337837e5b57fea07a18135a87fa54d74ddca6e8d0f",
     "headline": "ChampionTutor website breach affects student records",
-    "original": "Tuition website incident affected student records"
+    "original": "Tuition website incident affected student records",
+    "topic": "Student records",
+    "overview": "A website breach affected students’ records. A separate list exposed tutors’ names and contact details."
   },
   "SG-3185": {
     "revision": "7b1a38146ff8a062336c1c649605ace1b55cbc520a9334a5bf582d29ed9120a0",
     "headline": "Chan Brothers customers’ details appear in search results",
-    "original": "Travel customer information appeared in search results"
+    "original": "Travel customer information appeared in search results",
+    "decision": "PDPC warns Chan Brothers over customer details in search results",
+    "topic": "Search results"
   },
   "SG-3187": {
     "revision": "b817fd18b33deab5d90f182b0b9f6dc410294f3b50a4a9b6e4b72e5cf990b558",
@@ -1052,7 +1316,8 @@
   "SG-3189": {
     "revision": "366355fbf72d8472c1aaf3b123724d96dc3fab25b152dd2a493570320edfbe18",
     "headline": "RedDoorz database with nearly 5.9 million customer records copied",
-    "original": "RedDoorz booking database copied"
+    "original": "RedDoorz booking database copied",
+    "decision": "Commeasure fined S$74,000 over RedDoorz database breach"
   },
   "SG-3194": {
     "revision": "50110dc58ddad848b8ff2f768f3da6a82758fcb5860d3249f7d4eb77b2e7476b",
@@ -1077,12 +1342,14 @@
   "SG-3207": {
     "revision": "68eddf18acb86bc64c7d5213abe18169e8fc15ae2c46c8db452ef66d47d4fad8",
     "headline": "Data taken from GeniusU test system",
-    "original": "Information on a staging system taken from the education platform"
+    "original": "Information on a staging system taken from the education platform",
+    "decision": "GeniusU fined S$35,000 over test system breach"
   },
   "SG-3210": {
     "revision": "da2f958ad6148bf52a69d02fdccfaddf7aa3f62e3e2f34b7af9c7fb60d8465ad",
     "headline": "GrabHitch app exposes driver and passenger profiles",
-    "original": "GrabHitch app exposed driver and passenger profiles"
+    "original": "GrabHitch app exposed driver and passenger profiles",
+    "topic": "GrabHitch profiles"
   },
   "SG-3217": {
     "revision": "68db81c5a553a3fceecbf4be272d598835b5e0e8ba5b9a3951082f0fa93d4dc4",
@@ -1092,7 +1359,8 @@
   "SG-3218": {
     "revision": "424809987a79412ccc1ccf7c3ca05d38725118a4ce372bfa271b2e1064a2682c",
     "headline": "ActiveSG users see other people’s names and identity numbers",
-    "original": "ActiveSG users saw other people’s names and identity numbers"
+    "original": "ActiveSG users saw other people’s names and identity numbers",
+    "decision": "iAPPS fined S$9,000 after ActiveSG users see other people’s details"
   },
   "SG-3219": {
     "revision": "c742100b7eb5a723923439fd05c665ef66e9a22ba083218b11b7b25d8756c834",
@@ -1112,7 +1380,10 @@
   "SG-3225": {
     "revision": "e3506f757df5cfe50cf46ab38e26e119945438c26f03f93c8cb8383c99d0f7bf",
     "headline": "Love, Bonito breach exposes 744 customers’ card details in 2019",
-    "original": "Online store breach exposed customer order information in 2019"
+    "original": "Online store breach exposed customer order information in 2019",
+    "decision": "Love, Bonito fined S$24,000 over payment card breach",
+    "topic": "Online checkout",
+    "fineForOrganisation": true
   },
   "SG-3230": {
     "revision": "f5646dcb4a0d27e81604539f3232ef05f977e9601018d1ae25954e09471ce4b5",
@@ -1122,7 +1393,8 @@
   "SG-3232": {
     "revision": "58d1ec95c16d09c100ade3a0ae6400de947aa0bb040b77178ca3dd6dcc4dbc39",
     "headline": "NHG list of doctors and members of the public turns up in Google search",
-    "original": "List of partner doctors and members of the public visible online"
+    "original": "List of partner doctors and members of the public visible online",
+    "topic": "Doctors’ details"
   },
   "SG-3233": {
     "revision": "453571f5284ada7e5d12b1ad63160719f4fb0718f4fbaa119cc36d3426861b51",
@@ -1137,17 +1409,21 @@
   "SG-3236": {
     "revision": "5bcd6b8c8ab108f07485c663f2b17ddcd77735b749b89be5a4124f1071324c00",
     "headline": "NTUC Income website replies include other people’s files",
-    "original": "Website replies included files about other people"
+    "original": "Website replies included files about other people",
+    "topic": "Website replies",
+    "overview": "Customers received other people’s files in website replies and other policyholders’ letters by post."
   },
   "SG-3237": {
     "revision": "2118190e5066288d3dff57bb6dc16fadcef75961800b64ef44b48987bbfd28ce",
     "headline": "NTUC Income customers receive other people’s policy letters",
-    "original": "NTUC Income customers received other people’s policy letters"
+    "original": "NTUC Income customers received other people’s policy letters",
+    "topic": "Policy letters"
   },
   "SG-3238": {
     "revision": "dd89b19ba5badabf30bece1a2dd11fa5eb6c0c6d0ea78dfd40b76d15566ee5c8",
     "headline": "Option Gift software change exposes data of up to 426 people",
-    "original": "Software change caused unintended disclosure"
+    "original": "Software change caused unintended disclosure",
+    "decision": "Option Gift fined S$4,000 over software change that exposed personal data"
   },
   "SG-3242": {
     "revision": "4c25931cbbcf629bf6567bb77ba69c48bd617f151193b048d45894bc5044a1bd",
@@ -1157,12 +1433,14 @@
   "SG-3245": {
     "revision": "d2222c8fc7c877c0cddf03ea9c99da5fbbab20953f5e3d3dd7a2a842bd132305",
     "headline": "Copy of old RedMart database affects about 899,000 people",
-    "original": "Former grocery platform database copied"
+    "original": "Former grocery platform database copied",
+    "decision": "RedMart fined S$72,000 over theft of customer database"
   },
   "SG-3247": {
     "revision": "91bf10711835b880e70809a74f37ffabcfc01f91ec7cd6bcdd3eb368dbab7371",
     "headline": "Attacker deletes receipt records affecting 6,004 Royal Caribbean customers",
-    "original": "Deletion of receipt data affected cruise customers"
+    "original": "Deletion of receipt data affected cruise customers",
+    "topic": "Receipt records"
   },
   "SG-3249": {
     "revision": "7e9592c43bf0e44472829103b9c7f08b50032ce13ec299e25fd286a2e98d617a",
@@ -1172,7 +1450,8 @@
   "SG-3252": {
     "revision": "a827c4b00b31777f26674c69d95668e85910c19e74d4382737f741afb6eaf1fe",
     "headline": "Records of 808,201 blood donors left publicly accessible on HSA vendor’s server",
-    "original": "Blood donor database left publicly accessible on a vendor server"
+    "original": "Blood donor database left publicly accessible on a vendor server",
+    "decision": "HSA vendor Secur Solutions fined S$120,000 over blood donor records"
   },
   "SG-3253": {
     "revision": "28416d73c20c8d7297fb7cf6f0de1c613e92b1a2a9bf7390156b4841b05efbe2",
@@ -1192,7 +1471,8 @@
   "SG-3257": {
     "revision": "499556a97c41c7619749fb317737eb471cf70c58a75d9950b66cd097fbfef447",
     "headline": "Singapore Accountancy Commission qualification records accessed without permission",
-    "original": "Accountancy qualification programme records accessed"
+    "original": "Accountancy qualification programme records accessed",
+    "decision": "Singapore Accountancy Commission fined S$5,000 over access to qualification records"
   },
   "SG-3259": {
     "revision": "3881b37d82bafb66ad885bcf3641437716a0d234b3dc9bdbdaee5cc59abad7f8",
@@ -1202,7 +1482,8 @@
   "SG-3261": {
     "revision": "e0cc0cc3f46e6afe48be025664cbdae2b6fdb9975179daf7bca0a399d7cac49b",
     "headline": "My Singtel users can see other subscribers’ account details",
-    "original": "My Singtel users could see other subscribers’ account details"
+    "original": "My Singtel users could see other subscribers’ account details",
+    "topic": "My Singtel app"
   },
   "SG-3263": {
     "revision": "bae59c7b0eb53a5fc6f2d995e662d54732e483021251116e0601a28afc25bd9c",
@@ -1217,7 +1498,8 @@
   "SG-3269": {
     "revision": "8f75405468d598043d467416cd493e98f9d7935fdc64744b180fff7fc5ff03a0",
     "headline": "Defence personnel records accessed without permission at ST Logistics",
-    "original": "Defence personnel information accessed without permission"
+    "original": "Defence personnel information accessed without permission",
+    "decision": "ST Logistics fined S$8,000 over exposure of defence personnel records"
   },
   "SG-3270": {
     "revision": "bc675b7b53a66e6d4b224a43c2743d16b296dca6e050db772b0db550ac124cf0",
@@ -1257,7 +1539,8 @@
   "SG-3287": {
     "revision": "b24e8c45eea281967b4bd0823281e682c91ce38a70f45b172bee44a5fc97e95c",
     "headline": "Zero1 invoices reach wrong customers",
-    "original": "Invoices sent to the wrong recipients"
+    "original": "Invoices sent to the wrong recipients",
+    "topic": "Invoices"
   },
   "SG-3298": {
     "revision": "fa5a4017238852de9b2f487e8175d51d7718760b93f593de49631cf28a413294",
@@ -1302,7 +1585,8 @@
   "SG-3312": {
     "revision": "7032b3c56fbc351c425899bf97b111e32c97eb12b861ea5d4d7528c202d616c6",
     "headline": "Ransomware hits files across Bukit Sembawang group",
-    "original": "Ransomware affected files across related companies"
+    "original": "Ransomware affected files across related companies",
+    "decision": "PDPC accepts undertaking from Bukit Sembawang Estates"
   },
   "SG-3313": {
     "revision": "d8565badb697db6c5938312b4ad9bdcf321c9423ba9f0d841581d35034a664e1",
@@ -1322,7 +1606,8 @@
   "SG-3316": {
     "revision": "120dd37d9cc9425f12295081a0fb8de2adb80187703b4d6885fdc36b26168e14",
     "headline": "Thieves take data from Citizen Watches’ regional membership database",
-    "original": "Data stolen from Citizen Watches’ regional membership database"
+    "original": "Data stolen from Citizen Watches’ regional membership database",
+    "decision": "PDPC accepts undertaking from Citizen Watches HK"
   },
   "SG-3317": {
     "revision": "9967034a36c30d23f8d23d8dd8feb6b2d3009ea407e0b840df162deb6241ef64",
@@ -1332,7 +1617,14 @@
   "SG-3318": {
     "revision": "9ef06afdc85ff768ea27ea664ab333f188b8c56c7ed294380f66e251a622c633",
     "headline": "Commonwealth Capital staff, contractor and tenant data stolen",
-    "original": "Staff, contractor and tenant data taken"
+    "original": "Staff, contractor and tenant data taken",
+    "developments": {
+      "2024-08-02": {
+        "kind": "Revised figures",
+        "title": "PDPC confirms theft of data on 2,951 people in Commonwealth Capital breach"
+      }
+    },
+    "decision": "PDPC accepts undertaking from Commonwealth Capital"
   },
   "SG-3323": {
     "revision": "dbca5d9014fa44886d43538241bc550988656c2f4c23bb388d74adfc6a548cee",
@@ -1342,7 +1634,10 @@
   "SG-3326": {
     "revision": "bd0f2afc45902e5c06bd40b355578c08b402de2ef1167287c90fa91730db3f28",
     "headline": "e2i contact centre email accounts expose personal information",
-    "original": "Contact centre email accounts exposed personal information"
+    "original": "Contact centre email accounts exposed personal information",
+    "decision": "PDPC accepts undertaking from Employment and Employability Institute",
+    "topic": "Contact centre",
+    "overview": "One incident affected email accounts at e2i’s contact centre. In another, the institute emailed details of 101 jobseekers to the wrong person."
   },
   "SG-3327": {
     "revision": "3d8b4de1eb6116cf93cba319803f6a647d4f0906ec85fe24164c9aee25176572",
@@ -1397,7 +1692,9 @@
   "SG-3339": {
     "revision": "f8cb7a6f665d938dcb8bc7bc6649d278fa273c997c2f6516f90b11987696c2d8",
     "headline": "Inmagine Lab website data taken in March 2020",
-    "original": "Website data taken in March 2020"
+    "original": "Website data taken in March 2020",
+    "topic": "Website breach",
+    "overview": "Data was taken from Inmagine Lab’s website in March 2020. A separate file linked to Pixlr contained more than 1.9 million user records, according to BleepingComputer."
   },
   "SG-3340": {
     "revision": "3336ba2dd2b4379b2710f9e4e700e2354cf57c43bdae6b47b0fb7b4730539a24",
@@ -1442,7 +1739,13 @@
   "SG-3351": {
     "revision": "f665eea2591882e39fc1982e3f7fef6457150a6a410d9d43cf191e4ddc9a3d31",
     "headline": "Ransomware hits Low Keng Huat company files",
-    "original": "Company files affected by ransomware"
+    "original": "Company files affected by ransomware",
+    "developments": {
+      "2024-05-10": {
+        "kind": "Detection",
+        "title": "Low Keng Huat says it detected breach in July 2023"
+      }
+    }
   },
   "SG-3352": {
     "revision": "33610b0884fb0a728f5db1864f07b461ad0048a3429e5ff9cd135e12a223325d",
@@ -1492,7 +1795,8 @@
   "SG-3365": {
     "revision": "12f4ff8eac7b7144dcb1626dec91e7eb7f7d0e4e18bed0580a751635fcd1d48b",
     "headline": "Ransomware hits shared Nippon Express logistics systems",
-    "original": "Ransomware affected shared logistics systems"
+    "original": "Ransomware affected shared logistics systems",
+    "decision": "PDPC accepts undertaking from Nippon Express Group"
   },
   "SG-3366": {
     "revision": "bd5a620c879cc4b3aed9573a228ed98fd9d88bf1c86e85940efd9bfc5cbf806a",
@@ -1502,12 +1806,20 @@
   "SG-3367": {
     "revision": "cfe3447b201ac654d89ce2a2e86d2362ae7074e2fe8f00faa1525dd0b889cfee",
     "headline": "Email addresses used for Noel Gifts order confirmations stolen",
-    "original": "Order confirmation email addresses taken"
+    "original": "Order confirmation email addresses taken",
+    "developments": {
+      "2025-10-06": {
+        "kind": "Security changes",
+        "title": "Noel Gifts says it has strengthened two-factor authentication"
+      }
+    },
+    "decision": "PDPC accepts undertaking from Noel Gifts International"
   },
   "SG-3368": {
     "revision": "13e70fa3253672123ca34531bd437297dbc97091121e462f1ddcc9132e8877c1",
     "headline": "Retailer OG’s customer database copied",
-    "original": "Customer database copied from retailer"
+    "original": "Customer database copied from retailer",
+    "decision": "PDPC accepts undertaking from OG"
   },
   "SG-3370": {
     "revision": "ae4197271bc233cd745999abed16d1f2eb68ea6a4077158db367cd4037bfe12d",
@@ -1527,12 +1839,14 @@
   "SG-3373": {
     "revision": "52692b5fb27afffacd943a2d8aa6e51d29a4e2b3320526c285411f8204074be6",
     "headline": "Poh Heng customer membership and transaction records downloaded",
-    "original": "Customer membership and transaction data downloaded"
+    "original": "Customer membership and transaction data downloaded",
+    "decision": "PDPC accepts undertaking from Poh Heng Jewellery"
   },
   "SG-3375": {
     "revision": "846790d6d4efb2d862ab3ae6e6e149c7e51734147e1296a1f3ea181c897e87c6",
     "headline": "Protemps recruitment files stolen and offered online",
-    "original": "Recruitment files taken and offered online"
+    "original": "Recruitment files taken and offered online",
+    "decision": "PDPC accepts undertaking from Protemps Employment Services"
   },
   "SG-3377": {
     "revision": "ea35f573bb2a6d3bbdef836e9fdd24c4e5941132cd79d5fc0bae23fcf93d488b",
@@ -1592,7 +1906,8 @@
   "SG-3389": {
     "revision": "e5651ec70b9fcf3fed07ea500093b7575c7b2d48a6abf62cc1a49d6a376e76d9",
     "headline": "Phishing messages exploit Singapore Teachers’ Co-operative members’ data",
-    "original": "Member data used to send phishing messages"
+    "original": "Member data used to send phishing messages",
+    "decision": "PDPC accepts undertaking from Singapore Teachers’ Co-operative Society"
   },
   "SG-3390": {
     "revision": "00f5f32ecff2f49060698f0c911a5e5e6d24ae0e7dd2a0338ca4f435b892f9de",
@@ -1622,12 +1937,14 @@
   "SG-3401": {
     "revision": "299c4fa963dc361b3f59793f8f4e39af90b482ad30ecba68a59f1d3bfb720851",
     "headline": "Files deleted and encrypted across Koh Brothers companies",
-    "original": "Files deleted and encrypted across related companies"
+    "original": "Files deleted and encrypted across related companies",
+    "decision": "PDPC accepts undertaking from Koh Brothers group companies"
   },
   "SG-3402": {
     "revision": "78659e53e5a09b44aaa4a15e3144513a94b01cde56198caee644d7721c7eb5b1",
     "headline": "Attack on NUSS website affects membership records",
-    "original": "Society website attack affected membership information"
+    "original": "Society website attack affected membership information",
+    "decision": "PDPC accepts undertaking from National University of Singapore Society"
   },
   "SG-3403": {
     "revision": "d23bce949a4d3ecbb2609019158b858f0559bc8b9916369ccd352a75a0350cc7",
@@ -1637,7 +1954,8 @@
   "SG-3405": {
     "revision": "a2cff83d687e50dac29d5961fe142ecfc200cc592166257374dffa6314789bcd",
     "headline": "Ticketmaster Singapore customers see another user’s account",
-    "original": "Ticket buyers could see another user’s account"
+    "original": "Ticket buyers could see another user’s account",
+    "decision": "PDPC accepts undertaking from Ticketmaster Singapore"
   },
   "SG-3406": {
     "revision": "1ad28ba489025b5a275a58976f39f3c92ff1ac299fa1f3cc1f56c837c44b6fb3",
@@ -1652,7 +1970,8 @@
   "SG-3408": {
     "revision": "bd9cf4e1982cdc27e9b264930c101e27f0bfdc126188ed4b4ead997239213fa6",
     "headline": "Widex Singapore customer data taken from group server",
-    "original": "Customer data taken from a group server"
+    "original": "Customer data taken from a group server",
+    "decision": "PDPC accepts undertaking from Widex Singapore"
   },
   "SG-3409": {
     "revision": "d95a082d861f32dc5d3ac38bd1adf2081ad2fddff597075d1246125656f005a9",
@@ -1662,12 +1981,14 @@
   "SG-3411": {
     "revision": "cda88e661e5de63c3d5ae42df9fd4496b2bed39c83944b2427a97f00c4fca596",
     "headline": "Yamato Transport files stolen in ransomware attack",
-    "original": "Transport company files taken in a ransomware attack"
+    "original": "Transport company files taken in a ransomware attack",
+    "decision": "PDPC accepts undertaking from Yamato Transport"
   },
   "SG-3412": {
     "revision": "730ac780b24d9f5ffefdf1b9a3344e38195a79dde9cd29ce76b9f97aa4e7c5ff",
     "headline": "Ransomware cuts off access to Mendaki’s personal and bank records",
-    "original": "Ransomware made personal and bank information inaccessible"
+    "original": "Ransomware made personal and bank information inaccessible",
+    "decision": "PDPC accepts undertaking from Yayasan Mendaki"
   },
   "SG-3548": {
     "revision": "e1665614ea03d7277ab4e9cfb03a5fe8098f96902b35c40e6d0e1722a3b61709",
@@ -1677,27 +1998,34 @@
   "SG-3549": {
     "revision": "21c33070313edd468803730c42e36453030c156751dcb5da86fae5446059054a",
     "headline": "e2i emails details of 101 jobseekers to wrong person",
-    "original": "e2i sent a spreadsheet of 101 jobseekers’ details to the wrong person"
+    "original": "e2i sent a spreadsheet of 101 jobseekers’ details to the wrong person",
+    "topic": "Jobseeker details"
   },
   "SG-3550": {
     "revision": "c9a16c53a3403736a3296e371bc4531bfb2b111ccda0a34be61306341cbc3c3a",
     "headline": "Grab fleet partners receive details of drivers outside their fleets",
-    "original": "Fleet partners received information about drivers outside their fleets"
+    "original": "Fleet partners received information about drivers outside their fleets",
+    "topic": "Fleet partners"
   },
   "SG-4158": {
     "revision": "01179705db5c0f420e94d2d44c7a74e9ea1a8ea70d41a3a9687902a9436c14f3",
     "headline": "Larsen & Toubro group email reveals other job applicants’ details",
-    "original": "Group email revealed other job applicants’ details"
+    "original": "Group email revealed other job applicants’ details",
+    "topic": "Group email"
   },
   "SG-4179": {
     "revision": "0a57270cbb21469f61b94f222288ba61b28181e94b8402e50e973271f9f8e5f4",
     "headline": "Carousell account data offered for sale",
-    "original": "Marketplace account data offered for sale"
+    "original": "Marketplace account data offered for sale",
+    "decision": "PDPC fines Carousell over account data breach",
+    "topic": "Data for sale"
   },
   "SG-4339": {
     "revision": "a2a69d627c5483f1fd5dff9d302adad89a6c7d7e791ceb4caebbf7ac17430037",
     "headline": "File linked to Pixlr contains more than 1.9 million user records, BleepingComputer reports",
-    "original": "Pixlr email addresses and password hashes exposed"
+    "original": "Pixlr email addresses and password hashes exposed",
+    "decision": "PDPC accepts undertaking from Inmagine Lab",
+    "topic": "Pixlr file"
   },
   "SG-5078": {
     "revision": "f1252ea7991e8288004e21b8eaa2f10de38b4c48b980976dd03f1a6e68e80cf3",
@@ -1757,7 +2085,8 @@
   "SG-5112": {
     "revision": "bdb2702f446b64e07f4c647d01d59e4c385f144acd83d59c53dba38b65f51893",
     "headline": "ION+ Rewards subscribers receive unauthorised emails",
-    "original": "Unauthorised emails reached ION+ Rewards subscribers"
+    "original": "Unauthorised emails reached ION+ Rewards subscribers",
+    "decision": "Orchard Turn Developments fined S$15,000 over unauthorised ION+ Rewards emails"
   },
   "SG-5113": {
     "revision": "a6a23a4abfcb3a21ac91df55eaec06c20ce7e49dee7c63e77461b6a071e12c54",
@@ -1802,7 +2131,12 @@
   "SG-5132": {
     "revision": "67e4cf6a0e4360fb8a271066f8c8a037c1b632c9d37a5db7b7bd09659e12b4ea",
     "headline": "Unauthorised access affects LingoAce accounts",
-    "original": "Unauthorised access affected language platform accounts"
+    "original": "Unauthorised access affected language platform accounts",
+    "developments": {
+      "2024-05-23": {
+        "omit": "Duplicate PDPC listing of the same decision and penalty."
+      }
+    }
   },
   "SG-5133": {
     "revision": "076840cef77d9e6dd4052622fd6c239e5ba5f9e52304c274c8bac6dfb1cb9266",
@@ -1822,7 +2156,9 @@
   "SG-5142": {
     "revision": "2ee251f156280c55507b7473ef26fced54190a1ad004e294bae9bf18829753d4",
     "headline": "Matthew Chiong Partnership sends property correspondence to wrong address",
-    "original": "Property correspondence went to an incorrect address"
+    "original": "Property correspondence went to an incorrect address",
+    "topic": "Property mail",
+    "overview": "The firm sent property correspondence to the wrong address. In a separate case, an attachment identified two unrelated clients."
   },
   "SG-5144": {
     "revision": "6ef46bd366513864af6e419421f505632637cae6ad4c699673d90835fe8c4d4a",
@@ -1842,7 +2178,10 @@
   "SG-5147": {
     "revision": "778a7e009528d636f77f4f7cf80b4467df98b43d893d047f8011debb6d8cf5d8",
     "headline": "Intruder accesses CASE email accounts",
-    "original": "Intruder accessed consumer association email accounts"
+    "original": "Intruder accessed consumer association email accounts",
+    "decision": "CASE fined S$20,000 over email security lapses",
+    "topic": "Email access",
+    "overview": "The PDPC covered two incidents in one decision. An intruder accessed CASE email accounts, and consumers received targeted emails quoting details of complaints."
   },
   "SG-5148": {
     "revision": "8607f3f9c4681749ce168248a2b9ba1fb8a5d1f42ae2cd0c1024501fccdb049a",
@@ -1867,7 +2206,8 @@
   "SG-5156": {
     "revision": "4049fb96274865428294573e687767e89a1f41bd18a8a2ade6bacdc6c11096b0",
     "headline": "Tourist guides’ membership details exposed on public web pages",
-    "original": "Guide membership information exposed through public pages"
+    "original": "Guide membership information exposed through public pages",
+    "decision": "Society of Tourist Guides fined S$20,000 for exposing membership details online"
   },
   "SG-5157": {
     "revision": "f0c98652aa7e657bb90784969edd14502ef288479863ef1bc1b2fd5f02a9d510",
@@ -1897,22 +2237,32 @@
   "SG-5164": {
     "revision": "87f0309cf7b4a4f05dfa261f0f5203f4b526642af9523f6bd0e544e699f1d46f",
     "headline": "Bossini ransomware attack exposes Singapore customers’ data",
-    "original": "Group ransomware incident exposed Singapore customer information"
+    "original": "Group ransomware incident exposed Singapore customer information",
+    "decision": "PDPC issues directions to Bossini over customer data breach"
   },
   "SG-5166": {
     "revision": "7c7e53e0605eedabb8dd6cb1264748c679b117860784f7aedaab21129d8fcd76",
     "headline": "Ransomware attack exposes Academy of Medicine members’ records",
-    "original": "Ransomware attack exposed academy members’ records"
+    "original": "Ransomware attack exposed academy members’ records",
+    "developments": {
+      "2023-11-06": {
+        "kind": "Investigation",
+        "title": "MOH says Academy of Medicine attack did not affect ministry systems or data"
+      }
+    },
+    "decision": "Academy of Medicine Singapore fined S$9,000 over ransomware attack"
   },
   "SG-5168": {
     "revision": "4438bc565859bd1bfa63006a62f7f051483610c360d35a580b6627725fa3e35c",
     "headline": "AIA sends 244 insurance letters to wrong addresses",
-    "original": "AIA sent 244 insurance letters to the wrong addresses"
+    "original": "AIA sent 244 insurance letters to the wrong addresses",
+    "topic": "Insurance letters"
   },
   "SG-5170": {
     "revision": "b7a50c85b78330621674e7ca71f5d04c27da0503360553d08478c53b6ba883e6",
     "headline": "Ransomware hits Audio House customer database",
-    "original": "Ransomware affected a retailer’s customer database"
+    "original": "Ransomware affected a retailer’s customer database",
+    "decision": "Audio House fined S$10,000 over customer database breach"
   },
   "SG-5171": {
     "revision": "06f248490356c26494005f25cb5cc930dcdd2dc9182be5fe8cd824ecdab7a453",
@@ -1937,7 +2287,8 @@
   "SG-5183": {
     "revision": "ab7145715d2a3e519a8ac337655c9de292374537a1dac3f8233c15c6b80999b7",
     "headline": "Ransomware encrypts CH Offshore records",
-    "original": "Ransomware encrypted offshore company records"
+    "original": "Ransomware encrypted offshore company records",
+    "decision": "CH Offshore fined S$18,000 after ransomware attack"
   },
   "SG-5186": {
     "revision": "2722318d0b6eff3ff5d3cec82a05a91bbc6da42b8b61a8f3ec67ac39e89c103b",
@@ -1952,7 +2303,8 @@
   "SG-5190": {
     "revision": "aaa70c88f9120ea9abbdb2e7b3ea4106bba96ca661af49baa02d96f4a05287fb",
     "headline": "Cortina Watch confirms theft of personal data",
-    "original": "Watch retailer confirmed theft of personal data"
+    "original": "Watch retailer confirmed theft of personal data",
+    "decision": "PDPC issues directions to Cortina Watch after theft of personal data"
   },
   "SG-5192": {
     "revision": "d7b94ba15b7db87b987a49dbc51ee3021d2211f7e66ca7711b1e1dbef0364810",
@@ -1967,7 +2319,8 @@
   "SG-5195": {
     "revision": "d0eee3b6fc7544123d75c89f68b2f4ea0f627673f8a66ff0eebe118d7b70201c",
     "headline": "Creative Technology forum account records extracted",
-    "original": "Forum account records were extracted"
+    "original": "Forum account records were extracted",
+    "decision": "Creative Technology fined S$15,000 over forum data breach"
   },
   "SG-5196": {
     "revision": "4410d047afaf66ab0255a15811275d08dcb3718908ff84014dab90bc6496f8d0",
@@ -1977,22 +2330,43 @@
   "SG-5197": {
     "revision": "b18a692444120346978d0a2bd7c3e05fe07c38a3677419980223b2d260e02df8",
     "headline": "Eatigo restaurant booking database surfaces online",
-    "original": "Restaurant booking database surfaced online"
+    "original": "Restaurant booking database surfaced online",
+    "decision": "Eatigo fined S$62,400 over restaurant booking data breach"
   },
   "SG-5198": {
     "revision": "cc677941692f8931cfd7904e4c83e55b5d120c3d4883bed84575db99d51030fe",
     "headline": "ShopBack breach exposes about 1.46 million users’ email addresses",
-    "original": "Customer database of a cashback service offered for sale"
+    "original": "Customer database of a cashback service offered for sale",
+    "developments": {
+      "2020-12-07": {
+        "kind": "Security changes",
+        "title": "ShopBack requires password changes after customer details surface online"
+      }
+    },
+    "decision": "ShopBack operator fined S$74,400 over customer data breach"
   },
   "SG-5200": {
     "revision": "cca9c9dfe2c179ee93de419fb30ccd6f83bae494c38d626246cb51c4e602392c",
     "headline": "Credit report data stolen in Ezynetic ransomware attack",
-    "original": "Credit report information taken in a ransomware incident"
+    "original": "Credit report information taken in a ransomware incident",
+    "developments": {
+      "2025-07-03": {
+        "kind": "Regulatory action",
+        "title": "12 licensed lenders pay composition sums after Ezynetic breach"
+      }
+    },
+    "decision": "Ezynetic fined S$17,500 over credit report breach"
   },
   "SG-5201": {
     "revision": "630ffe84f10c3c49ab7d5f15c9ca13f8f128d3440d5758b3c5617b5b2ac19efb",
     "headline": "Farrer Park Hospital work emails automatically forwarded outside hospital",
-    "original": "Work emails were automatically forwarded outside the hospital"
+    "original": "Work emails were automatically forwarded outside the hospital",
+    "developments": {
+      "2022-11-21": {
+        "kind": "Patient notices",
+        "title": "Farrer Park Hospital says it has informed affected patients"
+      }
+    }
   },
   "SG-5202": {
     "revision": "2b58d4980680a1ef97fee1da42e2066e7c79ec28c0374f0e198fc2f15d2a5ca7",
@@ -2002,7 +2376,8 @@
   "SG-5203": {
     "revision": "30c96e1bef036e29210dacbe49358d40979317455db65f00d3c3d6519483a297",
     "headline": "FortyTwo website captures 6,241 people’s login details and 98 people’s card details",
-    "original": "Retail site captured customer login and payment information"
+    "original": "Retail site captured customer login and payment information",
+    "decision": "FortyTwo fined S$8,000 after website captures login and card details"
   },
   "SG-5208": {
     "revision": "512ff151e97ef2fe6a95cd13718be5b92b9d7ac17f72da6c1506c00187efcda5",
@@ -2017,7 +2392,8 @@
   "SG-5212": {
     "revision": "93d65687db19a3e5e24300ae2143c35df7cf8fb360bf13e56f60de05dd21b244",
     "headline": "HMI loses access to trainee and staff files",
-    "original": "Training participant and staff files became inaccessible"
+    "original": "Training participant and staff files became inaccessible",
+    "decision": "HMI Institute fined S$35,000 over loss of access to trainee and staff records"
   },
   "SG-5213": {
     "revision": "826960217c244d4fe142cc486927e4b513f50ad4afb3d61ba7f1eaaecc6afe7e",
@@ -2027,17 +2403,21 @@
   "SG-5214": {
     "revision": "174b68ebf3c1e5e5534e9f862ad8b4b5a5abbcd2c7b41085c093fa75bff57407",
     "headline": "Horizon Fast Ferry booking site reveals returning passengers’ details",
-    "original": "Booking site displayed returning passenger details"
+    "original": "Booking site displayed returning passenger details",
+    "topic": "Returning passengers",
+    "overview": "The booking site revealed returning passengers’ details in one case. In the other, someone took passenger data from the booking service."
   },
   "SG-5216": {
     "revision": "692a35392b2aa6f86c5f0a57a9d2233145dac26656a184c5a8a3532a8099672f",
     "headline": "Passenger data taken from Horizon Fast Ferry booking service",
-    "original": "Passenger information taken from a ferry booking service"
+    "original": "Passenger information taken from a ferry booking service",
+    "topic": "Booking data theft"
   },
   "SG-5221": {
     "revision": "9953c45d1953d1ba247a134fdaea8fea0d307932379e665559e0ee6f18dae128",
     "headline": "Keppel T&T intrusion affects employee and shareholder records",
-    "original": "Intrusion affected employee and shareholder records"
+    "original": "Intrusion affected employee and shareholder records",
+    "decision": "Keppel T&T fined S$120,000 over employee and shareholder data breach"
   },
   "SG-5222": {
     "revision": "637ecc018c1e1f418f8aa0b7e39b6df19f785d60938d887f3104b4c3ebe3c8f2",
@@ -2072,7 +2452,8 @@
   "SG-5239": {
     "revision": "9f0dfc793f55c9327409fd2afcce91c3871de1295ac646c1a5afd296f68ebf28",
     "headline": "OrangeTee property databases taken in extortion attempt",
-    "original": "Property agency databases taken in an extortion incident"
+    "original": "Property agency databases taken in an extortion incident",
+    "decision": "OrangeTee & Tie fined S$37,000 after property databases stolen"
   },
   "SG-5240": {
     "revision": "59a7c4a1a955008dd95c185b86dc0f37b6bb06128204e7104f2635be1de1da10",
@@ -2082,7 +2463,8 @@
   "SG-5243": {
     "revision": "162a50b16c280933caea99c51fbaddb79980d1d43b862c3aa471f592723e1685",
     "headline": "Intruder takes customer records from Liquid crypto exchange",
-    "original": "Intruder took customer records from the Liquid exchange"
+    "original": "Intruder took customer records from the Liquid exchange",
+    "decision": "Quoine fined S$67,000 over theft of Liquid customer records"
   },
   "SG-5246": {
     "revision": "2ff1b56d23dac5c8f67eb52786f7c2663e852d7b944a526bdf38b73d1e5056fe",
@@ -2092,7 +2474,8 @@
   "SG-5248": {
     "revision": "9736b4f28a80d6b30bbe9afee7894387eaea514ae8813c5d87f7fa15987a0328",
     "headline": "SAFRA membership spreadsheet sent to other members",
-    "original": "Club membership spreadsheet sent to other members"
+    "original": "Club membership spreadsheet sent to other members",
+    "decision": "SAFRA fined S$10,000 over membership spreadsheet disclosure"
   },
   "SG-5250": {
     "revision": "6eba7713ac7529ac65c18e34336a11672821b962163080dd34c2ca53541ca344",
@@ -2107,7 +2490,8 @@
   "SG-5262": {
     "revision": "6162fd92604184ead9f5b446c23d998a3c07bed206a514422bb35bed14b8f2f1",
     "headline": "Singtel app reveals subscribers’ account details to person who reported flaw",
-    "original": "Mobile app exposed account information to an informant"
+    "original": "Mobile app exposed account information to an informant",
+    "topic": "Mobile app"
   },
   "SG-5264": {
     "revision": "b098bc8341f0f9f31735dcaf0c3783907df8c77892fd2fe096b0e8f7f8622732",
@@ -2127,7 +2511,8 @@
   "SG-5271": {
     "revision": "4c80526d3e22f23eb719cecef2c135b383553198b00a6a90e5e2ff429c1444f7",
     "headline": "Tanah Merah Country Club mailing system used to send unauthorised messages",
-    "original": "Club mailing system used to send unauthorised messages"
+    "original": "Club mailing system used to send unauthorised messages",
+    "topic": "Mailing system"
   },
   "SG-5272": {
     "revision": "e1e0e660fb4dd004b009dfc99ca935a77fd5422a531125a2020b803426dfe6fb",
@@ -2142,7 +2527,8 @@
   "SG-5277": {
     "revision": "28f17a0b5784966ee3b24449d05f79557110d75d92310108d879901ffa74e43e",
     "headline": "Ransomware encrypts Tokyo Century Leasing records",
-    "original": "Ransomware encrypted a leasing company’s records"
+    "original": "Ransomware encrypted a leasing company’s records",
+    "decision": "Tokyo Century Leasing fined S$82,000 over ransomware attack"
   },
   "SG-5278": {
     "revision": "76104c26c55de2a0d02e7e852459dab3326996803abeee259d715e23a6c4a7e9",
@@ -2157,7 +2543,8 @@
   "SG-5282": {
     "revision": "ccf283ea2334e4764c5772bc627b680ffc1458979e06df720f105aa622ad60aa",
     "headline": "Ransomware hits furniture retailer Vhive’s customer data",
-    "original": "Ransomware affected a furniture retailer’s customer data"
+    "original": "Ransomware affected a furniture retailer’s customer data",
+    "decision": "Furniture retailer Vhive fined S$22,000 over customer data breach"
   },
   "SG-5284": {
     "revision": "5bdb123fab95318f6b356b81d5cf89e20fc1194263b5367d8afb9d3fa86e1191",
@@ -2172,12 +2559,14 @@
   "SG-5286": {
     "revision": "f6692330bccb8efa2b4e788bc765a49c4918bff3ec0394d203f738d24400fe8b",
     "headline": "Whiz Communications customer data taken over five days",
-    "original": "Customer data was extracted over five days"
+    "original": "Customer data was extracted over five days",
+    "decision": "Whiz Communications fined S$9,000 over customer data theft"
   },
   "SG-5288": {
     "revision": "7773aa6fff7e926b0052acaa80af11dad2898479658d0b17131cc078679b8e9a",
     "headline": "Zero1 SIM delivery links reveal subscriber and recipient details",
-    "original": "SIM delivery links exposed subscribers’ and recipients’ details"
+    "original": "SIM delivery links exposed subscribers’ and recipients’ details",
+    "topic": "SIM delivery"
   },
   "SG-5289": {
     "revision": "20d88a272bd26d89f2930fe9584dc33d2a3a1080131229fccb26dfcd846fe29c",
@@ -2257,21 +2646,32 @@
   "SG-5520": {
     "revision": "a2241360ab63492f95d8d018551866348acf7895ecaf730a68107a73d3a56a09",
     "headline": "Singapore Kindness Movement discloses complainant’s name and email without consent",
-    "original": "Complainant’s name and email address disclosed without consent"
+    "original": "Complainant’s name and email address disclosed without consent",
+    "developments": {
+      "2025-08-29": {
+        "kind": "Court ruling",
+        "title": "High Court finds Singapore Kindness Movement breached consent rules"
+      }
+    },
+    "decision": "PDPC issues directions to Singapore Kindness Movement over disclosure of complainant’s details"
   },
   "SG-5522": {
     "revision": "f677b7b7ba5bcc6085a990b4e2a1ad35c19e2532037d3e74f472d0b5d43f2a17",
     "headline": "ChampionTutor list exposes tutors’ names and contact details",
-    "original": "A tutor list exposed names and contact details"
+    "original": "A tutor list exposed names and contact details",
+    "topic": "Tutor contacts"
   },
   "SG-6142": {
     "revision": "b0fba65bdb4db80761e938df5793dcc4f3f5fe64c63b4407fae9e81dfd1f582a",
     "headline": "Matthew Chiong Partnership attachment identifies two unrelated clients",
-    "original": "An attachment identified two unrelated clients"
+    "original": "An attachment identified two unrelated clients",
+    "topic": "Attachment"
   },
   "SG-6147": {
     "revision": "2bcc318d530ca5043538532395650398dfabb9156d20f4a4570df807d2502775",
     "headline": "Targeted emails quote details of complaints filed with CASE",
-    "original": "Targeted emails repeated consumers’ complaint details"
+    "original": "Targeted emails repeated consumers’ complaint details",
+    "decision": "PDPC decision on CASE email security also covers targeted messages to consumers",
+    "topic": "Targeted messages"
   }
 }

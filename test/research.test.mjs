@@ -30,7 +30,7 @@ test("Provider and ID searches select the matching incident even when a brand ha
     organisation: (r) => canonicalOrganisation(r.organisation),
     marks: {},
   });
-  assert.equal((html.match(/class=org-history>/g) || []).length, rows.length);
+  assert.equal((html.match(/class=org-history id="case-SG-\d+">/g) || []).length, rows.length);
   assert.match(html, /Service provider · SITA/);
   assert.doesNotMatch(html, /Related names · [^<]*SITA/);
 });

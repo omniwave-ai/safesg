@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { records, release } from "./load.mjs";
-import { checkNewsroom } from "./newsroom.mjs";
+import { checkNewsroom, followupBrief, profileIssues } from "./newsroom.mjs";
 import entries from "../src/newsroom.json" with { type: "json" };
 const args = process.argv.slice(2);
 if (args.includes("--check")) {
@@ -14,12 +14,17 @@ if (args.includes("--check")) {
   console.log(
     fs.readFileSync(new URL("./editorial-prompt.md", import.meta.url), "utf8"),
   );
-  const selected = records.filter(
-    (r) =>
-      args.includes(r.id) ||
-      args.includes("--all") ||
-      (!args.length && entries[r.id]?.revision !== hash(r)),
-  );
+  const groups = Map.groupBy(records, (r) => r.organisation);
+  const selected = [...groups.values()]
+    .filter(
+      (rows) =>
+        args.includes("--all") ||
+        rows.some((r) => args.includes(r.id)) ||
+        (!args.length &&
+          (profileIssues(rows).length ||
+            rows.some((r) => entries[r.id]?.revision !== hash(r)))),
+    )
+    .flat();
   if (args.length && !selected.length)
     throw Error("Supply an incident ID, --check or --all");
   for (const r of selected)
@@ -28,6 +33,8 @@ if (args.includes("--check")) {
         revision: hash(r),
         original: r.title,
         record: r,
+        followups: followupBrief(r),
+        profile: groups.get(r.organisation).map((row) => row.id),
         previous: entries[r.id] || null,
       }),
     );

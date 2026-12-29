@@ -27,3 +27,17 @@ Explain a rating only where supported by the named group and the exposed details
 ## Return and review
 
 Return a JSON entry keyed by incident ID for src/newsroom.json. Preserve the supplied revision and original title. Supply headline, deck, advice, and where relevant uncertainty, lead and why. Include a separate source review note for the editor specifying evidence for numbers, verbs, local scope and outstanding gaps. Recheck each claim when the revision changes. Never update a fingerprint alone. Keep archived records intact. Preview the timeline, article and share title before release.
+
+## Follow a story after publication
+
+Keep the first disclosure and incident ID intact. Record each new fact in the incident’s updates with its Singapore date, precise text and a source URL in sources. Follow REVIEWING.md for the research release. Check whether the new evidence also changes the headline, lead, deck, scope, personal harm assessment, advice or uncertainty. Keep discovery, first notice, regulator publication and the date of a new report distinct.
+
+The review packet lists followups after the first public disclosure (or first PDPC publication when disclosure is unknown). Earlier events stay in the timeline. In src/newsroom.json add developments keyed by YYYY-MM-DD for each listed update. Supply kind (short reader label), title (a standalone headline about the change) and optionally body (a short paragraph if the update text needs context). Preserve the earlier and revised figures and who supplied them. Use absolute dates where “now” or “next month” could become misleading. A list in source order handles multiple updates on the same day. For a duplicate listing or administrative edit use an object with only omit and a specific reason. Never suppress a material correction.
+
+For a later PDPC publication add decision as a standalone outcome headline. Identify who received a fine, warning or direction. Distinguish a voluntary undertaking from a finding. Use fineForOrganisation only after verifying the entire amount belongs to this organisation alone. Check for shared decisions and related companies. The homepage lists one entry per PDPC publication URL, while each incident retains its own outcome.
+
+## Review the organisation
+
+Read all records in the profile together. For two or more incidents give each a distinct topic of at most 40 characters and keep one overview on one record in the group. Compare the systems, groups or consequences in a couple of plain sentences. Remove the overview if the profile returns to a single incident. Add noticeNote where staggered notices or different populations need explanation. The comparison uses verified discovery and first individual notice dates. Never substitute a regulator notification, infer that nobody was told, or give the organisation a score.
+
+Run npm run editorial -- --check and npm run build. Check the Developments tab, What changed citation, incident history link and organisation table on desktop and mobile. Confirm the newest fact appears once in the feed, the original disclosure date is unchanged and each comparison links to the correct case.

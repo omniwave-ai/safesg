@@ -452,7 +452,7 @@ for (const r of records)
       historyMarks,
     )
       .replace(/href="#(SG-\d+)"/g, 'href="../incidents/$1.html"')
-      .replace(
+      .replaceAll(
         `href="#organisations?id=${r.id}"`,
         `href="../organisations/${organisationSlug(r.organisation)}.html"`,
       )
@@ -524,7 +524,7 @@ const recent = select(records, release.through, {
   period: fourWeeks,
 });
 const news = highlights(records, singaporeDay());
-const first = heading(records, format(release.through), news, false, marks);
+const first = heading(records, format(release.through), news, false, marks, true, true);
 // The date summary and counts reserve the same space as the enhanced controls.
 const daily = buckets(recent, release.through, "listed", fourWeeks);
 const groups = Map.groupBy(recent.slice(0, 25), (r) =>
@@ -642,6 +642,11 @@ const web = {
 const hostedJS =
   'for(const a of document.querySelectorAll("header [data-route], footer [data-route]"))a.href="#"+a.dataset.route;' +
   (await script(marks));
+// Cache the application separately from the changing register. Offline remains self-contained.
+const appCode = hostedJS.replace(/ICON_(\w+)/g, (_, n) => markup(n).replaceAll('"', '\\"'));
+const appPath = "ui/app-" + createHash("sha256").update(appCode).digest("hex").slice(0,16) + ".js";
+fs.mkdirSync(dir+"ui",{recursive:true});
+write(appPath,appCode);
 for (const route of reportFiles) {
   const file = route + ".html";
   write(
@@ -690,7 +695,7 @@ for (const page of [
       : '<article id="starter">' +
         hostedLinks(sectionPreview(key, records, release)) +
         "</article>";
-  const site = pageHTML(preview, web, hostedJS)
+  const site = pageHTML(preview, web, "").replace("<script></script></html>", `<script src="/${appPath}"></script></html>`)
     .replace(/<title>.*?<\/title>/, () =>
       metadata(key, null, null, null, release) +
       (page === "index" ? '<meta name="msvalidate.01" content="9082FC0091B1C79E6638F89D990B6990" />' : ""),

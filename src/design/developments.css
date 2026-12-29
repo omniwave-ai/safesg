@@ -1,0 +1,322 @@
+body .bulletin [hidden],
+body #content .bulletin ~ [data-news-hidden] {
+  display: none !important;
+}
+.desk-switch {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid #a5b4c6;
+}
+body #content .desk-switch button {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 0;
+  margin: 0 0 -1px;
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #495f76;
+  font-weight: 620;
+  white-space: nowrap;
+}
+body #content .desk-switch button[aria-pressed="true"] {
+  color: #102443;
+  border-bottom: 3px solid #b32d1c;
+}
+.desk-switch span {
+  font-size: 13px;
+  color: #a92e19;
+  padding-left: 2px;
+  font-variant-numeric: tabular-nums;
+}
+body .top-update {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  line-height: 1.5;
+  text-decoration: none;
+  background: #f5f1ea;
+  color: #102443;
+  padding: 12px 16px;
+  margin: 15px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+body .top-update:hover span {
+  text-decoration: underline;
+}
+.top-update b,
+.dateline b {
+  font-size: 14px;
+  font-weight: 650;
+  color: #a83320;
+}
+.top-update b {
+  white-space: nowrap;
+}
+body .news-roll > p,
+body .trail,
+body .profile-overview .trail {
+  font-size: 14px;
+  color: #4d6077;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+.dispatch {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 16px;
+  border-top: 1px solid #ccd4dc;
+  padding: 21px 0;
+}
+.dispatch .brand {
+  margin-top: 3px;
+}
+body .dispatch h2,
+body[data-view="organisation"] .library .org-history h2 {
+  font:
+    bold clamp(21px, 2vw, 28px)/1.17 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 6px 0;
+  text-wrap: pretty;
+}
+body .dispatch h2 a,
+body[data-view="organisation"] .library .org-history h2 a {
+  color: #102443;
+  text-decoration: none;
+}
+body .dispatch h2 a:hover,
+body[data-view="organisation"] .library .org-history h2 a:hover {
+  color: #17589a;
+  text-decoration: underline;
+}
+body .dispatch p {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 84ch;
+  color: #273d54;
+  margin: 8px 0;
+}
+body .dispatch .trail {
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+.dispatch .trail a {
+  margin-left: 12px;
+}
+.dateline {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  color: #50677b;
+  font-size: 14px;
+}
+body[data-view="incident"] .detail .latest-change {
+  max-width: none;
+  margin: 20px 0;
+  padding: 0 0 0 18px;
+  border-left: 3px solid #b83221;
+}
+body[data-view="incident"] .detail .latest-change p {
+  max-width: 88ch;
+  margin: 6px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+body[data-view="incident"] .detail .view-profile {
+  margin: 12px 0 26px;
+  font-size: 15px;
+}
+body[data-view="organisation"] .library .profile-overview {
+  max-width: none;
+  margin: 20px 0 12px;
+}
+body[data-view="organisation"] .library .profile-overview .overview-copy {
+  font:
+    normal clamp(20px, 1.9vw, 25px)/1.38 Georgia,
+    serif;
+  letter-spacing: -0.015em;
+  max-width: 75ch;
+  margin: 14px 0 20px;
+}
+body .profile-overview h2 {
+  font:
+    700 clamp(20px, 2vw, 25px)/1.2 "Public Sans",
+    sans-serif;
+  margin: 25px 0 6px;
+  letter-spacing: -0.03em;
+}
+body .profile-overview .trail {
+  margin: 6px 0 14px;
+  max-width: none;
+}
+.response-head,
+.response-row {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr 1fr 1fr 1.2fr;
+  gap: 16px;
+  padding: 15px 12px;
+  align-items: center;
+  border-bottom: 1px solid #ccd5de;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.response-head {
+  font-size: 13px;
+  color: #465d72;
+  font-weight: 650;
+  padding: 10px 12px;
+  background: #eaf0f5;
+  border-top: 1px solid #a3b6c8;
+}
+.response-row > a {
+  font-weight: 640;
+}
+.response-row strong {
+  font-weight: 680;
+}
+.response-row a {
+  color: #145293;
+  text-decoration: none;
+}
+.response-row a:hover {
+  text-decoration: underline;
+}
+body[data-view="organisation"] .library .org-history {
+  width: 100%;
+  max-width: none;
+  scroll-margin-top: 30px;
+  padding: 18px 0;
+  margin: 0;
+  border-top: 1px solid #a2b3c3;
+}
+body[data-view="organisation"] .library .org-history:target {
+  background: #f0f5fa;
+}
+body[data-view="organisation"] .library .org-history p:not(.note) {
+  max-width: 88ch;
+  margin-block: 7px;
+}
+.events-fold summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: #144d86;
+  padding: 10px 0;
+  font-weight: 620;
+}
+@media (max-width: 760px) {
+  .desk-switch {
+    gap: 20px;
+  }
+  body #content .desk-switch button {
+    font-size: 15px;
+  }
+  body .top-update {
+    display: block;
+    padding: 10px 13px;
+    line-height: 1.4;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+  .top-update b {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  .dispatch {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    padding: 17px 0;
+  }
+  .dispatch .brand img {
+    width: 27px;
+    height: 27px;
+  }
+  body .dispatch p {
+    font-size: 15px;
+  }
+  .dateline,
+  .dateline b {
+    font-size: 13px;
+  }
+  body[data-view="incident"] .detail .latest-change {
+    padding-left: 13px;
+    margin: 16px 0;
+  }
+  body[data-view="incident"] .detail .latest-change p {
+    font-size: 16px;
+  }
+  .response-head {
+    display: none;
+  }
+  .response-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 13px 0;
+    font-size: 14px;
+  }
+  .response-row:first-of-type,
+  .response-table {
+    border-top: 1px solid #bccad5;
+  }
+  .response-row [data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+  }
+  .response-row [data-label]::before {
+    content: attr(data-label);
+    color: #506277;
+    font-weight: 400;
+    text-align: left;
+  }
+  .response-row > a {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  body[data-view="organisation"] .library .profile-overview .overview-copy {
+    font-size: 19px;
+    line-height: 1.38;
+  }
+}
+.findings :is(.response-head, .response-row) {
+  grid-template-columns: 1.2fr 1fr 1fr 1.25fr;
+}
+body .org-history:focus {
+  outline: 2px solid #3566a5;
+  outline-offset: 3px;
+}
+body .view-profile a {
+  color: #184e8a;
+}
+body[data-view="organisation"] .library .org-history .ruling {
+  color: #344e65;
+  font-size: 14px;
+}
+.static-feed > summary, .older-news > summary, .latest-change summary {
+  cursor: pointer;
+  color: #145293;
+  font-weight: 620;
+  padding: 10px 0;
+  line-height: 24px;
+}
+.static-feed > summary, .older-news > summary {
+  border-bottom: 1px solid #a5b4c6;
+}
+body .response-row, body .dispatch, body .top-update { overflow-wrap: anywhere }
+#starter .bulletin .static-feed {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+#starter .static-feed > summary {
+  box-sizing: border-box;
+  padding: 9px 0 10px;
+  font-size: 15px;
+}

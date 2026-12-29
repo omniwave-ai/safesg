@@ -88,6 +88,20 @@ def editorial_state(root):
     return state
 
 
+def profile_state(dist):
+    # Only multi-incident profiles are indexable. Ignore global navigation and scanner times.
+    state = {}
+    for path in sorted((dist / "organisations").glob("*.html")):
+        page = path.read_text()
+        if 'content="noindex"' in page:
+            continue
+        require(re.fullmatch(r"[a-z0-9-]+", path.stem), "Invalid profile path")
+        article = re.search(r"<article class=library>(.*?)</article>", page, re.S)
+        require(article, "Missing organisation history " + path.stem)
+        state[path.stem] = digest(article[1].encode())
+    return state
+
+
 def save(path, value):
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(value, indent=2) + "\n")
@@ -113,6 +127,9 @@ def publish(root, session, submit=False):
         require(editorial or not prior.get("editorial"), "Missing newsroom copy")
         edited = [SITE + "/incidents/" + key for key, value in editorial.items()
                   if prior.get("editorial", {}).get(key) != value]
+        profiles = profile_state(dist)
+        edited.extend(SITE + "/organisations/" + key for key, value in profiles.items()
+                      if prior.get("profiles", {}).get(key) != value)
         if version == previous and not edited:
             return {"version": version, "status": "unchanged"}
         releases = dist / "releases"
@@ -172,7 +189,7 @@ def publish(root, session, submit=False):
             receipt["status"] = "accepted" if code == 200 else "accepted-pending-key-check"
         else:
             receipt["status"] = "no-incident-changes"
-        snapshot = {**receipt, "editorial": editorial, "sequence": sequence}
+        snapshot = {**receipt, "editorial": editorial, "profiles": profiles, "sequence": sequence}
         save(target, snapshot)
         save(checkpoint, snapshot)
         pending.unlink(missing_ok=True)

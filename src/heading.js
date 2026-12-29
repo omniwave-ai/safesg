@@ -1,3 +1,4 @@
+import { developments } from "./developments.js";
 import { headline, editorial } from "./newsroom.js";
 import { esc, format, dayOf, impact, fourWeeks } from "./model.js";
 import { brand, activity, rankedCount, marketFigures } from "./reading.js";
@@ -14,11 +15,12 @@ export function heading(
   patterns = false,
   library,
   hosted = !!library,
+  starter = false,
 ) {
   return `<section class=intro>
  <h1>${patterns ? "Patterns in the data" : "Singapore data breaches"}</h1>
  <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `See whose data was exposed and what you can do. <a href="${hosted ? "/guide" : "#guide"}">Breach guide →</a>`}</p>
- </section>`;
+ </section>${patterns?"":developments(_records,hosted,library,starter)}`;
 }
 
 export function story(

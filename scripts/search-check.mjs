@@ -25,7 +25,7 @@ for (const [, path] of homeCases)
   );
 assert.equal(
   homeCases.length,
-  (starter.match(/data-day=|class="item"|data-reading-case/g) || []).length,
+  (starter.match(/data-day=|class="item"|class="dispatch"|class="top-update"|data-reading-case/g) || []).length,
 );
 assert(starter.includes('href="' + origin + 'methodology/personal-harm"'));
 const groups = organisations(records);
@@ -37,11 +37,16 @@ for (const [org, rows] of groups) {
   checkCard(html, org);
   assert.equal(html.includes("noindex"), rows.length === 1);
   assert.equal(
-    (html.match(/class=org-history>/g) || []).length >= rows.length,
+    (html.match(/class=org-history id="case-SG-\d+">/g) || []).length >= rows.length,
     true,
   );
-  for (const r of rows)
+  for (const r of rows) {
     assert(html.includes('href="/incidents/' + r.id + '"'));
+    assert(html.includes('id="case-' + r.id + '"'));
+    assert(html.includes('href="#case-' + r.id + '"'));
+    const incident=read("incidents/"+r.id+".html");
+    assert(incident.includes('class="view-profile"><a href="/organisations/'+organisationSlug(org)+'"'));
+  }
   if (rows.length > 1) assert(urls.includes(canonicalOrganisation(org)));
 }
 const expected = [

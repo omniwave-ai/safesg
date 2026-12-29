@@ -71,6 +71,20 @@ class ReleaseNotifications(unittest.TestCase):
         self.assertEqual(self.session.post.call_args.kwargs["json"]["urlList"], self.urls)
         self.assertFalse(self.session.post.call_args.kwargs["allow_redirects"])
 
+    def test_only_changed_indexable_profiles(self):
+        self.publish()
+        url = notify.SITE + "/organisations/example"
+        sitemap = notify.SITE + "/sitemap.xml"
+        self.remote[sitemap] = self.remote[sitemap].replace(
+            b"</urlset>", f"<url><loc>{url}</loc></url></urlset>".encode())
+        folder = self.dist / "organisations"
+        self.write(folder / "single.html", b'<meta name="robots" content="noindex">')
+        for text in ("First", "Second"):
+            self.remote[url] = self.write(folder / "example.html",
+                f'<link rel="canonical" href="{url}"><article class=library>{text}</article>'.encode())
+            self.assertEqual(self.publish()["urls"], [notify.SITE + "/", url])
+            self.assertEqual(self.publish()["status"], "unchanged")
+
     def test_read_only(self):
         self.assertEqual(notify.publish(self.root, self.session)["urls"], self.urls)
         self.session.post.assert_not_called()

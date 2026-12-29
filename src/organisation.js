@@ -1,3 +1,4 @@
+import {profileSummary} from "./developments.js";
 import {headline,editorial} from "./newsroom.js";
 import {
   esc,
@@ -9,7 +10,7 @@ import {
   listingDate,
 } from "./model.js";
 import { incidentIntro } from "./reader-copy.js";
-import { level } from "./selection.js";
+import { timelineScore as level } from "./harm-label.js";
 import { brand, rankedCount } from "./reading.js";
 import { claims, labels } from "./claims.js";
 import { scopeLabel } from "./geography.js";
@@ -64,8 +65,9 @@ export function historyPage(
   );
   return `<a class=return href="${esc(back)}">← All organisations</a>
  <h1 class=organisation-title>${brand(first, { library: marks, eager: true })}<span>${esc(name)}</span></h1>
- <p>${rows.length} incident${rows.length === 1 ? "" : "s"} · ${standalone ? "Edition " + esc(edition) : `<a href="${url}">Permanent link ↗</a>`}</p>
+ <p>${rows.length} incident${rows.length === 1 ? "" : "s"} · ${standalone ? esc(first.sector) : `<a href="${url}">Permanent link ↗</a>`}</p>
  ${related.length ? `<p class="note org-aliases">Related names · ${related.map(link).join(", ")}</p>` : ""}
+ ${profileSummary(rows)}
  ${rows
    .map((r) => {
      const events = [
@@ -92,13 +94,15 @@ export function historyPage(
        ? evidence(r.citations.impact, impact(r)) +
          " · " +
          esc(scopeLabel(r.impact.scope))
-       : esc(rankedCount(r));
-     return `<section class=org-history><div class=k>${r.id} · ${stamp(r)}</div>
+       : r.profile.scale.people ? esc(rankedCount(r)) : "";
+     return `<section class=org-history id="case-${r.id}"><div class=k>${r.id} · ${stamp(r)}</div>
    <h2><a class=history-link href="${esc(incident(r))}">${esc(headline(r))} →</a></h2>
-   <p>${esc(incidentIntro(r))}</p>
-   <p class=note>${amount}${level(r) ? " · Potential harm · " + esc(level(r)) : ""} · <span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
+   <p>${esc(editorial(r).deck || incidentIntro(r))}</p>
+   <p class=note>${amount ? amount+" · " : ""}${level(r) ? "Potential harm · " + esc(level(r))+" · " : ""}<span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
    ${suppliers.map((x) => `<p class=note>Service provider · ${link(x.provider)} · ${evidence(x.source, x.service)}</p>`).join("")}
-   ${Array.from(days, ([date, lines]) => `<div class=history-event><time datetime="${esc(date)}">${format(date)}</time><span>${lines.join("<br>")}</span></div>`).join("")}</section>`;
+   ${r.regulatory?`<p class="ruling">${evidence(r.regulatory.publication_url,"PDPC · "+format(r.regulatory.published))} · ${esc(editorial(r).decision || r.regulatory.outcome)}</p>`:""}
+   <details class="events-fold"><summary>Dates and sources</summary>
+   ${Array.from(days, ([date, lines]) => `<div class=history-event><time datetime="${esc(date)}">${format(date)}</time><span>${lines.join("<br>")}</span></div>`).join("")}</details></section>`;
    })
    .join("")}
  ${inbound.length ? `<section class=org-mentions><h2>Mentioned in other histories</h2><p class=note>These references are separate from the incident count above.</p><p>${inbound.map(([n]) => link(n)).join(" · ")}</p></section>` : ""}`;

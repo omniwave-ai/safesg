@@ -1,5 +1,6 @@
 import {headline,editorial} from "./newsroom.js";
 import { comparisonSection } from "./case-comparison.js";
+import { followup } from "./developments.js";
 import { caseArt } from "./case-art.js";
 import { creditLine } from "./credit.js";
 import { relatedNotices } from "./suppliers.js";
@@ -164,7 +165,9 @@ export function detail(r, edition, records = [], citations = [], note = null, ma
  ${audience ? `<p class="audience">${esc(audience)}</p>` : ""}
  <p class=lead>${esc(editorial(r).lead || incidentLead(r, incidentIntro(r)))}</p>
  </div>
+ ${followup(r,cite)}
  ${editorial(r).advice ? `<aside class="reader-action"><b>What you can do</b><p>${esc(editorial(r).advice)} <a href="#guide">See the breach guide →</a></p></aside>` : ""}
+ <p class="view-profile"><a href="#organisations?id=${r.id}">View ${esc(r.organisation)}’s incident history →</a></p>
  ${profileDetail(r,cite)}
  ${context(r, cite, note)}
  ${noticeInformation(r, cite)}
