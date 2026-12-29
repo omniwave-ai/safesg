@@ -39,6 +39,16 @@ const aliases = new Map(
     "Eagle Eye Security Management Services": "Eagle Eye Security",
   }),
 );
+// These square favicons contain substantial blank margins. Preserve the
+// entire visible mark and give horizontal wordmarks a wider layout box.
+const framing = new Map([
+  ["ChampionTutor", [0.32, 0.32, 0.36, 0.36]],
+  ["Endowus", [0.19, 0.19, 0.62, 0.62]],
+  ["Asia Petworld", [0.06, 0.38, 0.9, 0.24]],
+  ["Kumon Asia & Oceania", [0.03, 0.33, 0.94, 0.3]],
+  ["Keppel Telecommunications & Transportation", [0, 0.3, 1, 0.4]],
+  ["Protemps Employment Services", [0, 0.36, 1, 0.28]],
+]);
 const ink = "#102443",
   red = "#b32c1b";
 function fit(ctx, value, width, limit, italic, max = 86) {
@@ -114,7 +124,10 @@ export async function incidentCovers(ctx, icon, logos) {
       short = aliases.get(name) || name;
     const mark = markFor(logos, name, id),
       img = mark && (await loadImage(mark.icon));
-    const wide = img && img.width / img.height > 1.55;
+    const [sx, sy, sw, sh] = (!mark?.incident && framing.get(name)) || [
+      0, 0, 1, 1,
+    ];
+    const wide = img && (img.width * sw) / (img.height * sh) > 1.55;
     const w = wide ? 148 : 102;
     // Never reuse edited claims after a headline changes.
     const reviewed = copy[id]?.headline === heading;
@@ -158,17 +171,22 @@ export async function incidentCovers(ctx, icon, logos) {
     const cy = y + block / 2;
     if (img) {
       const ratio =
-        Math.min(w / img.width, 102 / img.height) * (mark.dark ? 0.84 : 1);
+        Math.min(w / (img.width * sw), 102 / (img.height * sh)) *
+        (mark.dark ? 0.84 : 1);
       if (mark.dark) {
         ctx.fillStyle = ink;
         ctx.fillRect(60, cy - 51, w, 102);
       } else ctx.globalCompositeOperation = "multiply";
       ctx.drawImage(
         img,
-        60 + (w - img.width * ratio) / 2,
-        cy - (img.height * ratio) / 2,
-        img.width * ratio,
-        img.height * ratio,
+        sx * img.width,
+        sy * img.height,
+        sw * img.width,
+        sh * img.height,
+        60 + (w - img.width * sw * ratio) / 2,
+        cy - (img.height * sh * ratio) / 2,
+        img.width * sw * ratio,
+        img.height * sh * ratio,
       );
       ctx.globalCompositeOperation = "source-over";
     } else {
