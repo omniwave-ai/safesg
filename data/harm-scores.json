@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-28.1",
+  "basis_edition": "2026-12-29.1",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -1519,21 +1519,36 @@
       ]
     },
     "SG-2017": {
-      "revision": "5e60a186b428292eb722ffee77c7a47962ed5a614030f6c61e6f3e3557637678",
+      "revision": "30244c79cb59e894531923d449f991cc1bdaf28195cbb709a9450a696db1e4ea",
       "groups": [
         {
-          "group": "Customers in Singapore transfer files",
-          "score": 79,
+          "group": "Customers whose identity numbers and other personal details were stolen",
+          "score": 85,
           "sources": [
-            2
+            6
           ]
         },
         {
-          "group": "Former employees and other affected groups",
+          "group": "Former employees whose bank account details were stolen",
           "score": null,
           "sources": [
-            2,
-            4
+            6
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Employees of a corporate customer whose credit card details were stolen",
+          "score": null,
+          "sources": [
+            6
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "People whose photographs were in stolen files",
+          "score": null,
+          "sources": [
+            5
           ],
           "gap": "details"
         }

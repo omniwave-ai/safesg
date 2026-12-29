@@ -6,26 +6,39 @@
     "Accellion"
   ],
   "sector": "Telecommunications",
-  "title": "File transfer provider breach exposed Singtel customer data",
-  "summary": "Singtel disclosed the breach on 11 February. Its later update put the impact at about 129,000 customers and also described other affected groups.",
+  "title": "Singtel file transfer breach affected 163,370 people",
+  "summary": "Attackers stole 9,921 files from the Accellion system Singtel used to transfer files. Singtel initially estimated that about 129,000 customers were affected. The PDPC later counted 163,370 people across all the files. It found that Singtel had met its duty to protect personal data.",
   "status": "Confirmed",
   "category": "Data theft",
   "information": [
     "Names",
     "Identity documents",
-    "Contact details"
+    "Contact details",
+    "Email addresses",
+    "Addresses",
+    "Dates of birth",
+    "Images and video",
+    "Bank details",
+    "Financial data",
+    "Vehicle data"
   ],
   "impact": {
-    "value": 129000,
-    "qualifier": "about",
-    "unit": "customers",
-    "scope": "Singapore service"
+    "value": 163370,
+    "unit": "people",
+    "qualifier": "exact",
+    "scope": "Unknown"
   },
   "disclosed": "2021-02-11",
-  "occurred": null,
+  "occurred": "2021-01-20",
   "discovered": null,
   "notified": null,
-  "regulatory": null,
+  "regulatory": {
+    "published": "2022-05-19",
+    "outcome": "No PDPA breach found",
+    "penalty_sgd": null,
+    "notified_pdpc": "2021-02-10",
+    "publication_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
+  },
   "sources": [
     {
       "publisher": "CNA",
@@ -55,21 +68,36 @@
       "publisher": "Singtel",
       "role": "Issuer filing",
       "scope": "Singtel’s FY2021 report discusses the incident under Singapore and gives a rounded 130,000 across customers, enterprises and former employees. The 129,000 figure is for customers alone."
+    },
+    {
+      "publisher": "PDPC",
+      "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications",
+      "published": "2022-05-19",
+      "role": "Official finding",
+      "scope": "Decision DP-2102-B7878, paragraphs 1 to 7. The PDPC counted 163,370 people across 9,921 stolen files. The files included identity numbers, photographs, contact information and financial details. The PDPC recorded Singtel’s notification date and found no breach of its protection obligation."
+    },
+    {
+      "publisher": "Singtel",
+      "url": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553",
+      "published": "2021-02-17",
+      "role": "Issuer filing",
+      "scope": "Singtel’s 17 February filing dates the breach and first public disclosure. Attackers took NRIC numbers for about 129,000 customers along with varying combinations of names, birth dates, mobile numbers and addresses. They also took bank account details of 28 former Singtel employees and credit card details of 45 employees of a corporate customer."
     }
   ],
   "updates": [],
   "assessment": {
     "actor": "Unknown",
-    "action": "Unknown",
-    "asset": "Unknown",
+    "action": "Hacking",
+    "asset": "Application",
     "attributes": [
       "Confidentiality"
     ],
-    "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
   },
   "citations": {
-    "disclosed": "https://www.channelnewsasia.com/singapore/singtel-apologises-data-breach-its-third-party-vendor-affected-129000-customers-5655476",
-    "impact": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+    "disclosed": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553",
+    "impact": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications",
+    "occurred": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553"
   },
   "profile": {
     "method": "SafeSG 1.0",
@@ -80,28 +108,35 @@
         {
           "provider": "Accellion",
           "service": "Singtel",
-          "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+          "source": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553"
         }
-      ]
+      ],
+      "scope_note": {
+        "label": "The 163,370 people include customers and other affected groups. The smaller counts describe parts of the same incident.",
+        "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
+      }
     },
     "scale": {
       "band": "Major",
       "basis": "Reported population",
-      "people": 129000,
-      "qualifier": "about",
-      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+      "people": 163370,
+      "qualifier": "exact",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
     },
     "groups": [
       "Identity documents",
-      "Contact & identity"
+      "Finance",
+      "Contact & identity",
+      "Travel & location",
+      "Personal activity"
     ],
     "exposure": "Copied or taken",
     "confidence": "Direct source",
-    "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
-    "information_source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
-    "severity": "High",
-    "reason": "The reported fields include identity documents, which could be linked to individuals.",
-    "possible": "Identity misuse"
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications",
+    "information_source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications",
+    "severity": "Very high",
+    "reason": "The reported fields include identity documents, bank details and financial data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Financial impersonation or targeted scams"
   },
   "revisions": [
     {
@@ -139,40 +174,123 @@
       "field": "geography",
       "source": "https://links.sgx.com/1.0.0/corporate-announcements/T203DA9QK29BE63A/674340_2021%20Sustainability%20Report_updated_12Jul21.pdf",
       "reason": "Singtel discusses the incident under Singapore in its FY2021 report, before reporting separately on Australia. Its customer estimate excludes former employees and corporate groups. It does not count Singapore residents."
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "title",
+      "reason": "The regulator established the number of people affected across all the stolen files.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "summary",
+      "reason": "The final decision records the file count and the outcome of the investigation.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "occurred",
+      "reason": "Singtel traced the intrusion to 20 January 2021. It disclosed the breach on 11 February.",
+      "source": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553"
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "regulatory",
+      "reason": "The PDPC received notice on 10 February 2021 and published its finding on 19 May 2022.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "impact",
+      "reason": "The PDPC counted 163,370 people across 9,921 files. The earlier estimate of about 129,000 covered customers only.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "figures",
+      "reason": "The customer estimate and the two smaller staff groups describe parts of the same incident.",
+      "source": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553"
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "geography",
+      "reason": "The PDPC gave no country breakdown for its total. The Singapore service label applies to the earlier customer estimate.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "information",
+      "reason": "The decision identifies further data types, including financial and vehicle information. These varied by person.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "assessment",
+      "reason": "Investigators established that attackers exploited flaws in the Accellion file transfer application.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
+    },
+    {
+      "edition": "2026-12-29.1",
+      "field": "profile",
+      "reason": "The impact assessment now uses the regulator’s total and the full range of exposed data.",
+      "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications"
     }
   ],
   "geography": {
-    "source": "https://links.sgx.com/1.0.0/corporate-announcements/T203DA9QK29BE63A/674340_2021%20Sustainability%20Report_updated_12Jul21.pdf",
-    "basis": "Singtel discusses the incident under Singapore in its FY2021 report, before reporting separately on Australia. Its customer estimate excludes former employees and corporate groups. It does not count Singapore residents.",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications",
+    "basis": "The PDPC counted individuals across the stolen files. It did not break the total down by country of residence. Singtel’s earlier customer estimate covered its Singapore service.",
     "comparisons": [
       {
         "source": "https://www.channelnewsasia.com/singapore/singtel-apologises-data-breach-its-third-party-vendor-affected-129000-customers-5655476",
-        "note": "CNA reports the same rounded customer figure. Other groups in the incident are outside this count.",
-        "relation": "Same figure"
+        "relation": "Different measure",
+        "note": "CNA reported Singtel’s initial customer estimate. The regulator counted people across all affected files."
       },
       {
-        "source": "https://www.channelnewsasia.com/singapore/singtel-data-breach-customer-information-stolen-nric-356131",
-        "relation": "Same figure",
-        "note": "The February update identifies about 129,000 customers. Its smaller staff figures are separate from that customer estimate."
+        "source": "https://www.singtel.com/about-us/media-centre/news-releases/singtel-addresses-data-breach-moves-to-support-affected-stakeholders",
+        "relation": "Different measure",
+        "note": "The February release counted customers separately from the groups whose financial details were taken."
       },
       {
         "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
         "relation": "Different measure",
-        "note": "The original release separates 129,000 customers from other groups. The later sustainability report rounds the broader impact to about 130,000 across customers, companies and former employees."
+        "note": "The February release counted customers separately from the groups whose financial details were taken."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/singtel-data-breach-customer-information-stolen-nric-356131",
+        "relation": "Different measure",
+        "note": "The customer and staff figures describe parts of the same incident. The groups may overlap."
+      },
+      {
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/T203DA9QK29BE63A/674340_2021%20Sustainability%20Report_updated_12Jul21.pdf",
+        "relation": "Different measure",
+        "note": "The annual report rounded an earlier estimate across customers, enterprises and former employees. The PDPC later counted people."
+      },
+      {
+        "source": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553",
+        "relation": "Different measure",
+        "note": "This is the same company statement filed with SGX. Its customer estimate is a subset of the final count."
       }
     ],
-    "scope": "Singapore service",
-    "population_scope": "Singapore service",
-    "population_group": "Singtel customers in the Singapore file transfer incident"
+    "scope": "Unknown",
+    "population_scope": "Unknown",
+    "population_group": "People identified in the stolen files"
   },
   "figures": [
+    {
+      "label": "Customers in Singtel’s initial estimate",
+      "value": 129000,
+      "unit": "customers",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "source": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553"
+    },
     {
       "label": "Former Singtel staff with bank details affected",
       "value": 28,
       "unit": "former employees",
       "qualifier": "exact",
       "scope": "Unknown",
-      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+      "source": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553"
     },
     {
       "label": "Staff of a corporate customer with card details affected",
@@ -180,7 +298,7 @@
       "unit": "people",
       "qualifier": "exact",
       "scope": "Unknown",
-      "source": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf"
+      "source": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553"
     }
   ]
 }

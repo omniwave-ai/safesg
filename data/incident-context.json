@@ -4168,45 +4168,45 @@
     ]
   },
   "SG-2017": {
-    "revision": "5e60a186b428292eb722ffee77c7a47962ed5a614030f6c61e6f3e3557637678",
+    "revision": "30244c79cb59e894531923d449f991cc1bdaf28195cbb709a9450a696db1e4ea",
     "uuid": "b2891980-a993-5577-a901-614b64edf7d8",
     "facts": [
       {
         "kind": "signal",
-        "url": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+        "url": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553",
         "locator": "Singtel news release, 17 February 2021, page 2, December updates",
         "text": "Singtel used a separate service supplied by Accellion to share files. In December 2020 the company learned of attacks on that software and installed a series of updates from the supplier, applying the last one on 27 December.",
         "heading": "A second warning came after the December fixes"
       },
       {
         "kind": "response",
-        "url": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+        "url": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553",
         "locator": "Singtel news release, page 2, 23 and 30 January",
         "text": "On 23 January 2021 Accellion warned that a newly discovered flaw meant the December fixes no longer protected the service. Singtel disconnected it immediately. A week later, while the system was still offline, an attempt to install another update triggered an alert."
       },
       {
         "kind": "finding",
-        "url": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+        "url": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553",
         "locator": "Singtel news release, page 2, investigation and public disclosure",
         "text": "Accellion warned Singtel that someone might already have gained access. Investigators traced the intrusion to 20 January. It took until 9 February to establish that someone had taken files. The service remained offline throughout the investigation up to Singtel’s 17 February update.",
         "heading": "Investigators traced the breach to three days before shutdown"
       },
       {
         "kind": "finding",
-        "url": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+        "url": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553",
         "locator": "Singtel news release, page 1, initial investigation",
         "text": "Cybersecurity specialists helped identify the files the intruder had opened and whose information they contained. Singtel said much of the material consisted of internal logs, test data, reports and emails it considered non-sensitive. Other files contained personal and financial information."
       },
       {
         "kind": "impact",
-        "url": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+        "url": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553",
         "locator": "Singtel news release, page 1, breakdown of data taken",
         "text": "Customer records paired NRIC numbers with varying combinations of names, birth dates, mobile numbers and addresses. Singtel separately identified information from 23 businesses, including suppliers, partners and corporate customers.",
         "heading": "Different files exposed different groups"
       },
       {
         "kind": "impact",
-        "url": "https://www.singtel.com/content/dam/singtel/investorRelations/stockExchange/2021/NR-20210217-support%20affected%20stakeholders.pdf",
+        "url": "https://links.sgx.com/FileOpen/NR-20210217_support%20affected%20stakeholders.ashx?App=Announcement&FileID=648553",
         "locator": "Singtel news release, page 1, breakdown of data taken",
         "text": "The financial details came from two distinct groups. The files contained bank account information for 28 former Singtel employees and credit card information for 45 employees of a corporate customer who had Singtel mobile lines."
       },
@@ -4222,6 +4222,19 @@
         "url": "https://www.channelnewsasia.com/singapore/singtel-data-breach-customer-information-stolen-nric-356131",
         "locator": "CNA, 17 February 2021, PDPC response and remarks by Singtel chief executive",
         "text": "The PDPC confirmed to CNA that it was investigating. Singtel’s chief executive said the company was reviewing its systems and procedures and that its core operations had continued unaffected because the file transfer service ran separately."
+      },
+      {
+        "kind": "impact",
+        "heading": "Who the final count covers",
+        "text": "Singtel’s first estimate covered about 129,000 customers. The PDPC later counted 163,370 people across 9,921 stolen files. Its decision gave no breakdown by country or by customer group.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications",
+        "locator": "PDPC decision DP-2102-B7878, paragraphs 1 and 2"
+      },
+      {
+        "kind": "finding",
+        "text": "Singtel notified the PDPC on 10 February 2021. The commission found that only Accellion could identify and fix the previously unknown flaws in its software. It concluded that Singtel had met its duty to protect personal data and took no enforcement action.",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-singapore-telecommunications",
+        "locator": "PDPC decision DP-2102-B7878, paragraphs 1 and 3 to 7"
       }
     ]
   },

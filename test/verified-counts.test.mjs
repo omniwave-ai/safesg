@@ -2849,3 +2849,38 @@ test("MyRepublic’s broadband correction is a subset of the December incident",
     assert.equal(f.source, row.updates[0].source);
   }
 });
+
+test("The PDPC total for the Singtel transfer breach includes more than the initial customer estimate", () => {
+  const snapshot = (version) => {
+    const { files } = unpack("data/editions/" + version + ".json.gz");
+    const { records } = JSON.parse(files["incidents.json"]);
+    return new Map(records.map((r) => [r.id, r]));
+  };
+  const previous = snapshot("2026-12-28.1");
+  const current = snapshot("2026-12-29.1");
+  assert.equal(current.size, previous.size);
+  for (const [id, row] of previous)
+    if (id !== "SG-2017") assert.deepEqual(current.get(id), row, id);
+  const r = current.get("SG-2017");
+  assert.equal(r.uuid, previous.get(r.id).uuid);
+  assert.equal(r.occurred, "2021-01-20");
+  assert.equal(r.regulatory.notified_pdpc, "2021-02-10");
+  assert.equal(r.disclosed, "2021-02-11");
+  assert.equal(r.notified, null);
+  assert.equal(r.regulatory.published, "2022-05-19");
+  assert.equal(r.regulatory.outcome, "No PDPA breach found");
+  assert.equal(r.regulatory.penalty_sgd, null);
+  assert.equal(r.citations.impact, r.regulatory.publication_url);
+  assert.deepEqual(r.impact, {
+    value: 163370,
+    unit: "people",
+    qualifier: "exact",
+    scope: "Unknown",
+  });
+  assert.equal(r.profile.scale.people, r.impact.value);
+  assert.equal(r.geography.population_scope, "Unknown");
+  assert.deepEqual(r.figures.map((f) => f.value), [129000, 28, 45]);
+  assert.equal(r.figures[0].qualifier, "about");
+  assert.equal(r.figures[0].scope, "Singapore service");
+  assert.equal(r.figures[0].unit, "customers");
+});
