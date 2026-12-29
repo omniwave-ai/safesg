@@ -1,3 +1,5 @@
+import { buildIndicators } from "./indicators.mjs";
+import { buildAnalysis } from "./analysis.mjs";
 import {checkNewsroom} from "./newsroom.mjs";
 import {headline} from "../src/newsroom.js";
 import { verifyMarks } from "./verify-marks.mjs";
@@ -81,6 +83,7 @@ const template = read("src/shell.html")
   .replace("<title>", iconLink + "<title>");
 const css = [
   "style",
+  "indicators",
   "citation",
   "reference",
   "contribute",
@@ -170,6 +173,8 @@ const metadata = (...args) => pageMetadata(social, ...args);
 const recordNav = template
   .match(/<header>[\s\S]*?<\/header>/)[0]
   .replace('href="collections.html"', 'href="../collections.html"')
+  .replace('href="global-indicators.html"', 'href="../global-indicators.html"')
+  .replace('href="analysis.html"', 'href="../analysis.html"')
   .replace(/ICON_(\w+)/g, (_, name) => markup(name))
   .replace(
     /href="#([a-z]+)"/g,
@@ -357,6 +362,9 @@ write(
 for (const [name, bytes] of Object.entries(outputs)) write(name, bytes);
 write("manifest.json", manifest);
 write("style.css", css);
+fs.mkdirSync(dir + "analysis", { recursive: true });
+buildIndicators(write, metadata, recordNav, footer("", "organisation"), iconLink);
+await buildAnalysis(write, metadata, recordNav, footer("", "organisation"), iconLink);
 write("quarterly.css", read("src/quarterly.css"));
 write("quarterly.js", read("src/quarterly.js"));
 write("quarterly.xml", quarterlyRSS());

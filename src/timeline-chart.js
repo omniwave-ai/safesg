@@ -8,7 +8,7 @@ export const dateLabel = (a, b) =>
 // Static preview and interactive chart use the same dates, legend and layout.
 export function timelineChart(
   days,
-  { through, mode, period, bin = null, interactive = true },
+  { through, mode, period, bin = null, interactive = true, patterns = false },
 ) {
   const listed = mode === "listed",
     pdpc = mode === "pdpc",
@@ -23,7 +23,7 @@ export function timelineChart(
           ]
         : [primary + " confirmed", n - primary + " reported"];
   const unit = !period
-    ? "Annual"
+    ? (patterns ? "Yearly" : "Annual")
     : period === 365
       ? "Monthly"
       : period === 90
@@ -57,7 +57,9 @@ export function timelineChart(
               timeZone: "UTC",
             })
           : format(from, false);
-      const bar = `<i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,var(--series) " + (primary / n) * 100 + "%,var(--series-alt) " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span${period === fourWeeks && i % step !== 0 ? " class=extra-day" : ""}>${period === fourWeeks || !period || i % step === 0 ? axis : ""}</span>`;
+      const tick = patterns && period === 365 && (i === 0 || i === days.length - 1)
+        ? axis + " ’" + from.slice(2, 4) : axis;
+      const bar = `<i class=bar style="height:${(n / peak) * 100}%;${n ? "background:linear-gradient(to top,var(--series) " + (primary / n) * 100 + "%,var(--series-alt) " + (primary / n) * 100 + "%)" : ""}">${n ? "<b>" + n + "</b>" : ""}</i><span${patterns ? (i % step ? ' class="minor-tick"' : '') : period === fourWeeks && i % step !== 0 ? " class=extra-day" : ""}>${patterns || period === fourWeeks || !period || i % step === 0 ? tick : ""}</span>`;
       return interactive
         ? `<button class=day data-i="${i}" title="${text}" aria-label="${text}" aria-pressed="${from === bin?.[0]}" ${n ? "" : "disabled"}>${bar}</button>`
         : `<div class=day role="img" aria-label="${text}">${bar}</div>`;

@@ -1,3 +1,5 @@
+import { analysis } from "../src/analysis.js";
+import { localFinding, widerContext, readingLinks } from "../src/patterns.js";
 import {headline} from "../src/newsroom.js";
 import { editionDay } from "./editions.mjs";
 import briefs from "../data/briefs.json" with { type: "json" };
@@ -35,6 +37,8 @@ const indexPages = [
   personalHarmPath,
   "research",
   "quarterly",
+  "analysis",
+  "global-indicators",
   "contribute",
 ];
 const address = (key) => origin + (key === "register" ? "" : key);
@@ -82,6 +86,17 @@ export function metadata(images, key, r, modified, history, release, hub) {
     page.citation = r.sources.map((s) => s.url);
     page.about = { "@type": "Thing", name: headline(r) };
   }
+  const story = analysis.find(item => key === "analysis/" + item.slug);
+  if (story) Object.assign(page, {
+    "@type": "Article", headline: story.title, datePublished: story.date,
+    author: { "@type": "Organization", name: "SafeSG", url: origin + "about" },
+    image: origin + images.get(imageKey),
+    isPartOf: { "@type": "CollectionPage", name: "SafeSG Analysis", url: origin + "analysis" },
+  });
+  if (key === "analysis") Object.assign(page, {
+    "@type": "CollectionPage",
+    hasPart: analysis.map(item => ({ "@type": "Article", url: origin + "analysis/" + item.slug })),
+  });
   if (hub) {
     page["@type"] = "CollectionPage";
     page.hasPart = hub.ids.map(id => ({"@type":"WebPage", url:origin+"incidents/"+id}));
@@ -121,7 +136,7 @@ export function metadata(images, key, r, modified, history, release, hub) {
 <link rel="alternate" type="application/rss+xml" title="SafeSG updates and corrections" href="${origin}updates.xml">
 ${imageTags(images.get(imageKey), r ? shareTitle + " · " + r.status : shareTitle)}
 <meta property="og:site_name" content="SafeSG"><meta name="twitter:title" content="${esc(shareTitle)} · SafeSG"><meta name="twitter:description" content="${esc(description)}">
-<meta property="og:title" content="${esc(shareTitle)} · SafeSG"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(shareTitle)} · SafeSG"><meta property="og:type" content="${story ? "article" : "website"}"><meta property="og:url" content="${url}"><meta property="og:description" content="${esc(description)}">
 <script type="application/ld+json">${JSON.stringify(page).replaceAll("<", "\\u003c")}</script>`;
 }
 
@@ -142,6 +157,7 @@ export function searchFiles(write, records, release, modified, reports = [], hub
         ? editionDay(release)
         : null,
   ]);
+  for (const item of analysis) links.push([origin + "analysis/" + item.slug, item.date]);
   for (const hub of hubs) links.push([origin + hub.path.slice(1), null]);
   for (const report of reports) links.push([origin + report, null]);
   // Incident dates can predate the register by years. Use verified changes only.
@@ -264,16 +280,7 @@ export function sectionPreview(key, records, release) {
       count +
       ' have a PDPC publication. A record can have both.</p><p><a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions">PDPC decisions</a> · <a href="https://www.channelnewsasia.com/topic/data-breach">CNA reports</a></p>';
   else if (key === "patterns") {
-    const counts = new Map();
-    for (const r of news)
-      counts.set(
-        r.disclosed.slice(0, 4),
-        (counts.get(r.disclosed.slice(0, 4)) || 0) + 1,
-      );
-    content =
-      "<h2>Known public disclosures by year</h2><ul>" +
-      [...counts].map(([k, v]) => "<li>" + k + " · " + v + "</li>").join("") +
-      "</ul>";
+    content = localFinding(records,release,true) + widerContext() + readingLinks();
   } else if (key === "organisations") {
     content =
       "<h2>Organisations with multiple incidents</h2><ul>" +

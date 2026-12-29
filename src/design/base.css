@@ -292,10 +292,10 @@ body :is(button, a, input, select, summary) {
   }
 }
 @container (max-width: 344px) {
-  #chart .plot[data-period] {
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period] {
     height: 258px;
   }
-  #chart .plot[data-period]:not([data-period="7"]) {
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period]:not([data-period="7"]) {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -304,24 +304,24 @@ body :is(button, a, input, select, summary) {
     background: none;
     border: 0;
   }
-  #chart .plot[data-period="28"]:not([data-period="7"]) {
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period="28"]:not([data-period="7"]) {
     grid-template-rows: repeat(4, minmax(0, 1fr));
   }
-  #chart .plot[data-period] .day {
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period] .day {
     border-bottom: 1px solid #c4ccd6;
   }
-  #chart .plot[data-period] .day:nth-child(7n + 1) span {
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period] .day:nth-child(7n + 1) span {
     left: 0;
   }
-  #chart .plot[data-period] .day:nth-child(7n) span {
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period] .day:nth-child(7n) span {
     right: 0;
   }
-  #chart .plot[data-period="28"] .day:nth-child(n) span {
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period="28"] .day:nth-child(n) span {
     display: none;
   }
-  #chart .plot[data-period="28"] .day:nth-child(7n + 1) span,
-  #chart .plot[data-period="28"] .day:nth-child(7n + 4) span,
-  #chart .plot[data-period="28"] .day:nth-child(7n) span {
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period="28"] .day:nth-child(7n + 1) span,
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period="28"] .day:nth-child(7n + 4) span,
+  :where(body:not([data-view="patterns"])) #chart .plot[data-period="28"] .day:nth-child(7n) span {
     display: block;
     font-size: 11px;
   }

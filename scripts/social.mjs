@@ -153,7 +153,7 @@ export async function buildSocial(dir, records, logos, hubs = []) {
       key === "register" ? "Singapore data breaches" : heading,
       null,
       "breaches.01-digital.com",
-      key === "quarterly" ? "Free newsletter" : "Public register",
+      key === "quarterly" ? "Free newsletter" : key.startsWith("analysis") ? "Analysis" : "Public register",
     );
   for (const hub of hubs)
     await draw(hub.path.slice(1).replaceAll("/", "-"), hub.title, null, "breaches.01-digital.com", "Collections");

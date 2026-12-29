@@ -1,3 +1,4 @@
+import { analysis } from "../src/analysis.js";
 import { noticeBriefPath } from "./notice-brief.mjs";
 import briefs from "../data/briefs.json" with { type: "json" };
 import { briefPath } from "./quarterly.mjs";
@@ -50,6 +51,9 @@ for (const [org, rows] of groups) {
   if (rows.length > 1) assert(urls.includes(canonicalOrganisation(org)));
 }
 const expected = [
+  "analysis",
+  "global-indicators",
+  ...analysis.map(item => "analysis/" + item.slug),
   "",
   "collections", "sectors/healthcare", "sectors/financial-services", "sectors/education",
   "topics/ransomware", "topics/vendor-breaches", "topics/pdpc-enforcement", "year/2026",
@@ -168,6 +172,14 @@ for (const url of urls) {
   assert(data.description && data.name, name);
   assert(!names.has(data.name), name);
   names.add(data.name);
+  if (name === "patterns") {
+    assert(html.includes('href="/analysis/' + analysis[0].slug + '"'));
+    assert(html.includes('href="/quarterly"'));
+  }
+  if (name.startsWith("analysis/")) {
+    assert.equal(data["@type"], "Article");
+    assert.equal(data.datePublished, analysis.find(item => name === "analysis/" + item.slug).date);
+  }
   if (name === "data") {
     assert.equal(data["@type"], "Dataset");
     assert.equal(data.version, release.version);

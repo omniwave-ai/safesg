@@ -162,18 +162,15 @@ async function check(browser, width, height) {
     await fit();
     await p.goto(base + "#patterns?days=90");
     await p.waitForSelector("#chart");
-    if (await p.locator(".weeks a").count()) {
-      assert(
-        await p
-          .locator(".weeks a")
-          .evaluateAll((els) =>
-            els.every((el) => el.offsetWidth >= 28 && el.offsetHeight >= 28),
-          ),
-      );
-      await p.locator(".weeks a").first().tap();
-      await p.waitForSelector("#clear:visible");
+    for (const label of ["Weekly", "Monthly", "Yearly"]) {
+      await p.locator(".period", { hasText: label }).tap();
+      const ticks = await p.locator("#chart .day").evaluateAll(bars =>
+        bars.map(bar => bar.getBoundingClientRect().left));
+      assert(ticks.every((x, i) => !i || x > ticks[i - 1]), label + " must read left to right");
       await fit();
     }
+    await p.locator(".pattern-more > summary").tap();
+    await fit();
     await p.goto(base + "#impact");
     await p.waitForSelector("#impact-grid");
     assert.equal(await p.locator("#impact-grid.labelled").count(), width <= 760 ? 1 : 0);

@@ -406,7 +406,7 @@ try {
     }
     if ([320, 390, 1440].includes(width)) {
       for (const mode of ["news", "pdpc"]) {
-        await p.goto(file + "#patterns?days=0&mode=" + mode);
+        await p.goto(file + "#patterns?days=0&breakdown=1&mode=" + mode);
         await p.waitForSelector(".effects summary");
         const daily = await orderedGroups(
           ".effects",
@@ -752,7 +752,9 @@ try {
     await chooseRange(p, 90);
     await count(list(90).length);
     await followNavigation(p, 'header nav a[href^="#patterns"]');
-    await p.waitForSelector(".weeks");
+    await p.waitForSelector(".pattern-more");
+    assert.deepEqual(await p.locator(".period").allTextContents(), ["Weekly","Monthly","Yearly"]);
+    await p.click(".pattern-more > summary");
     await compareType();
     const secondaryControl = await searchMetrics();
     assert.deepEqual(secondaryControl, [44, control[1], control[2], "6px", "Name or ID", 0]);
@@ -788,6 +790,7 @@ try {
     await count(expected);
     await p.click("#reset");
     await followNavigation(p, 'header nav a[href^="#patterns"]');
+    await p.click(".pattern-more > summary");
     await p.waitForSelector(".sectorbar");
     assert.equal(
       await p
@@ -796,7 +799,7 @@ try {
       0,
     );
     // The cutoff can be a quiet day. Select the latest populated bar.
-    const dailyNews = buckets(list(28, "news"), release.through, "news", 28);
+    const dailyNews = buckets(list(90, "news"), release.through, "news", 90);
     const latestNews = dailyNews.findLast((day) => day.n);
     const enabledDays = p.locator(".day:enabled");
     assert.equal(

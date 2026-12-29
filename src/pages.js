@@ -1,3 +1,4 @@
+import { analysis, seriesDescription } from "./analysis.js";
 import {headline,editorial} from "./newsroom.js";
 // Human-readable titles for both server-rendered pages and in-page navigation.
 export const origin = "https://breaches.01-digital.com/";
@@ -14,6 +15,9 @@ export const canonicalOrganisation = (name) =>
   origin + "organisations/" + organisationSlug(name);
 export const personalHarmPath = "methodology/personal-harm";
 export const pagesMeta = {
+  "global-indicators": ["Global Indicators", "Explore monthly vulnerability disclosures, evidence of exploitation, reported phishing sites and third-party involvement in breaches."],
+  analysis: ["SafeSG Analysis", seriesDescription],
+  ...Object.fromEntries(analysis.map(item => ["analysis/" + item.slug, [item.title, item.summary]])),
   [personalHarmPath]: [
     "How the SafeSG harm score works",
     "See how SafeSG rates the potential harm from a data breach on a scale of 1 to 100, using Singapore’s HIV Registry disclosure as a worked example.",

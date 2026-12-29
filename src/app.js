@@ -1,3 +1,4 @@
+import { localFinding, widerContext, readingLinks } from "./patterns.js";
 import { aboutPage, newsroom, editorial } from "./reference.js";
 import { researchPage } from "./research.js";
 import briefs from "../data/briefs.json" with { type: "json" };
@@ -40,9 +41,7 @@ import {
   searchRecords,
   dayOf,
   fourWeeks,
-  shift,
   format,
-  monday,
   select,
   buckets,
   csv,
@@ -723,7 +722,9 @@ function directory(page, p, resume) {
   const defaultPeriod = patterns ? 90 : fourWeeks;
   const requested =
     p.days === "1" ? 7 : p.days === "30" ? fourWeeks : Number(p.days);
-  let period = periods.includes(requested)
+  const ranges = patterns ? [90, 365, 0] : periods;
+  const labels = patterns ? ["Weekly", "Monthly", "Yearly"] : periodsText;
+  let period = ranges.includes(requested)
     ? requested
     : ["occurred", "pdpc"].includes(initialMode)
       ? 0
@@ -752,7 +753,7 @@ function directory(page, p, resume) {
   const latest = patterns ? [] : highlights(records, recentDay());
   title(patterns ? "Patterns in the data" : "Singapore data breaches");
   const chartOpen = !!(bin || p.days || p.mode);
-  const rangeButtons = `<div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>`;
+  const rangeButtons = `<div class="switch"><div class=seg role=group aria-label="${patterns ? "Group dates by" : "Date range"}">${ranges.map((h, i) => '<button class=period data-h="' + h + '">' + labels[i] + "</button>").join("")}</div></div>`;
   content.innerHTML = `${heading(records, end, latest, patterns, undefined, !!payload.compact)}
  ${patterns ? rangeButtons + '<div id="chart"></div>' : ""}
  <div class="tools filter-row">${patterns ? searchBox() : `<div class="search-field">${searchBox()}</div>
@@ -787,7 +788,7 @@ function directory(page, p, resume) {
          .join("")}</select></label>`
  }</div>
  <div id=rows tabindex="-1"></div>
- ${!patterns && payload.compact ? homeReading() : ""}`;
+ ${patterns ? widerContext(location.protocol === "file:") + readingLinks(location.protocol === "file:") : payload.compact ? homeReading() : ""}`;
   const q = $("q"),
     basis = $("basis"),
     sector = $("sector"),
@@ -797,8 +798,11 @@ function directory(page, p, resume) {
     chart = $("chart");
   const intro = content.querySelector(".intro");
   const chips = $("active-filters");
-  if (patterns)
-    intro.append(content.querySelector(".tools"), chips, $("earlier"));
+  if (patterns) {
+    intro.querySelector(".overview").insertAdjacentHTML("afterend",localFinding(records,release)+'<h2 class="sg-explore">Explore the Singapore register</h2>');
+    intro.querySelector("h1").insertAdjacentHTML("afterend",'<p class="sg-deck">What became public in Singapore, what information was involved and when it happened.</p>');
+    intro.append(intro.querySelector(".overview"),content.querySelector(".tools"),chips,$("earlier"));
+  }
   q.value = p.q || "";
   const namesByKey = patterns ? null : nameIndex(records);
   let nameOnly = !patterns && p.org === "1" && !!q.value.trim();
@@ -857,6 +861,7 @@ function directory(page, p, resume) {
     field: field.value,
     bin: bin?.join("_"),
     interval: patterns ? String(metric) : null,
+    breakdown: patterns && rows.querySelector(".pattern-more")?.open ? "1" : null,
   });
   function sync() {
     content.querySelectorAll('.followups a[href^="#"]').forEach((link) => {
@@ -1034,7 +1039,9 @@ function directory(page, p, resume) {
         );
     }
     const days = buckets(list, through, mode, period);
-    chart.innerHTML = timelineChart(days, { through, mode, period, bin });
+    chart.innerHTML = timelineChart(days, { through, mode, period, bin, patterns });
+    if (patterns) chart.insertAdjacentHTML("beforeend",
+      `<p class="chart-source">Source · <a href="${origin}releases/${release.version}/incidents.csv">SafeSG ${release.version}</a>. ${period === 90 ? "Weeks start on Monday. " : ""}First and last ${period === 90 ? "weeks" : period ? "months" : "years"} may be partial.</p>`);
     chart.querySelectorAll(".day").forEach((b) => {
       b.onclick = () => {
         const { from, to } = days[b.dataset.i];
@@ -1051,6 +1058,7 @@ function directory(page, p, resume) {
     bindChartNavigation(chart);
     if (!q.value && !bin && chart.offsetHeight)
       move(".bar", { scaleY: [0, 1] }, 0.32);
+    const expanded = rows.querySelector(".pattern-more")?.open;
     rows.innerHTML = "";
     rows.dataset.total = visible.length;
     rows.dataset.shown = "0";
@@ -1091,73 +1099,17 @@ function directory(page, p, resume) {
       return;
     }
     if (patterns) {
-      if (period >= fourWeeks || !period) {
-        const calendar = document.createElement("section");
-        calendar.className = "calendar";
-        const weeks = document.createElement("div");
-        weeks.className = "weeks";
-        const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-        const first =
-          period === fourWeeks
-            ? monday(shift(through, 1 - fourWeeks))
-            : shift(monday(through), -84);
-        const numWeeks =
-          1 +
-          Math.round(
-            (Date.parse(monday(through)) - Date.parse(first)) / 604800000,
-          );
-        const firstDay = period
-          ? [first, shift(through, 1 - period)].sort().at(-1)
-          : first;
-        const event = pdpc
-          ? "Incidents by PDPC publication date"
-          : occurred
-            ? "Incidents"
-            : "Public disclosures";
-        calendar.innerHTML = `<h2>${event}${pdpc ? "" : " by day"}</h2><p>${dateLabel(firstDay, through)} · Select a day to see its incidents.</p>`;
-        weeks.style.setProperty("--weeks", numWeeks);
-        for (let w = -1; w < numWeeks; w++) {
-          let col = document.createElement("div"),
-            start = shift(first, w * 7);
-          col.innerHTML =
-            "<small>" + (w < 0 ? "" : format(start, false)) + "</small>";
-          for (let i = 0; i < 7; i++) {
-            const d = shift(start, i),
-              matches = list.filter((r) => dayOf(r, mode) === d);
-            if (w < 0) {
-              col.insertAdjacentHTML(
-                "beforeend",
-                "<span>" + labels[i] + "</span>",
-              );
-              continue;
-            }
-            const cell = document.createElement(matches.length ? "a" : "span");
-            if (d <= through && (!period || d >= shift(through, 1 - period))) {
-              cell.className = "cell";
-              cell.title =
-                format(d) + " · " + countLabel(matches.length, "incident");
-              cell.setAttribute("aria-label", cell.title);
-              if (matches.length) {
-                cell.href = pack("register", { ...params(), bin: d + "_" + d });
-                cell.textContent = matches.length;
-                cell.style.background = [
-                  "",
-                  "var(--heat1)",
-                  "var(--heat3)",
-                  "var(--heat4)",
-                ][Math.min(3, matches.length)];
-                if (matches.length >= 3) cell.style.color = "white";
-              }
-            }
-            col.append(cell);
-          }
-          weeks.append(col);
-        }
-        calendar.append(weeks);
-        rows.append(calendar);
-      }
-      const detailLink = (id) => pack(id, { ...params(), from: "patterns" });
-      rows.append(
+      const breakdown = document.createElement("details");
+      breakdown.open = expanded ?? (p.breakdown === "1");
+      // A queued toggle can arrive after a chart click has changed the route.
+      breakdown.ontoggle = () => {
+        if (breakdown.isConnected && parsed()[0] === page) sync();
+      };
+      breakdown.className = "pattern-more";
+      breakdown.innerHTML = "<summary>Explore timing, effects, sectors and data types</summary>";
+      rows.append(breakdown);
+      const detailLink = (id) => pack(id, { ...params(), breakdown: "1", from: "patterns" });
+      breakdown.append(
         timingSection(list, metric, detailLink, (value) => {
           metric = value;
           sync();
@@ -1193,7 +1145,7 @@ function directory(page, p, resume) {
             "beforeend",
             "<p>No data types identified.</p>",
           );
-        rows.append(section);
+        breakdown.append(section);
       }
       return;
     }

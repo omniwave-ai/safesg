@@ -39,6 +39,7 @@ function paint() {
       .pop(),
     hash = location.hash.slice(1).split("?")[0],
     view = path || "register";
+  if (location.pathname.includes("/analysis/")) view = "analysis-article";
   if (location.pathname.includes("/reports/")) view = "reports/" + path;
   if (main.querySelector(".collection-page")) view = "collections";
   if (view === "index") view = "register";
@@ -169,7 +170,7 @@ function trail(main, view) {
       local
         ? (document.querySelector("#content")
             ? ""
-            : (location.pathname.match(/\/(incidents|organisations|reports)\//)
+            : (location.pathname.match(/\/(incidents|organisations|reports|analysis)\//)
                 ? "../"
                 : "") + "offline.html") +
           "#" +
@@ -189,6 +190,7 @@ function trail(main, view) {
     ].includes(view)
   )
     add("data");
+  if (view === "analysis-article") parts.push(["Analysis", local ? "../analysis.html" : "/analysis"]);
   if (view === "guide") add("notices");
   if (view === "worklists") add("contribute");
   if (view === "newsroom") add("about");

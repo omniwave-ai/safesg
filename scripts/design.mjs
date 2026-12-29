@@ -64,7 +64,7 @@ export async function design(dir, records) {
   const known = new Set([...fs.readFileSync(dir + "sitemap.xml","utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname.slice(1)));
   for (const file of fs.readdirSync(dir+"organisations")) if (file.endsWith(".html")) known.add("organisations/"+file.slice(0,-5));
   for (const sub of [
-    "sectors/", "topics/", "year/",
+    "analysis/", "sectors/", "topics/", "year/",
     "",
     "incidents/",
     "organisations/",
