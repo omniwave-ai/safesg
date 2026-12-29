@@ -19154,5 +19154,23 @@
         "locator": "Comparison with earlier client emails"
       }
     ]
+  },
+  "SG-0082": {
+    "revision": "5b9b01b39f4bd81c175cc1c4f2f5a345405f37e8044e2523c8078366a48a7ebb",
+    "uuid": "fe9e6229-3272-4fb1-8973-c2217a520506",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The records included names, identification numbers, home addresses, dates of birth and nationalities. The intruder also accessed about 500 supporting documents. A Singapore Pools spokesperson told The Straits Times that an outside vendor had built the system.",
+        "url": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
+        "locator": "Customer details, supporting documents and the spokesperson’s response about the system developer"
+      },
+      {
+        "kind": "response",
+        "text": "Singapore Pools detected the breach on 26 December and suspended the system used to open or reactivate accounts. The operator found no evidence that anyone accessed betting accounts, passwords or balances. It said it would notify affected customers by email on 30 December.",
+        "url": "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356",
+        "locator": "Customer Onboarding Module, containment measures and customer notifications"
+      }
+    ]
   }
 }

@@ -208,5 +208,12 @@
       "SG-3127"
     ],
     "reason": "The workshop domain could not be verified. The transport group logo was not established as its mark."
+  },
+  "Singapore Pools": {
+    "reviewed": "2026-12-29",
+    "incidents": [
+      "SG-0082"
+    ],
+    "reason": "The cited reports do not establish a verified official icon. Use initials pending a separate brand check."
   }
 }

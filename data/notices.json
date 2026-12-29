@@ -571,5 +571,17 @@
       "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586",
       "https://www.asiaone.com/singapore/endowus-clients-personal-info-exposed-nightfall-security-incident"
     ]
+  },
+  "SG-0082": {
+    "reviewed": "2026-12-29",
+    "stage": "Public statement",
+    "who": "Customers who verified their identities at a Singapore Pools branch or by video call. Customers who used Singpass were unaffected.",
+    "what": "The records included names, identification numbers, home addresses, dates of birth and nationalities. Someone also accessed about 500 supporting documents.",
+    "action": "Singapore Pools said it would email affected customers on 30 December. Treat any call or text claiming to be that notice as suspicious. Do not share personal details. Contact Singapore Pools through its official website if you are unsure.",
+    "help": null,
+    "sources": [
+      "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
+      "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356"
+    ]
   }
 }

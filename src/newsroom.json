@@ -20117,5 +20117,46 @@
         }
       }
     }
+  },
+  "SG-0082": {
+    "headline": "Singapore Pools reports a breach affecting about 494,000 customers",
+    "original": "Singapore Pools reports a breach affecting about 494,000 customers",
+    "deck": "The breach involved identity checks for new and reactivated accounts.",
+    "advice": "Singapore Pools said it would email affected customers on 30 December. Treat any call or text claiming to be that notice as suspicious. Do not share personal details. Contact Singapore Pools through its official website if you are unsure.",
+    "lead": "Someone accessed identity records for about 494,000 Singapore Pools customers who verified their identities at a branch or by video call. Singapore Pools said customers who used Singpass for verification were unaffected.",
+    "reader": {
+      "leadRefs": [
+        1,
+        2
+      ],
+      "sections": [
+        {
+          "heading": "What happened",
+          "text": "The records included names, identification numbers, home addresses, dates of birth and nationalities. The intruder also accessed about 500 supporting documents. A Singapore Pools spokesperson told The Straits Times that an outside vendor had built the system.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "heading": "How the organisation responded",
+          "text": "Singapore Pools detected the breach on 26 December and suspended the system used to open or reactivate accounts. The operator found no evidence that anyone accessed betting accounts, passwords or balances. It said it would notify affected customers by email on 30 December.",
+          "refs": [
+            2
+          ]
+        }
+      ],
+      "groups": {
+        "Customers whose identity records from branch or video verification were accessed": {
+          "label": "Customers whose identity records from branch or video verification were accessed",
+          "why": "The records included names, identification numbers, home addresses, dates of birth and nationalities. Someone also accessed about 500 supporting documents."
+        },
+        "Customers whose supporting documents were accessed": {
+          "label": "Customers whose supporting documents were accessed",
+          "missing": "The sources don’t say which details appeared together or how they identified someone."
+        }
+      },
+      "evidence": "07738dfec61c0787484632b00a598dc58c124d1eecf8d6ce86211159b924a31d"
+    },
+    "revision": "5b9b01b39f4bd81c175cc1c4f2f5a345405f37e8044e2523c8078366a48a7ebb"
   }
 }

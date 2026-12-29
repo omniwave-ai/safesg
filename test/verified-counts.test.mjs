@@ -2906,3 +2906,26 @@ test("Endowus customer notices and follow-up coverage add one Nightfall breach",
   assert.ok(!r.information.includes("Password data"));
   assert.ok(!r.sources.some((s) => s.url.includes("live-blog")));
 });
+
+test("Singapore Pools customers and their supporting documents count as one incident", () => {
+  const edition = (v) =>
+    JSON.parse(unpack("data/editions/" + v + ".json.gz").files["incidents.json"]).records;
+  const before = edition("2026-12-29.3");
+  const after = edition("2026-12-29.4");
+  const rows = after.filter((r) => r.organisation === "Singapore Pools");
+  assert.equal(rows.length, 1);
+  assert.equal(after.length, before.length + 1);
+  const [r] = rows;
+  assert.equal(r.id, "SG-0082");
+  assert.equal(r.occurred, null);
+  assert.equal(r.discovered, "2026-12-26");
+  assert.equal(r.disclosed, "2026-12-29");
+  assert.equal(r.notified, null);
+  assert.deepEqual(r.impact, {
+    value: 494000, unit: "customers", qualifier: "about", scope: "Singapore service",
+  });
+  assert.equal(r.geography.population_scope, "Singapore service");
+  assert.equal(r.profile.scale.people, 494000);
+  assert.equal(r.sources.length, 2);
+  assert.equal(after.filter((row) => row.organisation === "Endowus").length, 1);
+});

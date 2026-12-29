@@ -1,0 +1,100 @@
+{
+  "id": "SG-0082",
+  "uuid": "fe9e6229-3272-4fb1-8973-c2217a520506",
+  "organisation": "Singapore Pools",
+  "related": [],
+  "sector": "Retail",
+  "title": "Singapore Pools reports a breach affecting about 494,000 customers",
+  "summary": "Someone accessed identity records for about 494,000 Singapore Pools customers who verified their identities at a branch or by video call. Singapore Pools said customers who used Singpass for verification were unaffected.",
+  "status": "Confirmed",
+  "impact": {
+    "value": 494000,
+    "unit": "customers",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "category": "Unauthorised access",
+  "occurred": null,
+  "discovered": "2026-12-26",
+  "notified": null,
+  "disclosed": "2026-12-29",
+  "regulatory": null,
+  "updates": [],
+  "information": [
+    "Names",
+    "Identity documents",
+    "Addresses",
+    "Dates of birth"
+  ],
+  "sources": [
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
+      "published": "2026-12-29",
+      "role": "Original investigation",
+      "scope": "Singapore Pools put the number of affected customers at about 494,000. The report lists the information accessed and separately counts about 500 supporting documents. A spokesperson confirmed that a vendor built the system."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356",
+      "published": "2026-12-29",
+      "role": "Original investigation",
+      "scope": "CNA reported which customers used the verification system, when Singapore Pools detected and contained the breach, and how it planned to contact them."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised"
+  },
+  "citations": {
+    "disclosed": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
+    "discovered": "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356",
+    "impact": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised"
+  },
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
+    "basis": "The estimate covers customers of Singapore Pools who verified their identities at branches or by video call. The operator did not give a breakdown by country of residence.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356",
+        "relation": "Same figure",
+        "note": "CNA reported about 494,000 customers in its headline. The two outlets refer to the same Singapore Pools estimate."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The estimate counts customers. Singapore Pools also reported access to about 500 supporting documents.",
+        "source": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised"
+      }
+    },
+    "scale": {
+      "band": "Major",
+      "basis": "Reported population",
+      "people": 494000,
+      "qualifier": "about",
+      "source": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Attributed report",
+    "source": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
+    "information_source": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  }
+}
