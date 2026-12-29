@@ -190,6 +190,10 @@ def publisher(url):
 # Reviewed headline changes. Preserve the observed URL in the evidence ledger.
 # The destination must still be a valid article on the same publisher.
 ARTICLE_MOVES = {
+    "https://www.asiaone.com/singapore/maybank-singapore-cybersecurity-incident":
+        "https://www.asiaone.com/singapore/maybank-singapore-cyberattack-incident",
+    "https://www.businesstimes.com.sg/companies-markets/banking-finance/china-payment-accounts-hit-christmas-eve-cyberattacks-report":
+        "https://www.businesstimes.com.sg/companies-markets/banking-finance/ai-powered-hack-hits-over-50-chinese-payment-firms-report",
     "https://www.businesstimes.com.sg/companies-markets/1-1-million-affected-unauthorised-access-nhg-health-customer-management-system":
         "https://www.businesstimes.com.sg/companies-markets/cyberattacks-nhg-health-affect-1-1-million-people",
     "https://www.businesstimes.com.sg/companies-markets/personal-information-1-1-million-people-affected-breach-nhg-health-customer-management-system":

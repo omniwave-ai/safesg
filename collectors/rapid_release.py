@@ -369,5 +369,10 @@ if __name__ == "__main__":
     os.umask(0o077)
     STATE.mkdir(parents=True, exist_ok=True)
     with (STATE / "lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            # A regular edition is publishing. The inbox is durable and will be
+            # compared with that edition on the next tick.
+            sys.exit(0)
         consume()

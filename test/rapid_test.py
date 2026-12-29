@@ -128,8 +128,7 @@ class Trigger(unittest.TestCase):
     def test_cannot_invent_evidence(self):
         rows = [read(*x) for x in SOURCES[::2]]
         rows[0]["body"] = "Different event"
-        with self.assertRaisesRegex(ValueError, "ungrounded"):
-            rapid.groups(rows, {}, classify)
+        self.assertEqual(rapid.groups(rows, {}, classify), [])
 
 
 class Release(unittest.TestCase):
@@ -231,3 +230,14 @@ class Delivery(unittest.TestCase):
                 RuntimeError
             ):
                 release.account(root, dict(id="SG-0081"), dict(route="new"))
+
+    def test_repeated_group_in_one_inbox_enqueues_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def duplicate(packet, *args):
+                items = classify(packet)["stories"]
+                return {"stories": items + items}
+
+            result = rapid.tick(
+                Path(tmp), batch(SOURCES[::2]), NOW, {}, read, duplicate
+            )
+            self.assertEqual((result["groups"], result["enqueued"]), (1, 1))

@@ -178,7 +178,9 @@ def groups(articles, register, infer=verify.classify):
             len(x["quote"]) >= 8 and x["quote"] in (a["title"] + " " + a["body"])
             for a, x in zip(selected, refs)
         ):
-            raise ValueError("ungrounded article grouping")
+            # Unsupported model output cannot delay other stories in the batch.
+            # The ordinary collector still reviews every original URL.
+            continue
         names, links = matches(name, selected, register)
         existing, route = g["existing"], g["match"]
         if links and all(
@@ -248,6 +250,8 @@ def tick(home, batch, now, register, read=article, infer=verify.classify):
             continue
         visited.add(url_id)
         old = cached.get(url_id, {})
+        if old.get("error") and old.get("target", url) != direct.article_url(url):
+            old = {}  # A reviewed publisher redirect is now available.
         if old.get("changed") == changed and "body" in old:
             row = old
         else:
@@ -262,6 +266,7 @@ def tick(home, batch, now, register, read=article, infer=verify.classify):
                     changed=changed,
                     error=type(exc).__name__,
                     attempts=attempts + 1,
+                    target=direct.article_url(url),
                     pending=changed > cutoff or old.get("pending", False),
                 )
                 retry |= attempts < 2
@@ -274,18 +279,28 @@ def tick(home, batch, now, register, read=article, infer=verify.classify):
             )
         next_cache[url_id] = row
         rows.append(row)
-    result = []
-    if any(a["fresh"] for a in rows):
-        # Split busy windows by fresh item so older partners are never truncated.
-        for i in range(0, len(rows), 20):
-            for j in range(i, len(rows), 20):
-                subset = rows[i : i + 20] + (rows[j : j + 20] if j != i else [])
-                result.extend(groups(subset, register, infer))
-    # A failed classifier must not erase unprocessed work. Advance only after enqueue.
-    for job in result:
+    result = {}
+    # Most windows fit a single classification. For busy windows use overlapping
+    # pairs of chunks, disambiguating conflicting decisions before enqueue.
+    chunks = [rows[i : i + 20] for i in range(0, len(rows), 20)]
+    for i, chunk in enumerate(chunks):
+        for j in range(i + 1, len(chunks)) if len(chunks) > 1 else [i]:
+            subset = chunk + (chunks[j] if j != i else [])
+            for job in groups(subset, register, infer):
+                old = result.get(job["key"])
+                if old and (old["route"], old["existing"]) != (
+                    job["route"],
+                    job["existing"],
+                ):
+                    job["route"] = "hold"
+                result[job["key"]] = job
+    # Advance only after durable enqueue. Count each signal once even across retries.
+    added = 0
+    for job in result.values():
         dst = jobs / (job["key"] + ".json")
         if not dst.exists():
             write(dst, dict(job, created=now))
+            added += 1
     for a in rows:
         a["fresh"] = False
     write(cursor, dict(completed=end, articles=next_cache, retry=retry))
@@ -294,6 +309,7 @@ def tick(home, batch, now, register, read=article, infer=verify.classify):
         articles=len(rows),
         unavailable=len(next_cache) - len(rows),
         groups=len(result),
+        enqueued=added,
         pending=retry,
     )
 
