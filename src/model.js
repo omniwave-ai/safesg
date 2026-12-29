@@ -79,7 +79,7 @@ export const serviceNames = (r) => (r.id === "SG-5132" ? ["LingoAce"] : []);
 export const timelineWording = ({ title }) =>
   Object.hasOwn(timelineCopy, title) ? timelineCopy[title] : null;
 
-export function searchRecords(q) {
+export function searchRecords(q, nameOnly = false) {
   const compact = compactName;
   const brand = compact(q || "");
   return (r) => {
@@ -90,6 +90,7 @@ export function searchRecords(q) {
       ...providerNames(r),
       ...serviceNames(r),
     ];
+    if (nameOnly) return names.some((name) => compact(name) === brand);
     const copy = timelineWording(r);
     const text = [
       ...names,
@@ -127,7 +128,7 @@ export function newestFirst(a, b, mode) {
 export function select(records, through, f) {
   const { mode, period, sector, status, q, field, bin } = f;
   const low = period ? shift(through, 1 - period) : "0000-01-01";
-  const matches = searchRecords(q);
+  const matches = searchRecords(q, f.nameOnly);
   const found = records.filter((r) => {
     const d = dayOf(r, mode);
     if (!d || d < low || d > through || (bin && (d < bin[0] || d > bin[1])))

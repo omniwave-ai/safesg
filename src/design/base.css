@@ -584,3 +584,116 @@ body footer.site-footer {
 .scan-pending .site-footer .scan-row {
   min-height: 48px;
 }
+
+/* Shared interaction states. Keep the current section visible without motion. */
+@media (min-width: 801px) {
+  header .top nav > a,
+  header .top nav details > summary {
+    position: relative;
+    text-decoration: none;
+  }
+  header .top nav > a[aria-current],
+  header .top nav details:has(a[aria-current]) > summary {
+    text-decoration: none;
+  }
+  header .top nav > a:before,
+  header .top nav details > summary:before {
+    content: "";
+    position: absolute;
+    inset: auto 0 9px;
+    height: 2px;
+    background: #ac321f;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  header .top nav > a:is([aria-current], :hover, :focus-visible):before,
+  header .top nav details:is([open], :has(a[aria-current])) > summary:before,
+  header .top nav summary:is(:hover, :focus-visible):before {
+    transform: scaleX(1);
+  }
+}
+header .top nav details a:is(:hover, :focus-visible) {
+  background: #f5f1ea;
+}
+body .item:focus-visible {
+  background-color: #f1f5fa;
+}
+body #content .item:focus-visible .story-head strong {
+  color: var(--blue);
+}
+body .item > svg {
+  color: #677b90;
+}
+body main :is(p, li) a:not(.btn, .item) {
+  text-decoration-color: #99afc4;
+}
+body main :is(p, li) a:not(.btn, .item):is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --sg-feedback: 150ms ease-out;
+    --sg-toggle: 200ms ease-out;
+    --sg-panel: 250ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  body :is(a, summary, button, select, input, [role="option"]),
+  .story-head strong {
+    transition:
+      background-color var(--sg-feedback),
+      color var(--sg-feedback),
+      border-color var(--sg-feedback),
+      text-decoration-color var(--sg-feedback);
+  }
+  header nav :is(a, summary):before,
+  header .sg-menu summary span:before,
+  header .sg-menu summary span:after,
+  header .top summary:after,
+  .foot-links summary:after,
+  .item > svg,
+  .item .brand img {
+    transition: transform var(--sg-toggle);
+  }
+  body[data-view] header .top nav details[open] > div,
+  #name-options:not([hidden]) {
+    animation: sg-enter var(--sg-toggle);
+  }
+  body[data-view] .sg-menu[open] + nav,
+  .tools.expanded #timeline-filters,
+  .tools:has(.timeline-heading) ~ #chart:not([hidden]),
+  .news-roll:not([hidden]),
+  .empty-results {
+    animation: sg-enter var(--sg-panel);
+  }
+  @keyframes sg-enter {
+    0% {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  @media (hover: hover) {
+    body .item:hover > svg {
+      transform: translateX(3px);
+    }
+    body .item:hover .brand img {
+      transform: scale(1.05);
+    }
+  }
+  @supports (interpolate-size: allow-keywords) and
+    (transition-behavior: allow-discrete) {
+    main details.explain::details-content,
+    .foot-links details::details-content,
+    .sg-mail details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--sg-toggle),
+        content-visibility var(--sg-toggle) allow-discrete;
+    }
+    main details.explain[open]::details-content,
+    .foot-links details[open]::details-content,
+    .sg-mail details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

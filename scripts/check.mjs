@@ -1,4 +1,4 @@
-import { followNavigation } from "./navigation-test.mjs";
+import { followNavigation, chooseRange } from "./navigation-test.mjs";
 import { orderRows, brand } from "../src/reading.js";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -505,9 +505,9 @@ try {
     assert.equal(await p.inputValue("#basis"), "listed");
     assert.equal(await p.locator(".counts,.date-basis").count(), 0);
     if (width <= 760) {
-      assert.equal(await p.locator(".tools select:visible").count(), 0);
+      assert.equal(await p.locator("#timeline-filters select:visible").count(), 0);
       await p.click("#filters");
-      assert.equal(await p.locator(".tools select:visible").count(), 4);
+      assert.equal(await p.locator("#timeline-filters select:visible").count(), 4);
       await p.click("#filters");
     }
     assert.equal(control[0], 44);
@@ -554,14 +554,14 @@ try {
       "7 days",
       "4 weeks",
       "90 days",
-      "365 days",
-      "All",
+      "1 year",
+      "All time",
     ]);
     if(!await p.isVisible('#chart')) await p.click('.timeline-heading');
-    await p.click('[data-h="7"]');
+    await chooseRange(p, 7);
     await count(list(7).length);
     assert(await p.isVisible("#chart"));
-    await p.click('[data-h="365"]');
+    await chooseRange(p, 365);
     await count(list(365).length);
     const monthly = buckets(list(365), release.through, "listed", 365);
     assert.deepEqual(
@@ -652,6 +652,7 @@ try {
       assert.equal(await p.inputValue("#sort"), "largest");
       assert.equal(await p.locator(".item:focus").count(), 1);
       await p.fill("#q", "K Box Entertainment");
+      await p.press("#q", "Enter");
       await chooseBasis("news");
       assert.equal(await p.inputValue("#q"), "K Box Entertainment");
       assert.equal(await p.inputValue("#sort"), "largest");
@@ -706,6 +707,7 @@ try {
       await p.click("#reset");
     }
     await p.fill("#q", "mycarforum");
+    await p.press("#q", "Enter");
     await count(1);
     await p.locator(".item").first().press("Enter");
     await p.waitForSelector(".detail");
@@ -728,7 +730,7 @@ try {
     await chooseBasis("pdpc");
     assert.equal(await p.inputValue("#state"), "");
     await count(list(28, "pdpc").length);
-    await p.click('.period[data-h="0"]');
+    await chooseRange(p, 0);
     await count(list(0, "pdpc").length);
     await fit();
     for (const outcome of [
@@ -747,7 +749,7 @@ try {
     await p.click("#reset");
     assert.equal(await p.inputValue("#basis"), "listed");
     await count(list(28).length);
-    await p.click('.period[data-h="90"]');
+    await chooseRange(p, 90);
     await count(list(90).length);
     await followNavigation(p, 'header nav a[href^="#patterns"]');
     await p.waitForSelector(".weeks");
@@ -808,7 +810,7 @@ try {
       assert.equal(await p.inputValue("#basis"), "news");
     }
     await p.click("#reset");
-    await p.click('.period[data-h="0"]');
+    await chooseRange(p, 0);
     await count(list(0).length);
     assert(await p.isVisible("#chart"));
     const firstAnnual = p.locator(".annual .day").first();
@@ -886,7 +888,7 @@ try {
     assert(await p.isVisible("#record-corrections a"));
     assert(await p.isHidden(".revisions"));
     await p.locator(".research-detail > summary").press("Enter");
-    assert(await p.isVisible(".revisions"));
+    await p.locator(".revisions").waitFor({ state: "visible" });
     assert.equal(
       await p.locator(".revisions a").count(),
       new Set(records.find((r) => r.id === "SG-0031").revisions.map(c=>JSON.stringify([c.edition,c.reason,c.source]))).size,

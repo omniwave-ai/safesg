@@ -17,6 +17,7 @@ import {
   contributionPage,
 } from "./contribute.js";
 import { mountExplorer } from "./explorer.js";
+import { bindSuggestions, nameIndex } from "./timeline-search.js";
 import { matchNames } from "./organisation.js";
 import { noticesPage, noticeData } from "./notices.js";
 import {
@@ -34,6 +35,7 @@ import { healthHTML, timingSection, effectSection } from "./insights.js";
 import { intervals } from "./claims.js";
 import { animate } from "motion/mini";
 import {
+  compactName,
   countLabel,
   searchRecords,
   dayOf,
@@ -96,7 +98,7 @@ const dateLabels = {
   pdpc: "publication",
 };
 const periods = [7, fourWeeks, 90, 365, 0],
-  periodsText = ["7 days", "4 weeks", "90 days", "365 days", "All"];
+  periodsText = ["7 days", "4 weeks", "90 days", "1 year", "All time"];
 const outcomes = [
   "Voluntary undertaking",
   "Financial penalty",
@@ -296,6 +298,13 @@ function bindChartNavigation(chart) {
  };
  const clear=()=>{hint.hidden=true;plot.querySelector(".preview")?.classList.remove("preview")};
  plot.onfocusout=clear;
+ plot.onpointerover=e=>{
+   if(e.pointerType!=="mouse")return;
+   const bar=e.target.closest(".day:enabled");
+   if(bar)show(bar);
+   else clear();
+ };
+ plot.onpointerleave=e=>{if(e.pointerType==="mouse")clear()};
  plot.onkeydown=e=>{
    const i=bars.indexOf(e.target);
    const next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:bars.length-1}[e.key];
@@ -734,29 +743,41 @@ function directory(page, p, resume) {
     : initialMode === "pdpc"
       ? 3
       : 0;
+  const dateOptions = patterns ? dateViews : {
+    listed: "Date type",
+    news: "Disclosure date",
+    pdpc: "PDPC publication date",
+    occurred: "Incident date",
+  };
   const latest = patterns ? [] : highlights(records, recentDay());
   title(patterns ? "Patterns in the data" : "Singapore data breaches");
+  const chartOpen = !!(bin || p.days || p.mode);
+  const rangeButtons = `<div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>`;
   content.innerHTML = `${heading(records, end, latest, patterns, undefined, !!payload.compact)}
- ${patterns ? "" : `<details class="timeline-panel" ${bin || p.days || p.mode?"open":""}><summary class="timeline-heading">Explore the timeline</summary>`}<div class="switch"><div class=seg role=group aria-label="Date range">${periods.map((h, i) => '<button class=period data-h="' + h + '">' + periodsText[i] + "</button>").join("")}</div></div>
- <div id="chart"></div>${patterns?"":"</details>"}
- <div class="tools filter-row">${searchBox()}
+ ${patterns ? rangeButtons + '<div id="chart"></div>' : ""}
+ <div class="tools filter-row">${patterns ? searchBox() : `<div class="search-field">${searchBox()}</div>
+ <select id="range" aria-label="Date range">${periods.map((h,i) => `<option value="${h}">${periodsText[i]}</option>`).join("")}</select>`}
  <button id=filters aria-expanded="false" aria-controls="timeline-filters" aria-label="More filters">Filters</button>
  <div id=timeline-filters>
  <select id=basis aria-label="Date basis">${modes
    .map(
      (key) =>
-       `<option value="${key}" ${key === initialMode ? "selected" : ""}>${dateViews[key]}</option>`,
+       `<option value="${key}" ${key === initialMode ? "selected" : ""}>${dateOptions[key]}</option>`,
    )
    .join("")}</select>
  <select id=sector aria-label="Sector"><option value="">All sectors</option>${options(sectors, p.sector)}</select>
  <select id=state></select>
- <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select></div>${resetButton()}</div>
+ <select id=field aria-label="Information"><option value="">All data types</option>${options(fields, p.field)}</select></div>${resetButton()}
+ ${patterns ? "" : `<button class="timeline-heading" aria-controls="chart" aria-expanded="${chartOpen}" aria-label="Activity chart">Chart</button>${rangeButtons}`}
+ </div>
  <div id="active-filters"></div>
  <div id="earlier" aria-live="polite" hidden></div>
+ ${patterns ? "" : `<div id="chart" ${chartOpen ? "" : "hidden"}></div>`}
  <div id=summary class=split><span id=count aria-live=polite></span><button id=clear hidden></button>${
    patterns
      ? `<button type="button" id="chart-export" aria-label="Download chart data as CSV">ICON_Download01 Chart CSV</button>`
-     : `<label class=sorter>Sort by <select id=sort aria-label="Sort by">${Object.entries(
+     : `<button type="button" class="compact-toggle" aria-pressed="false" title="Toggle compact view">Compact</button>
+        <label class=sorter>Sort by <select id=sort aria-label="Sort by">${Object.entries(
          orders,
        )
          .map(
@@ -779,6 +800,25 @@ function directory(page, p, resume) {
   if (patterns)
     intro.append(content.querySelector(".tools"), chips, $("earlier"));
   q.value = p.q || "";
+  const namesByKey = patterns ? null : nameIndex(records);
+  let nameOnly = !patterns && p.org === "1" && !!q.value.trim();
+  let restorePeriod = q.value.trim() ? defaultPeriod : null;
+  if (!patterns) {
+    basis.title = "By default, reports use the disclosure date or, when unavailable, the PDPC publication date.";
+    const chartToggle = content.querySelector(".timeline-heading");
+    chartToggle.onclick = () => {
+      chart.hidden = !chart.hidden;
+      chartToggle.setAttribute("aria-expanded", String(!chart.hidden));
+    };
+    $("range").onchange = () => setPeriod(Number($("range").value));
+    bindSuggestions(q, namesByKey, (name) => {
+      nameOnly = !!name;
+      if (name) q.value = name;
+      bin = null;
+      filter();
+      if (matchMedia("(pointer: coarse)").matches) q.blur();
+    });
+  }
   const toggle = (open) => {
     $("filters").setAttribute("aria-expanded", open);
     $("filters").parentNode.classList.toggle("expanded", open);
@@ -801,7 +841,9 @@ function directory(page, p, resume) {
     period,
     sector: sector.value,
     status: state.value,
-    q: q.value,
+    // Resolve whole names before splitting a query into independent words.
+    q: namesByKey?.get(compactName(q.value)) ?? q.value,
+    nameOnly,
     field: field.value,
   });
   const params = () => ({
@@ -811,6 +853,7 @@ function directory(page, p, resume) {
     sector: sector.value,
     status: state.value,
     q: q.value,
+    org: nameOnly ? "1" : null,
     field: field.value,
     bin: bin?.join("_"),
     interval: patterns ? String(metric) : null,
@@ -830,6 +873,7 @@ function directory(page, p, resume) {
       {
         ...params(),
         mode: basis.value === "listed" ? "news" : basis.value,
+        org: null,
         days: period,
         bin: null,
       },
@@ -870,11 +914,37 @@ function directory(page, p, resume) {
       remove.onclick = () => {
         select.selectedIndex = 0;
         select.dispatchEvent(new Event(select === basis ? "change" : "input"));
-        $("filters").focus({ preventScroll: true });
+        ($("filters").offsetWidth ? $("filters") : select).focus({ preventScroll: true });
       };
       chips.append(remove);
     }
     const n = chips.childElementCount;
+    if (nameOnly) {
+      const chip = document.createElement("button");
+      chip.textContent = "Exact name ×";
+      chip.setAttribute("aria-label", "Remove exact name filter");
+      chip.onclick = () => {
+        nameOnly = false;
+        filter();
+        q.focus();
+      };
+      chips.prepend(chip);
+    }
+    if (!patterns && chips.childElementCount > 1) {
+      const clear = document.createElement("button");
+      clear.textContent = "Clear all";
+      clear.onclick = () => {
+        basis.value = modes[0];
+        sector.value = field.value = "";
+        nameOnly = false;
+        setStatuses("");
+        bin = null;
+        filter();
+        ($("filters").offsetWidth ? $("filters") : basis).focus({ preventScroll: true });
+      };
+      chips.append(clear);
+    }
+    if (!patterns) $("range").value = String(period);
     $("filters").dataset.active = n || "";
     $("filters").setAttribute(
       "aria-label",
@@ -944,9 +1014,10 @@ function directory(page, p, resume) {
         .i;
       bin = null;
       filter();
-      chart
-        .querySelector('.day[data-i="' + selected + '"]')
-        ?.focus({ preventScroll: true });
+      const target = chart.hidden
+        ? content.querySelector(".timeline-heading")
+        : chart.querySelector('.day[data-i="' + selected + '"]');
+      target?.focus({ preventScroll: true });
     };
     if (patterns) {
       $("chart-export").disabled = !list.length;
@@ -1005,11 +1076,16 @@ function directory(page, p, resume) {
       rows.innerHTML =
         outside.length || more.length
           ? ""
-          : `<p><a href="#contribute">Share a public source</a> <button class="clear-empty">Reset filters</button></p>`;
+          : `<div class="empty-results"><h2>No matching incidents${q.value.trim() ? " for “" + esc(q.value.trim()) + "”" : ""}</h2>
+          <p>Try another spelling or change the filters. SafeSG covers publicly documented incidents. A missing result doesn’t mean a breach never happened.</p>
+          <button class="clear-empty">${q.value.trim() ? "Clear search" : "Reset filters"}</button> <a href="#contribute">Share a public source</a></div>`;
       const empty = rows.querySelector(".clear-empty");
       if (empty)
         empty.onclick = () => {
-          $("reset").click();
+          if (q.value.trim()) {
+            q.value = "";
+            q.dispatchEvent(new Event("input"));
+          } else $("reset").click();
           q.focus();
         };
       return;
@@ -1193,17 +1269,28 @@ function directory(page, p, resume) {
     };
   for (const el of [q, sector, field, state])
     el.oninput = () => {
+      if (!patterns && el === q) {
+        nameOnly = false;
+        // Widen once per search. A reader can still narrow the dates afterwards.
+        if (q.value.trim() && restorePeriod === null) {
+          restorePeriod = period;
+          period = 0;
+        } else if (!q.value.trim() && restorePeriod !== null) {
+          period = restorePeriod;
+          restorePeriod = null;
+        }
+      }
       bin = null;
       filter();
     };
-  document.querySelectorAll(".period").forEach(
-    (b) =>
-      (b.onclick = () => {
-        period = +b.dataset.h;
-        bin = null;
-        filter();
-      }),
-  );
+  function setPeriod(value) {
+    period = value;
+    bin = null;
+    filter();
+  }
+  content.querySelectorAll(".period").forEach((b) => {
+    b.onclick = () => setPeriod(+b.dataset.h);
+  });
   basis.onchange = () => {
     setStatuses(state.value);
     bin = null;
@@ -1216,6 +1303,8 @@ function directory(page, p, resume) {
     toggle(false);
     sort = "newest";
     if ($("sort")) $("sort").value = sort;
+    nameOnly = false;
+    restorePeriod = null;
     q.value = sector.value = state.value = field.value = "";
     period = defaultPeriod;
     metric = 0;

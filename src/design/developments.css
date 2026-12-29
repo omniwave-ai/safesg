@@ -2,10 +2,16 @@ body .bulletin [hidden],
 body #content .bulletin ~ [data-news-hidden] {
   display: none !important;
 }
-.desk-switch {
-  display: flex;
-  gap: 28px;
+.bulletin {
   border-bottom: 1px solid #a5b4c6;
+}
+.desk-switch {
+  --spacing: 20px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: fit-content;
+  gap: var(--spacing);
 }
 body #content .desk-switch button {
   background: transparent;
@@ -23,7 +29,6 @@ body #content .desk-switch button {
 }
 body #content .desk-switch button[aria-pressed="true"] {
   color: #102443;
-  border-bottom: 3px solid #b32d1c;
 }
 .desk-switch span {
   font-size: 13px;
@@ -208,9 +213,6 @@ body[data-view="organisation"] .library .org-history p:not(.note) {
   font-weight: 620;
 }
 @media (max-width: 760px) {
-  .desk-switch {
-    gap: 20px;
-  }
   body #content .desk-switch button {
     font-size: 15px;
   }
@@ -319,4 +321,49 @@ body .response-row, body .dispatch, body .top-update { overflow-wrap: anywhere }
   box-sizing: border-box;
   padding: 9px 0 10px;
   font-size: 15px;
+}
+
+/* On phones the latest update leads the Updates feed. */
+@media (max-width: 760px) {
+  body .bulletin .top-update {
+    display: none;
+  }
+}
+@media (min-width: 761px) {
+  body .bulletin {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 28px;
+  }
+  #starter .static-feed > summary {
+    border: 0;
+  }
+  body .top-update {
+    margin: 0;
+    padding: 7px 12px;
+    font-size: 14px;
+    align-self: center;
+    gap: 10px;
+  }
+  body .news-roll,
+  .static-feed[open] {
+    grid-column: 1 / -1;
+  }
+}
+.desk-switch:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: calc((100% - var(--spacing)) / 2);
+  height: 3px;
+  background: #b32d1c;
+}
+.desk-switch:has([data-feed="updates"][aria-pressed="true"]):after {
+  transform: translateX(calc(100% + var(--spacing)));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-switch:after {
+    transition: transform var(--sg-toggle);
+  }
 }

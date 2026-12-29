@@ -19,7 +19,7 @@ export function heading(
 ) {
   return `<section class=intro>
  <h1>${patterns ? "Patterns in the data" : "Singapore data breaches"}</h1>
- <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `See whose data was exposed and what you can do. <a href="${hosted ? "/guide" : "#guide"}">Breach guide →</a>`}</p>
+ <p class="overview">${patterns ? "Explore public disclosures, incident dates and PDPC publications." : `See who may be affected. <a href="${hosted ? "/guide" : "#guide"}">Breach guide →</a>`}</p>
  </section>${patterns?"":developments(_records,hosted,library,starter)}`;
 }
 

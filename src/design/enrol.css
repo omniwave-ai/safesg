@@ -201,3 +201,30 @@ dialog.sg-mail {
     display: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sg-alert svg {
+    transition: transform var(--sg-feedback);
+    transform-origin: 50% 15%;
+  }
+  .sg-alert:is(:hover, :focus-visible) svg {
+    transform: rotate(-10deg);
+  }
+  dialog.sg-mail[open] {
+    animation: sg-mail-in var(--sg-panel);
+  }
+  .sg-mail[open]::backdrop {
+    animation: sg-dim var(--sg-toggle);
+  }
+  @keyframes sg-mail-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.985) translateY(4px);
+    }
+  }
+  @keyframes sg-dim {
+    0% {
+      opacity: 0;
+    }
+  }
+}

@@ -531,7 +531,7 @@ const groups = Map.groupBy(recent.slice(0, 25), (r) =>
   listingDate(r).slice(0, 7),
 );
 const starter = `<div id="starter">${first}
-<details class="timeline-panel"><summary class="timeline-heading">Explore the timeline</summary>
+<details class="timeline-panel"><summary class="timeline-heading">View activity chart</summary>
 <div class="switch"><div class="static-period">4 weeks</div></div>
 <div id="chart">${timelineChart(daily, { through: release.through, mode: "listed", period: fourWeeks, interactive: false })}</div>
 </details><div class="first-load"><a href="read#register">Browse all incidents →</a><a href="${origin}methodology/personal-harm">How we assess harm</a></div>

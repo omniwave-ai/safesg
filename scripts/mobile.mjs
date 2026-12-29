@@ -1,4 +1,4 @@
-import { followNavigation } from "./navigation-test.mjs";
+import { followNavigation, chooseRange } from "./navigation-test.mjs";
 // Exercise the generated, offline register with touch events in both engines.
 import { chromium, webkit } from "playwright";
 import assert from "node:assert/strict";
@@ -43,7 +43,7 @@ async function check(browser, width, height) {
   };
   try {
     await p.goto(base + "#register?days=7");
-    await p.waitForSelector(".timeline-heading + .switch .period[aria-pressed=true]");
+    await p.waitForSelector(".tools .timeline-heading");
     assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "7");
     assert(await p.isVisible("#chart"));
     await p.evaluate(() => document.fonts.ready);
@@ -60,12 +60,13 @@ async function check(browser, width, height) {
       assert.match(p.url(), /days=7/);
     }
     await p.fill("#q", "LingoAce");
+    await p.press("#q", "Enter");
     assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "0");
     await p.waitForSelector('#rows .item[href^="#SG-5132"]');
     // Largest sort shows the population alongside the title. Restrict the
     // dates again so the explicit all-dates recovery is still exercised.
     await p.selectOption("#sort", "largest");
-    await p.click('.period[data-h="7"]');
+    await chooseRange(p, 7);
     await p.tap("#earlier a");
     const result = p.locator('#rows .item[href^="#SG-5132"]:focus');
     await result.waitFor();
@@ -95,7 +96,7 @@ async function check(browser, width, height) {
     await p.locator('.sg-crumbs a[href*="#register?"]').tap();
     await result.waitFor();
     await p.fill("#q", "");
-    await p.click('.period[data-h="28"]');
+    await chooseRange(p, 28);
     await p.waitForSelector("#chart .day");
     if (width <= 760) {
       assert.equal(await p.locator("#trend").count(), 0);
@@ -140,7 +141,7 @@ async function check(browser, width, height) {
       await p.selectOption("#basis", "occurred");
     }
     await p.selectOption("#basis", "pdpc");
-    await p.click('.period[data-h="0"]');
+    await chooseRange(p, 0);
     const target = p.locator(".annual .day:enabled").first();
     const expected = Number(await target.locator("b").innerText());
     await target.tap();

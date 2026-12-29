@@ -22,23 +22,6 @@ body[data-view="register"] #content:has(.timeline-heading) {
   & .timeline-panel[open] summary.timeline-heading {
     list-style: inside disclosure-open;
   }
-  & .timeline-panel:not([open]) + .compact-toggle {
-    display: block;
-    background: transparent;
-    float: right;
-    position: relative;
-    margin: -59px 0 0;
-    box-shadow: none;
-    outline-offset: -2px;
-    line-height: 44px;
-    padding: 0;
-    border: 0;
-    font-size: 14px;
-    color: #164d87;
-  }
-  & .compact-toggle {
-    display: none;
-  }
   & .compact-toggle[aria-pressed="true"] {
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -90,8 +73,7 @@ body[data-view="register"] #content:has(.timeline-heading) {
     & .item .newsroom .meta {
       font-size: 12px;
     }
-    & .timeline-panel summary.timeline-heading,
-    & .timeline-panel:not([open]) + .compact-toggle {
+    & .timeline-panel summary.timeline-heading {
       font-size: 13px;
     }
   }

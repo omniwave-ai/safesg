@@ -8,7 +8,7 @@ import { researchPage } from "../src/research.js";
 test("The timeline introduces the register without competing with the filtered count", () => {
   const intro = heading(records, release.through, []);
   assert.match(intro, /Singapore data breaches/);
-  assert.match(intro, /See whose data was exposed and what you can do/);
+  assert.match(intro, /See who may be affected.*Breach guide/);
   assert.doesNotMatch(intro, /incidents as of/);
   assert.doesNotMatch(intro, /records in the register|recent-summary/);
 });

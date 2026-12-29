@@ -49,7 +49,7 @@ try {
     });
     await p.goto(origin + "/?q=private");
     await p.waitForSelector(
-      ".timeline-heading + .switch .period[aria-pressed=true]",
+      ".tools .timeline-heading",
     );
     const consent = p.locator(".sg-consent input");
     assert.equal(await consent.isChecked(), false);

@@ -11,3 +11,9 @@ export async function followNavigation(page, selector, action = "click") {
   }
   await link[action]();
 }
+
+// The same range is a native picker on phones and a button group on desktop.
+export async function chooseRange(page, days) {
+  if (await page.isVisible("#range")) await page.selectOption("#range", String(days));
+  else await page.click('.period[data-h="' + days + '"]');
+}

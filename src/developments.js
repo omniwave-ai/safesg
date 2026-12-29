@@ -71,12 +71,12 @@ export function developments(rows, hosted, library, starter = false) {
       ? `<details class="older-news"><summary>${year} · ${items.length} ${items.length === 1 ? "development" : "developments"}</summary>${list}</details>`
       : list;
   }).join("");
-  const label = `Developments <span>${news.length}</span>`;
+  const label = `Updates <span>${news.length}</span>`;
   const teaser = `<a class="top-update" href="${href(latest.r)}"><b>Update · ${format(latest.date)}</b><span>${esc(latest.title)} →</span></a>`;
   if (starter)
-    return `<section class="bulletin"><details class="static-feed"><summary>Disclosures &nbsp; &nbsp; ${label}</summary>${roll}</details>${teaser}</section>`;
+    return `<section class="bulletin"><details class="static-feed"><summary>Latest reports &nbsp; &nbsp; ${label}</summary>${roll}</details>${teaser}</section>`;
   return `<section class="bulletin">
- <div class="desk-switch"><button type="button" aria-pressed="true" data-feed="new">Disclosures</button><button type="button" data-feed="updates" aria-pressed="false">${label}</button></div>
+ <div class="desk-switch"><button type="button" aria-pressed="true" data-feed="new">Latest reports</button><button type="button" data-feed="updates" aria-pressed="false">${label}</button></div>
  ${teaser}
  <div class="news-roll" hidden><p>Follow-ups to earlier reports</p>${roll}</div></section>`;
 }

@@ -1,5 +1,5 @@
 import {headline} from "../src/newsroom.js";
-import { followNavigation } from "./navigation-test.mjs";
+import { followNavigation, chooseRange } from "./navigation-test.mjs";
 // Exercise the hosted build in a closed browser context. No live requests.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -147,7 +147,7 @@ try {
           assert.equal(await link.count(), 1);
         }
         if (!await p.isVisible('#chart')) await p.click('.timeline-heading');
-        await p.click('.period[data-h="28"]');
+        await chooseRange(p, 28);
         assert(await p.isVisible('#chart'));
         await p.locator("#chart .day:enabled").first().click();
         assert.equal(await p.locator(".show-older").count(), 0);
@@ -170,7 +170,7 @@ try {
         }
       }
     }
-    await go("register?days=0", ".timeline-heading + .switch .period[aria-pressed=true]");
+    await go("register?days=0", ".tools .timeline-heading");
     assert.equal(await p.getAttribute(".period[aria-pressed=true]", "data-h"), "0");
     assert.equal(await p.locator(".scan-warning").isVisible(), false);
     assert.match(await p.innerText(".site-status"), /Checking/);
@@ -245,6 +245,7 @@ try {
       true,
     );
     await p.fill("#q", "lovebonito");
+    await p.press("#q", "Enter");
     if (
       ["2026-12-14.15", "2026-12-16.1", "2026-12-16.2"].includes(
         release.version,
@@ -268,7 +269,7 @@ try {
       await p.goBack();
       await p.waitForSelector("#rows .item");
     }
-    await p.click('.period[data-h="0"]');
+    await chooseRange(p, 0);
     mode = "delay";
     await rows.first().click();
     await p.waitForSelector(".load-message:visible");
@@ -453,7 +454,7 @@ try {
     await p.click(".compact-toggle");
     await p.click(".timeline-heading");
     assert(await p.isVisible("#chart"));
-    const search = p.getByRole("searchbox", { name: "Search by organisation or incident ID" });
+    const search = p.getByRole("combobox", { name: "Search organisations, incidents or IDs" });
     const inputTop = () =>
       search.evaluate((el) => el.getBoundingClientRect().top + scrollY);
     assert.equal(await search.count(), 1);
@@ -463,16 +464,16 @@ try {
         const chart = document.querySelector("#chart");
         const list = document.querySelector("#summary");
         return (
-          chart.getBoundingClientRect().bottom <=
-            el.getBoundingClientRect().top &&
           el.getBoundingClientRect().bottom <=
+            chart.getBoundingClientRect().top &&
+          chart.getBoundingClientRect().bottom <=
             list.getBoundingClientRect().top &&
-          chart.compareDocumentPosition(el) &
+          el.compareDocumentPosition(chart) &
             Node.DOCUMENT_POSITION_FOLLOWING &&
-          el.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING
+          chart.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING
         );
       }),
-      "Search should follow the chart and precede results in reading and tab order",
+      "Search should precede the chart and results in reading and tab order",
     );
     await search.scrollIntoViewIfNeeded();
     const top = await inputTop();
@@ -492,7 +493,7 @@ try {
     await p.click(".clear-empty");
     assert.equal(await search.inputValue(), "");
     assert(await p.isVisible("#rows .item"));
-    assert(await p.isVisible(".timeline-panel ~ .tools #q"));
+    assert(await p.isVisible(".tools .search-field #q"));
     const pilot = "https://breaches.01-digital.com/methodology/personal-harm";
     await go("method", ".harm-pilot");
     assert.equal(await p.getAttribute(".harm-pilot a", "href"), pilot);
