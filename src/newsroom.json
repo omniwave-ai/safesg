@@ -834,10 +834,11 @@
     "topic": "Email links"
   },
   "SG-2017": {
-    "revision": "5e60a186b428292eb722ffee77c7a47962ed5a614030f6c61e6f3e3557637678",
-    "headline": "Breach at file transfer provider exposes Singtel customer data",
-    "original": "File transfer provider breach exposed Singtel customer data",
-    "topic": "File transfer service"
+    "revision": "30244c79cb59e894531923d449f991cc1bdaf28195cbb709a9450a696db1e4ea",
+    "headline": "Singtel file transfer breach affected 163,370 people, PDPC found",
+    "original": "Singtel file transfer breach affected 163,370 people",
+    "topic": "File transfer service",
+    "decision": "PDPC finds Singtel met its duty to protect personal data in Accellion breach"
   },
   "SG-2018": {
     "revision": "aaafdf95b0a739b194bcd986e67659a708ae288e0cb898838025db2e60338c9e",
