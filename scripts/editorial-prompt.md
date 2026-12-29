@@ -41,3 +41,19 @@ For a later PDPC publication add decision as a standalone outcome headline. Iden
 Read all records in the profile together. For two or more incidents give each a distinct topic of at most 40 characters and keep one overview on one record in the group. Compare the systems, groups or consequences in a couple of plain sentences. Remove the overview if the profile returns to a single incident. Add noticeNote where staggered notices or different populations need explanation. The comparison uses verified discovery and first individual notice dates. Never substitute a regulator notification, infer that nobody was told, or give the organisation a score.
 
 Run npm run editorial -- --check and npm run build. Check the Developments tab, What changed citation, incident history link and organisation table on desktop and mobile. Confirm the newest fact appears once in the feed, the original disclosure date is unchanged and each comparison links to the correct case.
+
+## Write the reader’s account and explain each assessment
+
+Use the reader packet for the selected incident. Check the linked source, the research notes and the assessment together. Flag disagreements for research review. The evidence key changes when the notes, record, assessment or method changes. If the key is null, resolve the evidence review first. Never refresh a key without rereading the material. When sources distinguish the details in one subset, assess only that subset and explain the remaining gap separately. Combine branches with identical disclosures. A count of documents does not establish which identifiers each document contains.
+
+Keep the headline, deck, lead and advice in their existing fields. Use the headline for the main fact and the lead for what happened, who was affected and which details were at stake. Write advice a person could actually use. For an old case, date the original warning or explain what is still relevant. Avoid implying that an old incident is an active threat. Remove legacy why when adding reader.
+
+For every incident add a reader object inside its newsroom entry. Use the following fields.
+
+- evidence must match the packet after review. leadRefs lists one-based source numbers from reader.sources.
+- sections is a list of at least two objects with heading, text and refs. Give each section one job. Explain how the breach came to light, what investigators established and how it ended or what remains open. Keep individual paragraphs under 600 characters. Use the one-based numbers from the source list. Never renumber research data.
+- groups uses each exact group name from the packet as a key. Give each a distinct plain-English label. For a rated group supply why, describing how the exposed details together could affect a person. For an unrated group supply missing, identifying the exact information needed for assessment. Keep each explanation under 350 characters. Show a reported loss only where the evidence documents it.
+
+Do not type scores, bands or source markers into prose. The page derives them from the reviewed assessment. Separate the seriousness of harm from the likelihood of misuse. Never infer group membership from the overall count, a service name, or another group’s exposure. Distinguish an organisation’s compliance finding from what happened to individuals.
+
+If new evidence resolves a gap, amend the sourced research record and run the existing harm review and release process before rewriting the explanation. Preserve uncertainties when detail is missing. A reader draft cannot award a rating. Inspect both narrow and wide pages, including the links to the research notes, before publication.

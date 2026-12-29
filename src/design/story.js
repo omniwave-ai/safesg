@@ -81,17 +81,20 @@
     const scope = market?.querySelector(".scope-label");
     const figure = market?.querySelector("strong");
     const cite = market?.querySelector(".cite");
+    const estimate = root.querySelector(".reader-harm") && heading?.textContent === "Who may be affected" &&
+      figure?.textContent.match(/^About ([\d,]+) people may be affected$/);
+    const repeatedEstimate = estimate && intro.querySelector("h1").textContent.includes("may affect "+estimate[1]+" people");
     if (
       !scope || !figure || !cite ||
       market.children.length !== 2 ||
-      heading?.textContent !== "Who was affected"
+      (!repeatedEstimate && heading?.textContent !== "Who was affected")
     ) return;
     const normalize = (text) => text.toLowerCase().replaceAll(",", "")
       .replace(/\b(\d+)(?:\.(\d{1,6}))? million\b/g,
         (_, whole, fraction = "") => whole + fraction.padEnd(6, "0"));
     const headline = normalize(intro.querySelector("h1").textContent);
     const amount = normalize(figure.textContent);
-    if (!(" " + headline + " ").includes(" " + amount + " ")) return;
+    if (!repeatedEstimate && !(" " + headline + " ").includes(" " + amount + " ")) return;
     // The source number and geographic limit stay with the headline.
     // The cited numeric presentation remains available in the record notes.
     const notes = root.querySelector(".research-detail > summary");

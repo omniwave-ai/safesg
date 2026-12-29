@@ -114,7 +114,7 @@ const script = async (marks) =>
               name: "web-logos",
               setup(build) {
                 build.onLoad({filter:/newsroom\.json$/},({path})=>({
-                  contents:JSON.stringify(JSON.parse(read(path)),(k,v)=>k==="revision" || k==="original"?undefined:v),loader:"json"
+                  contents:JSON.stringify(JSON.parse(read(path)),(k,v)=>["revision","original","reader","lead","advice"].includes(k)?undefined:v),loader:"json"
                 }));
                 build.onLoad({ filter: /brands\.json$/ }, () => ({
                   contents: JSON.stringify(marks),
@@ -625,7 +625,18 @@ write(
     ),
   ),
 );
+// Keep full articles out of the timeline bundle. Static and offline pages
+// already contain their copy. The hosted reader fetches it on first use.
+const articles = JSON.stringify(Object.fromEntries(
+  Object.entries(JSON.parse(read("src/newsroom.json"))).map(
+    ([id, { lead, advice, reader }]) => [id, { lead, advice, reader }],
+  ),
+));
+const articlesHash = createHash("sha256").update(articles).digest("hex");
+fs.mkdirSync(dir+"ui",{recursive:true});
+write("ui/articles-" + articlesHash + ".json", articles);
 const web = {
+  articlesHash,
   notesHash,
   citations,
   harm,

@@ -115,6 +115,11 @@ export function detail(r, edition, records = [], citations = [], note = null, ma
     const text = showField ? `${esc(field)} [${n + 1}]` : `[${n + 1}]`;
     return ` <a class="cite" href="${esc(url)}" data-source="${n + 1}" aria-label="${esc(field)} evidence, source ${n + 1}, ${publisher}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   };
+  const reader = editorial(r).reader;
+  const references = (ids, field) => ids.map(i=>cite(r.sources[i-1].url,field)).join("");
+  const account = reader ? `<section class="case-notes">${reader.sections.map(s=>
+    `<h2>${esc(s.heading)}</h2><p>${esc(s.text)}${references(s.refs,s.heading)}</p>`).join("")}</section>`
+    : context(r,cite,note);
   const audience = audienceLine(r);
   const notices = relatedNotices(r, records);
   const listed = r.disclosed || g?.published;
@@ -163,13 +168,13 @@ export function detail(r, edition, records = [], citations = [], note = null, ma
  ${editorial(r).uncertainty ? '<p class="uncertain">'+esc(editorial(r).uncertainty)+'</p>' : ""}
  <h1>${esc(headline(r))}</h1>
  ${audience ? `<p class="audience">${esc(audience)}</p>` : ""}
- <p class=lead>${esc(editorial(r).lead || incidentLead(r, incidentIntro(r)))}</p>
+ <p class=lead>${esc(editorial(r).lead || incidentLead(r, incidentIntro(r)))}${reader?references(reader.leadRefs,"Lead"):""}</p>
  </div>
  ${followup(r,cite)}
  ${editorial(r).advice ? `<aside class="reader-action"><b>What you can do</b><p>${esc(editorial(r).advice)} <a href="#guide">See the breach guide →</a></p></aside>` : ""}
  <p class="view-profile"><a href="#organisations?id=${r.id}">View ${esc(r.organisation)}’s incident history →</a></p>
  ${profileDetail(r,cite)}
- ${context(r, cite, note)}
+ ${account}
  ${noticeInformation(r, cite)}
  ${noticeDetail(r, cite, edition)}
  ${chronology(r, cite)}
@@ -186,6 +191,7 @@ export function detail(r, edition, records = [], citations = [], note = null, ma
  ${history.size ? '<section class="source-history"><h3>Source history</h3>' + [...history].map(([dates, refs]) => "<p>" + (refs.length === r.sources.length ? "" : refs.join(" ") + " ") + dates + "</p>").join("") + "</section>" : ""}
  ${revisionHistory(r, cite)}
  ${assessmentDetail(r, cite)}
+ ${reader && note ? `<details><summary>Full research notes</summary>${context(r,cite,note)}</details>`:""}
  <dl>${[
    ["Sector", r.sector],
    ["Related services and names", r.related.join(", ")],

@@ -376,3 +376,35 @@ body .detail .record-tools {
 body .detail .record-tools + .research-detail {
   margin-top: 0;
 }
+
+body .ip-card .reader-harm {
+  margin: 20px 0 16px;
+  border-block: 1px solid #98aabd;
+  padding: 18px 0 15px;
+}
+body .ip-card .reader-harm:first-child {margin-top:0}
+.reader-harm :is(.harm-heading,.group-title) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px 12px;
+}
+body[data-view="incident"] .detail .reader-harm .harm-heading h2 {margin:0;font-size:21px;line-height:1.25}
+body .reader-harm .group-title b {font-size:16px;color:#102443;line-height:1.35}
+body .reader-harm .unrated {font-size:13px;font-weight:650;color:#58697e}
+.reader-group {padding:14px 0}
+.reader-group + .reader-group {border-top:1px solid #ced7e2}
+body[data-view="incident"] .detail .ip-card .reader-harm p {
+  font-size:16px;line-height:1.5;color:#2a4058;margin:6px 0 0;
+}
+body[data-view="incident"] .detail .ip-card .reader-harm .harm-scope {
+  font-size:14px;color:#53677a;
+}
+.reader-harm .harm-method {font-size:14px;font-weight:600;color:#175391}
+@media (max-width:870px) {
+  body[data-view="incident"] .detail .story-split .ip-card:has(.reader-harm) {
+    border-block:0; padding:0;
+  }
+  body .reader-harm .group-title {gap:6px 10px}
+}

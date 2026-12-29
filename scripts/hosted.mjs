@@ -277,6 +277,7 @@ try {
     mode = "mixed";
     await go(all[0].id, ".detail");
     await p.waitForSelector(".detail .case-notes .cite");
+    await p.waitForSelector(".detail .reader-harm .reader-group .cite");
     assert.equal(await p.textContent(".detail .record-id"), all[0].id);
     assert.match(await p.textContent(".citation-text"), new RegExp(all[0].id));
     mode = "";

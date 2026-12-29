@@ -64,6 +64,8 @@ export function timelineRow(r) {
   };
 }
 
+import { editorial } from "./newsroom.js";
+
 export function catalogue(payload) {
   const { release, checksums } = payload;
   const byId = new Map(payload.records.map((r) => [r.id, r]));
@@ -140,13 +142,22 @@ export function catalogue(payload) {
   }
   async function context(signal) {
     if (payload.notes || !payload.notesHash) return;
-    const supplement = await read(
-      "incident-context.json",
-      signal,
-      payload.notesHash,
-    );
+    const [supplement, articles] = await Promise.all([
+      read("incident-context.json", signal, payload.notesHash),
+      payload.articlesHash
+        ? read("ui/articles-" + payload.articlesHash + ".json", signal, payload.articlesHash)
+        : null,
+    ]);
     if (supplement.edition !== release.version || !supplement.notes)
       throw Error("Unexpected incident notes");
+    if (payload.articlesHash) {
+      if (!articles || payload.records.some(r => !articles[r.id]?.reader))
+        throw Error("Incomplete incident articles");
+      for (const row of payload.records) {
+        const { reader, lead, advice } = articles[row.id];
+        Object.assign(editorial(row), { reader, lead, advice });
+      }
+    }
     payload.notes = supplement.notes;
   }
   return { byId, record, complete, archive, base, context };

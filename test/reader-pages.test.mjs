@@ -247,7 +247,7 @@ test("Long accounts follow the evidence in editorial order and keep the source f
   const note = { ...a, facts };
   validateNotes([r], { [r.id]: note });
   const html = detail(r, release.version, [], [], note)
-    .split('class="case-notes"')[1]
+    .split('class="case-notes"').at(-1)
     .split("</section>")[0];
   assert.match(
     html,

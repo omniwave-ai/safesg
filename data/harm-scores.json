@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-29.1",
+  "basis_edition": "2026-12-29.2",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -587,7 +587,14 @@
           ]
         },
         {
-          "group": "People with health, identity or financial records",
+          "group": "People whose national identification numbers were copied",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People with health, insurance or financial information in the files",
           "score": null,
           "sources": [
             0
@@ -1138,7 +1145,14 @@
           ]
         },
         {
-          "group": "People with bank or transaction records",
+          "group": "Account holders whose names and bank account numbers were stolen",
+          "score": 75,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose transaction histories were stolen",
           "score": null,
           "sources": [
             0
@@ -2424,27 +2438,18 @@
       "revision": "586c1b6c202ae4a36591ee694dff10fe9ff617adcfb9aa9d644fdad5a3316028",
       "groups": [
         {
-          "group": "Kaki Bukit workshop customers",
-          "score": 85,
+          "group": "Kaki Bukit and Gul Circle customers whose identity numbers appeared online",
+          "score": 90,
           "sources": [
             0
           ]
         },
         {
-          "group": "Gul Circle workshop customers",
-          "score": null,
+          "group": "Vehicle owners named alongside their car details",
+          "score": 66,
           "sources": [
             0
-          ],
-          "gap": "details"
-        },
-        {
-          "group": "Owners linked to the separate vehicle database",
-          "score": null,
-          "sources": [
-            0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -2748,19 +2753,17 @@
         },
         {
           "group": "Holders identified only by an account number",
-          "score": null,
+          "score": 59,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         },
         {
           "group": "Holders with securities or dividend amounts exposed",
-          "score": null,
+          "score": 59,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -3039,12 +3042,11 @@
           ]
         },
         {
-          "group": "People who submitted feedback",
-          "score": null,
+          "group": "People who sent feedback to NHG",
+          "score": 57,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -4077,20 +4079,18 @@
           ]
         },
         {
-          "group": "Jobseekers with birth dates",
-          "score": null,
+          "group": "Jobseekers whose names and dates of birth were accessible",
+          "score": 55,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         },
         {
-          "group": "Jobseekers with salary information",
-          "score": null,
+          "group": "Jobseekers whose names and salary details were accessible",
+          "score": 64,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -4457,7 +4457,14 @@
           ]
         },
         {
-          "group": "People whose résumés were taken",
+          "group": "Jobseekers whose copied résumés included NRIC numbers",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Jobseekers whose copied résumés did not include NRIC numbers",
           "score": null,
           "sources": [
             0
@@ -5180,11 +5187,10 @@
         },
         {
           "group": "People listed by residential address alone",
-          "score": null,
+          "score": 51,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         },
         {
           "group": "People whose names, telephone numbers and home addresses appeared together",
@@ -5495,12 +5501,11 @@
       "revision": "c65339346a4d2d71fd60204525402e9d2909aee2a6c9cce58cdbc5895bc4277c",
       "groups": [
         {
-          "group": "Borrower identifiable in a photograph",
-          "score": null,
+          "group": "Borrower whose photograph went to another household",
+          "score": 53,
           "sources": [
             0
-          ],
-          "gap": "exposure"
+          ]
         }
       ]
     },
@@ -5820,11 +5825,10 @@
         },
         {
           "group": "Debt programme participants who shared completed questionnaires with all recipients",
-          "score": null,
+          "score": 59,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -5844,7 +5848,7 @@
           "sources": [
             0
           ],
-          "gap": "exposure"
+          "gap": "details"
         }
       ]
     },
@@ -7074,7 +7078,14 @@
       "revision": "7d8050dea7955cceac823a84b7d0cd4db537a7557560cadeba016a5597a8fc12",
       "groups": [
         {
-          "group": "Incoming, current and former employees whose personal information was taken",
+          "group": "Employees and applicants whose identity numbers were stolen",
+          "score": 85,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose salary, banking or medical screening details were in the stolen files",
           "score": null,
           "sources": [
             0,

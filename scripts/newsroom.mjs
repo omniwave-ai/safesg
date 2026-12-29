@@ -1,3 +1,4 @@
+import { validateReader } from "./reader-review.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import copy from "../src/newsroom.json" with { type: "json" };
@@ -29,6 +30,8 @@ export function checkNewsroom(records, through, entries = copy) {
     seen.add(e.headline);
     assert.equal(!!e.uncertainty, r.status === "Reported", message);
     checkDevelopments(r, e, message);
+    assert(e.reader, message);
+    validateReader(r, e);
     if (listingDate(r) >= shift(through, -27))
       assert(
         e.deck?.trim() && e.advice?.trim() && e.deck !== e.headline,

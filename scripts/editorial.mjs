@@ -1,10 +1,40 @@
+import { needsReaderReview, readerPacket } from "./reader-review.mjs";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { records, release } from "./load.mjs";
 import { checkNewsroom, followupBrief, profileIssues } from "./newsroom.mjs";
 import entries from "../src/newsroom.json" with { type: "json" };
 const args = process.argv.slice(2);
-if (args.includes("--check")) {
+if (args.includes("--coverage")) {
+  const queue = records
+    .map((r) => {
+      const { groups, evidence } = readerPacket(r);
+      const missing = groups.filter((g) => !g.band);
+      const state = !evidence
+        ? "stale"
+        : !missing.length
+          ? "complete"
+          : missing.length === groups.length
+            ? "unrated"
+            : "partial";
+      return {
+        id: r.id,
+        organisation: r.organisation,
+        status: r.status,
+        assessment: state,
+        copy: !entries[r.id]?.reader
+          ? "pending"
+          : needsReaderReview(r, entries[r.id])
+            ? "stale"
+            : "reviewed",
+        gaps: missing.map((g) => g.gap),
+        impact: r.impact,
+        date: r.disclosed || r.regulatory?.published,
+      };
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+  console.log(JSON.stringify(queue, null, 2));
+} else if (args.includes("--check")) {
   checkNewsroom(records, release.through);
   console.log(
     records.length +
@@ -22,7 +52,11 @@ if (args.includes("--check")) {
         rows.some((r) => args.includes(r.id)) ||
         (!args.length &&
           (profileIssues(rows).length ||
-            rows.some((r) => entries[r.id]?.revision !== hash(r)))),
+            rows.some(
+              (r) =>
+                entries[r.id]?.revision !== hash(r) ||
+                needsReaderReview(r, entries[r.id]),
+            ))),
     )
     .flat();
   if (args.length && !selected.length)
@@ -33,6 +67,7 @@ if (args.includes("--check")) {
         revision: hash(r),
         original: r.title,
         record: r,
+        reader: readerPacket(r),
         followups: followupBrief(r),
         profile: groups.get(r.organisation).map((row) => row.id),
         previous: entries[r.id] || null,
