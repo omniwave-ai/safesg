@@ -485,6 +485,7 @@ const notices =
   [
     "@fontsource-variable/public-sans/LICENSE",
     "@fontsource/jetbrains-mono/LICENSE",
+    "@fontsource/gelasio/LICENSE",
     "motion/LICENSE.md",
     "motion-utils/LICENSE.md",
     "motion-dom/LICENSE.md",

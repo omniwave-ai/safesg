@@ -5,6 +5,7 @@
   "dependencies": {
     "@babel/runtime": "^7.29.19",
     "@fontsource-variable/public-sans": "5.3.1",
+    "@fontsource/gelasio": "6.0.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@napi-rs/canvas": "1.2.1",
     "@untitled-ui/icons-react": "^0.1.4",
@@ -32,7 +33,8 @@
     "check:mobile": "node scripts/mobile.mjs",
     "check:pathways": "node scripts/check-pathways.mjs",
     "check:ux": "node scripts/timeline-ux.mjs",
-    "editorial": "node scripts/editorial.mjs"
+    "editorial": "node scripts/editorial.mjs",
+    "check:social": "node scripts/check-social.mjs"
   },
   "devDependencies": {
     "playwright": "^1.62.1",

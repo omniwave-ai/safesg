@@ -1,5 +1,6 @@
+import { incidentCovers } from "./incident-covers.mjs";
 import { markFor } from "../src/marks.js";
-import {headline,editorial} from "../src/newsroom.js";
+import { headline } from "../src/newsroom.js";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
@@ -89,6 +90,7 @@ export async function buildSocial(dir, records, logos, hubs = []) {
     }
     throw Error("Oversize social headline: " + value);
   }
+  const cover = await incidentCovers(ctx, icon, logos);
   async function draw(key, heading, name, date, label) {
     ctx.fillStyle = "white";
     ctx.fillRect(0, 0, 1200, 630);
@@ -137,6 +139,9 @@ export async function buildSocial(dir, records, logos, hubs = []) {
       "white",
     );
     ctx.textAlign = "left";
+    await save(key);
+  }
+  async function save(key) {
     const bytes = await c.encode("png");
     const file =
       "social/" +
@@ -159,15 +164,14 @@ export async function buildSocial(dir, records, logos, hubs = []) {
     await draw(hub.path.slice(1).replaceAll("/", "-"), hub.title, null, "breaches.01-digital.com", "Collections");
   for (const r of records) {
     const name = r.organisation;
-    await draw(
-      r.id,
+    await cover(
+      r,
       headline(r),
-      name,
       r.disclosed
         ? "Disclosed " + format(r.disclosed)
         : "PDPC publication · " + format(r.regulatory.published),
-      editorial(r).uncertainty || r.status,
     );
+    await save(r.id);
     const slug = "org-" + organisationSlug(name);
     if (!images.has(slug))
       await draw(

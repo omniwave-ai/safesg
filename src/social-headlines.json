@@ -1,0 +1,1758 @@
+{
+  "SG-0001": {
+    "headline": "Parking.sg breach reveals locations and times of 47,820 parking sessions",
+    "cover": "47,820 parking sessions exposed"
+  },
+  "SG-0002": {
+    "headline": "Sgcarmart resets passwords after breach of accounts shared with MyCarForum",
+    "cover": "Passwords reset after shared account breach"
+  },
+  "SG-0003": {
+    "headline": "Koufu Eat breach traced to backup kept by former app provider",
+    "cover": "Breach traced to a former provider’s backup"
+  },
+  "SG-0004": {
+    "headline": "Changi Airport Group says booking data for about 1.7 million passengers was stolen",
+    "cover": "Booking data stolen for about 1.7 million passengers"
+  },
+  "SG-0005": {
+    "headline": "Intruder accesses student and staff records at James Cook University Singapore",
+    "cover": "Intruder accessed student and staff records"
+  },
+  "SG-0006": {
+    "headline": "Scammers use real orders to target diners after Atlas Kitchen breach",
+    "cover": "Scammers used real orders to target diners"
+  },
+  "SG-0007": {
+    "headline": "The Assembly Place says intruder accessed its student housing website database",
+    "cover": "Intruder accessed student housing database"
+  },
+  "SG-0008": {
+    "headline": "Zero1 breach exposes subscribers’ NRIC numbers, addresses and birth dates",
+    "cover": "NRIC numbers, addresses and birth dates exposed"
+  },
+  "SG-0009": {
+    "headline": "UOB Kay Hian says data theft may affect 95,000 people",
+    "cover": "Data theft may affect 95,000 people"
+  },
+  "SG-0010": {
+    "headline": "Data stolen from Azalea affects about 87,000 investors and bondholders",
+    "cover": "About 87,000 investors and bondholders affected"
+  },
+  "SG-0011": {
+    "headline": "YMCA to contact more than 13,000 people after Youth For Causes portal intrusion",
+    "cover": "Over 13,000 people to be contacted"
+  },
+  "SG-0012": {
+    "headline": "Our Second Nature warns shoppers their sales records may have been accessed",
+    "cover": "Sales records may have been accessed"
+  },
+  "SG-0013": {
+    "headline": "AIC investigates possible exposure of care planning staff’s details",
+    "cover": "Staff details may have been exposed"
+  },
+  "SG-0014": {
+    "headline": "Dementia Singapore warns CARA app users their data may have been exposed",
+    "cover": "CARA app data may have been exposed"
+  },
+  "SG-0015": {
+    "headline": "Tappee school meal app breach exposes student and guardian details",
+    "cover": "Tappee breach exposed student and guardian data"
+  },
+  "SG-0016": {
+    "headline": "SPH Media says a series of attacks exposed personal data",
+    "cover": "Personal data exposed in multiple attacks"
+  },
+  "SG-0017": {
+    "headline": "Fullerton Health portal breach affects about 140,000 migrant worker care records",
+    "cover": "About 140,000 migrant worker care records affected"
+  },
+  "SG-0018": {
+    "headline": "M1 breach exposes subscribers’ NRIC or FIN numbers and contact details",
+    "cover": "ID numbers and contact details exposed"
+  },
+  "SG-0019": {
+    "headline": "Doctor Anywhere says breach exposed users’ personal information",
+    "cover": "Users’ personal information exposed"
+  },
+  "SG-0020": {
+    "headline": "Amadeus breach affects about 46,000 Singapore Airlines bookings",
+    "cover": "About 46,000 bookings affected by Amadeus breach"
+  },
+  "SG-0021": {
+    "headline": "MoneySmart breach exposes user data in Singapore and Hong Kong",
+    "cover": "User data exposed in Singapore and Hong Kong"
+  },
+  "SG-0022": {
+    "headline": "Alliance Medinet breach affects about 110,000 members after intruder uses valid login",
+    "cover": "About 110,000 members affected"
+  },
+  "SG-0023": {
+    "headline": "SIMBA breach exposes identity details of 23,549 customers",
+    "cover": "Identity details of 23,549 customers exposed"
+  },
+  "SG-0024": {
+    "headline": "National Cancer Centre Singapore invitation reveals 467 email addresses",
+    "cover": "Invitation exposed 467 email addresses"
+  },
+  "SG-0025": {
+    "headline": "MUIS confirms breach at payroll provider for mosques and madrasahs",
+    "cover": "Payroll provider for mosques and madrasahs breached"
+  },
+  "SG-0026": {
+    "headline": "Love, Bonito says breach affected customer accounts",
+    "cover": "Customer accounts affected by breach"
+  },
+  "SG-0027": {
+    "headline": "Breach at SLA contractor IBM affects about 70,000 people",
+    "cover": "IBM breach affected about 70,000 people"
+  },
+  "SG-0028": {
+    "headline": "Global Schools Group investigates unverified claims of student data theft",
+    "cover": "Student data theft claim under investigation"
+  },
+  "SG-0029": {
+    "headline": "Compromised LittleLives account gives access to PCF Sparkletots pupil system",
+    "cover": "Compromised login exposed pupil system"
+  },
+  "SG-0030": {
+    "headline": "Singapore Institute of Management confirms it was affected by Canvas breach",
+    "cover": "Canvas breach affected SIM"
+  },
+  "SG-0031": {
+    "headline": "Cycle & Carriage says intruder downloaded data on 147,110 people",
+    "cover": "Intruder downloaded data on 147,110 people"
+  },
+  "SG-0032": {
+    "headline": "Courts notified staff but left customers uninformed after ransomware attack",
+    "cover": "Staff told of attack, customers left uninformed"
+  },
+  "SG-0033": {
+    "headline": "Data stolen from Rajah & Tann may cover up to 143,756 people",
+    "cover": "Stolen data may cover up to 143,756 people"
+  },
+  "SG-0034": {
+    "headline": "Ransomware locks accounting firm KLP out of audit files",
+    "cover": "Ransomware blocked access to audit files"
+  },
+  "SG-0035": {
+    "headline": "Ransomware attack exposes Olam employees’ and job applicants’ data",
+    "cover": "Staff and job applicants’ data exposed"
+  },
+  "SG-0036": {
+    "headline": "Attacker deletes about 761 job applicants’ records at St Francis Methodist School",
+    "cover": "About 761 job applicants’ records deleted"
+  },
+  "SG-0037": {
+    "headline": "Ransomware encrypts files on 5,001 current and former Lian Beng employees",
+    "cover": "Ransomware encrypted records of 5,001 people"
+  },
+  "SG-0038": {
+    "headline": "Riverfront Residences owner receives two other owners’ details by email",
+    "cover": "Email exposed two other owners’ details"
+  },
+  "SG-0039": {
+    "headline": "SESAMi Singapore breach affects records held for two businesses",
+    "cover": "Records held for two businesses affected"
+  },
+  "SG-0040": {
+    "headline": "Air Sino-Euro booking system breach affects 336,759 people",
+    "cover": "Booking system breach affected 336,759 people"
+  },
+  "SG-0041": {
+    "headline": "Goldheart customer database published online",
+    "cover": "Customer database published online"
+  },
+  "SG-0042": {
+    "headline": "People Central breach affects employees’ children and emergency contacts",
+    "cover": "Breach affected children and emergency contacts"
+  },
+  "SG-0043": {
+    "headline": "April breach at Singapore Data Hub puts about 689,000 people’s details at risk",
+    "cover": "April breach put about 689,000 people’s details at risk"
+  },
+  "SG-0044": {
+    "headline": "June breach at Singapore Data Hub puts health records at risk",
+    "cover": "June breach put health records at risk"
+  },
+  "SG-0045": {
+    "headline": "Intruder downloads Swee Lee shoppers’ contact details from service provider",
+    "cover": "Intruder downloaded shoppers’ contact details"
+  },
+  "SG-0046": {
+    "headline": "Data of about 80,000 Chan Brothers customers stolen from booking system",
+    "cover": "Booking data stolen from shared system"
+  },
+  "SG-0047": {
+    "headline": "Secura register of 1,506 shareholders published after breach at voting services provider",
+    "cover": "Register of 1,506 shareholders published"
+  },
+  "SG-0048": {
+    "headline": "Drinkies.sg says data theft may affect about 38,000 people",
+    "cover": "Data theft may affect about 38,000 people"
+  },
+  "SG-0049": {
+    "headline": "MyRepublic says breach also affected 18,450 broadband-only customers",
+    "cover": "18,450 broadband-only customers also affected"
+  },
+  "SG-0050": {
+    "headline": "Seedly breach exposes balances and transactions of users who linked accounts",
+    "cover": "Linked accounts’ balances and transactions exposed"
+  },
+  "SG-0051": {
+    "headline": "Robinsons warns loyalty members their data may have been exposed in Yotpo breach",
+    "cover": "Loyalty data may have been exposed at Yotpo"
+  },
+  "SG-0052": {
+    "headline": "Beyond The Vines says Yotpo breach exposed Singapore shoppers’ email addresses",
+    "cover": "Yotpo breach exposed shoppers’ email addresses"
+  },
+  "SG-0053": {
+    "headline": "Ng Teng Fong General Hospital sacks employee over 2,341 unauthorised patient searches",
+    "cover": "Staff member fired over 2,341 patient searches"
+  },
+  "SG-0054": {
+    "headline": "Criminals use compromised Singpass accounts to change registered addresses",
+    "cover": "Criminals changed 71 registered addresses"
+  },
+  "SG-0055": {
+    "headline": "Intruder takes IKEA Singapore customer reviews and order details from Yotpo",
+    "cover": "Intruder took reviews and order details from Yotpo"
+  },
+  "SG-0056": {
+    "headline": "CapitaStar starts restoring balances after unauthorised voucher redemptions",
+    "cover": "Unauthorised voucher redemptions hit balances"
+  },
+  "SG-0057": {
+    "headline": "NHG Health breach exposes personal data of about 1.1 million people",
+    "cover": "About 1.1 million people’s data exposed"
+  },
+  "SG-0058": {
+    "headline": "Minmed says breach affected personal data from online consultations and screenings",
+    "cover": "Online consultation and screening data affected"
+  },
+  "SG-0059": {
+    "headline": "Travelite ransomware attack hits systems holding employee and customer data",
+    "cover": "Ransomware hit staff and customer systems"
+  },
+  "SG-0060": {
+    "headline": "Aspial investigates whether stolen app data includes customer records",
+    "cover": "Customer records may be among stolen app data"
+  },
+  "SG-0061": {
+    "headline": "Mustafa investigates reports that personal details were exposed",
+    "cover": "Reports of exposed personal data under investigation"
+  },
+  "SG-0062": {
+    "headline": "Rolex Singapore warns customers that intruder may have copied partial ID numbers",
+    "cover": "Intruder may have copied partial ID numbers"
+  },
+  "SG-0063": {
+    "headline": "MoneyMax investigates whether server intruder accessed personal data",
+    "cover": "Possible access to personal data under investigation"
+  },
+  "SG-0064": {
+    "headline": "iChange suspends services after intrusion into its databases",
+    "cover": "Services suspended after database intrusion"
+  },
+  "SG-0065": {
+    "headline": "Ransomware locks Axxis out of systems likely to contain personal data",
+    "cover": "Ransomware blocked access to systems"
+  },
+  "SG-0066": {
+    "headline": "Wego says intruder viewed hotel guests’ contact details and stay dates",
+    "cover": "Intruder viewed hotel guests’ details"
+  },
+  "SG-0067": {
+    "headline": "BHG shopper gains access to another member’s loyalty account",
+    "cover": "Shopper gained access to another loyalty account"
+  },
+  "SG-0068": {
+    "headline": "Cigna claims processor sends settlement letters to wrong members in January 2017",
+    "cover": "Claims letters sent to wrong members in 2017"
+  },
+  "SG-0069": {
+    "headline": "Cigna claims letters reach wrong members again in May 2018",
+    "cover": "Claims letters misdirected again in 2018"
+  },
+  "SG-0070": {
+    "headline": "NEC Asia Pacific sends print file to wrong vendor",
+    "cover": "Print file sent to the wrong vendor"
+  },
+  "SG-0071": {
+    "headline": "Royal Caribbean payment reminders reveal other passengers’ bookings",
+    "cover": "Payment reminders exposed other bookings"
+  },
+  "SG-0072": {
+    "headline": "MySingtel shows usage details to previous owners of recycled phone numbers",
+    "cover": "Recycled numbers exposed subscriber usage"
+  },
+  "SG-0073": {
+    "headline": "Giordano ransomware attack affects members and staff",
+    "cover": "Ransomware affected members and staff"
+  },
+  "SG-0074": {
+    "headline": "Intruders steal personal data from Aman Group",
+    "cover": "Intruders stole personal data"
+  },
+  "SG-0075": {
+    "headline": "Intruders steal data on 675 QCP Capital customers",
+    "cover": "Intruders stole data on 675 customers"
+  },
+  "SG-0076": {
+    "headline": "Sembcorp Marine breach exposes data of 25,925 people despite reasonable safeguards",
+    "cover": "Data of 25,925 people exposed"
+  },
+  "SG-0077": {
+    "headline": "Thye Hua Kwan website intrusion puts volunteers’ details at risk",
+    "cover": "Website intrusion put volunteers’ details at risk"
+  },
+  "SG-0078": {
+    "headline": "Attackers use staff logins to take over 17 Singtel subscriber accounts",
+    "cover": "Attackers accessed 17 subscriber accounts"
+  },
+  "SG-0079": {
+    "headline": "Intruders use credentials leaked elsewhere to access Carousell accounts",
+    "cover": "Leaked logins used to access accounts"
+  },
+  "SG-0080": {
+    "headline": "Nikkei says ransomware hit server that may hold customer data",
+    "cover": "Ransomware hit server that may hold customer data"
+  },
+  "SG-0081": {
+    "headline": "Endowus breach exposes client details and investment amounts",
+    "cover": "Client files exposed"
+  },
+  "SG-1018": {
+    "headline": "Bee Cheng Hiang marketing email reveals other recipients’ addresses",
+    "cover": "Marketing email revealed recipients’ addresses"
+  },
+  "SG-1283": {
+    "headline": "Attacker steals records of 894 X Star vehicle finance applicants",
+    "cover": "894 vehicle finance applicants’ records stolen"
+  },
+  "SG-1284": {
+    "headline": "DCS Card Centre breach affects 22,076 people",
+    "cover": "Breach affected 22,076 people"
+  },
+  "SG-1285": {
+    "headline": "Prosegur file server breach affects employee and contractor records",
+    "cover": "Staff and contractor records affected"
+  },
+  "SG-1286": {
+    "headline": "Intruder accesses files on 1,011 Grace Orchard School pupils and staff",
+    "cover": "Intruder accessed files on 1,011 pupils and staff"
+  },
+  "SG-1287": {
+    "headline": "Delugs shoppers redirected to fake checkout",
+    "cover": "Shoppers redirected to fake checkout"
+  },
+  "SG-1288": {
+    "headline": "Ransomware hits Bud Studio’s file server",
+    "cover": "Ransomware hit file server"
+  },
+  "SG-1289": {
+    "headline": "Ascentis customer records encrypted on database servers",
+    "cover": "Customer records encrypted on servers"
+  },
+  "SG-1290": {
+    "headline": "Intruder steals PSGourmet staff and customer data",
+    "cover": "Staff and customer data stolen"
+  },
+  "SG-1292": {
+    "headline": "Data theft at D’League affects 17,626 people",
+    "cover": "Data theft affected 17,626 people"
+  },
+  "SG-1293": {
+    "headline": "Former employees account for most records in Meisei HR breach",
+    "cover": "Most affected records belonged to former staff"
+  },
+  "SG-1294": {
+    "headline": "Attacker steals Rotary Engineering employee records",
+    "cover": "Attacker stole employee records"
+  },
+  "SG-1295": {
+    "headline": "Ransomware encrypts Kingsmen Creatives employee files",
+    "cover": "Ransomware encrypted staff files"
+  },
+  "SG-1296": {
+    "headline": "Algas Engineering ransomware attack exposes staff identity and bank records",
+    "cover": "Staff identity and bank records exposed"
+  },
+  "SG-1297": {
+    "headline": "Meinhardt breach puts about 3,000 employees’ records at risk",
+    "cover": "About 3,000 employees’ records at risk"
+  },
+  "SG-1298": {
+    "headline": "Stepup community platform data posted on Discord",
+    "cover": "Community platform data posted on Discord"
+  },
+  "SG-1301": {
+    "headline": "Ransomware encrypts Bridgetek employee and customer records",
+    "cover": "Staff and customer records encrypted"
+  },
+  "SG-1453": {
+    "headline": "Ransomware encrypts GMP recruitment files and their backups",
+    "cover": "Recruitment files and backups encrypted"
+  },
+  "SG-2001": {
+    "headline": "Standard Chartered private bank statements found on third party’s computer",
+    "cover": "Bank statements found on third party’s computer"
+  },
+  "SG-2002": {
+    "headline": "M1 website reveals 12 customers’ details during iPhone pre-orders",
+    "cover": "Pre-orders exposed 12 customers’ details"
+  },
+  "SG-2003": {
+    "headline": "Details of about 240 Nanyang Polytechnic alumni exposed online",
+    "cover": "About 240 alumni’s details exposed online"
+  },
+  "SG-2004": {
+    "headline": "MINDEF says data on 854 service personnel and employees was stolen",
+    "cover": "Data on 854 staff and service personnel stolen"
+  },
+  "SG-2005": {
+    "headline": "AXA says customer data was stolen from health portal",
+    "cover": "Customer data stolen from health portal"
+  },
+  "SG-2006": {
+    "headline": "oBike app reveals riders’ names and trip locations",
+    "cover": "Riders’ names and trip locations exposed"
+  },
+  "SG-2007": {
+    "headline": "Compromised HardwareZone forum account exposes member profiles",
+    "cover": "Compromised forum account exposed member profiles"
+  },
+  "SG-2008": {
+    "headline": "Attackers copy personal data of about 1.5 million SingHealth patients",
+    "cover": "Attackers copied about 1.5 million patients’ data"
+  },
+  "SG-2009": {
+    "headline": "SIAS discovers theft of members’ data dating back to 2013",
+    "cover": "Members’ data theft traced back to 2013"
+  },
+  "SG-2010": {
+    "headline": "Singapore HIV Registry leak exposes details of 14,200 people with HIV and 2,400 contacts",
+    "cover": "Leak affected 14,200 people with HIV and 2,400 contacts"
+  },
+  "SG-2011": {
+    "headline": "Singapore Red Cross website breach affects prospective blood donors",
+    "cover": "Website breach affected prospective blood donors"
+  },
+  "SG-2012": {
+    "headline": "Sephora alerts online shoppers in Singapore and overseas to data breach",
+    "cover": "Online shoppers alerted to breach"
+  },
+  "SG-2013": {
+    "headline": "IKEA Singapore marketing email reveals 410 customers’ email addresses",
+    "cover": "Email exposed 410 customers’ addresses"
+  },
+  "SG-2014": {
+    "headline": "Call centre staff access Singtel business customers’ phone records",
+    "cover": "Call centre staff accessed phone records"
+  },
+  "SG-2015": {
+    "headline": "Razer customer orders left accessible online",
+    "cover": "Customer orders left accessible online"
+  },
+  "SG-2016": {
+    "headline": "Courts promotional email takes shoppers to another member’s details",
+    "cover": "Email linked to another member’s details"
+  },
+  "SG-2017": {
+    "headline": "Singtel file transfer breach affected 163,370 people, PDPC found",
+    "cover": "Attackers stole 9,921 files"
+  },
+  "SG-2018": {
+    "headline": "SITA breach affects Singapore Airlines frequent flyers",
+    "cover": "SITA breach affected frequent flyers"
+  },
+  "SG-2019": {
+    "headline": "Former UOB officer jailed for giving customer details to scammer",
+    "cover": "Ex-officer jailed for passing data to scammer"
+  },
+  "SG-2020": {
+    "headline": "StarHub finds customers’ personal information online",
+    "cover": "Customers’ personal data found online"
+  },
+  "SG-2021": {
+    "headline": "Ransomware attack affects patient records at Eye & Retina Surgeons",
+    "cover": "Ransomware affected patient records"
+  },
+  "SG-2022": {
+    "headline": "MyRepublic subscribers’ identity documents stolen from cloud storage",
+    "cover": "ID documents stolen from cloud storage"
+  },
+  "SG-2023": {
+    "headline": "Breach at appointment provider affects Fullerton Health customers",
+    "cover": "Appointment provider breach affected customers"
+  },
+  "SG-2024": {
+    "headline": "Starbucks Singapore customer database compromised at service provider",
+    "cover": "Customer database breached at provider"
+  },
+  "SG-2025": {
+    "headline": "Regional breach exposes Shangri-La hotel guests’ details",
+    "cover": "Regional breach exposed hotel guests’ details"
+  },
+  "SG-2026": {
+    "headline": "Intruders take Marina Bay Sands rewards programme data",
+    "cover": "Rewards programme data stolen"
+  },
+  "SG-2027": {
+    "headline": "Mobile Guardian portal exposes parents’ and school staff’s details",
+    "cover": "Parent and staff details exposed"
+  },
+  "SG-2028": {
+    "headline": "R&B Tea warns members of unauthorised access to customer system",
+    "cover": "Customer system accessed without permission"
+  },
+  "SG-2029": {
+    "headline": "Intruder accesses Chicha San Chen rewards programme server",
+    "cover": "Intruder accessed rewards server"
+  },
+  "SG-2030": {
+    "headline": "Ransomware hits HomeTeamNS servers holding staff and vehicle records",
+    "cover": "Ransomware hit staff and vehicle records"
+  },
+  "SG-2031": {
+    "headline": "Toppan Next Tech breach affects bank and police correspondence",
+    "cover": "Bank and police correspondence affected"
+  },
+  "SG-2032": {
+    "headline": "Three Singpass accounts used to file six fraudulent work permit applications",
+    "cover": "Three Singpass accounts used for permit fraud"
+  },
+  "SG-2033": {
+    "headline": "Student devices wiped remotely in August Mobile Guardian attack",
+    "cover": "Attackers wiped student devices remotely"
+  },
+  "SG-3072": {
+    "headline": "Former Executive Coach International employee’s details shared in group chat",
+    "cover": "Former employee’s details shared in chat"
+  },
+  "SG-3073": {
+    "headline": "Jump Rope email to Singapore schools identifies two people",
+    "cover": "Email to schools identified two people"
+  },
+  "SG-3074": {
+    "headline": "M Stars Movers publishes customer’s home address in Facebook reply",
+    "cover": "Facebook reply exposed home address"
+  },
+  "SG-3075": {
+    "headline": "Universal Travel shares passenger list with four customers",
+    "cover": "Passenger list shared with four customers"
+  },
+  "SG-3076": {
+    "headline": "Spring College posts children’s details on Facebook to promote courses",
+    "cover": "Children’s details posted on Facebook"
+  },
+  "SG-3077": {
+    "headline": "YesTuition publishes tutors’ details without permission",
+    "cover": "Tutors’ details posted without permission"
+  },
+  "SG-3081": {
+    "headline": "K Box and IT provider fined S$60,000 in total over membership data breach",
+    "cover": "Club and IT provider fined S$60,000 in total"
+  },
+  "SG-3082": {
+    "headline": "Social Metric customer data exposed on public websites",
+    "cover": "Customer data exposed on public sites"
+  },
+  "SG-3083": {
+    "headline": "AIG prints wrong fax number on accident insurance renewal notices",
+    "cover": "Wrong fax number on renewal notices"
+  },
+  "SG-3084": {
+    "headline": "Part of Asia-Pacific Star passenger list discarded at airport gate",
+    "cover": "Passenger list discarded at airport gate"
+  },
+  "SG-3085": {
+    "headline": "Aviva underwriting letters reveal policyholders’ details",
+    "cover": "Letters exposed policyholders’ details"
+  },
+  "SG-3086": {
+    "headline": "Aviva correspondence exposes family’s insurance details",
+    "cover": "Letters exposed family’s insurance details"
+  },
+  "SG-3087": {
+    "headline": "Challenger mailing reveals ValueClub members’ information",
+    "cover": "Mailing exposed ValueClub members’ details"
+  },
+  "SG-3088": {
+    "headline": "Club the Chambers displays copies of identity documents at gaming centre",
+    "cover": "ID copies displayed at gaming centre"
+  },
+  "SG-3089": {
+    "headline": "ComGateway users can see other customers’ shipping details",
+    "cover": "Users saw other customers’ shipping details"
+  },
+  "SG-3090": {
+    "headline": "DataPost delivers bank statements to wrong customer",
+    "cover": "Bank statements sent to wrong customer"
+  },
+  "SG-3093": {
+    "headline": "Ripple Tea customers’ contact and account details appear online",
+    "cover": "Contact and account details appeared online"
+  },
+  "SG-3096": {
+    "headline": "Funding Societies members’ details left accessible on financing platform",
+    "cover": "Member details left accessible online"
+  },
+  "SG-3097": {
+    "headline": "Furnituremart customer receives another person’s invoice",
+    "cover": "Customer received another person’s invoice"
+  },
+  "SG-3098": {
+    "headline": "DiCAPac warranty registrations reveal customers’ home addresses",
+    "cover": "Warranty forms revealed home addresses"
+  },
+  "SG-3099": {
+    "headline": "GrabHitch drivers can read each other’s suspension appeals",
+    "cover": "Drivers could read others’ suspension appeals"
+  },
+  "SG-3100": {
+    "headline": "GrabHitch drivers share passenger details on social media",
+    "cover": "Drivers shared passenger data on social media"
+  },
+  "SG-3101": {
+    "headline": "GrabCar marketing emails expose 120,747 customers’ details",
+    "cover": "Emails exposed 120,747 customers’ details"
+  },
+  "SG-3102": {
+    "headline": "Hazel Florist uses old order forms to pack gift hamper",
+    "cover": "Old order forms used to pack gift hamper"
+  },
+  "SG-3104": {
+    "headline": "InfoCorp online registration exposes participants’ details",
+    "cover": "Online sign-up exposed participants’ details"
+  },
+  "SG-3105": {
+    "headline": "ISCA sends exam candidates’ details to wrong person",
+    "cover": "Exam candidates’ details sent to wrong person"
+  },
+  "SG-3106": {
+    "headline": "Institution of Engineers members’ IDs, passwords and phone numbers posted online",
+    "cover": "Member IDs and passwords posted online"
+  },
+  "SG-3107": {
+    "headline": "Zalora shows shopper another customer’s account",
+    "cover": "Shopper saw another customer’s account"
+  },
+  "SG-3111": {
+    "headline": "School records accessed and altered without permission at Ncode",
+    "cover": "School records altered without permission"
+  },
+  "SG-3115": {
+    "headline": "Singapore Computer Society emails sign-up list to all participants",
+    "cover": "Sign-up list emailed to all participants"
+  },
+  "SG-3117": {
+    "headline": "Taekwondo championship website exposes students’ identity numbers",
+    "cover": "Sports website exposed student ID numbers"
+  },
+  "SG-3118": {
+    "headline": "Reused paper at SLF Green Maid Agency reveals at least nine people’s identity details",
+    "cover": "Reused paper exposed at least nine people’s IDs"
+  },
+  "SG-3120": {
+    "headline": "Ransomware encrypts Southaven Boutique customer data",
+    "cover": "Ransomware encrypted customer data"
+  },
+  "SG-3122": {
+    "headline": "Singtel customer’s details appear in other users’ accounts",
+    "cover": "Customer details appeared in other accounts"
+  },
+  "SG-3124": {
+    "headline": "NUS orientation volunteers’ details visible to anyone with a link",
+    "cover": "Volunteers’ details open to anyone with link"
+  },
+  "SG-3125": {
+    "headline": "Toh-Shi printing error affects CDP records",
+    "cover": "Printing error affected CDP records"
+  },
+  "SG-3126": {
+    "headline": "Toh-Shi printing process exposes Aviva records",
+    "cover": "Printing process exposed Aviva records"
+  },
+  "SG-3127": {
+    "headline": "WTS customers’ vehicle repair records turn up in web searches",
+    "cover": "Vehicle repair records in search results"
+  },
+  "SG-3128": {
+    "headline": "AIA shares policyholder’s bank details in request for medical report",
+    "cover": "Medical report request exposed bank details"
+  },
+  "SG-3136": {
+    "headline": "Amicus Solutions sells personal information to financial consultant",
+    "cover": "Personal data sold to financial consultant"
+  },
+  "SG-3137": {
+    "headline": "Skinny’s Lounge replays karaoke room footage on public screen",
+    "cover": "Karaoke footage replayed on public screen"
+  },
+  "SG-3138": {
+    "headline": "Big Bubble Centre posts former employee’s and friend’s personal details",
+    "cover": "Former employee’s and friend’s details posted"
+  },
+  "SG-3139": {
+    "headline": "Greatearth worksite display reveals crane operators’ details",
+    "cover": "Worksite display exposed operators’ details"
+  },
+  "SG-3140": {
+    "headline": "H3 Leasing posts scan of customer’s NRIC on Facebook",
+    "cover": "Customer’s NRIC posted on Facebook"
+  },
+  "SG-3143": {
+    "headline": "Renovation customers’ data stolen from Stylez test database",
+    "cover": "Customer data stolen from test database"
+  },
+  "SG-3149": {
+    "headline": "Global Outsource warranty portal exposes customer details",
+    "cover": "Warranty portal exposed customer details"
+  },
+  "SG-3153": {
+    "headline": "Security contractor shares footage from Marina Bay Residences lobby",
+    "cover": "Security contractor shared lobby footage"
+  },
+  "SG-3154": {
+    "headline": "Mall security footage circulated without permission at MCST 4375",
+    "cover": "Mall footage shared without permission"
+  },
+  "SG-3158": {
+    "headline": "Larsen & Toubro sample forms reveal past job applicants’ details",
+    "cover": "Sample forms exposed past applicants’ details"
+  },
+  "SG-3165": {
+    "headline": "Phishing emails sent from Tanah Merah Country Club mailbox",
+    "cover": "Phishing emails sent from club mailbox"
+  },
+  "SG-3167": {
+    "headline": "Actstitude job applications left accessible online",
+    "cover": "Job applications left accessible online"
+  },
+  "SG-3172": {
+    "headline": "Avant employee shares nine phone numbers while tracing two parcels",
+    "cover": "Parcel search exposed nine phone numbers"
+  },
+  "SG-3173": {
+    "headline": "AXA sends customer an internal document about 87 other policyholders",
+    "cover": "Customer received 87 policyholders’ details"
+  },
+  "SG-3174": {
+    "headline": "Barnacles restaurant bookings left accessible online",
+    "cover": "Restaurant bookings left accessible online"
+  },
+  "SG-3175": {
+    "headline": "BLS appointment website reveals customers’ booking details",
+    "cover": "Appointment site exposed booking details"
+  },
+  "SG-3178": {
+    "headline": "Typeform breach puts 106 CampVision survey respondents’ data at risk",
+    "cover": "Typeform breach put 106 people’s data at risk"
+  },
+  "SG-3179": {
+    "headline": "Carousell chat reveals users’ details to sellers",
+    "cover": "Chat revealed users’ details to sellers"
+  },
+  "SG-3180": {
+    "headline": "CDP sends dividend cheques to outdated addresses",
+    "cover": "Dividend cheques sent to outdated addresses"
+  },
+  "SG-3181": {
+    "headline": "CDP notices show other account holders’ details",
+    "cover": "Notices showed other account holders’ details"
+  },
+  "SG-3184": {
+    "headline": "ChampionTutor website breach affects student records",
+    "cover": "Website breach affected student records"
+  },
+  "SG-3185": {
+    "headline": "Chan Brothers customers’ details appear in search results",
+    "cover": "Customer details appeared in search results"
+  },
+  "SG-3187": {
+    "headline": "Civil Service Club directory links members’ photos to identity numbers",
+    "cover": "Directory linked photos to ID numbers"
+  },
+  "SG-3189": {
+    "headline": "RedDoorz database with nearly 5.9 million customer records copied",
+    "cover": "Nearly 5.9 million customer records copied"
+  },
+  "SG-3194": {
+    "headline": "Crawfort loan records for 5,421 customers offered for sale",
+    "cover": "5,421 customers’ loan records offered for sale"
+  },
+  "SG-3199": {
+    "headline": "ERGO insurance intermediaries see other policyholders’ information",
+    "cover": "Agents saw other policyholders’ details"
+  },
+  "SG-3204": {
+    "headline": "Friends Provident customers and advisers download other policyholders’ reports",
+    "cover": "Users downloaded other policyholders’ reports"
+  },
+  "SG-3206": {
+    "headline": "FWD sends 42 letters about 71 people to wrong addresses",
+    "cover": "42 letters sent to wrong addresses"
+  },
+  "SG-3207": {
+    "headline": "Data taken from GeniusU test system",
+    "cover": "Data taken from test system"
+  },
+  "SG-3210": {
+    "headline": "GrabHitch app exposes driver and passenger profiles",
+    "cover": "App exposed driver and passenger profiles"
+  },
+  "SG-3217": {
+    "headline": "i-vic emails three work trial participants’ details to nine other people",
+    "cover": "Work trial details emailed to nine others"
+  },
+  "SG-3218": {
+    "headline": "ActiveSG users see other people’s names and identity numbers",
+    "cover": "Users saw other people’s ID numbers"
+  },
+  "SG-3219": {
+    "headline": "ITMA study trip email exposes 28 delegates’ passport numbers",
+    "cover": "28 delegates’ passport numbers exposed"
+  },
+  "SG-3220": {
+    "headline": "Jean Yip Salon staff details left accessible online",
+    "cover": "Staff details left accessible online"
+  },
+  "SG-3223": {
+    "headline": "L’Oréal Singapore website exposes seven people’s details",
+    "cover": "Website exposed seven people’s details"
+  },
+  "SG-3225": {
+    "headline": "Love, Bonito breach exposes 744 customers’ card details in 2019",
+    "cover": "744 customers’ card details exposed in 2019"
+  },
+  "SG-3230": {
+    "headline": "MRI Diagnostics exposes personal information online",
+    "cover": "Personal information exposed online"
+  },
+  "SG-3232": {
+    "headline": "NHG list of doctors and members of the public turns up in Google search",
+    "cover": "List of doctors and others in Google results"
+  },
+  "SG-3233": {
+    "headline": "Ninja Logistics tracking page exposes customers’ details",
+    "cover": "Tracking page exposed customers’ details"
+  },
+  "SG-3234": {
+    "headline": "Student applications exposed on North London Collegiate School Singapore website",
+    "cover": "Student applications exposed online"
+  },
+  "SG-3236": {
+    "headline": "NTUC Income website replies include other people’s files",
+    "cover": "Website replies included other people’s files"
+  },
+  "SG-3237": {
+    "headline": "NTUC Income customers receive other people’s policy letters",
+    "cover": "Customers received others’ policy letters"
+  },
+  "SG-3238": {
+    "headline": "Option Gift software change exposes data of up to 426 people",
+    "cover": "Software change exposed up to 426 people’s data"
+  },
+  "SG-3242": {
+    "headline": "Ransomware locks PeopleSearch out of payroll records",
+    "cover": "Ransomware blocked access to payroll records"
+  },
+  "SG-3245": {
+    "headline": "Copy of old RedMart database affects about 899,000 people",
+    "cover": "Old database copy affected about 899,000 people"
+  },
+  "SG-3247": {
+    "headline": "Attacker deletes receipt records affecting 6,004 Royal Caribbean customers",
+    "cover": "Receipt records deleted for 6,004 customers"
+  },
+  "SG-3249": {
+    "headline": "SAP Asia sends former employees other people’s payslips",
+    "cover": "Former staff received others’ payslips"
+  },
+  "SG-3252": {
+    "headline": "Records of 808,201 blood donors left publicly accessible on HSA vendor’s server",
+    "cover": "808,201 blood donors’ records left public"
+  },
+  "SG-3253": {
+    "headline": "Security Masters employee uses building visitors’ phone numbers",
+    "cover": "Employee used visitors’ phone numbers"
+  },
+  "SG-3254": {
+    "headline": "Sendtech cloud account breach affects customers, contractors and staff",
+    "cover": "Cloud breach affected customers and staff"
+  },
+  "SG-3255": {
+    "headline": "Ransomware hits Seriously Keto server holding personal data",
+    "cover": "Ransomware hit server holding personal data"
+  },
+  "SG-3257": {
+    "headline": "Singapore Accountancy Commission qualification records accessed without permission",
+    "cover": "Qualification records accessed without permission"
+  },
+  "SG-3259": {
+    "headline": "Singapore Medical Association emails forwarded to outside account without permission",
+    "cover": "Emails forwarded outside without permission"
+  },
+  "SG-3261": {
+    "headline": "My Singtel users can see other subscribers’ account details",
+    "cover": "App exposed other subscribers’ details"
+  },
+  "SG-3263": {
+    "headline": "SME Motor customer details appear on back of invoice",
+    "cover": "Customer details on back of invoice"
+  },
+  "SG-3267": {
+    "headline": "SSA Group course registrations visible online",
+    "cover": "Course registrations visible online"
+  },
+  "SG-3269": {
+    "headline": "Defence personnel records accessed without permission at ST Logistics",
+    "cover": "Defence records accessed without permission"
+  },
+  "SG-3270": {
+    "headline": "Tan Tock Seng Hospital sends appointment notices to wrong addresses",
+    "cover": "Appointment notices sent to wrong addresses"
+  },
+  "SG-3273": {
+    "headline": "Thermomix order file reveals 178 shoppers’ details",
+    "cover": "Order file revealed 178 shoppers’ details"
+  },
+  "SG-3275": {
+    "headline": "Intruder accesses National Kidney Foundation mailbox",
+    "cover": "Intruder accessed mailbox"
+  },
+  "SG-3276": {
+    "headline": "Thomson Medical visitor health declaration portal exposes personal data",
+    "cover": "Visitor portal exposed personal data"
+  },
+  "SG-3279": {
+    "headline": "Ransomware locks Trinity Christian Centre out of church databases",
+    "cover": "Ransomware blocked access to church databases"
+  },
+  "SG-3280": {
+    "headline": "Intruder accesses Tripartite Alliance customer database",
+    "cover": "Intruder accessed customer database"
+  },
+  "SG-3283": {
+    "headline": "Ransomware encrypts records of about 8,500 people at Vimalakirti Buddhist Centre",
+    "cover": "About 8,500 people’s records encrypted"
+  },
+  "SG-3287": {
+    "headline": "Zero1 invoices reach wrong customers",
+    "cover": "Invoices sent to wrong customers"
+  },
+  "SG-3298": {
+    "headline": "Customer information stolen in Absolute Telecom ransomware attack",
+    "cover": "Customer data stolen in ransomware attack"
+  },
+  "SG-3299": {
+    "headline": "Ransomware attack at AEM Holdings affects personal data",
+    "cover": "Ransomware affected personal data"
+  },
+  "SG-3300": {
+    "headline": "Aerospec staff and job applicant files taken and deleted",
+    "cover": "Staff and applicant files taken and deleted"
+  },
+  "SG-3302": {
+    "headline": "Ransomware disrupts access to Ardent IT customer systems",
+    "cover": "Ransomware disrupted customer systems"
+  },
+  "SG-3304": {
+    "headline": "Server deletion affects Asia Petworld customer and employee records",
+    "cover": "Server deletion affected staff and customers"
+  },
+  "SG-3305": {
+    "headline": "Assisi Hospice sends patient information to wrong recipient",
+    "cover": "Patient information sent to wrong recipient"
+  },
+  "SG-3306": {
+    "headline": "Former Australian International School employee retains access to student files",
+    "cover": "Former employee kept access to student files"
+  },
+  "SG-3309": {
+    "headline": "BIIPMI loses trainee records after ransomware attack",
+    "cover": "Trainee records lost after ransomware attack"
+  },
+  "SG-3312": {
+    "headline": "Ransomware hits files across Bukit Sembawang group",
+    "cover": "Ransomware hit files across group"
+  },
+  "SG-3313": {
+    "headline": "CMR staff files encrypted after unauthorised access",
+    "cover": "Staff files encrypted after intrusion"
+  },
+  "SG-3314": {
+    "headline": "Files stolen in ransomware attack on C. Melchers Singapore",
+    "cover": "Files stolen in ransomware attack"
+  },
+  "SG-3315": {
+    "headline": "Cantley LifeCare customer file appears in online searches",
+    "cover": "Customer file appeared in search results"
+  },
+  "SG-3316": {
+    "headline": "Thieves take data from Citizen Watches’ regional membership database",
+    "cover": "Regional membership data stolen"
+  },
+  "SG-3317": {
+    "headline": "Ransomware hits Coca-Cola Singapore systems and backups",
+    "cover": "Ransomware hit systems and backups"
+  },
+  "SG-3318": {
+    "headline": "Commonwealth Capital staff, contractor and tenant data stolen",
+    "cover": "Staff, contractor and tenant data stolen"
+  },
+  "SG-3323": {
+    "headline": "Files containing DiMuto staff and business contacts’ details taken",
+    "cover": "Staff and business contact details taken"
+  },
+  "SG-3326": {
+    "headline": "e2i contact centre email accounts expose personal information",
+    "cover": "Call centre emails exposed personal data"
+  },
+  "SG-3327": {
+    "headline": "Phishing attack at Equity Solution affects identity and financial records",
+    "cover": "Phishing affected ID and financial records"
+  },
+  "SG-3328": {
+    "headline": "Phishing emails reveal use of fire safety association members’ identity numbers",
+    "cover": "Phishing emails used members’ ID numbers"
+  },
+  "SG-3329": {
+    "headline": "Flex-Solver order records accessed without permission",
+    "cover": "Order records accessed without permission"
+  },
+  "SG-3330": {
+    "headline": "Personal data stolen and encrypted at Focus Adventure",
+    "cover": "Personal data stolen and encrypted"
+  },
+  "SG-3331": {
+    "headline": "Fujioh online warranty service exposes customer data",
+    "cover": "Warranty service exposed customer data"
+  },
+  "SG-3332": {
+    "headline": "Geodis logistics data stolen in ransomware attack",
+    "cover": "Logistics data stolen in ransomware attack"
+  },
+  "SG-3333": {
+    "headline": "Giveback Coffee order spreadsheets left open to public",
+    "cover": "Order spreadsheets left open to public"
+  },
+  "SG-3336": {
+    "headline": "Ransomware hits Hiap Seng Engineering payroll records",
+    "cover": "Ransomware hit payroll records"
+  },
+  "SG-3337": {
+    "headline": "Ransomware encrypts HSL Constructor staff records",
+    "cover": "Ransomware encrypted staff records"
+  },
+  "SG-3338": {
+    "headline": "KitchenPal user data deleted from test server",
+    "cover": "User data deleted from test server"
+  },
+  "SG-3339": {
+    "headline": "Inmagine Lab website data taken in March 2020",
+    "cover": "Website data taken in March 2020"
+  },
+  "SG-3340": {
+    "headline": "J Rental Centre customers can see each other’s identity documents",
+    "cover": "Customers saw each other’s ID documents"
+  },
+  "SG-3341": {
+    "headline": "Japalang customer and staff records encrypted",
+    "cover": "Customer and staff records encrypted"
+  },
+  "SG-3342": {
+    "headline": "Intruder accesses five Jet Aviation email accounts",
+    "cover": "Intruder accessed five email accounts"
+  },
+  "SG-3343": {
+    "headline": "JLegal jobseeker files accessed and deleted",
+    "cover": "Jobseeker files accessed and deleted"
+  },
+  "SG-3344": {
+    "headline": "Phishing attack gives intruder access to JT Legal files",
+    "cover": "Phishing gave intruder access to files"
+  },
+  "SG-3345": {
+    "headline": "J&W warranty registration forms visible online",
+    "cover": "Warranty forms visible online"
+  },
+  "SG-3348": {
+    "headline": "Kleen-Pak employee documents appear online",
+    "cover": "Employee documents appeared online"
+  },
+  "SG-3349": {
+    "headline": "Intruder takes data and encrypts files at Kumon",
+    "cover": "Intruder took data and encrypted files"
+  },
+  "SG-3351": {
+    "headline": "Ransomware hits Low Keng Huat company files",
+    "cover": "Ransomware hit company files"
+  },
+  "SG-3352": {
+    "headline": "Intruder encrypts Malca-Amit employee and customer files",
+    "cover": "Staff and customer files encrypted"
+  },
+  "SG-3353": {
+    "headline": "Manulife Singapore adviser loses unencrypted drive with files on 104 people",
+    "cover": "Adviser lost drive with files on 104 people"
+  },
+  "SG-3355": {
+    "headline": "Intruder steals records of Megachem staff and service providers",
+    "cover": "Staff and service provider records stolen"
+  },
+  "SG-3358": {
+    "headline": "Methodist Welfare Services loses access to residents’ vaccination records",
+    "cover": "Access to vaccination records lost"
+  },
+  "SG-3359": {
+    "headline": "Accidental folder sharing exposes Metropolis Security files online",
+    "cover": "Folder sharing exposed files online"
+  },
+  "SG-3360": {
+    "headline": "Public link reveals information about MindChamps Preschool app users",
+    "cover": "Public link exposed app users’ details"
+  },
+  "SG-3361": {
+    "headline": "MISC Group customer transactions exposed",
+    "cover": "Customer transactions exposed"
+  },
+  "SG-3362": {
+    "headline": "Moncler customer purchase records stolen in ransomware attack",
+    "cover": "Customer purchase records stolen"
+  },
+  "SG-3363": {
+    "headline": "Murata Machinery Singapore records encrypted",
+    "cover": "Records encrypted"
+  },
+  "SG-3365": {
+    "headline": "Ransomware hits shared Nippon Express logistics systems",
+    "cover": "Ransomware hit shared logistics systems"
+  },
+  "SG-3366": {
+    "headline": "Personal details from Nippon Paint file appear online",
+    "cover": "Personal details from file appeared online"
+  },
+  "SG-3367": {
+    "headline": "Email addresses used for Noel Gifts order confirmations stolen",
+    "cover": "Order confirmation email addresses stolen"
+  },
+  "SG-3368": {
+    "headline": "Retailer OG’s customer database copied",
+    "cover": "Customer database copied"
+  },
+  "SG-3370": {
+    "headline": "Ransomware encrypts Orchid Hotel records",
+    "cover": "Ransomware encrypted hotel records"
+  },
+  "SG-3371": {
+    "headline": "File encryption at Pioneer Electronics affects customers and business contacts",
+    "cover": "File encryption affected customers and contacts"
+  },
+  "SG-3372": {
+    "headline": "Photos of 25 people posted after Platinum Yoga account breach",
+    "cover": "Photos of 25 people posted after breach"
+  },
+  "SG-3373": {
+    "headline": "Poh Heng customer membership and transaction records downloaded",
+    "cover": "Membership and purchase records downloaded"
+  },
+  "SG-3375": {
+    "headline": "Protemps recruitment files stolen and offered online",
+    "cover": "Recruitment files stolen and offered online"
+  },
+  "SG-3377": {
+    "headline": "Pu Tien restaurant staff records encrypted",
+    "cover": "Restaurant staff records encrypted"
+  },
+  "SG-3378": {
+    "headline": "Geolancer user data stolen and advertised for sale",
+    "cover": "User data stolen and offered for sale"
+  },
+  "SG-3379": {
+    "headline": "Ransomware encrypts and deletes Quest Technology employee records",
+    "cover": "Ransomware encrypted and deleted staff records"
+  },
+  "SG-3380": {
+    "headline": "Attacker deletes customer, caregiver and staff records from Ready Digital backup",
+    "cover": "Attacker deleted records from backup"
+  },
+  "SG-3381": {
+    "headline": "Ransomware cuts off access to salary and bank records at RE&S",
+    "cover": "Ransomware blocked access to pay and bank data"
+  },
+  "SG-3382": {
+    "headline": "Riway membership portal exposes customer details",
+    "cover": "Membership portal exposed customer details"
+  },
+  "SG-3384": {
+    "headline": "Ransomware locks SC Wong Law Chambers out of its files",
+    "cover": "Ransomware blocked access to legal files"
+  },
+  "SG-3385": {
+    "headline": "Seafront Support loses employment records after ransomware attack",
+    "cover": "Employment records lost after ransomware"
+  },
+  "SG-3386": {
+    "headline": "Ransomware encrypts four SH Design & Build servers",
+    "cover": "Ransomware encrypted four servers"
+  },
+  "SG-3387": {
+    "headline": "Shiseido employee and contractor records encrypted",
+    "cover": "Staff and contractor records encrypted"
+  },
+  "SG-3388": {
+    "headline": "Ransomware encrypts Simmons customer data on test server",
+    "cover": "Customer data encrypted on test server"
+  },
+  "SG-3389": {
+    "headline": "Phishing messages exploit Singapore Teachers’ Co-operative members’ data",
+    "cover": "Phishing messages used members’ data"
+  },
+  "SG-3390": {
+    "headline": "SUSS research project portal compromised",
+    "cover": "Research project portal compromised"
+  },
+  "SG-3391": {
+    "headline": "Courier loses SingHealth Polyclinics patients’ GIRO forms",
+    "cover": "Courier lost patients’ GIRO forms"
+  },
+  "SG-3395": {
+    "headline": "Ransomware encrypts StarMed patient database",
+    "cover": "Ransomware encrypted patient database"
+  },
+  "SG-3397": {
+    "headline": "Success Human Resource attendance system reveals names and mobile numbers",
+    "cover": "Attendance system exposed mobile numbers"
+  },
+  "SG-3398": {
+    "headline": "Intruder encrypts Sunray employee and job applicant files",
+    "cover": "Staff and applicant files encrypted"
+  },
+  "SG-3401": {
+    "headline": "Files deleted and encrypted across Koh Brothers companies",
+    "cover": "Files deleted and encrypted across group"
+  },
+  "SG-3402": {
+    "headline": "Attack on NUSS website affects membership records",
+    "cover": "Website attack affected member records"
+  },
+  "SG-3403": {
+    "headline": "Oddle checkout pages expose customers’ personal details",
+    "cover": "Checkout pages exposed customer details"
+  },
+  "SG-3405": {
+    "headline": "Ticketmaster Singapore customers see another user’s account",
+    "cover": "Customers saw another user’s account"
+  },
+  "SG-3406": {
+    "headline": "Intruder sends phishing emails from TJ Assurance mailbox",
+    "cover": "Intruder sent phishing emails from mailbox"
+  },
+  "SG-3407": {
+    "headline": "Client emails taken from TSA Recruitment and related businesses",
+    "cover": "Client emails taken from related businesses"
+  },
+  "SG-3408": {
+    "headline": "Widex Singapore customer data taken from group server",
+    "cover": "Customer data taken from group server"
+  },
+  "SG-3409": {
+    "headline": "Ransomware hits Wizvision files and internal backups",
+    "cover": "Ransomware hit files and internal backups"
+  },
+  "SG-3411": {
+    "headline": "Yamato Transport files stolen in ransomware attack",
+    "cover": "Files stolen in ransomware attack"
+  },
+  "SG-3412": {
+    "headline": "Ransomware cuts off access to Mendaki’s personal and bank records",
+    "cover": "Ransomware blocked access to bank records"
+  },
+  "SG-3548": {
+    "headline": "Cold Press Index posts customer’s address and phone number in Google replies",
+    "cover": "Google replies revealed customer’s address"
+  },
+  "SG-3549": {
+    "headline": "e2i emails details of 101 jobseekers to wrong person",
+    "cover": "101 jobseekers’ details sent to wrong person"
+  },
+  "SG-3550": {
+    "headline": "Grab fleet partners receive details of drivers outside their fleets",
+    "cover": "Partners received other fleets’ driver details"
+  },
+  "SG-4158": {
+    "headline": "Larsen & Toubro group email reveals other job applicants’ details",
+    "cover": "Group email exposed job applicants’ details"
+  },
+  "SG-4179": {
+    "headline": "Carousell account data offered for sale",
+    "cover": "Account data offered for sale"
+  },
+  "SG-4339": {
+    "headline": "File linked to Pixlr contains more than 1.9 million user records, BleepingComputer reports",
+    "cover": "File reportedly held over 1.9 million user records"
+  },
+  "SG-5078": {
+    "headline": "Fu Kwee catering order previews reveal other customers’ details",
+    "cover": "Order previews exposed customers’ details"
+  },
+  "SG-5079": {
+    "headline": "Swensen’s Kids Club membership details left accessible online",
+    "cover": "Kids Club member details left online"
+  },
+  "SG-5080": {
+    "headline": "Habitat for Humanity volunteer letters sent to entire group",
+    "cover": "Volunteer letters sent to entire group"
+  },
+  "SG-5091": {
+    "headline": "SnappyHouse exposes identity documents online",
+    "cover": "Identity documents exposed online"
+  },
+  "SG-5092": {
+    "headline": "Swimming coaches’ NRIC numbers visible in open Eagle Eye security logbook",
+    "cover": "Open logbook exposed coaches’ NRIC numbers"
+  },
+  "SG-5094": {
+    "headline": "Flight Raja booking system shows another traveller’s records",
+    "cover": "Booking system showed another traveller’s data"
+  },
+  "SG-5095": {
+    "headline": "Furniture fair visitors can see earlier entries on Full House forms",
+    "cover": "Fair visitors saw earlier form entries"
+  },
+  "SG-5103": {
+    "headline": "Hello Travel user database appears online",
+    "cover": "User database appeared online"
+  },
+  "SG-5108": {
+    "headline": "JP Pepperdine restaurant membership details left accessible online",
+    "cover": "Membership details left accessible online"
+  },
+  "SG-5109": {
+    "headline": "Metro customer details appear online",
+    "cover": "Customer details appeared online"
+  },
+  "SG-5110": {
+    "headline": "My Digital Lock employee posts customer’s address and phone number on Facebook",
+    "cover": "Employee posted customer’s address on Facebook"
+  },
+  "SG-5112": {
+    "headline": "ION+ Rewards subscribers receive unauthorised emails",
+    "cover": "Subscribers received unauthorised emails"
+  },
+  "SG-5113": {
+    "headline": "PCF preschool attendance sheet shared with class group",
+    "cover": "Attendance sheet shared with class group"
+  },
+  "SG-5114": {
+    "headline": "PropNex internal do-not-call list left open to public",
+    "cover": "Internal do-not-call list left public"
+  },
+  "SG-5116": {
+    "headline": "Singapore Cricket Association profiles expose players’ identity numbers and contact details",
+    "cover": "Players’ ID numbers and contact details exposed"
+  },
+  "SG-5119": {
+    "headline": "Smiling Orchid catering pages reveal other customers’ orders",
+    "cover": "Catering pages revealed other orders"
+  },
+  "SG-5121": {
+    "headline": "Spear Security guards leave visitor log unattended at Prive",
+    "cover": "Guards left visitor log unattended"
+  },
+  "SG-5123": {
+    "headline": "The Cellar Door customers’ details appear online",
+    "cover": "Customers’ details appeared online"
+  },
+  "SG-5130": {
+    "headline": "Ransomware hits Everlast Projects staff files and backup",
+    "cover": "Ransomware hit staff files and backup"
+  },
+  "SG-5131": {
+    "headline": "PINC Interactive uses real customer details in test database",
+    "cover": "Real customer details used in test database"
+  },
+  "SG-5132": {
+    "headline": "Unauthorised access affects LingoAce accounts",
+    "cover": "Accounts accessed without permission"
+  },
+  "SG-5133": {
+    "headline": "Executive Link recruitment server exposes résumés and draft contracts",
+    "cover": "Server exposed résumés and draft contracts"
+  },
+  "SG-5135": {
+    "headline": "Majestic Debt Recovery video posted without consent",
+    "cover": "Video posted without consent"
+  },
+  "SG-5141": {
+    "headline": "Intruder accesses and deletes DS Human Resource personnel database",
+    "cover": "Intruder deleted personnel database"
+  },
+  "SG-5142": {
+    "headline": "Matthew Chiong Partnership sends property correspondence to wrong address",
+    "cover": "Property letters sent to wrong address"
+  },
+  "SG-5144": {
+    "headline": "Ransomware hits customer data on Webcada servers",
+    "cover": "Ransomware hit customer data"
+  },
+  "SG-5145": {
+    "headline": "Advance Home Tutors certificates appear in Google searches and public profiles",
+    "cover": "Certificates appeared in Google searches"
+  },
+  "SG-5146": {
+    "headline": "Church member finds list of 815 Chapel of Christ the Redeemer members on Google",
+    "cover": "List of 815 church members found on Google"
+  },
+  "SG-5147": {
+    "headline": "Intruder accesses CASE email accounts",
+    "cover": "Intruder accessed email accounts"
+  },
+  "SG-5148": {
+    "headline": "EU Holidays website exposes travellers’ booking details",
+    "cover": "Website exposed travellers’ booking details"
+  },
+  "SG-5150": {
+    "headline": "Henry Park Primary parent association members’ details appear in search results",
+    "cover": "Member details in Google searches"
+  },
+  "SG-5151": {
+    "headline": "Jigyasa employee feedback reports left accessible online",
+    "cover": "Staff feedback reports left online"
+  },
+  "SG-5155": {
+    "headline": "Nature Society membership data appears on online forums",
+    "cover": "Membership data appeared on forums"
+  },
+  "SG-5156": {
+    "headline": "Tourist guides’ membership details exposed on public web pages",
+    "cover": "Membership details exposed on public pages"
+  },
+  "SG-5157": {
+    "headline": "Portable drive holding Travel Corporation files goes missing",
+    "cover": "Portable drive with files went missing"
+  },
+  "SG-5159": {
+    "headline": "Galaxy Credit discloses borrower’s photograph",
+    "cover": "Borrower’s photograph disclosed"
+  },
+  "SG-5161": {
+    "headline": "Times Software employee records turn up in search results",
+    "cover": "Employee records appeared in search results"
+  },
+  "SG-5162": {
+    "headline": "Worksmartly leaves Roche payroll records public for five days",
+    "cover": "Payroll records left public for five days"
+  },
+  "SG-5163": {
+    "headline": "GlobalSign.in bulk email platform used without permission",
+    "cover": "Email platform used without permission"
+  },
+  "SG-5164": {
+    "headline": "Bossini ransomware attack exposes Singapore customers’ data",
+    "cover": "Ransomware exposed Singapore customers’ data"
+  },
+  "SG-5166": {
+    "headline": "Ransomware attack exposes Academy of Medicine members’ records",
+    "cover": "Ransomware exposed members’ records"
+  },
+  "SG-5168": {
+    "headline": "AIA sends 244 insurance letters to wrong addresses",
+    "cover": "244 letters sent to wrong addresses"
+  },
+  "SG-5170": {
+    "headline": "Ransomware hits Audio House customer database",
+    "cover": "Ransomware hit customer database"
+  },
+  "SG-5171": {
+    "headline": "Intruder uses former employee’s account to copy 53,000 Shariot user records",
+    "cover": "Intruder copied 53,000 user records"
+  },
+  "SG-5176": {
+    "headline": "Search results reveal about 2,300 Bud Cosmetics members’ details",
+    "cover": "About 2,300 members’ details in search results"
+  },
+  "SG-5177": {
+    "headline": "Budgetcars tracking service reveals another parcel recipient’s details",
+    "cover": "Tracking service revealed recipient details"
+  },
+  "SG-5182": {
+    "headline": "Century Evergreen job applications available for anyone to download",
+    "cover": "Job applications open for public download"
+  },
+  "SG-5183": {
+    "headline": "Ransomware encrypts CH Offshore records",
+    "cover": "Ransomware encrypted records"
+  },
+  "SG-5186": {
+    "headline": "Attacker deletes Chizzle mobile app database",
+    "cover": "Attacker deleted mobile app database"
+  },
+  "SG-5188": {
+    "headline": "Cognita ransomware attack affects records from three schools",
+    "cover": "Ransomware affected three schools’ records"
+  },
+  "SG-5190": {
+    "headline": "Cortina Watch confirms theft of personal data",
+    "cover": "Theft of personal data confirmed"
+  },
+  "SG-5192": {
+    "headline": "COURTS guest checkout can reveal an existing customer’s details",
+    "cover": "Guest checkout could reveal customer details"
+  },
+  "SG-5193": {
+    "headline": "Ransomware encrypts two cosmetics brands’ records at CPR Vision",
+    "cover": "Ransomware encrypted two brands’ records"
+  },
+  "SG-5195": {
+    "headline": "Creative Technology forum account records extracted",
+    "cover": "Forum account records extracted"
+  },
+  "SG-5196": {
+    "headline": "Credit Counselling Singapore email reveals who was on debt programme mailing list",
+    "cover": "Email revealed debt programme mailing list"
+  },
+  "SG-5197": {
+    "headline": "Eatigo restaurant booking database surfaces online",
+    "cover": "Restaurant booking database surfaced online"
+  },
+  "SG-5198": {
+    "headline": "ShopBack breach exposes about 1.46 million users’ email addresses",
+    "cover": "About 1.46 million users’ email addresses exposed"
+  },
+  "SG-5200": {
+    "headline": "Credit report data stolen in Ezynetic ransomware attack",
+    "cover": "Credit report data stolen in ransomware attack"
+  },
+  "SG-5201": {
+    "headline": "Farrer Park Hospital work emails automatically forwarded outside hospital",
+    "cover": "Work emails forwarded outside hospital"
+  },
+  "SG-5202": {
+    "headline": "Flying Cape learning website loses user records",
+    "cover": "Learning website lost user records"
+  },
+  "SG-5203": {
+    "headline": "FortyTwo website captures 6,241 people’s login details and 98 people’s card details",
+    "cover": "Login details of 6,241 people captured"
+  },
+  "SG-5208": {
+    "headline": "Ransomware encrypts Genki Sushi staff records",
+    "cover": "Ransomware encrypted staff records"
+  },
+  "SG-5211": {
+    "headline": "Searchable spreadsheet exposes former HMI students’ details",
+    "cover": "Spreadsheet exposed former students’ details"
+  },
+  "SG-5212": {
+    "headline": "HMI loses access to trainee and staff files",
+    "cover": "Access to trainee and staff files lost"
+  },
+  "SG-5213": {
+    "headline": "Honestbee logistics test data left in public storage",
+    "cover": "Logistics test data left in public storage"
+  },
+  "SG-5214": {
+    "headline": "Horizon Fast Ferry booking site reveals returning passengers’ details",
+    "cover": "Booking site revealed passengers’ details"
+  },
+  "SG-5216": {
+    "headline": "Passenger data taken from Horizon Fast Ferry booking service",
+    "cover": "Passenger data taken from booking service"
+  },
+  "SG-5221": {
+    "headline": "Keppel T&T intrusion affects employee and shareholder records",
+    "cover": "About 22,659 people at risk"
+  },
+  "SG-5222": {
+    "headline": "Kingsforce jobseeker database offered for sale",
+    "cover": "Jobseeker database offered for sale"
+  },
+  "SG-5224": {
+    "headline": "School records stolen from education provider Learnaholic",
+    "cover": "School records stolen"
+  },
+  "SG-5227": {
+    "headline": "Ransomware disrupts access to Marshall Cavendish learning platform data",
+    "cover": "Ransomware disrupted learning platform"
+  },
+  "SG-5228": {
+    "headline": "Condominium management files exposed online at MCST 3400",
+    "cover": "Condominium files exposed online"
+  },
+  "SG-5229": {
+    "headline": "MDIS course registration spreadsheet appears twice in search results",
+    "cover": "Registration list appeared twice in searches"
+  },
+  "SG-5235": {
+    "headline": "Novelship seller accesses six other sellers’ details",
+    "cover": "Seller accessed six other sellers’ details"
+  },
+  "SG-5239": {
+    "headline": "OrangeTee property databases taken in extortion attempt",
+    "cover": "Property databases taken in extortion attempt"
+  },
+  "SG-5240": {
+    "headline": "Payroll2U records appear online after ransomware attack",
+    "cover": "Records appeared online after ransomware"
+  },
+  "SG-5243": {
+    "headline": "Intruder takes customer records from Liquid crypto exchange",
+    "cover": "Intruder took customer records"
+  },
+  "SG-5246": {
+    "headline": "Ransomware cuts off access to 21 R.I.S.E Aerospace employees’ records",
+    "cover": "Ransomware blocked access to 21 staff records"
+  },
+  "SG-5248": {
+    "headline": "SAFRA membership spreadsheet sent to other members",
+    "cover": "Member list sent to other members"
+  },
+  "SG-5250": {
+    "headline": "SCAL Academy forms for 3,628 participants turn up in search results",
+    "cover": "Forms for 3,628 participants in search results"
+  },
+  "SG-5251": {
+    "headline": "SearchAsia jobseekers’ résumés appear in search results",
+    "cover": "Jobseekers’ résumés in search results"
+  },
+  "SG-5262": {
+    "headline": "Singtel app reveals subscribers’ account details to person who reported flaw",
+    "cover": "App exposed subscribers’ account details"
+  },
+  "SG-5264": {
+    "headline": "SMU Alumni Association status page puts applicants’ details at risk",
+    "cover": "Status page put applicants’ details at risk"
+  },
+  "SG-5265": {
+    "headline": "Third party can access Cadence app users’ details",
+    "cover": "Third party could access app users’ details"
+  },
+  "SG-5268": {
+    "headline": "St Joseph’s Institution International student and parent list reaches outside service",
+    "cover": "Student and parent list reached outside service"
+  },
+  "SG-5271": {
+    "headline": "Tanah Merah Country Club mailing system used to send unauthorised messages",
+    "cover": "Unauthorised messages sent via club system"
+  },
+  "SG-5272": {
+    "headline": "Stay-home notice records accessed and changed at Terra Systems",
+    "cover": "Stay-home notice records altered"
+  },
+  "SG-5274": {
+    "headline": "Ransomware encrypts Law Society of Singapore membership files",
+    "cover": "Ransomware encrypted membership files"
+  },
+  "SG-5277": {
+    "headline": "Ransomware encrypts Tokyo Century Leasing records",
+    "cover": "Ransomware encrypted leasing records"
+  },
+  "SG-5278": {
+    "headline": "Toppan Forms policy renewal letters contain wrong reply envelopes",
+    "cover": "Renewal letters had wrong reply envelopes"
+  },
+  "SG-5281": {
+    "headline": "Tutor City tutors’ certificates accessible on public website",
+    "cover": "Tutors’ certificates accessible online"
+  },
+  "SG-5282": {
+    "headline": "Ransomware hits furniture retailer Vhive’s customer data",
+    "cover": "Ransomware hit customer data"
+  },
+  "SG-5284": {
+    "headline": "Watami staff list appears in search results",
+    "cover": "Staff list appeared in search results"
+  },
+  "SG-5285": {
+    "headline": "Water + Plants Lab loses access to employee records in ransomware attack",
+    "cover": "Ransomware blocked access to staff records"
+  },
+  "SG-5286": {
+    "headline": "Whiz Communications customer data taken over five days",
+    "cover": "Customer data taken over five days"
+  },
+  "SG-5288": {
+    "headline": "Zero1 SIM delivery links reveal subscriber and recipient details",
+    "cover": "SIM delivery links exposed subscriber details"
+  },
+  "SG-5289": {
+    "headline": "Public link exposes Spize customers’ information",
+    "cover": "Public link exposed customers’ details"
+  },
+  "SG-5290": {
+    "headline": "Search results reveal personal data from O2 advertising campaign",
+    "cover": "Search results exposed campaign data"
+  },
+  "SG-5291": {
+    "headline": "Tipros discloses customer details in public replies to reviews",
+    "cover": "Public review replies exposed customer details"
+  },
+  "SG-5292": {
+    "headline": "Old Interauct! auction participant files left open to public",
+    "cover": "Auction participant files left public"
+  },
+  "SG-5293": {
+    "headline": "Data on Belden and Grass Valley employees stolen from Belden servers",
+    "cover": "Two companies’ employee data stolen"
+  },
+  "SG-5294": {
+    "headline": "Breach of UK and Malaysian university databases affects Singapore records",
+    "cover": "Overseas database breach affected Singapore"
+  },
+  "SG-5295": {
+    "headline": "Customer order data taken from Shopify systems",
+    "cover": "Customer order data taken from systems"
+  },
+  "SG-5296": {
+    "headline": "Toll ransomware attack affects Singapore staff records",
+    "cover": "Ransomware affected Singapore staff records"
+  },
+  "SG-5297": {
+    "headline": "Identities of 33 workers used to register extra prepaid SIM cards at Top Mobile Gallery",
+    "cover": "33 workers’ identities used for extra SIM cards"
+  },
+  "SG-5319": {
+    "headline": "Ransomware encrypts Comwerkz employee files",
+    "cover": "Ransomware encrypted staff files"
+  },
+  "SG-5325": {
+    "headline": "Ransomware hits DLI Asia Pacific insurance and employment records",
+    "cover": "Insurance and employment records hit by ransomware"
+  },
+  "SG-5346": {
+    "headline": "Malware affects three related K Line shipping companies",
+    "cover": "Malware affected three shipping companies"
+  },
+  "SG-5354": {
+    "headline": "Ransomware blocks access to McJim staff and family records",
+    "cover": "Ransomware blocked access to staff records"
+  },
+  "SG-5392": {
+    "headline": "SpeeDoc health platform storage left open to public",
+    "cover": "Health platform storage left public"
+  },
+  "SG-5399": {
+    "headline": "Ransomware encrypts Tat Hong equipment company systems",
+    "cover": "Ransomware encrypted company systems"
+  },
+  "SG-5520": {
+    "headline": "Singapore Kindness Movement discloses complainant’s name and email without consent",
+    "cover": "Complainant’s details shared without consent"
+  },
+  "SG-5522": {
+    "headline": "ChampionTutor list exposes tutors’ names and contact details",
+    "cover": "List exposed tutors’ names and contact details"
+  },
+  "SG-6142": {
+    "headline": "Matthew Chiong Partnership attachment identifies two unrelated clients",
+    "cover": "Attachment identified two unrelated clients"
+  },
+  "SG-6147": {
+    "headline": "Targeted emails quote details of complaints filed with CASE",
+    "cover": "Targeted emails quoted complaint details"
+  }
+}
