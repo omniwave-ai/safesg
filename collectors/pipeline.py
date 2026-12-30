@@ -390,6 +390,11 @@ def main():
             )
         except Exception as exc:
             report["reassessment_error"] = type(exc).__name__
+        else:
+            try:
+                reassessment.attach_review_dates(db, report["reassessments"])
+            except sqlite3.Error as exc:
+                report["review_date_error"] = type(exc).__name__
         report["discovery_metrics"] = discovery_review.metrics(
             report, review, discovery_review.channels(db)
         )

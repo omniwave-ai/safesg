@@ -118,6 +118,7 @@ export function mountLibrary(
     records,
     release,
     requests,
+    notes,
     editions,
     editionChanges,
     merges,
@@ -137,6 +138,7 @@ export function mountLibrary(
   else if (target) {
     const state = { q: p.q, group: p.group, page: p.page };
     html = historyPage(groups, groups.get(target.organisation), {
+      notes,
       edition: release.version,
       back: pack("organisations", state),
       incident: (r) =>

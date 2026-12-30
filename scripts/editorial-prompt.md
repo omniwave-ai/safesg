@@ -88,3 +88,11 @@ affected service, the details at stake and the limits of the evidence?
 Compare each edited statement to the cited passage. Preserve attribution,
 dates, units and uncertainty. Keep a possible exposure distinct from confirmed
 access and a record count distinct from the number of people.
+
+## One pass for an update
+
+Use the existing reopened item. Match the event and group, then compare the dated passage with the outstanding question. A repeated count or headline alone needs no redraft. A changed finding needs one source, the smallest supported assessment and a plain explanation of what changed. Keep existing citation and release checks.
+
+Count people whose information was exposed. Keep recipients of a message in the timeline unless their own details were exposed. Put uncertain extra fields for the same people in the rated row’s limit. Keep distinct groups separate. A single confirmed identifier can support a rating when all four factors are established. Delivery alone cannot prove reading.
+
+Reuse missing for the open question and response facts for the organisation page. Only add a finding when the source expressly supports “Investigation ongoing”, “No evidence of access”, “No evidence of reading”, “No evidence of copying” or “Returned unopened”. Attribute it in the explanation and revisit it when the source changes. Keep the scope and date clear. Give readers a way to check their own position when one is documented.

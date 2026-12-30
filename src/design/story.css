@@ -453,3 +453,6 @@ body[data-view="incident"] .detail .ip-card .disruption-card h2.recovery-heading
   font:600 14px/1.45 system-ui,sans-serif;
   color:#304b61;
 }
+.case-jumps {display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:18px 0}
+.case-jumps a {color:#175391;text-decoration:underline;text-underline-offset:3px}
+#affected,#case-dates,#record-evidence {scroll-margin-top:90px}

@@ -1,3 +1,4 @@
+import { coverage } from "../src/coverage.js";
 import { buildIndicators } from "./indicators.mjs";
 import { buildAnalysis } from "./analysis.mjs";
 import {checkNewsroom} from "./newsroom.mjs";
@@ -433,6 +434,7 @@ for (const [name, rows] of orgGroups) {
     throw Error("Missing or duplicate organisation path for " + name);
   paths.add(slug);
   const history = historyPage(orgGroups, rows, {
+    notes,
     edition: release.version,
     back: "../organisations.html",
     standalone: true,
@@ -467,10 +469,7 @@ for (const r of records)
       )
       .replaceAll('href="#method"', 'href="../methodology"')
       .replaceAll('href="#guide"', 'href="../guide"')
-      .replaceAll(
-        'href="#',
-        'href="../index.html#',
-      )}<div class="downloads"><a href="../api/v1/incidents/${r.id}.json" download>Download record (JSON)</a></div></article>${footer(r.id)}</html>`,
+      .replace(/href="#(?!(?:affected|case-dates|record-evidence)")/g, 'href="../index.html#')}<div class="downloads"><a href="../api/v1/incidents/${r.id}.json" download>Download record (JSON)</a></div></article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
   write(
@@ -648,6 +647,7 @@ const articlesHash = createHash("sha256").update(articles).digest("hex");
 fs.mkdirSync(dir+"ui",{recursive:true});
 write("ui/articles-" + articlesHash + ".json", articles);
 const web = {
+  coverage: coverage(records),
   articlesHash,
   notesHash,
   citations,

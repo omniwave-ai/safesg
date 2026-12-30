@@ -95,6 +95,8 @@ The automated check catches unsupported field combinations and some common quali
 
 After pulling the private scanner report, run `npm run --silent editorial -- --reopened`. A path after the flag selects an archived report. Check the scan time. A missing check is an error. A source can match several events and a case can have several versions awaiting comparison.
 
+The same report puts stale evidence, corrections and source revisions first, followed by leads matching an open question and then other leads. Each question reuses the published explanation and its source numbers. A match can include a denial. Where available, `lastSourceReview` dates the last recorded decision for that source and incident. Leave it blank if the scanner has no receipt. The scan date is separate.
+
 1. Compare cited revisions first. For new articles, decisions and undertakings, confirm the organisation, service, event date and group. Record unrelated events separately. A name match or a negated phrase is only a lead.
 2. Read the original alongside the current sources. Compare the units, location and group for changed counts. Check exactly which fields were accessible together, whether copying or publication was established, any misuse, and any loss or restoration of access. Corrections can lower a finding too.
 3. Resolve cosmetic changes using the exact URL and observed version in the existing recheck queue. For new reports, use the existing discovery disposition after checking every possible event. Leave unresolved evidence open. A new version requires its own review.

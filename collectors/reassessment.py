@@ -1,13 +1,14 @@
 """Private comparison prompts. No source text or inferred verdicts leave the scanner."""
 from collections import defaultdict
+import json
 import re
 
 import discover
 import population
 
 CUES = {
-    "exposure": r"stolen|copied|exfiltrat|leak|published online|posted online|for sale|unauthori[sz]ed access|data theft|downloaded|dark web",
-    "details": r"nric|passport|addresses|passwords|phone numbers|bank accounts?|medical records?|identification numbers?",
+    "exposure": r"stolen|copied|exfiltrat|leak|published online|posted online|for sale|unauthori[sz]ed access|data theft|accessed|viewed|read by|downloaded|dark web",
+    "details": r"nric|passport|addresses|passwords|phone numbers|bank accounts?|medical records?|identification numbers?|(?:verification|supporting|identity) documents?|account statements?|exam results?",
     "misuse": r"misuse|fraud|scam|phishing|identity theft|unauthori[sz]ed (?:transactions|payments)",
     "disruption": r"outage|interrupt|restor|recover|unavailable|ransomware|wiped|backups?",
     "scope": r"revised|updated (?:estimate|number)|additional (?:people|customers)|affected (?:count|population)",
@@ -61,3 +62,29 @@ def queue(records, changes, items):
         for key in cited[url]:
             add(key, url, change["observed"], "Compare cited revision", ["source changed"])
     return sorted(rows.values(), key=lambda row: (row["review"], row["id"], row["url"]))
+
+
+def attach_review_dates(db, tasks):
+    """Only a dated decision for the same incident and source can supply a date."""
+    if not tasks or not db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='revision_reviews'"
+    ).fetchone():
+        return
+    by_url = defaultdict(list)
+    for task in tasks:
+        by_url[discover.canonical(task["url"])].append(task)
+    for url, raw in db.execute("SELECT url, decision FROM revision_reviews"):
+        candidates = by_url.get(discover.canonical(url))
+        if not candidates:
+            continue
+        try:
+            receipt = json.loads(raw)
+            at = receipt["at"]
+            reasons = receipt["review"]["reasons"]
+            if not isinstance(reasons, dict) or not isinstance(at, str):
+                continue
+        except (KeyError, ValueError, TypeError):
+            continue
+        for task in candidates:
+            if task["id"] in reasons and at > task.get("lastSourceReview", ""):
+                task["lastSourceReview"] = at

@@ -59,8 +59,10 @@ export function validateReader(r, e, packet = readerPacket(r)) {
     const row = a.groups[g.group];
     const key = g.band ? "why" : "missing";
     const limit = g.band && Object.hasOwn(row, "limit");
+    const finding = !g.band && Object.hasOwn(row, "finding");
+    if (finding) assert(["Investigation ongoing", "No evidence of reading", "No evidence of copying", "Returned unopened", "No evidence of access"].includes(row.finding), fail);
     if (limit) assert(line(row.limit, 280), fail);
-    assert.deepEqual(Object.keys(row).sort(), ["label", key, ...(limit ? ["limit"] : [])].sort(), fail);
+    assert.deepEqual(Object.keys(row).sort(), ["label", key, ...(finding ? ["finding"] : []), ...(limit ? ["limit"] : [])].sort(), fail);
     assert(line(row.label, 90) && line(row[key], 350), fail);
   }
 }

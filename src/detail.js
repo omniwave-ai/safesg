@@ -177,6 +177,7 @@ export function detail(r, edition, records = [], citations = [], note = null, ma
  ${followup(r,cite)}
  ${editorial(r).advice ? `<aside class="reader-action"><b>What you can do</b><p>${esc(editorial(r).advice)} <a href="#guide">See the breach guide →</a></p></aside>` : ""}
  <p class="view-profile"><a href="#organisations?id=${r.id}">${historyLabel} →</a></p>
+ <nav class="case-jumps" aria-label="In this incident"><a href="#affected">Who may be affected</a><a href="#case-dates">Timeline</a><a href="#record-evidence">Sources</a></nav>
  ${profileDetail(r,cite)}
  ${account}
  ${noticeInformation(r, cite)}

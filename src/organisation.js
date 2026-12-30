@@ -1,3 +1,5 @@
+import { service } from "./coverage.js";
+import { harmCoverage } from "./harm-label.js";
 import { comparisons } from "./case-comparison.js";
 import { widerPicture } from "./pathways.js";
 import {profileSummary} from "./developments.js";
@@ -45,7 +47,7 @@ export function matchNames(rows, term) {
 export function historyPage(
   groups,
   rows,
-  { edition, back, incident, organisation, marks, standalone = false },
+  { notes, edition, back, incident, organisation, marks, standalone = false },
 ) {
   const first = rows[0],
     name = first.organisation;
@@ -76,6 +78,12 @@ export function historyPage(
  ${profileSummary(rows)}
  ${rows
    .map((r) => {
+     const card = service(r);
+     const note = notes?.[r.id];
+     const responses = note?.uuid === r.uuid ? note.facts.filter(f => f.kind === "response" && r.sources.some(s => s.url === f.url)) : [];
+     const open = Object.values(editorial(r).reader?.groups || {}).filter(g => g.missing || g.limit);
+     const status = r.status !== "Confirmed" ? "" : level(r) ? "Potential harm · " + esc(level(r)) :
+       harmCoverage(r) === "partial" ? "Some groups rated" : "Personal harm unrated";
      const events = [
        ...claims(r)
          .filter((c) => labels[c.key])
@@ -104,9 +112,14 @@ export function historyPage(
      return `<section class=org-history id="case-${r.id}"><div class=k>${r.id} · ${stamp(r)}</div>
    <h2><a class=history-link href="${esc(incident(r))}">${esc(headline(r))} →</a></h2>
    <p>${esc(editorial(r).deck || incidentIntro(r))}</p>
-   <p class=note>${amount ? amount+" · " : ""}${level(r) ? "Potential harm · " + esc(level(r))+" · " : ""}<span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
+   <p class=note>${amount ? amount+" · " : ""}${status ? status+" · " : ""}<span class=source-count>${r.sources.length} source${r.sources.length === 1 ? "" : "s"}</span></p>
    ${suppliers.map((x) => `<p class=note>Service provider · ${link(x.provider)} · ${evidence(x.source, x.service)}</p>`).join("")}
    ${r.regulatory?`<p class="ruling">${evidence(r.regulatory.publication_url,"PDPC · "+format(r.regulatory.published))} · ${esc(editorial(r).decision || r.regulatory.outcome)}</p>`:""}
+   ${card ? `<p class="note">Service disruption · ${evidence(card.source,card.outcome)} · ${evidence(card.recoverySource,card.recoveryStatus)}</p>` : ""}
+   ${responses.length || open.length ? `<details class="response-fold"><summary>${responses.length ? "Response" : ""}${responses.length && open.length ? " and " : ""}${open.length ? (responses.length ? "open questions" : "Open questions") : ""}</summary>
+   ${responses.map(f => `<p>${esc(f.text)} ${evidence(f.url,"Source")}</p>`).join("")}
+   ${open.length ? "<b>What remains unclear</b>" : ""}
+   ${open.map(g => `<p><b>${esc(g.label)}</b> · ${esc(g.missing || g.limit)}</p>`).join("")}</details>` : ""}
    <details class="events-fold"><summary>Dates and sources</summary>
    ${Array.from(days, ([date, lines]) => `<div class=history-event><time datetime="${esc(date)}">${format(date)}</time><span>${lines.join("<br>")}</span></div>`).join("")}</details></section>`;
    })

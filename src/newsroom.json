@@ -914,7 +914,7 @@
       "leadRefs": [
         1
       ],
-      "evidence": "4f0b4f8b5eb71c05507f51981afa5bee6c2c8922cd8e0af4386eea840d3938e7",
+      "evidence": "d3694b7a0bbabba0632236c69015e9c1d54b621fd8d8f6cc79a36ad1d9cb4a3a",
       "sections": [
         {
           "heading": "The records sat with a reservations provider",
@@ -935,11 +935,8 @@
       "groups": {
         "Travellers with booking references": {
           "label": "Travellers with booking references",
-          "why": "Someone who knew about the booking could pose as the provider and ask for payment to confirm a change."
-        },
-        "Travellers in about 620 bookings": {
-          "label": "Travellers in about 620 bookings",
-          "missing": "For about 620 bookings, the airline could not confirm whether the additional travel document or frequent flyer details were accessed."
+          "why": "Someone who knew about the booking could pose as the provider and ask for payment to confirm a change.",
+          "limit": "For about 620 of these bookings, Singapore Airlines could not confirm whether anyone also accessed contact details, travel documents or KrisFlyer numbers."
         }
       }
     }
@@ -2721,11 +2718,11 @@
       "groups": {
         "Members whose names, email addresses and mobile numbers were accessed without permission": {
           "label": "Members whose names, email addresses and mobile numbers were accessed without permission",
-          "why": "Anyone with the address could send a message posing as CapitaStar. The address may also identify its owner by name."
+          "why": "Someone who knows a member’s name, email address and mobile number could pose as CapitaStar and ask for a login code to restore missing vouchers."
         },
         "Members whose voucher balances were changed by unauthorised redemptions": {
           "label": "Members whose voucher balances were changed by unauthorised redemptions",
-          "missing": "The disruption affected access to these membership records. It does not establish that anyone else read or copied them."
+          "missing": "Someone redeemed vouchers without permission on some accounts. The redemptions alone do not tell us which personal details the person saw."
         }
       }
     }
@@ -4010,11 +4007,13 @@
       "groups": {
         "People whose identity numbers and contact details were on the compromised server": {
           "label": "People whose identity numbers and contact details were on the compromised server",
-          "missing": "It remains unclear whether anyone outside Bud Studio’s authorised team saw or copied these identity details."
+          "missing": "Someone changed information on the server. Investigators found no evidence that the intruder copied or published the files. They could not say which identity numbers the intruder saw.",
+          "finding": "No evidence of copying"
         },
         "People whose signatures and identity card copies were on the compromised server": {
           "label": "People whose signatures and identity card copies were on the compromised server",
-          "missing": "It is unclear whether anyone retrieved the signatures or copies of identity cards from the server."
+          "missing": "Investigators found no evidence that the intruder took copies of the identity cards or signatures. It remains unclear whether the intruder saw them.",
+          "finding": "No evidence of copying"
         }
       }
     }
@@ -4533,7 +4532,7 @@
       "groups": {
         "Candidates and employees with records on the encrypted server": {
           "label": "Candidates and employees with records on the encrypted server",
-          "missing": "It remains unclear whether anyone outside GMP Recruitment Services’s authorised team saw or copied these application records."
+          "missing": "The PDPC said the attacker likely copied personal data. Information appeared for sale on a leak site. The ransomware affected 2,889 candidates and employees, but the PDPC did not say whose records were taken or what each contained."
         }
       }
     }
@@ -4752,7 +4751,7 @@
       "leadRefs": [
         2
       ],
-      "evidence": "bc91f646da75977886665147118a9be1a990a3ec7752933d9d12ac49e5110d1a",
+      "evidence": "bb97c912a41a1a053c3a4736d4f98d1528e7204bdcd2f693cde7cd5cf2636bb3",
       "sections": [
         {
           "heading": "A test ride left a public record",
@@ -4782,6 +4781,13 @@
           "refs": [
             1
           ]
+        },
+        {
+          "heading": "What reporters could see in each country",
+          "text": "The reporters saw names in Germany, mobile numbers in Switzerland, email addresses in Great Britain and profile pictures in Malaysia. They did not establish which of those details were visible for riders in Singapore.",
+          "refs": [
+            2
+          ]
         }
       ],
       "groups": {
@@ -4794,9 +4800,17 @@
           "why": "Reporters could see phone numbers without signing in. Anyone who found a number could call or text the rider.",
           "limit": "The investigation covered several countries. It did not establish which Singapore riders had phone numbers exposed."
         },
-        "Riders whose other profile details were visible": {
-          "label": "Riders whose other profile details were visible",
-          "missing": "The examples came from different countries. It is unclear which photos, names and journeys could be linked to the same rider."
+        "Riders in Great Britain whose email addresses were visible": {
+          "label": "Riders in Great Britain whose email addresses were visible",
+          "why": "Someone could send riders a fake refund offer that appears to come from oBike."
+        },
+        "Riders in Germany whose names were visible": {
+          "label": "Riders in Germany whose names were visible",
+          "why": "A name can reveal that someone used the service. Matching a common name to a particular rider may require more information."
+        },
+        "Riders in Malaysia whose profile pictures were visible": {
+          "label": "Riders in Malaysia whose profile pictures were visible",
+          "missing": "The reporters saw profile pictures in Malaysia. They did not say whether the pictures showed recognisable faces or appeared alongside names or journeys."
         }
       }
     }
@@ -5119,7 +5133,7 @@
       "leadRefs": [
         1
       ],
-      "evidence": "e1eb8302adf59f797725394b8b5edb8f80a3e3940c4a38494d39015535b729fc",
+      "evidence": "df52f4268458ba9b1b426c36d45a641f672cc40d4f0c345374bd20fd1852b523",
       "sections": [
         {
           "heading": "The delivery promotion exposed its own mailing list",
@@ -5139,11 +5153,8 @@
       "groups": {
         "Customers whose email addresses other promotional email recipients could see": {
           "label": "Customers whose email addresses other promotional email recipients could see",
-          "why": "Anyone with the address could send a message posing as IKEA Singapore. The address may also identify its owner by name."
-        },
-        "People who received the internal draft apology by mistake": {
-          "label": "People who received the internal draft apology by mistake",
-          "missing": "The 190 recipients got an internal draft. The account does not establish whose personal information, if any, the draft revealed."
+          "why": "Anyone with the address could send a message posing as IKEA Singapore. The address may also identify its owner by name.",
+          "limit": "IKEA also sent a draft apology to 190 people. The company did not say whether that message revealed anyone else’s personal information."
         }
       }
     }
@@ -7327,7 +7338,7 @@
         },
         "Candidates whose exam or appeal results were in the attachment": {
           "label": "Candidates whose exam or appeal results were in the attachment",
-          "missing": "The recipient said nobody opened the attachment. The findings do not establish how individual results could be linked to candidates by the recipient."
+          "missing": "The spreadsheet included exam results and appeal decisions. The PDPC said the fields varied by candidate. It did not say which identifiers appeared with each result. The recipient said nobody opened the file."
         }
       }
     }
@@ -10317,7 +10328,8 @@
       "groups": {
         "People named in the affected server records": {
           "label": "People named in the affected server records",
-          "missing": "It remains unclear whether anyone outside Seriously Keto’s authorised team saw or copied these personal records."
+          "missing": "Seriously Keto restored its records from a backup. Investigators found no evidence that anyone copied them out of the system. It remains unclear whether anyone viewed them.",
+          "finding": "No evidence of copying"
         }
       }
     }
@@ -12513,7 +12525,7 @@
       "groups": {
         "People in affected property and company documents": {
           "label": "People in affected property and company documents",
-          "missing": "It remains unclear whether anyone outside Low Keng Huat (Singapore)’s authorised team saw or copied these personal records."
+          "missing": "The company found no evidence of misuse. It did not say which documents the attacker copied and which were only encrypted."
         }
       }
     }
@@ -14447,7 +14459,7 @@
       "groups": {
         "People in encrypted programme files": {
           "label": "People in encrypted programme files",
-          "missing": "It remains unclear whether anyone outside Yayasan Mendaki’s authorised team saw or copied these personal records."
+          "missing": "Investigators could not establish whether the files taken from the servers included personal information about programme participants."
         }
       }
     }
@@ -15514,7 +15526,8 @@
       "groups": {
         "Visitors whose names, phone numbers and units visited were left in an open logbook": {
           "label": "Visitors whose names, phone numbers and units visited were left in an open logbook",
-          "missing": "Visitors could see the open logbook. The PDPC found no evidence that an unauthorised person read the entries."
+          "missing": "Visitors could see the open logbook. The PDPC found no evidence that an unauthorised person read the entries.",
+          "finding": "No evidence of reading"
         }
       }
     }
@@ -16727,7 +16740,8 @@
       "groups": {
         "Policyholders with returned letters": {
           "label": "Policyholders with returned letters",
-          "missing": "AIA recovered 243 letters unopened. There is no evidence that the recipients saw the policy numbers or premiums inside."
+          "missing": "AIA recovered 243 letters unopened. There is no evidence that the recipients saw the policy numbers or premiums inside.",
+          "finding": "Returned unopened"
         },
         "Policyholder addressed in the missing letter": {
           "label": "Policyholder addressed in the missing letter",
@@ -18120,11 +18134,13 @@
       "groups": {
         "Property owners in the online management directory": {
           "label": "Property owners in the online management directory",
-          "missing": "It remains unclear whether anyone outside MCST 3400’s authorised team saw or copied these personal records."
+          "missing": "The PDPC found no evidence that anyone copied or misused the directory. It could not establish who saw the owners’ records while they were online.",
+          "finding": "No evidence of copying"
         },
         "Council members with identity data in the online directory": {
           "label": "Council members with identity data in the online directory",
-          "missing": "It remains unclear whether anyone outside MCST 3400’s authorised team saw or copied these identity details."
+          "missing": "The PDPC found no evidence that anyone copied the files. It remains unclear whether anyone saw council members’ identity or passport details.",
+          "finding": "No evidence of copying"
         }
       }
     }
@@ -18214,7 +18230,7 @@
         },
         "Other sellers whose records were at risk of access": {
           "label": "Other sellers whose records were at risk of access",
-          "missing": "It remains unclear whether anyone outside Novelship’s authorised team saw or copied these personal records."
+          "missing": "One seller retrieved records for six others. Investigators did not establish whether anyone accessed the remaining sellers’ records."
         }
       }
     }
@@ -18928,7 +18944,8 @@
       "groups": {
         "Leasing customers, guarantors and employees": {
           "label": "Leasing customers, guarantors and employees",
-          "missing": "It remains unclear whether anyone outside Tokyo Century Leasing Singapore’s authorised team saw or copied these staff records."
+          "missing": "Investigators found no evidence that the attacker took the encrypted files. They did not establish whether the attacker read any customer, guarantor or staff records.",
+          "finding": "No evidence of copying"
         }
       }
     }
@@ -20224,11 +20241,13 @@
       "groups": {
         "Employees whose information an intruder accessed": {
           "label": "Employees whose information an intruder accessed",
-          "missing": "The sources don’t say which details appeared together or how they identified someone."
+          "missing": "Advancer Global was still investigating when it filed its announcement. It listed bank and identity details among the information at risk without confirming which employee records contained them.",
+          "finding": "Investigation ongoing"
         },
         "Customers whose information an intruder accessed": {
           "label": "Customers whose information an intruder accessed",
-          "missing": "The sources don’t say which details appeared together or how they identified someone."
+          "missing": "The company confirmed that someone accessed customer information. It did not say which contact or identity details the intruder saw.",
+          "finding": "Investigation ongoing"
         }
       },
       "evidence": "a2d88bddeee135fe8bb1f2567b18764b72a0002a873509bfae5c95162b0922db"
@@ -20265,7 +20284,7 @@
       "groups": {
         "Patients whose records may have been accessed through the hospital portal": {
           "label": "Patients whose records may have been accessed through the hospital portal",
-          "missing": "The sources don’t confirm who had access to these details."
+          "missing": "The hospital confirmed access to its portal. It could not establish whether anyone viewed patient records and found no evidence that medical or financial details were seen."
         }
       },
       "evidence": "8b253625f549fde0c83ad2f161720c7f1a7e9282139d2acf7b11be20c09e6747"

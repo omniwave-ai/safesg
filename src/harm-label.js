@@ -24,6 +24,9 @@ export const gaps = {
     "The sources don’t say which details appeared together or how they identified someone.",
   scope: "The sources don’t give enough detail about this group’s exposure.",
 };
+export function gapFor(r, group) {
+  return index[r.id]?.find(([name]) => name === group)?.[3];
+}
 export function harmGroups(r) {
   return (index[r.id] || []).map(([group, score, refs, gap]) => ({
     group,

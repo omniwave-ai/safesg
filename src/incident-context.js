@@ -127,7 +127,7 @@ export function chronology(r, cite) {
   const single = events.length === 1;
   const gap = timings([r], 2).measured[0]?.days;
   return (
-    '<section class="notice-evidence' +
+    '<section id="case-dates" class="notice-evidence' +
     (single ? " one-date" : "") +
     '">' +
     (single ? "" : "<h2>Timeline</h2>") +

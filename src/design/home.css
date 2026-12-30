@@ -517,3 +517,6 @@ body[data-view="register"] #content:has(.timeline-heading) {
     color: #fff;
   }
 }
+.coverage-note {font-size:14px;line-height:1.5;max-width:62ch;margin:8px 0;color:#435775}
+.coverage-note summary {color:#175391;cursor:pointer;font-weight:600}
+.coverage-note p {margin:8px 0}

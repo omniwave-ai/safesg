@@ -4,6 +4,7 @@ import {editorial} from "./newsroom.js";
 import {
   harmCoverage,
   harmGroups,
+  gapFor,
   scoreLabel,
   timelineScore,
   levelKey,
@@ -100,13 +101,14 @@ function customerChart(r, ratings, mark) {
   </figure>`;
 }
 
-function readerHarm(reader,groups,mark,cite,chart,sameLevel,common,service) {
+function readerHarm(r,reader,groups,mark,cite,chart,sameLevel,common,service) {
  const rated=groups.filter(x=>x.band).length;
  const heading=!rated?(service?"Why personal harm is unrated":"Why there’s no rating"):rated<groups.length?"Potential harm by group":"Potential harm";
  const rows=groups.map(g=>{
    const item=reader.groups[g.group];
+   const finding = item.finding || ({exposure:"Access unconfirmed", details:"Details unclear", scope:"Scope unclear", disruption:"Disclosure unconfirmed"})[gapFor(r,g.group)];
    return `<div class="reader-group">
-   <div class="group-title"><b>${esc(item.label)}</b>${sameLevel?"":g.band?mark(g.band):'<span class="unrated">Unrated</span>'}</div>
+   <div class="group-title"><b>${esc(item.label)}</b>${sameLevel?"":g.band?mark(g.band):`<span class="unrated">${esc(finding || "Unrated")}</span>`}</div>
    <p>${esc(g.band?item.why:item.missing)}${g.urls.map(url=>cite(url,"Exposure")).join("")}</p>
    ${g.band && item.limit ? `<p class="rating-limit"><b>What remains unclear</b>${esc(item.limit)}</p>` : ""}
    </div>`;
@@ -203,12 +205,12 @@ export function profileDetail(r, cite) {
   const sharedRating = ratings && sameLevel;
   const reader = editorial(r).reader;
   const chart = customerChart(r, sharedRating ? null : ratings, mark);
-  return `<section class="ip-card">
+  return `<section id="affected" class="ip-card">
   ${primary || subset || !hasLevel ? `<h2>${uncertain ? "Who may be affected" : "Who was affected"}${sharedAmount ? cite(sharedAmount,"Reported figures") : ""}</h2>` : ""}
   ${primary ? `<div class="market-summary">${primary}${scope ? `<div class="scope-label">${esc(scope)}</div>` : ""}</div>` : ""}
   ${subset}
   ${resets ? `<p>Account holders whose passwords were reset · ${number(resets.value)} users${cite(resets.source, "Password resets")}</p>` : ""}
-  ${reader && groups.length && groups.every(g=>reader.groups[g.group]) ? readerHarm(reader,groups,mark,cite,chart,sameLevel,common,disruptions[r.id]) : `${!ratings ? chart : ""}
+  ${reader && groups.length && groups.every(g=>reader.groups[g.group]) ? readerHarm(r,reader,groups,mark,cite,chart,sameLevel,common,disruptions[r.id]) : `${!ratings ? chart : ""}
   ${hasLevel ? `<div class="ip-title"><h2>Potential harm${commonSource ? cite(commonSource,"Exposure") : ""}</h2><a href="${origin + personalHarmPath}">How we rate harm →</a></div>` : ""}
   ${editorial(r).why ? `<p class="rating-note">${esc(editorial(r).why)}</p>` : ""}
   ${sharedRating ? `<div class="single-level">${mark(common)}<span>All three customer groups</span></div>${chart}` : ratings && chart ? chart : harm}

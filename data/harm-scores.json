@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-30.3",
+  "basis_edition": "2026-12-30.4",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -327,14 +327,6 @@
             0,
             3
           ]
-        },
-        {
-          "group": "Travellers in about 620 bookings",
-          "score": null,
-          "sources": [
-            0
-          ],
-          "gap": "scope"
         }
       ]
     },
@@ -1402,7 +1394,21 @@
           ]
         },
         {
-          "group": "Riders whose other profile details were visible",
+          "group": "Riders in Great Britain whose email addresses were visible",
+          "score": 52,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "Riders in Germany whose names were visible",
+          "score": 51,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "Riders in Malaysia whose profile pictures were visible",
           "score": null,
           "sources": [
             1
@@ -1508,17 +1514,9 @@
           "group": "Customers whose email addresses other promotional email recipients could see",
           "score": 35,
           "sources": [
-            0
-          ]
-        },
-        {
-          "group": "People who received the internal draft apology by mistake",
-          "score": null,
-          "sources": [
             0,
             3
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },

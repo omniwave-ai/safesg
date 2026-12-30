@@ -205,6 +205,7 @@ body[data-view="organisation"] .library .org-history p:not(.note) {
   max-width: 88ch;
   margin-block: 7px;
 }
+.response-fold summary,
 .events-fold summary {
   cursor: pointer;
   font-size: 14px;

@@ -1,3 +1,4 @@
+import { focus } from "./review-focus.mjs";
 import serviceCards from "../src/disruption.json" with { type: "json" };
 import { currentService } from "../src/service-findings.js";
 import { needsReaderReview, readerPacket } from "./reader-review.mjs";
@@ -25,9 +26,11 @@ if (args.includes("--disruptions")) {
     const r = byId.get(task.id);
     if (!r) throw Error("Reconcile scanner edition for " + task.id);
     const { groups, evidence, sources } = readerPacket(r);
-    return { ...task, organisation: r.organisation, edition: release.version,
-      evidence, sources, groups, service:serviceReview(r), next: evidence ? "Compare event date, service and groups before revising evidence" : "Refresh notes and assessment" };
+    const review = focus({ groups, evidence }, entries[r.id]?.reader, task);
+    return { ...task, ...review, organisation: r.organisation, edition: release.version,
+      evidence, sources, groups, service:serviceReview(r), next: !review.refresh ? "Compare event date, service and groups before revising evidence" : "Refresh notes and assessment" };
   });
+  tasks.sort((a,b) => a.priority - b.priority);
   console.log(JSON.stringify({ scanned: run.finished, tasks }, null, 2));
 } else if (args.includes("--minimums")) {
   const queue = records.flatMap(r => {
@@ -63,6 +66,8 @@ if (args.includes("--disruptions")) {
           : needsReaderReview(r, entries[r.id])
             ? "stale"
             : "reviewed",
+        questions: focus({ groups, evidence }, entries[r.id]?.reader).questions,
+        serviceAssessed: !!serviceReview(r)?.current,
         gaps: missing.map((g) => g.gap),
         impact: r.impact,
         date: r.disclosed || r.regulatory?.published,

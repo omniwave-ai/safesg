@@ -466,6 +466,15 @@ function showDetail(r, p) {
   content.innerHTML = `<article class=detail><a class=return href="${esc(back)}">← Back to ${p.from === "contribute" ? "contribution" : back.startsWith("#archive") ? "PDPC index" : fromList ? (p.from === "worklists" ? "tasks" : p.from === "releases" ? "edition comparison" : "organisation history") : p.from === "data" ? "open data" : p.from === "notices" ? "notices" : p.from === "research" ? "research" : p.from === "impact" ? "impact" : p.from === "patterns" ? "patterns" : "timeline"}</a>${detail(r, release.version, records, payload.citations?.[r.id], payload.notes?.[r.id])}${others.map((x) => `<p>Same PDPC publication · <a href="#${x.id}">${esc(x.title)} →</a></p>`).join("")}
  <div class=downloads><button id=single>ICON_Download01 Download record</button></div></article>`;
   $("single").onclick = () => download(r.id + ".json", json(r));
+  for (const link of content.querySelectorAll(".case-jumps a")) {
+    link.onclick = (event) => {
+      event.preventDefault();
+      const section = document.getElementById(link.hash.slice(1));
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+      section.scrollIntoView();
+    };
+  }
   title(incidentTitle(r));
 }
 function showArchive(p, resume) {
@@ -624,6 +633,7 @@ function present(page, p, r) {
   }
   if (libraryPages.includes(page)) {
     mountLibrary(content, page, {
+      notes: payload.notes,
       records,
       release,
       p,
@@ -753,7 +763,7 @@ function directory(page, p, resume) {
   title(patterns ? "Patterns in the data" : "Singapore data breaches");
   const chartOpen = !!(bin || p.days || p.mode);
   const rangeButtons = `<div class="switch"><div class=seg role=group aria-label="${patterns ? "Group dates by" : "Date range"}">${ranges.map((h, i) => '<button class=period data-h="' + h + '">' + labels[i] + "</button>").join("")}</div></div>`;
-  content.innerHTML = `${heading(records, end, latest, patterns, undefined, !!payload.compact)}
+  content.innerHTML = `${heading(records, end, latest, patterns, undefined, !!payload.compact, false, payload.coverage)}
  ${patterns ? rangeButtons + '<div id="chart"></div>' : ""}
  <div class="tools filter-row">${patterns ? searchBox() : `<div class="search-field">${searchBox()}</div>
  <select id="range" aria-label="Date range">${periods.map((h,i) => `<option value="${h}">${periodsText[i]}</option>`).join("")}</select>`}
@@ -1340,6 +1350,7 @@ async function render(event) {
         const [all, publications] = await Promise.all([
           store.complete(controller.signal),
           page === "archive" ? store.archive(controller.signal) : null,
+          page === "organisations" && p.id ? store.context(controller.signal) : null,
         ]);
         if (task !== controller || location.hash !== expected) return;
         records = all;
