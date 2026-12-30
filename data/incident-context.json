@@ -19172,5 +19172,23 @@
         "locator": "Customer Onboarding Module, containment measures and customer notifications"
       }
     ]
+  },
+  "SG-0083": {
+    "revision": "3c00003c6abbaedf3b67791fdda84a0ab139c339c136cedda41619a44106ccea",
+    "uuid": "c68099aa-e10d-4b5b-bffe-f96d4d28e5e3",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "Advancer Global detected the breach on 26 December. The intruder accessed records in the group’s business planning system, facilities dashboard and timekeeping system. The records may include names, identification details, contact information and bank details.",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC",
+        "locator": "Attachment, section 1, details of the incident"
+      },
+      {
+        "kind": "response",
+        "text": "Advancer Global hired investigators and notified the Singapore Police Force and the PDPC. When the group announced the breach on 29 December, it was still deciding which employees and customers to notify.",
+        "url": "https://www.zaobao.com.sg/finance/singapore/story20261229-10221516",
+        "locator": "Company response, reports to the authorities and possible notices to employees and customers"
+      }
+    ]
   }
 }

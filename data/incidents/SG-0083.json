@@ -1,0 +1,101 @@
+{
+  "id": "SG-0083",
+  "uuid": "c68099aa-e10d-4b5b-bffe-f96d4d28e5e3",
+  "organisation": "Advancer Global",
+  "related": [
+    "Advancer Global Limited"
+  ],
+  "sector": "Professional services",
+  "title": "Advancer Global says a breach affected about 8,000 people",
+  "summary": "Advancer Global said an intruder accessed employee and customer information at several subsidiaries. The group estimates that about 8,000 people were affected.",
+  "status": "Confirmed",
+  "impact": {
+    "value": 8000,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Unknown"
+  },
+  "category": "Unauthorised access",
+  "occurred": null,
+  "discovered": "2026-12-26",
+  "notified": null,
+  "disclosed": "2026-12-29T19:48:53+08:00",
+  "regulatory": null,
+  "updates": [],
+  "information": [
+    "Names",
+    "Contact details",
+    "Bank details"
+  ],
+  "sources": [
+    {
+      "publisher": "Advancer Global",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC",
+      "published": "2026-12-29",
+      "role": "Issuer filing",
+      "scope": "Sections 1 to 3 of the filing describe the systems, the preliminary estimate of about 8,000 people and the dates when the group notified the authorities."
+    },
+    {
+      "publisher": "Lianhe Zaobao",
+      "url": "https://www.zaobao.com.sg/finance/singapore/story20261229-10221516",
+      "published": "2026-12-29",
+      "role": "Original investigation",
+      "scope": "Lianhe Zaobao reports the company’s estimate and its response. The article draws on the same SGX announcement."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC"
+  },
+  "citations": {
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC",
+    "discovered": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC",
+    "impact": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC"
+  },
+  "geography": {
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC",
+    "basis": "Advancer Global is incorporated in Singapore and reported the incident to the Singapore Police Force and the PDPC. Its estimate covers employees and customers across several subsidiaries, with no breakdown by country.",
+    "comparisons": [
+      {
+        "source": "https://www.zaobao.com.sg/finance/singapore/story20261229-10221516",
+        "relation": "Same figure",
+        "note": "Lianhe Zaobao cites the estimate in the SGX filing. The two sources describe the same group of people."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Unknown"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "The estimate covers employees and customers across several subsidiaries. Advancer Global did not report a separate Singapore figure.",
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC"
+      }
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 8000,
+      "qualifier": "about",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC"
+    },
+    "groups": [
+      "Finance",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC",
+    "information_source": "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC",
+    "severity": "High",
+    "reason": "The reported fields include bank details, which could be linked to individuals.",
+    "possible": "Financial impersonation or targeted scams"
+  }
+}

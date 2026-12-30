@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-29.4",
-  "through": "2026-12-29",
-  "updates_through": "2026-12-29",
-  "compiled": "2026-12-29",
+  "version": "2026-12-30.1",
+  "through": "2026-12-30",
+  "updates_through": "2026-12-30",
+  "compiled": "2026-12-30",
   "zone": "Asia/Singapore",
   "stage": "Research edition",
-  "coverage": "Selected Singapore data breaches disclosed from 2013 to 29 December 2026 and PDPC publications since 2016. The latest day includes reports verified so far."
+  "coverage": "Selected Singapore data breaches disclosed from 2013 to 30 December 2026 and PDPC publications since 2016. The latest day includes reports verified so far."
 }

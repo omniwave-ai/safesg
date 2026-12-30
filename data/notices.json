@@ -583,5 +583,17 @@
       "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
       "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356"
     ]
+  },
+  "SG-0083": {
+    "reviewed": "2026-12-30",
+    "stage": "Public statement",
+    "who": "Employees and customers of several Advancer Global subsidiaries. The company did not name the subsidiaries.",
+    "what": "Advancer Global said the records may include names, identification details, contact information and bank details.",
+    "action": "If you work for an Advancer Global company or use its services, verify any request to change bank or payroll details by calling a number you already know. Contact your bank directly if you spot an unfamiliar transaction.",
+    "help": null,
+    "sources": [
+      "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC",
+      "https://www.zaobao.com.sg/finance/singapore/story20261229-10221516"
+    ]
   }
 }

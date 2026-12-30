@@ -20158,5 +20158,46 @@
       "evidence": "07738dfec61c0787484632b00a598dc58c124d1eecf8d6ce86211159b924a31d"
     },
     "revision": "5b9b01b39f4bd81c175cc1c4f2f5a345405f37e8044e2523c8078366a48a7ebb"
+  },
+  "SG-0083": {
+    "headline": "Advancer Global says a breach affected about 8,000 people",
+    "original": "Advancer Global says a breach affected about 8,000 people",
+    "deck": "The records came from systems that staff use to manage operations, facilities and working hours.",
+    "advice": "If you work for an Advancer Global company or use its services, verify any request to change bank or payroll details by calling a number you already know. Contact your bank directly if you spot an unfamiliar transaction.",
+    "lead": "Advancer Global said an intruder accessed employee and customer information at several subsidiaries. The group estimates that about 8,000 people were affected.",
+    "reader": {
+      "leadRefs": [
+        1,
+        2
+      ],
+      "sections": [
+        {
+          "heading": "What happened",
+          "text": "Advancer Global detected the breach on 26 December. The intruder accessed records in the group’s business planning system, facilities dashboard and timekeeping system. The records may include names, identification details, contact information and bank details.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "heading": "How the organisation responded",
+          "text": "Advancer Global hired investigators and notified the Singapore Police Force and the PDPC. When the group announced the breach on 29 December, it was still deciding which employees and customers to notify.",
+          "refs": [
+            2
+          ]
+        }
+      ],
+      "groups": {
+        "Employees whose information an intruder accessed": {
+          "label": "Employees whose information an intruder accessed",
+          "missing": "The sources don’t say which details appeared together or how they identified someone."
+        },
+        "Customers whose information an intruder accessed": {
+          "label": "Customers whose information an intruder accessed",
+          "missing": "The sources don’t say which details appeared together or how they identified someone."
+        }
+      },
+      "evidence": "a2d88bddeee135fe8bb1f2567b18764b72a0002a873509bfae5c95162b0922db"
+    },
+    "revision": "3c00003c6abbaedf3b67791fdda84a0ab139c339c136cedda41619a44106ccea"
   }
 }

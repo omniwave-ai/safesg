@@ -2929,3 +2929,23 @@ test("Singapore Pools customers and their supporting documents count as one inci
   assert.equal(r.sources.length, 2);
   assert.equal(after.filter((row) => row.organisation === "Endowus").length, 1);
 });
+
+test("Advancer Global’s subsidiaries and the translated report count once", () => {
+  const edition = (v) =>
+    JSON.parse(unpack("data/editions/" + v + ".json.gz").files["incidents.json"]).records;
+  const before = edition("2026-12-29.4");
+  const after = edition("2026-12-30.1");
+  const rows = after.filter(r => r.organisation === "Advancer Global");
+  assert.equal(after.length, before.length + 1);
+  assert.equal(rows.length, 1);
+  const [r] = rows;
+  assert.equal(r.id, "SG-0083");
+  assert.equal(r.occurred, null);
+  assert.equal(r.discovered, "2026-12-26");
+  assert.equal(r.disclosed, "2026-12-29T19:48:53+08:00");
+  assert.equal(r.notified, null);
+  assert.equal(r.sources[0].role, "Issuer filing");
+  assert.equal(r.geography.population_scope, "Unknown");
+  assert.equal(r.profile.scale.people, 8000);
+  assert.equal(r.impact.qualifier, "about");
+});
