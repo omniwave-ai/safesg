@@ -511,7 +511,8 @@ def article(url, body, *, previous_title=None, previous_digest=None):
         if previous_digest:
             # Older CNA baselines included the surrounding article. Accept only an exact match.
             for element in node.select(
-                "script,style,nav,aside,footer,form,button,.related-articles,.recommended-articles"
+                "script,style,nav,aside,footer,form,button,.related-articles,.recommended-articles,"
+                ".advertisement,.ad-slot,[data-ad-slot],.related-stories,.article-recommendations"
             ):
                 element.decompose()
             legacy = " ".join(node.get_text(" ", strip=True).split())
@@ -542,7 +543,8 @@ def article(url, body, *, previous_title=None, previous_digest=None):
     if not node:
         raise ValueError("article content unavailable")
     for x in node.select(
-        "script,style,nav,aside,footer,form,button,.related-articles,.recommended-articles"
+        "script,style,nav,aside,footer,form,button,.related-articles,.recommended-articles,"
+        ".advertisement,.ad-slot,[data-ad-slot],.related-stories,.article-recommendations"
     ):
         x.decompose()
     text = " ".join(node.get_text(" ", strip=True).split())

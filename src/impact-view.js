@@ -1,3 +1,4 @@
+import { currentService } from "./service-findings.js";
 import disruptions from "./disruption.json" with { type: "json" };
 import {editorial} from "./newsroom.js";
 import {
@@ -120,11 +121,16 @@ function readerHarm(reader,groups,mark,cite,chart,sameLevel,common,service) {
 
 function disruptionDetail(r, reader, cite) {
   const d = disruptions[r.id];
-  if (!d || d.evidence !== reader?.evidence || !r.sources.some(s => s.url === d.source)) return "";
+  if (!currentService(r, reader, d)) return "";
+  const tone = d.recoveryStatus === "Fully restored" ? "complete" :
+    d.recoveryStatus === "Recovery unconfirmed" ? "unknown" : "loss";
   return `<section class="disruption-card">
-    <h2>Service disruption${cite(d.source, "Service disruption")}</h2>
-    <b class="service-outcome">${esc(d.outcome)}</b>
+    <h2>Service disruption${cite(d.source, "Service disruption")}${d.support ? cite(d.support,"Operational impact") : ""}</h2>
+    <b class="service-outcome" data-tone="${d.outcome === "Extent unclear" ? "unknown" : "impact"}">${esc(d.outcome)}</b>
     <p>${esc(d.effect)}</p>
+    <h2 class="recovery-heading">Recovery${cite(d.recoverySource, "Recovery")}</h2>
+    <b class="service-outcome" data-tone="${tone}">${esc(d.recoveryStatus)}</b>
+    ${d.recoveryScope ? `<span class="recovery-scope">${esc(d.recoveryScope)}</span>` : ""}
     <p>${esc(d.recovery)}</p>
   </section>`;
 }

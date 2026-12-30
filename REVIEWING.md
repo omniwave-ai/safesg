@@ -100,6 +100,17 @@ After pulling the private scanner report, run `npm run --silent editorial -- --r
 3. Resolve cosmetic changes using the exact URL and observed version in the existing recheck queue. For new reports, use the existing discovery disposition after checking every possible event. Leave unresolved evidence open. A new version requires its own review.
 4. For material changes, add the dated source, update the incident and sourced notes, then follow the reassessment steps above. Compare the old and proposed group findings and cite the reason for each change. Freeze a new edition after review. Preserve every older edition. Never publish the private queue.
 
-### Service disruption
+### Service disruption and recovery
 
-For every confirmed loss of access, review the original notice and add an outcome, effect and recovery to `src/disruption.json`. Update the advice to fit the service. Recheck the outcome if the exposure classification changes. Select a cited source in the record and bind the copy to the current reader evidence. Recheck it after any change. Run `node --test test/disruption.test.mjs` and inspect both layouts. Report service outcomes separately from the personal harm assessment. No outcome changes a score, ranking or register total.
+Run `npm run --silent editorial -- --disruptions` to list the required cases, source URLs, evidence keys and current findings. Check the original decision, appendices, provider updates and dated follow-up reporting. Confirm the event date, entity and affected environment. Read the prompts in `scripts/editorial-prompt.md` before choosing labels.
+
+In `src/disruption.json`, set `outcome`, `effect` and `source` for the interruption. Add `support` for a second citation when needed. Set `recoveryStatus`, `recoveryScope`, `recovery` and `recoverySource` separately. Both sources must be in the record. Leave the scope empty only for unconfirmed recovery. Refresh the evidence key after rereading each finding. Update the practical advice, check both layouts and run `node --test test/disruption.test.mjs` plus `npm run editorial -- --check`. Revisit both findings on new evidence. Personal harm, rankings and population counts remain separate.
+
+### Cited article review receipts
+
+Group private flags by URL and observed version. Check each linked incident separately, even when two incidents cite one article. The scanner ignores known page furniture and whitespace. Changes to dates, titles, numbers, negations and other article text remain candidates. A new baseline never clears older pending work.
+
+1. Use `python3 -B collectors/revision_review.py .local/decisions.json --draft` to prepare a private template for pending versions. Read the source and compare with the incident, current notes, original excerpt and stored count and geography signals. Remove unreviewed items from the proposed batch. Enter one specific reason per incident. Keep unresolved conflicts open.
+2. Use `verified` only when the reviewed version matches exactly. Use `superseded` when an unavailable older version has been overtaken by a reviewed current source and every material question has been reconciled. This does not certify the missing wording. Never decide on count matches alone.
+3. Run `python3 -B collectors/revision_review.py .local/decisions.json` for a fresh source comparison and in-memory preview. After approval, use the same command with `--apply` on the authoritative scanner under its cycle lock. Do not write to the laptop replica. A changed publication day, changed article, missing incident or conflicting receipt stops the batch. The next scan refreshes the report. Verify the receipts and queue after the scan.
+4. Keep decisions in private scanner storage. Report URL versions and incident flags separately. If a superseded version returns, review it again. Use the established edition process for material changes.

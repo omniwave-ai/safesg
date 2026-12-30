@@ -439,3 +439,17 @@ body[data-view="incident"] .detail .ip-card .disruption-card p {
   margin: 10px 0 0;
   color: #243949;
 }
+body[data-view="incident"] .detail .ip-card .disruption-card h2.recovery-heading {
+  border-top: 1px solid #ccd6df;
+  margin-top: 16px;
+  padding-top: 15px;
+}
+.disruption-card [data-tone="impact"] {color:#1c486d;background:#e5eff9}
+.disruption-card [data-tone="unknown"] {color:#485669;background:#edf0f3}
+.disruption-card [data-tone="loss"] {color:#853811;background:#fce9dd}
+.disruption-card .recovery-scope {
+  display:block;
+  margin-top:7px;
+  font:600 14px/1.45 system-ui,sans-serif;
+  color:#304b61;
+}

@@ -1,3 +1,5 @@
+import serviceCards from "../src/disruption.json" with { type: "json" };
+import { currentService } from "../src/service-findings.js";
 import { needsReaderReview, readerPacket } from "./reader-review.mjs";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
@@ -5,7 +7,17 @@ import { records, release } from "./load.mjs";
 import { checkNewsroom, followupBrief, profileIssues } from "./newsroom.mjs";
 import entries from "../src/newsroom.json" with { type: "json" };
 const args = process.argv.slice(2);
-if (args.includes("--reopened")) {
+function serviceReview(r) {
+  const card = serviceCards[r.id];
+  const required = r.status === "Confirmed" && r.profile.exposure === "Loss of access";
+  if (!required && !card) return null;
+  const packet = readerPacket(r);
+  return { id:r.id, organisation:r.organisation, required, evidence:packet.evidence,
+    current:currentService(r, packet, card), findings:card || null, sources:packet.sources };
+}
+if (args.includes("--disruptions")) {
+  console.log(JSON.stringify(records.map(serviceReview).filter(Boolean), null, 2));
+} else if (args.includes("--reopened")) {
   const { run } = JSON.parse(fs.readFileSync(args[args.indexOf("--reopened") + 1] || ".local/review.json", "utf8"));
   if (!Array.isArray(run.reassessments)) throw Error(run.reassessment_error || "Scan lacks reassessment checks");
   const byId = new Map(records.map(r => [r.id, r]));
@@ -14,7 +26,7 @@ if (args.includes("--reopened")) {
     if (!r) throw Error("Reconcile scanner edition for " + task.id);
     const { groups, evidence, sources } = readerPacket(r);
     return { ...task, organisation: r.organisation, edition: release.version,
-      evidence, sources, groups, next: evidence ? "Compare event date, service and groups before revising evidence" : "Refresh notes and assessment" };
+      evidence, sources, groups, service:serviceReview(r), next: evidence ? "Compare event date, service and groups before revising evidence" : "Refresh notes and assessment" };
   });
   console.log(JSON.stringify({ scanned: run.finished, tasks }, null, 2));
 } else if (args.includes("--minimums")) {
@@ -79,7 +91,7 @@ if (args.includes("--reopened")) {
             rows.some(
               (r) =>
                 entries[r.id]?.revision !== hash(r) ||
-                needsReaderReview(r, entries[r.id]),
+                needsReaderReview(r, entries[r.id]) || serviceReview(r)?.current === false,
             ))),
     )
     .flat();
@@ -92,6 +104,7 @@ if (args.includes("--reopened")) {
         original: r.title,
         record: r,
         reader: readerPacket(r),
+        service: serviceReview(r),
         followups: followupBrief(r),
         profile: groups.get(r.organisation).map((row) => row.id),
         previous: entries[r.id] || null,

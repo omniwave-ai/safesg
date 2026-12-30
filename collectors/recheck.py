@@ -5,9 +5,11 @@ import time
 import direct
 import verify
 import population
+import revision_review
 
 
 def prepare(db):
+    revision_review.prepare(db)
     db.execute(
         """CREATE TABLE IF NOT EXISTS change_queue(
       url TEXT, observed TEXT, first_seen TEXT, source_day TEXT, resolved TEXT, PRIMARY KEY(url,observed))"""
@@ -110,24 +112,34 @@ def run(db, grouped, limit, news_limit=0):
             if kind:
                 isolated[kind] += 1
         with db:
+            if observed and not error:
+                key = revision_review.signature(new_day, new_title, body)
+                previous = db.execute(
+                    "SELECT signature FROM revision_baselines WHERE url=?", (url,)
+                ).fetchone()
+                if previous and previous[0] == key:
+                    state = "same"
+                db.execute("INSERT OR REPLACE INTO revision_baselines VALUES(?,?,?)",
+                           (url, key, revision_review.version(new_day, new_title, body)))
             db.execute(
                 "INSERT OR REPLACE INTO revisions VALUES(?,?,?,?,?,?,?)",
                 (url, verify.now(), state, baseline, observed, new_day, error),
             )
             # Keep an unresolved change even if the next check fails or the page reverts.
             if state == "changed":
-                population.remember(
-                    db,
-                    url,
-                    verify.digest(json.dumps([new_day, new_title, observed])),
-                    body,
-                )
+                fingerprint = revision_review.version(new_day, new_title, body)
+                population.remember(db, url, fingerprint, body)
+                # A retired snapshot can reappear. It was never verified on its own.
+                db.execute("""UPDATE change_queue SET resolved=NULL, first_seen=?
+                    WHERE url=? AND observed=? AND resolved IS NOT NULL
+                    AND json_extract(resolved,'$.review.disposition')='superseded'""",
+                    (verify.now(), url, fingerprint))
                 db.execute(
                     """INSERT OR IGNORE INTO change_queue
                 (url,observed,first_seen,source_day) VALUES(?,?,?,?)""",
                     (
                         url,
-                        verify.digest(json.dumps([new_day, new_title, observed])),
+                        fingerprint,
                         verify.now(),
                         new_day,
                     ),

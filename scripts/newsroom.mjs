@@ -1,3 +1,4 @@
+import { currentService } from "../src/service-findings.js";
 import { validateReader } from "./reader-review.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -38,10 +39,7 @@ export function checkNewsroom(records, through, entries = copy) {
       assert(service, r.id + " needs a service disruption assessment");
     }
     if (service) {
-      assert(service.evidence === e.reader.evidence &&
-        r.sources.some(s => s.url === service.source) &&
-        ["Temporary interruption", "Lasting loss", "Extent unclear"].includes(service.outcome) &&
-        [service.effect, service.recovery].every(t => typeof t === "string" && t.trim() && t.length <= 350),
+      assert(currentService(r, e.reader, service),
         r.id + " needs a current, sourced service disruption assessment");
     }
     if (listingDate(r) >= shift(through, -27))
