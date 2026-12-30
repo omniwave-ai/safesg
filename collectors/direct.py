@@ -193,6 +193,20 @@ def publisher(url):
 # Reviewed headline changes. Preserve the observed URL in the evidence ledger.
 # The destination must still be a valid article on the same publisher.
 ARTICLE_MOVES = {
+    "https://www.businesstimes.com.sg/companies-markets/singapore-banks-take-additional-precautions-compensate-losses-amid-wave-cyberattacks-abs":
+        "https://www.businesstimes.com.sg/companies-markets/banking-finance/singapore-banks-take-additional-precautions-compensate-losses-amid-wave-cyberattacks-abs",
+    "https://www.businesstimes.com.sg/companies-markets/endowus-latest-be-hit-data-breach-wave-cyberattacks":
+        "https://www.businesstimes.com.sg/companies-markets/endowus-hit-data-breach-wave-cyberattacks",
+    "https://www.businesstimes.com.sg/singapore/singapore-pools-becomes-latest-victim-data-breach-almost-500000-customers-data-compromised":
+        "https://www.businesstimes.com.sg/singapore/singapore-pools-endowus-among-latest-be-hit-cyberattacks",
+    "https://www.channelnewsasia.com/singapore/cna-now-dec-29-live-blog-cuba-6739686":
+        "https://www.channelnewsasia.com/singapore/cna-now-dec-29-live-blog-cybersecurity-6739686",
+    "https://www.businesstimes.com.sg/singapore/singapore-pools-latest-victim-data-breach-almost-500000-customers-data-compromised":
+        "https://www.businesstimes.com.sg/singapore/singapore-pools-endowus-among-latest-be-hit-cyberattacks",
+    "https://www.businesstimes.com.sg/singapore/gleneagles-mount-elizabeth-and-parkway-east-hospital-sites-down-after-cyber-breach-discovered":
+        "https://www.businesstimes.com.sg/singapore/ihh-sites-breached-websites-mount-elizabeth-and-sister-hospitals-taken-offline-precaution",
+    "https://www.straitstimes.com/singapore/test-results-sexual-history-potentially-extracted-in-data-breach-says-action-for-aids-singapore":
+        "https://www.straitstimes.com/singapore/action-for-aids-singapore-warns-of-data-breach-test-results-sexual-history-offered-for-sale-online",
     "https://www.businesstimes.com.sg/singapore/gleneagles-mount-elizabeth-and-parkway-east-hospital-sites-down-after-cyberbreach-discovered":
         "https://www.businesstimes.com.sg/singapore/ihh-sites-breached-websites-mount-elizabeth-and-sister-hospitals-taken-offline-precaution",
     "https://www.businesstimes.com.sg/singapore/maybank-singapore-pools-what-you-need-know-about-cyberattacks-week":
