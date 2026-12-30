@@ -20115,16 +20115,16 @@
       "evidence": "d79f0294e40c024067d6341a2c8af716c3563bbe87773f599c29f029e7472fbb",
       "sections": [
         {
-          "heading": "How the files were taken",
-          "text": "Endowus uses Nightfall to find sensitive information in internal documents. Someone used Nightfall’s access to download files from that storage system. Endowus keeps those documents separate from the app and website clients use to invest.",
+          "heading": "What the downloaded files revealed",
+          "text": "Endowus uses Nightfall to find sensitive information in internal documents. Someone used Nightfall’s access to download files that showed some clients’ residency status, the status of their Endowus accounts and how they funded their investments. Endowus stores those files separately from the app and website clients use to invest.",
           "refs": [
-            1,
-            3
+            3,
+            1
           ]
         },
         {
-          "heading": "What Endowus checked",
-          "text": "Endowus said it found no passwords or one-time codes in the files it examined. Nightfall disabled the access key on 24 December. Endowus then cut off the supplier’s remaining access and notified Singapore’s financial and data protection regulators.",
+          "heading": "What happened to client accounts",
+          "text": "Endowus found no sign that anyone accessed clients’ accounts, investments or cash. It found no passwords or one-time codes in the files it examined. Nightfall disabled the access key on 24 December. Endowus then revoked the supplier’s remaining access and notified Singapore’s financial and data protection regulators.",
           "refs": [
             1,
             2,
@@ -20165,16 +20165,17 @@
       ],
       "sections": [
         {
-          "heading": "What happened",
+          "heading": "Which identity records were accessed",
           "text": "The records included names, identification numbers, home addresses, dates of birth and nationalities. The intruder also accessed about 500 supporting documents. A Singapore Pools spokesperson told The Straits Times that an outside vendor had built the system.",
           "refs": [
             1
           ]
         },
         {
-          "heading": "How the organisation responded",
-          "text": "Singapore Pools detected the breach on 26 December and suspended the system used to open or reactivate accounts. The operator found no evidence that anyone accessed betting accounts, passwords or balances. It said it would notify affected customers by email on 30 December.",
+          "heading": "Singpass registration stayed open",
+          "text": "Singapore Pools suspended the system used to verify identities at branches and on video calls. It said it contained the threat at 11.45pm on 26 December. Customers could still register through Singpass, and betting continued as usual. The operator found no evidence that anyone accessed betting accounts, passwords or balances.",
           "refs": [
+            1,
             2
           ]
         }
@@ -20182,11 +20183,11 @@
       "groups": {
         "Customers whose identity records from branch or video verification were accessed": {
           "label": "Customers whose identity records from branch or video verification were accessed",
-          "why": "The records included names, identification numbers, home addresses, dates of birth and nationalities. Someone also accessed about 500 supporting documents."
+          "why": "Someone who knows your identification number, address and date of birth could quote those details to make a fraudulent call sound genuine."
         },
         "Customers whose supporting documents were accessed": {
           "label": "Customers whose supporting documents were accessed",
-          "missing": "The sources don’t say which details appeared together or how they identified someone."
+          "missing": "Singapore Pools counted about 500 documents. It did not say what they contained or how many customers submitted them. We cannot tell what additional information these documents exposed."
         }
       },
       "evidence": "07738dfec61c0787484632b00a598dc58c124d1eecf8d6ce86211159b924a31d"
