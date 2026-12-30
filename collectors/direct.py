@@ -1,7 +1,8 @@
 """Direct publishers, official notices and independent service availability signals."""
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit, urljoin, urlunsplit, unquote
-from urllib.request import Request, HTTPSHandler, HTTPRedirectHandler, build_opener
+from transport import HTTPSHandler
+from urllib.request import Request, HTTPRedirectHandler, build_opener
 from xml.etree import ElementTree as ET
 from pathlib import Path
 import hashlib, json, re, ssl

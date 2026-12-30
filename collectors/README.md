@@ -302,3 +302,9 @@ Inspect private scanner files under `.local/rapid/` and editorial receipts under
 The 15-minute private inbox also checks the public MDDI, MOH, MOE, HSA and CSA sitemaps and the SPF news page. Only links on the fixed hosts and announcement paths are eligible. A sitemap entry is a lead. Verify the underlying statement before using any date or count. Authority leads enter the full review queue and stay out of the independent news benchmark and rapid publisher count. Clients without the version 2 source header continue to receive the previous news roster.
 
 Cloudflare keeps collecting during a scanner interruption. Its queue retains up to 300 links for 14 days with first-seen and changed times. Review overflow, failures and changed links after recovery. Never advance the full-scan timestamp based on a successful inbox poll.
+
+### Recovery
+
+When delivery fails, the next quarter-hour tick retries the same signed snapshot. After a failed source check has been delivered, the scheduler can retry collection once per two-hour slot, at least ten minutes later. Both reports remain archived. A successful run, an editorial question or a failed status delivery alone cannot start this retry.
+
+On macOS, if ordinary outbound HTTPS allocation fails and a local bind confirms port exhaustion, the collector can try up to twelve unoccupied source ports in 43700–43955. This applies only to SafeSG requests. It does not open a listener, change the OS port range or change TLS verification. Each subsequent connection starts with normal allocation. This is temporary continuity during a host incident. Restore the host during a maintenance window.

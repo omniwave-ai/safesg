@@ -6,7 +6,8 @@ import json
 import re
 import ssl
 from urllib.parse import urlsplit
-from urllib.request import HTTPSHandler, Request, build_opener
+from transport import HTTPSHandler
+from urllib.request import Request, build_opener
 
 import certifi
 import direct

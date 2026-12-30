@@ -13,7 +13,8 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 from urllib.error import HTTPError
-from urllib.request import Request, HTTPRedirectHandler, HTTPSHandler, build_opener
+from transport import HTTPSHandler
+from urllib.request import Request, HTTPRedirectHandler, build_opener
 import ssl
 
 import direct

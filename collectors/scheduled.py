@@ -71,7 +71,18 @@ def run(local, now, execute, *, retry_incomplete=None):
                 return 1
             action = "scan"
         if action == "done":
-            return 0
+            # A signed failure is a real observation. Preserve it and allow one
+            # recovery attempt within this slot, separately from delivery retries.
+            health = read(local / "health.json")
+            retry = local / "recovery-slot.json"
+            failed = [row for row in health.get("checks", []) if row.get("ok") is False]
+            if (health.get("cycle_ok") is not False or not failed
+                    or read(retry).get("slot") == slot(now).isoformat()
+                    or (now - datetime.fromisoformat(health["completed"])).total_seconds() < 600):
+                return 0
+            retry_incomplete = health["completed"]
+            write(retry, {"slot": slot(now).isoformat(), "previous": retry_incomplete})
+            action = "scan"
         if action == "incomplete":
             return 1
         if action == "scan":

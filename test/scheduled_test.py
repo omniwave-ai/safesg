@@ -99,3 +99,23 @@ class Schedule(unittest.TestCase):
             self.assertEqual(calls, ["pipeline.py"])
             self.assertEqual(job.read(local / "scheduler.json")["finished"], now.isoformat())
             self.assertEqual(job.step(local, datetime.fromisoformat("2026-12-20T08:00:00+00:00")), "scan")
+
+class UnavailableSources(unittest.TestCase):
+    def test_one_automatic_retry_per_slot_after_signed_source_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            local = Path(tmp)
+            calls = []
+            def execute(script, *args):
+                calls.append(script)
+                stamp = now.isoformat()
+                job.write(local/'review.json', {'run': {'started': stamp, 'finished': stamp,
+                                                       'errors': ['failed']}})
+                job.write(local/'health.json', {'completed': stamp, 'cycle_ok': False,
+                                               'checks': [{'ok': False}]})
+                job.write(local/'status-receipt.json', {'completed': stamp, 'result':'stored'})
+                return 1
+            for minute in (0, 5, 15, 30, 45):
+                now = datetime(2026,12,30,10,minute,tzinfo=job.SGT)
+                job.run(local, now, execute)
+            self.assertEqual(calls,['pipeline.py','pipeline.py'])
+            self.assertEqual(len(list((local/'scanner-cycles').glob('*.json'))),2)

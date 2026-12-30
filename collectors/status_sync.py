@@ -8,7 +8,8 @@ import ssl
 import sys
 import time
 from urllib.error import HTTPError
-from urllib.request import HTTPSHandler, Request, build_opener
+from transport import HTTPSHandler
+from urllib.request import Request, build_opener
 
 import certifi
 import direct

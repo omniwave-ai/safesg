@@ -11,7 +11,8 @@ try:
 except ImportError:
     certifi = None
 from urllib.parse import urlsplit, urlunsplit
-from urllib.request import urlopen, Request
+from urllib.request import build_opener, Request
+from transport import HTTPSHandler
 
 ROOT = Path(__file__).resolve().parents[1]
 PDPC_PATH = "/organisations/regulations-decisions/enforcement-decisions"
@@ -57,7 +58,7 @@ def fetch(key):
     ctx = ssl.create_default_context()
     if certifi:
         ctx.load_verify_locations(certifi.where())
-    with urlopen(req, timeout=16, context=ctx) as r:
+    with build_opener(HTTPSHandler(context=ctx)).open(req, timeout=16) as r:
         if urlsplit(r.url).hostname != urlsplit(SOURCES[key]).hostname:
             raise ValueError("Unexpected host")
         body = r.read(5000001)
