@@ -97,9 +97,9 @@ def aliases(row):
 def matches(name, articles, register):
     names = set()
     links = set()
-    urls = {discover.canonical(a["url"]) for a in articles}
+    urls = {discover.canonical(direct.article_url(a["url"])) for a in articles}
     for key, row in register.items():
-        if any(discover.canonical(s["url"]) in urls for s in row["sources"]):
+        if any(discover.canonical(direct.article_url(s["url"])) in urls for s in row["sources"]):
             links.add(key)
         if any(
             norm(name) == norm(n)

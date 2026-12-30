@@ -101,11 +101,7 @@ export default {
       }
       const inbox = env.SCANNER.getByName("news-inbox");
       const batch = await inbox.inbox(operation === "collect");
-      return reply(
-        request.headers.get("X-SafeSG-Sources") === "2"
-          ? batch
-          : legacyInbox(batch),
-      );
+      return reply(legacyInbox(batch, request.headers.get("X-SafeSG-Sources")));
     }
     if (url.pathname !== "/status.json") return env.ASSETS.fetch(request);
     const scanner = env.SCANNER.getByName("source-checks");

@@ -48,7 +48,7 @@ class EarlyTest(unittest.TestCase):
         self.assertEqual(len(discover.SOURCES), 18)
         self.assertEqual(len(set(discovery_review.HOSTS.values())), 6)
         self.assertEqual(len(early.NEWS), 8)
-        self.assertEqual(len(early.FAST_NEWS), 19)
+        self.assertEqual(len(early.FAST_NEWS), 23)
         self.assertFalse(early.FAST_SECTIONS.keys() & direct.FEEDS.keys())
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
@@ -157,3 +157,30 @@ class AuthorityTest(unittest.TestCase):
         self.assertEqual(early.process(db, batch, set(), set(), 160)["added"], 0)
         self.assertFalse(db.execute("SELECT * FROM news_receipts").fetchall())
         self.assertTrue(early.direct.news_hint("", "部分个人资料被接触"))
+
+class SupplementalInboxTests(unittest.TestCase):
+    def test_sections_are_host_and_path_pinned(self):
+        for key, domain, path in [
+            ('official_imda', 'www.imda.gov.sg', '/resources/press-releases-factsheets-and-speeches/2026/data-breach'),
+            ('official_pdpc', 'www.pdpc.gov.sg', '/media-events/data-breach'),
+            ('st_business', 'www.straitstimes.com', '/business/data-breach'),
+            ('bt_tech', 'www.businesstimes.com.sg', '/startups-tech/technology/data-breach'),
+        ]:
+            url = 'https://' + domain + path
+            self.assertTrue(early.approved_link(key, url))
+            self.assertFalse(early.approved_link(key, url+'?redirect=1'))
+            self.assertFalse(early.approved_link(key, url.replace(domain,domain+'.example.com')))
+            self.assertFalse(early.approved_link(key, url.replace(path,'/other/data-breach')))
+        self.assertEqual(len(early.V2_NEWS),19)
+        self.assertTrue(early.V2_NEWS < early.FAST_NEWS)
+
+    def test_pdpc_statements_stop_at_declared_utf8_boundary(self):
+        import json
+        text = '<p>' + 'Public statement on the organisation’s response. ' * 7 + '</p>'
+        chunk = '\n3f:T%x,%s' % (len(text.encode()),text)
+        raw = '<h1>Statement</h1><span class="page-banner__date">Published on 13 Nov 2025</span>'
+        raw += '<script>self.__next_f.push(' + json.dumps([1,chunk+'metadata outside']) + ')</script>'
+        day,title,body = early.direct.article('https://www.pdpc.gov.sg/media-events/statement', raw)
+        self.assertEqual(day, '2025-11-13')
+        self.assertNotIn('outside', body)
+        self.assertEqual(body,text[3:-4].strip())

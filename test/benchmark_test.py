@@ -60,6 +60,16 @@ class WeeklyComparison(unittest.TestCase):
         self.week["search_receipt"] = bm.receipt_for(self.folder, self.week)
         return bm.measure(self.week)
 
+    def test_screening_time_excludes_missing_and_invalid_clocks(self):
+        for slug, seconds in zip(("one", "two", "three"), (20, -1, 40)):
+            self.article(slug, "A")
+            self.week["independent"][URL + slug]["intake_to_model_seconds"] = seconds
+        self.article("four", "B", outcome="filtered")
+        m = self.record()
+        self.assertEqual(m["intake_to_screen_timed"], 2)
+        self.assertEqual(m["intake_to_screen_median_seconds"], 30)
+        self.assertEqual(m["pickup_gaps_by_host"], "www.straitstimes.com filtered 1")
+
     def test_same_day_means_first_sampled_day_and_post_week_does_not_count(self):
         self.article("one", "A", intake="later")
         self.article("two", "A", day=9)

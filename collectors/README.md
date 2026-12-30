@@ -299,7 +299,9 @@ Inspect private scanner files under `.local/rapid/` and editorial receipts under
 
 ### Official feeds on Cloudflare
 
-The 15-minute private inbox also checks the public MDDI, MOH, MOE, HSA and CSA sitemaps and the SPF news page. Only links on the fixed hosts and announcement paths are eligible. A sitemap entry is a lead. Verify the underlying statement before using any date or count. Authority leads enter the full review queue and stay out of the independent news benchmark and rapid publisher count. Clients without the version 2 source header continue to receive the previous news roster.
+The 15-minute private inbox also checks the public MDDI, MOH, MOE, HSA, CSA, IMDA and PDPC sitemaps and the SPF news page. Only links on the fixed hosts and announcement paths are eligible. A sitemap entry is a lead. Verify the underlying statement before using any date or count. Authority leads enter the full review queue and stay out of the independent news benchmark and rapid publisher count. The version 3 inbox also adds The Straits Times Business and The Business Times Technology. Older clients receive the source roster they understand. The independent comparison keeps its original six publishers and distinguishes filtered from unobserved URLs by host. Screening delay measures time from intake to first screening for articles with both receipts. Publication dates alone cannot establish minute-level discovery time.
+
+A blocked or moved article cannot count towards corroboration. With two other readable and distinct sources, the rapid reviewer can still assess the report. Identity checks include all original links. A conflicting publication day or a change to either selected source still prevents automatic publication. Review fixed, same-publisher URL changes before adding them to ARTICLE_MOVES.
 
 Cloudflare keeps collecting during a scanner interruption. Its queue retains up to 300 links for 14 days with first-seen and changed times. Review overflow, failures and changed links after recovery. Never advance the full-scan timestamp based on a successful inbox poll.
 

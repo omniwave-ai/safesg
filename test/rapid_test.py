@@ -157,6 +157,30 @@ class Release(unittest.TestCase):
             self.job, self.draft, self.rows, registry, date.fromisoformat(DAY)
         )
 
+    def test_unavailable_partner_retains_two_originals_and_duplicate_guard(self):
+        from urllib.error import HTTPError
+
+        blocked = read(*SOURCES[1])
+        job = dict(self.job, articles=[blocked] + self.rows)
+        for problem in [HTTPError(blocked["url"], 403, "Forbidden", {}, None),
+                        ValueError("redirect requires review"), TimeoutError()]:
+            def fetch(k, url):
+                if url == blocked["url"]:
+                    raise problem
+                return read(k, url)
+            self.assertEqual(editor.originals(job, fetch), self.rows)
+            with self.assertRaises(type(problem)):
+                editor.originals(dict(job, articles=[blocked, self.rows[0]]), fetch)
+            prior = {"SG-0081": dict(REG["SG-0081"], sources=[blocked])}
+            with self.assertRaisesRegex(editor.Hold, "possible duplicate"):
+                editor.assess(dict(job, organisation="Another brand"), prior,
+                              date.fromisoformat(DAY), fetch, self.fail)
+
+    def test_date_conflict_is_not_treated_as_an_outage(self):
+        third = dict(read(*SOURCES[1]), published="2026-12-25")
+        with self.assertRaisesRegex(editor.Hold, "changed date"):
+            editor.originals(dict(self.job, articles=self.rows+[third]), read)
+
     def test_publication_between_signal_and_review(self):
         with self.assertRaises(editor.Hold):
             editor.assess(self.job, REG, date.fromisoformat(DAY), read, self.fail)

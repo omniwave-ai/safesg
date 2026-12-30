@@ -142,6 +142,16 @@ def measure(data):
     for row in reports.values():
         if row.get("event"):
             events[row["event"]].append(row)
+    # The frozen report keeps article receipts and repeated stories separate.
+    # A day-level dateline cannot establish the hour of publication.
+    delays = sorted(
+        r["intake_to_model_seconds"] for r in reports.values()
+        if type(r.get("intake_to_model_seconds")) is int and r["intake_to_model_seconds"] >= 0
+    )
+    gaps = Counter(
+        (r["host"], r.get("outcome")) for r in reports.values()
+        if r.get("outcome") in ("filtered", "unobserved")
+    )
     counts = Counter(row.get("outcome") for row in reports.values())
     ungrouped = sum(not row.get("event") for row in reports.values())
 
@@ -215,6 +225,13 @@ def measure(data):
             )
         ),
         reports=len(reports),
+        intake_to_screen_timed=len(delays),
+        intake_to_screen_median_seconds=(
+            (delays[len(delays)//2]+delays[(len(delays)-1)//2])/2 if delays else None
+        ),
+        pickup_gaps_by_host="|".join(
+            f"{host} {kind} {n}" for (host,kind),n in sorted(gaps.items())
+        ),
         already_cited=len(reports.keys() & data["weekly"].keys()),
         observed_ever=counts["observed"],
         observed_in_week=observed,

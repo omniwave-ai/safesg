@@ -35,7 +35,10 @@
     "Unauthorised changes to residential address via ICA e-service",
     "Unauthorised address changes lead to account takeovers",
     "医院职员一年多内2341次擅查亲友资料",
-    "冒用账号更改他人住址"
+    "冒用账号更改他人住址",
+    "Hospital experiencing IT security incident",
+    "Customer service data intrusion",
+    "Residents data may have been breached"
   ],
   "exclude": [
     "Airline expands its routes",

@@ -3,6 +3,14 @@ import extraTerms from "../collectors/news-terms.json" with { type: "json" };
 const additional = new RegExp(extraTerms.join("|"), "i");
 // Keep authority observations in the private inbox and out of the news benchmark.
 const authorities = {
+  official_imda: [
+    "https://www.imda.gov.sg/sitemap.xml",
+    /^\/resources\/press-releases-factsheets-and-speeches\/(?:20\d{2}\/)?[a-z0-9-]+\/?$/,
+  ],
+  official_pdpc: [
+    "https://www.pdpc.gov.sg/sitemap.xml",
+    /^\/media-events\/[a-z0-9-]+\/?$/,
+  ],
   official_mddi: [
     "https://www.mddi.gov.sg/sitemap.xml",
     /^\/newsroom\/[\w'()-]+\/?$/,
@@ -36,6 +44,8 @@ export const feeds = {
   cna_topic: "https://www.channelnewsasia.com/topic/data-breach",
   straits_times: "https://www.straitstimes.com/news/singapore/rss.xml",
   business_times: "https://www.businesstimes.com.sg/rss/singapore",
+  st_business: "https://www.straitstimes.com/news/business/rss.xml",
+  bt_tech: "https://www.businesstimes.com.sg/rss/startups-tech",
   bt_companies: "https://www.businesstimes.com.sg/rss/companies-markets",
   zaobao: "https://www.zaobao.com.sg/news/singapore",
   zaobao_finance: "https://www.zaobao.com.sg/finance/singapore",
@@ -50,6 +60,8 @@ const patterns = {
   ...Object.fromEntries(
     Object.entries(authorities).map(([k, [, path]]) => [k, path]),
   ),
+  st_business: /^\/business\/(?:[a-z0-9-]+\/)?[a-z0-9-]+$/,
+  bt_tech: /^\/startups-tech\/technology\/[a-z0-9-]+$/,
   cna: /^\/singapore\/[\w-]+-\d+$/,
   straits_times: /^\/(?:singapore|tech)\/[\w/-]+$/,
   business_times:
@@ -184,7 +196,20 @@ export async function parseLinks(key, text) {
     )
       continue;
     const hint = (u.pathname + " " + title).replace(/[-_]+/g, " ");
-    if (!relevant.test(hint) && !additional.test(hint) && !chinese.test(title))
+    if (
+      key === "official_pdpc" &&
+      /(?:handbook|guides?-to|guides?-on|workshop|consultation)/i.test(
+        u.pathname,
+      )
+    )
+      continue;
+    if (
+      !relevant.test(hint) &&
+      !additional.test(hint) &&
+      !chinese.test(title) &&
+      !(key === "mothership" && /-cybersecurity\/?$/.test(u.pathname)) &&
+      !(key === "st_business" && /\bbreach\b.{0,80}\bcyber/i.test(hint))
+    )
       continue;
     entries.set(url, { key, url, fingerprint: await digest(title || url) });
     if (entries.size === 60) break;
@@ -264,6 +289,7 @@ export async function collect(
   if (
     old.completed &&
     now - old.completed < 300000 &&
+    Object.keys(feeds).every((key) => Object.hasOwn(old.checks, key)) &&
     Object.values(old.checks).some((v) => v.code === 200 || v.code === 304)
   )
     return old;
@@ -310,20 +336,26 @@ export function privateBatch(value) {
 
 // Older signed clients validate the exact source roster. Keep them running
 // while a scanner is offline during an edge rollout.
-export function legacyInbox(batch) {
+const addedInV3 = new Set([
+  "official_imda",
+  "official_pdpc",
+  "st_business",
+  "bt_tech",
+]);
+export function legacyInbox(batch, version = "1") {
   if (!batch) return batch;
+  if (version === "3") return batch;
+  const allowed = (key) =>
+    !addedInV3.has(key) &&
+    (version === "2" || !Object.hasOwn(authorities, key));
   const news = (rows) =>
     Object.fromEntries(
-      Object.entries(rows ?? {}).filter(
-        ([key]) => !Object.hasOwn(authorities, key),
-      ),
+      Object.entries(rows ?? {}).filter(([key]) => allowed(key)),
     );
   return {
     ...batch,
     checks: news(batch.checks),
     errors: news(batch.errors),
-    entries: batch.entries.filter(
-      (row) => !Object.hasOwn(authorities, row.key),
-    ),
+    entries: batch.entries.filter((row) => allowed(row.key)),
   };
 }

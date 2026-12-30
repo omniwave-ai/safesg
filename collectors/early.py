@@ -28,6 +28,8 @@ NEWS = {
 # Supplemental sections only poll on the Worker. NEWS stays the full collector's
 # original eight feeds, used by the six-publisher weekly comparison.
 FAST_SECTIONS = {
+    "st_business": ("www.straitstimes.com", "/business/"),
+    "bt_tech": ("www.businesstimes.com.sg", "/startups-tech/technology/"),
     "zaobao": ("www.zaobao.com.sg", "/news/singapore/"),
     "zaobao_finance": ("www.zaobao.com.sg", "/finance/singapore/"),
     "asiaone": ("www.asiaone.com", "/singapore/"),
@@ -35,9 +37,14 @@ FAST_SECTIONS = {
     "sgkopitiam": ("sgkopitiam.com", "/"),
 }
 NEWS_SECTIONS = NEWS | set(FAST_SECTIONS)
-PREVIOUS_FAST_NEWS = NEWS_SECTIONS - {"sgkopitiam"}
+PREVIOUS_FAST_NEWS = NEWS_SECTIONS - {"sgkopitiam", "bt_tech", "st_business"}
 AUTHORITIES = {"official_" + k: k for k in ("mddi", "moh", "moe", "hsa", "csa", "spf")}
-FAST_NEWS = NEWS_SECTIONS | set(AUTHORITIES)
+V2_NEWS = (NEWS_SECTIONS - {"bt_tech", "st_business"}) | set(AUTHORITIES)
+# Keep supplemental official feeds separate from signed full-scan sources.
+AUTHORITY_HOSTS = {key: urlsplit(direct.FEEDS[name]).netloc for key, name in AUTHORITIES.items()}
+AUTHORITY_HOSTS.update(official_pdpc="www.pdpc.gov.sg", official_imda="www.imda.gov.sg")
+AUTHORITIES = set(AUTHORITY_HOSTS)
+FAST_NEWS = NEWS_SECTIONS | AUTHORITIES
 
 
 def approved_link(key, url):
@@ -50,7 +57,7 @@ def approved_link(key, url):
     except ValueError:
         return False
     if key in AUTHORITIES:
-        return (parsed.netloc == urlsplit(direct.FEEDS[AUTHORITIES[key]]).netloc
+        return (parsed.netloc == AUTHORITY_HOSTS[key]
                 and direct.publisher(url)[1] == "primary")
     if key in FAST_SECTIONS:
         host, section = FAST_SECTIONS[key]
@@ -76,7 +83,7 @@ def read(settings, operation="read"):
         data=b"",
         headers={
             "X-SafeSG-Time": stamp,
-            "X-SafeSG-Sources": "2",
+            "X-SafeSG-Sources": "3",
             "X-SafeSG-Operation": operation,
             "X-SafeSG-Signature": sig,
             "User-Agent": "SafeSG/1.0 (private discovery)",
@@ -109,7 +116,7 @@ def process(db, batch, known, indexed, now):
     checks = batch.get("checks")
     if (
         not isinstance(checks, dict)
-        or set(checks) not in (NEWS, PREVIOUS_FAST_NEWS, NEWS_SECTIONS, FAST_NEWS)
+        or set(checks) not in (NEWS, PREVIOUS_FAST_NEWS, PREVIOUS_FAST_NEWS | {"sgkopitiam"}, V2_NEWS, FAST_NEWS)
         or any(type(code) is not int for code in checks.values())
     ):
         raise ValueError("Unexpected fast source list")

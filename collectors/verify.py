@@ -127,34 +127,7 @@ def get(url):
 
 
 def parse(html):
-    from bs4 import BeautifulSoup
-
-    page = BeautifulSoup(html, "html.parser")
-    stamp = page.select_one(".page-banner__date")
-    if not (stamp and page.h1):
-        raise ValueError("missing publication metadata")
-    published = datetime.strptime(
-        stamp.get_text(strip=True).split("on")[-1].strip(), "%d %b %Y"
-    )
-    data = "".join(
-        json.loads(x)[1]
-        for x in re.findall(r"self\.__next_f\.push\((\[1,.*?\])\)</script>", html)
-    )
-    chunks = [
-        json.loads(m)
-        for m in re.findall(r'"data":\{"content":("(?:[^"\\]|\\.)*")', data)
-    ]
-    chunks += re.findall(r"\n\w+:T[\da-f]+,(<.*?)(?=\n\w+:(?:\[|T)|$)", data, re.S)
-    if not chunks:
-        raise ValueError("missing decision summary")
-    summary = BeautifulSoup(max(chunks, key=len), "html.parser").get_text(
-        " ", strip=True
-    )
-    return (
-        published.date().isoformat(),
-        page.h1.get_text(strip=True),
-        re.sub(r"\s+", " ", summary).strip(),
-    )
+    return direct.pdpc_text(html)
 
 
 def digest(text):

@@ -175,7 +175,7 @@ test("A failed supplemental publisher leaves other private leads available", asy
     return new Response(null, { status: 403 });
   });
   const batch = privateBatch(result);
-  assert.equal(Object.keys(batch.checks).length, 19);
+  assert.equal(Object.keys(batch.checks).length, 23);
   assert.equal(batch.checks.zaobao, 403);
   assert.equal(batch.checks.zaobao_finance, 0);
   assert.equal(batch.checks.asiaone, 200);
@@ -254,4 +254,60 @@ test("official notices survive long sitemaps, without mixing old-client or exter
     errors: {},
   });
   assert.equal(batch.entries.length, 1);
+});
+
+test("Expanded sources stay on their approved hosts and sections and support old clients", async () => {
+  const entries = [];
+  for (const [key, host, path] of [
+    ["official_pdpc", "www.pdpc.gov.sg", "/media-events/statement-data-breach"],
+    [
+      "official_imda",
+      "www.imda.gov.sg",
+      "/resources/press-releases-factsheets-and-speeches/2026/cyber-attack",
+    ],
+    [
+      "st_business",
+      "www.straitstimes.com",
+      "/business/maybank-breach-raises-questions-about-cyberdefences",
+    ],
+    [
+      "bt_tech",
+      "www.businesstimes.com.sg",
+      "/startups-tech/technology/data-breach",
+    ],
+  ]) {
+    const doc = (link) =>
+      key.startsWith("official_")
+        ? "<url><loc>" + link + "</loc></url>"
+        : body("Data breach", link);
+    const url = "https://" + host + path;
+    const rows = await parseLinks(
+      key,
+      doc(url) +
+        doc("https://" + host + "/other/data-breach") +
+        doc(url.replace(host, host + ".example.org")),
+    );
+    assert.deepEqual(
+      rows.map((r) => r.url),
+      [url],
+    );
+    entries.push(...rows);
+  }
+  const batch = {
+    entries,
+    checks: { cna: 200, official_csa: 200, st_business: 200 },
+    errors: {},
+  };
+  assert.deepEqual(legacyInbox(batch, "3"), batch);
+  assert.deepEqual(legacyInbox(batch, "2").checks, {
+    cna: 200,
+    official_csa: 200,
+  });
+  assert.equal(legacyInbox(batch, "2").entries.length, 0);
+  assert.deepEqual(legacyInbox(batch).checks, { cna: 200 });
+});
+
+test("A short cybersecurity slug from the publisher sitemap remains a private lead", async () => {
+  const rows = await parseLinks("mothership", "<urlset><loc>https://mothership.sg/2026/12/mt-alvernia-cybersecurity/</loc></urlset>");
+  assert.equal(rows.length, 1);
 });

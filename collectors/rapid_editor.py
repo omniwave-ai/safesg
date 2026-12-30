@@ -5,6 +5,8 @@ import re
 import sys
 from pathlib import Path
 
+from urllib.error import HTTPError, URLError
+
 import direct
 import discover
 import rapid
@@ -126,10 +128,21 @@ def require(ok, message):
 
 def originals(job, read=rapid.article):
     rows = {}
+    failures = []
     for ref in job["articles"]:
-        a = read(ref["key"], ref["url"])
+        try:
+            a = read(ref["key"], ref["url"])
+        except (HTTPError, URLError, TimeoutError, ConnectionError, ValueError) as error:
+            # Missing articles cannot corroborate a claim. Preserve date/validation
+            # conflicts and do not follow unreviewed redirects.
+            if isinstance(error, ValueError) and str(error) != "redirect requires review":
+                raise
+            failures.append(error)
+            continue
         require(a["published"] == ref["published"], "publisher changed date")
-        rows[discover.canonical(a["url"])] = a
+        rows[discover.canonical(direct.article_url(a["url"]))] = a
+    if failures and not rapid.diverse(list(rows.values())):
+        raise failures[0]  # Keep the existing retry budget for transient failures.
     require(rapid.diverse(list(rows.values())), "need distinct reporting")
     return list(rows.values())
 
@@ -223,7 +236,10 @@ def check(job, draft, articles, register, today):
 def assess(job, register, today, read=rapid.article, infer=verify.classify):
     require(job["route"] in ("new", "update"), "private review only")
     articles = originals(job, read)
-    names, links = rapid.matches(job["organisation"], articles, register)
+    names, links = rapid.matches(job["organisation"], job["articles"], register)
+    # A missing article still counts for identity checks, never for evidence.
+    if job["route"] == "update":
+        require(not (links - {job["existing"]}), "uncertain follow-up")
     if job["route"] == "new":
         require(not names and not links, "possible duplicate since grouping")
     prior = [register[k] for k in sorted(names | links)]

@@ -37,6 +37,8 @@ MONITORS = {
     "google_cloud": "https://status.cloud.google.com/incidents.json",
 }
 PUBLISHERS = {
+    "www.imda.gov.sg": ("IMDA", "primary", r"/resources/press-releases-factsheets-and-speeches/(?:20\d{2}/)?[a-z0-9-]+/?"),
+    "www.pdpc.gov.sg": ("PDPC", "primary", r"/media-events/[a-z0-9-]+/?"),
     "www.courts.com.sg": (
         "COURTS Singapore", "primary",
         r"/newsroom/2026/pdpc-official-holding-statement\.html",
@@ -108,11 +110,11 @@ PUBLISHERS = {
     "www.straitstimes.com": (
         "The Straits Times",
         "news",
-        r"/(?:(?:singapore|tech)/[\w/-]+|business/companies-markets/singtel-sph-magazines-and-others-fined-66000-for-data-protection-breaches)",
+        r"/(?:(?:singapore|tech)/[\w/-]+|business/(?:[a-z0-9-]+/)?[a-z0-9-]+)",
     ),
     "www.businesstimes.com.sg": (
         "The Business Times", "news",
-        r"/(?:singapore/(?:(?:economy-policy|smes)/)?|companies-markets/"
+        r"/(?:startups-tech/technology/|singapore/(?:(?:economy-policy|smes)/)?|companies-markets/"
         r"(?:(?:banking-finance|capital-markets-currencies|consumer-healthcare|"
         r"energy-commodities|reits-property|telcos-media-tech|transport-logistics)/)?)"
         r"[a-z0-9][a-z0-9-]*",
@@ -191,6 +193,10 @@ def publisher(url):
 # Reviewed headline changes. Preserve the observed URL in the evidence ledger.
 # The destination must still be a valid article on the same publisher.
 ARTICLE_MOVES = {
+    "https://www.businesstimes.com.sg/singapore/gleneagles-mount-elizabeth-and-parkway-east-hospital-sites-down-after-cyberbreach-discovered":
+        "https://www.businesstimes.com.sg/singapore/ihh-sites-breached-websites-mount-elizabeth-and-sister-hospitals-taken-offline-precaution",
+    "https://www.businesstimes.com.sg/singapore/maybank-singapore-pools-what-you-need-know-about-cyberattacks-week":
+        "https://www.businesstimes.com.sg/startups-tech/technology/maybank-singapore-pools-what-you-need-know-about-cyberattacks-hitting-spore",
     "https://www.businesstimes.com.sg/singapore/singapore-pools-endowus-among-others-hit-cyberattacks-week":
         "https://www.businesstimes.com.sg/singapore/singapore-pools-endowus-among-latest-be-hit-cyberattacks",
     "https://www.businesstimes.com.sg/singapore/singapore-pools-endowus-among-others-hit-cyber-attacks-week":
@@ -311,7 +317,7 @@ def feed(key, body, *, headlines=None, eligible=None):
         # Keep a private comparison sample before applying headline rules.
         if eligible is not None:
             eligible.add(link.rstrip("/"))
-        if key == "cna_topic" or news_hint(u.path, title):
+        if key == "cna_topic" or news_hint(u.path, title) or (key == "mothership" and u.path.rstrip("/").endswith("-cybersecurity")):
             links.add(link)
     if not approved:
         raise ValueError("No recognisable publisher entries")
@@ -425,10 +431,56 @@ def story_dates(url, soup):
     return dates
 
 
+def pdpc_text(html, *, media=False):
+    """Parse the displayed dateline and public text on the PDPC publishing template."""
+
+    page = BeautifulSoup(html, "html.parser")
+    stamp = page.select_one(".page-banner__date")
+    if not (stamp and page.h1):
+        raise ValueError("missing publication metadata")
+    published = datetime.strptime(
+        stamp.get_text(strip=True).split("on")[-1].strip(), "%d %b %Y"
+    )
+    data = "".join(
+        json.loads(x)[1]
+        for x in re.findall(r"self\.__next_f\.push\((\[1,.*?\])\)</script>", html)
+    )
+    chunks = [
+        json.loads(m)
+        for m in re.findall(r'"data":\{"content":("(?:[^"\\]|\\.)*")', data)
+    ]
+    if media:
+        # PDPC statements include a length-prefixed HTML block followed by page
+        # controls. Read its UTF-8 byte length without executing page scripts.
+        for block in re.finditer(r"\n\w+:T([0-9a-f]+),(?=<)", data):
+            length = int(block[1], 16)
+            raw = data[block.end():].encode()[:length]
+            if len(raw) != length:
+                raise ValueError("incomplete PDPC media block")
+            chunks.append(raw.decode())
+    else:
+        chunks += re.findall(r"\n\w+:T[\da-f]+,(<.*?)(?=\n\w+:(?:\[|T)|$)", data, re.S)
+    if not chunks:
+        raise ValueError("missing PDPC text")
+    summary = BeautifulSoup(max(chunks, key=len), "html.parser").get_text(
+        " ", strip=True
+    )
+    return (
+        published.date().isoformat(),
+        page.h1.get_text(strip=True),
+        re.sub(r"\s+", " ", summary).strip(),
+    )
+
+
 def article(url, body, *, previous_title=None, previous_digest=None):
     info = publisher(url)
     if not info:
         raise ValueError("unapproved article")
+    if info[0] == "PDPC":
+        day, title, text = pdpc_text(body, media=True)
+        if len(text) < 160 or day > datetime.now(SGT).date().isoformat():
+            raise ValueError("incomplete PDPC statement")
+        return day, title, text
     if url == LOVE:
         # Use the publisher's public article metadata for the original creation day.
         a = json.loads(body)["article"]
