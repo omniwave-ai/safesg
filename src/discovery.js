@@ -1,7 +1,37 @@
 // A private early look between verification runs. Never fetch a URL from a feed.
 import extraTerms from "../collectors/news-terms.json" with { type: "json" };
 const additional = new RegExp(extraTerms.join("|"), "i");
+// Keep authority observations in the private inbox and out of the news benchmark.
+const authorities = {
+  official_mddi: [
+    "https://www.mddi.gov.sg/sitemap.xml",
+    /^\/newsroom\/[\w'()-]+\/?$/,
+  ],
+  official_moh: [
+    "https://www.moh.gov.sg/sitemap.xml",
+    /^\/newsroom\/[\w'()-]+\/?$/,
+  ],
+  official_moe: [
+    "https://www.moe.gov.sg/sitemap.xml",
+    /^\/news\/(?:press-releases|parliamentary-replies)\/[\w-]+$/,
+  ],
+  official_hsa: [
+    "https://www.hsa.gov.sg/sitemap.xml",
+    /^\/announcements\/[a-z0-9-]+\/?$/,
+  ],
+  official_csa: [
+    "https://www.csa.gov.sg/sitemap.xml",
+    /^\/news-events\/(?:press-releases|news-articles)\/[\w-]+\/?$/,
+  ],
+  official_spf: [
+    "https://www.police.gov.sg/Media-Hub/News",
+    /^\/media-hub\/news\/20\d\d\/\d\d\/[\w-]+$/,
+  ],
+};
 export const feeds = {
+  ...Object.fromEntries(
+    Object.entries(authorities).map(([k, [url]]) => [k, url]),
+  ),
   cna: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416",
   cna_topic: "https://www.channelnewsasia.com/topic/data-breach",
   straits_times: "https://www.straitstimes.com/news/singapore/rss.xml",
@@ -17,6 +47,9 @@ export const feeds = {
   sgkopitiam: "https://sgkopitiam.com/feed.xml",
 };
 const patterns = {
+  ...Object.fromEntries(
+    Object.entries(authorities).map(([k, [, path]]) => [k, path]),
+  ),
   cna: /^\/singapore\/[\w-]+-\d+$/,
   straits_times: /^\/(?:singapore|tech)\/[\w/-]+$/,
   business_times:
@@ -32,7 +65,7 @@ const patterns = {
 const relevant =
   /\bbreach expos(?:ed|es)\b|data (?:breach|security|leak|theft|expos|stolen|compromis|accessed)|cyber ?(?:attack|security incident|incident|breach)|personal (?:data|information(?! sessions?\b))|passport (?:data|details)|ransomware|unauthori[sz]ed (?:access|disclosure)|customer (?:information|details)/i;
 const chinese =
-  /(?:资料|个资|数据|个人信息|账户|系统|网络|网站|服务器|数据库).{0,14}(?:外泄|泄漏|泄露|被盗|遭窃|遭入侵|被入侵|被窃|被黑|遭攻击|遭骇|被非法访问)|(?:泄露|泄漏|盗取|窃取).{0,12}(?:资料|个资|数据|个人信息)|(?:网安|网络安全)(?:事故|事件)|网络攻击|勒索软件|黑客入侵/;
+  /(?:资料|个资|数据|个人信息|账户|系统|网络|网站|服务器|数据库).{0,14}(?:外泄|泄漏|泄露|被盗|遭窃|遭入侵|被入侵|被窃|被黑|遭攻击|遭骇|被非法访问|被接触|遭网络入侵)|(?:泄露|泄漏|盗取|窃取).{0,12}(?:资料|个资|数据|个人信息)|(?:网安|网络安全)(?:事故|事件)|网络攻击|遭网络入侵|勒索软件|黑客入侵/;
 const unbox = (s) =>
   s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -78,7 +111,14 @@ export async function parseLinks(key, text) {
       ms_news_search: "ms_news",
       bt_companies: "business_times",
     }[key] ?? key;
-  const section = ["zaobao", "zaobao_finance", "asiaone"].includes(key);
+  const official = Object.hasOwn(authorities, key);
+  const sitemap = official && key !== "official_spf";
+  const section = [
+    "official_spf",
+    "zaobao",
+    "zaobao_finance",
+    "asiaone",
+  ].includes(key);
   const host = key === "independent" ? "theindependent.sg" : base.host;
   if (!section && key !== "cna_topic" && /<!DOCTYPE|<!ENTITY/i.test(text))
     throw Error("Unexpected XML");
@@ -89,7 +129,7 @@ export async function parseLinks(key, text) {
           text.matchAll(/<a\s[^>]*?href=["']([^"']+)["'][^>]*>/gi),
           (m) => [m[1], ""],
         )
-      : key === "mothership"
+      : sitemap || key === "mothership"
         ? Array.from(text.matchAll(/<loc>([^<]+)<\/loc>/gi), (m) => [m[1], ""])
         : Array.from(
             text.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi),
@@ -100,7 +140,7 @@ export async function parseLinks(key, text) {
           );
   let recognized = 0;
   const entries = new Map();
-  for (const [href, raw] of candidates.slice(0, 1000)) {
+  for (const [href, raw] of candidates.slice(0, sitemap ? 20000 : 1000)) {
     // Undated headlines can be private leads. Only the verified article can date a case.
     if (href.length > 700 || !href || /[\x00-\x1f\\]/.test(href)) continue;
     const target = unbox(href);
@@ -135,6 +175,14 @@ export async function parseLinks(key, text) {
       )
     )
       continue;
+    // Larger sitemaps contain years of general policy and awareness material.
+    if (
+      official &&
+      !/(?:data-(?:leak|breach|security-incident|exposure)|cyber-?(?:attack|security-incident)|ransomware-attack|unauthorised-(?:access|disclosure)|personal-(?:data|information)-(?:of|leak|breach|compromis))/i.test(
+        u.pathname,
+      )
+    )
+      continue;
     const hint = (u.pathname + " " + title).replace(/[-_]+/g, " ");
     if (!relevant.test(hint) && !additional.test(hint) && !chinese.test(title))
       continue;
@@ -145,7 +193,7 @@ export async function parseLinks(key, text) {
   return [...entries.values()];
 }
 
-async function readBody(response) {
+async function readBody(response, maxBytes) {
   const reader = response.body.getReader(),
     decoder = new TextDecoder();
   let bytes = 0,
@@ -154,7 +202,7 @@ async function readBody(response) {
     const { value, done } = await reader.read();
     if (done) return body + decoder.decode();
     bytes += value.byteLength;
-    if (bytes > 2000000) {
+    if (bytes > maxBytes) {
       await reader.cancel();
       throw Error("Source too large");
     }
@@ -179,7 +227,10 @@ export async function poll(
     return { entries: [], state: { ...previous, code: 304 } };
   if (r.status !== 200)
     return { entries: [], state: { ...previous, code: r.status } };
-  const entries = await parseLinks(key, await readBody(r));
+  const entries = await parseLinks(
+    key,
+    await readBody(r, Object.hasOwn(authorities, key) ? 3000000 : 2000000),
+  );
   return {
     entries,
     state: {
@@ -253,6 +304,26 @@ export function privateBatch(value) {
     ),
     checks: Object.fromEntries(
       Object.entries(value.checks).map(([k, v]) => [k, v.code]),
+    ),
+  };
+}
+
+// Older signed clients validate the exact source roster. Keep them running
+// while a scanner is offline during an edge rollout.
+export function legacyInbox(batch) {
+  if (!batch) return batch;
+  const news = (rows) =>
+    Object.fromEntries(
+      Object.entries(rows ?? {}).filter(
+        ([key]) => !Object.hasOwn(authorities, key),
+      ),
+    );
+  return {
+    ...batch,
+    checks: news(batch.checks),
+    errors: news(batch.errors),
+    entries: batch.entries.filter(
+      (row) => !Object.hasOwn(authorities, row.key),
     ),
   };
 }

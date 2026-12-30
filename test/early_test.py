@@ -48,7 +48,7 @@ class EarlyTest(unittest.TestCase):
         self.assertEqual(len(discover.SOURCES), 18)
         self.assertEqual(len(set(discovery_review.HOSTS.values())), 6)
         self.assertEqual(len(early.NEWS), 8)
-        self.assertEqual(len(early.FAST_NEWS), 13)
+        self.assertEqual(len(early.FAST_NEWS), 19)
         self.assertFalse(early.FAST_SECTIONS.keys() & direct.FEEDS.keys())
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
@@ -142,3 +142,18 @@ class EarlyTest(unittest.TestCase):
             '<div class="article-body"><p>' + "Test story. " * 18 + '</p></div></article>'
         )
         self.assertEqual(direct.article(url, body)[0], "2026-01-03")
+
+class AuthorityTest(unittest.TestCase):
+    def test_edge_authority_is_not_a_news_publisher(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        discover.init(db)
+        entry = dict(key="official_moh", url="https://www.moh.gov.sg/newsroom/data-breach/",
+                     seen=100, changed=120, fingerprint="a" * 64)
+        batch = dict(completed=150, checks={k: 200 for k in early.FAST_NEWS},
+                     overflow=False, entries=[entry, dict(entry, key="official_mddi")])
+        first = early.process(db, batch, set(), set(), 160)
+        self.assertEqual((first["added"], first["rejected"]), (1, 1))
+        self.assertEqual(early.process(db, batch, set(), set(), 160)["added"], 0)
+        self.assertFalse(db.execute("SELECT * FROM news_receipts").fetchall())
+        self.assertTrue(early.direct.news_hint("", "部分个人资料被接触"))

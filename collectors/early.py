@@ -33,8 +33,10 @@ FAST_SECTIONS = {
     "bt_companies": ("www.businesstimes.com.sg", "/companies-markets/"),
     "sgkopitiam": ("sgkopitiam.com", "/"),
 }
-FAST_NEWS = NEWS | set(FAST_SECTIONS)
-PREVIOUS_FAST_NEWS = FAST_NEWS - {"sgkopitiam"}
+NEWS_SECTIONS = NEWS | set(FAST_SECTIONS)
+PREVIOUS_FAST_NEWS = NEWS_SECTIONS - {"sgkopitiam"}
+AUTHORITIES = {"official_" + k: k for k in ("mddi", "moh", "moe", "hsa", "csa", "spf")}
+FAST_NEWS = NEWS_SECTIONS | set(AUTHORITIES)
 
 
 def approved_link(key, url):
@@ -46,6 +48,9 @@ def approved_link(key, url):
         parsed = urlsplit(url)
     except ValueError:
         return False
+    if key in AUTHORITIES:
+        return (parsed.netloc == urlsplit(direct.FEEDS[AUTHORITIES[key]]).netloc
+                and direct.publisher(url)[1] == "primary")
     if key in FAST_SECTIONS:
         host, section = FAST_SECTIONS[key]
         return parsed.netloc == host and parsed.path.startswith(section)
@@ -70,6 +75,7 @@ def read(settings, operation="read"):
         data=b"",
         headers={
             "X-SafeSG-Time": stamp,
+            "X-SafeSG-Sources": "2",
             "X-SafeSG-Operation": operation,
             "X-SafeSG-Signature": sig,
             "User-Agent": "SafeSG/1.0 (private discovery)",
@@ -102,7 +108,7 @@ def process(db, batch, known, indexed, now):
     checks = batch.get("checks")
     if (
         not isinstance(checks, dict)
-        or set(checks) not in (NEWS, PREVIOUS_FAST_NEWS, FAST_NEWS)
+        or set(checks) not in (NEWS, PREVIOUS_FAST_NEWS, NEWS_SECTIONS, FAST_NEWS)
         or any(type(code) is not int for code in checks.values())
     ):
         raise ValueError("Unexpected fast source list")
@@ -133,7 +139,8 @@ def process(db, batch, known, indexed, now):
                 continue
             normalized = url.rstrip("/")
             stamp = datetime.fromtimestamp(row["seen"] / 1000, timezone.utc).isoformat()
-            observe_news(db, k, normalized, stamp)
+            if k not in AUTHORITIES:
+                observe_news(db, k, normalized, stamp)
             prior = db.execute(
                 "select fingerprint,changed from early_news where url=?", (normalized,)
             ).fetchone()

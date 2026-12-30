@@ -241,6 +241,7 @@ def tick(home, batch, now, register, read=article, infer=verify.classify):
         if (
             not 0 < item["seen"] <= changed <= end
             or end - changed > 48 * HOUR
+            or key in early.AUTHORITIES  # full verification checks official notices
             or not early.approved_link(key, url)
             or not re.fullmatch("[0-9a-f]{64}", item["fingerprint"])
         ):

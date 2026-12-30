@@ -158,9 +158,9 @@ EXTRA_TERMS = re.compile(
 
 CHINESE_NEWS = re.compile(
     r"(?:资料|个资|数据|个人信息|账户|系统|网络|网站|服务器|数据库).{0,14}"
-    r"(?:外泄|泄漏|泄露|被盗|遭窃|遭入侵|被入侵|被窃|被黑|遭攻击|遭骇|被非法访问)"
+    r"(?:外泄|泄漏|泄露|被盗|遭窃|遭入侵|被入侵|被窃|被黑|遭攻击|遭骇|被非法访问|被接触|遭网络入侵)"
     r"|(?:泄露|泄漏|盗取|窃取).{0,12}(?:资料|个资|数据|个人信息)"
-    r"|(?:网安|网络安全)(?:事故|事件)|网络攻击|勒索软件|黑客入侵"
+    r"|(?:网安|网络安全)(?:事故|事件)|网络攻击|遭网络入侵|勒索软件|黑客入侵"
 )
 
 
@@ -190,6 +190,12 @@ def publisher(url):
 # Reviewed headline changes. Preserve the observed URL in the evidence ledger.
 # The destination must still be a valid article on the same publisher.
 ARTICLE_MOVES = {
+    "https://www.businesstimes.com.sg/singapore/singapore-pools-endowus-among-others-hit-cyberattacks-week":
+        "https://www.businesstimes.com.sg/singapore/singapore-pools-endowus-among-latest-be-hit-cyberattacks",
+    "https://www.businesstimes.com.sg/singapore/singapore-pools-endowus-among-others-hit-cyber-attacks-week":
+        "https://www.businesstimes.com.sg/singapore/singapore-pools-endowus-among-latest-be-hit-cyberattacks",
+    "https://www.businesstimes.com.sg/companies-markets/endowus-latest-be-hit-data-breach-amid-wave-cyberattacks":
+        "https://www.businesstimes.com.sg/companies-markets/endowus-hit-data-breach-wave-cyberattacks",
     "https://www.asiaone.com/singapore/maybank-singapore-cybersecurity-incident":
         "https://www.asiaone.com/singapore/maybank-singapore-cyberattack-incident",
     "https://www.businesstimes.com.sg/companies-markets/banking-finance/china-payment-accounts-hit-christmas-eve-cyberattacks-report":

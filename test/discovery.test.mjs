@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseLinks,
+  legacyInbox,
   mergeQueue,
   collect,
   privateBatch,
@@ -174,7 +175,7 @@ test("A failed supplemental publisher leaves other private leads available", asy
     return new Response(null, { status: 403 });
   });
   const batch = privateBatch(result);
-  assert.equal(Object.keys(batch.checks).length, 13);
+  assert.equal(Object.keys(batch.checks).length, 19);
   assert.equal(batch.checks.zaobao, 403);
   assert.equal(batch.checks.zaobao_finance, 0);
   assert.equal(batch.checks.asiaone, 200);
@@ -210,4 +211,47 @@ test("Undated SG Kopitiam leads retain a URL and fingerprint, never a disclosure
     [url, "https://sgkopitiam.com/hospital-executive/"],
   );
   assert.deepEqual(Object.keys(found[1]).sort(), ["fingerprint", "key", "url"]);
+});
+
+test("Zaobao headlines about unauthorised access enter the private inbox", async () => {
+  const url =
+    "https://www.zaobao.com.sg/finance/singapore/story20261229-10221516";
+  for (const hint of ["集团遭网络入侵", "约8000名员工或客户的资料被接触"]) {
+    const rows = await parseLinks(
+      "zaobao_finance",
+      '<a href="' + url + '">' + hint + "</a>",
+    );
+    assert.deepEqual(
+      rows.map((r) => r.url),
+      [url],
+    );
+  }
+});
+test("official notices survive long sitemaps, without mixing old-client or external hosts", async () => {
+  const path = "/newsroom/data-breach-at-example/";
+  const url = "https://www.moh.gov.sg" + path;
+  const xml =
+    "<urlset>" +
+    "<loc>https://www.moh.gov.sg/newsroom/policy/</loc>".repeat(1050) +
+    "<loc>https://outside.example" +
+    path +
+    "</loc><loc>" +
+    url +
+    "</loc></urlset>";
+  const entries = await parseLinks("official_moh", xml);
+  assert.deepEqual(
+    entries.map((x) => x.url),
+    [url],
+  );
+  const batch = {
+    checks: { official_moh: 200, cna: 200 },
+    entries,
+    errors: { official_moh: "timeout" },
+  };
+  assert.deepEqual(legacyInbox(batch), {
+    checks: { cna: 200 },
+    entries: [],
+    errors: {},
+  });
+  assert.equal(batch.entries.length, 1);
 });

@@ -3,9 +3,13 @@ import { dashboard, delivery } from "./crm.js";
 import { alertRequest, dispatchAlerts } from "./alerts.js";
 import { subscribe, expireRequests } from "./quarterly-signup.js";
 import { snapshotPath, snapshotResponse } from "./snapshot.js";
-import { collect, privateBatch } from "./discovery.js";
+import { collect, privateBatch, legacyInbox } from "./discovery.js";
 import { DurableObject } from "cloudflare:workers";
-import { currentSchedule, decodeReport, recordLatest } from "./status-report.js";
+import {
+  currentSchedule,
+  decodeReport,
+  recordLatest,
+} from "./status-report.js";
 import release from "../data/release.json" with { type: "json" };
 
 // SQLite-backed synchronous storage keeps the comparison and write together.
@@ -96,7 +100,12 @@ export default {
         return reply({ error: "Unauthorized" }, 401);
       }
       const inbox = env.SCANNER.getByName("news-inbox");
-      return reply(await inbox.inbox(operation === "collect"));
+      const batch = await inbox.inbox(operation === "collect");
+      return reply(
+        request.headers.get("X-SafeSG-Sources") === "2"
+          ? batch
+          : legacyInbox(batch),
+      );
     }
     if (url.pathname !== "/status.json") return env.ASSETS.fetch(request);
     const scanner = env.SCANNER.getByName("source-checks");

@@ -296,3 +296,9 @@ The scanner host runs `python3 -B collectors/rapid.py`. The editorial host runs 
 An editor checks the original articles again. The expedited route requires two independent original reports with attributed confirmation, grounded passages, a dated Singapore link and a clear event match. A separate review checks the draft against those sources. A repeated announcement, an ambiguous match or a change to established harm findings stays with regular review. A follow-up can only append to the same ID. The release checks the exported register against its base, reruns harm and browser checks and verifies live exports before updating the scanner.
 
 Inspect private scanner files under `.local/rapid/` and editorial receipts under `.local/rapid-release/`. A pending `in-flight.json` blocks new promotions. Reconcile the exact commit, remote branch, deployed manifest and scanner version before resuming an interrupted publication. Never publish these files or article excerpts.
+
+### Official feeds on Cloudflare
+
+The 15-minute private inbox also checks the public MDDI, MOH, MOE, HSA and CSA sitemaps and the SPF news page. Only links on the fixed hosts and announcement paths are eligible. A sitemap entry is a lead. Verify the underlying statement before using any date or count. Authority leads enter the full review queue and stay out of the independent news benchmark and rapid publisher count. Clients without the version 2 source header continue to receive the previous news roster.
+
+Cloudflare keeps collecting during a scanner interruption. Its queue retains up to 300 links for 14 days with first-seen and changed times. Review overflow, failures and changed links after recovery. Never advance the full-scan timestamp based on a successful inbox poll.
