@@ -75,6 +75,8 @@ def editorial_state(root):
         return {}
     dist = root / "dist"
     entries = json.loads(source.read_bytes())
+    cards = root / "src/disruption.json"
+    disruptions = json.loads(cards.read_bytes()) if cards.exists() else {}
     state = {}
     for record in json.loads((dist / "incidents.json").read_bytes())["records"]:
         key = record["id"]
@@ -84,6 +86,9 @@ def editorial_state(root):
         title = re.search(r"<h1>(.*?)</h1>", page)
         require(title and html.unescape(title[1]) == entry["headline"], "Rebuild " + key)
         fields = {k: v for k, v in entry.items() if k not in ("original", "revision")}
+        if key in disruptions:
+            fields["disruption"] = disruptions[key]
+            require('class="disruption-card"' in page, "Rebuild disruption assessment " + key)
         state[key] = digest(json.dumps(fields, sort_keys=True).encode())
     return state
 

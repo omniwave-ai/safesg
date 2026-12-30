@@ -5,7 +5,19 @@ import { records, release } from "./load.mjs";
 import { checkNewsroom, followupBrief, profileIssues } from "./newsroom.mjs";
 import entries from "../src/newsroom.json" with { type: "json" };
 const args = process.argv.slice(2);
-if (args.includes("--minimums")) {
+if (args.includes("--reopened")) {
+  const { run } = JSON.parse(fs.readFileSync(args[args.indexOf("--reopened") + 1] || ".local/review.json", "utf8"));
+  if (!Array.isArray(run.reassessments)) throw Error(run.reassessment_error || "Scan lacks reassessment checks");
+  const byId = new Map(records.map(r => [r.id, r]));
+  const tasks = run.reassessments.map(task => {
+    const r = byId.get(task.id);
+    if (!r) throw Error("Reconcile scanner edition for " + task.id);
+    const { groups, evidence, sources } = readerPacket(r);
+    return { ...task, organisation: r.organisation, edition: release.version,
+      evidence, sources, groups, next: evidence ? "Compare event date, service and groups before revising evidence" : "Refresh notes and assessment" };
+  });
+  console.log(JSON.stringify({ scanned: run.finished, tasks }, null, 2));
+} else if (args.includes("--minimums")) {
   const queue = records.flatMap(r => {
     const packet = readerPacket(r);
     if (!packet.evidence) throw Error(r.id + " has stale evidence");

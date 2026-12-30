@@ -23,6 +23,7 @@ import health
 import status_sync
 import impact
 import population
+import reassessment
 
 
 def export(db):
@@ -45,6 +46,10 @@ def export(db):
         result["source_class"] = "regulator" if pdpc else pub[1] if pub else "manual"
         names = hints.get(row["url"], [])
         result["possible_ids"] = " ".join(names)
+        if names and row["digest"] and not row["error"]:
+            result["assessment_signals"] = reassessment.signals(
+                crosscheck.review_text(row["title"] or "", row["excerpt"] or "")
+            )
         result["event_review"] = ""
         if names:
             result["event_review"] = (
@@ -377,6 +382,12 @@ def main():
             db, args.fetch, args.codex, args.citations, args.refresh, sample=sample
         )
         review = export(db)
+        try:
+            report["reassessments"] = reassessment.queue(
+                population.records(), report.get("rechecks", {}).get("changes", []), review
+            )
+        except Exception as exc:
+            report["reassessment_error"] = type(exc).__name__
         report["discovery_metrics"] = discovery_review.metrics(
             report, review, discovery_review.channels(db)
         )

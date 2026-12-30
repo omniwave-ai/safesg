@@ -103,9 +103,9 @@ def hints(db, by_id=None):
               where c.disposition in ('review','hold') and e.error is null"""
     ):
         url, title, excerpt = row
-        if not direct.publisher(url):
+        if not direct.publisher(url) and urlsplit(url).hostname != verify.HOST:
             continue
-        text = review_text(title, excerpt)
+        text = review_text(title or "", excerpt or "")
         links[url] = sorted(
             k
             for k, patterns in terms_by_id.items()

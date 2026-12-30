@@ -540,11 +540,11 @@
       "groups": {
         "Participants whose names, schools and supported organisations may have been accessed": {
           "label": "Participants whose names, schools and supported organisations may have been accessed",
-          "missing": "It remains unclear whether anyone outside YMCA of Singapore’s authorised team saw or copied these personal records."
+          "missing": "YMCA confirmed a portal intrusion. It could not tell whether the intruder saw participants’ names or which schools and organisations they supported."
         },
         "People whose contact details, dates of birth and full or partial identity numbers may have been accessed": {
           "label": "People whose contact and identity details may have been accessed",
-          "missing": "It remains unclear whether anyone outside YMCA of Singapore’s authorised team saw or copied these identity details."
+          "missing": "The notification covered more than 13,000 people as a precaution. Investigators could not confirm that the intruder saw anyone’s contact details or identity numbers."
         }
       }
     }
@@ -581,7 +581,7 @@
       "groups": {
         "Retail customers": {
           "label": "Retail customers",
-          "missing": "It remains unclear whether anyone outside Our Second Nature’s authorised team saw or copied these customer records."
+          "missing": "The retailer listed the information its sales records could contain. It did not confirm which customers had their details viewed or copied."
         }
       }
     }
@@ -618,7 +618,7 @@
       "groups": {
         "Agency staff": {
           "label": "Agency staff",
-          "missing": "It remains unclear whether anyone outside Agency for Integrated Care’s authorised team saw or copied these staff records."
+          "missing": "AIC warned that staff records might have been accessed. It could not confirm whether anyone saw the names, NRIC numbers or contact details in those records."
         }
       }
     }
@@ -1178,8 +1178,8 @@
           ]
         },
         {
-          "heading": "Getting staff back into the system",
-          "text": "MUIS said Avelogic had recovered the affected data without paying a ransom. The system would stay offline until security checks were complete. Alternative arrangements allowed religious and public services to continue. Recovering files did not automatically give employers access to payroll again. Avelogic said it would send them instructions to register again after recovery. It asked clients it had been unable to reach by telephone or email to contact its support team.",
+          "heading": "Avelogic confirmed payroll access was back",
+          "text": "MUIS said Avelogic recovered the data without paying a ransom. Employers still had to wait for security checks before they could use the system again. In a 24 September update, Avelogic said it had fully restored SmartHRMS and the service was available.",
           "refs": [
             2,
             3
@@ -1189,7 +1189,7 @@
       "groups": {
         "Employees with records on the affected system": {
           "label": "Employees with records on the affected system",
-          "missing": "It remains unclear whether anyone outside Avelogic’s authorised team saw or copied these staff records."
+          "missing": "Ransomware interrupted payroll processing. Investigators found no evidence of bulk theft and did not establish which individual employee records an outsider saw."
         }
       }
     }
@@ -1357,7 +1357,7 @@
       "groups": {
         "People whose preschool records may have been exposed through a compromised vendor account": {
           "label": "People whose preschool records may have been exposed through a compromised vendor account",
-          "missing": "It remains unclear whether anyone outside PCF Sparkletots’s authorised team saw or copied these personal records."
+          "missing": "The intruder used a LittleLives account. PCF did not confirm which pupils’ details the intruder saw."
         }
       }
     }
@@ -1489,7 +1489,7 @@
     "overview": "Courts notified employees after a ransomware attack but left customers uninformed. In a separate case, a promotional email let shoppers see another member’s details.",
     "lead": "COURTS notified affected employees. The PDPC says the company did not notify affected customers. The PDPC traced the initial access to around 21 September 2022. COURTS said the ransomware disruption began on 26 September. It found no evidence that anyone downloaded the data or made it public.",
     "deck": "A security alert flagged malicious software, prompting COURTS to investigate.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         2,
@@ -1606,7 +1606,7 @@
     "original": "Ransomware encrypted audit files held by an accounting firm",
     "lead": "The PDPC described affected files holding contact, passport, identity and financial information. The figure covers people in the affected files. It is unclear how many records, if any, someone copied.",
     "deck": "On 18 January 2024 KLP discovered that ransomware had encrypted documents on its network.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you supplied audit documents to KLP, check with your usual contact before sending any replacement files.",
     "reader": {
       "leadRefs": [
         1
@@ -1700,7 +1700,7 @@
     "original": "School’s ransomware case involved job applicants",
     "lead": "An attacker encrypted files and deleted records of about 761 former job applicants. The records included NRIC numbers for seven applicants and bank account numbers for 46. Student data was unaffected. The PDPC found no evidence that the attacker took copies.",
     "deck": "St Francis Methodist School traced the intrusion to 18 December 2024.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you applied for a job at the school, check with its HR team before sending another copy of your identity or bank documents.",
     "reader": {
       "leadRefs": [
         1
@@ -1758,7 +1758,7 @@
     "original": "Ransomware encrypted files holding employee details",
     "lead": "Around 26 December 2024, ransomware encrypted employee files at several Lian Beng Group subsidiaries. The records covered 1,384 current employees and 3,617 former employees.",
     "deck": "Lian Beng Construction notified the PDPC on 27 December 2024 on behalf of eleven companies in the group.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -2341,7 +2341,7 @@
       "groups": {
         "Potentially affected customers": {
           "label": "Potentially affected customers",
-          "missing": "It remains unclear whether anyone outside Drinkies.sg’s authorised team saw or copied these customer records."
+          "missing": "An intruder downloaded files from cloud storage. The brewer could not confirm whether those files contained customer information."
         }
       }
     }
@@ -2378,9 +2378,10 @@
         },
         {
           "heading": "How broadband customers were affected",
-          "text": "MyRepublic told Lianhe Zaobao that its support provider still held old records for 18,450 broadband-only customers. Most may have had their names, mobile numbers and email addresses exposed. Four had their NRIC numbers exposed.",
+          "text": "MyRepublic told Lianhe Zaobao that its support provider still held records for 18,450 broadband-only customers. The exposed information included names, email addresses and phone numbers. Four broadband customers also had their NRIC numbers exposed. The figure of 18,450 excludes mobile customers.",
           "refs": [
-            5
+            5,
+            3
           ]
         },
         {
@@ -2900,7 +2901,7 @@
       "groups": {
         "App users whose personal information may have been extracted": {
           "label": "App users whose personal information may have been extracted",
-          "missing": "It remains unclear whether anyone outside Aspial Lifestyle’s authorised team saw or copied these personal records."
+          "missing": "Aspial confirmed that someone extracted app and user information. It was still checking whether the files included customers’ personal details."
         }
       }
     }
@@ -3018,7 +3019,7 @@
       "groups": {
         "People whose personal data may have been accessed on the affected servers": {
           "label": "People whose personal data may have been accessed on the affected servers",
-          "missing": "It remains unclear whether anyone outside MoneyMax’s authorised team saw or copied these personal records."
+          "missing": "MoneyMax confirmed that an intruder accessed its servers. Investigators had yet to establish whether the intruder opened any personal records."
         }
       }
     }
@@ -3135,8 +3136,8 @@
       ],
       "groups": {
         "Customers whose hotel reservations may have been viewed without permission": {
-          "label": "Customers whose hotel reservations may have been viewed without permission",
-          "missing": "It remains unclear whether anyone outside Wego’s authorised team saw or copied these customer records."
+          "label": "Hotel guests named in the bookings",
+          "missing": "Wego confirmed that an intruder viewed booking details. Its notice did not establish whether any of the affected travellers were in Singapore."
         }
       }
     }
@@ -3374,7 +3375,7 @@
     "original": "Ransomware affected Giordano member and employee data",
     "lead": "An intrusion in July 2020 affected two systems holding encrypted personal information for 790,000 members and 184 employees.",
     "deck": "The PDPC described the affected information as encrypted and did not establish theft of the records.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If a purchase or reward is missing from your account, ask the retailer to check it against your receipt.",
     "reader": {
       "leadRefs": [
         1
@@ -4024,7 +4025,7 @@
     "original": "Customer records encrypted on database servers",
     "lead": "An intruder encrypted data on Ascentis servers holding customer databases for three organisations. The incident affected 9,886 customers. The data included names, email addresses, mobile numbers and dates of birth. The PDPC found no evidence of public exposure or misuse.",
     "deck": "The affected servers sat in Ascentis’ own data centre and held customer databases for three client organisations.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If a purchase or reward is missing from your account, ask the retailer to check it against your receipt.",
     "reader": {
       "leadRefs": [
         1
@@ -4177,7 +4178,7 @@
     "original": "Former staff account for most records in HR server incident",
     "lead": "Files on the HR system were encrypted. Of 1,278 people identified by the PDPC, 1,071 were former employees.",
     "deck": "Meisei had moved its human resources work to the cloud.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -4280,7 +4281,7 @@
     "decision": "PDPC accepts undertaking from Kingsmen Creatives",
     "lead": "The encrypted records related to 342 current and 103 former employees. The affected fields included NRIC numbers and contact details.",
     "deck": "Investigators considered a compromised remote access account the likely starting point.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -4453,7 +4454,7 @@
     "original": "Ransomware encrypted Bridgetek’s employee and customer records",
     "lead": "Bridgetek discovered the attack on 17 December 2024. The encrypted files held records for 201 current and former employees and fewer than 100 customers. The PDPC did not establish whether the attacker copied any files.",
     "deck": "Bridgetek considered it the likely starting point.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -5968,7 +5969,7 @@
     "original": "Ransomware affected servers holding staff and vehicle information",
     "lead": "The organisation said the servers held current and former employee information and some members’ vehicle details. It reported no evidence of extraction at the time.",
     "deck": "HomeTeamNS discovered the ransomware while investigating a network problem.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If your vehicle details look wrong in your membership record, contact HomeTeamNS through its member services team.",
     "reader": {
       "leadRefs": [
         1,
@@ -6124,12 +6125,13 @@
     "headline": "Student devices wiped remotely in August Mobile Guardian attack",
     "original": "Student devices remotely wiped in a separate August incident",
     "topic": "Device wipes",
-    "lead": "MOE reported that about 13,000 students at 26 secondary schools were affected. A later update said about one in six lost some data. This figure counts affected users, regardless of recovery.",
+    "lead": "An attacker remotely wiped school devices used by about 13,000 students at 26 Singapore secondary schools. Some students lost revision notes before their exams.",
     "deck": "On the night of 30 May 2024 a member of the public alerted the Ministry of Education to a possible problem with Mobile Guardian.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If files are missing from a school device, check your cloud backups and ask your teacher for copies of class materials.",
     "reader": {
       "leadRefs": [
-        3
+        3,
+        4
       ],
       "evidence": "dde177ac9f6f88d8a703f884095ecf9d28e4f00b83383c9ecb0a23e72c507e84",
       "sections": [
@@ -7633,7 +7635,7 @@
     "original": "Ransomware encrypted customer data at Southaven Boutique",
     "lead": "The attack affected the retailer’s point-of-sale system in early February 2021. The PDPC reduced the original S$5,000 penalty to S$2,000 on reconsideration.",
     "deck": "Around 4 February 2021, an intruder encrypted records on the server behind the clothing retailer’s point-of-sale system.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "For a missing order, give the retailer your receipt or order number and ask it to check the payment and delivery status.",
     "reader": {
       "leadRefs": [
         1
@@ -9909,7 +9911,7 @@
     "original": "Ransomware blocked access to payroll records",
     "lead": "PeopleSearch lost access to payroll records for about two days. The files held bank account numbers and salaries for 472 employees of two clients. Including next of kin, the PDPC estimated about 944 people were affected. It found no sign that data was taken.",
     "deck": "PeopleSearch had already moved its other clients’ payroll files elsewhere in preparation for separating the business.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If your employer used PeopleSearch for payroll in March 2019, compare your payslip with the deposit in your bank statement. Ask payroll about any difference.",
     "reader": {
       "leadRefs": [
         1
@@ -10774,7 +10776,7 @@
     "original": "Ransomware made church databases inaccessible",
     "lead": "The affected servers contained information on 72,285 people, including contact details and birth dates. This count describes the databases affected by the attack.",
     "deck": "Someone used a compromised administrator account to enter the church’s network remotely and lock its databases.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If a contribution is missing from your statement, ask the office to check it against your receipt or bank transfer.",
     "reader": {
       "leadRefs": [
         1
@@ -10853,7 +10855,7 @@
     "original": "Ransomware affected members and non-members",
     "lead": "Around 31 March 2020, ransomware encrypted data for about 4,500 members and 4,000 non-members. The records included NRIC numbers, contact details, birth dates and donation details.",
     "deck": "Around 31 March 2020 ransomware encrypted information relating to about 4,500 members and another 4,000 people outside the membership.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If a contribution is missing from your statement, ask the office to check it against your receipt or bank transfer.",
     "reader": {
       "leadRefs": [
         1
@@ -11066,7 +11068,7 @@
     "original": "Ransomware disrupted access to customer systems",
     "lead": "Ransomware locked the virtual disks Ardent IT hosted for its clients. Access to records for at least 931,727 people was disrupted. Investigators found no evidence that the attacker took personal data.",
     "deck": "Investigators traced the first access to 4 August 2024, when the attacker used a compromised administrator account on the equipment hosting clients’ systems.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If your organisation used Ardent IT, ask your IT team which files it recovered and which dates the backups cover before recreating missing work.",
     "reader": {
       "leadRefs": [
         1
@@ -11236,7 +11238,7 @@
     "original": "Trainee records lost after a ransomware attack",
     "lead": "BIIPMI lost trainee records it processed for XPrienz. They included identity and contact details, employer names and educational qualifications.",
     "deck": "Nine BIIPMI staff shared the account used in the intrusion.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If a course or qualification is missing from your records, ask the training provider to check it against your enrolment email or certificate.",
     "reader": {
       "leadRefs": [
         1
@@ -11280,7 +11282,7 @@
     "decision": "PDPC accepts undertaking from Bukit Sembawang Estates",
     "lead": "The affected documents held different combinations of identity, contact and bank information. The attack also deleted files.",
     "deck": "Investigators suspected that an intruder used both a regular account and an administrator account to move between systems shared by the property companies.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "Keep your signed agreements and payment receipts. If a claim is still open, ask the company to confirm which documents it has on file.",
     "reader": {
       "leadRefs": [
         1
@@ -11934,7 +11936,7 @@
     "original": "Ransomware affected payroll records",
     "lead": "Ransomware encrypted files on Hiap Seng Engineering’s servers. The affected data covered 10,000 people, including current and former employees and contractors. The company held most of the data in payroll software. The fields varied by person and included identity numbers, contact details, photographs and bank details.",
     "deck": "The device staff used to connect remotely stored passwords protected by an outdated form of encryption.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -11977,7 +11979,7 @@
     "original": "Staff records encrypted in a ransomware attack",
     "lead": "Ransomware encrypted three servers and a network storage device. Records for 758 current and former employees included family, salary and medical information. The PDPC found no evidence of data theft.",
     "deck": "The attack on 30 September 2021 encrypted files on three servers and a shared storage device.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -12013,7 +12015,7 @@
     "original": "KitchenPal user data deleted from a staging server",
     "lead": "Someone deleted personal data for 95,713 people from a KitchenPal server used for testing. The information included names, email addresses, photos, gender and dates of birth.",
     "deck": "iCuisto stopped transferring users’ personal information into the development environment, reset sign-in details and added a second identity check.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If a recipe or photo is missing from KitchenPal, contact app support with the date you saved it. The incident involved a test server.",
     "reader": {
       "leadRefs": [
         1
@@ -12134,7 +12136,7 @@
     "original": "Customer and staff records encrypted",
     "lead": "Ransomware encrypted data for 70 customers and 30 employees. Both groups had names, addresses and phone numbers in the files. Employee records also included identity and passport numbers, birth dates and salaries.",
     "deck": "Japalang reformatted staff computers and hired an IT firm to update its operating system and firewall.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "For a missing order, give the retailer your receipt or order number and ask it to check the payment and delivery status.",
     "reader": {
       "leadRefs": [
         1
@@ -12522,7 +12524,7 @@
     "original": "Intruder encrypted employee and customer files",
     "lead": "An attacker encrypted files containing data on 5,834 employees and customers. The information varied and included contact details, identity numbers, photos, birth dates and bank information. Salary data concerned employees only.",
     "deck": "Investigators believed the intruder probably used a user account to enter the network and then targeted the computers hosting the company’s virtual servers.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you had a shipment in transit, ask your usual contact to confirm its status using your original tracking reference.",
     "reader": {
       "leadRefs": [
         1
@@ -12652,7 +12654,7 @@
     "original": "Residents’ vaccination records made inaccessible",
     "lead": "Ransomware encrypted servers at Bethany Nursing Home in Choa Chu Kang. The home lost access to contact details and vaccination records for about 500 residents. Invoices also held relatives’ names and addresses. The PDPC gave no separate count for relatives.",
     "deck": "Methodist Welfare Services retired the on-site servers, moved to a cloud service and reminded staff about security practices.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you care for a former resident, check vaccination dates with the care team or the clinic that gave the vaccinations.",
     "reader": {
       "leadRefs": [
         1
@@ -12863,7 +12865,7 @@
     "original": "Company records encrypted",
     "lead": "Ransomware encrypted records relating to 200 people. They included identity and passport numbers, birth dates, contact details, salaries and bank account numbers.",
     "deck": "An attack on the company’s internal servers encrypted files covering 200 people.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -13073,7 +13075,7 @@
     "original": "Hotel records encrypted in a ransomware attack",
     "lead": "Ransomware encrypted files on Orchid Hotel’s servers containing personal data for 680,000 people. The hotel had already encrypted identity numbers, passport scans and the last four credit card digits. Its firewall logs showed no evidence that anyone took the data.",
     "deck": "Orchid Hotel commissioned an outside security review and added a second sign-in check to all accounts.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a copy of a past booking, give the hotel your reservation number and stay dates.",
     "reader": {
       "leadRefs": [
         1
@@ -13116,7 +13118,7 @@
     "original": "Encryption incident affected customers and business contacts",
     "lead": "Ransomware encrypted information on about 11,461 people. The group included 11,229 customers whose names, email addresses and mobile numbers were affected, as well as employees, landlords and business partners.",
     "deck": "Pioneer reported the incident on 28 June 2024.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -13322,7 +13324,7 @@
     "original": "Restaurant staff information encrypted",
     "lead": "Affected data included contact details, identity and work permit numbers, bank information and copies of certificates.",
     "deck": "The attacker used stolen administrator credentials to connect remotely.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -13401,7 +13403,7 @@
     "original": "Ransomware encrypted and deleted employee records",
     "lead": "Ransomware encrypted and deleted records for about 75 current and former employees. They included names, home addresses, phone numbers, identity numbers, birth dates and salaries.",
     "deck": "Employees opened their shared drives on 4 December 2023 and found only a ransomware note.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -13484,7 +13486,7 @@
     "original": "Ransomware made salary and bank data inaccessible",
     "lead": "Ransomware made records for 12,000 people inaccessible. The files included email addresses, phone numbers, identity numbers, salaries and bank details. The PDPC found no evidence of data theft.",
     "deck": "Investigators traced the intrusion to an internet-connected server running unsupported software.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -13563,7 +13565,7 @@
     "original": "Ransomware made law firm files inaccessible",
     "lead": "SC Wong Law Chambers discovered the attack on 31 July 2024 and warned clients about possible fraud. Ransomware made files covering about 4,000 people inaccessible, including identity and passport numbers, photos, email addresses and dates of birth. The PDPC found no evidence of data theft.",
     "deck": "Investigators could not establish how the intruder entered.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If the firm acted for you, ask your lawyer to confirm the next deadline and which documents are still on file.",
     "reader": {
       "leadRefs": [
         1
@@ -13606,7 +13608,7 @@
     "original": "Ransomware led to loss of employment records",
     "lead": "The regulator estimated that 400 to 500 people were affected. The lost records included work permit information and salary or CPF details.",
     "deck": "Seafront reported the ransomware attack to the PDPC on 17 July 2020.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "Compare your payslip with your bank deposit and CPF contribution history for the period. Raise any discrepancy with payroll.",
     "reader": {
       "leadRefs": [
         1
@@ -13642,7 +13644,7 @@
     "original": "Ransomware encrypted four servers",
     "lead": "The affected information included bank details, passport numbers, dates of birth and contact information.",
     "deck": "SH Design & Build reported the ransomware attack on 7 July 2023.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "Keep your signed agreements and payment receipts. If a claim is still open, ask the company to confirm which documents it has on file.",
     "reader": {
       "leadRefs": [
         1
@@ -13678,7 +13680,7 @@
     "original": "Employee and contractor records encrypted",
     "lead": "An intruder encrypted production servers and deleted backup data. The files included passport, salary and bank details of employees, beauty consultants, promoters and contractors. The PDPC found no evidence of data theft.",
     "deck": "Investigators traced the first successful sign-in to a test account.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -13721,7 +13723,7 @@
     "original": "Ransomware encrypted customer information on a test server",
     "lead": "Ransomware encrypted order and payment information for 87,824 customers. Separately, it encrypted work email addresses, user IDs and passwords for 128 employees. The PDPC found no evidence of data theft.",
     "deck": "On 6 August 2022, Simmons opened a remote connection to a test server so a supplier could work on development and testing.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "For a missing order, give the retailer your receipt or order number and ask it to check the payment and delivery status.",
     "reader": {
       "leadRefs": [
         1
@@ -13895,7 +13897,7 @@
     "original": "Ransomware encrypted a patient database",
     "lead": "Ransomware encrypted a database holding records for 373 patients. It contained their names, NRIC numbers, birth dates, gender, electrocardiogram data and treadmill stress test results.",
     "deck": "StarMed notified the regulator on 7 February 2020 that ransomware had infected a server.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past test result, ask the clinic to confirm that it has your report before your next appointment.",
     "reader": {
       "leadRefs": [
         1
@@ -14332,7 +14334,7 @@
     "original": "Ransomware affected files and internal backups",
     "lead": "Ransomware encrypted files and internal backups on Wizvision’s file servers. The files held personal data for 795 people. Investigators could not tell whether the data sent out of the network included personal information.",
     "deck": "An intruder encrypted both sets of files on Wizvision’s servers and left a ransom note.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -15573,7 +15575,7 @@
     "original": "Ransomware affected staff files and a backup",
     "lead": "Ransomware encrypted payroll files for 384 employees of three companies and left the on-site backup unusable. Names, NRIC or FIN numbers, birth dates, bank details and salaries were at risk. Investigators found no evidence that anyone took the data.",
     "deck": "Everlast Projects, Everlast Industries and ELG Specialist shared premises, directors and a shareholder.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "Compare your payslip with your bank deposit and CPF contribution history for the period. Raise any discrepancy with payroll.",
     "reader": {
       "leadRefs": [
         1
@@ -15921,7 +15923,7 @@
     "original": "Ransomware affected customer data on hosted servers",
     "lead": "Ransomware made records of 522,722 people inaccessible. Webcada restored the records from backups. Investigators found no evidence that data had been taken.",
     "deck": "Webcada restored all the affected information from backups.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If an order is missing from your account, send the retailer your confirmation email and ask it to check the order against its records.",
     "reader": {
       "leadRefs": [
         1
@@ -16741,7 +16743,7 @@
     "decision": "Audio House fined S$10,000 over customer database breach",
     "lead": "The database held details of about 98,000 people. That figure covers the database as a whole. It is unclear how much information anyone took.",
     "deck": "Audio House reported a ransomware incident involving records that included names, addresses, telephone numbers and email addresses.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "For a missing order, give the retailer your receipt or order number and ask it to check the payment and delivery status.",
     "reader": {
       "leadRefs": [
         1
@@ -17008,7 +17010,7 @@
     "original": "Mobile app database deleted in an attack",
     "lead": "The app database held names, birth dates and email addresses. Some records also contained mobile numbers and home addresses. The users were in several countries, including Singapore.",
     "deck": "Chizzle investigated when its app stopped responding on 30 July 2018.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If your course information is missing, check your enrolment emails and ask the course provider to confirm your booking.",
     "reader": {
       "leadRefs": [
         1
@@ -17051,7 +17053,7 @@
     "original": "Ransomware affected records from three schools",
     "lead": "The files included information on 1,195 students as well as staff. Some records contained identification documents or payroll information.",
     "deck": "Cognita traced the first unauthorised connection to a school network in April 2021.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If schoolwork is missing, check your own saved copies and ask your teacher to confirm which assignments they received.",
     "reader": {
       "leadRefs": [
         1
@@ -17185,7 +17187,7 @@
     "original": "Ransomware encrypted records held for two cosmetics brands",
     "lead": "The provider held information on 83,640 L’Occitane customers and 35,079 L’Oréal customers. The groups may overlap. L’Oréal reported the incident to the PDPC on 29 October 2021 and L’Occitane on 1 November.",
     "deck": "CPR Vision set up an office network to keep work going when it moved premises in April 2020, just as Singapore’s circuit breaker began.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If a purchase or reward is missing from your account, ask the retailer to check it against your receipt.",
     "reader": {
       "leadRefs": [
         1
@@ -17643,7 +17645,7 @@
     "original": "Ransomware encrypted employee records at Genki Sushi",
     "lead": "Ransomware encrypted records of about 360 current and former employees, including salaries, identity numbers and bank and branch information. The PDPC found no evidence that the data was copied or disclosed.",
     "deck": "Genki Sushi placed a replacement server in a separate part of its network, encrypted the attendance and payroll database and restricted incoming traffic to services the system needed.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "Compare your payslip with your bank deposit and CPF contribution history for the period. Raise any discrepancy with payroll.",
     "reader": {
       "leadRefs": [
         1
@@ -17730,7 +17732,7 @@
     "decision": "HMI Institute fined S$35,000 over loss of access to trainee and staff records",
     "lead": "Ransomware affected files concerning about 110,080 programme participants and 253 employees. This event was separate from the public spreadsheet.",
     "deck": "The IT provider found a ransom note and saw that the filenames had changed.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If a course or qualification is missing from your records, ask the training provider to check it against your enrolment email or certificate.",
     "reader": {
       "leadRefs": [
         2
@@ -18043,7 +18045,7 @@
     "original": "Ransomware disrupted access to learning platform data",
     "lead": "Ransomware disrupted access to records for more than 250,000 people. The records included names, school details and logins based on all or part of a birth certificate or NRIC number. The company found no evidence of data theft.",
     "deck": "The investigation found that someone gained access by repeatedly trying passwords and then installed ransomware on 1 February 2017.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If schoolwork is missing, check your own saved copies and ask your teacher to confirm which assignments they received.",
     "reader": {
       "leadRefs": [
         1
@@ -18384,7 +18386,7 @@
     "original": "Ransomware locked R.I.S.E Aerospace out of 21 employees’ records",
     "lead": "Around 23 August 2020, ransomware encrypted files on the company’s storage server. A backup prevented any loss of personal data. The PDPC found no evidence that anyone had misused the information.",
     "deck": "Around 23 August 2020, ransomware locked files holding information about 21 employees.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "Compare your payslip with your bank deposit and CPF contribution history for the period. Raise any discrepancy with payroll.",
     "reader": {
       "leadRefs": [
         1
@@ -18829,7 +18831,7 @@
     "original": "Ransomware encrypted membership files",
     "lead": "The society lost access to stored information including members’ names and residential addresses.",
     "deck": "The Law Society kept records of current and former members to carry out its statutory duties.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "Check that the Law Society has your current contact details if you are expecting correspondence about your membership.",
     "reader": {
       "leadRefs": [
         1
@@ -19029,7 +19031,7 @@
     "decision": "Furniture retailer Vhive fined S$22,000 over customer data breach",
     "lead": "The affected records included names and addresses. The figure describes the personal information held in the affected system.",
     "deck": "Vhive had no written contract with the supplier responsible for its systems.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "For a missing order, give the retailer your receipt or order number and ask it to check the payment and delivery status.",
     "reader": {
       "leadRefs": [
         1
@@ -19101,7 +19103,7 @@
     "original": "Ransomware locked Water + Plants Lab out of employee records",
     "lead": "An employee opened an email attachment containing ransomware around 30 March 2020. The ransomware encrypted records for 28 employees. Water + Plants Lab recovered most of the data from a backup. The PDPC found no evidence that anyone copied the data out of the server.",
     "deck": "An employee downloaded and opened a file that contained ransomware.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "Compare your payslip with your bank deposit and CPF contribution history for the period. Raise any discrepancy with payroll.",
     "reader": {
       "leadRefs": [
         1
@@ -19541,7 +19543,7 @@
     "original": "Group ransomware attack affected Singapore personnel files",
     "lead": "On 3 May 2020, an attacker took less than 2% of the data on an Australian server and encrypted files. The server held records of 1,748 current and former employees. The companies found no evidence that the attacker took those employee records. Seven employees had extra details on file, including identity, emergency contact and medical information.",
     "deck": "Toll companies used a common personnel platform hosted in Europe.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you worked for Toll, ask HR to check any gaps in your employment records against your payslips or contract.",
     "reader": {
       "leadRefs": [
         1
@@ -19645,7 +19647,7 @@
     "original": "Ransomware encrypted employee files at Comwerkz",
     "lead": "Comwerkz discovered that ransomware had encrypted files around 1 December 2023. The files held details of about 48 employees, including names, dates of birth, nationalities, FIN numbers, phone numbers and home addresses. The PDPC found no evidence that anyone copied the data out.",
     "deck": "Investigators found malware on a company laptop.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -19771,7 +19773,7 @@
     "original": "Ransomware blocked access to staff and family records",
     "lead": "The company estimated that information on about 100 people was likely affected. The records covered current and former staff and next of kin.",
     "deck": "Investigators found suspicious sign-in attempts in the storage device’s logs from 17 to 19 May 2023.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1
@@ -19858,7 +19860,7 @@
     "original": "Ransomware encrypted equipment company systems",
     "lead": "Records for current and former employees and their family contacts were at risk. The files included bank account numbers and fingerprints used for door access. Investigators found no evidence of theft, and the company recovered the data.",
     "deck": "On 11 July 2022, a ransomware attack affected 43 virtual machines, four physical servers, three staff computers and shared storage at Tat Hong.",
-    "advice": "If you used the service at the time, compare your own receipts or statements with the records the organisation restored. Flag missing or changed entries.",
+    "advice": "If you need a past employment record, ask HR to check the dates and details against your own contract or payslips before issuing a replacement.",
     "reader": {
       "leadRefs": [
         1

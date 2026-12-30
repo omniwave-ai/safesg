@@ -416,3 +416,26 @@ body[data-view="incident"] .detail .ip-card .reader-harm .rating-limit {
   color: #40536a;
 }
 .reader-harm .rating-limit b { display: block; color: #233d59; }
+
+body[data-view="incident"] .detail .ip-card .disruption-card {
+  margin-top: 22px;
+  border-top: 2px solid #226460;
+  padding-top: 16px;
+}
+body[data-view="incident"] .detail .ip-card .disruption-card h2 {
+  margin: 0 0 10px;
+}
+.disruption-card .service-outcome {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 4px;
+  color: #124d49;
+  background: #ddf1ec;
+  font: 700 14px/1.45 system-ui, sans-serif;
+}
+body[data-view="incident"] .detail .ip-card .disruption-card p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  color: #243949;
+}

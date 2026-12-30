@@ -1,0 +1,380 @@
+{
+  "SG-0032": {
+    "evidence": "0f3b51518d823765f2d5cf75dcda41c643dd2c9fc22720491c415fbfd866124a",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-courts-singapore-pte-ltd",
+    "outcome": "Temporary interruption",
+    "effect": "An intruder encrypted some or all of the data on 20 COURTS servers.",
+    "recovery": "COURTS restored the affected systems from clean backups. The PDPC did not say how long staff were unable to use them."
+  },
+  "SG-0034": {
+    "evidence": "d73bfca225c98aa825edbf96f641473b58cf3e67acb134a3812b44af1cb2a53d",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-klp-llp",
+    "outcome": "Temporary interruption",
+    "effect": "KLP had to reformat the devices affected by the attack.",
+    "recovery": "Staff restored all the affected devices from backups. The decision gives no timetable for the recovery."
+  },
+  "SG-0036": {
+    "evidence": "eed0fde95226d9ea4cd102c6df3ae565f7f59104af35ebedd5e150b889a8d98b",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-st-francis-methodist-school-international-ltd",
+    "outcome": "Extent unclear",
+    "effect": "The attacker encrypted files on one school server and deleted former job applicants’ records on another.",
+    "recovery": "The PDPC did not say whether the school recovered those applications or whether the attack interrupted classes."
+  },
+  "SG-0037": {
+    "evidence": "83e5a81814ebc5bfa5a6561f0de3f6eaef932155e35bf8bab0e7e6178f104e61",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-lian-beng-group-pte-ltd-and-subsidiaries",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked personnel files across several Lian Beng companies, including appointment letters and education certificates.",
+    "recovery": "The companies agreed to rebuild the system. The undertaking gives no date for the return of access to staff records."
+  },
+  "SG-0073": {
+    "evidence": "0a2c8dc7ed41e2cd9e3f1ba7eb2cad1898ef583bf8f2e90aee11586b1a679dc9",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/no-breach-of-the-protection-obligation-by-giordano",
+    "outcome": "Extent unclear",
+    "effect": "The attack affected two systems holding records for members and employees.",
+    "recovery": "Giordano restored all the personal data from backups. The PDPC did not say whether members had trouble using their accounts."
+  },
+  "SG-1289": {
+    "evidence": "33fad648173b8c659a3fa88e7ff9f41ef7d0b7eca28c56048fe1909e2415eabe",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "The attack encrypted customer databases that Ascentis hosted for three organisations.",
+    "recovery": "The PDPC gave no estimate of how long the databases were unavailable or which customer services stopped."
+  },
+  "SG-1293": {
+    "evidence": "41867b4accf0ca213ec1e85efbb333e4f84c000bf5bda915d676cf42a9a32579",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meisei-international-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked files on Meisei’s human resources server. Most of the records belonged to former employees.",
+    "recovery": "The undertaking does not say how long staff lost access or whether payroll was delayed."
+  },
+  "SG-1295": {
+    "evidence": "b03de3029307b4bf99cc78544e4b5dd4a49c4d0950795987b9d78dfabda28c8a",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd",
+    "outcome": "Extent unclear",
+    "effect": "The attack encrypted files for 342 current and 103 former employees.",
+    "recovery": "Kingsmen’s undertaking gives no recovery time for the files or details of any delay in paying staff."
+  },
+  "SG-1301": {
+    "evidence": "b60ec5cfa1110b882786db9755360d4514447484fe5dd6a54fe32d10526f053c",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bridgetek-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Bridgetek’s encrypted files contained records for employees as well as customers.",
+    "recovery": "The PDPC did not establish how long staff were unable to open the files or whether customers experienced delays."
+  },
+  "SG-2030": {
+    "evidence": "4a7c449ab1079c9fecabe0ac867c13321cd8ef9930836f432b3285d1f69790ad",
+    "source": "https://www.straitstimes.com/singapore/hometeamns-servers-hit-by-ransomware-attack-no-signs-data-was-stolen",
+    "outcome": "Extent unclear",
+    "effect": "HomeTeamNS found ransomware while looking into a network problem. The affected servers held staff records and vehicle details for some members.",
+    "recovery": "The report gives no duration for the disruption or count of members who lost access to services."
+  },
+  "SG-2033": {
+    "evidence": "dde177ac9f6f88d8a703f884095ecf9d28e4f00b83383c9ecb0a23e72c507e84",
+    "source": "https://www.moe.gov.sg/news/parliamentary-replies/20240910-mobile-guardian-device-management-application",
+    "outcome": "Lasting loss",
+    "effect": "Students couldn’t open their apps after the 4 August attack. About one in six affected devices lost some data.",
+    "recovery": "Some students had no backup and couldn’t recover all their work. Schools provided printed materials and postponed some assessments."
+  },
+  "SG-3120": {
+    "evidence": "c1a7f5ca57a8460278a2e3d28d39e3f461a8dc4b2989cec06a8dfefd76e25946",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-protection-obligation-by-southaven-boutique",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked customer records on Southaven’s point-of-sale server.",
+    "recovery": "The PDPC did not say whether staff could still process purchases or how long it took to regain access to the records."
+  },
+  "SG-3242": {
+    "evidence": "ea1e289032444506a6a758c575f2b70b9a5b12bbfde63fd1769e15664433dbf3",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-peoplesearch",
+    "outcome": "Temporary interruption",
+    "effect": "PeopleSearch couldn’t open payroll records for two clients for about two days.",
+    "recovery": "A backup from 1 March let staff resume work. The PDPC decision doesn’t say whether any of the 472 employees were paid late."
+  },
+  "SG-3279": {
+    "evidence": "2882f03195d49a7349fa749c4146ee3aaaea1197f4063ab73c9672047ff4a47f",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-trinity-christian-centre",
+    "outcome": "Extent unclear",
+    "effect": "The attack affected church databases holding records for 72,285 people.",
+    "recovery": "Trinity restored the databases from backups. The decision does not say which church services, if any, were interrupted."
+  },
+  "SG-3283": {
+    "evidence": "c99e6ec8ce59356d3e4e463e92972f9bce2f6c4fb50dcaa0424ae65400ec11df",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-vimalakirti-buddhist-centre",
+    "outcome": "Temporary interruption",
+    "effect": "Staff could no longer open the centre’s records system after the attack.",
+    "recovery": "The centre rebuilt it from an October 2019 backup and used paper records to fill in later entries."
+  },
+  "SG-3302": {
+    "evidence": "821c06cfcddc2eaa0ed7190cf71fce5eeebecb09990f167158ecea3e063e54f2",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ardent-it-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Ardent IT and its clients could no longer open files on the virtual disks it hosted.",
+    "recovery": "Those files held records for at least 931,727 people. The decision gives no recovery time or count of people who lost a service."
+  },
+  "SG-3309": {
+    "evidence": "742040c6297d66c1bd0c985ec87db39a991ba8fee0f5aa9e00120bca3906a9d6",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-biipmi-pte-ltd-and-xprienz-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "BIIPMI lost trainee records it managed for XPrienz, including details of qualifications and employment.",
+    "recovery": "The PDPC did not say whether staff could reconstruct the records or whether trainees had to resubmit documents."
+  },
+  "SG-3312": {
+    "evidence": "6821cd3dd43e563b2d1464536be4b44e2af06083ae16d0da961eba293c721b95",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bukit-sembawang-estates-limited-ors",
+    "outcome": "Extent unclear",
+    "effect": "The attacker encrypted and deleted documents holding identity, contact and bank details.",
+    "recovery": "The companies agreed to strengthen backups. The PDPC did not say which deleted files they recovered."
+  },
+  "SG-3336": {
+    "evidence": "a8bcd92e5867fb15fae8286e6b8aa12c7557d21736875c521817ba37e28cbde9",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hiap-seng-engineering-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked files covering 10,000 people, including current and former Hiap Seng employees.",
+    "recovery": "The company agreed to store backups off site. Its undertaking does not say when staff regained access."
+  },
+  "SG-3337": {
+    "evidence": "8f300ba9fa3dd9f85d9b6bf4f132399c71b0459d8db20445b7c91a96f556084d",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-hsl-constructor-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked three servers and a network storage device holding employee information.",
+    "recovery": "HSL completed its recovery plan. The PDPC did not specify when staff could use the records again or how much they recovered."
+  },
+  "SG-3338": {
+    "evidence": "1085f2950d57c22166e274000ad7a195f233db0ca7fc80ffc6e8fdca66ac5067",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-icuisto-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Someone deleted KitchenPal user records from a server that developers used for testing.",
+    "recovery": "The deletion affected records for 95,713 people. The PDPC did not report whether users lost anything in the live app."
+  },
+  "SG-3341": {
+    "evidence": "d6de144d5276080b550fe029bfc7543aae11bd04edb39d823b44a1ef11fec383",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-japalang-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Japalang staff discovered the attack when they could no longer open files. The records covered 70 customers and 30 employees.",
+    "recovery": "The company reformatted staff computers. The PDPC did not say when the files became available again."
+  },
+  "SG-3352": {
+    "evidence": "5eb4ec09162c237c200f35eb092a67ff7593f8e384fb3122f15def4add1eb38a",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-malca-amit-singapore-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "After the attack, Malca-Amit disconnected the affected site from its network and paused backups to check its systems.",
+    "recovery": "The undertaking does not say how long the site stayed disconnected or whether customers faced delays."
+  },
+  "SG-3358": {
+    "evidence": "ae2832d49d13cafe1a0a1b147129fa78467989ba113c91e10bf09045cb9b1fba",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-methodist-welfare-services",
+    "outcome": "Extent unclear",
+    "effect": "Bethany Nursing Home lost access to contact and vaccination records for about 500 residents.",
+    "recovery": "The home reformatted its servers to get back to work. The PDPC did not say how long records were unavailable or whether care was delayed."
+  },
+  "SG-3363": {
+    "evidence": "c6718e03741c3d7d69b640847de4fa9042fd8618c54fe651ae28adc1dcbca71d",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-murata-machinery-singapore-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked records containing salary and bank details for 200 people.",
+    "recovery": "Murata introduced offline tape backups and separate encrypted copies. The undertaking does not say how much of the original material it recovered."
+  },
+  "SG-3370": {
+    "evidence": "fe858d20ef719ed50d2b558f26eace7a2e81eedfec0c95f6a1bb414fb3f1fe20",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-orchid-hotel-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked hotel files holding personal data for 680,000 people.",
+    "recovery": "Orchid Hotel agreed to rebuild affected systems. The undertaking does not say whether guests had trouble making bookings or checking in."
+  },
+  "SG-3371": {
+    "evidence": "03783685c4323c39f39c0422d26c385f94176ca0f9adff9c8c69f93301db94a3",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pioneer-electronics-asiacentre-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "The encrypted files included contact details for 11,229 customers.",
+    "recovery": "The PDPC did not say when Pioneer regained access or whether customers had difficulty reaching support."
+  },
+  "SG-3377": {
+    "evidence": "3dfc6439c5c5058cf8b372a87cce3386fce58b2330996790acd62a0a1e2391f5",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-pu-tien-restaurant-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware encrypted files for 350 employees, including work permit details and copies of certificates.",
+    "recovery": "Pu Tien strengthened its backups. The undertaking gives no recovery time for the staff records."
+  },
+  "SG-3379": {
+    "evidence": "d745798e6434bc95a04a057b4098ceb97f430d1eec39efdb445a6747d5eaf7a1",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-quest-technology-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "The attack encrypted and deleted staff files. It also compromised the backups Quest might otherwise have used to restore them.",
+    "recovery": "The PDPC did not say whether another copy survived or how much staff could recover."
+  },
+  "SG-3381": {
+    "evidence": "9acb9ff4060232d6d67fd151c828804bb6da2c89b09e821841c07094912e1fdb",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-res-enterprises-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Staff at RE&S lost access to records for 12,000 people, including salary and bank details.",
+    "recovery": "The company retired older servers. Its undertaking does not say how long the files were unavailable."
+  },
+  "SG-3384": {
+    "evidence": "ced13535858dc9bc883c57e3cf9df5ab867606bdad564c9ea55e98b7af441642",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sc-wong-law-chambers-llc",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked files at the law firm covering about 4,000 people.",
+    "recovery": "The firm warned clients about possible fraud. Its undertaking does not say when staff regained access or whether any cases were delayed."
+  },
+  "SG-3385": {
+    "evidence": "02790dd7c792d9a67e658d88056e5ba485998af8a948b68e0f0643871b49ec5a",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-seafront-support-company-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Seafront lost access to files containing salary and CPF information for an estimated 400 to 500 people.",
+    "recovery": "It told staff to make daily cloud backups. The PDPC did not say whether the company could reconstruct the lost records."
+  },
+  "SG-3386": {
+    "evidence": "4be43ce58d37b6166ec271612eca72b0770508601fc9efbbff21be0c4f01caca",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-sh-design-build-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "The attacker encrypted four servers and reformatted four file servers. One dormant system held records the company kept for claims.",
+    "recovery": "The PDPC did not say whether the company recovered those records or whether claims were delayed."
+  },
+  "SG-3387": {
+    "evidence": "ce8084cac5ffd72df37180b45bd4a10eb6456803f6a3a50ee196170766dce25b",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-shiseido-group",
+    "outcome": "Extent unclear",
+    "effect": "The intruder encrypted files on Shiseido’s operational servers and deleted the backups.",
+    "recovery": "The group agreed to test its recovery procedures. The undertaking gives no account of which files it got back."
+  },
+  "SG-3388": {
+    "evidence": "e2cfad89eb33a78e3a72570a2848803a37601985cbb939c008826786c5d63fe2",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-simmons-southeast-asia-private-limited",
+    "outcome": "Extent unclear",
+    "effect": "The encrypted records included order and payment details for 87,824 customers. The attack also affected staff login details.",
+    "recovery": "Simmons restored its test server. The PDPC did not say whether customers had trouble placing or receiving orders."
+  },
+  "SG-3395": {
+    "evidence": "1db108f49134a41381169340fce044ee442016bfe9b569eee828569592193117",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-starmed-specialist-centre-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked a database containing heart test results for 373 StarMed patients.",
+    "recovery": "The undertaking does not say when clinicians could retrieve those results again or whether any appointments were delayed."
+  },
+  "SG-3409": {
+    "evidence": "bfc55fa351c4d853fed6a0ddf7afa727707a8bd7e5dd711149ef0e6ef5af152c",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-wizvision-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "The attack encrypted Wizvision’s working files and the internal backups on its file servers.",
+    "recovery": "The PDPC did not say whether another copy was available or when staff could open their files again."
+  },
+  "SG-5130": {
+    "evidence": "1f16ab086f3bcdc365a9a9120fb5fd1dd9018d11db951e9b1990698b1f1f991d",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-everlast-projects",
+    "outcome": "Extent unclear",
+    "effect": "Three companies relied on the same payroll server. Ransomware locked the payroll files and made the on-site backup unusable.",
+    "recovery": "Everlast also kept a cloud backup. The decision does not say when staff regained access or whether pay was delayed."
+  },
+  "SG-5144": {
+    "evidence": "23cd0c576e214c9d1867caf1a7367d77e9934999b639770e9414dd0a08fc118b",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligation-by-webcada",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked databases holding records for 522,722 people. Webcada restored all the records from backups.",
+    "recovery": "The PDPC decision doesn’t say how long the databases were locked or whether online orders stopped."
+  },
+  "SG-5170": {
+    "evidence": "1073caa88dbd9a3e806cb515bf82117d1230dcaee0b3d2826b149f07cb2cca23",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-audio-house",
+    "outcome": "Temporary interruption",
+    "effect": "Audio House took its website offline after discovering the attack.",
+    "recovery": "The retailer rebuilt the web server and restored all the personal data. The decision gives no figure for the time the site was down."
+  },
+  "SG-5186": {
+    "evidence": "5f1363cd175228f46ec79a570924025f724559097e04879236ce6216c5235128",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-chizzle",
+    "outcome": "Extent unclear",
+    "effect": "Chizzle’s app stopped responding on 30 July 2018. The company discovered that someone had deleted the database behind it.",
+    "recovery": "The PDPC did not say how long the app was down or whether users got their information back."
+  },
+  "SG-5188": {
+    "evidence": "f5edf7ae812310c638ed4df3c91c3c2d6b78a69f4ee92c24d3d6e4b29f5b133f",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cognita-asia-holdings",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware locked files covering 1,195 students and 65 other people across three schools.",
+    "recovery": "The decision does not say how long staff lost access or whether the incident disrupted lessons."
+  },
+  "SG-5193": {
+    "evidence": "775bbc7c9ca2521162b94b6f857456cfbbf3c5e79e89025e893e1f2560f279d5",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-cpr-vision-management-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "The attack locked customer records that CPR Vision held for L’Occitane and L’Oréal.",
+    "recovery": "The two customer lists may overlap. Neither figure tells us how many customers experienced a service interruption."
+  },
+  "SG-5208": {
+    "evidence": "de17b423096c93709cda0ae998c799b465767f09c3b2e958f553dfc2fc814ab7",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-genki-sushi",
+    "outcome": "Extent unclear",
+    "effect": "Genki Sushi staff could no longer open employee files on the affected server. Those files included bank details and salaries.",
+    "recovery": "The company installed a replacement server. The PDPC did not say whether anyone received their pay late."
+  },
+  "SG-5212": {
+    "evidence": "fee040543114f8d570a398fad8f8cf28ca974c794cc1e8a197014b7efe657ddd",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-hmi-institute-of-health-sciences",
+    "outcome": "Extent unclear",
+    "effect": "An employee could not open participant files on the server HMI used to manage course enrolments and staff records.",
+    "recovery": "The PDPC did not say when access returned or whether participants faced enrolment delays."
+  },
+  "SG-5227": {
+    "evidence": "140f7e6c02762ab9cf4fe862b42f175acf4dde847aba6684e906906a917c6477",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-marshall-cavendish-education",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware made files on the school learning platform inaccessible. The records covered more than 250,000 people.",
+    "recovery": "The PDPC warned that changes made after the last backup could be lost. It did not establish how much schoolwork, if any, students lost."
+  },
+  "SG-5246": {
+    "evidence": "cb2c60f640daf82d3202a55c46b48ea771dd4da63695f56d6a9f71b0a05181b9",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rise-aerospace",
+    "outcome": "Temporary interruption",
+    "effect": "Ransomware cut off access to a storage server holding records for 21 employees.",
+    "recovery": "A backup prevented any loss of personal data. The decision does not say how long staff had to work without the server."
+  },
+  "SG-5274": {
+    "evidence": "b6664e71def6a49075708285ed93bba325f3326fa20ac2885684c94c4e739526",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-the-law-society-of-singapore",
+    "outcome": "Temporary interruption",
+    "effect": "The Law Society lost access to files containing members’ names and home addresses.",
+    "recovery": "The society restored the servers from secure backups. The PDPC credited its quick response but gave no exact recovery time."
+  },
+  "SG-5282": {
+    "evidence": "2cb6d893f2d387a16808fabf9a71979b597a8d1566c5d69ed125f06be17033e3",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-vhive",
+    "outcome": "Extent unclear",
+    "effect": "The ransomware attack affected customer records held by the furniture retailer.",
+    "recovery": "Vhive recovered all the personal data. The PDPC did not say whether shoppers had trouble using the online store."
+  },
+  "SG-5285": {
+    "evidence": "346c4a02883c1c686bfe7111c46d367e76a4b80c1591939d761e9322d695533d",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-water-plants-lab",
+    "outcome": "Lasting loss",
+    "effect": "Ransomware locked the server holding records for 28 employees.",
+    "recovery": "Water + Plants Lab restored most of the data from an external backup. The PDPC described the loss as small but did not identify the missing files."
+  },
+  "SG-5296": {
+    "evidence": "9a5105bbe503ca5c6fcf3ff3cd41882e4e4bb31eeadc987007f4a257a85811e2",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-transfer-limitation-obligation-by-toll-logistics-and-others",
+    "outcome": "Extent unclear",
+    "effect": "Ransomware encrypted files on Toll’s servers in Singapore and Australia.",
+    "recovery": "The companies restored the encrypted data on the Singapore servers from backups. The decision does not say how long local services were affected."
+  },
+  "SG-5319": {
+    "evidence": "222055aa667eaf3934e5531df3d17e4cc50bb790ee74005b857323ae1f1eec40",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-comwerkz-technology-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "Comwerkz found that ransomware had locked files containing employment records for about 48 people.",
+    "recovery": "The PDPC did not say whether the company had a usable backup or when staff could open the files again."
+  },
+  "SG-5354": {
+    "evidence": "4426fd1fc7f9541a859733ae1f77493577070399b6613a9488a5d69d9f7edc7c",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-mcjim-marketing-pte-ltd",
+    "outcome": "Extent unclear",
+    "effect": "McJim lost access to about 500 GB of files. The company estimated that the attack likely affected records for about 100 people.",
+    "recovery": "McJim installed a replacement server with automatic backups. The PDPC did not say how much of the original material survived."
+  },
+  "SG-5399": {
+    "evidence": "7007fbf26a2a4bcf9aa4fae9103597a0bee3341089b0af52f7e85c03c2e042fb",
+    "source": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-tat-hong-heavyequipment-pte-ltd",
+    "outcome": "Temporary interruption",
+    "effect": "Ransomware encrypted 43 virtual machines, four physical servers and three staff computers, as well as network storage.",
+    "recovery": "Tat Hong restored all the personal data. The PDPC gave no estimate of how long the affected systems were out of use."
+  }
+}

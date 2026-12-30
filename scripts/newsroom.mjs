@@ -1,6 +1,7 @@
 import { validateReader } from "./reader-review.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import disruptions from "../src/disruption.json" with { type: "json" };
 import copy from "../src/newsroom.json" with { type: "json" };
 import { listingDate, shift } from "../src/model.js";
 export function checkNewsroom(records, through, entries = copy) {
@@ -32,6 +33,17 @@ export function checkNewsroom(records, through, entries = copy) {
     checkDevelopments(r, e, message);
     assert(e.reader, message);
     validateReader(r, e);
+    const service = disruptions[r.id];
+    if (r.status === "Confirmed" && r.profile.exposure === "Loss of access") {
+      assert(service, r.id + " needs a service disruption assessment");
+    }
+    if (service) {
+      assert(service.evidence === e.reader.evidence &&
+        r.sources.some(s => s.url === service.source) &&
+        ["Temporary interruption", "Lasting loss", "Extent unclear"].includes(service.outcome) &&
+        [service.effect, service.recovery].every(t => typeof t === "string" && t.trim() && t.length <= 350),
+        r.id + " needs a current, sourced service disruption assessment");
+    }
     if (listingDate(r) >= shift(through, -27))
       assert(
         e.deck?.trim() && e.advice?.trim() && e.deck !== e.headline,

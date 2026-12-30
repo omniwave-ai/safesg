@@ -90,3 +90,16 @@ Use `npm run --silent editorial -- --minimums` to list confirmed cases with docu
 Follow the minimum disclosure instructions in the newsroom prompt. For amended incidents, refresh the sourced notes before running `npm run review:harm` on the editorial host. The assessment packet includes current notes from matching dated sources. For an unchanged incident with new research notes, prepare a new draft edition and run `npm run review:harm -- --reassess SG-0021` with the relevant IDs. This also processes changed records. A repeat run uses saved decisions only while the evidence packet, method and calibration still match. Use the existing private calibration and publicGroups validation for revised groups and preserve unrelated work. Keep all private evidence and factor inputs outside the public files. Check actual publication status and avoid edits to frozen editions.
 
 The automated check catches unsupported field combinations and some common qualifiers. Reviewers must still verify that access was confirmed for this group and the source supports every factor. The coverage export counts assessed groups. It does not measure the proportion of people affected.
+
+### Reopening an assessment
+
+After pulling the private scanner report, run `npm run --silent editorial -- --reopened`. A path after the flag selects an archived report. Check the scan time. A missing check is an error. A source can match several events and a case can have several versions awaiting comparison.
+
+1. Compare cited revisions first. For new articles, decisions and undertakings, confirm the organisation, service, event date and group. Record unrelated events separately. A name match or a negated phrase is only a lead.
+2. Read the original alongside the current sources. Compare the units, location and group for changed counts. Check exactly which fields were accessible together, whether copying or publication was established, any misuse, and any loss or restoration of access. Corrections can lower a finding too.
+3. Resolve cosmetic changes using the exact URL and observed version in the existing recheck queue. For new reports, use the existing discovery disposition after checking every possible event. Leave unresolved evidence open. A new version requires its own review.
+4. For material changes, add the dated source, update the incident and sourced notes, then follow the reassessment steps above. Compare the old and proposed group findings and cite the reason for each change. Freeze a new edition after review. Preserve every older edition. Never publish the private queue.
+
+### Service disruption
+
+For every confirmed loss of access, review the original notice and add an outcome, effect and recovery to `src/disruption.json`. Update the advice to fit the service. Recheck the outcome if the exposure classification changes. Select a cited source in the record and bind the copy to the current reader evidence. Recheck it after any change. Run `node --test test/disruption.test.mjs` and inspect both layouts. Report service outcomes separately from the personal harm assessment. No outcome changes a score, ranking or register total.

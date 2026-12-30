@@ -1,3 +1,4 @@
+import disruptions from "./disruption.json" with { type: "json" };
 import {editorial} from "./newsroom.js";
 import {
   harmCoverage,
@@ -98,9 +99,9 @@ function customerChart(r, ratings, mark) {
   </figure>`;
 }
 
-function readerHarm(reader,groups,mark,cite,chart,sameLevel,common) {
+function readerHarm(reader,groups,mark,cite,chart,sameLevel,common,service) {
  const rated=groups.filter(x=>x.band).length;
- const heading=!rated?"Why there’s no rating":rated<groups.length?"Potential harm by group":"Potential harm";
+ const heading=!rated?(service?"Why personal harm is unrated":"Why there’s no rating"):rated<groups.length?"Potential harm by group":"Potential harm";
  const rows=groups.map(g=>{
    const item=reader.groups[g.group];
    return `<div class="reader-group">
@@ -115,6 +116,17 @@ function readerHarm(reader,groups,mark,cite,chart,sameLevel,common) {
  ${rows}
  <a class="harm-method" href="${origin+personalHarmPath}">How SafeSG assesses harm →</a>
  </div>${chart}`;
+}
+
+function disruptionDetail(r, reader, cite) {
+  const d = disruptions[r.id];
+  if (!d || d.evidence !== reader?.evidence || !r.sources.some(s => s.url === d.source)) return "";
+  return `<section class="disruption-card">
+    <h2>Service disruption${cite(d.source, "Service disruption")}</h2>
+    <b class="service-outcome">${esc(d.outcome)}</b>
+    <p>${esc(d.effect)}</p>
+    <p>${esc(d.recovery)}</p>
+  </section>`;
 }
 
 export function profileDetail(r, cite) {
@@ -190,13 +202,14 @@ export function profileDetail(r, cite) {
   ${primary ? `<div class="market-summary">${primary}${scope ? `<div class="scope-label">${esc(scope)}</div>` : ""}</div>` : ""}
   ${subset}
   ${resets ? `<p>Account holders whose passwords were reset · ${number(resets.value)} users${cite(resets.source, "Password resets")}</p>` : ""}
-  ${reader && groups.length && groups.every(g=>reader.groups[g.group]) ? readerHarm(reader,groups,mark,cite,chart,sameLevel,common) : `${!ratings ? chart : ""}
+  ${reader && groups.length && groups.every(g=>reader.groups[g.group]) ? readerHarm(reader,groups,mark,cite,chart,sameLevel,common,disruptions[r.id]) : `${!ratings ? chart : ""}
   ${hasLevel ? `<div class="ip-title"><h2>Potential harm${commonSource ? cite(commonSource,"Exposure") : ""}</h2><a href="${origin + personalHarmPath}">How we rate harm →</a></div>` : ""}
   ${editorial(r).why ? `<p class="rating-note">${esc(editorial(r).why)}</p>` : ""}
   ${sharedRating ? `<div class="single-level">${mark(common)}<span>All three customer groups</span></div>${chart}` : ratings && chart ? chart : harm}
   ${sharedReason ? `<p class="note">${esc(sharedReason)}</p>` : ""}
   ${!harm && !primary && !subset ? `<p>${esc(r.information.join(" · ") || r.category)}</p>` : ""}
   ${!editorial(r).why && possible && possible!=="Loss of personal privacy" && hasLevel ? `<p class="possible">What to watch for · ${esc(possible)}.</p>` : ""}`}
+  ${disruptionDetail(r, reader, cite)}
   ${(facts.consequences || []).map((n) => `<p>${esc(n.label)}${cite(n.source, "Documented effect")}</p>`).join("")}
 </section>`;
 }
