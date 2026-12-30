@@ -75,3 +75,16 @@ Write two findings for each confirmed loss of access. Cite each separately. Give
 * **Service disruption** describes what staff or users could no longer do. Use “Service interrupted” for a named function that stopped working, “Records unavailable” for locked, deleted or inaccessible files without a documented service outage, and “No interruption reported” only for an explicit statement of uninterrupted operation. “No significant impact” allows limited disruption. Use “Extent unclear” if even the loss of access is uncertain. Existing encryption used to protect data does not prove a lockout. Distinguish a test server from a live service. Give a duration and workaround when documented.
 * **Recovery** describes the result. Use “Fully restored” only for the named data, service or system restored in full, “Partially restored” for documented recovery of some of it, “Lasting loss” for confirmed irrecoverable work or data, and “Recovery unconfirmed” if the result remains unknown. State what the label covers. When loss and partial recovery coexist, explain both and attribute them to the right group. A backup, planned fix, replacement server or closed regulatory review alone cannot establish recovery.
 * Keep scope precise. Restoration of a test server says nothing about production orders. A global outage does not establish a Singapore outage. Count people who lost service only when a source counts them. Never infer late salaries, delayed care, theft or missed orders from the size of a database. Keep the personal harm assessment independent.
+
+## Humanizer pass before publication
+
+Use Humanizer’s Edit pass on the public copy. Keep the register’s neutral voice.
+Read the headline, summary and advice together. Cut a line if removing it costs
+the reader nothing. Replace general reassurance with a specific finding. If the
+source has no useful advice for this situation, avoid inventing an instruction.
+
+Read the result as someone who received the notice. Can they identify the
+affected service, the details at stake and the limits of the evidence?
+Compare each edited statement to the cited passage. Preserve attribution,
+dates, units and uncertainty. Keep a possible exposure distinct from confirmed
+access and a record count distinct from the number of people.

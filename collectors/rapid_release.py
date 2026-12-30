@@ -219,6 +219,7 @@ def promote(folder, job, target, log):
     head = git("rev-parse", "HEAD", root=folder)
     check(git("rev-parse", "HEAD^", root=folder) == base, "unexpected parent")
     progress = dict(job=job["key"], commit=head, target=target, phase="push")
+    cleared = int(time.time() * 1000)
     flight = STATE / "in-flight.json"
     rapid.write(flight, progress)
     run(folder, log, "git", "push", "origin", "HEAD:refs/heads/main")
@@ -246,6 +247,18 @@ def promote(folder, job, target, log):
     ]:
         check(live(name) == (folder / "dist" / name).read_bytes(), "live mismatch")
     run(folder, log, "npm", "run", "check:live", "--", "--monitor")
+    # Publish timing only after verifying the exact incident and live manifest.
+    try:
+        verified = int(time.time() * 1000)
+        if 0 < job["created"] <= cleared <= verified:
+            rapid.write(STATE / job["key"] / "timing.json", dict(
+                incident=key, edition=target["version"], route=job["route"],
+                signal_ms=job["created"], cleared_ms=cleared, live_check_ms=verified,
+                signal_to_clearance_ms=cleared-job["created"],
+                clearance_to_live_upper_ms=verified-cleared))
+    except (KeyError, OSError, TypeError):
+        # The release is live. A metric must not create a second promotion.
+        pass
     check(
         git("rev-parse", "HEAD") == base and not git("status", "--porcelain"),
         "operator working",

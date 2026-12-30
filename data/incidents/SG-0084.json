@@ -1,0 +1,81 @@
+{
+  "id": "SG-0084",
+  "uuid": "949294ed-216d-46e9-9dbe-8836d30c4573",
+  "organisation": "Mount Alvernia Hospital",
+  "related": [],
+  "sector": "Healthcare",
+  "title": "Mount Alvernia says someone may have accessed 12,300 patient records",
+  "summary": "Mount Alvernia Hospital confirmed that someone accessed its online services portal without permission. The hospital said about 12,300 records may have been accessed. It found no evidence that anyone saw medical records or financial information.",
+  "status": "Reported",
+  "impact": null,
+  "category": "Unauthorised access",
+  "occurred": null,
+  "discovered": "2026-12-24",
+  "notified": null,
+  "disclosed": "2026-12-28",
+  "regulatory": null,
+  "updates": [],
+  "information": [],
+  "sources": [
+    {
+      "publisher": "Mount Alvernia Hospital",
+      "url": "https://mtalvernia.sg/news/update-on-it-security-incident/",
+      "published": "2026-12-28",
+      "role": "Organisation notice",
+      "scope": "The hospital confirmed unauthorised portal access. Investigators said about 12,300 records may have been accessed."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/mount-alvernia-hospital-data-breach-patient-records-6739411",
+      "published": "2026-12-28",
+      "role": "Original investigation",
+      "scope": "CNA reported the hospital’s response and the limits of its preliminary findings. It drew on the same hospital statement."
+    }
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Unknown",
+    "attributes": [
+      "Possession"
+    ],
+    "source": "https://mtalvernia.sg/news/update-on-it-security-incident/"
+  },
+  "citations": {
+    "disclosed": "https://mtalvernia.sg/news/update-on-it-security-incident/",
+    "discovered": "https://mtalvernia.sg/news/update-on-it-security-incident/"
+  },
+  "geography": {
+    "source": "https://mtalvernia.sg/news/update-on-it-security-incident/",
+    "basis": "The incident involved the online services portal of Mount Alvernia Hospital in Singapore. The hospital reported a possible number of records and gave no count of individual patients.",
+    "comparisons": [],
+    "scope": "Undisclosed",
+    "population_scope": "Undisclosed"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "uncertain": true,
+      "scope_note": {
+        "label": "About 12,300 records may have been accessed. The number of individual patients is unknown.",
+        "source": "https://mtalvernia.sg/news/update-on-it-security-incident/"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "No total reported",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Possible exposure",
+    "confidence": "Possible",
+    "source": "https://mtalvernia.sg/news/update-on-it-security-incident/",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The record does not establish access to the personal data with enough certainty.",
+    "possible": null
+  }
+}

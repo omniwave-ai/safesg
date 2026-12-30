@@ -19208,5 +19208,23 @@
         "locator": "Company response, reports to the authorities and possible notices to employees and customers"
       }
     ]
+  },
+  "SG-0084": {
+    "revision": "e91bc9f411fe797af3c69071949b8e6c98c84f553173475f7f228c3bb042f3ba",
+    "uuid": "949294ed-216d-46e9-9dbe-8836d30c4573",
+    "facts": [
+      {
+        "kind": "finding",
+        "text": "The hospital discovered the incident on 24 December. The records may have included names, phone numbers, dates of birth and encrypted NRIC numbers. The hospital did not say how many patients those records represented.",
+        "url": "https://mtalvernia.sg/news/update-on-it-security-incident/",
+        "locator": "Hospital update of 28 December, first four paragraphs"
+      },
+      {
+        "kind": "response",
+        "text": "The hospital secured the portal and brought in cybersecurity specialists. It said patient care and key hospital operations continued.",
+        "url": "https://www.channelnewsasia.com/singapore/mount-alvernia-hospital-data-breach-patient-records-6739411",
+        "locator": "CNA account of the hospital’s response and the effect on patient care"
+      }
+    ]
   }
 }

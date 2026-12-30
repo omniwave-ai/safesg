@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-30.2",
+  "basis_edition": "2026-12-30.3",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -7246,6 +7246,19 @@
             0
           ],
           "gap": "details"
+        }
+      ]
+    },
+    "SG-0084": {
+      "revision": "e91bc9f411fe797af3c69071949b8e6c98c84f553173475f7f228c3bb042f3ba",
+      "groups": [
+        {
+          "group": "Patients whose records may have been accessed through the hospital portal",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "exposure"
         }
       ]
     }

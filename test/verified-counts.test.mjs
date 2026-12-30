@@ -2949,3 +2949,24 @@ test("Advancer Global’s subsidiaries and the translated report count once", ()
   assert.equal(r.profile.scale.people, 8000);
   assert.equal(r.impact.qualifier, "about");
 });
+
+test("Mount Alvernia portal access does not confirm access to 12,300 records", () => {
+  const edition = (v) =>
+    JSON.parse(unpack("data/editions/" + v + ".json.gz").files["incidents.json"]).records;
+  const before = edition("2026-12-30.2");
+  const after = edition("2026-12-30.3");
+  const rows = after.filter(r => r.organisation === "Mount Alvernia Hospital");
+  assert.equal(after.length, before.length + 1);
+  assert.equal(rows.length, 1);
+  const [r] = rows;
+  assert.equal(r.id, "SG-0084");
+  assert.equal(r.status, "Reported");
+  assert.equal(r.discovered, "2026-12-24");
+  assert.equal(r.disclosed, "2026-12-28");
+  assert.equal(r.notified, null);
+  assert.equal(r.profile.scale.people, null);
+  assert.equal(r.impact, null);
+  assert.equal(r.profile.exposure, "Possible exposure");
+  assert.equal(r.profile.severity, "Unassessed");
+  assert.match(r.citations.disclosed, /^https:\/\/mtalvernia\.sg\/news\/update-on-it-security-incident\//);
+});

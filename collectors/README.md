@@ -318,3 +318,27 @@ Cloudflare checks the publisher news indexes for CNA, ST, BT and Zaobao hourly, 
 Every full cycle reads these private receipts independently of the live inbox. See the recovery section of the early news report and the recovery_receipts table. Changed or repeated receipts keep earlier review decisions intact. Provider outages stay in signals. No archive entry can mark a live check healthy, establish a disclosure date, publish an incident or send an alert. Keep gaps open for reconciliation if either channel is unavailable, delayed or overflowing.
 
 A separate Cloudflare check reads the signed full-cycle status every 15 minutes. Two consecutive failed or missing two-hour slots trigger a private health flag. Missing receipts have a 15-minute grace period. Retries in the same slot count once. A successful full cycle clears the current flag and preserves the transition history.
+
+### Original notices and discovery times
+
+The two-hour scan also reads five company announcement pages and four specific
+customer notices. It follows restricted same-site paths only. The issuer's copy
+of an SGX filing and the exchange copy are one account. Use the filing reference
+to check the original and its attachments. The issuer list is selective. Continue
+searching SGX announcements for other companies.
+
+Inspect `run.issuer_review` in the private review file for new or changed URLs
+and errors. These leads stay out of the public timeline and the independent
+media sample. Content changes warrant comparison with earlier versions.
+First observation and publication are separate dates.
+
+The private `run.timing` list covers disclosures in the past 90 calendar days.
+It uses observed links among the cited sources published on the disclosure
+day. A model screen and a completed editorial decision are different milestones.
+The first public index check gives an upper bound from the sampled observation,
+including at most the observed check interval when scans run normally. A late
+baseline, outage or incomplete source history can make this interval much longer.
+Missing or reversed times remain blank. Only timed disclosures have hour-level
+lags. Rapid reviews also record signal creation, clearance and a successful site
+check in their own private timing file. Never compare these intervals as if
+they measured national reporting speed.

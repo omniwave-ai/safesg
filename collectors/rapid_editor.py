@@ -72,7 +72,11 @@ Only select supported information types from the list. Use clear British English
 Singapore readers. Give a short specific headline without trailing punctuation. Write
 plain text, no markdown, contact details, links or attacker rhetoric. Clearly attribute.
 Provide a short factual summary, one-line deck, guidance, who was affected and what was
-exposed. Do not quote the sources in public copy. Empty strings and arrays for unused fields.
+exposed. Apply the Humanizer editorial pass only to reader-facing prose. State who did what,
+whose details were involved and what remains unknown. Drop throat-clearing, unsupported
+urgency and sentences that merely repeat the headline. Make any advice specific to the
+exposed details. Preserve every qualifier, attribution, number, date and unit.
+Do not quote the sources in public copy. Empty strings and arrays for unused fields.
 """
 )
 AUDIT = (
@@ -80,7 +84,9 @@ AUDIT = (
     + """Review this submission independently from scratch. Reject unless the two
 selected articles are independent originals with specific evidence of the SAME occurrence,
 and the Singapore link and date are established. Check every claim, date, group, source
-reference, scenario, and practical guidance. Check earlier incidents even if the brand
+reference, scenario, and practical guidance. Compare the headline, lead and advice against the original accounts after editing.
+Reject a shift from records to people, possible to confirmed, or disclosure to occurrence.
+Check earlier incidents even if the brand
 or vendor changed. Reject any invented precision, unsafe advice or missing qualifications.
 Only approve a new incident with no prior matching ID or a material, supported update to
 the correct ID. Verify that new facts do not contradict existing facts. Return the

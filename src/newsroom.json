@@ -20234,5 +20234,43 @@
       "evidence": "a2d88bddeee135fe8bb1f2567b18764b72a0002a873509bfae5c95162b0922db"
     },
     "revision": "3c00003c6abbaedf3b67791fdda84a0ab139c339c136cedda41619a44106ccea"
+  },
+  "SG-0084": {
+    "headline": "Mount Alvernia says about 12,300 patient records may have been accessed",
+    "original": "Mount Alvernia says someone may have accessed 12,300 patient records",
+    "deck": "The portal held contact and identity details. The hospital gave no patient total.",
+    "advice": "If someone contacts you about a hospital visit, check with the hospital through its official website or a phone number on your appointment letter before sharing personal details.",
+    "lead": "Mount Alvernia Hospital confirmed unauthorised access to its online services portal. It found no evidence that anyone saw patients’ medical records or financial information.",
+    "reader": {
+      "leadRefs": [
+        1,
+        2
+      ],
+      "sections": [
+        {
+          "heading": "What happened",
+          "text": "The hospital discovered the incident on 24 December. The records may have included names, phone numbers, dates of birth and encrypted NRIC numbers. The hospital did not say how many patients those records represented.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "heading": "How the organisation responded",
+          "text": "The hospital secured the portal and brought in cybersecurity specialists. It said patient care and key hospital operations continued.",
+          "refs": [
+            2
+          ]
+        }
+      ],
+      "groups": {
+        "Patients whose records may have been accessed through the hospital portal": {
+          "label": "Patients whose records may have been accessed through the hospital portal",
+          "missing": "The sources don’t confirm who had access to these details."
+        }
+      },
+      "evidence": "8b253625f549fde0c83ad2f161720c7f1a7e9282139d2acf7b11be20c09e6747"
+    },
+    "revision": "e91bc9f411fe797af3c69071949b8e6c98c84f553173475f7f228c3bb042f3ba",
+    "uncertainty": "Access to individual records unconfirmed"
   }
 }

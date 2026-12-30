@@ -24,6 +24,8 @@ import status_sync
 import impact
 import population
 import reassessment
+import issuers
+import timing
 
 
 def export(db):
@@ -399,6 +401,18 @@ def main():
             )
         except Exception as exc:
             report["discovery_week"] = {"error": type(exc).__name__}
+        # Supplemental leads and clocks stay separate from signed feed health.
+        try:
+            report["issuer_review"] = issuers.monitor(db, verify.now)
+        except Exception as exc:
+            db.rollback()
+            report["issuer_review"] = {"error": type(exc).__name__}
+        try:
+            index = timing.public_index()
+            report["timing"] = timing.measure(db, population.records(), index, verify.now())
+        except Exception as exc:
+            db.rollback()
+            report["timing_error"] = type(exc).__name__
         coverage = health.snapshot(db, report)
         db.close()
         write_queue(target / "worklist.csv", review)
@@ -500,6 +514,7 @@ def main():
                     for k, v in report.items()
                     if k
                     not in (
+                        "timing",
                         "articles",
                         "checks",
                         "outage_signals",

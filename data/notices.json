@@ -595,5 +595,17 @@
       "https://links.sgx.com/1.0.0/corporate-announcements/QHY8ZQ70T0SCWNXC",
       "https://www.zaobao.com.sg/finance/singapore/story20261229-10221516"
     ]
+  },
+  "SG-0084": {
+    "reviewed": "2026-12-30",
+    "stage": "Public statement",
+    "who": "Patients whose details were in the hospital’s online services portal. The hospital did not give a count of individual patients.",
+    "what": "The records may have included names, phone numbers, dates of birth and encrypted NRIC numbers.",
+    "action": "If someone contacts you about a hospital visit, check with the hospital through its official website or a phone number on your appointment letter before sharing personal details.",
+    "help": null,
+    "sources": [
+      "https://mtalvernia.sg/news/update-on-it-security-incident/",
+      "https://www.channelnewsasia.com/singapore/mount-alvernia-hospital-data-breach-patient-records-6739411"
+    ]
   }
 }
