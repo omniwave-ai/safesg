@@ -68,3 +68,16 @@ test("Missing reader copy and duplicate group labels return to the queue", () =>
   second.label = first.label;
   assert(needsReaderReview(r, e));
 });
+test("A limit is visible only alongside the assessed group it qualifies", () => {
+  const r = find("SG-5278"), e = structuredClone(entries[r.id]);
+  const [rated,gap] = Object.values(e.reader.groups);
+  assert(rated.limit && gap.missing);
+  const html = detail(r, release.version, [], [], notes[r.id]);
+  assert(html.includes(esc(rated.limit)));
+  assert.equal((html.match(/class="rating-limit"/g)||[]).length,1);
+  gap.limit = rated.limit;
+  assert(needsReaderReview(r,e));
+  delete gap.limit;
+  rated.limit = "Assumed score 99/100";
+  assert(needsReaderReview(r,e));
+});

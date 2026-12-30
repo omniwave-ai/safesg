@@ -1479,6 +1479,12 @@
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
       },
       {
+        "kind": "finding",
+        "text": "The PDPC listed bank account numbers, salaries and outstanding debts among the financial details taken. The records varied from person to person.",
+        "locator": "PDPC decision, paragraphs 11–12 and 33",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp"
+      },
+      {
         "kind": "response",
         "text": "Rajah & Tann suspended the account, reset credentials across the firm and temporarily disabled remote access.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-rajah-tann-singapore-llp",
@@ -2264,6 +2270,12 @@
         "text": "MyRepublic told Lianhe Zaobao that its support provider still held old records for 18,450 broadband-only customers. Most may have had their names, mobile numbers and email addresses exposed. Four had their NRIC numbers exposed.",
         "url": "https://www.zaobao.com.sg/news/singapore/story20261228-10215930",
         "locator": "MyRepublic spokesperson, provider investigation and customer breakdown"
+      },
+      {
+        "kind": "finding",
+        "text": "The Straits Times reported that the affected broadband data included names, email addresses and phone numbers. It did not give a count for each field.",
+        "locator": "The Straits Times, 29 December update on broadband-only customers",
+        "url": "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach"
       },
       {
         "kind": "response",
@@ -11970,6 +11982,12 @@
       },
       {
         "kind": "finding",
+        "text": "The table lists names for all 19,361 people and previous salaries for 3,258 of them. It does not link the salary entries to a particular subset of résumés.",
+        "locator": "PDPC undertaking, table of affected information, Name and Last Salary rows",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-protemps-employment-services-pte-ltd"
+      },
+      {
+        "kind": "finding",
         "text": "Its investigation traced the theft to weaknesses in the recruitment website. The PDPC found that the company had not regularly tested the site or clearly assigned security duties to its vendor.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-protemps-employment-services-pte-ltd",
         "locator": "PDPC undertaking, Background",
@@ -17564,7 +17582,7 @@
       },
       {
         "kind": "impact",
-        "text": "The first page already listed the customer’s address, vehicle registration, policy details and premium. The second asked the policyholder to supply updated identity and contact information and payment details. The risk therefore depended partly on what the customer filled in and sent back.",
+        "text": "Both renewal forms had the customer’s name, address, car registration number, policy number and premium printed on the first page. The second page asked for updated personal details and payment information.",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-toppan-forms",
         "locator": "PDPC decision, paragraph 8",
         "heading": "What a returned form could disclose"

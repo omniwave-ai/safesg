@@ -5,7 +5,19 @@ import { records, release } from "./load.mjs";
 import { checkNewsroom, followupBrief, profileIssues } from "./newsroom.mjs";
 import entries from "../src/newsroom.json" with { type: "json" };
 const args = process.argv.slice(2);
-if (args.includes("--coverage")) {
+if (args.includes("--minimums")) {
+  const queue = records.flatMap(r => {
+    const packet = readerPacket(r);
+    if (!packet.evidence) throw Error(r.id + " has stale evidence");
+    const gaps = packet.groups.filter(g => g.gap === "details");
+    if (r.status !== "Confirmed" || !gaps.length ||
+      !["Access or sharing", "Copied or taken", "Offered for sale", "Publicly disclosed"].includes(r.profile.exposure)) return [];
+    return [{ id: r.id, organisation: r.organisation,
+      assessment: packet.groups.some(g => g.band) ? "partial" : "unrated",
+      evidence: packet.evidence, gaps, sources: packet.sources, facts: packet.facts }];
+  });
+  console.log(JSON.stringify(queue, null, 2));
+} else if (args.includes("--coverage")) {
   const queue = records
     .map((r) => {
       const { groups, evidence } = readerPacket(r);

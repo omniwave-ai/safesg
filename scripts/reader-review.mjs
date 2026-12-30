@@ -58,7 +58,9 @@ export function validateReader(r, e, packet = readerPacket(r)) {
   for (const g of packet.groups) {
     const row = a.groups[g.group];
     const key = g.band ? "why" : "missing";
-    assert.deepEqual(Object.keys(row).sort(), ["label", key].sort(), fail);
+    const limit = g.band && Object.hasOwn(row, "limit");
+    if (limit) assert(line(row.limit, 280), fail);
+    assert.deepEqual(Object.keys(row).sort(), ["label", key, ...(limit ? ["limit"] : [])].sort(), fail);
     assert(line(row.label, 90) && line(row[key], 350), fail);
   }
 }

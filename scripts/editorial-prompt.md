@@ -57,3 +57,11 @@ For every incident add a reader object inside its newsroom entry. Use the follow
 Do not type scores, bands or source markers into prose. The page derives them from the reviewed assessment. Separate the seriousness of harm from the likelihood of misuse. Never infer group membership from the overall count, a service name, or another group’s exposure. Distinguish an organisation’s compliance finding from what happened to individuals.
 
 If new evidence resolves a gap, amend the sourced research record and run the existing harm review and release process before rewriting the explanation. Preserve uncertainties when detail is missing. A reader draft cannot award a rating. Inspect both narrow and wide pages, including the links to the research notes, before publication.
+
+## Rate the smallest confirmed disclosure
+
+For each affected group, find a dated passage that establishes the details linked to one record or person, and evidence for who could obtain it. Check the full decision, tables, footnotes, subsequent company notices and any published accounts from affected people. Cite the paragraph or table in the research notes. A standard field printed on every form differs from an optional field. Distinguish a misdirected form from proof that anyone read it. Keep a sample separate from the wider population. Check both the dates and the markets covered.
+
+Supply confirmedFields in the private assessment only. Quote field names exactly from the same affirmative passage. Assess the sensitivity, identification, extent and recovery of those fields alone. Keep other people with unresolved exposure as separate gaps. If the same people might have lost additional details, explain the exclusion with an optional limit on the rated reader row. Use a short sentence naming the uncertainty. Avoid double counting the same people. The reader label and why must stand on their own, even if someone skips the limit. If the existing evidence cannot establish any defensible combination or one factor remains unknown, say exactly what would resolve it.
+
+Before release, compare old and new groups, citations and coverage. Check examples where the outcome stayed unchanged. Distinguish a first rating from completion of an already partial assessment.

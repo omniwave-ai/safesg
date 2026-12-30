@@ -79,7 +79,7 @@ function material(row) {
   };
 }
 
-function recheck(row, old, entry, local, pass) {
+function recheck(row, old, entry, local, pass, note) {
   const revision = fingerprint(row);
   if (
     old &&
@@ -87,11 +87,12 @@ function recheck(row, old, entry, local, pass) {
     isDeepStrictEqual(material(row), material(old))
   )
     return { revision, groups: entry.groups };
-  const packet = evidencePacket(row);
+  const packet = evidencePacket(row, note);
   const prior = entry?.groups.map((g) => g.group) ?? [];
   const weights = calibration(join(local, "harm-review.json"));
   const key = fingerprint({
     assessor,
+    packet,
     method: harmVersion,
     revision,
     prior,
@@ -119,7 +120,7 @@ export function reviewChanges(
   release,
   previous,
   baseline,
-  { root = ".", pass } = {},
+  { root = ".", pass, reassess = [] } = {},
 ) {
   const local = join(root, ".local"),
     data = join(root, "data");
@@ -132,15 +133,25 @@ export function reviewChanges(
   );
   const before = new Map(previous.map((row) => [row.id, row]));
   const next = structuredClone(baseline);
+  const receipt = join(local, "harm-draft.json");
+  const draft = fingerprint([baseline, release.version]);
+  const saved = fs.existsSync(receipt) ? json(receipt) : null;
+  const ours = saved?.draft === draft && saved.output === fingerprint(current);
+  if (ours) reassess = [...new Set([...reassess, ...(saved.reassess || [])])];
+  const requested = new Set(reassess);
+  for (const id of requested)
+    assert(before.has(id) && records.some(row => row.id === id), "Unknown reassessment ID " + id);
+  const notesPath = join(data, "incident-context.json");
+  const notes = fs.existsSync(notesPath) ? json(notesPath) : {};
   const reviewed = [];
   for (const row of records) {
     const entry = baseline.records[row.id];
-    if (entry?.revision === fingerprint(row)) continue;
+    if (!requested.has(row.id) && entry?.revision === fingerprint(row)) continue;
     assert(
       baseline.basis_edition !== release.version,
       "Prepare a new edition before reassessment",
     );
-    const updated = recheck(row, before.get(row.id), entry, local, pass);
+    const updated = recheck(row, requested.has(row.id) ? undefined : before.get(row.id), entry, local, pass, notes[row.id]);
     next.records[row.id] = updated;
     reviewed.push(row.id);
   }
@@ -149,15 +160,8 @@ export function reviewChanges(
   if (isDeepStrictEqual(next, current)) return reviewed;
   // The editor may revise a draft again before freezing it. Only replace
   // our own previous output for this draft, never another editor's changes.
-  const receipt = join(local, "harm-draft.json");
-  const draft = fingerprint([baseline, release.version]);
   assert(
-    isDeepStrictEqual(current, baseline) ||
-      (fs.existsSync(receipt) &&
-        isDeepStrictEqual(json(receipt), {
-          draft,
-          output: fingerprint(current),
-        })),
+    isDeepStrictEqual(current, baseline) || ours,
     "Reconcile independent assessment edits before review",
   );
   assert(
@@ -171,6 +175,7 @@ export function reviewChanges(
     const directory = join(data, "incidents");
     assert(
       read(path) === original &&
+      isDeepStrictEqual(fs.existsSync(notesPath) ? json(notesPath) : {}, notes) &&
         isDeepStrictEqual(json(join(data, "release.json")), release) &&
         fs.readdirSync(directory).filter((n) => n.endsWith(".json")).length ===
           records.length &&
@@ -181,7 +186,7 @@ export function reviewChanges(
         ),
       "Register changed during severity review. Retry with current evidence.",
     );
-    atomic(receipt, { draft, output: fingerprint(next) });
+    atomic(receipt, { draft, output: fingerprint(next), reassess: [...requested] });
     atomic(path, next);
   } finally {
     fs.unlinkSync(lock);
@@ -202,7 +207,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const previous = JSON.parse(
     unpack("data/editions/" + edition + ".json.gz").files["incidents.json"],
   ).records;
-  const ids = reviewChanges(records, release, previous, baseline);
+  const [option, ...reassess] = process.argv.slice(2);
+  assert(!option || (option === "--reassess" && reassess.length),
+    "Use --reassess followed by all incident IDs in this review");
+  const ids = reviewChanges(records, release, previous, baseline, { reassess });
   console.log(
     "Severity review complete",
     records.length,

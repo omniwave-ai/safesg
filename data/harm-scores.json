@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-30.1",
+  "basis_edition": "2026-12-30.2",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -342,7 +342,14 @@
       "revision": "11838cb237188cdbd2aa6a1102a3040b7345a666dca9977d4c63a7a19936796f",
       "groups": [
         {
-          "group": "Customers across Singapore and Hong Kong",
+          "group": "Two customers who spoke to AsiaOne",
+          "score": 46,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "group": "Other customers in Singapore and Hong Kong",
           "score": null,
           "sources": [
             4,
@@ -545,7 +552,14 @@
           ]
         },
         {
-          "group": "People whose financial information was in files attackers took",
+          "group": "People whose bank account numbers were stolen",
+          "score": 70,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "People whose pay or debts appeared in the files",
           "score": null,
           "sources": [
             0,
@@ -852,7 +866,14 @@
           ]
         },
         {
-          "group": "Other broadband-only customers affected by unauthorised access",
+          "group": "Broadband customers whose contact details were exposed",
+          "score": 41,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "group": "Other broadband customers",
           "score": null,
           "sources": [
             3,
@@ -1374,7 +1395,14 @@
           ]
         },
         {
-          "group": "Users whose personal details were publicly visible",
+          "group": "Riders whose phone numbers were visible online",
+          "score": 52,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "group": "Riders whose other profile details were visible",
           "score": null,
           "sources": [
             1
@@ -4130,7 +4158,14 @@
           ]
         },
         {
-          "group": "Employees with financial or bank details involved",
+          "group": "Employees whose bank account numbers were stolen",
+          "score": 70,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Employees whose past pay was in the stolen files",
           "score": null,
           "sources": [
             0
@@ -4250,12 +4285,11 @@
           ]
         },
         {
-          "group": "People with bank details in the company files",
-          "score": null,
+          "group": "People whose bank account numbers appeared online",
+          "score": 75,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -4464,7 +4498,14 @@
           ]
         },
         {
-          "group": "Jobseekers whose copied résumés did not include NRIC numbers",
+          "group": "Jobseekers whose previous pay was recorded",
+          "score": 70,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Jobseekers whose copied résumés lacked NRIC numbers",
           "score": null,
           "sources": [
             0
@@ -5306,12 +5347,11 @@
           ]
         },
         {
-          "group": "Applicants also named in draft contracts",
-          "score": null,
+          "group": "Applicants named in draft contracts",
+          "score": 70,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         }
       ]
     },
@@ -6387,12 +6427,11 @@
       "revision": "76104c26c55de2a0d02e7e852459dab3326996803abeee259d715e23a6c4a7e9",
       "groups": [
         {
-          "group": "Policyholder who sent a renewal form to the wrong recipient",
-          "score": null,
+          "group": "The policyholder who used the wrong reply envelope",
+          "score": 55,
           "sources": [
             0
-          ],
-          "gap": "details"
+          ]
         },
         {
           "group": "Policyholders who received wrongly addressed reply envelopes without a confirmed return",

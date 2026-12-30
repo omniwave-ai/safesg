@@ -946,21 +946,21 @@
   },
   "SG-0021": {
     "revision": "11838cb237188cdbd2aa6a1102a3040b7345a666dca9977d4c63a7a19936796f",
-    "headline": "MoneySmart breach exposes user data in Singapore and Hong Kong",
+    "headline": "MoneySmart says intruder copied customer data in Singapore and Hong Kong",
     "original": "MoneySmart reports exposure affecting Singapore and Hong Kong users",
-    "lead": "MoneySmart confirmed that someone copied customer information from its systems in Singapore and Hong Kong. The details varied by customer.",
-    "deck": "Customers used MoneySmart to compare or apply for products such as credit cards, loans and travel insurance.",
-    "advice": "Check any request to change payment details with the person or business you usually pay. Use a number from an earlier statement or agreement.",
+    "lead": "Two customers told AsiaOne their names, email addresses and mobile numbers were exposed. MoneySmart has not said how many people were affected in either market.",
+    "deck": "Two customers said the breach exposed their names, email addresses and mobile numbers. Neither reported losing money.",
+    "advice": "If a message asks you to pay a delivery fee to claim a reward, check the offer through MoneySmart’s website before paying.",
     "reader": {
       "leadRefs": [
         5,
-        2
+        3
       ],
-      "evidence": "8cdf94dc1cee04a7f93eeef9c7806f0fd6f977b1661d4a9e3e44af95e32dc6b8",
+      "evidence": "fdaffc7f93dbee685b8bdeba21f124033e8302f15d3a103bd8e2c69eccae4d9d",
       "sections": [
         {
-          "heading": "The details behind a product comparison",
-          "text": "Customers used MoneySmart to compare or apply for products such as credit cards, loans and travel insurance. Some of the information they supplied stayed in the internal systems involved in the breach. A record could describe a person’s income range and existing financial products alongside their identity and contact details.",
+          "heading": "What customers shared when comparing loans and cards",
+          "text": "MoneySmart kept some of the details customers supplied when comparing or applying for credit cards, loans and travel insurance. Depending on the product, these could include income ranges and details of existing policies.",
           "refs": [
             1
           ]
@@ -990,9 +990,14 @@
         }
       ],
       "groups": {
-        "Customers across Singapore and Hong Kong": {
-          "label": "Customers across Singapore and Hong Kong",
-          "missing": "MoneySmart said the details varied. It did not establish which details were copied together for a given customer in either market."
+        "Two customers who spoke to AsiaOne": {
+          "label": "Two customers who spoke to AsiaOne",
+          "why": "A caller who knows a customer’s name and how to reach them could pose as MoneySmart and ask for a fee to deliver a reward.",
+          "limit": "The report did not say whether the intruder also obtained either customer’s identity number or financial details."
+        },
+        "Other customers in Singapore and Hong Kong": {
+          "label": "Other customers in Singapore and Hong Kong",
+          "missing": "MoneySmart confirmed that someone copied customer data. The company has not said which details were taken together for other customers."
         }
       }
     }
@@ -1540,7 +1545,7 @@
       "leadRefs": [
         1
       ],
-      "evidence": "9231e25483202c69c0176608781c7a5f51d9deb394cba50e81138bcbb430ed0c",
+      "evidence": "f7937fa266e2f7d42ce8466e087a828a17d7b077a87938a5fd2eac4e05840e21",
       "sections": [
         {
           "heading": "Why the first alerts looked familiar",
@@ -1580,9 +1585,13 @@
           "label": "People whose identity documents were in files attackers took",
           "why": "An identity document or number can help someone match records across services and impersonate the holder long after the incident."
         },
-        "People whose financial information was in files attackers took": {
-          "label": "People whose financial information was in files attackers took",
-          "missing": "The description of financial information leaves open which account or payment details could identify an individual."
+        "People whose bank account numbers were stolen": {
+          "label": "People whose bank account numbers were stolen",
+          "why": "A caller could quote a real account number to make a false warning about a payment sound credible. This rating covers the account number alone."
+        },
+        "People whose pay or debts appeared in the files": {
+          "label": "People whose pay or debts appeared in the files",
+          "missing": "The files had no consistent format. Rajah & Tann could not establish which identifying details accompanied each salary or debt."
         },
         "People whose health or health insurance information was in files attackers took": {
           "label": "People whose health or health insurance information was in files attackers took",
@@ -2358,7 +2367,7 @@
       "leadRefs": [
         1
       ],
-      "evidence": "4b178c92e150d4ec446b0cc40deca2df39416b199c46f5eaef66d60df6a4e139",
+      "evidence": "1526a298bcf9bd305a7da91a9ffb4a3433190e740c2eb041ac81663c662e75bf",
       "sections": [
         {
           "heading": "Why former customers could be affected",
@@ -2396,9 +2405,14 @@
           "label": "Broadband-only customers whose identity numbers were exposed",
           "why": "Someone could match the identity number in a broadband record with information from another source, even after the customer switches providers."
         },
-        "Other broadband-only customers affected by unauthorised access": {
-          "label": "Other broadband-only customers affected by unauthorised access",
-          "missing": "The confirmed identity number exposure covered only a subset. Which other details were visible for the remaining subscribers is unclear."
+        "Broadband customers whose contact details were exposed": {
+          "label": "Broadband customers whose contact details were exposed",
+          "why": "The Straits Times reported that exposed broadband records included email addresses. Someone could send a fake bill to an address on that list.",
+          "limit": "The reports do not establish how many of the 18,450 customers had an email address exposed or which other details went with it."
+        },
+        "Other broadband customers": {
+          "label": "Other broadband customers",
+          "missing": "The count includes people whose individual exposure is unclear. A record in the support system alone does not tell us what the intruder saw."
         }
       }
     }
@@ -4737,7 +4751,7 @@
       "leadRefs": [
         2
       ],
-      "evidence": "c866fc9f884468d8297279efb4d421edec751d2097d3a5c97d0916f7370ac177",
+      "evidence": "bc91f646da75977886665147118a9be1a990a3ec7752933d9d12ac49e5110d1a",
       "sections": [
         {
           "heading": "A test ride left a public record",
@@ -4774,9 +4788,14 @@
           "label": "Riders whose precise ride locations were publicly visible",
           "why": "A pattern of pick-up and drop-off points could reveal a rider’s home, workplace or daily routine."
         },
-        "Users whose personal details were publicly visible": {
-          "label": "Users whose personal details were publicly visible",
-          "missing": "The examples came from several countries. The reporting did not identify the combination of profile details visible for riders in Singapore."
+        "Riders whose phone numbers were visible online": {
+          "label": "Riders whose phone numbers were visible online",
+          "why": "Reporters could see phone numbers without signing in. Anyone who found a number could call or text the rider.",
+          "limit": "The investigation covered several countries. It did not establish which Singapore riders had phone numbers exposed."
+        },
+        "Riders whose other profile details were visible": {
+          "label": "Riders whose other profile details were visible",
+          "missing": "The examples came from different countries. It is unclear which photos, names and journeys could be linked to the same rider."
         }
       }
     }
@@ -12364,7 +12383,7 @@
       "leadRefs": [
         1
       ],
-      "evidence": "cc57c0ac783834c01ce07c0e452929df928cb907c61be55ea25cb6296ec97689",
+      "evidence": "963ef79e347507f8cd7c552b9a5611ab76e979e3f64262862c97a977f796b808",
       "sections": [
         {
           "heading": "Restoring the servers left a second problem",
@@ -12391,11 +12410,16 @@
       "groups": {
         "Employees identified in online documents": {
           "label": "Employees identified in online documents",
-          "why": "A link to a particular employer or job application could reveal work history the person had kept private."
+          "why": "An identity number can tie a person to other records. Once a document appears online, copies can remain in circulation even if the original disappears."
         },
-        "Employees with financial or bank details involved": {
-          "label": "Employees with financial or bank details involved",
-          "missing": "The account doesn’t specify which bank details could be linked to the same person."
+        "Employees whose bank account numbers were stolen": {
+          "label": "Employees whose bank account numbers were stolen",
+          "why": "Someone who knew an employee’s account number could pose as a payroll officer checking where to send a salary payment.",
+          "limit": "Some staff documents appeared online. The evidence does not establish which bank account numbers, if any, appeared in those documents."
+        },
+        "Employees whose past pay was in the stolen files": {
+          "label": "Employees whose past pay was in the stolen files",
+          "missing": "Kleen-Pak confirmed that the files contained older pay records. It did not say which identifiers appeared alongside individual salaries."
         }
       }
     }
@@ -12673,14 +12697,14 @@
     "revision": "eb25fbe026a96056efb67a81b60ab4479c8759669e892ff8a6d9fa5b7cb07ec1",
     "headline": "Accidental folder sharing exposes Metropolis Security files online",
     "original": "Files accessible online after a folder was shared unintentionally",
-    "lead": "The Cyber Security Agency alerted the organisation and the PDPC in June 2022 after files containing personal information became publicly accessible.",
+    "lead": "Metropolis Security Systems left a folder online with personal data on 250 people. The files included identity numbers and bank account numbers. The Cyber Security Agency alerted the company in June 2022.",
     "deck": "In late June 2022 the Cyber Security Agency alerted Metropolis and the PDPC that personal files were accessible online.",
     "advice": "Check any request to change payment details with the person or business you usually pay. Use a number from an earlier statement or agreement.",
     "reader": {
       "leadRefs": [
         1
       ],
-      "evidence": "348c8146f952784c1339b2fac5a60297dfb018adae967cfff493df6351328e54",
+      "evidence": "f511514080350369a31c085d62d48fd7968e085a22757a90b91fdf854f4e4448",
       "sections": [
         {
           "heading": "An outside alert revealed a long-standing setting",
@@ -12700,11 +12724,12 @@
       "groups": {
         "People identified in publicly shared company files": {
           "label": "People identified in publicly shared company files",
-          "why": "A stranger could connect the people named in the files to the company and keep a copy even after the files came down."
+          "why": "The files included NRIC numbers. A stranger could use an NRIC number to match a person to other records long after the folder came down."
         },
-        "People with bank details in the company files": {
-          "label": "People with bank details in the company files",
-          "missing": "The account doesn’t specify which bank details could be linked to the same person."
+        "People whose bank account numbers appeared online": {
+          "label": "People whose bank account numbers appeared online",
+          "why": "A stranger could copy an account number from the public folder and quote it in a call about a supposed transfer. An account number alone does not give someone access to the account.",
+          "limit": "The PDPC gave a total of 250 people. It did not give a separate count for bank account numbers."
         }
       }
     }
@@ -13242,7 +13267,7 @@
       "leadRefs": [
         1
       ],
-      "evidence": "b28f6f9b2f17d9c0a06325b1572de87b9c34e40597d7bf588f321820dc89f753",
+      "evidence": "f4faa98420bbbfd64b8cd5b727551ff06039dcad370b61c7f0042081b2cb4063",
       "sections": [
         {
           "heading": "Jobseeker records surfaced after a ransomware attack",
@@ -13279,9 +13304,14 @@
           "label": "Jobseekers whose copied résumés included NRIC numbers",
           "why": "Of 2,541 résumés, 2,499 included NRIC numbers. Those identifiers can connect a jobseeker to an employment history long after a job application."
         },
-        "Jobseekers whose copied résumés did not include NRIC numbers": {
-          "label": "Jobseekers whose copied résumés did not include NRIC numbers",
-          "missing": "The count of résumés without NRIC numbers does not identify the other personal details each applicant supplied."
+        "Jobseekers whose previous pay was recorded": {
+          "label": "Jobseekers whose previous pay was recorded",
+          "why": "The PDPC counted names for all 19,361 people and previous salaries for 3,258. A person with the records could learn what a particular applicant earned.",
+          "limit": "The table does not show whether a salary appeared alongside an identity number. The rating excludes that combination."
+        },
+        "Jobseekers whose copied résumés lacked NRIC numbers": {
+          "label": "Jobseekers whose copied résumés lacked NRIC numbers",
+          "missing": "The PDPC listed 2,541 résumés, of which 2,499 contained NRIC numbers. It did not specify what else appeared in the remaining 42."
         }
       }
     }
@@ -15701,27 +15731,27 @@
   },
   "SG-5133": {
     "revision": "076840cef77d9e6dd4052622fd6c239e5ba5f9e52304c274c8bac6dfb1cb9266",
-    "headline": "Executive Link recruitment server exposes résumés and draft contracts",
+    "headline": "Executive Link exposed job applicants’ proposed salaries in draft contracts",
     "original": "Recruitment server exposed résumés and draft contracts",
-    "lead": "A security company found records on a publicly accessible server. The 367 people whose résumés were present included some of those named in draft contracts.",
-    "deck": "When staff struggled to connect remotely, an IT provider set up a temporary way to reach the files.",
-    "advice": "Check any request to change payment details with the person or business you usually pay. Use a number from an earlier statement or agreement.",
+    "lead": "A security firm retrieved draft contracts from the recruitment agency’s server. The drafts linked applicants’ names and addresses to the pay they had been offered.",
+    "deck": "The server held about 150 draft contracts and résumés for 367 people. Some applicants appeared in both sets of files.",
+    "advice": "If someone quotes a salary offer and asks you for bank details, check with the recruiter using the contact details from your original application.",
     "reader": {
       "leadRefs": [
         1
       ],
-      "evidence": "e8e15e14ef3aa4b13bf7c772594587bc27e34dbe567480b9e6d00eebb496da27",
+      "evidence": "95f9fd326f6c1e9a4d2e3704e4b7ce09a145a2f0ad04baa7dcbd7195a2505a91",
       "sections": [
         {
-          "heading": "A temporary fix changed who could reach the files",
-          "text": "When staff struggled to connect remotely, an IT provider set up a temporary way to reach the files. The provider assumed access was limited to staff and did not advise the agency to protect the folders with passwords. The company that supplied the server had advised the IT provider to add password checks to the folders as part of the temporary arrangement. That advice never reached the recruitment agency.",
+          "heading": "A temporary fix left the files accessible",
+          "text": "When staff had trouble connecting remotely, an IT provider set up another way to reach the files. The server supplier advised the provider to add password checks to the folders. The provider assumed only staff could get in and never passed the advice on to Executive Link.",
           "refs": [
             1
           ]
         },
         {
-          "heading": "Résumés and draft offers were exposed together",
-          "text": "The server held résumés for 367 individuals and about 150 draft contracts relating to some of the same people. Résumés included salary expectations, education and work histories. The contracts linked names and home addresses to salary information.",
+          "heading": "What applicants asked for and what employers offered",
+          "text": "The server held résumés for 367 people and about 150 draft contracts. Some applicants appeared in both sets of documents. Their résumés listed the salaries they wanted, while the drafts showed what employers proposed to pay.",
           "refs": [
             1
           ]
@@ -15730,11 +15760,12 @@
       "groups": {
         "Applicants whose résumés were on the recruitment server": {
           "label": "Applicants whose résumés were on the recruitment server",
-          "why": "A link to a particular employer or job application could reveal work history the person had kept private."
+          "why": "The résumés linked jobseekers to their previous employers and the pay they hoped to earn. A prospective employer could use that information in salary negotiations."
         },
-        "Applicants also named in draft contracts": {
-          "label": "Applicants also named in draft contracts",
-          "missing": "The account doesn’t specify which application records could be linked to the same person."
+        "Applicants named in draft contracts": {
+          "label": "Applicants named in draft contracts",
+          "why": "Someone who saw a draft could learn the terms of a private offer while the applicant was still negotiating.",
+          "limit": "Investigators counted about 150 draft contracts. They did not give a separate count of applicants or say which offers were accepted."
         }
       }
     }
@@ -18902,47 +18933,48 @@
   },
   "SG-5278": {
     "revision": "76104c26c55de2a0d02e7e852459dab3326996803abeee259d715e23a6c4a7e9",
-    "headline": "Toppan Forms policy renewal letters contain wrong reply envelopes",
+    "headline": "Printer sends 87 AIG customers reply envelopes addressed to another company",
     "original": "Policy renewal mailings contained incorrect reply envelopes",
-    "lead": "Around 10 October 2016, Toppan sent 87 AIG policyholders renewal letters with reply envelopes addressed to Tan Chong Credit. One customer used an incorrect envelope. The renewal forms included vehicle registration and policy details.",
-    "deck": "AIG’s printer sent renewal letters to 87 policyholders.",
+    "lead": "One motorist used the envelope to return a renewal form. The first page already showed the car’s registration number and the insurance premium.",
+    "deck": "One policyholder used the envelope. Both versions of the renewal form carried the customer’s address, vehicle registration and premium.",
     "advice": "Check the return address on a renewal envelope against your insurer’s published address before posting a completed form.",
     "reader": {
       "leadRefs": [
         1
       ],
-      "evidence": "ae6dc00ef478d5f851152093e584d4bf23c973360aff7c4c83fb9a5e93bfcfc1",
+      "evidence": "09f8130a57103ac0a835aaa2bf7e66182f803784e0229b387864f0c51c5dc506",
       "sections": [
         {
-          "heading": "The problem was inside the envelope",
-          "text": "AIG’s printer sent renewal letters to 87 policyholders. The enclosed reply envelopes directed customers to send the completed forms to Tan Chong Credit instead of returning them to the insurer. A worker confused two similar reply envelopes and skipped a review before sealing. The packing team sent the letters without checking whether a supervisor and manager had signed off.",
+          "heading": "Two similar envelopes and a missed check",
+          "text": "A worker at Toppan Forms mixed up two similar envelopes. The one sent to AIG customers bore the address of Tan Chong Credit. The packing team posted the letters without checking that a supervisor and a manager had signed off.",
           "refs": [
             1
           ]
         },
         {
           "heading": "What a returned form could disclose",
-          "text": "The first page already listed the customer’s address, vehicle registration, policy details and premium. The second asked the policyholder to supply updated identity and contact information and payment details. The risk therefore depended partly on what the customer filled in and sent back.",
+          "text": "Both renewal forms had the customer’s name, address, car registration number, policy number and premium printed on the first page. The second page asked for updated personal details and payment information.",
           "refs": [
             1
           ]
         },
         {
-          "heading": "The contractor’s responsibility",
-          "text": "The PDPC found that Toppan had breached its duty to protect personal information and cleared AIG of a breach. Toppan increased the share of envelopes sampled for content checks to 30%. The PDPC identified a missing step before packing began. Requiring the team to notify both people responsible for approval at the start of every job could have prevented the mistake.",
+          "heading": "PDPC fines Toppan $5,000",
+          "text": "The PDPC found that Toppan had failed to protect the policyholders’ information. It cleared AIG. Toppan increased the share of envelopes it checked to 30%.",
           "refs": [
             1
           ]
         }
       ],
       "groups": {
-        "Policyholder who sent a renewal form to the wrong recipient": {
-          "label": "Policyholder who sent a renewal form to the wrong recipient",
-          "missing": "One person used the wrong envelope. The decision does not establish which optional fields that person completed on the return form."
+        "The policyholder who used the wrong reply envelope": {
+          "label": "The policyholder who used the wrong reply envelope",
+          "why": "The form linked a name and home address to a vehicle, policy number and premium. Someone with those details could make a bogus renewal request sound genuine.",
+          "limit": "The decision does not say whether anyone opened the envelope. The rating excludes identity and payment details the customer may have added."
         },
         "Policyholders who received wrongly addressed reply envelopes without a confirmed return": {
-          "label": "Policyholders who received wrongly addressed reply envelopes without a confirmed return",
-          "missing": "Receiving a wrongly addressed envelope did not itself expose the policyholder’s reply. Only one customer was known to have used it."
+          "label": "The other 86 policyholders",
+          "missing": "The PDPC found that only one person used the envelope. There is no evidence that the other 86 sent their forms to the wrong company."
         }
       }
     }

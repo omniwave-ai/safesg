@@ -66,8 +66,8 @@ function setup(t, rows) {
   write("data/harm-scores.json", baseline);
   write("data/release.json", release);
   for (const row of rows) write("data/incidents/" + row.id + ".json", row);
-  const run = (pass) =>
-    reviewChanges(rows, release, previous, baseline, { root, pass });
+  const run = (pass, reassess) =>
+    reviewChanges(rows, release, previous, baseline, { root, pass, reassess });
   return {
     root,
     read: () => JSON.parse(fs.readFileSync(path)),
@@ -86,6 +86,7 @@ function decision(packet, prior = []) {
     groups: [
       {
         group: "Customers whose email addresses appeared in a message",
+        confirmedFields: ["email addresses"],
         ratings: [1, 2, 1, 2],
         gap: "none",
         reason: "Individual addresses were visible to a bounded audience.",
@@ -251,6 +252,7 @@ test("A current evidence gap is a complete review, including mixed exposures", (
   d.groups.push({
     ...d.groups[0],
     group: "Other customers",
+    confirmedFields: [],
     gap: "exposure",
     ratings: [],
     evidence: [
@@ -307,4 +309,61 @@ test("Only dated assessment evidence is eligible, with original source indexes r
     [2],
   );
   assert(packet.sources[0].texts.includes("Recipients about 8 people"));
+});
+
+test("Minimum exposure requires a linked affirmative passage and bounded factors", () => {
+  const packet = evidencePacket(old);
+  packet.sources[0].texts.push(
+    "The files may have contained passport numbers.",
+    "The intruder also copied salary details."
+  );
+  const d = decision(packet);
+  const g = d.groups[0];
+  g.evidence.push({ index: 0, excerpt: "contained passport numbers" });
+  g.confirmedFields = ["passport numbers"];
+  assert.throws(() => validateDecision(packet, d), /confirmed passage/);
+  g.evidence.pop();
+  g.evidence.push({ index: 0, excerpt: "The intruder also copied salary details." });
+  g.confirmedFields = ["email addresses", "salary details"];
+  assert.throws(() => validateDecision(packet, d), /confirmed passage/);
+  g.confirmedFields = ["email addresses"];
+  g.evidence.pop();
+  g.ratings = [3, 4, 1, 4];
+  assert.throws(() => validateDecision(packet, d), /contact evidence/);
+  g.ratings = [1, 2, 1, 2];
+  assert.deepEqual(Object.keys(publicGroups(packet, d, weights)[0]), ["group","score","sources"]);
+});
+
+test("Only current research passages from a matching dated source reach the reviewer", () => {
+  const note = {revision:fingerprint(old),facts:[
+    {url:source,text:"Two customers confirmed that their names and phone numbers appeared together."},
+    {url:source+"/other",text:"Unrelated evidence."},
+  ]};
+  const texts=evidencePacket(old,note).sources[0].texts;
+  assert(texts.includes(note.facts[0].text));
+  assert(!texts.includes(note.facts[1].text));
+  assert(!evidencePacket(changed,note).sources[0].texts.includes(note.facts[0].text));
+});
+
+test("Explicit reassessments include current notes and survive draft retries", t => {
+  const {run, write, read} = setup(t,[old,unchanged]);
+  const note = {revision:fingerprint(old),facts:[{url:source,text:"A later notice confirmed the same details."}]};
+  write("data/incident-context.json", {[old.id]:note});
+  let calls = 0;
+  const pass = (p, _, prior) => {
+    calls++;
+    assert.equal(p.id,old.id);
+    assert(p.sources[0].texts.includes(note.facts[0].text));
+    return decision(p,prior);
+  };
+  assert.throws(()=>run(pass,["SG-9999"]),/Unknown reassessment/);
+  assert.deepEqual(run(pass,[old.id]),[old.id]);
+  const initial = read();
+  run(pass);
+  assert.deepEqual(read(),initial);
+  assert.equal(calls,2);
+  note.facts[0].text += " The first notice has been corrected.";
+  write("data/incident-context.json", {[old.id]:note});
+  run(pass);
+  assert.equal(calls,4);
 });

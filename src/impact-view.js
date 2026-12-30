@@ -106,6 +106,7 @@ function readerHarm(reader,groups,mark,cite,chart,sameLevel,common) {
    return `<div class="reader-group">
    <div class="group-title"><b>${esc(item.label)}</b>${sameLevel?"":g.band?mark(g.band):'<span class="unrated">Unrated</span>'}</div>
    <p>${esc(g.band?item.why:item.missing)}${g.urls.map(url=>cite(url,"Exposure")).join("")}</p>
+   ${g.band && item.limit ? `<p class="rating-limit"><b>What remains unclear</b>${esc(item.limit)}</p>` : ""}
    </div>`;
  }).join("");
  return `<div class="reader-harm"><div class="harm-heading"><h2>${heading}</h2>${sameLevel?mark(common):""}</div>

@@ -408,3 +408,11 @@ body[data-view="incident"] .detail .ip-card .reader-harm .harm-scope {
   }
   body .reader-harm .group-title {gap:6px 10px}
 }
+body[data-view="incident"] .detail .ip-card .reader-harm .rating-limit {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 3px solid #a6bccb;
+  font-size: 15px;
+  color: #40536a;
+}
+.reader-harm .rating-limit b { display: block; color: #233d59; }
