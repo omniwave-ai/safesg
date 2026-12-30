@@ -1,11 +1,4 @@
 {
-  "Ezynetic": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-5200"
-    ],
-    "reason": "The listed Ezynetic website did not supply verifiable artwork. The lenders have different brands."
-  },
   "MCST 4375": {
     "reviewed": "2026-12-28",
     "incidents": [
@@ -61,13 +54,6 @@
       "SG-5177"
     ],
     "reason": "The decision concerns parcel tracking. Car rental brands with a similar name do not establish a match."
-  },
-  "CampVision": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-3178"
-    ],
-    "reason": "The charity website did not provide a verifiable mark for this review."
   },
   "D’League": {
     "reviewed": "2026-12-28",
@@ -160,13 +146,6 @@
     ],
     "reason": "Agency directory entries did not establish a reliable source of original artwork."
   },
-  "Smiling Orchid": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-5119"
-    ],
-    "reason": "Catering listings did not provide a verified image for this company."
-  },
   "Social Metric": {
     "reviewed": "2026-12-28",
     "incidents": [
@@ -208,19 +187,5 @@
       "SG-3127"
     ],
     "reason": "The workshop domain could not be verified. The transport group logo was not established as its mark."
-  },
-  "Singapore Pools": {
-    "reviewed": "2026-12-29",
-    "incidents": [
-      "SG-0082"
-    ],
-    "reason": "The cited reports do not establish a verified official icon. Use initials pending a separate brand check."
-  },
-  "Advancer Global": {
-    "reviewed": "2026-12-30",
-    "incidents": [
-      "SG-0083"
-    ],
-    "reason": "The cited reports do not establish a verified official icon. Use initials pending a separate brand check."
   }
 }

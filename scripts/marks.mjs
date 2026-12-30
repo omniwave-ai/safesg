@@ -1,4 +1,5 @@
 import { anchor } from "./archive-mark.mjs";
+import { needsMarkReview } from "./verify-marks.mjs";
 import { markFor } from "../src/marks.js";
 import { records, release } from "./load.mjs";
 import reviews from "../src/mark-reviews.json" with { type: "json" };
@@ -28,6 +29,8 @@ for (const r of records) {
 }
 const entries = [...remaining].sort(
   ([an, a], [bn, b]) =>
+    Number(needsMarkReview(reviews[bn], b.ids)) -
+      Number(needsMarkReview(reviews[an], a.ids)) ||
     a.priority - b.priority ||
     b.date.localeCompare(a.date) ||
     an.localeCompare(bn),
@@ -44,6 +47,7 @@ process.stdout.write(
       "reason",
       "needs_review",
       "archive_search_dates",
+      "pending_since",
     ],
     ...entries.map(([name, r]) => [
       name,
@@ -53,10 +57,9 @@ process.stdout.write(
       ["Last 365 days", "Earlier disclosures", "PDPC only"][r.priority],
       reviews[name]?.reviewed || "",
       reviews[name]?.reason || "",
-      r.ids.some((id) => !reviews[name]?.incidents?.includes(id))
-        ? "yes"
-        : "no",
+      needsMarkReview(reviews[name], r.ids) ? "yes" : "no",
       r.anchors.join(" | "),
+      reviews[name]?.pending_since || "",
     ]),
   ]),
 );

@@ -135,10 +135,9 @@ function prepare() {
         !Object.hasOwn(read("src/brands.json"), org),
     );
     marks[org] = {
-      reviewed: day,
+      pending_since: day,
       incidents: [id],
-      reason:
-        "The cited reports do not establish a verified official icon. Use initials pending a separate brand check.",
+      reason: "Initials added automatically. Check the organisation’s own artwork.",
     };
     write("src/mark-reviews.json", marks);
     additions[id] = {

@@ -4,6 +4,10 @@ import { loadImage } from "@napi-rs/canvas";
 import icons from "../src/brands.json" with { type: "json" };
 import reviews from "../src/mark-reviews.json" with { type: "json" };
 
+export function needsMarkReview(entry, ids) {
+  return !entry?.reviewed || ids.some((id) => !entry.incidents.includes(id));
+}
+
 // Review identity and provenance editorially. Validate the actual local artwork offline.
 export async function verifyMarks(
   records,
@@ -14,12 +18,14 @@ export async function verifyMarks(
   for (const { id, organisation: name } of records) {
     if (markFor(library, name, id)) continue;
     const entry = Object.hasOwn(exceptions, name) && exceptions[name];
+    const date = entry?.reviewed ?? entry?.pending_since;
     assert(
       entry &&
+        Object.hasOwn(entry, "reviewed") !== Object.hasOwn(entry, "pending_since") &&
         entry.incidents.includes(id) &&
         entry.reason.trim().length >= 15 &&
-        /^\d{4}-\d{2}-\d{2}$/.test(entry.reviewed) &&
-        Number.isFinite(Date.parse(entry.reviewed)),
+        /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+        Number.isFinite(Date.parse(date)),
       id + " needs logo review for " + name + ". Run node scripts/marks.mjs",
     );
   }

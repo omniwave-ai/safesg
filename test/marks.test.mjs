@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { verifyMarks } from "../scripts/verify-marks.mjs";
+import { needsMarkReview, verifyMarks } from "../scripts/verify-marks.mjs";
 import { brand } from "../src/reading.js";
 import icons from "../src/brands.json" with { type: "json" };
 import { records } from "../scripts/load.mjs";
@@ -86,4 +86,28 @@ test("Historical artwork requires a dated page, image and matching incident", as
     await assert.rejects(
       verifyMarks(rows, { [name]: { ...base, ...changes } }, {}),
     );
+});
+
+test("An automatic fallback stays on the worklist until a logo check", async () => {
+  const row = { id: "SG-9999", organisation: "New firm" };
+  const pending = {
+    pending_since: "2026-12-30",
+    incidents: [row.id],
+    reason: "Initials added automatically.",
+  };
+  const check = (entry) => verifyMarks([row], {}, { [row.organisation]: entry });
+  await check(pending);
+  assert.ok(needsMarkReview(pending, [row.id]));
+  await assert.rejects(check({ ...pending, reviewed: pending.pending_since }));
+  const { pending_since, ...rest } = pending;
+  const reviewed = { ...rest, reviewed: pending_since };
+  assert.equal(needsMarkReview(reviewed, [row.id]), false);
+  assert.ok(needsMarkReview(reviewed, [row.id, "SG-9998"]));
+});
+
+test("Recent entries use verified images and CampVision stays tied to 2018", () => {
+  for (const id of ["SG-0082", "SG-0083", "SG-0084", "SG-3178", "SG-5119", "SG-5200"]) {
+    assert.match(brand(records.find((r) => r.id === id)), /brand official/);
+  }
+  assert.match(brand({ id: "SG-9999", organisation: "CampVision" }), /initials/);
 });
