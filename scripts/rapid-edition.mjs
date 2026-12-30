@@ -129,17 +129,7 @@ function prepare() {
       sources: [a, b],
     };
     write("data/notices.json", notices);
-    const marks = read("src/mark-reviews.json");
-    assert(
-      !Object.hasOwn(marks, org) &&
-        !Object.hasOwn(read("src/brands.json"), org),
-    );
-    marks[org] = {
-      pending_since: day,
-      incidents: [id],
-      reason: "Initials added automatically. Check the organisation’s own artwork.",
-    };
-    write("src/mark-reviews.json", marks);
+    // The shared verified-release check resolves artwork before the first build.
     additions[id] = {
       singapore: d.singapore,
       event: d.event,

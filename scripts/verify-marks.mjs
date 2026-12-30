@@ -21,7 +21,8 @@ export async function verifyMarks(
     const date = entry?.reviewed ?? entry?.pending_since;
     assert(
       entry &&
-        Object.hasOwn(entry, "reviewed") !== Object.hasOwn(entry, "pending_since") &&
+        Object.hasOwn(entry, "reviewed") !==
+          Object.hasOwn(entry, "pending_since") &&
         entry.incidents.includes(id) &&
         entry.reason.trim().length >= 15 &&
         /^\d{4}-\d{2}-\d{2}$/.test(date) &&
@@ -48,6 +49,7 @@ export async function verifyMarks(
     for (const mark of [base, ...(base.variants ?? [])]) {
       if (
         mark.incident ||
+        mark.verifiedSite ||
         mark.pageImage !== undefined ||
         base.variants ||
         new URL(mark.source).hostname === "web.archive.org"
@@ -56,7 +58,7 @@ export async function verifyMarks(
           records.some(
             (r) => r.id === mark.incident && r.organisation === name,
           ) && !seen.has(mark.incident),
-          "Invalid historical logo assignment for " + name,
+          "Invalid logo assignment for " + name,
         );
         seen.add(mark.incident);
         assert(mark === base || !mark.variants, "Nested variants");
@@ -67,16 +69,40 @@ export async function verifyMarks(
         );
         // A dated Wix page may preserve only a thumbnail URL. The original
         // must have exactly the same publisher account, media ID and format.
-        const captures = [mark.page];
-        if (mark.pageImage !== undefined) {
+        const captures = [];
+        if (mark.verifiedSite) {
+          const page = new URL(mark.page),
+            asset = new URL(mark.source);
+          const domain = (url) => url.hostname.replace(/^www\./, "");
+          const row = records.find((r) => r.id === mark.incident);
+          const age =
+            (Date.parse(mark.reviewed) -
+              Date.parse(row.occurred || row.disclosed?.slice(0, 10))) /
+            86400000;
           assert(
-            /^https:\/\/static\.wixstatic\.com\/media\/[a-f0-9]{6}_[a-f0-9]{32}~mv2\.(jpg|png)$/.test(mark.source) &&
+            mark.verifiedSite === true &&
+              !mark.pageImage &&
+              domain(page) === domain(asset) &&
+              domain(page) !== "web.archive.org" &&
+              asset.pathname.toLowerCase().endsWith(".png") &&
+              age >= 0 &&
+              age <= 365,
+            "Invalid official site mark for " + name,
+          );
+        } else if (mark.pageImage !== undefined) {
+          captures.push(mark.page);
+          assert(
+            /^https:\/\/static\.wixstatic\.com\/media\/[a-f0-9]{6}_[a-f0-9]{32}~mv2\.(jpg|png)$/.test(
+              mark.source,
+            ) &&
               typeof mark.pageImage === "string" &&
-              mark.pageImage.replaceAll("%7E", "~").startsWith(mark.source + "/v1/"),
+              mark.pageImage
+                .replaceAll("%7E", "~")
+                .startsWith(mark.source + "/v1/"),
             "Mismatched historical media reference for " + name,
           );
         } else {
-          captures.push(mark.source);
+          captures.push(mark.page, mark.source);
         }
         for (const url of captures) {
           assert(

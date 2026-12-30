@@ -104,6 +104,7 @@ def release_files(target):
         "data/source-checks.json",
         "src/newsroom.json",
         "src/mark-reviews.json",
+        "src/brands.json",
         "data/assessment-editions/" + target["version"] + ".json.gz",
         "data/editions/" + target["version"] + ".json.gz",
     }
@@ -330,6 +331,7 @@ def process(job, receipt):
         finally:
             for filename in [
                 "audit.json",
+                "mark-checks.json",
                 "verified-release.json",
                 "rapid-target.json",
             ]:

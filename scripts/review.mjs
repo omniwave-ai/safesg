@@ -11,7 +11,6 @@ import {
   checkResearchScope,
 } from "./compare.mjs";
 import { checkHarmChange } from "./harm-release.mjs";
-await verifyMarks(records);
 const base = process.argv[2];
 assert(/^[a-f0-9]{40}$/.test(base), "Provide the full base commit SHA");
 assert(
@@ -87,6 +86,8 @@ for (const [index, old] of mergedRecords.entries()) {
 const strict = ["--corrections-only", "--verified-release"].includes(
   process.argv[3],
 );
+const intake = process.argv[3] === "--verified-release" && !process.env.CI;
+if (!intake) await verifyMarks(records);
 const priorData = prior("data/harm-scores.json", null);
 if (strict) {
   assert.equal(
@@ -181,6 +182,14 @@ if (strict) {
           oldNotices[key],
           "Unrelated notice " + key,
         );
+    }
+    // Only the trusted release path does online lookup, after the evidence
+    // and change scope checks. CI and standalone builds stay offline.
+    if (intake) {
+      if (added.length) {
+        const { reviewNewMarks } = await import("./mark-intake.mjs");
+        await reviewNewMarks(records, added, release.version);
+      } else await verifyMarks(records);
     }
   } else checkCorrections(previous, records, release.version, files);
   // Validate evidence receipts and the release scope before any model call.
