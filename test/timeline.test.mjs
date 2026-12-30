@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { story } from "../src/heading.js";
+import { chronology } from "../src/incident-context.js";
 import { timelineChart } from "../src/timeline-chart.js";
 import { records, release } from "../scripts/load.mjs";
 import { select, yearlyCoverage, dayOf, buckets } from "../src/model.js";
@@ -123,4 +125,23 @@ test("A dated follow-up can establish an earlier warning for only one of two inc
   assert.notEqual(october.citations.disclosed, june.citations.disclosed);
   const notice = june.sources.find((s) => s.url === june.citations.disclosed);
   assert.equal(notice.published, "2023-06-23");
+});
+
+test("Timeline shows dates only while the case chronology preserves disclosure times", () => {
+  for (const record of records) {
+    const day = dayOf(record, "listed");
+    for (const sort of ["newest", "oldest", "largest"]) {
+      const html = story(record, { sort, library: {} });
+      const date = html.match(/<time datetime="([^"]+)">([\s\S]*?)<\/time>/);
+      assert.equal(date[1], day, record.id);
+      assert.doesNotMatch(date[2], /SGT|\d+:\d+|<small><\/small>/, record.id);
+      if (sort === "largest") assert.ok(date[2].includes(day.slice(0, 4)), record.id);
+    }
+    if (record.disclosed?.includes("T")) {
+      const when = record.disclosed;
+      assert.doesNotMatch(story(record, { mode: "news", library: {} }), /SGT/);
+      const detail = chronology(record, () => "");
+      assert.ok(detail.includes(`<time datetime="${when}">${when.slice(11, 16)} SGT</time>`), record.id);
+    }
+  }
 });

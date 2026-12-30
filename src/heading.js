@@ -43,11 +43,8 @@ export function story(
 
   const reported = r.status === "Reported";
   const tag = pdpc ? r.regulatory.outcome : "";
-  const hour = !byMonth
-    ? d.slice(0, 4)
-    : (listed || mode === "news") && r.disclosed?.includes("T")
-      ? r.disclosed.slice(11, 16) + " SGT"
-      : "";
+  // Chronological lists already group dates by month and year.
+  const year = byMonth ? "" : `<small>${d.slice(0, 4)}</small>`;
   const changed = activity(r, mode);
   const hint =
     changed > d
@@ -89,7 +86,7 @@ export function story(
       : "",
     hint,
   ].filter(Boolean);
-  return `<time datetime="${d}">${format(d, false)}<small>${hour}</small></time>
+  return `<time datetime="${d}">${format(d, false)}${year}</time>
   <span class="story newsroom">${brand(r, { eager, library })}
   <span class=story-head><strong>${esc(headline(r))}</strong>${tag ? '<span class="tag">' + esc(tag) + "</span>" : ""}</span>
   ${deck ? "<span class=story-title>" + esc(deck) + "</span>" : ""}

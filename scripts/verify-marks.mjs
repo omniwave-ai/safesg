@@ -48,6 +48,7 @@ export async function verifyMarks(
     for (const mark of [base, ...(base.variants ?? [])]) {
       if (
         mark.incident ||
+        mark.pageImage !== undefined ||
         base.variants ||
         new URL(mark.source).hostname === "web.archive.org"
       ) {
@@ -64,7 +65,20 @@ export async function verifyMarks(
             Number.isFinite(Date.parse(mark.reviewed)),
           "Missing logo verification date",
         );
-        for (const url of [mark.page, mark.source]) {
+        // A dated Wix page may preserve only a thumbnail URL. The original
+        // must have exactly the same publisher account, media ID and format.
+        const captures = [mark.page];
+        if (mark.pageImage !== undefined) {
+          assert(
+            /^https:\/\/static\.wixstatic\.com\/media\/[a-f0-9]{6}_[a-f0-9]{32}~mv2\.(jpg|png)$/.test(mark.source) &&
+              typeof mark.pageImage === "string" &&
+              mark.pageImage.replaceAll("%7E", "~").startsWith(mark.source + "/v1/"),
+            "Mismatched historical media reference for " + name,
+          );
+        } else {
+          captures.push(mark.source);
+        }
+        for (const url of captures) {
           assert(
             /^https:\/\/web\.archive\.org\/web\/\d{14}(?:id_)?\/https?:\/\/.+/.test(
               url,

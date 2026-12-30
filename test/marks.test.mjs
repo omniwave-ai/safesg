@@ -111,3 +111,25 @@ test("Recent entries use verified images and CampVision stays tied to 2018", () 
   }
   assert.match(brand({ id: "SG-9999", organisation: "CampVision" }), /initials/);
 });
+
+test("Recovered marks stay with their original cases", () => {
+  for (const id of ["SG-3082", "SG-3127", "SG-3138", "SG-5078", "SG-5145", "SG-5291", "SG-5354"]) {
+    const row = records.find((r) => r.id === id);
+    assert.match(brand(row), /brand official/, id);
+    assert.match(brand({ ...row, id: "SG-9999" }), /initials/, id);
+  }
+});
+
+test("Archived thumbnails can only refer to the same original Wix media", async () => {
+  const row = records.find((r) => r.id === "SG-3127");
+  const mark = icons[row.organisation];
+  const check = (changes) =>
+    verifyMarks([row], { [row.organisation]: { ...mark, ...changes } }, {});
+  await check({});
+  for (const changes of [
+    { pageImage: icons.Tipros.pageImage },
+    { pageImage: undefined },
+    { page: "https://example.com/" },
+    { source: "https://example.com/image.png", pageImage: "https://example.com/image.png/v1/thumb" },
+  ]) await assert.rejects(check(changes));
+});

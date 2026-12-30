@@ -13,13 +13,6 @@
     ],
     "reason": "No verified image of the Singapore gaming centre was available."
   },
-  "Advance Home Tutors": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-5145"
-    ],
-    "reason": "The tutoring website could not be verified as a source of original artwork."
-  },
   "Asia-Pacific Star": {
     "reviewed": "2026-12-28",
     "incidents": [
@@ -41,13 +34,6 @@
     ],
     "reason": "The restaurant closed. Its name alone does not establish a match to another restaurant."
   },
-  "Big Bubble Centre": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-3138"
-    ],
-    "reason": "The dive centre listing showed certification agency branding rather than its own mark."
-  },
   "Budgetcars": {
     "reviewed": "2026-12-28",
     "incidents": [
@@ -63,32 +49,25 @@
     "reason": "The group distributes several brands. No single retailer mark identifies the group."
   },
   "Dimsum Property": {
-    "reviewed": "2026-12-28",
+    "reviewed": "2026-12-30",
     "incidents": [
       "SG-5091"
     ],
-    "reason": "The SnappyHouse service site could not be verified as an artwork source."
+    "reason": "The archive lists a 2018 SnappyHouse page. Its branding could not be inspected."
   },
   "Everlast Projects": {
-    "reviewed": "2026-12-28",
+    "reviewed": "2026-12-30",
     "incidents": [
       "SG-5130"
     ],
-    "reason": "No exact match to the Singapore construction company was verified."
-  },
-  "Fu Kwee Kitchen Catering Services": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-5078"
-    ],
-    "reason": "Catering listings did not establish a verified business mark."
+    "reason": "The group website lists multiple businesses. Its group mark does not identify Everlast Projects specifically."
   },
   "Greatearth Corporation": {
-    "reviewed": "2026-12-28",
+    "reviewed": "2026-12-30",
     "incidents": [
       "SG-3139"
     ],
-    "reason": "Similarly named real estate businesses are unrelated to the Singapore construction group."
+    "reason": "The archive lists two possible Greatearth sites in 2019. Neither capture could be inspected to confirm the corporate mark."
   },
   "H3 Leasing": {
     "reviewed": "2026-12-28",
@@ -98,11 +77,11 @@
     "reason": "No verified original mark for the Singapore leasing operator was found."
   },
   "Jump Rope (Singapore)": {
-    "reviewed": "2026-12-28",
+    "reviewed": "2026-12-30",
     "incidents": [
       "SG-3073"
     ],
-    "reason": "The national federation is a different organisation from the commercial instructor business."
+    "reason": "The archive lists a 2014 header logo for jumpropesingapore.com. The image was unavailable for inspection. The national federation is a separate organisation."
   },
   "Learnaholic": {
     "reviewed": "2026-12-28",
@@ -118,13 +97,6 @@
     ],
     "reason": "No matching agency artwork was verified. Similar credit providers are separate entities."
   },
-  "McJim Marketing": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-5354"
-    ],
-    "reason": "No verifiable artwork was available from the listed McJim site."
-  },
   "MCST 3400": {
     "reviewed": "2026-12-28",
     "incidents": [
@@ -133,11 +105,11 @@
     "reason": "No mark specific to the management corporation was established."
   },
   "MRI Diagnostics": {
-    "reviewed": "2026-12-28",
+    "reviewed": "2026-12-30",
     "incidents": [
       "SG-3230"
     ],
-    "reason": "The current imaging group branding does not establish the historical NovenaMRI mark."
+    "reason": "Novena MRI has an archived 2018 logo link. The image was unavailable for inspection and current group branding may differ."
   },
   "SLF Green Maid Agency": {
     "reviewed": "2026-12-28",
@@ -146,26 +118,12 @@
     ],
     "reason": "Agency directory entries did not establish a reliable source of original artwork."
   },
-  "Social Metric": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-3082"
-    ],
-    "reason": "No confirmed Singapore agency artwork was available from the historical domain."
-  },
   "Stepup (Sup)": {
     "reviewed": "2026-12-28",
     "incidents": [
       "SG-1298"
     ],
     "reason": "The similarly named dance school is unrelated to the online community service."
-  },
-  "Tipros": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-5291"
-    ],
-    "reason": "A business listing alone did not verify the appliance repair operator’s mark."
   },
   "Top Mobile Gallery (BR)": {
     "reviewed": "2026-12-28",
@@ -180,12 +138,5 @@
       "SG-3407"
     ],
     "reason": "No separate recruitment company artwork was verified for the incident period."
-  },
-  "WTS Automotive Services": {
-    "reviewed": "2026-12-28",
-    "incidents": [
-      "SG-3127"
-    ],
-    "reason": "The workshop domain could not be verified. The transport group logo was not established as its mark."
   }
 }
