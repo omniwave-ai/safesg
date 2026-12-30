@@ -310,3 +310,11 @@ Cloudflare keeps collecting during a scanner interruption. Its queue retains up 
 When delivery fails, the next quarter-hour tick retries the same signed snapshot. After a failed source check has been delivered, the scheduler can retry collection once per two-hour slot, at least ten minutes later. Both reports remain archived. A successful run, an editorial question or a failed status delivery alone cannot start this retry.
 
 On macOS, if ordinary outbound HTTPS allocation fails and a local bind confirms port exhaustion, the collector can try up to twelve unoccupied source ports in 43700–43955. This applies only to SafeSG requests. It does not open a listener, change the OS port range or change TLS verification. Each subsequent connection starts with normal allocation. This is temporary continuity during a host incident. Restore the host during a maintenance window.
+
+## Automatic recovery
+
+Cloudflare checks the publisher news indexes for CNA, ST, BT and Zaobao hourly, compares the PDPC enforcement list with its previous successful snapshot, and checks Singapore outage signals from Honk, Cloudflare and Google Cloud every 15 minutes. A separate Worker keeps recovery metadata for 14 days after last observation, with a 1,200-entry limit and an overflow flag. News indexes only cover the recent period each publisher makes available. A failed source is retried at the next quarter hour.
+
+Every full cycle reads these private receipts independently of the live inbox. See the recovery section of the early news report and the recovery_receipts table. Changed or repeated receipts keep earlier review decisions intact. Provider outages stay in signals. No archive entry can mark a live check healthy, establish a disclosure date, publish an incident or send an alert. Keep gaps open for reconciliation if either channel is unavailable, delayed or overflowing.
+
+A separate Cloudflare check reads the signed full-cycle status every 15 minutes. Two consecutive failed or missing two-hour slots trigger a private health flag. Missing receipts have a 15-minute grace period. Retries in the same slot count once. A successful full cycle clears the current flag and preserves the transition history.

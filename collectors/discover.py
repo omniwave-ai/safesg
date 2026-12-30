@@ -206,6 +206,10 @@ def main(*, sample=None):
             [(v,) for v in known],
         )
     report = early.sync(db, target, known, indexed)
+    # Replay independent archive receipts even if the live inbox failed.
+    if (target / "status-secrets.json").exists():
+        import recovery
+        report["recovery"] = recovery.sync(db, target / "status-secrets.json", known, indexed)
     report["checked"] = datetime.now(timezone.utc).isoformat()
     tmp = target / "early-news.tmp"
     tmp.write_text(json.dumps(report, indent=2) + "\n")
