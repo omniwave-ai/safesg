@@ -278,6 +278,19 @@ def safe_move(source, target):
             and SequenceMatcher(None, old, new, autojunk=False).ratio() >= .94)
 
 
+def verify_destination(source, target, body):
+    soup = BeautifulSoup(body, "html.parser")
+    links = soup.select('link[rel="canonical"]')
+    key = "href"
+    # Mothership identifies its articles with og:url. Only trust it for slash changes.
+    if (not links and urlsplit(source).netloc == "mothership.sg"
+            and source.rstrip("/") == target.rstrip("/")):
+        links = soup.select('meta[property="og:url"]')
+        key = "content"
+    if len(links) != 1 or links[0].get(key, "").rstrip("/") != target.rstrip("/"):
+        raise ValueError("unverified redirect destination")
+
+
 class ArticleRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if (code not in (301, 308) or getattr(self, "target", None)
@@ -318,10 +331,7 @@ def read(url):
             raise ValueError("response too large")
         body = ArticleBody(data.decode("utf-8-sig"))
         if getattr(moves, "target", None):
-            canonical = BeautifulSoup(body, "html.parser").select('link[rel="canonical"]')
-            if (len(canonical) != 1 or canonical[0].get("href", "").rstrip("/")
-                    != moves.target.rstrip("/")):
-                raise ValueError("unverified redirect destination")
+            verify_destination(article_url(url), moves.target, body)
             body.destination = moves.target
         return body
 

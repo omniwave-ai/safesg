@@ -24,3 +24,13 @@ class RedirectTests(unittest.TestCase):
         self.assertFalse(direct.safe_move(old, old.replace("200", "201")))
         for feed in direct.FEEDS.values():
             self.assertFalse(direct.safe_move(feed,feed+"/"))
+
+    def test_mothership_slash_identity(self):
+        source = "https://mothership.sg/2026/12/action-for-aids-ransom-demand-personal-data"
+        og = f'<meta property="og:url" content="{source}/">'
+        direct.verify_destination(source, source+"/", og)
+        for bad in ("", og+og, og.replace("aids","other"), '<link rel="canonical" href="/">'+og):
+            with self.assertRaises(ValueError):
+                direct.verify_destination(source, source+"/", bad)
+        with self.assertRaises(ValueError):
+            direct.verify_destination(source+"s", source+"/", og)
