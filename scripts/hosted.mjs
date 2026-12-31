@@ -61,6 +61,9 @@ try {
       count = 0,
       unblock;
     const gate = new Promise((r) => (unblock = r));
+    let releaseDetail, detailRequested;
+    const pendingDetail = new Promise(resolve => { releaseDetail = resolve; });
+    const requested = new Promise(resolve => { detailRequested = resolve; });
     await p.route("**/*", async (route) => {
       const url = route.request().url();
       assert(url.startsWith(origin));
@@ -72,7 +75,10 @@ try {
       if (f.endsWith(".json")) {
         count++;
         if (mode === "fail") return route.fulfill({ status: 503, body: "" });
-        if (mode === "delay") await new Promise((r) => setTimeout(r, 480));
+        if (mode === "delay") {
+          detailRequested();
+          await pendingDetail;
+        }
         if (mode === "mixed" && f.startsWith("api/"))
           return route.fulfill({
             json: { edition: "other", record: { id: "unexpected" } },
@@ -273,7 +279,16 @@ try {
     mode = "delay";
     await rows.first().click();
     await p.waitForSelector(".load-message:visible");
-    await followNavigation(p, 'header a[href="#about"]');
+    // Hold the late response until navigation finishes, even on a busy host.
+    try {
+      await Promise.race([requested, p.waitForTimeout(5000).then(() => {
+        throw Error("Missing delayed detail request");
+      })]);
+      await followNavigation(p, 'header a[href="#about"]');
+      await p.waitForSelector("main h1:text('About')");
+    } finally {
+      releaseDetail();
+    }
     await p.waitForTimeout(560);
     assert.match(await p.innerText("main h1"), /About/);
     mode = "mixed";
