@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from "node:util";
+import { archivedMatches } from "./archive-mark.mjs";
 import { checkNewGuidance } from "./guidance.mjs";
 import { pendingMarkRetry, verifyMarks } from "./verify-marks.mjs";
 import { execFileSync } from "node:child_process";
@@ -148,10 +150,13 @@ if (strict) {
     const oldReviews = prior("src/mark-reviews.json", {});
     const reviewsByName = read("src/mark-reviews.json");
     const retry = pendingMarkRetry(records, oldReviews, oldBrands, release.version);
-    const recovered = (name) =>
-      retry?.organisation === name && !reviewsByName[name] &&
-      brands[name]?.verifiedSite === true && brands[name].incident === retry.id &&
-      brands[name].reviewed === release.version.slice(0, 10) && !brands[name].variants;
+    const archived = intake ? await archivedMatches(records, oldReviews, oldBrands) : new Map();
+    const recovered = (name) => !reviewsByName[name] && (
+      (archived.has(name) && isDeepStrictEqual(brands[name], archived.get(name))) ||
+      (retry?.organisation === name && brands[name]?.verifiedSite === true &&
+       brands[name].incident === retry.id && brands[name].reviewed === release.version.slice(0, 10) &&
+       !brands[name].variants && !brands[name].representation)
+    );
     for (const name of new Set([
       ...Object.keys(oldReviews),
       ...Object.keys(reviewsByName),
@@ -196,9 +201,9 @@ if (strict) {
     // Only the trusted release path does online lookup, after the evidence
     // and change scope checks. CI and standalone builds stay offline.
     if (intake) {
-      if (added.length || retry) {
+      if (added.length || retry || archived.size) {
         const { reviewNewMarks } = await import("./mark-intake.mjs");
-        await reviewNewMarks(records, retry ? [...added, retry] : added, release.version);
+        await reviewNewMarks(records, retry ? [...added, retry] : added, release.version, archived);
       } else await verifyMarks(records);
     }
   } else checkCorrections(previous, records, release.version, files);

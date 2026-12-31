@@ -139,16 +139,11 @@ test("An arbitrary same-site reference cannot establish a publisher match", asyn
   assert.ok(reviews[row.organisation].pending_since);
 });
 
-test("The SPF crest stays out of automatic intake and later retries", async () => {
+test("Run normal intake when an SPF logo is missing", async () => {
   const spf = { ...row, organisation: "Singapore Police Force" };
   const art = {}, reviews = {}, receipts = {};
-  let attempted = false;
-  await checkAdditions([spf], [spf], day, art, reviews, receipts, () => {
-    attempted = true;
-    return logo();
-  });
-  assert.equal(attempted, false);
-  assert.equal(receipts[spf.id].status, "restricted-artwork");
-  assert.deepEqual(art, {});
-  assert.equal(pendingMarkRetry([spf], reviews, art, "2026-12-31.1"), undefined);
+  await checkAdditions([spf], [spf], day, art, reviews, receipts, () => logo());
+  assert.equal(receipts[spf.id].status, "matched");
+  assert.equal(art[spf.organisation].incident, spf.id);
+  assert.deepEqual(reviews, {});
 });

@@ -2159,6 +2159,14 @@ td {
   max-height: 80%;
   object-fit: contain;
 }
+/* Frame the red emblem in its square badge, leaving the source file intact. */
+.brand.official.everlast img {
+  object-fit: cover;
+  object-position: left center;
+  clip-path: polygon(0 0, 56% 0, 56% 76%, 72% 76%, 72% 100%, 0 100%);
+  translate: 14% 0;
+  border-radius: 0;
+}
 .brand.reversed {
   background: #173455;
 }

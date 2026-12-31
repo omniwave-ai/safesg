@@ -1,6 +1,8 @@
 // Editor-only lookup. No network access from builds or reader pages.
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { verifyMarks } from "./verify-marks.mjs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { records } from "./load.mjs";
@@ -150,3 +152,87 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
     console.error(e.message);
     process.exitCode = 1;
   });
+
+// The desk can recover a previously reviewed exception on a later data release.
+// Only accept a checked PNG paired with the original, dated capture and case.
+export async function archivedMatches(
+  rows,
+  reviews,
+  library,
+  directory = ".local/logo-followup",
+) {
+  const matches = new Map();
+  const read = async (file) =>
+    JSON.parse(await readFile(directory + "/" + file));
+  let captures;
+  try {
+    captures = await read("captures.json");
+  } catch (error) {
+    if (error.code !== "ENOENT")
+      console.warn("Could not read the archive worklist");
+    return matches;
+  }
+  for (const row of rows) {
+    const { id, organisation: name } = row;
+    const capture = captures?.[id],
+      review = reviews[name];
+    if (
+      !capture ||
+      !review?.reviewed ||
+      library[name] ||
+      review.incidents.length !== 1 ||
+      review.incidents[0] !== id ||
+      rows.some((r) => r.id !== id && r.organisation === name)
+    )
+      continue;
+    try {
+      const receipt = await read(id + ".json");
+      if (receipt.outcome !== "verified") continue;
+      const { page, source, representation, reviewed } = receipt;
+      assert(
+        receipt.id === id &&
+          receipt.organisation === name &&
+          page === capture.page,
+      );
+      assert(!capture.source || source === capture.source);
+      const day = anchor(row, capture.anchor);
+      const host = (url) => {
+        const m =
+          /^https:\/\/web\.archive\.org\/web\/(\d{14})(?:id_)?\/(https?:\/\/.+)$/.exec(
+            url,
+          );
+        assert(m);
+        windowFor(day, m[1]);
+        return new URL(publicURL(m[2])).hostname.replace(/^www\./, "");
+      };
+      assert.equal(host(page), host(source));
+      const bytes = await readFile(directory + "/" + id + ".png");
+      assert(
+        bytes.length <= 450000 &&
+          bytes.subarray(0, 8).toString("hex") === "89504e470d0a1a0a",
+      );
+      assert(Math.max(bytes.readUInt32BE(16), bytes.readUInt32BE(20)) <= 1536);
+      assert.equal(
+        createHash("sha256").update(bytes).digest("hex"),
+        receipt.sha256,
+      );
+      const mark = {
+        incident: id,
+        page,
+        source,
+        reviewed,
+        icon: "data:image/png;base64," + bytes.toString("base64"),
+      };
+      if (representation) {
+        const { kind, name, basis } = representation;
+        mark.representation = { kind, name, basis };
+      }
+      await verifyMarks([row], { [name]: mark }, {});
+      matches.set(name, mark);
+    } catch (error) {
+      if (error.code !== "ENOENT")
+        console.warn("Skipped unverified archive artwork", id);
+    }
+  }
+  return matches;
+}

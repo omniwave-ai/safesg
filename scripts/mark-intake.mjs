@@ -114,11 +114,7 @@ export async function checkAdditions(
     let result, mark;
     const day = edition.slice(0, 10);
     try {
-      // SPF requires written permission for its crest. Do not treat a
-      // successful download as permission to republish it.
-      result = name === "Singapore Police Force"
-        ? { status: "restricted-artwork", reference: "https://www.police.gov.sg/terms-of-use" }
-        : await lookup(r);
+      result = await lookup(r);
       if (result.status === "matched") {
         // A present-day site alone cannot vouch for earlier identities.
         const anchor = r.occurred || r.disclosed?.slice(0, 10);
@@ -163,7 +159,7 @@ export async function checkAdditions(
   await verifyMarks(records, library, reviews);
 }
 
-export async function reviewNewMarks(records, added, edition) {
+export async function reviewNewMarks(records, added, edition, archived = new Map()) {
   const read = (f) => JSON.parse(fs.readFileSync(f));
   const art = "src/brands.json",
     log = "src/mark-reviews.json",
@@ -171,6 +167,12 @@ export async function reviewNewMarks(records, added, edition) {
   const library = read(art),
     reviews = read(log),
     receipts = fs.existsSync(receipt) ? read(receipt) : {};
+  for (const [name, mark] of archived) {
+    if (library[name] || !reviews[name]) continue;
+    library[name] = mark;
+    delete reviews[name];
+    receipts[mark.incident] = { status: "archived-artwork", page: mark.page, source: mark.source };
+  }
   await checkAdditions(records, added, edition, library, reviews, receipts);
   for (const [file, obj] of [
     [art, library],

@@ -42,6 +42,8 @@ const aliases = new Map(
 // These square favicons contain substantial blank margins. Preserve the
 // entire visible mark and give horizontal wordmarks a wider layout box.
 const framing = new Map([
+  // The website uses the square 32px icon. The cover uses the crest in SPF’s full masthead.
+  ["Singapore Police Force", [0, 0, 275 / 775, 1]],
   ["ChampionTutor", [0.32, 0.32, 0.36, 0.36]],
   ["Endowus", [0.19, 0.19, 0.62, 0.62]],
   ["Asia Petworld", [0.06, 0.38, 0.9, 0.24]],
@@ -122,11 +124,16 @@ export async function incidentCovers(ctx, icon, logos) {
   return async function cover(r, heading, date) {
     const { organisation: name, id } = r,
       short = aliases.get(name) || name;
-    const mark = markFor(logos, name, id),
-      img = mark && (await loadImage(mark.icon));
-    const [sx, sy, sw, sh] = (!mark?.incident && framing.get(name)) || [
-      0, 0, 1, 1,
-    ];
+    const mark = markFor(logos, name, id);
+    // https://www.police.gov.sg/images/spf/spf-images/home/singapore-police-force-crest.png?sfvrsn=a4fe0d94_1
+    const artwork = name === "Singapore Police Force" && mark && !mark.incident
+      ? fs.readFileSync("src/design/cover-marks/spf.png")
+      : mark?.icon;
+    const img = artwork && (await loadImage(artwork));
+    const everlast = mark?.incident === "SG-5130" && mark.representation?.kind === "group";
+    const [sx, sy, sw, sh] = everlast
+      ? [0, 0, 80 / 668, 1]
+      : (!mark?.incident && framing.get(name)) || [0, 0, 1, 1];
     const wide = img && (img.width * sw) / (img.height * sh) > 1.55;
     const w = wide ? 148 : 102;
     // Never reuse edited claims after a headline changes.
@@ -177,6 +184,16 @@ export async function incidentCovers(ctx, icon, logos) {
         ctx.fillStyle = ink;
         ctx.fillRect(60, cy - 51, w, 102);
       } else ctx.globalCompositeOperation = "multiply";
+      // The lettering begins above the wider foot of the red emblem.
+      ctx.save();
+      if (everlast) {
+        const left = 60 + (w - 80 * ratio) / 2;
+        const top = cy - 57 * ratio;
+        ctx.beginPath();
+        ctx.rect(left, top, 64 * ratio, 114 * ratio);
+        ctx.rect(left, top + 86 * ratio, 80 * ratio, 28 * ratio);
+        ctx.clip();
+      }
       ctx.drawImage(
         img,
         sx * img.width,
@@ -188,6 +205,7 @@ export async function incidentCovers(ctx, icon, logos) {
         img.width * sw * ratio,
         img.height * sh * ratio,
       );
+      ctx.restore();
       ctx.globalCompositeOperation = "source-over";
     } else {
       const letters = name

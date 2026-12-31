@@ -15,8 +15,7 @@ export function pendingMarkRetry(records, reviews, library, edition) {
   const eligible = records.filter(r => {
     const entry = reviews[r.organisation];
     if (!entry?.pending_since || entry.reviewed || library[r.organisation] ||
-        entry.incidents.length !== 1 || entry.incidents[0] !== r.id ||
-        r.organisation === "Singapore Police Force") return false;
+        entry.incidents.length !== 1 || entry.incidents[0] !== r.id) return false;
     const age = (day - Date.parse(r.occurred || r.disclosed?.slice(0, 10))) / 86400000;
     return age >= 0 && age <= 365;
   });
@@ -64,6 +63,16 @@ export async function verifyMarks(
   for (const [name, base] of Object.entries(library)) {
     const seen = new Set();
     for (const mark of [base, ...(base.variants ?? [])]) {
+      if (mark.representation) {
+        const { kind, name: label, basis } = mark.representation;
+        const row = records.find(r => r.id === mark.incident && r.organisation === name);
+        assert(
+          row && typeof label === "string" && label.trim() &&
+          typeof basis === "string" && basis.trim().length >= 20 &&
+          (kind === "group" || (kind === "service" && row.related?.includes(label))),
+          "Unverified group or service assignment for " + name,
+        );
+      }
       if (
         mark.incident ||
         mark.verifiedSite ||

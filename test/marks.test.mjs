@@ -134,8 +134,10 @@ test("Archived thumbnails can only refer to the same original Wix media", async 
   ]) await assert.rejects(check(changes));
 });
 
-test("Use a verified abbreviation for a restricted mark without guessing acronyms", () => {
+test("Use the official SPF square crest and the verified abbreviation as fallback", () => {
   const spf = records.find(r => r.id === "SG-0085");
+  assert.equal(icons[spf.organisation].source, "https://www.police.gov.sg/favicon.ico");
+  assert.match(brand(spf), /brand official/);
   assert.match(brand(spf, {library:{}}), /initials.*>SPF</);
   assert.match(brand({...spf,related:[]}, {library:{}}), /initials.*>SP</);
 });

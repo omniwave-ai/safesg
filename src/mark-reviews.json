@@ -55,13 +55,6 @@
     ],
     "reason": "The PDPC identifies SnappyHouse as Dimsum Property’s website. Its April 2018 archive could not be inspected."
   },
-  "Everlast Projects": {
-    "reviewed": "2026-12-30",
-    "incidents": [
-      "SG-5130"
-    ],
-    "reason": "The 2019 everlast.com.sg logo names the group. No separate mark could be verified for Everlast Projects."
-  },
   "Greatearth Corporation": {
     "reviewed": "2026-12-30",
     "incidents": [
@@ -131,12 +124,5 @@
       "SG-3407"
     ],
     "reason": "The tansitoh.com.sg archive predates the incident by 16 years. No separate 2024 TSA Recruitment Consultants mark was verified."
-  },
-  "Singapore Police Force": {
-    "reviewed": "2026-12-31",
-    "incidents": [
-      "SG-0085"
-    ],
-    "reason": "The official crest was located. SPF requires prior written permission for reuse under https://www.police.gov.sg/terms-of-use. Use the established SPF abbreviation."
   }
 }

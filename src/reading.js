@@ -30,8 +30,11 @@ export function brand(r, { eager = false, library = icons } = {}) {
       ? initials : Array.from(initials).slice(0, 2).join("");
     return `<span class="brand initials" aria-hidden="true">${esc(label || "·")}</span>`;
   }
+  // The 2019 Everlast masthead has its emblem at the left of a wide wordmark.
+  const emblem = mark?.incident === "SG-5130" && mark.representation?.kind === "group";
+  const credit = mark?.representation?.name;
   return mark
-    ? `<span class="brand official${mark.dark ? " reversed" : ""}" aria-hidden="true"><img width="30" height="30" loading="${eager || mark.icon.startsWith("data:") ? "eager" : "lazy"}" decoding="async" alt="" src="${esc(mark.icon)}"></span>`
+    ? `<span class="brand official${mark.dark ? " reversed" : ""}${emblem ? " everlast" : ""}"${credit ? ` title="${esc(credit)}"` : ""} aria-hidden="true"><img width="30" height="30" loading="${eager || mark.icon.startsWith("data:") ? "eager" : "lazy"}" decoding="async" alt="" src="${esc(mark.icon)}"></span>`
     : "";
 }
 

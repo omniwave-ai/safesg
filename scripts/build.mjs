@@ -198,7 +198,7 @@ write(
 );
 const marks = {};
 fs.mkdirSync(dir + "marks", { recursive: true });
-function hostedMark({ icon, dark, incident, variants }) {
+function hostedMark({ icon, dark, incident, variants, representation }) {
   const [, mime, body] = icon.match(
     /^data:image\/(png|x-icon|jpeg|webp);base64,(.+)$/,
   );
@@ -209,7 +209,8 @@ function hostedMark({ icon, dark, incident, variants }) {
     "." +
     (mime === "x-icon" ? "ico" : mime);
   write(path, bytes);
-  return { icon: path, dark, incident, variants: variants?.map(hostedMark) };
+  const credit = representation && { kind: representation.kind, name: representation.name };
+  return { icon: path, dark, incident, representation: credit, variants: variants?.map(hostedMark) };
 }
 for (const [name, logo] of Object.entries(logos)) marks[name] = hostedMark(logo);
 const json = (o) => JSON.stringify(o, null, 2) + "\n";
@@ -503,9 +504,10 @@ write(
   "THIRD-PARTY.txt",
   notices +
     "\nWebsite and app icons for identification only. Marks remain with their owners.\n" +
+    "Singapore Police Force cover · https://www.police.gov.sg/images/spf/spf-images/home/singapore-police-force-crest.png?sfvrsn=a4fe0d94_1\n" +
     Object.entries(logos).flatMap(([name, logo]) => [logo, ...(logo.variants || [])].map(x => [name + (x.incident ? " " + x.incident : ""), x]))
       .map(
-        ([name, x]) => name + " · " + x.source + (x.page ? " · " + x.page : ""),
+        ([name, x]) => name + (x.representation ? " · " + x.representation.name : "") + " · " + x.source + (x.page ? " · " + x.page : ""),
       )
       .join("\n") +
     "\n",
