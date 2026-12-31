@@ -76,7 +76,8 @@ def outstanding(state, now):
     for key, row in state.get("items", {}).items():
         answer = row.get("answer", {})
         missing = answer.get("status") == "publish" and not answer.get("verified") and now - answer["reviewed"] >= 1800
-        if not answer or missing or (answer.get("retry") or float("inf")) <= now:
+        # Revisit old approval requests on the next desk pass regardless of the former 24h delay.
+        if not answer or answer.get("status") == "approval" or missing or (answer.get("retry") or float("inf")) <= now:
             result[key] = row
     return result
 
@@ -102,9 +103,9 @@ def accept(state, batch, answers, now):
                     (event in ("Advisory", "Preliminary") and target.startswith("https://"))):
                 raise ValueError("Expected incident ID or advisory URL")
             saved.update(target=target, type=event, day=datetime.strptime(answer["day"], "%Y-%m-%d").date().isoformat())
-        elif status in ("hold", "approval"):
-            # Continue monitoring an open question after the ticker window.
-            saved["retry"] = now + (7200 if status == "hold" else 86400)
+        elif status == "hold":
+            # Continue monitoring unresolved evidence after the ticker window.
+            saved["retry"] = now + 7200
         elif status not in ("context", "duplicate", "resolved"):
             raise ValueError("Unrecognised review outcome")
         row["answer"] = saved
@@ -130,13 +131,11 @@ def reconcile(state, now, feed, edition):
                 decision.setdefault("verified", now)
             else:
                 missing.add((decision["day"], decision["type"], decision["target"]))
-        elif status in ("hold", "approval"):
+        elif status == "hold":
             held += 1
-            if status == "approval":
-                alerts.append("preliminary report needs approval")
             if now >= decision["retry"] + 3600:
                 due += 1
-        elif not status:
+        elif not status or status == "approval":
             waiting += 1
             if now - row["since"] >= (1800 if row["kind"] == "issuer" or row.get("attempted") else 5400):
                 due += 1

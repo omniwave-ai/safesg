@@ -23,13 +23,21 @@ test("Advice expires on Singapore calendar boundaries and has an approved audien
 });
 
 import { checkGuidance, checkNewGuidance } from "../scripts/guidance.mjs";
-test("Standalone authority advisories can ship while preliminary stories need review", () => {
+test("Sourced preliminary notices and authority advisories can ship without a confirmed incident", () => {
   const mas = cards.find(c => c.publisher === "MAS and CSA");
   const preliminary = cards.filter(c => c.preliminary);
   assert(mas);
   assert(preliminary.length >= 3);
   checkNewGuidance([], [mas]);
-  assert.throws(() => checkNewGuidance([], preliminary), /approval/);
+  checkNewGuidance([], preliminary);
+  const item = preliminary.find(c => c.publisher === "Action for AIDS Singapore");
+  const followup = {...item, published:"2026-12-31", source:"https://afa.org.sg/2026-12-31-media-statement/"};
+  checkNewGuidance([item], [item, followup]);
+  assert.throws(() => checkNewGuidance([], [{...item, incident:"SG-0082"}]), /Separate/);
+  assert.throws(() => checkNewGuidance([], [{...item, source:"https://afa.org.sg.example.com/fake"}]), /source/);
+  assert.throws(() => checkNewGuidance([], [{...item, reviewed:item.until}]), /dates/);
+  assert.throws(() => checkNewGuidance([], [{...item, source:followup.source}]), /cited statement/);
+  assert.throws(() => checkNewGuidance([item], [item, item]), /Duplicate/);
   assert.throws(() => checkNewGuidance([mas], []), /Preserve/);
   assert.throws(() => checkNewGuidance([mas], [mas, mas]), /Duplicate/);
   assert.throws(() => checkGuidance({...mas, source: mas.source + "?destination=example.com"}));

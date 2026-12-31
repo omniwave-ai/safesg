@@ -22,6 +22,24 @@ SCAN = dict(run=dict(finished=FINISHED, issuer_review=dict(checks={"pools":dict(
 
 
 class CoverageTests(unittest.TestCase):
+    def test_existing_approval_reopens_and_requires_the_actual_preliminary_notice(self):
+        state = {}
+        key = q.enqueue(state, NOTICE, "possible", NOW)
+        old = dict(status="approval", reviewed=NOW, retry=NOW+86400, reason="Earlier evidence for a preliminary report.")
+        state["items"][key]["answer"] = old
+        batch = q.outstanding(state, NOW)
+        self.assertIn(key, batch)
+        self.assertEqual(q.reconcile(state, NOW, FEED, FEED["edition"])["waiting"], 1)
+        with self.assertRaises(ValueError):
+            q.accept(state, batch, {key:old}, NOW)
+        decision = dict(RECEIPT, type="Preliminary", target=URL, reason="Issuer has updated client guidance.")
+        q.accept(state, batch, {key:decision}, NOW)
+        item = dict(day=decision["day"], type="Preliminary", source=URL)
+        for change, count in [({"type":"Report"},1), ({"day":"2026-12-29"},1), ({},0)]:
+            live = dict(FEED, items=[dict(item, **change)])
+            result = q.reconcile(state, NOW, live, FEED["edition"])
+            self.assertEqual((result["missing"],result["held"]),(count,0))
+
     def test_context_and_old_article_new_date_stay_open(self):
         state = {}
         q.ingest(state, SCAN, {}, NOW)

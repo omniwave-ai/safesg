@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
 
 // Standalone messages must link to the actual publication. Preliminary items
-// are manually authorised and never create confirmed incident records.
+// use a dated, attributed source and never create confirmed incident records.
 const official = [
   ["Cyber Security Agency of Singapore", /^https:\/\/www\.csa\.gov\.sg\/alerts-and-advisories\/(?:alerts|advisories)\/[a-z0-9-]+\/$/],
   ["MAS and CSA", /^https:\/\/www\.mas\.gov\.sg\/news\/media-releases\/\d{4}\/[a-z0-9-]+$/],
 ];
 const preliminary = [
+  ["CNA", /^https:\/\/www\.channelnewsasia\.com\/singapore\/[a-z0-9-]+-\d+$/],
+  ["The Straits Times", /^https:\/\/www\.straitstimes\.com\/singapore\/[a-z0-9-]+\/?$/],
+  ["The Business Times", /^https:\/\/www\.businesstimes\.com\.sg\/(?:singapore|companies-markets)\/[a-z0-9-]+\/?$/],
   ["NTUC Health", /^https:\/\/assets\.ntuchealth\.sg\/nh\/[\w-]+\.pdf$/],
   ["Action for AIDS Singapore", /^https:\/\/afa\.org\.sg\/\d{4}-\d\d-\d\d-[a-z0-9-]+\/$/],
   ["AsiaOne", /^https:\/\/www\.asiaone\.com\/singapore\/[a-z0-9-]+$/],
@@ -29,7 +32,11 @@ export function checkNewGuidance(before,after) {
   assert(added.length,"Missing new guidance");
   for (const card of added) {
     checkGuidance(card);
-    assert(!card.preliminary,"Preliminary reports require explicit editorial approval");
+    if (card.preliminary) {
+      assert(card.published && card.published <= card.reviewed && card.reviewed < card.until, "Check preliminary notice dates");
+      const dated = card.source.match(/^https:\/\/afa\.org\.sg\/(\d{4}-\d\d-\d\d)-/);
+      if (dated) assert.equal(card.published, dated[1], "Use the date of the cited statement");
+    }
     assert.equal(after.filter(c=>c.source===card.source && c.published===card.published).length,1,"Duplicate guidance");
   }
 }

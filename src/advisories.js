@@ -40,7 +40,8 @@ export function guidanceList(day, type, query = "") {
   const q = query.toLowerCase();
   return (type ? [type] : Object.keys(headings)).map(group => {
     const cards = activeGuidance(day).filter(c => groupOf(c) === group &&
-      [c.audience, c.headline, c.publisher, c.incident || ""].some(value => value.toLowerCase().includes(q)));
+      [c.audience, c.headline, c.publisher, c.incident || ""].some(value => value.toLowerCase().includes(q)))
+      .sort((a, b) => b.published.localeCompare(a.published));
     const links = group === "technical" && !q ?
       '<div class="guidance-links"><a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/">CSA advisories ↗</a><a href="https://www.csa.gov.sg/alerts-and-advisories/alerts/">Technical alerts ↗</a></div>' : "";
     if (!cards.length && !links) return "";

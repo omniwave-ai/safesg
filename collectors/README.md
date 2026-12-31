@@ -227,7 +227,7 @@ If either pass fails after retry or the register changes during review, the publ
 
 ## Verified corrections
 
-The collector and fast news feed only gather evidence. The operator's scheduled Codex task can separately release confirmed new cases and corrections under the [contribution rules](../CONTRIBUTING.md#release-verified-corrections). Reopen originals even when the queue suggests a matching ID. Separate organisations in roundups. Compare aliases, suppliers, services, dates and populations against existing and proposed records. Put follow-ups on the original ID. Never infer a new event from an article date or an old event from a name alone. Keep unresolved matches and possible exposures in the private queue for human review. No receipt in the discovery benchmark counts as human review. Research drafts and advisories stay separate.
+The collector and fast news feed only gather evidence. The operator's scheduled Codex task can separately release confirmed new cases and corrections under the [contribution rules](../CONTRIBUTING.md#release-verified-corrections). Reopen originals even when the queue suggests a matching ID. Separate organisations in roundups. Compare aliases, suppliers, services, dates and populations against existing and proposed records. Put follow-ups on the original ID. Never infer a new event from an article date or an old event from a name alone. Keep unresolved matches private. Use preliminary notices for evidenced risks while actual exposure is uncertain. Do not add those notices to the incident register. No receipt in the discovery benchmark counts as human review. Research drafts and advisories stay separate.
 
 For each new ID, save the evidence comparison in ignored `.local/verified-release.json`. Use the full base commit and exact new edition. The following example illustrates the fields. The comparison stays private.
 
@@ -357,7 +357,13 @@ The desk receives `.local/coverage-inbox.json` and records a reason for each key
 in `.local/coverage-decisions.json`. A publish decision needs the event date,
 type and incident ID or source URL. The host rechecks delivery during the three
 Singapore dates. It flags missing events even when every feed responded. A hold
-returns for review after two hours. Preliminary items require editorial approval.
-A reviewed agency advisory can ship separately from a breach using the same
-release and browser checks. Monitor overdue decisions, issuer errors and delivery
+returns for review after two hours. The desk can publish a sourced preliminary
+notice or follow-up directly using `preliminary: true`, `incident: null` and a
+dated original source supported by `scripts/guidance.mjs`. Distinguish people
+with details on file from confirmed impacts. Keep unsupported claims private.
+Record a publish decision for the exact URL, date and Preliminary type. An old
+approval request re-enters the inbox on the next pass. Agency advice and
+preliminary notices can each ship independently of a breach. The desk hands
+off the reviewed candidate for mandatory desktop and mobile checks on the
+publisher host before deployment. Monitor overdue decisions, issuer errors and delivery
 gaps in publisher health. Keep the ledger and source metadata off the public site.

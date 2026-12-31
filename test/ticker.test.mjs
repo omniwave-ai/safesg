@@ -96,8 +96,11 @@ test("Only current, published and sourced advisories can supersede a duplicate",
 
 test("Confirmed reports, corrections, official advice and preliminary news use their own dates", () => {
   const feed = recentEvents(records, "2026-12-31");
-  assert.equal(feed[0].id, "SG-0082");
-  assert.match(feed[0].title, /SMS.*without links/);
+  const pools = feed.filter(e => e.id === "SG-0082" && e.type === "Update" && e.day === "2026-12-31");
+  assert.equal(pools.length, 1);
+  assert.match(pools[0].title, /SMS.*without links/);
+  assert.equal(feed[0].day, "2026-12-31");
+  assert(feed.every((e,i) => !i || feed[i-1].stamp >= e.stamp));
   assert(feed.some(e => e.type === "Report" && e.id === "SG-0085"));
   assert(feed.some(e => e.type === "Update" && e.id === "SG-0057" && /246,000/.test(e.title)));
   for (const name of ["NTUC Health", "NTUC LearningHub", "Action for AIDS Singapore", "Maybank"]) {
@@ -108,4 +111,17 @@ test("Confirmed reports, corrections, official advice and preliminary news use t
   }
   assert(!recentEvents(records, "2027-01-01").some(e => e.day === "2026-12-29"));
   assert(!recentEvents(records, "2027-01-03").some(e => e.id === "SG-0082" && e.day === "2026-12-31"));
+});
+
+test("Same-day agency advice, customer updates and preliminary follow-ups coexist", () => {
+  const day = "2026-12-31";
+  const base = { published:day, reviewed:day, until:"2027-01-07", incident:null, headline:"Notice" };
+  const guidance = [
+    {...base, audience:"CSA", source:"https://example.org/alert"},
+    {...base, audience:"Service", source:"https://example.org/update", preliminary:true},
+  ];
+  const feed = recentEvents(records.filter(r => r.id === "SG-0082"), day, guidance);
+  assert.deepEqual(feed.filter(e => e.day === day).map(e => e.type), ["Advisory","Update","Preliminary"]);
+  assert.equal(feed.find(e => e.type === "Update").id, "SG-0082");
+  assert.equal(feed.filter(e => !e.id).length, 2);
 });
