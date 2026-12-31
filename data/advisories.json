@@ -31,5 +31,52 @@
     "published": "2026-12-09",
     "reviewed": "2026-12-16",
     "until": "2026-12-23"
+  },
+  {
+    "audience": "Maybank",
+    "headline": "Customers reimbursed after unauthorised transfers",
+    "action": "MAS and CSA said Maybank fixed the problem and reimbursed customers who lost money. Keep another payment option available, such as a card or cash, in case digital banking is interrupted.",
+    "incident": null,
+    "publisher": "MAS and CSA",
+    "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-and-csa-work-with-financial-institutions-to-reinforce-cyber-defences",
+    "published": "2026-12-30",
+    "reviewed": "2026-12-31",
+    "until": "2027-01-07"
+  },
+  {
+    "audience": "NTUC Health",
+    "headline": "Around 4,000 visitor system profiles may have been exposed",
+    "action": "NTUC Health confirmed unauthorised access to its visitor system at six nursing homes. Profiles of clients, visitors and staff may have included names, NRIC numbers, phone numbers and dates of birth. The system holds no clinical or financial records. Check unexpected requests directly with the care centre.",
+    "incident": null,
+    "publisher": "NTUC Health",
+    "source": "https://assets.ntuchealth.sg/nh/NTUC-Health-Cybersecurity-Incident-Media-Statement_v2.pdf",
+    "published": "2026-12-30",
+    "reviewed": "2026-12-31",
+    "until": "2027-01-07",
+    "preliminary": true
+  },
+  {
+    "audience": "Action for AIDS Singapore",
+    "headline": "Group investigates a ransom demand over testing registrations",
+    "action": "A sender claimed to have copied registration data from anonymous and mobile testing services. Action for AIDS is investigating the claim. If you receive a demand for money, do not reply or pay. Report it to the police.",
+    "incident": null,
+    "publisher": "Action for AIDS Singapore",
+    "source": "https://afa.org.sg/2026-12-29-alleged-data-breach-on-monday-28-december-2026/",
+    "published": "2026-12-29",
+    "reviewed": "2026-12-31",
+    "until": "2027-01-07",
+    "preliminary": true
+  },
+  {
+    "audience": "NTUC LearningHub",
+    "headline": "Provider incident may involve learners’ names and course details",
+    "action": "NTUC LearningHub confirmed an incident at a service provider. Its own systems were unaffected. A letter reported by AsiaOne mentions names and course details. The extent of any exposure is still under investigation. Verify unexpected payment requests directly with LearningHub.",
+    "incident": null,
+    "publisher": "AsiaOne",
+    "source": "https://www.asiaone.com/singapore/ntuc-learninghub-letter-learners-data-cybersecurity-incident",
+    "published": "2026-12-29",
+    "reviewed": "2026-12-31",
+    "until": "2027-01-07",
+    "preliminary": true
   }
 ]

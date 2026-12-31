@@ -342,3 +342,22 @@ Missing or reversed times remain blank. Only timed disclosures have hour-level
 lags. Rapid reviews also record signal creation, clearance and a successful site
 check in their own private timing file. Never compare these intervals as if
 they measured national reporting speed.
+
+### Editorial delivery
+
+The signed receipt covers source checks. The publisher's independent health job uses
+`coverage_queue.py` to compare fresh reports, revisions and first-party changes
+with the live edition and ticker. It keeps private decisions keyed by source URL
+and content version. It includes context labels and recent discoveries with old
+publication dates. It replays intervening scan snapshots after downtime and checks
+the fixed notice pages every 15 minutes. A changed notice can trigger a desk
+review between regular slots.
+
+The desk receives `.local/coverage-inbox.json` and records a reason for each key
+in `.local/coverage-decisions.json`. A publish decision needs the event date,
+type and incident ID or source URL. The host rechecks delivery during the three
+Singapore dates. It flags missing events even when every feed responded. A hold
+returns for review after two hours. Preliminary items require editorial approval.
+A reviewed agency advisory can ship separately from a breach using the same
+release and browser checks. Monitor overdue decisions, issuer errors and delivery
+gaps in publisher health. Keep the ledger and source metadata off the public site.

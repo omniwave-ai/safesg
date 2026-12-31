@@ -7,7 +7,7 @@ const agenda = [
   ],
   [
     "Would two reviewers classify the same data alike?",
-    'Start with <a href="#SG-0057">NHG Health</a>. The notice distinguishes chronic disease codes from patient medical records. How should the register reflect that distinction?',
+    'Start with <a href="#SG-0057">NHG Health</a>. What does the 30 December update say about Healthier SG screening results and the separate systems used for clinical care?',
     "Ask two readers to independently label ten public healthcare notices. Share the definitions, the number of agreements and one disagreement with a proposed rule. Include the incident IDs so others can repeat the review.",
   ],
   [

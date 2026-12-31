@@ -72,7 +72,7 @@ async function journey(browser, width, manual) {
   assert.equal(await tick.locator("a").count(), fixture.length);
   const first = await position();
   const current = () => active.getAttribute("href");
-  const path = (i) => "/incidents/" + fixture[i].id;
+  const path = (i) => fixture[i].id ? "/incidents/" + fixture[i].id : fixture[i].source;
   assert.equal(await current(), path(0));
   assert.equal(await tick.locator("a[tabindex='0']").count(), 1);
   assert.equal(await tick.getByRole("button").count(), 3);
@@ -121,6 +121,8 @@ async function journey(browser, width, manual) {
   assert(await tick.isHidden());
   await action("[data-feed=updates]");
   assert.equal(await p.inputValue(".follow-search"), "Singapore Pools");
+  assert.match(await p.locator(".dispatch:visible").first().innerText(), /SMS/);
+  await p.fill(".follow-search", "No matching organisation 2099");
   assert.equal(await p.locator(".dispatch:visible").count(), 0);
   assert.match(await p.innerText(".follow-count"), /No matching/);
   await p.fill(".follow-search", "MyRepublic");

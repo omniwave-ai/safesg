@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 import { harmVersion, scoreBand } from "../src/harm-label.js";
+import { tickerMarkup } from "../src/ticker.js";
 import { scanStatus } from "../src/scanner.js";
 import baseline from "../data/health.json" with { type: "json" };
 
@@ -34,11 +35,12 @@ const get = async (path) => {
 const json = async (path) => JSON.parse(await get(path));
 const report = { checked: new Date().toISOString(), findings };
 try {
-  const [home, manifestBytes, index, status] = await Promise.all([
+  const [home, manifestBytes, index, status, ticker] = await Promise.all([
     get(""),
     get("manifest.json"),
     json("api/v1/incidents.json"),
     json("status.json"),
+    json("recent-events.json"),
   ]);
   const manifest = JSON.parse(manifestBytes);
   const html = home.toString();
@@ -53,6 +55,14 @@ try {
       html.includes('href="read#register"'),
     "Missing static timeline",
   );
+  check(ticker.edition === manifest.version && Array.isArray(ticker.items),
+    "Ticker edition does not match the live register");
+  if (Array.isArray(ticker.items)) {
+    report.ticker = ticker.items.length;
+    const markup = tickerMarkup(ticker.items, true, true);
+    check(markup ? html.includes(markup) : !html.includes('class="ticker-slides"'),
+      "Homepage and ticker feed disagree");
+  }
   report.edition = manifest.version;
   report.through = manifest.through;
   check(

@@ -199,7 +199,7 @@ export function noticesPage(records) {
  ${help}
  <div id="notice-matches" aria-live="polite"></div>
  <div id="notice-browser">
- ${guidanceList(undefined,"customer")}
+ ${guidanceList()}
  <h2>Incident notices</h2>
- ${showcase.map(noticeRow).join("")}${guidanceList(undefined,"technical")}</div></div>`;
+ ${showcase.map(noticeRow).join("")}</div></div>`;
 }

@@ -87,28 +87,19 @@ export function incidentNotice(r) {
       ? name + " · " + r.title
       : r.title);
   const sector = mailSectors.includes(r.sector) ? r.sector : "";
-  const source = sourceFor(r.sources);
+  // Prefer the dated source behind the latest reviewed follow-up. Previously
+  // queued alerts already carry their own copy and citation.
+  const latest = r.updates?.filter(u => u.date > r.disclosed.slice(0,10))
+    .sort((a,b) => b.date.localeCompare(a.date))[0];
+  const source = (latest && sourceFor(r.sources?.filter(s => s.url === latest.source)))
+    || sourceFor(r.sources);
   const day = r.disclosed.slice(0, 10);
   const summary = typeof r.summary === "string" ? r.summary.trim() : "";
   let copy = summary === r.title.trim() ? [] : paragraphs(summary);
-  let question =
+  const question =
     r.impact === null
       ? "Have you found a public source that says how many people were affected?"
       : "Does the source support our summary? Share a public source if we missed a detail.";
-  if (
-    r.id === "SG-0057" &&
-    day === "2026-12-24" &&
-    r.discovered === "2026-12-22" &&
-    r.impact?.value === 1100000 &&
-    source?.label === "NHG Health and Synapxe" &&
-    summary.includes("codes for chronic diseases") &&
-    summary.includes("did not access patient medical records")
-  ) {
-
-    source.label = "Joint statement by " + source.label;
-    question =
-      "How should we classify chronic disease codes when the medical records themselves weren’t accessed?";
-  }
   if (reviewed.deck) copy = [reviewed.deck];
   if (reviewed.uncertainty) copy.push(reviewed.uncertainty + ".");
   if (reviewed.advice) copy.push(reviewed.advice);

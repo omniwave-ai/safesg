@@ -9,7 +9,7 @@
   ],
   "sector": "Healthcare",
   "title": "NHG Health reports unauthorised access to personal data of about 1.1 million people",
-  "summary": "Someone accessed names, contact details, NRIC numbers, ages and codes for chronic diseases in NHG Health’s customer service system. NHG Health and Synapxe said the intruder did not access patient medical records, card details or banking information.",
+  "summary": "An intruder accessed names, NRIC numbers, contact details, ages and chronic disease codes in NHG Health’s customer service system. NHG Health and Synapxe said the separate systems holding clinical records were unaffected.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -50,9 +50,22 @@
       "published": "2026-12-24",
       "role": "Original investigation",
       "scope": "The report identifies the Singapore healthcare cluster and describes how the survey service connected to its customer system."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701",
+      "published": "2026-12-30",
+      "role": "Original investigation",
+      "scope": "NHG Health and Synapxe identified the Healthier SG information accessed in the same customer service system and the number of people affected."
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-12-30",
+      "text": "For about 246,000 of the 1.1 million people affected, the intruder also accessed Healthier SG screening results, vaccination information and health goals. Clinical records held in separate systems were unaffected.",
+      "source": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701"
+    }
+  ],
   "assessment": {
     "actor": "Unknown",
     "action": "Unknown",
@@ -108,5 +121,35 @@
     "severity": "High",
     "reason": "The reported fields include identity documents and health context, which could be linked to individuals.",
     "possible": "Disclosure of private health information"
-  }
+  },
+  "revisions": [
+    {
+      "edition": "2026-12-31.2",
+      "field": "updates",
+      "reason": "NHG Health and Synapxe identified additional health information in the same breach.",
+      "source": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701"
+    },
+    {
+      "edition": "2026-12-31.2",
+      "field": "summary",
+      "reason": "The 30 December statement distinguishes the Healthier SG information accessed from clinical records stored separately.",
+      "source": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701"
+    },
+    {
+      "edition": "2026-12-31.2",
+      "field": "figures",
+      "reason": "The 246,000 people are part of the original estimate of 1.1 million.",
+      "source": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701"
+    }
+  ],
+  "figures": [
+    {
+      "value": 246000,
+      "unit": "people",
+      "label": "People within the original estimate whose Healthier SG information was accessed",
+      "qualifier": "about",
+      "scope": "Singapore service",
+      "source": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701"
+    }
+  ]
 }

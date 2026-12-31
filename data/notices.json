@@ -444,13 +444,14 @@
     ]
   },
   "SG-0057": {
-    "reviewed": "2026-12-25",
-    "stage": "Public statement",
+    "reviewed": "2026-12-31",
+    "stage": "Contact confirmed",
     "who": "NHG Health uses this system to handle enquiries and feedback from residents and patients.",
-    "what": "Someone who knows your NRIC number or health details could use them to make a call sound genuine.",
+    "what": "Healthier SG information was accessed for about 246,000 of the original 1.1 million people. Someone who knows your NRIC number or health details could use them to impersonate a clinic.",
     "action": "If someone claims to be from NHG Health or a government agency, hang up and call the number on its official website. Never share your password or a one-time code.",
-    "help": "NHG Health lists a contact for questions in its 24 December statement.",
+    "help": "NHG Health is contacting patients whose Healthier SG information was accessed.",
     "sources": [
+      "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701",
       "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
       "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
     ]
@@ -573,13 +574,14 @@
     ]
   },
   "SG-0082": {
-    "reviewed": "2026-12-29",
-    "stage": "Public statement",
+    "reviewed": "2026-12-31",
+    "stage": "Contact confirmed",
     "who": "Customers who verified their identities at a Singapore Pools branch or by video call. Customers who used Singpass were unaffected.",
     "what": "The records included names, identification numbers, home addresses, dates of birth and nationalities. Someone also accessed about 500 supporting documents.",
-    "action": "Singapore Pools said it would email affected customers on 30 December. Treat any call or text claiming to be that notice as suspicious. Do not share personal details. Contact Singapore Pools through its official website if you are unsure.",
-    "help": null,
+    "action": "Singapore Pools will send an SMS to affected customers who have no registered email. Its texts contain no clickable links. It will never ask for personal details, passwords, one-time codes or banking credentials in a breach notice. If in doubt, call Singapore Pools directly on 6786 6688.",
+    "help": "Singapore Pools lists 6786 6688 for questions about a notice.",
     "sources": [
+      "https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx",
       "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
       "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356"
     ]

@@ -130,7 +130,7 @@ test("Scan age uses two intervals from completion, independent of site reachabil
   };
   assert.equal(scanStatus(ok, t + 4 * 3600000).older, false);
   assert.equal(scanStatus(ok, t + 4 * 3600000 + 1).older, true);
-  assert.match(scannerFooter(ok), /1 of 1 checks passed/);
+  assert.match(scannerFooter(ok), /1 of 1 source checks passed/);
   assert.doesNotMatch(scannerFooter(ok), /scan-issue/);
   assert.equal(
     scanStatus({ ...ok, interval_hours: 1 }, t + 7200001).older,

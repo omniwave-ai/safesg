@@ -49,14 +49,14 @@ export function recentEvents(records, today, guidance = activeGuidance(today)) {
     add(
       "advice:" + c.source,
       c.published,
-      "Advisory",
+      c.preliminary ? "Preliminary" : "Advisory",
       c.audience + " · " + c.headline,
       c.incident,
       c.source,
       c.until,
     );
   }
-  const priority = { Advisory: 0, Report: 1, Update: 2, PDPC: 3 };
+  const priority = { Advisory: 0, Report: 1, Update: 2, PDPC: 3, Preliminary: 4 };
   return [...events.values()].sort(
     (a, b) =>
       b.stamp.localeCompare(a.stamp) ||

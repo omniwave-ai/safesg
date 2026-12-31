@@ -49,7 +49,7 @@ export function scannerFooter(health, id = "", live = false, nested = !!id) {
   const result =
     state.incomplete || !state.stamp
       ? "Sources"
-      : `${state.passed} of ${state.total} checks passed`;
+      : `${state.passed} of ${state.total} source checks passed`;
   return `<footer class="wrap site-footer"${nested ? " data-nested" : ""}>
     <div class="scan-row${state.sourceGaps || !state.stamp ? " scan-issue" : ""}" aria-live="polite"${state.deadline === null ? "" : ` data-deadline="${state.deadline}"`}>
     <div class="scan-info"><span class="site-status" role="status">Status unavailable</span>${live ? "" : `<b>${state.sourceGaps ? "Some sources unavailable" : "Source scanner"}</b>`}

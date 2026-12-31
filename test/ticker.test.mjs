@@ -8,11 +8,13 @@ import {
 } from "../src/ticker.js";
 import { timelineRow } from "../src/catalogue.js";
 
-const examples = ["0083", "0081", "0082", "0084", "0049"].map((id) =>
-  records.find((r) => r.id === "SG-" + id),
-);
+const examples = ["0083", "0081", "0082", "0084", "0049"].map((id) => {
+  const row = records.find((r) => r.id === "SG-" + id);
+  return {...row, updates: row.updates.filter(u=>u.date <= "2026-12-30")};
+});
+const reports = (rows, day) => recentEvents(rows, day, []);
 test("The three-date strip includes new reports and real follow-ups once in both readers", () => {
-  const events = recentEvents(examples, "2026-12-30");
+  const events = reports(examples, "2026-12-30");
   assert.deepEqual(
     events.map((e) => e.id),
     examples.map((r) => r.id),
@@ -23,12 +25,12 @@ test("The three-date strip includes new reports and real follow-ups once in both
   );
   assert.deepEqual(
     events,
-    recentEvents(examples.map(timelineRow).reverse(), "2026-12-30"),
+    reports(examples.map(timelineRow).reverse(), "2026-12-30"),
   );
   assert.equal(discoveryPosition(examples, "2026-12-30"), 4);
   assert.equal(discoveryPosition(examples, "2026-12-31"), 3);
-  assert.deepEqual(recentEvents(examples, "2026-12-31"), events.slice(0, 3));
-  assert.deepEqual(recentEvents(examples, "2027-01-01"), []);
+  assert.deepEqual(reports(examples, "2026-12-31"), events.slice(0, 3));
+  assert.deepEqual(reports(examples, "2027-01-01"), []);
   assert.equal(tickerMarkup([], true), "");
   assert.doesNotMatch(
     tickerMarkup(events.slice(0, 1), true),
@@ -46,14 +48,14 @@ test("Review, planned mail, edits and future dates cannot refresh an old report"
     revisions: [{ date: "2026-12-31" }],
   };
   const future = { ...examples[1], disclosed: "2027-01-01" };
-  assert.deepEqual(recentEvents([old, future], "2026-12-31"), []);
+  assert.deepEqual(reports([old, future], "2026-12-31"), []);
   const regulatory = {
     published: "2026-12-30",
     outcome: "Decision",
     publication_url: "https://example.com/decision",
   };
   assert.deepEqual(
-    recentEvents(
+    reports(
       [
         { ...old, regulatory },
         { ...old, id: "SG-9000", regulatory },
@@ -90,4 +92,20 @@ test("Only current, published and sourced advisories can supersede a duplicate",
       ),
       ["Report"],
     );
+});
+
+test("Confirmed reports, corrections, official advice and preliminary news use their own dates", () => {
+  const feed = recentEvents(records, "2026-12-31");
+  assert.equal(feed[0].id, "SG-0082");
+  assert.match(feed[0].title, /SMS.*without links/);
+  assert(feed.some(e => e.type === "Report" && e.id === "SG-0085"));
+  assert(feed.some(e => e.type === "Update" && e.id === "SG-0057" && /246,000/.test(e.title)));
+  for (const name of ["NTUC Health", "NTUC LearningHub", "Action for AIDS Singapore", "Maybank"]) {
+    const e = feed.find(e => e.title.startsWith(name));
+    assert.equal(e.type, name === "Maybank" ? "Advisory" : "Preliminary");
+    assert.equal(e.id, null);
+    assert(tickerMarkup([e], true).includes(e.source));
+  }
+  assert(!recentEvents(records, "2027-01-01").some(e => e.day === "2026-12-29"));
+  assert(!recentEvents(records, "2027-01-03").some(e => e.id === "SG-0082" && e.day === "2026-12-31"));
 });

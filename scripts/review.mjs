@@ -1,3 +1,4 @@
+import { checkNewGuidance } from "./guidance.mjs";
 import { verifyMarks } from "./verify-marks.mjs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
@@ -116,6 +117,8 @@ if (strict) {
         "Check every addition",
       );
     }
+    if (files.includes("data/advisories.json"))
+      checkNewGuidance(prior("data/advisories.json", []), read("data/advisories.json"));
     const notices = read("data/notices.json");
     checkVerifiedRelease(
       previous,

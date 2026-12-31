@@ -18722,7 +18722,7 @@
     ]
   },
   "SG-0057": {
-    "revision": "9ea33df4c6bd4a3610103b787453473e6f50c0c8f1eeee694d97193e33ce814b",
+    "revision": "b2280ef96cf9d58e5ce11b9b4f96a28d0cc4f181288f14d6683f38787443e685",
     "uuid": "8a8dc06d-06bc-403c-a65e-5449687b04a6",
     "facts": [
       {
@@ -18750,6 +18750,12 @@
         "locator": "Joint statement, paragraphs 6–7",
         "url": "https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem",
         "text": "NHG Health and Synapxe disabled the account involved and took the surveys offline. They reported the incident to the police, the Cyber Security Agency of Singapore and the Personal Data Protection Commission."
+      },
+      {
+        "kind": "finding",
+        "locator": "30 December joint statement reported by CNA",
+        "url": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701",
+        "text": "For about 246,000 of the 1.1 million people affected, the intruder also accessed Healthier SG screening results, vaccination information and health goals. Clinical records held in separate systems were unaffected."
       }
     ]
   },
@@ -19174,7 +19180,7 @@
     ]
   },
   "SG-0082": {
-    "revision": "5b9b01b39f4bd81c175cc1c4f2f5a345405f37e8044e2523c8078366a48a7ebb",
+    "revision": "cdaded6fa5c1d7a71d15ec9cfcaeddcb0c46240ab800c9404d77b6d181fac83b",
     "uuid": "fe9e6229-3272-4fb1-8973-c2217a520506",
     "facts": [
       {
@@ -19185,9 +19191,15 @@
       },
       {
         "kind": "response",
-        "text": "Singapore Pools detected the breach on 26 December and suspended the system used to open or reactivate accounts. The operator found no evidence that anyone accessed betting accounts, passwords or balances. It said it would notify affected customers by email on 30 December.",
+        "text": "Singapore Pools detected the breach on 26 December and suspended the system used to open or reactivate accounts. The operator found no evidence that anyone accessed betting accounts, passwords or balances.",
         "url": "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356",
         "locator": "Customer Onboarding Module, containment measures and customer notifications"
+      },
+      {
+        "kind": "response",
+        "text": "Singapore Pools has started emailing affected customers. It will send an SMS to those without a registered email. The SMS will contain no clickable links and will ask for no personal or banking details.",
+        "locator": "31 December update on notifications",
+        "url": "https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx"
       }
     ]
   },

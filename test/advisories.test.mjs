@@ -21,3 +21,19 @@ test("Advice expires on Singapore calendar boundaries and has an approved audien
   }
   assert.doesNotMatch(guidanceList("2100-01-01"), /safety-note/);
 });
+
+import { checkGuidance, checkNewGuidance } from "../scripts/guidance.mjs";
+test("Standalone authority advisories can ship while preliminary stories need review", () => {
+  const mas = cards.find(c => c.publisher === "MAS and CSA");
+  const preliminary = cards.filter(c => c.preliminary);
+  assert(mas);
+  assert(preliminary.length >= 3);
+  checkNewGuidance([], [mas]);
+  assert.throws(() => checkNewGuidance([], preliminary), /approval/);
+  assert.throws(() => checkNewGuidance([mas], []), /Preserve/);
+  assert.throws(() => checkNewGuidance([mas], [mas, mas]), /Duplicate/);
+  assert.throws(() => checkGuidance({...mas, source: mas.source + "?destination=example.com"}));
+  assert.throws(() => checkGuidance({...mas, publisher: "Some website"}));
+  assert.match(guidanceList("2026-12-31", undefined, "LearningHub"), /Preliminary reports/);
+  assert.doesNotMatch(guidanceList("2026-12-31", undefined, "LearningHub"), /Maybank/);
+});

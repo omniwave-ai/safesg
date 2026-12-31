@@ -53,6 +53,6 @@ test("Current and legacy harm assessments have distinct fields", () => {
     csv,
     /"potential_harm","harm_coverage","harm_method","legacy_profile_rating"/,
   );
-  assert.match(csv, /"Very high","single","0.2","High"/);
+  assert.match(csv, /"High to very high","all","0.2","High"/);
   assert.match(csv, /"Moderate","partial","0.2","Moderate"/);
 });

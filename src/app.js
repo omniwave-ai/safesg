@@ -6,7 +6,7 @@ import { chartCSV } from "./chart-export.js";
 import { installHarm } from "./harm-label.js";
 import { origin, pagesMeta, guide, incidentTitle } from "./pages.js";
 import { bindTicker, bindFollowups, discoveryPosition, recentEvents } from "./ticker.js";
-import { singaporeDay } from "./advisories.js";
+import { guidanceList, singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
 import { batches, batchSize, cancelPreload } from "./batches.js";
 import { dateLabel, statuses, timelineChart } from "./timeline-chart.js";
@@ -368,7 +368,8 @@ function article(page, p) {
       if (location.hash !== url) history.replaceState(null, "", url);
       if (!q) return;
       const list = all("listed").filter(searchRecords(q));
-      results.innerHTML =
+      const announcements = guidanceList(undefined, undefined, q);
+      results.innerHTML = announcements +
         list
           .slice(0, 5)
           .map(
@@ -378,7 +379,7 @@ function article(page, p) {
           .join("") +
         (list.length > 5
           ? `<a href="${esc(pack("register", { days: 0, q }))}">All ${list.length} matches →</a>`
-          : list.length
+          : list.length || announcements
             ? ""
             : "<p>No published matches. Try another name or ID.</p>");
     };

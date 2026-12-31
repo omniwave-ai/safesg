@@ -16,14 +16,16 @@ function notice(incident) {
 test("NHG review links and the published notice appear in both email formats", () => {
   const message = notice(record);
   for (const body of [message.html, message.text]) {
-    assert(body.includes(record.sources[0].url));
-    assert(body.includes("How should we classify chronic disease codes"));
+    assert(body.includes(record.updates.at(-1).source));
+    assert(body.includes("246,000"));
+    assert(body.includes("Healthier SG"));
+    assert(!body.includes("How should we classify chronic disease codes"));
     assert(body.includes(origin + "/#contribute?id=SG-0057"));
     assert(body.includes(origin + "/incidents/SG-0057"));
     assert(body.includes(origin + "/alerts/unsubscribe?token="));
   }
   assert(message.html.includes("/mail/healthcare.png"));
-  assert(message.text.includes("An intruder accessed NRIC numbers"));
+  assert(message.text.includes("screening results"));
   assert.equal(
     message.headers["List-Unsubscribe-Post"],
     "List-Unsubscribe=One-Click",

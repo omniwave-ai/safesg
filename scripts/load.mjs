@@ -432,8 +432,10 @@ validateNotices(records, json("data/notices.json"), release);
 
 // Guidance is curated independently of the incident dataset. A CSA bulletin
 // alone never creates an incident record.
+import {checkGuidance} from "./guidance.mjs";
 const advice = json("data/advisories.json");
 for (const a of advice) {
+  checkGuidance(a);
   assert([a.published, a.reviewed, a.until].every(validDay));
   assert(
     a.published <= a.reviewed &&
@@ -451,12 +453,6 @@ for (const a of advice) {
           s.publisher === a.publisher,
       ),
       "Unverified guidance source",
-    );
-  } else {
-    assert(
-      /^https:\/\/www\.csa\.gov\.sg\/alerts-and-advisories\/(?:alerts|advisories)\/[a-z0-9-]+\/$/.test(
-        a.source,
-      ),
     );
   }
 }

@@ -29,6 +29,8 @@ function refresh() {
   if (until < 0) show("Scan delayed", "warning");
   else if (scanStatus(window.safeSGScan).sourceGaps)
     show("Some sources unavailable", "warning");
+  else if (scanStatus(window.safeSGScan).incomplete)
+    show("Verification incomplete", "warning");
   else show("Scanner online", "online");
 }
 function apply({ site, scan, edition }) {

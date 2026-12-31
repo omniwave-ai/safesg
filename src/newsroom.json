@@ -2728,18 +2728,19 @@
     }
   },
   "SG-0057": {
-    "revision": "9ea33df4c6bd4a3610103b787453473e6f50c0c8f1eeee694d97193e33ce814b",
+    "revision": "b2280ef96cf9d58e5ce11b9b4f96a28d0cc4f181288f14d6683f38787443e685",
     "headline": "NHG Health breach exposes personal data of about 1.1 million people",
-    "deck": "An intruder accessed NRIC numbers and chronic disease codes. NHG Health and Synapxe said patient medical records and bank details were unaffected.",
+    "deck": "The breach also exposed Healthier SG information for about 246,000 people, including screening results and vaccination information.",
     "advice": "If someone calls about a condition you have and asks for payment or a login code, hang up. Call your clinic on its published number to check.",
-    "lead": "An intruder accessed names, NRIC numbers and codes for chronic diseases in NHG Health’s customer service system. NHG Health and Synapxe said medical records, card details and banking information were unaffected.",
+    "lead": "The intruder accessed names, NRIC numbers and chronic disease codes in NHG Health’s customer service system. About 246,000 of the 1.1 million people affected also had Healthier SG information exposed, including screening results.",
     "original": "NHG Health reports unauthorised access to personal data of about 1.1 million people",
     "topic": "Customer service",
-    "overview": "The 2018 case concerned a list found through Google. The 2026 breach involved a customer service system that held chronic disease codes.",
+    "overview": "The 2018 case involved a list found through Google. In 2026, someone accessed NHG Health’s customer service system, including chronic disease codes and Healthier SG information.",
     "reader": {
-      "evidence": "e9e37b02f0aa95cbfe593be6994e806c5f2ed6c68e823fb2a4a5d346e53956fe",
+      "evidence": "3c2ba647ce4ceb10d573fa776115bf56492d136974aa2aeed0adcf3b981c8b46",
       "leadRefs": [
-        1
+        1,
+        4
       ],
       "sections": [
         {
@@ -2762,13 +2763,31 @@
           "refs": [
             1
           ]
+        },
+        {
+          "heading": "Which health information was exposed?",
+          "text": "The Healthier SG information included blood pressure, blood glucose and cholesterol readings, vaccination information and some people’s health goals. NHG Health is contacting the affected patients. It said separate systems holding clinical records were unaffected.",
+          "refs": [
+            4
+          ]
         }
       ],
       "groups": {
         "People whose identity details and chronic disease codes an intruder accessed": {
           "label": "People whose records included disease codes",
           "why": "A name and NRIC number can tie a diagnosis to a specific person. Even without clinical notes, a caller could use that detail to sound like someone from the patient’s clinic."
+        },
+        "People whose screening results, vaccination information and health goals an intruder accessed": {
+          "label": "People with Healthier SG information in the system",
+          "why": "Screening results, health goals or vaccination details can reveal private health information. A caller could use them to impersonate a healthcare worker.",
+          "limit": "The update covers the group as a whole. It does not say which details appeared together for each person."
         }
+      }
+    },
+    "developments": {
+      "2026-12-30": {
+        "kind": "Health information",
+        "title": "NHG Health says the breach included Healthier SG details for 246,000 people"
       }
     }
   },
@@ -20173,7 +20192,7 @@
     "headline": "Singapore Pools reports a breach affecting about 494,000 customers",
     "original": "Singapore Pools reports a breach affecting about 494,000 customers",
     "deck": "The breach involved identity checks for new and reactivated accounts.",
-    "advice": "Singapore Pools said it would email affected customers on 30 December. Treat any call or text claiming to be that notice as suspicious. Do not share personal details. Contact Singapore Pools through its official website if you are unsure.",
+    "advice": "Singapore Pools will send an SMS to affected customers who have no registered email. Its texts contain no clickable links. It will never ask for personal details, passwords, one-time codes or banking credentials in a breach notice. If in doubt, call Singapore Pools directly on 6786 6688.",
     "lead": "Someone accessed identity records for about 494,000 Singapore Pools customers who verified their identities at a branch or by video call. Singapore Pools said customers who used Singpass for verification were unaffected.",
     "reader": {
       "leadRefs": [
@@ -20195,21 +20214,34 @@
             1,
             2
           ]
+        },
+        {
+          "heading": "Why the notification advice changed",
+          "text": "On 29 December, Singapore Pools said it would contact customers by email only. On 31 December, it clarified how it would reach people without a registered email address.",
+          "refs": [
+            3
+          ]
         }
       ],
       "groups": {
-        "Customers whose identity records from branch or video verification were accessed": {
+        "Customers whose branch or video verification records an intruder accessed": {
           "label": "Customers who verified their identity at a branch or by video",
           "why": "The records included identification numbers, addresses and dates of birth. A caller could use these details to sound convincing."
         },
-        "Customers whose supporting documents were accessed": {
+        "People whose supporting documents an intruder accessed": {
           "label": "Customers who submitted supporting documents",
           "missing": "Singapore Pools reported access to about 500 documents. It did not specify what they contained or how many customers submitted them."
         }
       },
-      "evidence": "07738dfec61c0787484632b00a598dc58c124d1eecf8d6ce86211159b924a31d"
+      "evidence": "4c9c0d1b866c300df593787915cd94272a731e9cd31f48c890abcb8f9e25c714"
     },
-    "revision": "5b9b01b39f4bd81c175cc1c4f2f5a345405f37e8044e2523c8078366a48a7ebb"
+    "revision": "cdaded6fa5c1d7a71d15ec9cfcaeddcb0c46240ab800c9404d77b6d181fac83b",
+    "developments": {
+      "2026-12-31": {
+        "kind": "Customer notices",
+        "title": "Singapore Pools will send SMS notices without links to customers with no registered email"
+      }
+    }
   },
   "SG-0083": {
     "headline": "Advancer Global says a breach affected about 8,000 people",

@@ -19,7 +19,7 @@ const definitions = [
     heading: "What did the system hold?",
     pair: ["SG-0057", "SG-0013"],
     compare: (a, b) =>
-      `The ${link(a, "NHG Health customer service system")} held chronic disease codes alongside contact details. NHG Health said the intruder did not access patient medical records. At the ${link(b, "Agency for Integrated Care")}, the notice concerned possible access to staff information. The agency found no indication that patient data was affected.`,
+      `The ${link(a, "NHG Health customer service system")} held chronic disease codes alongside contact details. The intruder also accessed Healthier SG information for about 246,000 people. Clinical records were kept separately and remained unaffected. At the ${link(b, "Agency for Integrated Care")}, the notice concerned possible access to staff information. The agency found no indication that patient data was affected.`,
     audience: "healthcare teams",
     question:
       "If someone accessed a support account, which logs would show whether they opened a patient record?",

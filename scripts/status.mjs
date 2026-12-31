@@ -91,8 +91,8 @@ try {
         cycle_ok: false,
       };
       await p.clock.fastForward(60001);
-      await wait("online");
-      assert.equal(await status.innerText(), "Scanner online");
+      await p.waitForFunction(() => document.querySelector(".site-status").textContent === "Verification incomplete");
+      await wait("warning");
       assert.match(await p.locator(".scan-result").innerText(), /Sources/);
       assert.equal(await p.locator(".check-bars .miss").count(), 0);
       assert.doesNotMatch(

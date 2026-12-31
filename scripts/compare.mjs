@@ -139,6 +139,7 @@ function checkRelease(previous, current, edition, files, verified) {
   if (verified) {
     for (const file of [
       "data/notices.json",
+      "data/advisories.json",
       "data/notice-requests.json",
       "data/incident-context.json",
       "data/publishers.json",
@@ -182,7 +183,7 @@ function checkRelease(previous, current, edition, files, verified) {
     "Use a new edition for corrections",
   );
   const report = compare(previous, current, edition);
-  assert(report.added + report.changed > 0, "No material changes");
+  assert(report.added + report.changed > 0 || (verified && files.includes("data/advisories.json")), "No material changes");
 }
 
 export function compare(previous, current, edition) {

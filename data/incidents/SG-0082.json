@@ -19,7 +19,13 @@
   "notified": null,
   "disclosed": "2026-12-29",
   "regulatory": null,
-  "updates": [],
+  "updates": [
+    {
+      "date": "2026-12-31",
+      "text": "Singapore Pools has started emailing affected customers. It will send an SMS to those without a registered email. The SMS will contain no clickable links and will ask for no personal or banking details.",
+      "source": "https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx"
+    }
+  ],
   "information": [
     "Names",
     "Identity documents",
@@ -40,6 +46,13 @@
       "published": "2026-12-29",
       "role": "Original investigation",
       "scope": "CNA reported which customers used the verification system, when Singapore Pools detected and contained the breach, and how it planned to contact them."
+    },
+    {
+      "publisher": "Singapore Pools",
+      "url": "https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx",
+      "published": "2026-12-31",
+      "role": "Organisation notice",
+      "scope": "The 31 December update explains who will receive an SMS, how to recognise it and how to check a message with Singapore Pools."
     }
   ],
   "assessment": {
@@ -96,5 +109,13 @@
     "severity": "High",
     "reason": "The reported fields include identity documents, which could be linked to individuals.",
     "possible": "Identity misuse"
-  }
+  },
+  "revisions": [
+    {
+      "edition": "2026-12-31.2",
+      "field": "updates",
+      "reason": "Singapore Pools changed its notification arrangements on 31 December to include SMS for customers without a registered email.",
+      "source": "https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx"
+    }
+  ]
 }

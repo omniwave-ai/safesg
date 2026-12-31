@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-31.1",
+  "basis_edition": "2026-12-31.2",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -6845,13 +6845,22 @@
       ]
     },
     "SG-0057": {
-      "revision": "9ea33df4c6bd4a3610103b787453473e6f50c0c8f1eeee694d97193e33ce814b",
+      "revision": "b2280ef96cf9d58e5ce11b9b4f96a28d0cc4f181288f14d6683f38787443e685",
       "groups": [
         {
           "group": "People whose identity details and chronic disease codes an intruder accessed",
           "score": 89,
           "sources": [
-            0
+            0,
+            1
+          ]
+        },
+        {
+          "group": "People whose screening results, vaccination information and health goals an intruder accessed",
+          "score": 63,
+          "sources": [
+            3,
+            1
           ]
         }
       ]
@@ -7207,17 +7216,18 @@
       ]
     },
     "SG-0082": {
-      "revision": "5b9b01b39f4bd81c175cc1c4f2f5a345405f37e8044e2523c8078366a48a7ebb",
+      "revision": "cdaded6fa5c1d7a71d15ec9cfcaeddcb0c46240ab800c9404d77b6d181fac83b",
       "groups": [
         {
-          "group": "Customers whose identity records from branch or video verification were accessed",
+          "group": "Customers whose branch or video verification records an intruder accessed",
           "score": 79,
           "sources": [
-            0
+            0,
+            1
           ]
         },
         {
-          "group": "Customers whose supporting documents were accessed",
+          "group": "People whose supporting documents an intruder accessed",
           "score": null,
           "sources": [
             0

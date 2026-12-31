@@ -34,14 +34,17 @@ function advice(c) {
     "</div></details>"
   );
 }
-export function guidanceList(day, type) {
-  const cards=activeGuidance(day).filter(c=>!type || (type==="customer" ? !!c.incident : !c.incident));
-  if(type==="customer"&&!cards.length)return "";
-
-  return (
-    '<section class="guidance-list"><h2>'+ (type==="customer"?"Customer alerts": "Security advisories") +'</h2>' +
-    cards.map(advice).join("") +
-    (type==="customer" ? "</section>" :
-    '<div class="guidance-links"><a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/">CSA advisories ↗</a><a href="https://www.csa.gov.sg/alerts-and-advisories/alerts/">Technical alerts ↗</a></div></section>')
-  );
+const groupOf = c => c.preliminary ? "preliminary" : c.incident ? "customer" : "technical";
+const headings = {customer:"Customer alerts", preliminary:"Preliminary reports", technical:"Security advisories"};
+export function guidanceList(day, type, query = "") {
+  const q = query.toLowerCase();
+  return (type ? [type] : Object.keys(headings)).map(group => {
+    const cards = activeGuidance(day).filter(c => groupOf(c) === group &&
+      [c.audience, c.headline, c.publisher, c.incident || ""].some(value => value.toLowerCase().includes(q)));
+    const links = group === "technical" && !q ?
+      '<div class="guidance-links"><a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/">CSA advisories ↗</a><a href="https://www.csa.gov.sg/alerts-and-advisories/alerts/">Technical alerts ↗</a></div>' : "";
+    if (!cards.length && !links) return "";
+    return '<section class="guidance-list"><h2>' + headings[group] + '</h2>' +
+      cards.map(advice).join("") + links + '</section>';
+  }).join("");
 }
