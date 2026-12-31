@@ -1,0 +1,106 @@
+{
+  "id": "SG-0085",
+  "uuid": "e59b6940-4787-45fc-9ebe-b13000bc30b3",
+  "organisation": "Singapore Police Force",
+  "related": [
+    "SPF",
+    "EDDIES",
+    "SONAR"
+  ],
+  "sector": "Public services",
+  "title": "Police say intruders accessed personal data of more than 200 people",
+  "summary": "Singapore police said a vendor had misconfigured two online services. Intruders accessed driving licence details and driving records through EDDIES, and email and company addresses through SONAR. Both services exposed names, identity numbers and dates of birth.",
+  "status": "Confirmed",
+  "impact": {
+    "value": 200,
+    "unit": "people",
+    "qualifier": "over",
+    "scope": "Singapore service"
+  },
+  "category": "Unauthorised access",
+  "occurred": "2026-10-05",
+  "discovered": "2026-12-26",
+  "notified": null,
+  "disclosed": "2026-12-30",
+  "regulatory": null,
+  "updates": [],
+  "information": [
+    "Names",
+    "Identity documents",
+    "Dates of birth",
+    "Email addresses",
+    "Addresses"
+  ],
+  "sources": [
+    {
+      "publisher": "Singapore Police Force",
+      "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+      "published": "2026-12-30",
+      "role": "Authority statement",
+      "scope": "Police give the access dates and details for each service. The figure of more than 200 people covers both services together."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/spf-e-services-cybersecurity-incident-personal-information-6743491",
+      "published": "2026-12-30",
+      "role": "Original investigation",
+      "scope": "CNA reported the police statement and described what each service does. The article was updated on 31 December."
+    }
+  ],
+  "assessment": {
+    "actor": "Partner",
+    "action": "Error",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices"
+  },
+  "citations": {
+    "occurred": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+    "discovered": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+    "disclosed": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+    "impact": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices"
+  },
+  "geography": {
+    "source": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+    "basis": "The figure covers people whose data intruders accessed through two Singapore police services. Police gave no residence breakdown or separate count for either service.",
+    "comparisons": [
+      {
+        "source": "https://www.channelnewsasia.com/singapore/spf-e-services-cybersecurity-incident-personal-information-6743491",
+        "relation": "Same figure",
+        "note": "CNA cites the same police estimate for both services combined."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Other figures only"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "scope_note": {
+        "label": "Police did not say how many people each service affected or whether anyone appeared in both groups.",
+        "source": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Lower bound only",
+      "people": null,
+      "qualifier": null,
+      "source": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices"
+    },
+    "groups": [
+      "Identity documents",
+      "Contact & identity"
+    ],
+    "exposure": "Access or sharing",
+    "confidence": "Direct source",
+    "source": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+    "information_source": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+    "severity": "High",
+    "reason": "The reported fields include identity documents, which could be linked to individuals.",
+    "possible": "Identity misuse"
+  }
+}

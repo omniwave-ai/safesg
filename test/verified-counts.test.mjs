@@ -2970,3 +2970,9 @@ test("Mount Alvernia portal access does not confirm access to 12,300 records", (
   assert.equal(r.profile.severity, "Unassessed");
   assert.match(r.citations.disclosed, /^https:\/\/mtalvernia\.sg\/news\/update-on-it-security-incident\//);
 });
+
+test("Confirmed records in 2026-12-31.1", () => {
+  const rows = JSON.parse(unpack("data/editions/2026-12-31.1.json.gz").files["incidents.json"]).records;
+  assert.equal(new Set(rows.map(r=>r.id)).size, rows.length);
+  for (const id of ["SG-0085"]) assert.equal(rows.find(r=>r.id===id)?.status,"Confirmed");
+});

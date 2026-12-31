@@ -20291,5 +20291,60 @@
     },
     "revision": "e91bc9f411fe797af3c69071949b8e6c98c84f553173475f7f228c3bb042f3ba",
     "uncertainty": "Access to individual records unconfirmed"
+  },
+  "SG-0085": {
+    "headline": "Police say intruders accessed personal data of more than 200 people",
+    "original": "Police say intruders accessed personal data of more than 200 people",
+    "deck": "A vendor misconfigured two online services. Police said they had fixed the problem and were contacting affected people by email and SMS.",
+    "advice": "A caller who knows your personal details may still be an impersonator. Check suspicious calls or messages with ScamShield.",
+    "lead": "Singapore police said a vendor had misconfigured two online services. Intruders accessed driving licence details and driving records through EDDIES, and email and company addresses through SONAR. Both services exposed names, identity numbers and dates of birth.",
+    "reader": {
+      "leadRefs": [
+        1,
+        2
+      ],
+      "sections": [
+        {
+          "heading": "How police spotted the access",
+          "text": "Police detected an unusually high number of requests on 26 December 2026 and stopped them. They traced the access to a configuration error by the vendor that managed both services.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "heading": "Driving records on EDDIES",
+          "text": "On 5 October and 3, 25 and 26 December 2026, intruders accessed names, NRIC or FIN numbers and dates of birth through EDDIES. They also accessed licence status, classes and expiry dates, and records of suspensions, disqualifications and revocations.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "heading": "Contact details on SONAR",
+          "text": "On 25 and 26 December, intruders accessed names, dates of birth, NRIC numbers, email addresses and company addresses through SONAR. Businesses and their employees use the platform to file reports, including suspicious transaction reports.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "heading": "What police did next",
+          "text": "Police said they had fixed the configuration error and all police online services continued to work normally. On 30 December they said they were contacting affected people by email and SMS.",
+          "refs": [
+            1
+          ]
+        }
+      ],
+      "evidence": "42ed9868340e4acd1bfcff6ef102ff6a25bd5ab67988b7c04d87a26886a0112e",
+      "groups": {
+        "Drivers whose licence details and driving records intruders accessed": {
+          "label": "Drivers with records on EDDIES",
+          "why": "A caller could use a driver’s identity number, date of birth and licence details to make a false claim about a driving offence sound convincing."
+        },
+        "People whose identity details and email and company addresses intruders accessed": {
+          "label": "People with contact details on SONAR",
+          "why": "Someone who knows a person’s name, NRIC number, date of birth and company address could send a convincing email pretending to be a colleague or an official."
+        }
+      }
+    },
+    "revision": "1087e16384009fde8bec60f50d2728d5719cc25b46f2854777642767eb32abb7"
   }
 }

@@ -607,5 +607,16 @@
       "https://mtalvernia.sg/news/update-on-it-security-incident/",
       "https://www.channelnewsasia.com/singapore/mount-alvernia-hospital-data-breach-patient-records-6739411"
     ]
+  },
+  "SG-0085": {
+    "reviewed": "2026-12-31",
+    "stage": "Contact confirmed",
+    "who": "Police said they were contacting people whose data intruders accessed through EDDIES or SONAR by email and SMS.",
+    "what": "Both services exposed names, dates of birth and identity numbers. EDDIES also exposed driving records and licence details. SONAR exposed email and company addresses.",
+    "action": "A caller who knows your personal details may still be an impersonator. Check suspicious calls or messages with ScamShield.",
+    "help": "Call the 24-hour ScamShield helpline on 1799 if you are unsure.",
+    "sources": [
+      "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices"
+    ]
   }
 }

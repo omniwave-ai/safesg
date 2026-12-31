@@ -19226,5 +19226,39 @@
         "locator": "CNA account of the hospital’s response and the effect on patient care"
       }
     ]
+  },
+  "SG-0085": {
+    "revision": "1087e16384009fde8bec60f50d2728d5719cc25b46f2854777642767eb32abb7",
+    "uuid": "e59b6940-4787-45fc-9ebe-b13000bc30b3",
+    "facts": [
+      {
+        "kind": "signal",
+        "heading": "How police spotted the access",
+        "locator": "Police statement, opening paragraph and findings on the vendor",
+        "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+        "text": "Police detected an unusually high number of requests on 26 December 2026 and stopped them. They traced the access to a configuration error by the vendor that managed both services."
+      },
+      {
+        "kind": "finding",
+        "heading": "Driving records on EDDIES",
+        "locator": "Police statement, EDDIES entry",
+        "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+        "text": "On 5 October and 3, 25 and 26 December 2026, intruders used EDDIES to access names, NRIC or FIN numbers, dates of birth, licence status, licence classes, expiry dates and records of suspensions, disqualifications and revocations."
+      },
+      {
+        "kind": "finding",
+        "heading": "Contact details on SONAR",
+        "locator": "Police statement, SONAR entry and footnote 2",
+        "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+        "text": "On 25 and 26 December, intruders accessed names, dates of birth, NRIC numbers, email addresses and company addresses through SONAR. Businesses and their employees use the platform to file reports, including suspicious transaction reports."
+      },
+      {
+        "kind": "response",
+        "heading": "What police did next",
+        "locator": "Police statement, remediation and contact with affected people",
+        "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices",
+        "text": "Police said they had fixed the configuration error and all police online services continued to work normally. On 30 December they said they were contacting affected people by email and SMS."
+      }
+    ]
   }
 }
