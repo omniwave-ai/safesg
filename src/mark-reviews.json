@@ -133,10 +133,10 @@
     "reason": "The tansitoh.com.sg archive predates the incident by 16 years. No separate 2024 TSA Recruitment Consultants mark was verified."
   },
   "Singapore Police Force": {
-    "pending_since": "2026-12-31",
+    "reviewed": "2026-12-31",
     "incidents": [
       "SG-0085"
     ],
-    "reason": "The automatic check could not confirm an official logo for this case."
+    "reason": "The official crest was located. SPF requires prior written permission for reuse under https://www.police.gov.sg/terms-of-use. Use the established SPF abbreviation."
   }
 }

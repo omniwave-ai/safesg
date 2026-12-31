@@ -76,3 +76,42 @@ class Discovery(unittest.TestCase):
             with self.assertRaises(ValueError):
                 marks.fetch("https://example.sg/", 1024)
             connect.assert_not_called()
+
+    def test_named_issuer_uses_versioned_artwork_before_search(self):
+        ref = "https://www.example.sg/news/statement"
+        asset = "https://www.example.sg/logo.png?sfvrsn=a4fe0d94_1"
+        reads = []
+        def get(url, limit):
+            reads.append(url)
+            if url == "https://www.example.sg/":
+                return "text/html", PAGE.replace(b"/icon.png", asset.encode())
+            return "image/png", ICON
+        def ask(prompt, fields, images):
+            self.assertNotIn(ref, prompt)
+            self.assertEqual(images, [ICON])
+            return {"index": 0, "organisation": "Example Company", "reason": "Clear mark"}
+        result = marks.lookup("Example Company", "Retail", [ref], get, ask)
+        self.assertEqual(reads, ["https://www.example.sg/", asset])
+        self.assertEqual(result["source"], asset)
+        self.assertEqual(result["reference"], ref)
+        self.assertEqual(result["status"], "matched")
+
+    def test_reject_unrelated_queries_even_on_a_verified_site(self):
+        for query in ("redirect=bad", "v=123&goto=other", "sfvrsn=a%20b", "sfvrsn=1#other"):
+            page = PAGE.replace(b"/icon.png", ("/icon.png?" + query).encode())
+            self.assertNotIn("image", self.discover(page=page))
+
+    def test_notice_on_a_file_host_still_tries_independent_search(self):
+        def get(url, limit):
+            if url == "https://files.example.sg/":
+                raise ValueError("No homepage")
+            if url == "https://association.sg/members":
+                return "text/html", REF
+            return ("text/html", PAGE) if url.endswith("/") else ("image/png", ICON)
+        def ask(prompt, fields, images=None):
+            self.assertNotIn("notice.pdf", prompt)
+            if not images:
+                return {"homepage":"https://example.sg/", "reference":"https://association.sg/members"}
+            return {"index":0, "organisation":"Example Company"}
+        result = marks.lookup("Example Company", "Retail", ["https://files.example.sg/notice.pdf"], get, ask)
+        self.assertEqual(result["status"], "matched")

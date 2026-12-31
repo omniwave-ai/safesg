@@ -73,13 +73,13 @@ export function discoveryPosition(rows, today) {
   return Math.max(3, count);
 }
 
-export function tickerMarkup(items, hosted, starter = false) {
+export function tickerMarkup(items, hosted) {
   if (!items.length) return "";
   const cards = items.map(({ day, type, title, id, source }, i) => {
     const href = id ? (hosted ? "/incidents/" : "#") + id : source;
     return `<a data-day="${esc(day)}" href="${esc(href)}"${i ? ' aria-hidden="true" tabindex="-1"' : ""}><b>${format(day, false)} · ${esc(type)}</b> <span>${esc(title)} →</span></a>`;
   });
-  return `<div class="ticker-slides" aria-live="off">${cards.join("")}</div>${items.length < 2 ? "" : `<div class="ticker-controls"${starter ? " inert" : ""}><small>1 / ${items.length}</small><button type="button" aria-label="Previous event">‹</button><button type="button" aria-label="Pause rotation">Ⅱ</button><button type="button" aria-label="Next event">›</button></div>`}`;
+  return `<div class="ticker-slides" aria-live="off">${cards.join("")}</div>`;
 }
 
 // The controller belongs to one mounted timeline. Dispose it on a route change.
@@ -96,92 +96,57 @@ export function bindTicker(node, records, release, offline) {
   let index = 0,
     timer,
     visible = false,
-    paused = motion.matches,
     hover = false,
+    focused = false,
     filtered = false;
-  let cards, buttons;
-  const render = () => {
+  let cards;
+
+  function render() {
     clearTimeout(timer);
     node.hidden = filtered || !cards.length;
-    if (!cards.length) return;
-    const stop = paused || hover || !visible || document.hidden || node.hidden;
     cards.forEach((card, i) => {
       card.setAttribute("aria-hidden", String(i !== index));
       card.tabIndex = i === index ? 0 : -1;
     });
-    if (!buttons.length) return;
-    node.querySelector("small").textContent = `${index + 1} / ${cards.length}`;
-    buttons[1].setAttribute(
-      "aria-label",
-      paused ? "Play rotation" : "Pause rotation",
-    );
-    buttons[1].textContent = paused ? "▶" : "Ⅱ";
-    cards[0].parentElement.setAttribute("aria-live", paused ? "polite" : "off");
-    if (!stop)
-      timer = setTimeout(() => {
-        index = (index + 1) % cards.length;
-        render();
-      }, 8000);
-  };
+    if (
+      cards.length < 2 || motion.matches || hover || focused ||
+      !visible || document.hidden || node.hidden
+    ) return;
+    timer = setTimeout(() => {
+      index = (index + 1) % cards.length;
+      render();
+    }, 8000);
+  }
   function bind() {
     cards = [...node.querySelectorAll("a")];
-    buttons = [...node.querySelectorAll("button")];
-    buttons.forEach(
-      (button, i) =>
-        (button.onclick = () => {
-          if (i === 1) {
-            paused = !paused;
-            hover = false;
-          } else {
-            index = (index + i - 1 + cards.length) % cards.length;
-            paused = true;
-          }
-          render();
-        }),
-    );
     index = 0;
+    focused = node.contains(document.activeElement);
     render();
   }
   bind();
-  node.addEventListener(
-    "mouseenter",
-    () => {
-      hover = true;
-      render();
-    },
-    options,
-  );
-  node.addEventListener(
-    "mouseleave",
-    () => {
-      hover = false;
-      render();
-    },
-    options,
-  );
-  node.addEventListener(
-    "focusin",
-    (e) => {
-      if (e.target === buttons[1] && !e.target.matches(":focus-visible"))
-        return;
-      paused = true;
-      render();
-    },
-    options,
-  );
+  // Keep the link stationary while someone is reading or activating it.
+  node.addEventListener("pointerenter", (event) => {
+    hover = event.pointerType === "mouse";
+    render();
+  }, options);
+  node.addEventListener("pointerleave", () => {
+    hover = false;
+    render();
+  }, options);
+  node.addEventListener("focusin", () => {
+    focused = true;
+    render();
+  }, options);
+  node.addEventListener("focusout", (event) => {
+    focused = node.contains(event.relatedTarget);
+    render();
+  }, options);
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     render();
   });
   observer.observe(node);
-  motion.addEventListener(
-    "change",
-    () => {
-      if (motion.matches) paused = true;
-      render();
-    },
-    options,
-  );
+  motion.addEventListener("change", render, options);
 
   function replace() {
     const items = remote

@@ -1036,6 +1036,12 @@ try {
       assert.deepEqual(await downloadedIDs("#export-view"), ["SG-0050"]);
       await p.click("#cite-view");
       await p.click(".all-files>summary");
+      // The button has a layout box before the opening panel stops clipping it.
+      await p.waitForFunction(() => {
+        const files = document.querySelector(".all-files[open]");
+        return files && files.getBoundingClientRect().bottom >=
+          files.querySelector("#dexport-ratings").getBoundingClientRect().bottom;
+      });
       assert.deepEqual(await downloadedIDs("#dexport-ratings"), [
         "SG-0050",
         "SG-0050",

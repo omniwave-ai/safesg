@@ -1,5 +1,5 @@
 import { checkNewGuidance } from "./guidance.mjs";
-import { verifyMarks } from "./verify-marks.mjs";
+import { pendingMarkRetry, verifyMarks } from "./verify-marks.mjs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { records, release, mergedRecords, merges } from "./load.mjs";
@@ -147,11 +147,16 @@ if (strict) {
     );
     const oldReviews = prior("src/mark-reviews.json", {});
     const reviewsByName = read("src/mark-reviews.json");
+    const retry = pendingMarkRetry(records, oldReviews, oldBrands, release.version);
+    const recovered = (name) =>
+      retry?.organisation === name && !reviewsByName[name] &&
+      brands[name]?.verifiedSite === true && brands[name].incident === retry.id &&
+      brands[name].reviewed === release.version.slice(0, 10) && !brands[name].variants;
     for (const name of new Set([
       ...Object.keys(oldReviews),
       ...Object.keys(reviewsByName),
     ]))
-      if (!touched.some((r) => r.organisation === name))
+      if (!recovered(name) && !touched.some((r) => r.organisation === name))
         assert.deepEqual(
           reviewsByName[name],
           oldReviews[name],
@@ -172,7 +177,7 @@ if (strict) {
       assert.deepEqual(brands[name], brand, "Changed icon " + name);
     for (const name of Object.keys(brands))
       assert(
-        Object.hasOwn(oldBrands, name) ||
+        Object.hasOwn(oldBrands, name) || recovered(name) ||
           touched.some((r) => r.organisation === name),
         "Unrelated icon " + name,
       );
@@ -191,9 +196,9 @@ if (strict) {
     // Only the trusted release path does online lookup, after the evidence
     // and change scope checks. CI and standalone builds stay offline.
     if (intake) {
-      if (added.length) {
+      if (added.length || retry) {
         const { reviewNewMarks } = await import("./mark-intake.mjs");
-        await reviewNewMarks(records, added, release.version);
+        await reviewNewMarks(records, retry ? [...added, retry] : added, release.version);
       } else await verifyMarks(records);
     }
   } else checkCorrections(previous, records, release.version, files);

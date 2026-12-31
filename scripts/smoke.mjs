@@ -59,7 +59,8 @@ try {
     "Ticker edition does not match the live register");
   if (Array.isArray(ticker.items)) {
     report.ticker = ticker.items.length;
-    const markup = tickerMarkup(ticker.items, true, true);
+    const markup = tickerMarkup(ticker.items, true);
+    check(!html.includes('class="ticker-controls"'), "Outdated ticker controls");
     check(markup ? html.includes(markup) : !html.includes('class="ticker-slides"'),
       "Homepage and ticker feed disagree");
   }

@@ -9,11 +9,7 @@ body .recent-ticker {
   background: #edf3f8;
   border-left: 3px solid var(--series);
   margin: 22px 0 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 12px;
-  padding: 4px 8px 4px 16px;
+  padding: 4px 16px;
 }
 .ticker-slides {
   display: grid;
@@ -32,46 +28,13 @@ body #content .ticker-slides a {
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.ticker-slides [aria-hidden="true"],
-.ticker-controls[inert] {
+.ticker-slides [aria-hidden="true"] {
   visibility: hidden;
 }
 .ticker-slides b {
   font-size: 13px;
   color: var(--series);
   white-space: nowrap;
-}
-.ticker-controls {
-  display: flex;
-  align-items: center;
-  gap: 1px;
-}
-.ticker-controls small {
-  font: 13px/1.2 monospace;
-  color: #47566d;
-  padding-right: 14px;
-  white-space: nowrap;
-}
-body #content .ticker-controls button {
-  width: 44px;
-  min-height: 44px;
-  padding: 0;
-  margin: 0;
-  font:
-    26px/1 Arial,
-    sans-serif;
-  display: grid;
-  place-items: center;
-  border: 0;
-  color: var(--series);
-  background: transparent;
-  box-shadow: none;
-}
-body #content .ticker-controls button:nth-of-type(2) {
-  font-size: 16px;
-}
-body #content .ticker-controls button:hover {
-  background: #d9e5f0;
 }
 body #content .news-roll .follow-search {
   display: block;
@@ -109,9 +72,7 @@ body #content .ticker-slides a:is(:hover, :focus-visible) span {
   }
   body .recent-ticker {
     margin-top: 6px;
-    padding: 0 10px 7px;
-    display: block;
-    position: relative;
+    padding: 9px 12px;
   }
   body #content .ticker-slides a {
     display: block;
@@ -119,28 +80,13 @@ body #content .ticker-slides a:is(:hover, :focus-visible) span {
     line-height: 1.33;
   }
   .ticker-slides b {
-    display: flex;
-    align-items: center;
-    height: 44px;
+    display: block;
+    margin-bottom: 4px;
     font-size: 12px;
-  }
-  .ticker-controls {
-    position: absolute;
-    top: 0;
-    right: 0;
-  }
-  .ticker-controls small {
-    font-size: 12px;
-    padding-right: 10px;
   }
   body[data-view="register"] #content:has(.timeline-heading) .timeline-heading {
     padding-top: 8px;
     margin: 2px 0 4px;
-  }
-}
-@media (max-width: 365px) {
-  .ticker-controls small {
-    display: none;
   }
 }
 body

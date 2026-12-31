@@ -8,6 +8,23 @@ export function needsMarkReview(entry, ids) {
   return !entry?.reviewed || ids.some((id) => !entry.incidents.includes(id));
 }
 
+// Retry one pending recent case per verified edition. Selection is stable
+// across repeated release checks even after the pending entry is removed.
+export function pendingMarkRetry(records, reviews, library, edition) {
+  const day = Date.parse(edition.slice(0, 10));
+  const eligible = records.filter(r => {
+    const entry = reviews[r.organisation];
+    if (!entry?.pending_since || entry.reviewed || library[r.organisation] ||
+        entry.incidents.length !== 1 || entry.incidents[0] !== r.id ||
+        r.organisation === "Singapore Police Force") return false;
+    const age = (day - Date.parse(r.occurred || r.disclosed?.slice(0, 10))) / 86400000;
+    return age >= 0 && age <= 365;
+  });
+  if (!eligible.length) return;
+  const slot = Math.floor(day / 86400000) + Number(edition.split(".")[1] || 0);
+  return eligible[slot % eligible.length];
+}
+
 // Review identity and provenance editorially. Validate the actual local artwork offline.
 export async function verifyMarks(
   records,

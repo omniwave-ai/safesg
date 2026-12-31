@@ -10,7 +10,7 @@ function search({ organisation, sector, sources }) {
   // Only a named first-party publisher can establish a domain directly.
   const confirmed = sources
     .filter((s) => s.publisher === organisation)
-    .map((s) => site(s.url));
+    .map((s) => s.url);
   return JSON.parse(
     execFileSync("python3", ["-B", "collectors/organisation_mark.py"], {
       input: JSON.stringify({ organisation, sector, confirmed }),
@@ -20,14 +20,15 @@ function search({ organisation, sector, sources }) {
   );
 }
 const site = (url) => new URL(url).hostname.replace(/^www\./, "");
-async function artwork(candidate, library, day) {
+async function artwork(candidate, library, day, record) {
   const { page, source, reference, image } = candidate;
   if (
     ![page, source, reference].every(
       (v) => typeof v === "string" && v.startsWith("https://"),
     ) ||
     site(page) !== site(source) ||
-    site(reference) === site(page) ||
+    (site(reference) === site(page) &&
+      !record.sources?.some(s => s.publisher === record.organisation && s.url === reference)) ||
     !new URL(source).pathname.toLowerCase().endsWith(".png")
   )
     return;
@@ -113,7 +114,11 @@ export async function checkAdditions(
     let result, mark;
     const day = edition.slice(0, 10);
     try {
-      result = await lookup(r);
+      // SPF requires written permission for its crest. Do not treat a
+      // successful download as permission to republish it.
+      result = name === "Singapore Police Force"
+        ? { status: "restricted-artwork", reference: "https://www.police.gov.sg/terms-of-use" }
+        : await lookup(r);
       if (result.status === "matched") {
         // A present-day site alone cannot vouch for earlier identities.
         const anchor = r.occurred || r.disclosed?.slice(0, 10);
@@ -128,7 +133,7 @@ export async function checkAdditions(
         )
           result.status = "needs-historical-review";
         else {
-          mark = await artwork(result, library, day);
+          mark = await artwork(result, library, day, r);
           if (mark) {
             mark.incident = id;
             mark.verifiedSite = true;
@@ -136,12 +141,12 @@ export async function checkAdditions(
           } else result.status = "unsuitable-artwork";
         }
       }
-    } catch {
+    } catch (e) {
       mark = undefined;
-      result = { status: "lookup-unavailable" };
+      result = { status: "lookup-unavailable", error: e.code || e.name };
     }
-    const { status, reference, page, source, candidates } = result;
-    receipts[id] = { key, status, reference, page, source, candidates };
+    const { status, reference, page, source, candidates, error } = result;
+    receipts[id] = { key, status, reference, page, source, candidates, error };
     if (manual) continue;
     if (mark) {
       library[name] = mark;

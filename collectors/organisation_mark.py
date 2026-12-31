@@ -246,18 +246,37 @@ def corroborates(reference, site, name, get):
 
 def lookup(organisation, sector, confirmed=(), get=fetch, ask=model):
     details = dict(organisation=organisation, sector=sector)
-    pending = {"status": "unconfirmed-site"}
+    # Use the identity already established by the verified first-party
+    # notice. Only the homepage goes to the image check. Some issuers host
+    # PDFs separately, so keep the independent domain search as a fallback.
+    if confirmed:
+        try:
+            ref = confirmed[0]
+            origin(ref)
+            page = "https://" + urlsplit(ref).hostname + "/"
+            match = inspect_site(organisation, sector, page, ref, True, get, ask)
+            if match["status"] in ("matched", "unconfirmed-image"):
+                return match
+        except (OSError, ValueError, http.client.HTTPException):
+            pass
     result = ask(SEARCH + json.dumps(details), {"homepage": TEXT, "reference": TEXT})
     page, ref = result["homepage"], result["reference"]
     if not page or not ref:
-        return pending
+        return {"status": "unconfirmed-site"}
     site = origin(page)
     if (
         page != "https://" + urlsplit(page).hostname + "/"
         or origin(ref) == site
         or origin(ref).endswith("." + site)
     ):
-        return pending
+        return {"status": "unconfirmed-site"}
+    return inspect_site(organisation, sector, page, ref, False, get, ask)
+
+
+def inspect_site(organisation, sector, page, ref, confirmed, get, ask):
+    site = origin(page)
+    details = dict(organisation=organisation, sector=sector)
+    pending = {}
     pending.update(page=page, reference=ref, status="unconfirmed-identity")
     for _ in range(3):
         if origin(page) != site:
@@ -273,7 +292,7 @@ def lookup(organisation, sector, confirmed=(), get=fetch, ask=model):
     name = norm(organisation)
     if len(name) < 3 or not title_match(organisation, html.names):
         return pending
-    if site not in confirmed and not corroborates(ref, site, name, get):
+    if not confirmed and not corroborates(ref, site, name, get):
         return pending
     pending.update(page=page, status="no-usable-image")
     candidates = {}
@@ -308,7 +327,7 @@ def lookup(organisation, sector, confirmed=(), get=fetch, ask=model):
             break
         try:
             if origin(source) != site or not re.fullmatch(
-                r"(?:v(?:er)?=)?[.0-9-]*", urlsplit(source).query
+                r"(?:[.0-9-]*|(?:v|ver|sfvrsn)=[A-Za-z0-9_.-]{1,64})", urlsplit(source).query
             ):
                 continue
             seen.add(source)

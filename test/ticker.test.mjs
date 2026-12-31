@@ -32,6 +32,11 @@ test("The three-date strip includes new reports and real follow-ups once in both
   assert.deepEqual(reports(examples, "2026-12-31"), events.slice(0, 3));
   assert.deepEqual(reports(examples, "2027-01-01"), []);
   assert.equal(tickerMarkup([], true), "");
+  for (const hosted of [true, false]) {
+    const markup = tickerMarkup(events, hosted);
+    assert.doesNotMatch(markup, /<button|<small|ticker-controls|rotation|1 \/ \d/);
+    assert.equal(markup.match(/<a /g).length, events.length);
+  }
   assert.doesNotMatch(
     tickerMarkup(events.slice(0, 1), true),
     /button|rotation/,

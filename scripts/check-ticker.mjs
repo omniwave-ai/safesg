@@ -13,14 +13,14 @@ const time = (day, at = "12:00:00") => new Date(day + "T" + at + "+08:00");
 const fixture = recentEvents(records, local);
 const snapshot = JSON.parse(fs.readFileSync("dist/recent-events.json"));
 const errors = [];
-async function journey(browser, width, manual) {
+async function journey(browser, width, reduced) {
   const mobile = width <= 760;
   const p = await browser.newPage({
     viewport: { width, height: 900 },
     hasTouch: mobile,
     isMobile: mobile,
     timezoneId: "Asia/Singapore",
-    reducedMotion: manual ? "reduce" : "no-preference",
+    reducedMotion: reduced ? "reduce" : "no-preference",
   });
   p.setDefaultTimeout(5000);
   p.on("pageerror", (e) => errors.push(String(e)));
@@ -75,48 +75,39 @@ async function journey(browser, width, manual) {
   const path = (i) => fixture[i].id ? "/incidents/" + fixture[i].id : fixture[i].source;
   assert.equal(await current(), path(0));
   assert.equal(await tick.locator("a[tabindex='0']").count(), 1);
-  assert.equal(await tick.getByRole("button").count(), 3);
-  for (const b of await tick.locator("button").all()) {
-    const box = await b.boundingBox();
-    assert(
-      box.height >= 44 &&
-        box.width >= 44 &&
-        box.x >= 0 &&
-        box.x + box.width <= width,
-      JSON.stringify(box),
-    );
-  }
+  assert.equal(await tick.locator("button, small, .ticker-controls").count(), 0);
+  assert.equal(await tick.getByRole("link").count(), 1);
   await p.clock.runFor(7990);
   assert.equal(await current(), path(0));
   await p.clock.runFor(100);
-  assert.equal(await current(), path(manual ? 0 : 1));
-  if (!manual) {
-    if (!mobile) {
-      await tick.hover();
-      await p.clock.runFor(9000);
-      assert.equal(await current(), path(1));
-      await p.mouse.move(0, 0);
-    }
-    await action('[aria-label="Pause rotation"]');
+  assert.equal(await current(), path(reduced ? 0 : 1));
+  if (reduced) {
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await p.waitForTimeout(100);
+    await p.clock.runFor(8100);
+    assert.equal(await current(), path(1));
+  }
+  if (!mobile) {
+    await tick.hover();
     await p.clock.runFor(9000);
     assert.equal(await current(), path(1));
-    await action('[aria-label="Previous event"]');
+    await p.mouse.move(0, 0);
   }
-  await action('[aria-label="Previous event"]');
-  assert.equal(await current(), path(fixture.length - 1));
-  for (let i = 0; i < fixture.length; i++) {
-    await action('[aria-label="Next event"]');
-    assert.equal(await current(), path(i));
+  await active.focus();
+  await p.clock.runFor(9000);
+  assert.equal(await current(), path(1));
+  await active.blur();
+  for (let i = 2; i <= fixture.length + 1; i++) {
+    await p.clock.fastForward(8050);
+    assert.equal(await current(), path(i % fixture.length));
+    assert.equal(await tick.getByRole("link").count(), 1);
     assert.equal(await position(), first);
     await fit();
   }
-  await action('[aria-label="Play rotation"]');
-  await p.clock.runFor(8100);
-  assert.equal(await current(), path(0));
-  await active.focus();
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  await p.waitForTimeout(100);
   await p.clock.runFor(9000);
-  assert.equal(await current(), path(0));
-  assert(await tick.locator('[aria-label="Play rotation"]').isVisible());
+  assert.equal(await current(), path(1));
   await p.fill("#q", "Singapore Pools");
   assert(await tick.isHidden());
   await action("[data-feed=updates]");
@@ -164,7 +155,7 @@ async function journey(browser, width, manual) {
   console.log(
     browser.browserType().name(),
     width,
-    manual ? "reduced" : "automatic",
+    reduced ? "reduced" : "automatic",
     "passed",
   );
 }

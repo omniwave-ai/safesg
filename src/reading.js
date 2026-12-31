@@ -24,9 +24,11 @@ export function brand(r, { eager = false, library = icons } = {}) {
   const name = r.organisation;
   const mark = markFor(library, name, r.id);
   if (!mark && r.id) {
-    const initials = name.replace(/^The /i, "").match(/[\p{L}\p{N}]+/gu)
-      ?.slice(0, 2).map(word => Array.from(word)[0]).join("").toUpperCase();
-    return `<span class="brand initials" aria-hidden="true">${esc(initials || "·")}</span>`;
+    const words = name.replace(/^The /i, "").match(/[\p{L}\p{N}]+/gu) || [];
+    const initials = words.map(word => Array.from(word)[0]).join("").toUpperCase();
+    const label = initials.length === 3 && r.related?.includes(initials)
+      ? initials : Array.from(initials).slice(0, 2).join("");
+    return `<span class="brand initials" aria-hidden="true">${esc(label || "·")}</span>`;
   }
   return mark
     ? `<span class="brand official${mark.dark ? " reversed" : ""}" aria-hidden="true"><img width="30" height="30" loading="${eager || mark.icon.startsWith("data:") ? "eager" : "lazy"}" decoding="async" alt="" src="${esc(mark.icon)}"></span>`

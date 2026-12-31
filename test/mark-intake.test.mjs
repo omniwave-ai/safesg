@@ -3,7 +3,7 @@ import { markFor } from "../src/marks.js";
 import assert from "node:assert/strict";
 import { createCanvas } from "@napi-rs/canvas";
 import { checkAdditions } from "../scripts/mark-intake.mjs";
-import { needsMarkReview } from "../scripts/verify-marks.mjs";
+import { needsMarkReview, pendingMarkRetry } from "../scripts/verify-marks.mjs";
 const row = {
   id: "SG-9000",
   organisation: "Example Co",
@@ -110,4 +110,45 @@ test("Do not apply a modern logo to an older case, another company or a namesake
   function logoFixture() {
     return logo();
   }
+});
+
+test("A later verified edition can recover a pending first-party image", async () => {
+  const notice = "https://example.org/news/statement";
+  const r = {...row, sources: [{publisher: row.organisation, url: notice}]};
+  const art = {}, reviews = {}, receipts = {};
+  const next = "2026-12-31.1";
+  await checkAdditions([r], [r], day, art, reviews, receipts,
+    () => ({status: "lookup-unavailable", error: "TimeoutExpired"}));
+  assert.equal(receipts[r.id].error, "TimeoutExpired");
+  const retry = pendingMarkRetry([r], reviews, art, next);
+  assert.equal(retry, r);
+  assert.equal(pendingMarkRetry([r], reviews, art, "2028-01-01.1"), undefined);
+  await checkAdditions([r], [retry], next, art, reviews, receipts, () => ({
+    ...logo(), reference: notice, source: "https://example.org/icon.png?sfvrsn=a4fe0d94_1",
+  }));
+  assert.equal(art[r.organisation].incident, r.id);
+  assert.equal(art[r.organisation].verifiedSite, true);
+  assert.deepEqual(reviews, {});
+  assert.equal(pendingMarkRetry([r], reviews, art, next), undefined);
+});
+test("An arbitrary same-site reference cannot establish a publisher match", async () => {
+  const art = {}, reviews = {};
+  await checkAdditions([row], [row], day, art, reviews, {},
+    () => ({...logo(), reference:"https://example.org/unknown"}));
+  assert.deepEqual(art,{});
+  assert.ok(reviews[row.organisation].pending_since);
+});
+
+test("The SPF crest stays out of automatic intake and later retries", async () => {
+  const spf = { ...row, organisation: "Singapore Police Force" };
+  const art = {}, reviews = {}, receipts = {};
+  let attempted = false;
+  await checkAdditions([spf], [spf], day, art, reviews, receipts, () => {
+    attempted = true;
+    return logo();
+  });
+  assert.equal(attempted, false);
+  assert.equal(receipts[spf.id].status, "restricted-artwork");
+  assert.deepEqual(art, {});
+  assert.equal(pendingMarkRetry([spf], reviews, art, "2026-12-31.1"), undefined);
 });

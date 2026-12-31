@@ -133,3 +133,9 @@ test("Archived thumbnails can only refer to the same original Wix media", async 
     { source: "https://example.com/image.png", pageImage: "https://example.com/image.png/v1/thumb" },
   ]) await assert.rejects(check(changes));
 });
+
+test("Use a verified abbreviation for a restricted mark without guessing acronyms", () => {
+  const spf = records.find(r => r.id === "SG-0085");
+  assert.match(brand(spf, {library:{}}), /initials.*>SPF</);
+  assert.match(brand({...spf,related:[]}, {library:{}}), /initials.*>SP</);
+});
