@@ -18,8 +18,7 @@ export function analysisFeature(story) {
   const href = "analysis/" + story.slug + ".html";
   return `<section class="analysis-feature">
   <div class="story-date"><time datetime="${story.date}">${format(story.date)}</time></div>
-  <h2><a href="${href}">${esc(story.title)}</a></h2>
+  <h2><a href="${href}">${esc(story.title)} →</a></h2>
   <p>${esc(story.summary)}</p>
-  <a href="${href}">Read the analysis →</a>
   </section>`;
 }

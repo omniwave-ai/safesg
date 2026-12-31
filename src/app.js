@@ -5,6 +5,7 @@ import briefs from "../data/briefs.json" with { type: "json" };
 import { chartCSV } from "./chart-export.js";
 import { installHarm } from "./harm-label.js";
 import { origin, pagesMeta, guide, incidentTitle } from "./pages.js";
+import { bindTicker, bindFollowups, discoveryPosition, recentEvents } from "./ticker.js";
 import { singaporeDay } from "./advisories.js";
 import { catalogue } from "./catalogue.js";
 import { batches, batchSize, cancelPreload } from "./batches.js";
@@ -21,21 +22,20 @@ import {
 import { mountExplorer } from "./explorer.js";
 import { bindSuggestions, nameIndex } from "./timeline-search.js";
 import { matchNames } from "./organisation.js";
-import { noticesPage, noticeData } from "./notices.js";
+import { noticesPage, noticeData, noticeLabel, originalNotice } from "./notices.js";
 import {
   brand,
   searchBox,
   resetButton,
   caption,
   orders,
-  highlights,
+
   orderRows,
 } from "./reading.js";
 import { impactPage, methodology } from "./impact-view.js";
 import { scanIntervalHours } from "./scanner.js";
 import { healthHTML, timingSection, effectSection } from "./insights.js";
 import { intervals } from "./claims.js";
-import { animate } from "motion/mini";
 import {
   compactName,
   countLabel,
@@ -65,6 +65,7 @@ const store = catalogue(payload);
 const { through } = release,
   content = $("content"),
   end = format(through);
+let ticker;
 const recentDay = () =>
   location.protocol === "file:"
     ? release.updates_through || through
@@ -107,9 +108,13 @@ const outcomes = [
   "No PDPA breach found",
 ];
 const all = (mode) => select(records, through, { mode });
-const move = (el, frames, duration = 0.22) => {
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-    animate(el, frames, { duration, ease: [0.22, 1, 0.36, 1] });
+// Both effects settle on the base style. No inline commit is needed when
+// switching to Follow-ups hides an animating result or chart.
+const move = (el, frames, duration) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const node of typeof el === "string" ? content.querySelectorAll(el) : [el]) {
+    node.animate?.(frames, { duration, easing: "cubic-bezier(.22,1,.36,1)" });
+  }
 };
 const pack = (page, obj = {}) => {
   const params = new URLSearchParams(
@@ -368,7 +373,7 @@ function article(page, p) {
           .slice(0, 5)
           .map(
             (r) =>
-              `<a href="${esc(pack(r.id, { from: "notices", q }))}">${brand(r)}<span>${esc(r.organisation)} · ${r.disclosed ? "Disclosed" : "PDPC"} ${format(dayOf(r, "listed"))}<small>${relatedMatch(r, q)}${esc(caption(r))}</small></span></a>`,
+              `<a href="${esc(pack(r.id, { from: "notices", q }))}">${brand(r)}<span>${esc(r.organisation)} · ${r.disclosed ? "Disclosed" : "PDPC"} ${format(dayOf(r, "listed"))}<small>${relatedMatch(r, q)}${esc(caption(r))} · ${esc(noticeLabel(r))}</small></span></a>${originalNotice(r)}`,
           )
           .join("") +
         (list.length > 5
@@ -592,13 +597,13 @@ content.addEventListener("click", (event) => {
     !event.altKey
   )
     resultTarget = more.hash;
-  const row = event.target.closest(returnLinks + ", .followups a");
+  const row = event.target.closest(returnLinks + ", .ticker-slides a");
   if (row && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
     returnTo = {
       url: location.hash,
       id: row.getAttribute("href"),
-      selector: row.closest(".followups")
-        ? ".followups a"
+      selector: row.closest(".ticker-slides")
+        ? ".ticker-slides a"
         : row.matches(".notice-row")
           ? ".notice-row"
           : row.closest(".safety-note")
@@ -651,7 +656,7 @@ function present(page, p, r) {
     else title(content.querySelector("h1").textContent);
   } else if (page === "impact") {
     title("Scope and impact");
-    impactPage(content, records, p, pack, saveFile, { release, download });
+    impactPage(content, records, p, pack, saveFile, { release, download, totals: payload.coverage });
   } else if (page === "archive") showArchive(p, resume);
   else if (r) showDetail(r, p);
   else if (Object.hasOwn(pages, page)) article(page, p);
@@ -759,11 +764,11 @@ function directory(page, p, resume) {
     pdpc: "PDPC publication date",
     occurred: "Incident date",
   };
-  const latest = patterns ? [] : highlights(records, recentDay());
+  const latest = patterns ? [] : recentEvents(records, recentDay());
   title(patterns ? "Patterns in the data" : "Singapore data breaches");
   const chartOpen = !!(bin || p.days || p.mode);
   const rangeButtons = `<div class="switch"><div class=seg role=group aria-label="${patterns ? "Group dates by" : "Date range"}">${ranges.map((h, i) => '<button class=period data-h="' + h + '">' + labels[i] + "</button>").join("")}</div></div>`;
-  content.innerHTML = `${heading(records, end, latest, patterns, undefined, !!payload.compact, false, payload.coverage)}
+  content.innerHTML = `${heading(records, end, latest, patterns, undefined, !!payload.compact, false)}
  ${patterns ? rangeButtons + '<div id="chart"></div>' : ""}
  <div class="tools filter-row">${patterns ? searchBox() : `<div class="search-field">${searchBox()}</div>
  <select id="range" aria-label="Date range">${periods.map((h,i) => `<option value="${h}">${periodsText[i]}</option>`).join("")}</select>`}
@@ -811,6 +816,11 @@ function directory(page, p, resume) {
     intro.querySelector(".overview").insertAdjacentHTML("afterend",localFinding(records,release)+'<h2 class="sg-explore">Explore the Singapore register</h2>');
     intro.querySelector("h1").insertAdjacentHTML("afterend",'<p class="sg-deck">What became public in Singapore, what information was involved and when it happened.</p>');
     intro.append(intro.querySelector(".overview"),content.querySelector(".tools"),chips,$("earlier"));
+  }
+  if (!patterns) {
+    ticker = bindTicker(content.querySelector(".recent-ticker"), records, release, location.protocol === "file:");
+    const news = content.querySelector(".bulletin");
+    if (news) bindFollowups(news, records, q);
   }
   q.value = p.q || "";
   const namesByKey = patterns ? null : nameIndex(records);
@@ -873,7 +883,7 @@ function directory(page, p, resume) {
     breakdown: patterns && rows.querySelector(".pattern-more")?.open ? "1" : null,
   });
   function sync() {
-    content.querySelectorAll('.followups a[href^="#"]').forEach((link) => {
+    content.querySelectorAll('.ticker-slides a[href^="#"]').forEach((link) => {
       link.href = pack(link.hash.slice(1).split("?")[0], params());
     });
     const url = pack(page, params());
@@ -901,8 +911,22 @@ function directory(page, p, resume) {
       listed = mode === "listed",
       pdpc = mode === "pdpc",
       occurred = mode === "occurred";
+    const plain =
+      !patterns &&
+      listed &&
+      period === defaultPeriod &&
+      sort === "newest" &&
+      !bin &&
+      !sector.value &&
+      !state.value &&
+      !field.value &&
+      !q.value.trim();
+    ticker?.filter(!plain);
     if (patterns) {
-      const total = records.filter((row) => dayOf(row, mode)).length;
+      const feature = content.querySelector(".sg-finding");
+      if (feature) feature.hidden = !!(q.value.trim() || sector.value || state.value || field.value || mode !== "news");
+      const cohort = sector.value ? records.filter(row => row.sector === sector.value) : records;
+      const total = cohort.filter((row) => dayOf(row, mode)).length;
       const label = pdpc
         ? "a PDPC publication date"
         : occurred
@@ -911,8 +935,8 @@ function directory(page, p, resume) {
       intro.querySelector(".overview").innerHTML =
         total +
         " of " +
-        records.length +
-        " incidents have " +
+        cohort.length +
+        (sector.value ? " " + esc(sector.value) : "") + " incidents have " +
         label +
         '. <a href="#method">How we count</a>';
     }
@@ -1066,7 +1090,7 @@ function directory(page, p, resume) {
     });
     bindChartNavigation(chart);
     if (!q.value && !bin && chart.offsetHeight)
-      move(".bar", { scaleY: [0, 1] }, 0.32);
+      move(".bar", { transform: ["scaleY(0)", "scaleY(1)"] }, 320);
     const expanded = rows.querySelector(".pattern-more")?.open;
     rows.innerHTML = "";
     rows.dataset.total = visible.length;
@@ -1162,16 +1186,6 @@ function directory(page, p, resume) {
       rows.innerHTML = "<p>No matching incidents in this period.</p>";
     const ordered = orderRows(visible, mode, sort);
     const byMonth = ["newest", "oldest"].includes(sort);
-    const plain =
-      !patterns &&
-      listed &&
-      period === defaultPeriod &&
-      sort === "newest" &&
-      !bin &&
-      !sector.value &&
-      !state.value &&
-      !field.value &&
-      !q.value.trim();
     let last, section;
     batches(
       rows,
@@ -1222,10 +1236,10 @@ function directory(page, p, resume) {
       { automatic: true, older: canExtend ? seeOlder : null },
     );
     if (plain && ordered.length >= 3) {
-      const third = rows.querySelectorAll("a.item")[2];
-      third?.insertAdjacentHTML("afterend", exploreRegister(records, through, !payload.compact));
+      const after = rows.querySelectorAll("a.item")[discoveryPosition(ordered,recentDay()) - 1];
+      after?.insertAdjacentHTML("afterend", exploreRegister(records, through, !payload.compact));
     }
-    move(rows, { opacity: [0.55, 1] }, 0.14);
+    move(rows, { opacity: [0.55, 1] }, 140);
   }
   if ($("sort"))
     $("sort").onchange = () => {
@@ -1325,6 +1339,9 @@ function resetLoad() {
 }
 async function render(event) {
   resetLoad();
+  ticker?.dispose();
+  ticker = null;
+  content.classList.remove("show-followups");
   let [page, p] = parsed();
   const merged = merges.find((m) => m.id === page);
   if (merged) {

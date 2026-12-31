@@ -84,7 +84,7 @@ export function readingLinks(offline = false) {
   <nav class="pattern-reading" aria-label="Further reading">
   <div><h2><a href="${href("analysis")}">SafeSG Analysis</a></h2>
   <p>Latest · ${format(story.date)}</p><a href="${href("analysis/" + story.slug)}">${esc(story.title)} →</a></div>
-  <div><h2><a href="${href("quarterly")}">SafeSG Quarterly</a></h2><p>One investigation every three months.</p>
+  <div><h2>SafeSG Quarterly</h2><p>One investigation every three months.</p>
   <a href="${href("quarterly")}">Preview the newsletter and subscribe →</a></div>
   </nav>`;
 }

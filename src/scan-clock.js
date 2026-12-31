@@ -1,7 +1,4 @@
 import "./citation-copy.js";
-import { refreshRecent } from "./recent.js";
-import { recentDays } from "./reading.js";
-import { shift } from "./model.js";
 import { singaporeDay } from "./advisories.js";
 import { scanIntervalHours, scanStatus, scannerFooter } from "./scanner.js";
 
@@ -34,7 +31,7 @@ function refresh() {
     show("Some sources unavailable", "warning");
   else show("Scanner online", "online");
 }
-function apply({ site, scan }) {
+function apply({ site, scan, edition }) {
   const time = Date.parse(scan?.completed);
   if (
     site !== "SafeSG" ||
@@ -51,6 +48,10 @@ function apply({ site, scan }) {
     )
   )
     throw new Error("Invalid status");
+  if (typeof edition === "string" && window.safeSGEdition !== edition) {
+    window.safeSGEdition = edition;
+    window.dispatchEvent(new Event("safesg-edition"));
+  }
   const changed = scan.completed !== window.safeSGScan?.completed;
   if (changed) {
     const t = document.createElement("template");
@@ -134,11 +135,6 @@ if (!hosted) {
 // Also retire cards when an already-open tab crosses the review deadline.
 function retireAdvice() {
   const day = singaporeDay();
-  if (hosted) {
-    const first = shift(day, 1 - recentDays);
-    for (const block of document.querySelectorAll(".followups"))
-      refreshRecent(block, first, day);
-  }
   for (const card of document.querySelectorAll(".safety-note[data-until]")) {
     if (card.dataset.until < day) {
       const section = card.closest(".guidance-list");

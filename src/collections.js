@@ -23,7 +23,7 @@ const definitions = [
     audience: "healthcare teams",
     question:
       "If someone accessed a support account, which logs would show whether they opened a patient record?",
-    rule: "Includes records classified under Healthcare, including incidents involving staff. A sector label alone cannot tell us whose details were involved.",
+    rule: "Includes staff and patient records.",
   },
   {
     path: "/sectors/financial-services",
@@ -40,7 +40,7 @@ const definitions = [
     audience: "financial services teams",
     question:
       "Can you trace where advisers store copies of client documents after an application closes?",
-    rule: "Includes organisations classified under Finance. The records distinguish the loss of a device from confirmed access to its files.",
+    rule: "The records distinguish the loss of a device from confirmed access to its files.",
   },
   {
     path: "/sectors/education",
@@ -57,7 +57,7 @@ const definitions = [
     audience: "schools",
     question:
       "How would you count affected students if some use more than one device?",
-    rule: "Includes records classified under Education. A school and its service provider may appear together in a single record.",
+    rule: "A school and its service provider may appear together in a single record.",
   },
   {
     path: "/topics/ransomware",
@@ -74,7 +74,7 @@ const definitions = [
     audience: "incident responders",
     question:
       "What evidence would distinguish files that someone encrypted from files they also copied?",
-    rule: "Includes incidents classified as ransomware. Encryption alone does not establish that someone copied personal information.",
+    rule: "Encryption alone does not establish that someone copied personal information.",
   },
   {
     path: "/topics/vendor-breaches",
@@ -170,7 +170,7 @@ function archive(d, rows, vendors) {
   return `<h2 id="records">All ${rows.length} records</h2>
  ${
    groups.length > 1
-     ? `<p class="collection-note">Choose a period to see its records. Counts reflect public reporting and may change as we add sources.</p>
+     ? `<p class="collection-note">Jump to a ${d.path.startsWith("/year/") ? "month" : "year"}.</p>
  <div class="collection-jumps" role="group" aria-label="Records by period">${groups.map(({ key, label, items }) => `<a href="#period-${key}" aria-label="${label}, ${items.length} ${items.length === 1 ? "record" : "records"}"><span>${label}</span><b>${items.length}</b><i aria-hidden="true" style="width:${(100 * items.length) / peak}%"></i></a>`).join("")}</div>`
      : ""
  }
@@ -191,7 +191,7 @@ function comparison(d, rows, related) {
  <aside><a href="#records"><strong>${rows.length}</strong> incident records ↓</a>
  <p>${count} ${label}</p>
  ${related ? `<a href="${related.path}">${related.name} · ${related.count} shared ${related.count === 1 ? "record" : "records"} →</a>` : ""}
- <a href="/patterns${d.path.startsWith("/sectors/") ? "#patterns?mode=news&amp;days=0&amp;sector=" + encodeURIComponent(rows[0].sector) : ""}">Explore disclosure trends →</a></aside></div>`;
+ ${d.path.startsWith("/sectors/") ? `<a href="/patterns#patterns?mode=news&amp;days=0&amp;sector=${encodeURIComponent(rows[0].sector)}">Explore disclosure trends →</a>` : ""}</aside></div>`;
 }
 export function collections(records) {
   const vendors = new Map();

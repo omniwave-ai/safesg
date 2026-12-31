@@ -193,6 +193,14 @@ def publisher(url):
 # Reviewed headline changes. Preserve the observed URL in the evidence ledger.
 # The destination must still be a valid article on the same publisher.
 ARTICLE_MOVES = {
+    "https://www.straitstimes.com/singapore/ersonal-data-of-more-than-200-people-compromised-in-police-e-services-breach":
+        "https://www.straitstimes.com/singapore/personal-data-of-more-than-200-people-compromised-in-police-e-services-breach",
+    "https://www.businesstimes.com.sg/companies-markets/banking-finance/spore-banks-may-lower-transaction-limits-will-compensate-customers-cyberattack-related-losses-abs":
+        "https://www.businesstimes.com.sg/companies-markets/banking-finance/singapore-banks-may-lower-transaction-limits-will-compensate-cyberattack-linked-losses-abs",
+    "https://mothership.sg/2026/12/action-for-aids-ransom-demand-personal-data":
+        "https://mothership.sg/2026/12/action-for-aids-ransom-demand-personal-data/",
+    "https://www.businesstimes.com.sg/companies-markets/banking-finance/singapore-banks-take-additional-precautions-compensate-account-losses-amid-wave-cyberattacks-abs":
+        "https://www.businesstimes.com.sg/companies-markets/banking-finance/singapore-banks-may-lower-transaction-limits-will-compensate-cyberattack-linked-losses-abs",
     "https://www.businesstimes.com.sg/companies-markets/singapore-banks-take-additional-precautions-compensate-losses-amid-wave-cyberattacks-abs":
         "https://www.businesstimes.com.sg/companies-markets/banking-finance/singapore-banks-take-additional-precautions-compensate-losses-amid-wave-cyberattacks-abs",
     "https://www.businesstimes.com.sg/companies-markets/endowus-latest-be-hit-data-breach-wave-cyberattacks":

@@ -241,9 +241,11 @@ class ReviewedMoves(unittest.TestCase):
             self.assertEqual(direct.article_url(url), target)
             self.assertEqual(direct.publisher(url), direct.publisher(target))
             self.assertEqual(direct.article_url(target), target)
+            # Canonical URLs can differ by a trailing slash on the same page.
+            other = url if url.rstrip("/") != target.rstrip("/") else url + "-different"
             with self.assertRaisesRegex(ValueError, "unverified publisher"):
                 direct.story_dates(target, direct.BeautifulSoup(
-                    f'<link rel="canonical" href="{url}">', "html.parser"))
+                    f'<link rel="canonical" href="{other}">', "html.parser"))
         with self.assertRaisesRegex(ValueError, "redirect requires review"):
             direct.NoRedirect().redirect_request(None)
 

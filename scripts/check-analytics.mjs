@@ -94,7 +94,7 @@ try {
     await p.click('#rows .item[href*="SG-3225"]');
     await expectEvent("search_result_open");
     await p.waitForSelector(".story-intro");
-    assert.equal(await p.innerText(".sg-mail-strip strong"), "Know when the next breach happens");
+    assert.equal(await p.innerText(".sg-mail-strip strong"), "Get new SafeSG reports by email");
     await p.click(".sg-signup-alert");
     assert.equal(await p.inputValue('.sg-mail [name="source"]'), "Footer");
     await p.keyboard.press("Escape");

@@ -11,7 +11,7 @@ import { format, select, fourWeeks, shift } from "../src/model.js";
 import { prepareHarm } from "./harm-scores.mjs";
 import { batchSize } from "../src/batches.js";
 import { level as timelineScore } from "../src/selection.js";
-import { orderRows, highlights, recentDays } from "../src/reading.js";
+import { orderRows, highlights } from "../src/reading.js";
 
 prepareHarm(records);
 const html = fs.readFileSync("dist/index.html", "utf8");
@@ -353,8 +353,9 @@ try {
         .waitFor();
       await go("newsroom", 'a[href="#data?basis=pdpc"]');
     }
-    await go("about", ".resource-links");
-    for(const route of ["guide","notices","newsroom","research","contribute"]) assert(await p.isVisible(`.resource-links a[href="#${route}"]`));
+    await go("about", ".resource-page");
+    for(const route of ["method","contribute"]) assert.equal(await p.locator(`.resource-page a[href="#${route}"]`).count(),1);
+    assert.equal(await p.locator(".resource-page .sg-issue").count(),0);
     for (const section of ["research"]) {
       await go(section, ".metric-lines dd");
       const readable = await p
@@ -446,7 +447,7 @@ try {
     await p.clock.setFixedTime(new Date(release.through + "T23:59:00+08:00"));
     await p.goto(origin);
     await p.waitForSelector("#rows .item");
-    assert.equal(await p.locator(".followups").count(),0);
+    assert.equal(await p.locator(".ticker-slides a:visible").count(),Math.min(1,await p.locator(".ticker-slides a").count()));
     assert(await p.isHidden("#chart"));
     const firstStory=p.locator("#rows .item").first();
     await p.click(".compact-toggle");
@@ -476,7 +477,7 @@ try {
       "Search should precede the chart and results in reading and tab order",
     );
     await search.scrollIntoViewIfNeeded();
-    const top = await inputTop();
+    const top = await inputTop() - await p.locator(".recent-ticker").evaluate(el=>el.offsetHeight ? el.offsetHeight+parseFloat(getComputedStyle(el).marginTop) : 0);
     const firstLinks=await p.locator("#rows .item").evaluateAll(rows=>rows.map(r=>r.pathname));
     assert.equal(firstLinks.length,new Set(firstLinks).size);
     for(const x of highlights(records, release.through)) {
@@ -488,7 +489,8 @@ try {
     await search.fill("no-such-incident-xyz");
     assert.equal(await p.locator("#rows .item").count(), 0);
     assert.equal(await p.locator("#chart .day:enabled").count(), 0);
-    assert.equal(await inputTop(), top);
+    assert(await p.isHidden(".recent-ticker"));
+    assert(Math.abs(await inputTop()-top)<1,"Only the ticker collapses on empty results");
     assert(await search.evaluate((el) => el === document.activeElement));
     await p.click(".clear-empty");
     assert.equal(await search.inputValue(), "");

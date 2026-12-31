@@ -51,11 +51,17 @@ function revisionHistory(r, cite) {
       groups.set(key, { edition, reason, links: new Map() });
     groups.get(key).links.set(source, cite(source, "Revision"));
   }
-  const entries = [...groups.values()].map(
-    ({ edition, reason, links }) =>
-      `<li><b>Edition ${esc(edition)}</b><br>${esc(reason)}<div class="revision-links">${[...links.values()].join("")}</div></li>`,
-  );
-  return `<section class="revisions"><h3>Changes to this record (${entries.length})</h3><ul>${entries.join("")}</ul></section>`;
+  const entries = [...groups.values()];
+  const line = ({edition,reason,links}) => {
+    const text = reason.replace("Independent review is pending.", "Independent review was pending in this edition.");
+    return `<li><b>Edition ${esc(edition)}</b><br>${esc(text)}<div class="revision-links">${[...links.values()].join("")}</div></li>`;
+  };
+  const routine = /^(Added a provisional impact profile|The source does not establish a geographic breakdown|Coded the data types|Recomputed the provisional assessment|Reconciled evidence of access)/;
+  const earlier = entries.filter(e => routine.test(e.reason));
+  const changes = entries.filter(e => !routine.test(e.reason));
+  return `<section class="revisions"><h3>Changes to this record (${entries.length})</h3>
+    ${changes.length ? `<ul>${changes.map(line).join("")}</ul>` : ""}
+    ${earlier.length ? `<details><summary>Earlier changes by edition</summary><ul>${earlier.map(line).join("")}</ul></details>` : ""}</section>`;
 }
 function sourceDates(r, citation) {
   if (!citation) return "";
@@ -107,9 +113,7 @@ export function locationText(locations) {
 export function detail(r, edition, records = [], citations = [], note = null, marks) {
   if (note && note.uuid !== r.uuid) note = null;
   const historyCount = records.filter((row) => row.organisation === r.organisation).length;
-  const historyLabel = historyCount > 1
-    ? `See ${historyCount === 2 ? "both" : "all " + historyCount} ${esc(r.organisation)} incidents`
-    : `View ${esc(r.organisation)}’s incident history`;
+  const historyLabel = historyCount > 1 ? ` · ${historyCount} incidents` : "";
   const g = r.regulatory;
   const possible =
     r.status === "Reported" && r.profile?.exposure === "Possible exposure";
@@ -120,6 +124,8 @@ export function detail(r, edition, records = [], citations = [], note = null, ma
     return ` <a class="cite" href="${esc(url)}" data-source="${n + 1}" aria-label="${esc(field)} evidence, source ${n + 1}, ${publisher}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   };
   const reader = editorial(r).reader;
+  const dates = chronology(r,cite);
+  const warning = editorial(r).uncertainty && !/\b(?:may have|might have|could have)\b/i.test(headline(r));
   const references = (ids, field) => ids.map(i=>cite(r.sources[i-1].url,field)).join("");
   const account = reader ? `<section class="case-notes">${reader.sections.map(s=>
     `<h2>${esc(s.heading)}</h2><p>${esc(s.text)}${references(s.refs,s.heading)}</p>`).join("")}</section>`
@@ -168,21 +174,19 @@ export function detail(r, edition, records = [], citations = [], note = null, ma
     .join("");
   return `<div class="case-cover">
 
- <div class="identity"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}">${brand(r)}${esc(r.organisation)} →</a>${listed ? `<time datetime="${esc(listed)}">${r.disclosed ? "Disclosed" : g.outcome === "Voluntary undertaking" ? "PDPC undertaking published" : "PDPC decision published"} ${format(listed)}</time>` : ""}</div>
- ${editorial(r).uncertainty ? '<p class="uncertain">'+esc(editorial(r).uncertainty)+'</p>' : ""}
+ <div class="identity"><a class=org-link href="#organisations?id=${r.id}" aria-label="View organisation history for ${esc(r.organisation)}${historyLabel}">${brand(r)}${esc(r.organisation)}${historyLabel} →</a>${listed ? `<time datetime="${esc(listed)}">${r.disclosed ? "Disclosed" : g.outcome === "Voluntary undertaking" ? "PDPC undertaking published" : "PDPC decision published"} ${format(listed)}</time>` : ""}</div>
+ ${warning ? '<p class="uncertain">'+esc(editorial(r).uncertainty)+'</p>' : ""}
  <h1>${esc(headline(r))}</h1>
  ${audience ? `<p class="audience">${esc(audience)}</p>` : ""}
  <p class=lead>${esc(editorial(r).lead || incidentLead(r, incidentIntro(r)))}${reader?references(reader.leadRefs,"Lead"):""}</p>
  </div>
  ${followup(r,cite)}
- ${editorial(r).advice ? `<aside class="reader-action"><b>What you can do</b><p>${esc(editorial(r).advice)} <a href="#guide">See the breach guide →</a></p></aside>` : ""}
- <p class="view-profile"><a href="#organisations?id=${r.id}">${historyLabel} →</a></p>
- <nav class="case-jumps" aria-label="In this incident"><a href="#affected">Who may be affected</a><a href="#case-dates">Timeline</a><a href="#record-evidence">Sources</a></nav>
+ ${noticeDetail(r, cite, edition, editorial(r).advice)}
+ <nav class="case-jumps" aria-label="In this incident"><a href="#affected">Who may be affected</a>${dates.includes("one-date") ? "" : '<a href="#case-dates">Timeline</a>'}<a href="#record-evidence">Sources</a></nav>
  ${profileDetail(r,cite)}
  ${account}
  ${noticeInformation(r, cite)}
- ${noticeDetail(r, cite, edition)}
- ${chronology(r, cite)}
+ ${dates}
  ${notices}
  <section id="record-evidence"><h2 tabindex="-1">Sources</h2>
  <ol>${sources}</ol>

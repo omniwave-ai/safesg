@@ -10,7 +10,7 @@ export async function design(dir, records) {
   fs.writeFileSync(dir + publicKey + ".txt", publicKey);
   const components = ["base", "home", "story", "impact", "editorial"];
   const raw = components.map((n) => read(n + ".js")).join("\n;\n");
-  const styles = [...components, "discovery", "hub", "projects", "developments", "pathways"]
+  const styles = [...components, "discovery", "hub", "projects", "developments", "pathways", "reader"]
     .map((n) => read(n + ".css"))
     .join("\n");
   fs.writeFileSync(dir + "usage.html", read("usage.html"));

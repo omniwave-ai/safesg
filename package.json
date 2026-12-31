@@ -32,6 +32,7 @@
     "check:live": "node scripts/smoke.mjs",
     "check:mobile": "node scripts/mobile.mjs",
     "check:pathways": "node scripts/check-pathways.mjs",
+    "check:ticker": "node scripts/check-ticker.mjs",
     "check:ux": "node scripts/timeline-ux.mjs",
     "editorial": "node scripts/editorial.mjs",
     "check:social": "node scripts/check-social.mjs"

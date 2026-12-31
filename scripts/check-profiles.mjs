@@ -29,7 +29,12 @@ try {
           if (document.documentElement.scrollWidth > innerWidth + 1)
             errors.push("overflow");
           const links = document.querySelectorAll(".response-row > a");
-          if (links.length !== count) errors.push("missing comparison");
+          if (count===1) {
+            if (document.querySelector(".response-table")) errors.push("redundant comparison");
+            document.querySelector(".events-fold summary")?.click();
+            if (!document.querySelector(".history-event")?.offsetHeight) errors.push("missing dates");
+          }
+          if (links.length !== (count>1 ? count : 0)) errors.push("missing comparison");
           for (const a of links) {
             const target = document.querySelector(a.hash);
             a.click();

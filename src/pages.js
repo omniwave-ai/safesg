@@ -137,7 +137,7 @@ export function incidentSchemaName(r) {
 export const guide = `<h1>What to do after a data breach in Singapore</h1>
 <p>If you’ve lost money or given a scammer access to your bank account, <a href="https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/">call your bank immediately</a> and <a href="https://eservices1.police.gov.sg/phub/eservices/landingpage/police-report">make a police report</a>.</p>
 <h2>Check the notice</h2>
-<p>Open the organisation’s app or type its address yourself. <a href="#notices">Find the company notice</a> and check which service, dates and customers it covers. An incident affecting a company doesn’t tell you whether your own record was involved.</p>
+<p>Open the organisation’s app or type its address yourself. <a href="#notices">Find the organisation’s notice or public statement</a> and check which service, dates and customers it covers. An incident affecting a company doesn’t tell you whether your own record was involved.</p>
 <h2>If your contact details were exposed</h2>
 <p>Someone who knows your name, booking or order number may still be impersonating the company. Confirm unexpected payment or delivery requests using contact details you already trust. If you’re unsure, call <a href="https://www.scamshield.gov.sg/">ScamShield at 1799</a>.</p>
 <h2>If your password was exposed</h2>
@@ -146,5 +146,5 @@ export const guide = `<h1>What to do after a data breach in Singapore</h1>
 <p>Ask the organisation which fields or images were involved. Contact the issuing authority through its normal channels if you need advice. Keep identity numbers and document images out of public reports.</p>
 <h2>Keep checking for updates</h2>
 <p>Look for corrections to the original notice and check account activity. See <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2020-009/">CSA’s data breach guidance</a>.</p>
-<div class="sg-onward"><a href="#notices">Check a company notice →</a><a href="#register">Browse recent incidents →</a></div>
+<div class="sg-onward"><a href="#register">Browse recent incidents →</a></div>
 <p class="note">Reviewed 16 December 2026 · SafeSG is an independent public resource.</p>`;

@@ -7,6 +7,8 @@ import { records, release } from "./load.mjs";
 import { buckets, select } from "../src/model.js";
 import { upcoming } from "../src/issue.js";
 
+import { discoveryPosition } from "../src/ticker.js";
+import { singaporeDay } from "../src/advisories.js";
 const origin = "http://localhost";
 const recent = select(records, release.through, { mode: "news", period: 90 });
 const bins = buckets(recent, release.through, "news", 90);
@@ -68,7 +70,7 @@ async function journey(browser, width, height, scripted = true) {
               Node.DOCUMENT_POSITION_FOLLOWING,
           ).length,
       ),
-      3,
+      discoveryPosition(select(records,release.through,{mode:"listed", period:28}),singaporeDay()),
     );
     assert.equal(await page.locator(".sg-spark i").count(), bins.length);
     assert(
@@ -80,7 +82,7 @@ async function journey(browser, width, height, scripted = true) {
       await cards
         .locator("a")
         .evaluateAll((links) => links.map((a) => a.pathname)),
-      ["/guide", "/collections", "/patterns"],
+      ["/notices", "/collections", "/patterns"],
     );
     assert.equal(await page.isVisible(".sg-choice p"), width > 760);
     if (scripted) {
@@ -139,9 +141,7 @@ async function journey(browser, width, height, scripted = true) {
     await fits();
     if (!scripted) return;
     await start();
-    await open('.sg-choice[href="/guide"]');
-    await page.waitForSelector(".sg-onward");
-    await open('.sg-onward [href="#notices"]');
+    await open('.sg-choice[href="/notices"]');
     await page.waitForSelector("#notice-finder");
     await start();
     await open('.sg-choice[href="/collections"]');
@@ -166,12 +166,12 @@ async function journey(browser, width, height, scripted = true) {
     assert.equal(await page.innerText("#preview-title"), upcoming.title);
     await fits();
     await visit("/incidents/SG-0057", ".sg-wider");
-    assert.equal(await page.locator(".sg-wider a").count(), 2);
+    assert.equal(await page.locator(".sg-wider a").count(), 1);
     assert.match(
-      await page.innerText(".view-profile"),
-      /both National Healthcare Group incidents/,
+      await page.innerText(".org-link"),
+      /National Healthcare Group · 2 incidents/,
     );
-    await open(".view-profile a");
+    await open(".org-link");
     await page.waitForSelector(".organisation-title");
     await open('.sg-wider a[href="/sectors/healthcare"]');
     await page.waitForSelector(".collection-analysis");
@@ -194,7 +194,7 @@ async function journey(browser, width, height, scripted = true) {
     await open('.sg-wider a[href="/topics/vendor-breaches"]');
     await page.waitForSelector(".collection-analysis");
     await visit("/incidents/SG-0049", ".sg-wider");
-    await open('.sg-wider a[href="/guide"]');
+    await open('.reader-action a[href="/guide"]');
     await page.waitForSelector(".sg-onward");
     await fits();
   } finally {

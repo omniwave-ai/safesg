@@ -26,7 +26,7 @@ for (const [, path] of homeCases)
   );
 assert.equal(
   homeCases.length,
-  (starter.match(/data-day=|class="item"|class="dispatch"|class="top-update"|data-reading-case/g) || []).length,
+  (starter.match(/data-day="[^"]+" href="\/incidents|class="item"|class="dispatch"|class="top-update"|data-reading-case/g) || []).length,
 );
 assert(starter.includes('href="' + origin + 'methodology/personal-harm"'));
 const groups = organisations(records);
@@ -44,9 +44,9 @@ for (const [org, rows] of groups) {
   for (const r of rows) {
     assert(html.includes('href="/incidents/' + r.id + '"'));
     assert(html.includes('id="case-' + r.id + '"'));
-    assert(html.includes('href="#case-' + r.id + '"'));
+    assert.equal(html.includes('href="#case-' + r.id + '"'), rows.length>1);
     const incident=read("incidents/"+r.id+".html");
-    assert(incident.includes('class="view-profile"><a href="/organisations/'+organisationSlug(org)+'"'));
+    assert(incident.includes('class=org-link href="/organisations/'+organisationSlug(org)+'"'));
   }
   if (rows.length > 1) assert(urls.includes(canonicalOrganisation(org)));
 }

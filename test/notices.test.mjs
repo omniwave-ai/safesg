@@ -177,7 +177,7 @@ test("An absent scan time never implies success", () => {
   }
 });
 
-test("Only first disclosures appear over five Singapore dates across midnight and year-end", () => {
+test("Only first disclosures appear over three Singapore dates across midnight and year-end", () => {
   const rec = (id, disclosed, changes = [], published) => ({
     id,
     organisation: "Company",
@@ -191,11 +191,11 @@ test("Only first disclosures appear over five Singapore dates across midnight an
   });
   const records = [
     rec("old", "2026-12-27", ["2027-01-01"], "2027-01-01"),
-    rec("first", "2026-12-28"),
+    rec("first", "2026-12-30"),
     rec("filing", null, [], "2026-12-29"),
     rec(
       "both",
-      "2026-12-28",
+      "2026-12-30",
       ["2026-12-31", "2026-12-30", "2027-01-02"],
       "2026-12-30",
     ),
@@ -210,7 +210,7 @@ test("Only first disclosures appear over five Singapore dates across midnight an
     ["late", "early", "both", "first"],
   );
   assert.equal(list[2].text, "Company disclosure");
-  assert.equal(list[2].date, "2026-12-28");
+  assert.equal(list[2].date, "2026-12-30");
   assert.deepEqual(
     highlights(records, singaporeDay(at)).map((x) => x.record.id),
     ["future", "late", "early"],

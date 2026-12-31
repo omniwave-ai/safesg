@@ -67,6 +67,6 @@ test("Only a reviewed headline adds an optional, case-specific practitioner ques
   for (const r of [get("0057"), { ...incident, title: "A revised headline" }]) {
     const html = comparisonSection(r, records, "");
     assert.doesNotMatch(html, /compare-question|SafeSG classifies|only one of/);
-    assert.equal(html.match(/href="#SG-/g)?.length, 2);
+    assert.equal(html.match(/href="#SG-/g)?.length, 1);
   }
 });

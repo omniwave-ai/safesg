@@ -19,14 +19,13 @@ export function aboutPage(downloads = true) {
   return `<div class="resource-page">
   <h1>About SafeSG</h1>
   <p>SafeSG is an open-source register of data breaches linked to Singapore. A company may warn customers years before a regulator publishes its findings. We put both accounts on one timeline so anyone can check what changed.</p>
-  <div class="resource-links"><a href="#notices">Check a notice</a><a href="#guide">Get help after a breach</a><a href="#newsroom">Cite an incident</a><a href="#research">Study the data</a><a href="#contribute">Contribute to SafeSG</a></div>
-  <aside class="quarterly-invite"><span>Every three months, we investigate one question about Singapore’s data breaches.</span><a href="${origin}quarterly">Read SafeSG Quarterly →</a></aside>
   <h2>What the register covers</h2>
   <p>We include confirmed or credibly reported incidents involving people in Singapore, a local service or a Singapore organisation. Some incidents never become public. Our <a href="#sources">sources and coverage</a> explain why the register cannot give a national total.</p>
   <h2>How we work</h2>
   <p>Codex checks company notices, filings, news reports and regulatory decisions against earlier cases before publishing confirmed incidents or corrections. A person reviews outside contributions and uncertain cases. You can <a href="#releases">compare saved editions</a> and see the evidence for each correction.</p>
   <p>Our <a href="#method">methodology</a> draws on <a href="https://verisframework.org/incident-desc.html">VERIS</a> to describe who did what, which systems were involved and what was affected. Its <a href="https://github.com/vz-risk/VCDB">Community Database</a> inspired our approach to contributions. SafeSG uses its own format.</p>
   <p>01 Digital supports SafeSG. We have no government affiliation.</p>
+  <div class="resource-links"><a href="#contribute">Suggest a correction →</a></div>
   <p><a href="https://github.com/omniwave-ai/safesg">Open-source code on GitHub</a> · <a href="#data">Open data and licences</a>${downloads ? ' · <a href="offline.html" download>Offline edition</a> · <a href="THIRD-PARTY.txt">Credits</a>' : ""}</p>
   </div>`;
 }
@@ -52,8 +51,8 @@ export function newsroom(records, release, base = "") {
       : ""
   }
   <h2>How to cite a record</h2>
-  <ol><li>Open an incident and choose <b>Evidence</b>. Check the organisation, date and unit against the source. Credit the original reporter or organisation for their findings.</li>
-  <li>Choose <b>Cite</b> to copy the incident ID and a link to the saved edition. Keep that link with your story. The current record may change.</li>
+  <ol><li>On an incident page, open <b>Sources</b>. Check the organisation, date and unit against the source. Credit the original reporter or organisation for their findings.</li>
+  <li>Under <b>Share &amp; cite</b>, choose <b>Copy citation</b> to copy the incident ID and a link to the saved edition. Keep that link with your story. The current record may change.</li>
   <li>For a chart, name the edition, filters and date used. Download the chart CSV from <a href="#patterns">Patterns</a> so an editor can check the calculation.</li></ol>
   ${datasetCitation(release)}
   <h2>Sources and contacts</h2>

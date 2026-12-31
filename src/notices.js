@@ -115,7 +115,7 @@ export function noticeInformation(r, cite) {
   if (!n?.what) return "";
   return `<details class="notice-information"><summary>Which details were involved?</summary><p>${esc(n.what)}</p><div class="refs">${n.sources.map((url) => cite(url, "Information involved")).join("")}</div></details>`;
 }
-export function noticeDetail(r, cite, edition) {
+export function noticeDetail(r, cite, edition, advice) {
   // Use the edition day so a saved build reads the same offline.
   const day = r.disclosed || r.regulatory?.published;
   const historical = day && edition && day.slice(0,10) < shift(edition.slice(0,10),-365);
@@ -126,17 +126,16 @@ export function noticeDetail(r, cite, edition) {
   // The incident may have several notices. Choose from the sources for
   // this particular advice, so a later update can point to its own help page.
   const refs = n && (who || n.action || n.help) ? helpLink(r, n, cite) : "";
-  const links = `<p class="note"><a href="#guide">Breach guide</a> · ${link("csa", "CSA advice")}</p>`;
-  if (historical && !(who || n?.action || n?.help)) return links;
-  return `<section class="reader"><h2>${historical ? "Advice at the time" : "What you can do"}</h2>
-   ${[who, n?.action, n?.help]
-     .filter(Boolean)
-     .map((line, i, lines) => `<p>${esc(line)}${i === lines.length - 1 && refs ? " " + refs : ""}</p>`)
-     .join("")}
-   ${historical ? "" : n?.action ? `<details class="extra-steps"><summary>More precautions from SafeSG</summary>${list}</details>` : `<div class="steps">${list}</div>`}
+  const action = (!historical && n?.action) || advice;
+  const other = [historical && n?.action, n?.help].filter(Boolean);
+  const additional = !historical && advice && advice !== action && !steps.includes(advice)
+    ? `<p>${esc(advice)}</p>` : "";
+  return `<aside class="reader-action">
+   <b>What you can do</b><p>${esc(action || steps[0])}${!historical && n?.action ? refs : ""} <a href="#guide">Breach guide →</a></p>
+   ${other.length ? `<div class="notice-help">${historical ? "<b>Advice at the time</b>" : ""}${other.map((s,i)=>`<p>${esc(s)}${i===other.length-1 && (historical || !n.action) ? refs : ""}</p>`).join("")}</div>` : ""}
    ${historical ? "" : help}
-   ${links}
-  </section>`;
+   <details class="extra-steps"><summary>${who ? "Notice details and precautions" : "More precautions"}</summary>${who ? `<p><b>Who was notified or affected</b> · ${esc(who)}${!other.length && (historical || !n.action) ? refs : ""}</p>` : ""}${additional}${historical ? "" : list}<p>${link("csa", "CSA advice")}</p></details>
+  </aside>`;
 }
 export function noticeData(records) {
   return records.map((r) => ({
@@ -171,6 +170,22 @@ export function noticeAnalysis(records, through) {
  <p>${dated.length} of ${records.length} incidents have a verified date for individual notices. ${lag.measured.length ? `For the ${lag.measured.length} with a comparable detection date, the median gap was ${lag.median} calendar days.` : ""} <a href="#patterns?days=0&amp;interval=1">Explore the dates →</a></p>
 `;
 }
+export function noticeLabel(r) {
+  const stage = reviews[r.id]?.stage;
+  if (r.notified) return "First notice · " + format(r.notified);
+  return stage || "Incident details";
+}
+
+export function originalNotice(r) {
+  const review = reviews[r.id];
+  // Only link a first-party source explicitly cited for this notice.
+  const direct = r.sources?.find(s => ["Organisation notice","Issuer filing"].includes(s.role) &&
+    (review?.sources.includes(s.url) || r.citations?.notified === s.url));
+  return direct ? `<a class="notice-original" href="${esc(direct.url)}" target="_blank" rel="noopener noreferrer">${direct.role === "Issuer filing" ? "Original filing" : "Original statement"} ↗</a>` : "";
+}
+function noticeRow(r) {
+  return `<div class="notice-entry"><a class="notice-row" href="#${r.id}?from=notices">${brand(r)}<span><b>${esc(r.organisation)}</b><small>${r.disclosed ? "Disclosed" : "PDPC"} ${format(dateOf(r))}</small></span><span>${esc(noticeLabel(r))} →</span></a>${originalNotice(r)}</div>`;
+}
 export function noticesPage(records) {
   const showcase = records
     .filter((r) => reviews[r.id] || r.notified)
@@ -186,5 +201,5 @@ export function noticesPage(records) {
  <div id="notice-browser">
  ${guidanceList(undefined,"customer")}
  <h2>Incident notices</h2>
- ${showcase.map((r) => `<a class="notice-row" href="#${r.id}?from=notices">${brand(r)}<span><b>${esc(r.organisation)}</b><small>${r.disclosed ? "Disclosed" : "PDPC"} ${format(dateOf(r))}</small></span><span>${r.notified ? "First notice · " + format(r.notified) : "View incident"} →</span></a>`).join("")}${guidanceList(undefined,"technical")}</div></div>`;
+ ${showcase.map(noticeRow).join("")}${guidanceList(undefined,"technical")}</div></div>`;
 }

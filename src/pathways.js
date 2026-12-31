@@ -24,7 +24,7 @@ export function exploreRegister(records, through, offline = false) {
   return `<aside class="sg-discover" aria-labelledby="sg-discover-title">
     <h2 id="sg-discover-title">Explore SafeSG</h2>
     <div class="sg-choices">
-      ${link(offline ? "#guide" : "/guide", art("guide"), "Breach guide", "Received a breach notice?", "Check the message and see what to do for each type of information exposed.", "Read the guide")}
+      ${link(offline ? "#notices" : "/notices", art("guide"), "Notices", "Has your organisation contacted you?", "Look up a statement or check when customers were first told.", "Find a notice")}
       ${link((offline ? origin : "/") + "collections", art("health"), "Collections", "What happened in your sector?", "Browse healthcare, finance and education, or follow a topic such as ransomware.", "Browse collections")}
       ${link(offline ? "#patterns?mode=news&amp;days=90" : "/patterns", plot, "Trends", "When were breaches reported?", `See ${news.length} public disclosure${news.length === 1 ? "" : "s"} from the 90 days ending ${new Date(through + "T00:00:00Z").toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" })}.`, "Explore the charts")}
     </div></aside>`;
@@ -125,7 +125,12 @@ function otherLink(r) {
   );
 }
 
-export function widerPicture(record, records, related) {
+export function widerPicture(record, records, related, incident = false) {
+  if (incident) {
+    const link = record.category === "Ransomware" || supplierLinks([record]).length
+      ? otherLink(record) : sectorLink(record.sector, records);
+    return `<div class="sg-wider">${link}</div>`;
+  }
   const next = related
     ? way(
         related.href,

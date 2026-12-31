@@ -72,6 +72,15 @@ function paint() {
 }
 window.sgPaint = paint;
 function start() {
+  // Old bookmarks pointed to full copies of these pages in the static list.
+  if (document.querySelector(".index-routes")) {
+    const redirect = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.closest(".index-routes") && target.href) location.replace(target.href);
+    };
+    redirect();
+    window.addEventListener("hashchange", redirect);
+  }
   if (location.protocol === "file:")
     for (const a of document.querySelectorAll("a[data-file-href]"))
       a.setAttribute("href", a.dataset.fileHref);

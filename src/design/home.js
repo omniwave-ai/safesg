@@ -13,35 +13,6 @@ window.sgHome = function (main) {
     const compact = main.classList.toggle("compact-news");
     toggle.setAttribute("aria-pressed", String(compact));
   };
-  const news = main.querySelector(".bulletin");
-  if (news) {
-    const setFeed = (updates) => {
-      news.querySelector(".news-roll").hidden = !updates;
-      news.querySelector(".top-update").hidden = updates;
-      for (const b of news.querySelectorAll("[data-feed]"))
-        b.setAttribute(
-          "aria-pressed",
-          String((b.dataset.feed === "updates") === updates),
-        );
-      for (
-        let sib = news.nextElementSibling;
-        sib;
-        sib = sib.nextElementSibling
-      ) {
-        if (updates) {
-          if (!sib.hidden) {
-            sib.hidden = true;
-            sib.dataset.newsHidden = "true";
-          }
-        } else if (sib.dataset.newsHidden) {
-          sib.hidden = false;
-          delete sib.dataset.newsHidden;
-        }
-      }
-    };
-    for (const b of news.querySelectorAll("[data-feed]"))
-      b.onclick = () => setFeed(b.dataset.feed === "updates");
-  }
   query.dataset.enhanced = "true";
 };
 

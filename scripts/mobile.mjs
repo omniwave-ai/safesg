@@ -48,7 +48,7 @@ async function check(browser, width, height) {
     assert(await p.isVisible("#chart"));
     await p.evaluate(() => document.fonts.ready);
     assert.equal(await p.locator(".intro .safety-note").count(), 0);
-    assert.equal(await p.locator(".followups a:visible").count(), await p.locator(".followups a").count());
+    assert(await p.locator(".recent-ticker").isHidden());
     const latest = p.locator("#rows .item").first();
     if (await latest.count()) {
       const id = (await latest.getAttribute("href")).split("?")[0];

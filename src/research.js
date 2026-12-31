@@ -12,8 +12,6 @@ export function researchPage(release, briefs, base = "", records = []) {
   <p>Edition ${v} · Through ${format(release.through)}</p>
   <div class="resource-links"><a href="${base}research.xlsx" download>Excel workbook ↓</a><a href="${base}research.csv" download>Research CSV ↓</a></div>
   ${datasetCitation(release)}
-  ${issueFeature()}
-  ${projectSection(base)}
   <aside class="report-row"><h2>12 of 19 SafeSG entries told readers where to get help</h2>
   <p>We reviewed disclosures from 22 Nov to 19 Dec 2026. In 18 entries we suggested a step readers could take.</p>
   <p>Those figures cover <a href="${origin}releases/2026-12-19.3/manifest.json">edition 2026-12-19.3</a>. The review uncovered a contact for Atlas Kitchen that we had missed.</p>
@@ -47,7 +45,8 @@ export function researchPage(release, briefs, base = "", records = []) {
   </dl>
   <details class="explain"><summary>Missing counts and geographic scope</summary><p>A missing people count can mean an upper bound, a non-person unit, several groups, uncertain access or no figure. Read <code>scale_basis</code> and the reported unit. A local service can have overseas customers. People can appear in several incidents. Adding every count will overstate the number of distinct individuals.</p></details>
   <details class="explain"><summary>How SafeSG relates to VERIS</summary><p>SafeSG draws on the <a href="https://verisframework.org/">VERIS</a> vocabulary for actor, action, asset and the affected security attributes. We use a local schema and keep unknowns explicit. <a href="https://github.com/omniwave-ai/safesg/blob/main/RESEARCH.md">Field mapping and examples →</a></p></details>
-  <div class="sg-onward"><a href="#data">Explore open data →</a><a href="#api">Use the API →</a><a href="#contribute">Contribute to SafeSG →</a></div>
+  ${projectSection(base)}
+  ${issueFeature()}
   <h2>Review our research</h2>
   <p>Our study measures the time between notification to the PDPC and publication of its findings. It cannot tell us when people were warned. We’re looking for an independent reviewer to check the calculations and source dates.</p>
   <p><a href="${contactDraft("independent review", "I’d like to review [study or question]. My work focuses on [area].", "I could check [method, classification or result] by [date].", "Any relevant affiliations or potential conflicts are [details or none].").replace("&body=", "&amp;body=")}">Volunteer to review the study →</a> · <a href="https://github.com/omniwave-ai/safesg/blob/main/REVIEWING.md">How review works</a> · <a href="#worklists">Verify one fact →</a></p>

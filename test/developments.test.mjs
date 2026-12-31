@@ -60,6 +60,8 @@ test("A new organisation comparison needs distinct labels and an overview", () =
   }
   const html = profileSummary(rows);
   assert.match(html, />3 days</);
-  assert.match(html, />Unknown</);
+  assert.match(html, />—</);
+  assert.match(html, /A dash means/);
+  assert.doesNotMatch(profileSummary(rows.slice(0, 1)), /response-table/);
   assert.match(html, /S\$60,000 fine/);
 });

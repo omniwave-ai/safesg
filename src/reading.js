@@ -108,7 +108,7 @@ export const rankedCount = (r) =>
     ? populationText(r) + " · " + scopeLabel(r.geography.population_scope)
     : "No headcount";
 // An update or a regulatory publication never restarts the disclosure window.
-export const recentDays = 5;
+export const recentDays = 3;
 export function highlights(records, today) {
   const first = shift(today, 1 - recentDays);
   return records

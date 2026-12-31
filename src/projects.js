@@ -66,6 +66,5 @@ export function projectSection(base, developer = false) {
       <a href="${draft.replace("&body=", "&amp;body=")}">${developer ? "Email your project" : "Email your findings"} →</a>
       <a href="#contribute">Other ways to contribute</a>
     </div>
-    ${developer ? "" : '<p class="note">The kit includes data and code for timing and coverage. See <a href="#api">how to run the examples</a>.</p>'}
   </section>`;
 }

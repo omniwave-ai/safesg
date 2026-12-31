@@ -24,7 +24,7 @@ export async function buildAnalysis(write, metadata, header, footer, icons) {
       "analysis/" + story.slug,
       `<div class="story-date"><a href="../analysis.html">SafeSG Analysis</a> · <time datetime="${story.date}">${format(story.date)}</time></div>
 <h1>${esc(story.title)}</h1><p class="lead">${esc(story.summary)}</p>${body}
-<p><a href="../analysis.html">All analysis</a> · <a href="../patterns.html">Explore Singapore patterns</a></p>`,
+<p><a href="../patterns.html">Explore Singapore patterns</a></p>`,
     );
   }
   page(

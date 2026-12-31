@@ -1,6 +1,6 @@
 import { service } from "./coverage.js";
 import { harmCoverage } from "./harm-label.js";
-import { comparisons } from "./case-comparison.js";
+import { sectorPeer } from "./case-comparison.js";
 import { widerPicture } from "./pathways.js";
 import {profileSummary} from "./developments.js";
 import {headline,editorial} from "./newsroom.js";
@@ -56,9 +56,7 @@ export function historyPage(
       ? `<a href="${esc(organisation(groups.get(n)[0]))}">${esc(n)} →</a>`
       : esc(n);
   const records = Array.from(groups.values()).flat();
-  const peer = comparisons(first, records).find(
-    (x) => x.organisation !== name && x.sector === first.sector,
-  );
+  const peer = sectorPeer(first, records);
   const providers = new Set(rows.flatMap(providerNames));
   const related = [...new Set(rows.flatMap((r) => r.related))].filter(
     (n) => n !== name && !providers.has(n),

@@ -667,7 +667,7 @@
     "original": "Tappee school meal app breach affects student and guardian information",
     "lead": "An intruder accessed Tappee, the school meal app that Serial Multivision developed and maintains for SATS. The breach exposed student names, email addresses, concession card numbers and financial assistance status. A few student records also contained height, weight, allergy and calorie information. Some parents’ and guardians’ email addresses were exposed.",
     "deck": "SATS said students continued receiving meals without interruption.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Check requests for your child’s details or meal payments with the school through its usual parent contact channel.",
     "reader": {
       "leadRefs": [
         3
@@ -1011,7 +1011,7 @@
     },
     "lead": "A third party used valid credentials to access Alliance Medinet’s membership system. Potentially exposed information included identity numbers, policy and employment details. The company said the breach may also have exposed bank account details for seven members and a diagnosis for one.",
     "deck": "Alliance Medinet reported the incident to the PDPC on 21 October 2026.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If someone calls about your medical benefits, use the number on your membership card to check the request before sharing personal details.",
     "reader": {
       "leadRefs": [
         9,
@@ -1108,7 +1108,7 @@
     "original": "Email invitation exposed recipients on a cancer support mailing list",
     "lead": "An invitation to a National Cancer Centre Singapore event exposed 467 email addresses to other recipients. The addresses could link recipients to a sensitive health context. The centre apologised and reported the incident to MOH and the PDPC.",
     "deck": "The sender put the addresses in the visible copy field instead of the hidden one.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Treat unexpected follow-up invitations with care. Contact the centre directly to check who sent the email and avoid replying to everyone on the list.",
     "reader": {
       "leadRefs": [
         1,
@@ -1537,7 +1537,7 @@
     "original": "Law firm notified PDPC after discovering data theft in July 2023",
     "lead": "Attackers took files containing personal information about up to 143,756 people. The details varied by person. They included names, contact details, identity documents and photos. Some people had bank details, salary, debt or insurance information in the files. The PDPC found that Rajah & Tann took reasonable steps to notify people at risk of significant harm.",
     "deck": "A security manager mistook early alerts for a planned security test and routine backups.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Verify changes to payment instructions with the lawyer handling your matter. Call a number you already have before transferring money.",
     "reader": {
       "leadRefs": [
         1
@@ -2134,7 +2134,7 @@
     "topic": "June breach",
     "lead": "On 14 June 2024, an intruder accessed a different Singapore Data Hub server. The information at risk likely included the April dataset and details of another 9,122 people, including gender, skin conditions, treatments and prescribed medicines. One PDPC penalty covers both incidents.",
     "deck": "In April 2024 an intruder had reached a sales application Singapore Data Hub hosted for a client.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If a caller asks you to confirm information from a medical record, call your healthcare provider directly to check the request.",
     "reader": {
       "leadRefs": [
         1
@@ -2580,7 +2580,7 @@
       "2026-12-17": {
         "kind": "Court ruling",
         "title": "Man jailed for eight years and nine months over unauthorised address changes",
-        "body": "Authorities linked him to 55 of the changes made through ICA’s online service."
+        "body": "A man was jailed for eight years and nine months over unauthorised address changes. Authorities linked him to 55 of the changes made through ICA’s online service."
       },
       "2025-02-04": {
         "kind": "Revised figures",
@@ -3183,7 +3183,7 @@
     "overview": "Cigna’s claims processor sent settlement letters to the wrong members in January 2017. It happened again in May 2018.",
     "lead": "A technical problem at Cigna’s UK claims processor sent settlement letters to other insurance members in January 2017. Cigna learned of this mailing after a second incident in May 2018.",
     "deck": "The UK processor produced the letters for Cigna.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If a settlement letter names another member, keep it private and contact the insurer through the number on your membership card. Ask the insurer to check where it sent your own letter.",
     "reader": {
       "leadRefs": [
         1
@@ -3220,7 +3220,7 @@
     "topic": "May 2018 claims",
     "lead": "A technical problem at Cigna’s UK claims processor sent settlement letters to other insurance members in May 2018. Letters accompanying payments also went to unintended recipients.",
     "deck": "The UK processor produced the letters for Cigna.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Check that a claims letter is addressed to you before acting on it. Report a misdirected letter to the insurer and ask how to return it securely.",
     "reader": {
       "leadRefs": [
         1
@@ -3831,7 +3831,7 @@
     "original": "File server incident affected employee and contractor records",
     "lead": "On 23 June 2025, an intruder accessed Prosegur’s file servers. Records for 21,421 current and former staff and contractors included identity numbers, photos and salary histories. About 2,514 people also had health information on file, mainly vaccination records. The intruder took data about a smaller group. The PDPC did not identify which details were taken.",
     "deck": "Prosegur traced the first unauthorised access to its file servers to 23 June 2025.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Check requests to change pay or contractor bank details with your usual payroll contact before sending any information.",
     "reader": {
       "leadRefs": [
         1
@@ -3878,7 +3878,7 @@
     "original": "Student and staff files accessed at Grace Orchard School",
     "lead": "An intruder accessed files on 1,011 current and former pupils and staff. Pupil records included names and full NRIC numbers. Staff files also contained contact details, photos, birth dates, bank details, insurance information and medical records. Investigators found no evidence that the intruder took the data.",
     "deck": "The school had left a known firewall flaw unpatched for months.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Confirm requests for pupil or staff information with the school office through a contact channel you already use.",
     "reader": {
       "leadRefs": [
         1
@@ -5047,7 +5047,7 @@
     "decision": "Singapore Red Cross fined S$5,000 over blood donor website breach",
     "lead": "People who expressed interest in donating blood had provided contact details and blood types through the website. The regulator put the number affected at around 4,297.",
     "deck": "On 9 May 2019 the Singapore Red Cross told the PDPC that someone had accessed and taken information about approximately 4,297 people from the booking database.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Check unexpected requests for donor information with the Singapore Red Cross through its official website before replying.",
     "reader": {
       "leadRefs": [
         2
@@ -5516,7 +5516,7 @@
     "original": "Ransomware attack affected a clinic’s patient information",
     "lead": "The affected systems at the Camden clinic held personal details and clinical information for nearly 73,500 patients. It is unclear whether anyone copied those records.",
     "deck": "The affected records combined identity and contact information with clinical notes and eye scans.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If someone asks for payment or personal details about an eye appointment, call the practice on the number in your existing booking.",
     "reader": {
       "leadRefs": [
         2,
@@ -5617,7 +5617,7 @@
     "topic": "Appointments",
     "lead": "Fullerton said the incident was confined to its Singapore operation. The appointment provider held records for 133,866 patients and 23,034 employees of corporate clients.",
     "deck": "On 15 October 2021, Fullerton learned that someone was advertising its customer records on a dark web forum.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Verify unexpected booking changes directly with Fullerton Health before opening a payment link or sending personal details.",
     "reader": {
       "leadRefs": [
         3
@@ -6636,7 +6636,7 @@
     "overview": "One case involved underwriting letters. In the other, correspondence revealed a family’s insurance details.",
     "lead": "An Aviva employee put four underwriting letters in one envelope. One customer received three other customers’ names, home addresses, medical information and insurance amounts.",
     "deck": "Aviva first heard about the misdirected letters when the Monetary Authority of Singapore passed on a complaint in June, four months after the mailing.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If a letter contains another policyholder’s details, contact the insurer through its official channels and ask how to return it securely.",
     "reader": {
       "leadRefs": [
         1
@@ -9569,7 +9569,7 @@
     "original": "Medical imaging provider exposed personal information online",
     "lead": "A patient reported an online spreadsheet containing personal data. The PDPC found two more spreadsheets, bringing the total to about 4,099 people. It warned MRI Diagnostics, also known as NovenaMRI, and issued separate directions to Clarity Radiology.",
     "deck": "The PDPC’s investigation uncovered another two files containing similar information.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Verify requests to release scans or test results directly with the imaging centre using the contact details from your referral.",
     "reader": {
       "leadRefs": [
         1
@@ -9718,7 +9718,7 @@
     "original": "Student application documents exposed on school website",
     "lead": "Search engines indexed admissions files that included academic reports for 676 people and immunisation records for 670. The counts for different documents may overlap.",
     "deck": "A parent could open a student report from an ordinary internet search.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Confirm requests for your child’s application documents or fees with the school’s admissions office before replying.",
     "reader": {
       "leadRefs": [
         1
@@ -10158,7 +10158,7 @@
     "decision": "HSA vendor Secur Solutions fined S$120,000 over blood donor records",
     "lead": "HSA counted 808,201 donors in the database exposed on a vendor’s server. The PDPC rounded the figure to about 800,000 and imposed the penalty on Secur Solutions Group. The separate Singapore Red Cross incident involved potential donors.",
     "deck": "HSA gave its contractor copies of donor records to test a queue management system.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If someone quotes details of a past donation, contact the blood bank directly before sharing any further information.",
     "reader": {
       "leadRefs": [
         3,
@@ -10604,7 +10604,7 @@
     "original": "Appointment notices sent to the wrong addresses",
     "lead": "On 12 February 2019, hospital staff sorted only the address column of a spreadsheet while preparing appointment letters. The hospital sent 85 letters to the wrong addresses. They contained patients’ names, NRIC numbers and appointment details.",
     "deck": "On 12 February 2019 staff prepared a batch of letters to reschedule appointments.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If you receive someone else’s appointment notice, contact the hospital directly and ask how to return it. Check your own mailing address with the hospital.",
     "reader": {
       "leadRefs": [
         1
@@ -10676,7 +10676,7 @@
     "original": "Unauthorised access to a National Kidney Foundation mailbox",
     "lead": "The mailbox held information about patients, employees and others. Some records included patient dialysis readings. Health screening reports covered 25 nurses. Investigators believed the intruder downloaded the contents.",
     "deck": "Investigators believed a staff member entered sign-in details after receiving a phishing email.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Verify unexpected payment or information requests with the National Kidney Foundation using its published phone number.",
     "reader": {
       "leadRefs": [
         1
@@ -10734,7 +10734,7 @@
     "original": "Visitor health declaration portal exposed personal data",
     "lead": "The regulator directed the provider to check for further publication of visitor information and review how the application was deployed.",
     "deck": "Thomson Medical intended to keep visitors’ declarations in a database that required a password and encrypted information in transit.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If a message refers to a past hospital visit, call the hospital directly before disclosing any health or identity details.",
     "reader": {
       "leadRefs": [
         1
@@ -10983,7 +10983,7 @@
     "original": "Ransomware affected personal information",
     "lead": "The affected information included employment and pay records, bank account numbers, health information, photos and fingerprints. The PDPC said data was encrypted, copied or both. It did not identify which records left the company.",
     "deck": "Investigators thought the intruder probably entered through a remote access service run by AEM’s vendor.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Check requests for AEM employee or payment information with your usual company contact before replying or opening attachments.",
     "reader": {
       "leadRefs": [
         1
@@ -11199,7 +11199,7 @@
     "original": "Former employee retained access to student files",
     "lead": "A former employee downloaded school files and retained a spreadsheet in a personal email account. The files covered 6,222 students and included health information for one student. They also contained the names of 6,225 parents.",
     "deck": "The school left a former employee’s account active after their last day on 8 April.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Confirm requests for student files or family contact details directly with the school office.",
     "reader": {
       "leadRefs": [
         1
@@ -12195,7 +12195,7 @@
     "original": "Five corporate email accounts accessed",
     "lead": "Five mailboxes held information on about 37,623 people, mostly customers. Records varied and included passport details, employment and health information. A customer paid US$139,000 after receiving fraudulent payment instructions.",
     "deck": "Jet Aviation employees received documents that appeared to need their signatures.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Verify new bank details or unexpected attachments with your Jet Aviation contact using a phone number you already have.",
     "reader": {
       "leadRefs": [
         1
@@ -12583,7 +12583,7 @@
     "original": "Financial adviser misplaced a portable drive",
     "lead": "A Manulife representative lost an unencrypted drive with files about 104 people. They included medical reports, identity documents, insurance claims and financial assessments.",
     "deck": "On 19 March 2020 a Manulife representative misplaced a thumb drive.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If someone quotes your policy details, call Manulife using the number on your policy documents before sharing more information or making a payment.",
     "reader": {
       "leadRefs": [
         1
@@ -12837,7 +12837,7 @@
     "original": "Customer purchase information taken in ransomware attack",
     "lead": "An attacker copied and encrypted Moncler Singapore’s database. The data covered 8,561 customers and nine employees. Customer records included email addresses, phone numbers and purchase details. Employee payroll data included health information and bank account details.",
     "deck": "Ransomware both encrypted files and copied information out of Moncler’s systems.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If a message mentions a past purchase, check the order directly with Moncler before following a refund or delivery link.",
     "reader": {
       "leadRefs": [
         1
@@ -14303,7 +14303,7 @@
     "decision": "PDPC accepts undertaking from Widex Singapore",
     "lead": "WS Audiology detected the incident on 5 July 2024. The PDPC found that someone took records of 10,281 Widex Singapore customers from a server in Australia. The data included dates of birth, health card numbers and brief notes about hearing loss. The notes contained no detailed medical assessments or diagnoses.",
     "deck": "The files contained data on 10,281 Widex Singapore customers.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Check unexpected offers for replacements or servicing with your usual Widex provider before sharing personal details or paying a fee.",
     "reader": {
       "leadRefs": [
         2
@@ -16963,7 +16963,7 @@
     "decision": "CH Offshore fined S$18,000 after ransomware attack",
     "lead": "Ransomware encrypted records covering 5,906 people. Investigators saw a sample of appraisal forms and considered theft likely, but could not confirm it.",
     "deck": "CH Offshore disconnected the servers and called in outside investigators.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Call your usual CH Offshore contact to verify requests to resend files or change payment details.",
     "reader": {
       "leadRefs": [
         2
@@ -17524,7 +17524,7 @@
     },
     "lead": "From March 2018 to October 2019, two hospital mailboxes automatically forwarded 9,271 emails to an outside address. The emails disclosed information about 3,539 people, including 1,923 whose medical information was exposed.",
     "deck": "Across the two accounts, 9,271 messages disclosed information about 3,539 different people.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If an email refers to a past exchange with the hospital, call the hospital on its published number before sending documents or money.",
     "reader": {
       "leadRefs": [
         1
@@ -18001,7 +18001,7 @@
     "original": "School records taken from an education service provider",
     "lead": "Records concerned students, parents and staff at several schools. A smaller group of students also had medical information taken.",
     "deck": "When the display developed an intermittent fault, Learnaholic needed to check the equipment there.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Check requests for a student’s login or school records directly with the school. Change any password you reused on other services.",
     "reader": {
       "leadRefs": [
         1
@@ -18793,7 +18793,7 @@
     "original": "Stay-home notice records were accessed and changed",
     "lead": "An unauthorised user accessed four people’s stay-home notice records and changed remarks. The records included contact details, addresses, the last four digits of NRIC numbers and COVID-19 test appointment dates. The user could have accessed records for 125 people. The PDPC set the penalty at S$12,000 on reconsideration.",
     "deck": "In June 2020 Terra Systems won a contract to help check the whereabouts of people serving stay-home notices.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "If you spot an error in a past stay-home notice, contact the issuing authority through its official website and keep a copy of your original notice.",
     "reader": {
       "leadRefs": [
         1
@@ -19747,7 +19747,7 @@
     "original": "Malware affected three related shipping companies",
     "lead": "A compromised affiliate account was used to introduce malware. Records included medical or bank details for some people. The undertaking does not establish that data was taken.",
     "deck": "An overseas affiliate alerted the three Singapore companies on 18 March 2021.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Confirm changes to shipping documents or payment instructions with your usual K Line contact using a number you already have.",
     "reader": {
       "leadRefs": [
         1
@@ -19833,7 +19833,7 @@
     "original": "Health platform storage allowed public access",
     "lead": "Files for 12,652 people were potentially accessible online. They included lab results for 34 people and photos of medication or symptoms from 157. These groups may overlap.",
     "deck": "SpeeDoc commissioned a security audit and obtained ISO 27001 certification for its information security management.",
-    "advice": "If someone contacts you about a test, appointment or bill, check with the clinic using the number on your appointment letter before sharing more details.",
+    "advice": "Check messages about a consultation or a bill by opening the healthcare service directly. Avoid sending health information in reply to an unexpected message.",
     "reader": {
       "leadRefs": [
         1
@@ -20199,12 +20199,12 @@
       ],
       "groups": {
         "Customers whose identity records from branch or video verification were accessed": {
-          "label": "Customers whose identity records from branch or video verification were accessed",
-          "why": "Someone who knows your identification number, address and date of birth could quote those details to make a fraudulent call sound genuine."
+          "label": "Customers who verified their identity at a branch or by video",
+          "why": "The records included identification numbers, addresses and dates of birth. A caller could use these details to sound convincing."
         },
         "Customers whose supporting documents were accessed": {
-          "label": "Customers whose supporting documents were accessed",
-          "missing": "Singapore Pools counted about 500 documents. It did not say what they contained or how many customers submitted them. We cannot tell what additional information these documents exposed."
+          "label": "Customers who submitted supporting documents",
+          "missing": "Singapore Pools reported access to about 500 documents. It did not specify what they contained or how many customers submitted them."
         }
       },
       "evidence": "07738dfec61c0787484632b00a598dc58c124d1eecf8d6ce86211159b924a31d"
@@ -20240,13 +20240,13 @@
       ],
       "groups": {
         "Employees whose information an intruder accessed": {
-          "label": "Employees whose information an intruder accessed",
-          "missing": "Advancer Global was still investigating when it filed its announcement. It listed bank and identity details among the information at risk without confirming which employee records contained them.",
+          "label": "Employees",
+          "missing": "Advancer Global listed bank and identity details among the information at risk. It did not specify which employee records contained them.",
           "finding": "Investigation ongoing"
         },
         "Customers whose information an intruder accessed": {
-          "label": "Customers whose information an intruder accessed",
-          "missing": "The company confirmed that someone accessed customer information. It did not say which contact or identity details the intruder saw.",
+          "label": "Customers",
+          "missing": "Advancer Global did not say which customer contact or identity details the intruder saw.",
           "finding": "Investigation ongoing"
         }
       },
@@ -20259,7 +20259,7 @@
     "original": "Mount Alvernia says someone may have accessed 12,300 patient records",
     "deck": "The portal held contact and identity details. The hospital gave no patient total.",
     "advice": "If someone contacts you about a hospital visit, check with the hospital through its official website or a phone number on your appointment letter before sharing personal details.",
-    "lead": "Mount Alvernia Hospital confirmed unauthorised access to its online services portal. It found no evidence that anyone saw patients’ medical records or financial information.",
+    "lead": "Mount Alvernia Hospital confirmed a break-in at its online services portal. It found no evidence that anyone saw patients’ medical records or financial information.",
     "reader": {
       "leadRefs": [
         1,
@@ -20283,8 +20283,8 @@
       ],
       "groups": {
         "Patients whose records may have been accessed through the hospital portal": {
-          "label": "Patients whose records may have been accessed through the hospital portal",
-          "missing": "The hospital confirmed access to its portal. It could not establish whether anyone viewed patient records and found no evidence that medical or financial details were seen."
+          "label": "Patients with records on the portal",
+          "missing": "The hospital could not establish whether anyone viewed individual patient records."
         }
       },
       "evidence": "8b253625f549fde0c83ad2f161720c7f1a7e9282139d2acf7b11be20c09e6747"

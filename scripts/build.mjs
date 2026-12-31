@@ -67,7 +67,7 @@ import {
   buckets,
 } from "../src/model.js";
 import { singaporeDay } from "../src/advisories.js";
-import { highlights } from "../src/reading.js";
+import { recentEvents, discoveryPosition } from "../src/ticker.js";
 import { timelineChart } from "../src/timeline-chart.js";
 import { heading, incidentPath, story } from "../src/heading.js";
 import { detail } from "../src/detail.js";
@@ -277,6 +277,8 @@ write(
   Content-Disposition: attachment; filename="research.R"
 /research.md
   Content-Type: text/markdown; charset=utf-8
+/recent-events.json
+  Cache-Control: no-store
 /status.json
   Cache-Control: no-store
 /${personalHarmPath}*
@@ -380,7 +382,7 @@ write("favicon.svg", read("src/favicon.svg"));
 const fallback = select(records, release.through, { mode: "listed" })
   .map(
     (r) =>
-      `<p>${format(listingDate(r))} · ${r.disclosed ? "Disclosed" : "PDPC publication"} · <a href="incidents/${r.id}.html">${esc(incidentHeadline(r))}</a></p>`,
+      `<a class="index-story" href="incidents/${r.id}.html"><small>${format(listingDate(r))} · ${r.disclosed ? "Disclosed" : "PDPC publication"}</small><span>${esc(incidentHeadline(r))}</span></a>`,
   )
   .join("");
 const briefs = JSON.parse(read("data/briefs.json"));
@@ -468,7 +470,7 @@ for (const r of records)
         `href="../organisations/${organisationSlug(r.organisation)}.html"`,
       )
       .replaceAll('href="#method"', 'href="../methodology"')
-      .replaceAll('href="#guide"', 'href="../guide"')
+      .replaceAll('href="#guide"', 'href="../guide.html"')
       .replace(/href="#(?!(?:affected|case-dates|record-evidence)")/g, 'href="../index.html#')}<div class="downloads"><a href="../api/v1/incidents/${r.id}.json" download>Download record (JSON)</a></div></article>${footer(r.id)}</html>`,
   );
 for (const m of merges)
@@ -532,7 +534,10 @@ const recent = select(records, release.through, {
   mode: "listed",
   period: fourWeeks,
 });
-const news = highlights(records, singaporeDay());
+const today = singaporeDay();
+const news = recentEvents(records, today);
+write("recent-events.json", JSON.stringify({edition:release.version, items:news}));
+const discoveryAfter = discoveryPosition(recent, today);
 const first = heading(records, format(release.through), news, false, marks, true, true);
 // The date summary and counts reserve the same space as the enhanced controls.
 const daily = buckets(recent, release.through, "listed", fourWeeks);
@@ -555,7 +560,7 @@ const starter = `<div id="starter">${first}
       const count = recent.filter((r) =>
         listingDate(r).startsWith(month),
       ).length;
-      return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="${incidentPath(r)}">${story(r, { eager: i < 2, library: marks })}</a>${r === recent[2] ? exploreRegister(records, release.through) : ""}`).join("")}</section>`;
+      return `<section><h2 class="week">${name} <span>${count} ${count === 1 ? "incident" : "incidents"}</span></h2>${rows.map((r, i) => `<a class="item" href="${incidentPath(r)}">${story(r, { eager: i < 2, library: marks })}</a>${r === recent[discoveryAfter-1] ? exploreRegister(records, release.through) : ""}`).join("")}</section>`;
     })
     .join("") || "<p>No entries recorded for these four weeks.</p>"
 }</div>${homeReading()}</div>`;
@@ -630,9 +635,17 @@ write(
         .replace(
           "FALLBACK",
           () =>
-            offline.replace(/^<noscript>|<\/noscript>$/g, "").replace(registerLead, () => readerIntro(records.length, format(release.through))) + publicationIndex,
+            `<section id="register">${readerIntro(records.length,format(release.through))}${fallback}</section>` +
+            publicationIndex + `<nav class="index-routes" aria-label="Register resources">
+              <a id="notices" href="/notices">Find a notice →</a>
+              <a id="sources" href="/sources">Sources →</a>
+              <a id="method" href="/methodology">Methodology →</a>
+              <a id="data" href="/data">Open data →</a>
+              <a id="contribute" href="/contribute">Suggest a correction →</a>
+            </nav>`,
         )
-        .replace(/href="#(about|patterns|impact|releases|research|guide|newsroom)"/g, 'href="$1"'),
+        .replaceAll('href="#method"', 'href="methodology"')
+        .replace(/href="#(about|patterns|impact|releases|research|guide|newsroom|notices|sources|data|contribute)"/g, 'href="$1"'),
     ),
   ),
 );

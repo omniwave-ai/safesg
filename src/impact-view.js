@@ -115,7 +115,7 @@ function readerHarm(r,reader,groups,mark,cite,chart,sameLevel,common,service) {
  }).join("");
  return `<div class="reader-harm"><div class="harm-heading"><h2>${heading}</h2>${sameLevel?mark(common):""}</div>
  ${sameLevel&&groups.length>1?`<p class="harm-scope">${groups.length===3&&chart?"All three customer groups":"All groups"} share this rating.</p>`:""}
- ${rated&&rated<groups.length?`<p class="harm-scope">SafeSG has enough evidence to rate ${rated} of ${groups.length} groups.</p>`:""}
+ ${rated&&rated<groups.length?`<p class="harm-scope">${rated} of ${groups.length} groups rated</p>`:""}
  ${rows}
  <a class="harm-method" href="${origin+personalHarmPath}">How SafeSG assesses harm →</a>
  </div>${chart}`;
@@ -314,13 +314,14 @@ function rangeHeading(i) {
   return `<th scope="row" aria-label="${full}"><span class="row-size">${label.replace("–","–<wbr>")}</span><span class="row-short">${compact.replace("–","–<wbr>")}</span><span class="row-people">${full}</span></th>`;
 }
 
+import { breakdown, coverage as ratingCoverage } from "./coverage.js";
 export function impactPage(
   root,
   records,
   params,
   pack,
   saveFile,
-  { release, download },
+  { release, download, totals },
 ) {
   const sectors = [...new Set(records.map((r) => r.sector))].sort();
   const modes = {
@@ -337,7 +338,7 @@ export function impactPage(
   let choice = params.pick || "",
     more = params.more === "1";
   root.innerHTML = `<section class="intro ip-intro">
- <h1>Scope and impact</h1><p>Compare the number of people affected with the potential harm to one person. Counts may include people outside Singapore.</p></section>
+ <h1>Scope and impact</h1><p>Compare the number of people affected with the potential harm to one person. Counts may include people outside Singapore.</p>${breakdown(totals || ratingCoverage(records))}</section>
  <div class="ip-controls"><div class=views>${Object.entries(modes)
    .map(([k, label]) => `<button data-mode="${k}">${label}</button>`)
    .join("")}</div>

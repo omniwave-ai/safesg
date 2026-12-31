@@ -252,7 +252,7 @@ try {
       const box = selector => document.querySelector(selector).getBoundingClientRect();
       const facts = box(".ip-card"), copy = box(".story-copy");
       return {
-        gaps: [".reader", ".notice-evidence"].map(selector => {
+        gaps: [".notice-evidence"].map(selector => {
           const el = document.querySelector(selector);
           return Math.round(el.querySelector("h2").getBoundingClientRect().top -
             el.previousElementSibling.getBoundingClientRect().bottom);
@@ -435,7 +435,7 @@ try {
     assert.match(p.url(), /days=28/);
     const hero = await typography();
     assert.equal(hero.title[2], "400");
-    assert.equal(hero.title.at(-1), width <= 760 ? 8 : 12);
+    assert.equal(hero.title.at(-1), width <= 760 ? 4 : 12);
     assert.equal(hero.intro[0], width <= 760 ? "15px" : "16px");
     assert.equal(hero.inset, reference.inset);
     const control = await searchMetrics();
@@ -471,7 +471,7 @@ try {
     await p.waitForSelector(".notice-page");
     assert.equal(await p.locator(".notice-page .quality").count(), 0);
     await p.fill("#notice-finder", "MyRepublic");
-    assert.equal(await p.locator("#notice-matches a").count(), 2);
+    assert.equal(await p.locator("#notice-matches a[href^='#SG-']").count(), 2);
     assert.equal(await p.locator(".notice-row:visible").count(), 0);
     await p.locator("#notice-matches a").first().press("Enter");
     await p.waitForSelector(".detail");
@@ -646,7 +646,7 @@ try {
       }
       await p.selectOption("#sort", "largest");
       await p.locator(".item").first().press("Enter");
-      await p.waitForSelector(".reader");
+      await p.waitForSelector(".reader-action");
       await returnToList();
       await p.waitForSelector(".timeline-heading"); if(!await p.isVisible("#chart")) await p.click(".timeline-heading");
       assert.equal(await p.inputValue("#sort"), "largest");
@@ -679,7 +679,7 @@ try {
       await p.goto(file + "#notices");
       await p.locator('.notice-row[href^="#SG-0001"]').press("Enter");
       await p.waitForSelector(".notice-evidence .milestone");
-      assert.match(await p.innerText(".reader"), /Yellow means affected/);
+      assert.match(await p.innerText(".reader-action"), /Yellow means affected/);
       assert.equal(await p.locator(".notice-dates").count(), 0);
       await fit();
       await returnToList();

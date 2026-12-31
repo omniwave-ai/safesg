@@ -114,7 +114,7 @@
   nav.setAttribute("aria-label", "Get alerts by email for new Singapore breaches");
   document.querySelector("header .project-links").append(nav);
   const footer = document.querySelector("footer");
-  if (footer) {
+  if (footer && !document.querySelector("main.quarterly")) {
     const strip = document.createElement("aside");
     strip.className = "sg-mail-strip";
     strip.setAttribute("aria-label", "Free breach alerts");
@@ -128,7 +128,7 @@
       if (incident === onIncident) return;
       onIncident = incident;
       strip.querySelector("strong").textContent = incident
-        ? "Know when the next breach happens"
+        ? "Get new SafeSG reports by email"
         : "Singapore breach alerts";
       strip.querySelector("p").textContent = incident
         ? "Get an email as soon as SafeSG reports a new breach in Singapore. See who may be affected and read the original sources."

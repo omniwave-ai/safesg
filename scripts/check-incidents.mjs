@@ -30,7 +30,12 @@ try {
           if (document.querySelectorAll("#record-corrections a, footer .correction").length !== 1)
             problems.push("correction count");
           const onward = peers.querySelectorAll(".sg-wider .sg-way");
-          if (onward.length !== 2) problems.push("missing onward links");
+          if (document.querySelectorAll(".org-link").length !== 1 ||
+              document.querySelectorAll('.detail a[href$="/guide.html"]').length !== 1 ||
+              document.querySelectorAll(".reader-action").length !== 1 ||
+              peers.querySelectorAll("li a").length !== 1) problems.push("reader destinations");
+          if (!!document.querySelector('.case-jumps a[href="#case-dates"]') === !!document.querySelector('.notice-evidence.one-date')) problems.push("timeline jump");
+          if (onward.length !== 1) problems.push("missing onward links");
           for (const link of onward) {
             const art = link.querySelector(".sg-spot").getBoundingClientRect();
             const text = link.querySelector("div").getBoundingClientRect();

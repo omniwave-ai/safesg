@@ -15,9 +15,9 @@ import { canonicalIncident, origin } from "../src/pages.js";
 
 prepareHarm(records);
 
-test("A new publication about an old case cannot restart the five-day window", () => {
+test("A new publication about an old case cannot restart the three-day window", () => {
   const base = records[0];
-  const dates = ["2026-12-15", "2026-12-16", "2026-12-20", "2026-12-21", null];
+  const dates = ["2026-12-15", "2026-12-18", "2026-12-20", "2026-12-21", null];
   const examples = dates.map((disclosed, i) => ({
     ...base,
     disclosed,
@@ -63,7 +63,7 @@ test("First paint, compact timeline and full records show the same harm score an
       /Not rated|Potential harm · Unknown|class="report-label"/,
     );
     assert.doesNotMatch(
-      heading([row], "", [{ record: row }]),
+      heading([row], "", []),
       /class="followups"/,
     );
   }

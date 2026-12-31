@@ -67,53 +67,113 @@ function neighbours(r, group) {
   return i < 0 ? [] : group.slice(i + 1).concat(group.slice(0, i));
 }
 
-export function comparisons(r, records) {
-  const sector = records.filter((x) => x.sector === r.sector);
-  const category = records.filter((x) => x.category === r.category);
-  const both = neighbours(
-    r,
-    sector.filter((x) => x.category === r.category),
+// A single recommendation still needs to give older records an incoming link.
+// Prefer the closest match without taking another incident’s only candidate.
+const assignments = new WeakMap();
+function matchPeers(records) {
+  if (assignments.has(records)) return assignments.get(records);
+  const focus = new Map([
+    ["SG-3353", "SG-5157"],
+    ["SG-5157", "SG-3353"], // Lost portable drives
+    ["SG-0003", "SG-2024"],
+    ["SG-2024", "SG-0003"], // Food service records
+    // The register has only one example of each of these categories.
+    ["SG-0007", "SG-5228"],
+    ["SG-5228", "SG-0007"], // Housing records online
+    ["SG-0058", "SG-2023"],
+    ["SG-2023", "SG-0058"], // Patient bookings and screening
+    ["SG-1287", "SG-3225"],
+    ["SG-3225", "SG-1287"], // Online checkout
+  ]);
+  const options = new Map();
+  for (const r of records) {
+    const rank = (x) =>
+      x.id === focus.get(r.id)
+        ? 0
+        : x.category === r.category
+          ? x.sector === r.sector
+            ? 1
+            : 2
+          : 3;
+    const candidates = neighbours(
+      r,
+      records.filter(
+        (x) =>
+          (x.category === r.category || x.sector === r.sector) &&
+          (x.id === r.id || x.organisation !== r.organisation),
+      ),
+    );
+    options.set(
+      r.id,
+      candidates.sort((a, b) => rank(a) - rank(b)),
+    );
+  }
+  const owners = new Map(),
+    result = new Map();
+  function assign(id, seen) {
+    if (seen.has(id)) return false;
+    seen.add(id);
+    const choices = options.get(id);
+    const next =
+      choices.find((x) => !owners.has(x.id)) ||
+      choices.find(
+        (x) => !focus.has(owners.get(x.id)) && assign(owners.get(x.id), seen),
+      );
+    if (!next) return false;
+    owners.set(next.id, id);
+    result.set(id, next);
+    return true;
+  }
+  const ids = [...options.keys()].sort(
+    (a, b) =>
+      Number(focus.has(b)) - Number(focus.has(a)) ||
+      options.get(a).length - options.get(b).length ||
+      a.localeCompare(b),
   );
-  const alternatives = neighbours(r, category);
-  const crossSector = alternatives.filter((x) => x.sector !== r.sector);
-  const sameSector = neighbours(r, sector);
-  const focus = {
-    "SG-3353": "SG-5157", // Lost portable drives
-    "SG-5157": "SG-3353",
-    "SG-0003": "SG-2024", // Food service provider records
-    "SG-2024": "SG-0003",
-    "SG-3380": "SG-0003", // Third-party access to backup files
-  }[r.id];
-  const chosen = alternatives.find((x) => x.id === focus);
-  // Each group links to its next sector listing, including the oldest.
-  // Then favour a match on both fields over a broad category match.
-  return [
-    ...new Set(
-      [
-        chosen,
-        sameSector[0],
-        both[0],
-        ...both.slice(-1),
-        crossSector[0],
-        ...alternatives,
-        ...sameSector,
-      ].filter(Boolean),
-    ),
-  ].slice(0, 2);
+  for (const id of ids) assign(id, new Set());
+  const matches = new Map(
+    ids.map((id) => [
+      id,
+      [...new Set([result.get(id), ...options.get(id)].filter(Boolean))],
+    ]),
+  );
+  assignments.set(records, matches);
+  return matches;
+}
+
+export function comparisons(r, records) {
+  return (matchPeers(records).get(r.id) || []).slice(0, 2);
+}
+
+export function sectorPeer(r, records) {
+  const others = neighbours(
+    r,
+    records.filter((x) => x.sector === r.sector),
+  ).filter((x) => x.organisation !== r.organisation);
+  return others.find((x) => x.category === r.category) || others[0];
 }
 
 function peerMark(record, library) {
   const logo = brand(record, { library });
   if (logo) return logo;
-  const initials = record.organisation.replace(/^The /i, "").match(/[\p{L}\p{N}]+/gu)
-    ?.slice(0, 2).map(word => Array.from(word)[0]).join("").toUpperCase();
+  const initials = record.organisation
+    .replace(/^The /i, "")
+    .match(/[\p{L}\p{N}]+/gu)
+    ?.slice(0, 2)
+    .map((word) => Array.from(word)[0])
+    .join("")
+    .toUpperCase();
   return `<span class="peer-initials" aria-hidden="true">${esc(initials || "·")}</span>`;
 }
 
 export function comparisonSection(r, records, notices, marks) {
-  const links = comparisons(r, records).filter(
-    (x) => !notices.includes('href="#' + x.id + '"'),
-  );
+  const links = comparisons(r, records)
+    .filter(
+      (x) =>
+        x.organisation !== r.organisation &&
+        !notices.includes('href="#' + x.id + '"'),
+    )
+    .slice(0, 1);
   if (!links.length) return "";
   const prompt = review.get(r.title);
   return `<section class="case-comparison">
@@ -130,6 +190,6 @@ export function comparisonSection(r, records, notices, marks) {
       })
       .join("")}</ul>
     ${prompt ? `<details class="compare-question"><summary>${esc(prompt.label)}</summary><p>${esc(prompt.question)}</p></details>` : ""}
-    ${widerPicture(r, records)}
+    ${widerPicture(r, records, null, true)}
   </section>`;
 }
