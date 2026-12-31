@@ -211,6 +211,7 @@ def harm_audit():
 def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
     report = {"started": verify.now(), "errors": []}
     grouped = crosscheck.sources()
+    stage = "discovery"
     try:
         report["discovery_ok"] = discover.main(sample=sample) == 0
         early = discover.ROOT / ".local/early-news.json"
@@ -218,6 +219,7 @@ def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
             report["early_news"] = json.loads(early.read_text())
         if not report["discovery_ok"]:
             report["errors"].append("discovery incomplete, inspect checks table")
+        stage = "article retrieval"
         report.update(verify.collect(db, limit))
         if verify.retrieval_incomplete(report):
             report["errors"].append("fetch incomplete, inspect review queue")
@@ -234,8 +236,10 @@ def cycle(db, limit, batch, citations=0, refresh=0, *, sample=None):
         )
         if verify.retrieval_incomplete(report["rechecks"], "failed"):
             report["errors"].append("source recheck incomplete")
+        stage = "classification"
         report["screened"] = verify.screen(db, batch, include_impact=True)
     except Exception as e:
+        report["failure_stages"] = [stage]
         report["errors"].append(type(e).__name__ + " " + str(e)[:120])
     # Private backlog includes earlier denials even when no retry was due.
     pending = db.execute(
@@ -506,6 +510,15 @@ def main():
             report["quarterly_drafts"] = json.loads(draft.stdout)
         except (OSError, subprocess.SubprocessError, ValueError) as exc:
             report["quarterly_error"] = type(exc).__name__
+        stages = set(report.get("failure_stages", []))
+        for error in report["errors"]:
+            if error.startswith("discovery incomplete"):
+                stages.add("discovery")
+            elif error.startswith(("fetch incomplete", "citation retrieval", "source recheck")):
+                stages.add("article retrieval")
+            elif error.startswith(("Impact audit", "Population audit", "Notice checks")):
+                stages.add("verification")
+        report["failure_stages"] = sorted(stages or ({"verification"} if report["errors"] else set()))
         tmp = target / "review.tmp"
         tmp.write_text(
             json.dumps(dict(run=report, items=review), indent=2, ensure_ascii=False)

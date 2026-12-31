@@ -256,6 +256,37 @@ class NoRedirect(HTTPRedirectHandler):
         raise ValueError("redirect requires review")
 
 
+class ArticleBody(str):
+    """Carry the canonical destination without replacing the observed evidence key."""
+
+
+def safe_move(source, target):
+    a, b = urlsplit(source), urlsplit(target)
+    info = publisher(source)
+    if (not info or info[1] not in ("news", "independent") or publisher(target) != info
+            or a.netloc != b.netloc or source == target):
+        return False
+    left, right = a.path.rstrip("/"), b.path.rstrip("/")
+    if left == right:
+        return True
+    # Allow minor headline corrections only within the same editorial section.
+    from difflib import SequenceMatcher
+    parent, old = left.rsplit("/", 1)
+    section, new = right.rsplit("/", 1)
+    return (parent == section and min(len(old), len(new)) >= 32
+            and re.findall(r"[0-9]+", old) == re.findall(r"[0-9]+", new)
+            and SequenceMatcher(None, old, new, autojunk=False).ratio() >= .94)
+
+
+class ArticleRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if (code not in (301, 308) or getattr(self, "target", None)
+                or not safe_move(req.full_url, newurl)):
+            raise ValueError("redirect requires review")
+        self.target = newurl
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 LOVE = "https://lovebonito.zendesk.com/hc/en-us/articles/60602935826329-Security-Incident-What-You-Need-to-Know"
 LOVE_API = "https://lovebonito.zendesk.com/api/v2/help_center/en-us/articles/60602935826329.json"
 
@@ -266,7 +297,8 @@ def read(url):
     ctx = ssl.create_default_context()
     if certifi:
         ctx.load_verify_locations(certifi.where())
-    client = build_opener(HTTPSHandler(context=ctx), NoRedirect)
+    moves = ArticleRedirect() if publisher(url) and url not in FEEDS.values() and url != LOVE else NoRedirect()
+    client = build_opener(HTTPSHandler(context=ctx), moves)
     req = Request(
         LOVE_API if url == LOVE else article_url(url),
         headers={"User-Agent": "SafeSG/0.3 (public source review)"},
@@ -284,7 +316,14 @@ def read(url):
         data = r.read(5_000_001)
         if len(data) > 5_000_000:
             raise ValueError("response too large")
-        return data.decode("utf-8-sig")
+        body = ArticleBody(data.decode("utf-8-sig"))
+        if getattr(moves, "target", None):
+            canonical = BeautifulSoup(body, "html.parser").select('link[rel="canonical"]')
+            if (len(canonical) != 1 or canonical[0].get("href", "").rstrip("/")
+                    != moves.target.rstrip("/")):
+                raise ValueError("unverified redirect destination")
+            body.destination = moves.target
+        return body
 
 
 def feed(key, body, *, headlines=None, eligible=None):
@@ -549,7 +588,7 @@ def article(url, body, *, previous_title=None, previous_digest=None):
     ) or soup.select_one("article")
     # Read JSON-LD before stripping scripts, but only classify the disagreement
     # as editorial after the headline and article body have also passed validation.
-    dates = story_dates(article_url(url), soup) if info[0] in STORY_BODY else None
+    dates = story_dates(getattr(body, "destination", article_url(url)), soup) if info[0] in STORY_BODY else None
     notice_date = None
     if info[0] == "Mothership" and node is None:
         # Older articles keep the publication date in a separate header.
