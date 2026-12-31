@@ -142,6 +142,7 @@ function checkRelease(previous, current, edition, files, verified) {
       "data/notice-requests.json",
       "data/incident-context.json",
       "data/publishers.json",
+      "src/newsroom.json",
       "src/brands.json",
       "src/mark-reviews.json",
     ])
@@ -246,4 +247,12 @@ export function checkResearchScope(touched, before, after, open, remaining) {
     ),
     "Only close requests with newly reviewed evidence",
   );
+}
+
+export function checkNewsroomScope(previous, current, touched) {
+  for (const id of new Set([...Object.keys(previous), ...Object.keys(current)])) {
+    assert(Object.hasOwn(current, id), "Removed reader copy " + id);
+    if (!touched.some(r => r.id === id))
+      assert.deepEqual(current[id], previous[id], "Unrelated reader copy " + id);
+  }
 }

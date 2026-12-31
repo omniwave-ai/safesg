@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   checkVerifiedRelease,
   checkResearchScope,
+  checkNewsroomScope,
 } from "../scripts/compare.mjs";
 import { unpack } from "../scripts/editions.mjs";
 const version = "2026-12-19.1";
@@ -92,4 +93,13 @@ test("External research may only revise touched accounts and close supported req
   assert.throws(() => check({ C: 2 }, ["B", "C"]), /Unrelated account/);
   assert.throws(() => check({ C: 1 }, ["C"]), /Only close/);
   assert.throws(() => check({ C: 1 }, ["B"]), /Only close/);
+});
+
+test("Verified releases may add reader copy only for the incident in review", () => {
+  const r = row("SG-0049");
+  check([], r, review(r), ["src/newsroom.json"]);
+  const previous = { "SG-0001": { headline: "Earlier story" } };
+  checkNewsroomScope(previous, { ...previous, [r.id]: {} }, [r]);
+  assert.throws(() => checkNewsroomScope(previous, {}, [r]), /Removed reader copy/);
+  assert.throws(() => checkNewsroomScope(previous, { "SG-0001": {} }, [r]), /Unrelated reader copy/);
 });

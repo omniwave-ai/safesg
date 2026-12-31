@@ -9,6 +9,7 @@ import {
   checkCorrections,
   checkVerifiedRelease,
   checkResearchScope,
+  checkNewsroomScope,
 } from "./compare.mjs";
 import { checkHarmChange } from "./harm-release.mjs";
 const base = process.argv[2];
@@ -131,6 +132,7 @@ if (strict) {
     const touched = records.filter((r) =>
       files.includes("data/incidents/" + r.id + ".json"),
     );
+    checkNewsroomScope(prior("src/newsroom.json", {}), read("src/newsroom.json"), touched);
     const notes = loadNotes();
     validateNotes(records, notes);
     checkResearchScope(
