@@ -78,5 +78,28 @@
     "reviewed": "2026-12-31",
     "until": "2027-01-07",
     "preliminary": true
+  },
+  {
+    "audience": "VMware users and administrators",
+    "headline": "Update affected versions of vCenter, Workstation, Fusion and Remote Console",
+    "action": "Check your version against the list in CSA’s alert. If it’s affected, install the latest update promptly. The flaws could let an attacker run code remotely.",
+    "incident": null,
+    "publisher": "Cyber Security Agency of Singapore",
+    "source": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-186/",
+    "published": "2026-12-31",
+    "reviewed": "2026-12-31",
+    "until": "2027-01-07"
+  },
+  {
+    "audience": "Action for AIDS Singapore",
+    "headline": "AfA pauses collection of contact details and starts contacting clients",
+    "action": "AfA says about 2,100 people had details such as a phone number or email address on file. It is still investigating whether anyone accessed client information. Testing continues. If you have concerns, contact AfA directly on 6254 0212. Please do not open or share any records you come across.",
+    "incident": null,
+    "publisher": "Action for AIDS Singapore",
+    "source": "https://afa.org.sg/2026-12-31-media-statement/",
+    "published": "2026-12-31",
+    "reviewed": "2026-12-31",
+    "until": "2027-01-07",
+    "preliminary": true
   }
 ]
