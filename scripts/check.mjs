@@ -1091,9 +1091,11 @@ try {
       }
       await p.selectOption("#dseverity", "");
       await p.selectOption("#dscope", "Singapore service");
-      const local = records.filter(
-        (r) => r.geography.population_scope === "Singapore service",
-      );
+      // The explorer includes confirmed minima even when no size band is known.
+      const population = (r) => r.profile.scale.basis === "Lower bound only" && r.impact
+        ? {scope: r.impact.scope, people: r.impact.value}
+        : {scope: r.geography.population_scope, people: r.profile.scale.people};
+      const local = records.filter(r => population(r).scope === "Singapore service");
       assert((await p.innerText("#dcount")).startsWith(local.length + " of "));
       await p.locator('[data-by="people"]').press("Enter");
       await p.locator("#dcolumns").press("Enter");
@@ -1115,7 +1117,7 @@ try {
         [...local]
           .sort(
             (a, b) =>
-              b.profile.scale.people - a.profile.scale.people ||
+              population(b).people - population(a).people ||
               a.id.localeCompare(b.id),
           )
           .map((r) => r.id),
