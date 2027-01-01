@@ -101,5 +101,29 @@
     "reviewed": "2026-12-31",
     "until": "2027-01-07",
     "preliminary": true
+  },
+  {
+    "audience": "Income Insurance policyholders",
+    "headline": "Claims and bank details may have been exposed at MHC Medical Network",
+    "action": "MHC confirmed unauthorised access to applications it uses to manage healthcare benefits. Income Insurance is contacting customers to explain which details may be at risk. These could include diagnoses and bank account numbers. Income found no sign of a breach of its own systems. Check unexpected messages directly with Income and report unfamiliar transactions to your bank immediately.",
+    "incident": null,
+    "publisher": "The Straits Times",
+    "source": "https://www.straitstimes.com/singapore/income-insurance-says-external-vendor-hit-by-cyberbreach-but-no-indication-own-systems-compromised",
+    "published": "2026-12-31",
+    "reviewed": "2026-12-31",
+    "until": "2027-01-07",
+    "preliminary": true
+  },
+  {
+    "audience": "Cordlife customers",
+    "headline": "Cordlife investigates unauthorised access to a business application",
+    "action": "The Straits Times reported that a seller claimed to have Cordlife customer records, including cord blood plan details. Cordlife shut down the application and is checking whether anyone obtained data from it. If you receive an unexpected message about your plan, check with Cordlife directly before sharing information or making a payment.",
+    "incident": null,
+    "publisher": "The Straits Times",
+    "source": "https://www.straitstimes.com/singapore/cordlife-hit-by-cyberbreach-data-offered-for-sale-online-by-same-person-behind-action-for-aids",
+    "published": "2026-12-31",
+    "reviewed": "2026-12-31",
+    "until": "2027-01-07",
+    "preliminary": true
   }
 ]
