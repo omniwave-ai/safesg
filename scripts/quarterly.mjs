@@ -151,7 +151,8 @@ export function briefHTML(report, copy, footer, nav="") {
   } = report;
   const url = origin + briefPath(quarter);
   const name = "Singapore data breaches · " + period;
-  const description = copy.headline + ". " + copy.analysis;
+  const extended = Boolean(copy.reconciliation);
+  const description = copy.headline + (copy.headline.endsWith("?") ? " " : ". ") + copy.analysis;
   const editionBase = "../releases/" + edition + "/";
   const peak = Math.max(1, ...counts.map((c) => c.total));
   const example = items.find((i) => i.id === copy.example);
@@ -179,22 +180,24 @@ export function briefHTML(report, copy, footer, nav="") {
  <figure class="brief-figure"><figcaption><b>Timeline listings</b><span><i></i>Disclosure <i></i>PDPC date</span></figcaption>
  ${counts.map((c) => `<div class="brief-bar"><span>${new Date(c.month + "-01T00:00:00Z").toLocaleString("en-GB", { month: "short", timeZone: "UTC" })}</span><span aria-hidden="true"><i style="width:${(100 * c.disclosed) / peak}%"></i><i style="width:${(100 * c.fallbacks) / peak}%"></i></span><b>${c.total}</b><small>${c.disclosed} by disclosure · ${c.fallbacks} by PDPC date</small></div>`).join("")}
  </figure>
- <h2>When did the incidents happen?</h2>
- <p>The saved edition dates ${started} of the ${listings} incidents to this quarter and ${listings - started - unknown} to an earlier period. It gives no start date for ${unknown}. These records cannot tell us how many breaches occurred across Singapore.</p>
+ <h2>${esc(copy.monthHeading || "When did the incidents happen?")}</h2>
+ <p>${copy.monthNote ? esc(copy.monthNote) : `The saved edition dates ${started} of the ${listings} incidents to this quarter and ${listings - started - unknown} to an earlier period. It gives no start date for ${unknown}. These records cannot tell us how many breaches occurred across Singapore.`}</p>
  ${example ? `<p>${esc(copy.exampleText)} <a href="../incidents/${example.id}.html">See ${esc(example.organisation)} →</a></p>` : ""}
  <h2>Check the evidence</h2>
  <p>Edition ${edition} records ${countLabel(disclosures, "public disclosure")} (${disclosures - reported} confirmed, ${reported} reported) and ${countLabel(fallbacks, "listing")} dated by PDPC publication. Follow a date to its source. Dates can change when earlier evidence emerges.</p>
+ ${extended ? `<p class="note">Reported means the evidence had not met SafeSG’s confirmation threshold by the edition cutoff. Some organisations confirmed an attack while the effect on individuals remained uncertain.</p><details><summary>View all ${listings} listings and their sources</summary>` : ""}
  ${items
    .filter((r) => r.in_timeline)
    .map(
      (r) =>
-       `<div class="brief-entry"><a href="../incidents/${r.id}.html">${esc(r.organisation)} →</a><span>${r.listed_by} · ${dateLink(r.listed, r.disclosure_source || r.pdpc_source)}</span></div>`,
+       `<div class="brief-entry"><a href="../incidents/${r.id}.html">${esc(r.organisation)} →</a><span>${extended ? esc(r.status) + " · " : ""}${r.listed_by} · ${dateLink(r.listed, r.disclosure_source || r.pdpc_source)}</span></div>`,
    )
    .join("")}
- <h2>Reproduce the count</h2>
- <p>Each incident appears once on the disclosure date saved in this edition or, if missing, its PDPC publication date. The quarter had ${countLabel(publications, "distinct PDPC publication")} covering ${countLabel(pdpc_ids, "incident")}. Of those incidents, ${overlap} also had a public disclosure this quarter.</p>
+ ${extended ? `</details><h2>How ${items.length} records become ${listings} listings</h2>` : "<h2>Reproduce the count</h2>"}
+ <p>Each incident appears once on the disclosure date saved in this edition or, if missing, its PDPC publication date. The quarter had ${countLabel(publications, "distinct PDPC publication")} covering ${countLabel(pdpc_ids, "incident")}. ${extended ? esc(copy.reconciliation) : `Of those incidents, ${overlap} also had a public disclosure this quarter.`}</p>
  <p class="note">The CSV includes both date groups. Filter the in_timeline column to true to reproduce the chart. Record links open the current register. The files below preserve the evidence as of edition ${edition}.</p>
- <p class="brief-files"><a download href="${quarter.toLowerCase()}.csv">Evidence CSV ↓</a><a href="${editionBase}incidents.json">Edition JSON</a><a href="${editionBase}manifest.json">Checksums</a><a href="https://github.com/omniwave-ai/safesg/blob/main/scripts/check_brief.py">Check with Python ↗</a></p>
+ ${extended ? '<p class="note">The final day includes reports verified by the edition cutoff in Singapore time. Later editions may revise these counts.</p>' : ""}
+ <p class="brief-files">${extended ? `<a download href="${quarter.toLowerCase()}.zip">Verification files ↓</a><a download href="${quarter.toLowerCase()}-newsroom.md">Newsroom notes ↓</a>` : ""}<a download href="${quarter.toLowerCase()}.csv">Evidence CSV ↓</a><a href="${editionBase}incidents.json">Edition JSON</a><a href="${editionBase}manifest.json">Checksums</a><a href="https://github.com/omniwave-ai/safesg/blob/main/scripts/check_brief.py">Check with Python ↗</a></p>
  ${(copy.previous ?? []).map((prior) => `<p class="note"><a href="${esc(prior.edition)}/${quarter.toLowerCase()}.csv" download>Earlier CSV · ${esc(prior.edition)} ↓</a> ${esc(prior.note)}</p>`).join("")}
  <p class="note">SafeSG · ${period} quarterly brief · Edition ${edition} · Singapore time · <a href="${url}">Permanent link</a></p>
  </article></main>${footer}</html>`;

@@ -37,6 +37,24 @@ The 16 December edition includes a [Secura Group supplier filing](data/incidents
 
 </details>
 
+## Why did 11 incidents appear in one quarter?
+
+Only five of the 11 listings in [SafeSG’s July–September 2026 brief](https://breaches.01-digital.com/reports/2026-q3) used a public disclosure date. The other six used the date Singapore’s Personal Data Protection Commission (PDPC) published a document. In all six cases the commission had been notified before July. The quarter tells you when the records appear on the timeline. It cannot tell you how many breaches happened in those three months.
+
+From a repository checkout, run this [Python example](examples/q3_dates.py) with Python 3.9 or later. It works offline with the standard library and requires no site build.
+
+```sh
+python3 examples/q3_dates.py
+```
+
+You can also [walk through the calculation in Jupyter](examples/q3_dates.ipynb). The example checks the incident file against the [archived edition](data/editions/2026-12-16.7.json.gz) manifest and prints the 11 IDs, dates, date basis and known PDPC notification dates as CSV. Compare the rows with the [brief CSV](https://breaches.01-digital.com/reports/2026-q3.csv) where `in_timeline` is true. [Report a discrepancy](CONTRIBUTING.md) with the ID, edition and source.
+
+### Cite this example
+
+SafeSG contributors, Singapore breach register, [edition 2026-12-16.7](https://breaches.01-digital.com/releases/2026-12-16.7/manifest.json), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selection and calculation for July–September 2026 by public disclosure date, or principal PDPC publication date where disclosure was unknown.
+
+For your own analysis, use the [citation metadata](CITATION.cff) and [attribution guide](LICENSE-DATA.md). Replace the edition, filters and calculation with your own.
+
 ## Run locally
 
 Use Node 22 and npm. No credentials are needed.
@@ -71,7 +89,7 @@ Use **Cite this incident** under the evidence on any incident to copy its ID, ed
 
 The [notice comparison](https://breaches.01-digital.com/notices.html) covers the last four weeks (28 Singapore calendar days) of public disclosures. Open each question for the evidence. The denominator is the number reviewed, shown beside total coverage. A missing answer can reflect limited reporting. The calendar gap uses the earliest documented individual notification, including a documented first group. An undated confirmation, planned contact, app check or regulator report cannot establish that date.
 
-Each incident has a short reader section, including loss-of-access cases. The linked incident advice and general precautions are labelled separately. See [CSA’s breach guidance](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2020-009/), [ScamShield’s helpline](https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/) and [bank contacts](https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/). The site collects no personal details. No alert is sent.
+Each incident has a short reader section, including loss-of-access cases. The linked incident advice and general precautions are labelled separately. See [CSA’s breach guidance](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2020-009/), [ScamShield’s helpline](https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/) and [bank contacts](https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/). For optional email subscriptions, see the [alerts documentation](ALERTS.md).
 
 Website and app icons in `src/brands.json` have exact organisation matches, embedded image bytes and source URLs. They remain third-party marks outside the open licences. Where a verified mark is unavailable the site uses initials. The release checks require a documented review and the reader performs no external icon lookups. Review permission and attribution before publication.
 

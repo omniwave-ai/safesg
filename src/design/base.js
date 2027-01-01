@@ -181,6 +181,7 @@ function trail(main, view) {
       api: "API",
       quarterly: "Quarterly",
       "reports/2026-q3": "Q3 2026",
+      "reports/2026-q4": "Q4 2026",
       "reports/2026-12-19-notices": "Notice review",
       "methodology/personal-harm": "Potential harm",
       archive: "Archive",

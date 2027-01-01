@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite SafeSG contributors, the edition used, its archived data URL and any incident IDs. Describe modifications and retain the CC BY 4.0 attribution."
+message: "Credit SafeSG contributors. Include the edition, its archived manifest URL, the date basis, filters and any incident IDs. Link to CC BY 4.0 and describe changes. See LICENSE-DATA.md for an example."
 title: "SafeSG Singapore data breach register"
 type: dataset
 authors:
@@ -12,3 +12,6 @@ keywords:
   - Singapore
   - data breaches
   - incident research
+  - public disclosures
+  - data protection
+  - reproducible research

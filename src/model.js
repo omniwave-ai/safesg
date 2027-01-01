@@ -54,7 +54,7 @@ export const impact = (r) =>
     ? [
         r.impact.qualifier === "exact" ? "" : r.impact.qualifier,
         r.impact.value.toLocaleString("en-SG"),
-        r.impact.unit,
+        r.impact.value === 1 && r.impact.unit === "people" ? "person" : r.impact.unit,
       ]
         .join(" ")
         .trim()

@@ -1,5 +1,18 @@
 [
   {
+    "quarter": "2026-Q4",
+    "edition": "2026-12-31.3",
+    "listings": 51,
+    "disclosures": 46,
+    "headline": "When did these 51 incidents begin?",
+    "analysis": "SafeSG lists 51 cases linked to Singapore in the last quarter of 2026. Seven have recorded start dates in the quarter and four began earlier. The register has no start date for the other 40.",
+    "example": "SG-0032",
+    "exampleText": "Courts Singapore illustrates the gap. The PDPC dates initial access to around 21 September 2022. Courts dates the ransomware disruption to 26 September, the date this edition records. Both the decision and the company statement appeared on 26 October 2026. Courts counts once on the October timeline.",
+    "monthHeading": "What happened in December?",
+    "monthNote": "December accounts for 32 listings. Four have a recorded December start, three began earlier and 25 lack a start date in this edition. These figures cannot establish whether breaches became more frequent in Singapore.",
+    "reconciliation": "Five publications supplied a listing date. Courts already had an October disclosure. Singapore Kindness Movement appears in the evidence file because of a November decision, but its disclosure dates to August 2024. It falls outside the Q4 timeline."
+  },
+  {
     "quarter": "2026-Q3",
     "edition": "2026-12-16.7",
     "listings": 11,

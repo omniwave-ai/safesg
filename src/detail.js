@@ -1,3 +1,4 @@
+import { pairedReading } from "./paired-reading.js";
 import {headline,editorial} from "./newsroom.js";
 import { comparisonSection } from "./case-comparison.js";
 import { followup } from "./developments.js";
@@ -187,6 +188,7 @@ export function detail(r, edition, records = [], citations = [], note = null, ma
  ${account}
  ${noticeInformation(r, cite)}
  ${dates}
+ ${pairedReading(r, records)}
  ${notices}
  <section id="record-evidence"><h2 tabindex="-1">Sources</h2>
  <ol>${sources}</ol>

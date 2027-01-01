@@ -403,6 +403,7 @@ for (const copy of briefs) {
   write(route + ".html", briefHTML(report, copy, footer("", "organisation"), recordNav));
   write(route + ".csv", briefCSV(report));
   write(route + ".zip", briefBundle(copy.quarter));
+  if (copy.quarter === "2026-Q4") write(route + "-newsroom.md", read("data/2026-q4-newsroom.md"));
   // Keep earlier figures reproducible when a brief receives a correction.
   const versions = new Set([report.edition]);
   for (const entry of copy.previous ?? []) {

@@ -4440,7 +4440,7 @@ article.library.brief {
 }
 .brief-bar {
   display: grid;
-  grid-template-columns: 36px 1fr 22px;
+  grid-template-columns: 36px minmax(0, 1fr) 3ch;
   gap: 3px 10px;
   align-items: center;
   font-variant-numeric: tabular-nums;
@@ -4610,3 +4610,7 @@ body[data-view="patterns"] #chart .day span { font-size: 12px; }
   body[data-view="patterns"] #chart .day:first-child span { left: 0; }
   body[data-view="patterns"] #chart .day:last-child span { right: 0; }
 }
+
+.brief-bar b { white-space: nowrap; }
+.brief details > summary { cursor: pointer; font-weight: 600; padding-block: 13px; }
+.brief .brief-files { flex-wrap: wrap; }

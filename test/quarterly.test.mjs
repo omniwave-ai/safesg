@@ -129,3 +129,16 @@ test("An eligible quarter regenerates in a private folder only, with identical r
     before,
   );
 });
+
+test("Q4 2026 distinguishes publication, exposure status and incident dates", () => {
+  const copy = briefs.find(b => b.quarter === "2026-Q4");
+  const r = snapshot(copy.edition, copy.quarter);
+  assert.deepEqual([r.items.length, r.listings, r.disclosures, r.reported, r.publications,
+    r.overlap, r.started, r.unknown], [52,51,46,13,7,1,7,40]);
+  const html = briefHTML(r,copy,"");
+  assert.equal(html.match(/class="brief-entry"/g).length,51);
+  assert.equal(html.match(/<span>Reported ·/g).length,13);
+  assert.match(html,/How 52 records become 51 listings/);
+  assert.match(html,/2026-q4.zip/);
+  assert.doesNotMatch(html,/Draft for review|noindex|\?\./);
+});

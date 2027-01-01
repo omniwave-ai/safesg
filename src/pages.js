@@ -43,7 +43,7 @@ export const pagesMeta = {
     "Share a source, review SafeSG’s research or build with Singapore breach data. Contact the team behind the open source project.",
   ],
   register: [
-    "Singapore Data Breaches Today & Latest Updates",
+    "Singapore Data Breaches | Search the Register",
     "An open register of public disclosures and PDPC decisions linked to Singapore, with incident timelines, reported impact and original sources.",
   ],
   read: [
