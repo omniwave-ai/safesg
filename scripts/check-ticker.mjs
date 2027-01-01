@@ -81,9 +81,26 @@ async function journey(browser, width, reduced) {
   assert.equal(await current(), path(0));
   await p.clock.runFor(100);
   assert.equal(await current(), path(reduced ? 0 : 1));
+  // The emulation command can resolve before media listeners have run.
+  // Observe the actual change with the page clock still frozen.
+  async function changeMotion(reduce) {
+    await p.evaluate((expected) => {
+      const media = matchMedia("(prefers-reduced-motion: reduce)");
+      if (media.matches === expected) throw Error("Expected a motion transition");
+      window.motionChanged = false;
+      media.addEventListener("change", (e) => {
+        window.motionChanged = e.matches === expected;
+      }, { once: true });
+    }, reduce);
+    await p.emulateMedia({ reducedMotion: reduce ? "reduce" : "no-preference" });
+    const deadline = Date.now() + 5000;
+    while (!(await p.evaluate(() => window.motionChanged))) {
+      assert(Date.now() < deadline, "Missing motion change at " + width);
+      await p.waitForTimeout(25);
+    }
+  }
   if (reduced) {
-    await p.emulateMedia({ reducedMotion: "no-preference" });
-    await p.waitForTimeout(100);
+    await changeMotion(false);
     await p.clock.runFor(8100);
     assert.equal(await current(), path(1));
   }
@@ -104,8 +121,7 @@ async function journey(browser, width, reduced) {
     assert.equal(await position(), first);
     await fit();
   }
-  await p.emulateMedia({ reducedMotion: "reduce" });
-  await p.waitForTimeout(100);
+  await changeMotion(true);
   await p.clock.runFor(9000);
   assert.equal(await current(), path(1));
   await p.fill("#q", "Singapore Pools");

@@ -113,6 +113,8 @@ export function bindTicker(node, records, release, offline) {
       !visible || document.hidden || node.hidden
     ) return;
     timer = setTimeout(() => {
+      // A timer can be due before the browser delivers its media change event.
+      if (motion.matches || document.hidden) return;
       index = (index + 1) % cards.length;
       render();
     }, 8000);
