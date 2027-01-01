@@ -394,12 +394,12 @@
     "sha256": "80cbf2175162f066cf4847012d2ecad2bbf63e0141424a53e7c08abbdbbc1607"
   },
   "vcdb": {
-    "source": "https://github.com/vz-risk/VCDB/tree/8cdbcef13f833153af0c5c204695445d2d0a46ba",
-    "date": "2026-12-03",
-    "rows": 11158,
-    "distinct": 11114,
-    "us": 8060,
-    "sg": 32
+    "source": "https://github.com/vz-risk/VCDB/tree/3373845344bcba4700d8448a088b21c8f1d57a90",
+    "date": "2026-12-31",
+    "rows": 11381,
+    "distinct": 11337,
+    "us": 8167,
+    "sg": 33
   },
   "csa": {
     "source": "https://www.csa.gov.sg/news-events/press-releases/csa-s-initiatives-to-strengthen-singapore-s-cyber-defences-amid-an-ai-driven-threat-landscape/",
