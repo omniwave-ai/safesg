@@ -2976,3 +2976,9 @@ test("Confirmed records in 2026-12-31.1", () => {
   assert.equal(new Set(rows.map(r=>r.id)).size, rows.length);
   for (const id of ["SG-0085"]) assert.equal(rows.find(r=>r.id===id)?.status,"Confirmed");
 });
+
+test("Confirmed records in 2026-12-31.5", () => {
+  const rows = JSON.parse(unpack("data/editions/2026-12-31.5.json.gz").files["incidents.json"]).records;
+  assert.equal(new Set(rows.map(r=>r.id)).size, rows.length);
+  for (const id of ["SG-0009"]) assert.equal(rows.find(r=>r.id===id)?.status,"Confirmed");
+});

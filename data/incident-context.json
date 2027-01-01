@@ -336,7 +336,7 @@
     ]
   },
   "SG-0009": {
-    "revision": "4d30868415a65f92d41ecd7c912da7bd12631fb9602e159f7794646f1552323b",
+    "revision": "6ffe1d791bccafb2b939596ad64a6b7809a8bd0fdce601454764dd6027d4e4dc",
     "uuid": "853f10c9-eda3-5fea-974c-ac3bda4975f9",
     "facts": [
       {
@@ -366,10 +366,10 @@
       },
       {
         "kind": "finding",
-        "text": "The two groups accounted for the initial estimate of 85,000 people. As the broker finished its preliminary investigation, it identified more people through the account opening service. On 22 December it raised the overall estimate to about 95,000 and said it had contacted the newly identified clients directly. Both estimates refer to the November incident.",
+        "text": "UOB Kay Hian raised its estimate from about 85,000 to about 95,000 people after identifying more account applicants. On 22 December the broker said it had contacted these additional clients directly. It did not specify when or how.",
         "url": "https://uobkh.com.sg/en/3dec-cybersecurity",
-        "locator": "22 December update, conclusion of preliminary investigations",
-        "heading": "Why the estimate rose by 10,000"
+        "locator": "22 December update, revised estimate and direct contact with additional clients",
+        "heading": "Who the broker contacted"
       },
       {
         "kind": "finding",

@@ -125,5 +125,29 @@
     "reviewed": "2026-12-31",
     "until": "2027-01-07",
     "preliminary": true
+  },
+  {
+    "audience": "Pick! Network users and drivers",
+    "headline": "Watch for false parcel messages after access to phone numbers and email addresses",
+    "action": "Pick! Network said someone accessed 224 parcel transaction records and 50 driver records. It did not say how many people those records cover. The company said no payment details were exposed. It is notifying affected partners. If a message asks you to pay for a delivery, check your order in the retailer’s app before you respond.",
+    "incident": null,
+    "publisher": "The Straits Times",
+    "source": "https://www.straitstimes.com/singapore/pick-network-hit-by-cyberbreach",
+    "published": "2026-12-31",
+    "reviewed": "2027-01-01",
+    "until": "2027-01-08",
+    "preliminary": true
+  },
+  {
+    "audience": "MSIG Singapore members",
+    "headline": "MSIG says it will contact members whose details may be at risk",
+    "action": "MHC found unauthorised access to applications it uses to manage healthcare benefits. MSIG has yet to say which details may be involved. It says member accounts were not accessed and claims and reimbursements continue. Check unexpected messages with your MSIG account manager. Never share a password or one-time code.",
+    "incident": null,
+    "publisher": "The Business Times",
+    "source": "https://www.businesstimes.com.sg/companies-markets/external-vendor-income-insurance-msig-singapore-hit-cyberbreach",
+    "published": "2026-12-31",
+    "reviewed": "2027-01-01",
+    "until": "2027-01-08",
+    "preliminary": true
   }
 ]

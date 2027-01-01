@@ -7,7 +7,7 @@
   ],
   "sector": "Finance",
   "title": "UOB Kay Hian reports client data taken from two services",
-  "summary": "UOB Kay Hian says the breach may have affected about 95,000 people. It identified more clients who used its account opening service. The data taken varied by service and may include identity and contact details, account balances, holdings and transactions. The broker found no evidence of unauthorised trading or transfers of client assets.",
+  "summary": "UOB Kay Hian says the breach may have affected about 95,000 people. On 22 December it said it had contacted the additional account applicants it identified. The data taken varied by service and may include identity and contact details, account balances, holdings and transactions. The broker found no evidence of unauthorised trades or transfers of client assets.",
   "status": "Confirmed",
   "category": "Unauthorised access",
   "information": [
@@ -214,6 +214,12 @@
       "edition": "2026-12-24.3",
       "reason": "The 22 December filing gives the same revised estimate as the broker’s update on the November incident.",
       "source": "https://links.sgx.com/1.0.0/corporate-announcements/G7RXPH7KYZ7IX4MP"
+    },
+    {
+      "field": "summary",
+      "edition": "2026-12-31.5",
+      "reason": "The broker confirmed direct contact with the additional account applicants in its 22 December update. It gave no date or method for that contact.",
+      "source": "https://uobkh.com.sg/en/3dec-cybersecurity"
     }
   ],
   "geography": {

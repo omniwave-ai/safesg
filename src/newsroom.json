@@ -383,7 +383,7 @@
     }
   },
   "SG-0009": {
-    "revision": "4d30868415a65f92d41ecd7c912da7bd12631fb9602e159f7794646f1552323b",
+    "revision": "6ffe1d791bccafb2b939596ad64a6b7809a8bd0fdce601454764dd6027d4e4dc",
     "headline": "UOB Kay Hian says data theft may affect 95,000 people",
     "deck": "The broker said the records varied by service and could include account balances, holdings and transactions.",
     "advice": "If a caller quotes your holdings or a recent trade, hang up and call the broker on its published number. Check your account for trades you don’t recognise.",
@@ -392,12 +392,12 @@
       "2026-12-22": {
         "kind": "Revised estimate",
         "title": "UOB Kay Hian raises breach estimate by about 10,000 people",
-        "body": "The broker initially estimated that about 85,000 people might be affected. It identified about 10,000 more account applicants and said it had contacted them directly."
+        "body": "UOB Kay Hian raised its estimate from about 85,000 to about 95,000 people. It said it had contacted the additional account applicants directly, without specifying when or how."
       }
     },
     "lead": "UOB Kay Hian says an intruder took data from its account opening and electronic statement services. The broker found no evidence of unauthorised trades or transfers.",
     "reader": {
-      "evidence": "8eb2f6b202b4e0c2b4b3fb58463f038fca26f26b2c0d3c3b41234e276058c768",
+      "evidence": "e08562e39d0ea389375105a0b635a623a3008b5d9d82c7ffabf27e4796f067ea",
       "leadRefs": [
         2,
         4
@@ -411,8 +411,8 @@
           ]
         },
         {
-          "heading": "How much did the intruder learn?",
-          "text": "The broker said the stolen information varied by service. It did not give a revised count for each service or say how many of the people affected were in Singapore.",
+          "heading": "Who has heard from the broker?",
+          "text": "On 22 December, UOB Kay Hian said it had contacted the additional account applicants directly. The broker did not give a revised count for each service or say how many people in Singapore were affected.",
           "refs": [
             4,
             6
@@ -427,13 +427,13 @@
         }
       ],
       "groups": {
-        "Electronic statement clients whose data may have been taken": {
+        "Electronic statement clients whose financial information may have been taken": {
           "label": "Clients who received electronic statements",
-          "missing": "A statement could show holdings, trades and balances. The broker hasn’t said which of those details were taken together with information identifying a client."
+          "missing": "Statements can show balances, holdings and transactions. The broker did not say which details the intruder took together with information identifying a client."
         },
-        "Account applicants whose application data may have been taken": {
+        "Account applicants whose identity and contact details may have been taken": {
           "label": "People who applied for an account",
-          "missing": "Applications held identity numbers and contact details. The broker hasn’t established which fields the intruder took for each applicant."
+          "missing": "Applications included identity numbers and contact details. The broker did not say which details the intruder took for each applicant."
         }
       }
     }

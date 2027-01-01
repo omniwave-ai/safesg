@@ -99,14 +99,15 @@
     ]
   },
   "SG-0009": {
-    "reviewed": "2026-12-15",
-    "stage": "Contact planned",
-    "who": "Clients whose account opening or trading information was affected. The firm said it would contact them.",
+    "reviewed": "2027-01-01",
+    "stage": "Contact confirmed",
+    "who": "On 22 December, UOB Kay Hian said it had contacted the additional account applicants it identified. It did not say when or how it reached them.",
     "what": "The details differ by client and could include identification, employment, holdings and transactions.",
-    "action": "If you suspect account misuse, contact the firm immediately via a trusted route or use the official UTRADE SG app to change your login details.",
+    "action": "Check your account for trades you don’t recognise. If you suspect misuse, contact UOB Kay Hian directly. Never share your password or a one-time code.",
     "help": "The firm lists its client hotline and email in the notice.",
     "sources": [
-      "https://uobkh.com.sg/en/3dec-cybersecurity"
+      "https://uobkh.com.sg/en/3dec-cybersecurity",
+      "https://links.sgx.com/1.0.0/corporate-announcements/G7RXPH7KYZ7IX4MP"
     ]
   },
   "SG-0010": {
