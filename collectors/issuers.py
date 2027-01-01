@@ -1,5 +1,7 @@
 """Fixed issuer desks and original notices. Discovery metadata stays private."""
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import hashlib
 import re
 import ssl
@@ -60,6 +62,35 @@ def links(key, html):
     return found
 
 
+def intraco_links(html, fetch, today, failures):
+    """Keep December notices in view while the SGX listing rolls over in January."""
+    if today.month != 1:
+        return links("intraco", html)
+    main = BeautifulSoup(html, "html.parser").select_one("#main")
+    years = [a["href"] for a in main.select(".dropdown-year a[href]")] if main else []
+    if years[:2] != [f"newsroom&year={y}" for y in (today.year, today.year - 1)]:
+        return links("intraco", html)
+    try:
+        current = links("intraco", html)
+    except ValueError:
+        # Accept an empty listing only when the page contains exactly the
+        # standard heading and year selector. Unexpected content needs review.
+        if main.select_one("a[href]:not(.dropdown-year a)") or not re.fullmatch(r"SGX Announcements By Year\s*:(?: \d{4})+",
+                            " ".join(main.stripped_strings)):
+            raise
+        current = {}
+    previous = DESKS["intraco"][0] + f"&year={today.year - 1}"
+    # The previous page must still contain recognisable announcement links.
+    try:
+        older = links("intraco", fetch(previous))
+    except Exception as exc:
+        failures.append(type(exc).__name__)
+        return current
+    for url, title in older.items():
+        current.setdefault(url, title)
+    return current
+
+
 def evidence(key, html):
     page = BeautifulSoup(html, "html.parser")
     filing = ""
@@ -88,7 +119,11 @@ def check(key, fetch):
     rows, failures = [], []
     try:
         html = fetch(url)
-        targets = links(key, html) if key in DESKS else {url: key}
+        if key == "intraco":
+            today = datetime.now(ZoneInfo("Asia/Singapore")).date()
+            targets = intraco_links(html, fetch, today, failures)
+        else:
+            targets = links(key, html) if key in DESKS else {url: key}
         if len(targets) > 6:
             failures.append("listing truncated")
         for target, title in list(targets.items())[:6]:

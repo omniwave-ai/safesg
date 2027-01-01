@@ -55,3 +55,28 @@ class IssuerTests(unittest.TestCase):
         self.assertIsNone(measure("08")["observation_to_live_upper_s"])
         db.execute('delete from news_receipts')
         self.assertEqual(measure("09")["flag"],"no matching receipt")
+
+    def test_intraco_january_listing_and_december_updates(self):
+        from datetime import date
+        jan = date(2027, 1, 1)
+        menu = ('<div id="main"><h1>SGX Announcements</h1>By Year : '
+                '<ul class="dropdown-year"><li><a href="newsroom&year=2027">2027</a></li>'
+                '<li><a href="newsroom&year=2026">2026</a></li></ul>')
+        old = '<a href="/view&id=42">Cyber incident</a>'
+        new = '<a href="/view&id=55">Cyber incident update</a>'
+        previous = "https://www.intraco.com.sg/newsroom&year=2026"
+        def fetch(url):
+            self.assertEqual(url, previous)
+            return old
+        errors = []
+        check = issuers.intraco_links
+        self.assertEqual(check(menu+'</div>', fetch, jan, errors), issuers.links("intraco", old))
+        self.assertEqual(list(check(menu+new+old+'</div>', fetch, jan, errors)),
+                         list(issuers.links("intraco", new+old)))
+        self.assertEqual(errors, [])
+        for page, day in [("",jan),(menu+"Site error</div>",jan),(menu+"</div>",date(2027,2,1))]:
+            with self.assertRaises(ValueError):
+                check(page, fetch, day, errors)
+        self.assertEqual(check(menu+new+'</div>', lambda _: "", jan, errors),
+                         issuers.links("intraco", new))
+        self.assertEqual(errors, ["ValueError"])
