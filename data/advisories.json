@@ -161,5 +161,17 @@
     "reviewed": "2027-01-02",
     "until": "2027-01-09",
     "preliminary": true
+  },
+  {
+    "audience": "Full-time national servicemen born from 2006 to 2008",
+    "headline": "SimplyGo reports unauthorised access to about 12,600 concession card photos",
+    "action": "On 31 December, SimplyGo discovered that intruders had retrieved photos through the application portal’s preview feature between September and November 2026. It found no evidence they accessed names, NRIC numbers or payment details. The number of people affected is unclear. SimplyGo will email affected customers and will never ask for passwords, one-time codes or banking credentials in those emails. Call 6883 5048 if you’re unsure about a message.",
+    "incident": null,
+    "publisher": "The Straits Times",
+    "source": "https://www.straitstimes.com/singapore/simplygo-reports-2-cyberbreaches-12600-nsf-concession-card-photos-10-customer-accounts-accessed",
+    "published": "2027-01-02",
+    "reviewed": "2027-01-03",
+    "until": "2027-01-10",
+    "preliminary": true
   }
 ]
