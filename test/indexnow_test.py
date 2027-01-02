@@ -64,6 +64,19 @@ class ReleaseNotifications(unittest.TestCase):
     def publish(self):
         return notify.publish(self.root, self.session, submit=True)
 
+    def test_notice_only_submission_once(self):
+        url = notify.SITE + "/notices"
+        sitemap = notify.SITE + "/sitemap.xml"
+        self.remote[sitemap] = self.remote[sitemap].replace(
+            b"</urlset>", f"<url><loc>{url}</loc></url></urlset>".encode())
+        self.remote[url] = self.write(self.dist/"notices.html", f'<link rel="canonical" href="{url}"></html>'.encode())
+        self.write(self.root/"data/advisories.json", [])
+        self.assertIn(url, self.publish()["urls"])
+        self.write(self.root/"data/advisories.json", [{"headline":"New guidance"}])
+        self.assertEqual(self.publish()["urls"], [notify.SITE+"/", url])
+        self.assertEqual(self.publish()["status"], "unchanged")
+        self.assertEqual(self.session.post.call_count, 2)
+
     def test_only_new_corrected_and_harm_changes_once(self):
         self.assertEqual(self.publish()["status"], "accepted")
         self.assertEqual(self.publish()["status"], "unchanged")

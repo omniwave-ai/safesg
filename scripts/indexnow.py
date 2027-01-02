@@ -135,6 +135,13 @@ def publish(root, session, submit=False):
         profiles = profile_state(dist)
         edited.extend(SITE + "/organisations/" + key for key, value in profiles.items()
                       if prior.get("profiles", {}).get(key) != value)
+        # Notices can change without an incident or profile edit. Compare the
+        # editorial inputs, not global navigation or a changing build timestamp.
+        guidance = root / "data/advisories.json"
+        notice_hash = digest(guidance.read_bytes()) if guidance.exists() else None
+        if notice_hash and notice_hash != prior.get("advisories") and (
+                previous != version or "advisories" in prior):
+            edited.append(SITE + "/notices")
         if version == previous and not edited:
             return {"version": version, "status": "unchanged"}
         releases = dist / "releases"
@@ -194,7 +201,7 @@ def publish(root, session, submit=False):
             receipt["status"] = "accepted" if code == 200 else "accepted-pending-key-check"
         else:
             receipt["status"] = "no-incident-changes"
-        snapshot = {**receipt, "editorial": editorial, "profiles": profiles, "sequence": sequence}
+        snapshot = {**receipt, "editorial": editorial, "profiles": profiles, "advisories": notice_hash, "sequence": sequence}
         save(target, snapshot)
         save(checkpoint, snapshot)
         pending.unlink(missing_ok=True)

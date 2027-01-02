@@ -7,6 +7,7 @@ const official = [
   ["MAS and CSA", /^https:\/\/www\.mas\.gov\.sg\/news\/media-releases\/\d{4}\/[a-z0-9-]+$/],
 ];
 const preliminary = [
+  ["Lianhe Zaobao", /^https:\/\/www\.zaobao\.com\.sg\/news\/singapore\/story(\d{8})-\d+$/],
   ["CNA", /^https:\/\/www\.channelnewsasia\.com\/singapore\/[a-z0-9-]+-\d+$/],
   ["The Straits Times", /^https:\/\/www\.straitstimes\.com\/singapore\/[a-z0-9-]+\/?$/],
   ["The Business Times", /^https:\/\/www\.businesstimes\.com\.sg\/(?:singapore|companies-markets)\/[a-z0-9-]+\/?$/],
@@ -34,6 +35,10 @@ export function checkNewGuidance(before,after) {
     checkGuidance(card);
     if (card.preliminary) {
       assert(card.published && card.published <= card.reviewed && card.reviewed < card.until, "Check preliminary notice dates");
+      if (card.publisher === "Lianhe Zaobao") {
+        const day = card.source.match(/story(\d{8})-/)[1];
+        assert.equal(day, card.published.replaceAll("-", ""), "Use the date of the cited report");
+      }
       const dated = card.source.match(/^https:\/\/afa\.org\.sg\/(\d{4}-\d\d-\d\d)-/);
       if (dated) assert.equal(card.published, dated[1], "Use the date of the cited statement");
     }
