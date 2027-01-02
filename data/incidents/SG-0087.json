@@ -1,0 +1,99 @@
+{
+  "id": "SG-0087",
+  "uuid": "79f4e69b-730a-4dc8-b6ea-a5d21f3dad64",
+  "organisation": "Toku",
+  "related": [
+    "Toku Ltd."
+  ],
+  "sector": "Technology",
+  "title": "Toku confirms personal data and system credentials were copied",
+  "summary": "Toku said the breach involved a cloud account and servers running an older version of its contact centre platform. It notified two customers but did not say how many people were affected or which personal details were copied.",
+  "status": "Confirmed",
+  "impact": null,
+  "category": "Data theft",
+  "occurred": "2026-12-30",
+  "discovered": null,
+  "notified": null,
+  "disclosed": "2026-12-31T21:37:17+08:00",
+  "regulatory": null,
+  "updates": [],
+  "information": [],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Server",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S"
+  },
+  "citations": {
+    "occurred": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S",
+    "disclosed": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S"
+  },
+  "figures": [
+    {
+      "value": 2,
+      "unit": "customers",
+      "qualifier": "exact",
+      "scope": "Unknown",
+      "label": "Customers Toku had identified and notified by 31 December",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S"
+    }
+  ],
+  "sources": [
+    {
+      "publisher": "Toku Ltd.",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S",
+      "published": "2026-12-31",
+      "role": "Issuer filing",
+      "scope": "Sections 1 and 2 identify the systems, the preliminary start date and the copying of personal data and system credentials. Two customers were known to be affected when Toku filed."
+    },
+    {
+      "publisher": "The Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/hackers-copy-personal-data-system-credentials-toku-cyberbreach",
+      "published": "2027-01-01",
+      "role": "Original investigation",
+      "scope": "The report covers the same 31 December filing and notes that Toku did not name the customers or give a count of individuals."
+    }
+  ],
+  "geography": {
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S",
+    "basis": "Singapore-incorporated Toku reported access to its group’s systems. It did not identify the affected markets, the customers’ locations or where the people live.",
+    "comparisons": [
+      {
+        "source": "https://www.businesstimes.com.sg/companies-markets/hackers-copy-personal-data-system-credentials-toku-cyberbreach",
+        "relation": "Same figure",
+        "note": "The report repeats the filing’s count of two customers notified. The number of individuals remains unknown."
+      }
+    ],
+    "scope": "Unknown",
+    "population_scope": "Other figures only"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "scope_note": {
+        "label": "Two customers had been notified. Toku did not say how many people were affected or link the system credentials to individual users.",
+        "source": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S"
+      }
+    },
+    "scale": {
+      "band": "Unknown",
+      "basis": "Separate groups only",
+      "people": null,
+      "qualifier": null,
+      "source": null
+    },
+    "groups": [],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S",
+    "information_source": null,
+    "severity": "Unassessed",
+    "reason": "The data types are missing or too broad to assess.",
+    "possible": null
+  }
+}

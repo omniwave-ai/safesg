@@ -1,6 +1,6 @@
 {
   "method": "0.2",
-  "basis_edition": "2026-12-31.5",
+  "basis_edition": "2027-01-01.1",
   "records": {
     "SG-0001": {
       "revision": "ac62831bbb9c06c336a045b73d3c0e067641e333cda261500967d8c49444c8a0",
@@ -7286,6 +7286,66 @@
           "sources": [
             0
           ]
+        }
+      ]
+    },
+    "SG-0086": {
+      "revision": "452ad8947285343ffa358d1fabf05640c395808cd6373849addc44974b39eae2",
+      "groups": [
+        {
+          "group": "Clients whose email addresses were copied",
+          "score": 46,
+          "sources": [
+            0,
+            1
+          ]
+        },
+        {
+          "group": "Clients whose email addresses and employer programmes were copied",
+          "score": 56,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "group": "Clients whose additional details were copied without registration forms or session notes",
+          "score": null,
+          "sources": [
+            1,
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Clients whose registration forms or counselling session records were copied",
+          "score": null,
+          "sources": [
+            1,
+            0
+          ],
+          "gap": "details"
+        },
+        {
+          "group": "Clients whose readable passwords were copied",
+          "score": null,
+          "sources": [
+            0
+          ],
+          "gap": "details"
+        }
+      ]
+    },
+    "SG-0087": {
+      "revision": "b0fc1fee8f41ad62b03c49084f9a2546e25287a07062bcddb91421c52a53adea",
+      "groups": [
+        {
+          "group": "People whose personal data an intruder copied",
+          "score": null,
+          "sources": [
+            0,
+            1
+          ],
+          "gap": "details"
         }
       ]
     }

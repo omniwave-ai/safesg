@@ -20378,5 +20378,122 @@
       }
     },
     "revision": "1087e16384009fde8bec60f50d2728d5719cc25b46f2854777642767eb32abb7"
+  },
+  "SG-0086": {
+    "revision": "452ad8947285343ffa358d1fabf05640c395808cd6373849addc44974b39eae2",
+    "headline": "Mindlistic breach affects about 8,700 Singapore Counselling Centre clients",
+    "original": "Mindlistic breach affects about 8,700 Singapore Counselling Centre clients",
+    "deck": "The centre began emailing affected clients on 1 January. Some Mindlistic passwords were copied in readable form and have been reset.",
+    "advice": "Change your password on any other account where you used the same one. Report suspicious messages about your counselling to the centre using the contact in its statement.",
+    "lead": "Singapore Counselling Centre said an intruder copied client data from its booking platform, Mindlistic. For 780 clients, the material included registration forms, counselling session records or both. The centre said its main IT system was unaffected.",
+    "reader": {
+      "evidence": "ff704eb89ea2f24f66d6bd7a85df8ea42a60dc55fb872e03d24c88dd613a76ca",
+      "leadRefs": [
+        1,
+        2
+      ],
+      "sections": [
+        {
+          "heading": "Who received an email",
+          "text": "The centre said the breach affected only clients with records on Mindlistic. It said anyone who had never booked through the platform or did not receive its 1 January email was unaffected.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "heading": "What the client counts mean",
+          "text": "The centre told The Straits Times that 7,062 clients had email addresses copied. Its public statement adds that some addresses appeared with an employer programme. It did not give a separate count for those clients.",
+          "refs": [
+            2,
+            1
+          ]
+        },
+        {
+          "heading": "Which records were copied",
+          "text": "For 877 other clients, the intruder copied additional details, such as names, phone numbers, dates of birth, counselling profiles or appointment and receipt records. The centre ruled out registration forms and session notes for those 877. For the separate group of 780, it gave no breakdown between forms and session records.",
+          "refs": [
+            2,
+            1
+          ]
+        },
+        {
+          "heading": "How the centre responded",
+          "text": "The intruder copied data on 28 December. The next day the breach came to light, the compromised access key was disabled and Mindlistic went offline. Mindlistic reported the breach to the police and the Personal Data Protection Commission on 30 December. The centre said it received a ransom demand and made no payment.",
+          "refs": [
+            1
+          ]
+        }
+      ],
+      "groups": {
+        "Clients whose email addresses were copied": {
+          "label": "Clients whose email addresses were copied",
+          "why": "An email address gives an impersonator a way to reach a client with a convincing message about a counselling appointment.",
+          "limit": "The centre did not say how many addresses appeared without any other detail."
+        },
+        "Clients whose email addresses and employer programmes were copied": {
+          "label": "Clients whose email appeared with an employer programme",
+          "why": "An employer programme linked to an email address could help an impersonator pose as a workplace benefits provider."
+        },
+        "Clients whose additional details were copied without registration forms or session notes": {
+          "label": "877 clients with additional profile or booking details",
+          "missing": "The centre listed several possible details. It did not say which identifiers and appointment or counselling details appeared together for each client."
+        },
+        "Clients whose registration forms or counselling session records were copied": {
+          "label": "780 clients with registration forms, session records or both",
+          "missing": "The centre did not specify the contents of the forms or session records, which identifiers accompanied them or how many clients had each type copied."
+        },
+        "Clients whose readable passwords were copied": {
+          "label": "Clients with readable Mindlistic passwords",
+          "missing": "The centre did not say which usernames or email addresses appeared alongside the passwords, or which of the client groups were affected."
+        }
+      }
+    }
+  },
+  "SG-0087": {
+    "revision": "b0fc1fee8f41ad62b03c49084f9a2546e25287a07062bcddb91421c52a53adea",
+    "headline": "Toku confirms personal data and system credentials were copied",
+    "original": "Toku confirms personal data and system credentials were copied",
+    "deck": "Toku took several servers offline and began replacing exposed credentials. Its filing did not identify the affected markets.",
+    "advice": "If your organisation uses Toku’s contact centre platform, ask your account manager whether the affected systems handled your data.",
+    "lead": "Toku said the breach involved a cloud account and servers running an older version of its contact centre platform. It notified two customers but did not say how many people were affected or which personal details were copied.",
+    "reader": {
+      "evidence": "fbc1eab2410ff9a34a17f00b74489f2bdff7101e12bd2347a6abd80c99b3f7ad",
+      "leadRefs": [
+        1,
+        2
+      ],
+      "sections": [
+        {
+          "heading": "When the access began",
+          "text": "Toku said the access appeared to have begun on 30 December. Its 31 December announcement did not explain how the intruder gained access or when Toku discovered it.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "heading": "Who Toku notified",
+          "text": "The two customers were the ones Toku knew were affected when it filed its announcement. It did not name them, give a count of individuals or say that the system credentials were users’ passwords.",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "heading": "What Toku is checking",
+          "text": "Toku said it was working with its cloud provider to investigate how far the breach extended. It said it would notify other customers where required and announce material developments through SGX.",
+          "refs": [
+            1
+          ]
+        }
+      ],
+      "groups": {
+        "People whose personal data an intruder copied": {
+          "label": "People whose personal data was copied",
+          "missing": "Toku did not identify the personal details copied or say whether any of the system credentials could be linked to a person.",
+          "finding": "Investigation ongoing"
+        }
+      }
+    }
   }
 }

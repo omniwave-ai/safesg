@@ -19272,5 +19272,66 @@
         "text": "Police said they had fixed the configuration error and all police online services continued to work normally. On 30 December they said they were contacting affected people by email and SMS."
       }
     ]
+  },
+  "SG-0086": {
+    "revision": "452ad8947285343ffa358d1fabf05640c395808cd6373849addc44974b39eae2",
+    "uuid": "4ebcca4f-8161-471e-88de-3ad1f4b85048",
+    "facts": [
+      {
+        "kind": "finding",
+        "heading": "Access to the booking platform",
+        "locator": "1 January statement, opening paragraphs",
+        "url": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+        "text": "An intruder accessed Mindlistic on 28 December 2026 and copied client data. The centre said the breach was detected the next day. The compromised key was disabled and Mindlistic went offline. The centre’s main IT system was unaffected."
+      },
+      {
+        "kind": "impact",
+        "heading": "How the details varied",
+        "locator": "Centre’s reply on 1 January, breakdown of client records",
+        "url": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand",
+        "text": "The centre told The Straits Times that about 8,700 clients were affected. It described 7,062 clients in the email group and 877 whose records included additional details but no registration forms or session notes. For another 780, the copied data included registration forms, counselling session records or both."
+      },
+      {
+        "kind": "unknown",
+        "heading": "What the figures leave open",
+        "locator": "1 January statement, description of copied information and passwords",
+        "url": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+        "text": "The public statement says an employer programme sometimes appeared alongside an email address. Other details varied by client and could include contact information, a counselling profile and appointment or receipt records. The centre did not say how many passwords were readable or which client groups they belonged to."
+      },
+      {
+        "kind": "response",
+        "heading": "Password resets and client emails",
+        "locator": "1 January statement, reporting and direct notice paragraphs",
+        "url": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+        "text": "Mindlistic reported the incident to the police and the Personal Data Protection Commission on 30 December. The centre said it had made no ransom payment. It confirmed that the affected passwords had been reset and that it was emailing clients on 1 January 2027."
+      }
+    ]
+  },
+  "SG-0087": {
+    "revision": "b0fc1fee8f41ad62b03c49084f9a2546e25287a07062bcddb91421c52a53adea",
+    "uuid": "79f4e69b-730a-4dc8-b6ea-a5d21f3dad64",
+    "facts": [
+      {
+        "kind": "finding",
+        "heading": "Systems involved",
+        "locator": "31 December filing, sections 1 and 2",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S",
+        "text": "Toku said the access appeared to have begun on 30 December 2026. It identified a cloud account and servers running an older version of its contact centre platform. The filing did not explain how the intruder gained access."
+      },
+      {
+        "kind": "impact",
+        "heading": "What Toku could confirm",
+        "locator": "31 December filing, section 2, first paragraph",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S",
+        "text": "Toku confirmed that an intruder copied personal data and system credentials. It had notified two customers by the time of the filing. It did not specify the personal details involved or identify the credentials as passwords belonging to individual users."
+      },
+      {
+        "kind": "response",
+        "heading": "Servers taken offline",
+        "locator": "31 December filing, sections 2 and 3",
+        "url": "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S",
+        "text": "Toku took several affected servers offline and began replacing the exposed credentials. It was investigating with its cloud provider and said it would contact other customers where required. The full extent of the breach remained unclear."
+      }
+    ]
   }
 }

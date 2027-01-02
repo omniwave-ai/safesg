@@ -124,5 +124,19 @@
       "SG-3407"
     ],
     "reason": "The tansitoh.com.sg archive predates the incident by 16 years. No separate 2024 TSA Recruitment Consultants mark was verified."
+  },
+  "Singapore Counselling Centre": {
+    "pending_since": "2027-01-01",
+    "incidents": [
+      "SG-0086"
+    ],
+    "reason": "The automatic check could not confirm an official logo for this case."
+  },
+  "Toku": {
+    "pending_since": "2027-01-01",
+    "incidents": [
+      "SG-0087"
+    ],
+    "reason": "The automatic check could not confirm an official logo for this case."
   }
 }

@@ -621,5 +621,28 @@
     "sources": [
       "https://www.police.gov.sg/media-hub/news/2026/12/20261230_police_update_on_cybersecurity_incident_involving_two_police_eservices"
     ]
+  },
+  "SG-0086": {
+    "reviewed": "2027-01-01",
+    "stage": "Direct notice",
+    "who": "The centre began emailing affected clients on 1 January. It says clients who never booked through Mindlistic or did not receive the email were unaffected.",
+    "what": "The intruder copied email addresses, sometimes with an employer programme. For some clients, the data included registration forms or counselling session records. The centre said the Mindlistic passwords copied in readable form have been reset.",
+    "action": "If you used your Mindlistic password elsewhere, change it on those accounts too.",
+    "help": "Report suspicious messages about your counselling or the breach to the centre’s data protection officer using the contact in its statement.",
+    "sources": [
+      "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+      "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand"
+    ]
+  },
+  "SG-0087": {
+    "reviewed": "2027-01-01",
+    "stage": "Contact confirmed",
+    "who": "Toku said it had notified the two customers it knew were affected by 31 December. It did not name them or say whether individuals had been contacted.",
+    "what": "An intruder copied personal data and system credentials. Toku did not specify the personal details or say that customer passwords were involved.",
+    "action": "If your organisation uses Toku’s contact centre platform, ask your account manager whether the affected systems handled your data.",
+    "help": "Toku said it would notify other customers where required and report material developments through SGX.",
+    "sources": [
+      "https://links.sgx.com/1.0.0/corporate-announcements/C26XMX3B7F3ZLQ2S"
+    ]
   }
 }

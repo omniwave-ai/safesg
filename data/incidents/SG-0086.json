@@ -1,0 +1,156 @@
+{
+  "id": "SG-0086",
+  "uuid": "4ebcca4f-8161-471e-88de-3ad1f4b85048",
+  "organisation": "Singapore Counselling Centre",
+  "related": [
+    "SCC",
+    "Mindlistic"
+  ],
+  "sector": "Healthcare",
+  "title": "Mindlistic breach affects about 8,700 Singapore Counselling Centre clients",
+  "summary": "Singapore Counselling Centre said an intruder copied client data from its booking platform, Mindlistic. For 780 clients, the material included registration forms, counselling session records or both. The centre said its main IT system was unaffected.",
+  "status": "Confirmed",
+  "impact": {
+    "value": 8700,
+    "unit": "people",
+    "qualifier": "about",
+    "scope": "Singapore service"
+  },
+  "category": "Data theft",
+  "occurred": "2026-12-28",
+  "discovered": "2026-12-29",
+  "notified": "2027-01-01",
+  "disclosed": "2027-01-01",
+  "regulatory": null,
+  "updates": [],
+  "information": [
+    "Email addresses",
+    "Names",
+    "Contact details",
+    "Dates of birth",
+    "Health context",
+    "Orders and bookings",
+    "Password data"
+  ],
+  "assessment": {
+    "actor": "Unknown",
+    "action": "Unknown",
+    "asset": "Application",
+    "attributes": [
+      "Confidentiality"
+    ],
+    "source": "https://scc.sg/e/statement-on-mindlistic-security-incident/"
+  },
+  "citations": {
+    "occurred": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+    "disclosed": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+    "discovered": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+    "notified": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+    "impact": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand"
+  },
+  "figures": [
+    {
+      "value": 7062,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "label": "Clients in the email group described by the centre to The Straits Times",
+      "source": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand"
+    },
+    {
+      "value": 877,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "label": "Clients with additional details but no registration forms or session notes",
+      "source": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand"
+    },
+    {
+      "value": 780,
+      "unit": "people",
+      "qualifier": "exact",
+      "scope": "Singapore service",
+      "label": "Clients whose registration forms, counselling session records or both were copied",
+      "source": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand"
+    }
+  ],
+  "sources": [
+    {
+      "publisher": "Singapore Counselling Centre",
+      "url": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+      "published": "2027-01-01",
+      "role": "Organisation notice",
+      "scope": "The centre dates the copying, containment and email notices. It identifies the types of client data involved, including some readable passwords, and explains what to do if you reused a password."
+    },
+    {
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand",
+      "published": "2027-01-01",
+      "role": "Original investigation",
+      "scope": "The centre gave the newspaper an approximate total and three group counts. The newspaper also reported that the data was offered for sale. The centre’s public statement gives a broader description of the email group."
+    },
+    {
+      "publisher": "CNA",
+      "url": "https://www.channelnewsasia.com/singapore/singapore-counselling-centre-data-breach-mindlistic-incident-ransom-6745726",
+      "published": "2027-01-01",
+      "role": "Original investigation",
+      "scope": "CNA reports the same statement on the affected service, readable passwords, email notices and exclusions. It gives no separate count."
+    }
+  ],
+  "geography": {
+    "source": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand",
+    "basis": "The estimate covers clients of Singapore Counselling Centre whose data was on Mindlistic. The centre did not give a breakdown by residence.",
+    "comparisons": [
+      {
+        "source": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+        "relation": "Context",
+        "note": "The centre says some email addresses came with an employer programme. It gives no count for that detail or for readable passwords."
+      },
+      {
+        "source": "https://www.channelnewsasia.com/singapore/singapore-counselling-centre-data-breach-mindlistic-incident-ransom-6745726",
+        "relation": "Context",
+        "note": "CNA reports the same categories without a separate estimate."
+      }
+    ],
+    "scope": "Singapore service",
+    "population_scope": "Singapore service"
+  },
+  "profile": {
+    "method": "SafeSG 1.0",
+    "review": "Pending independent review",
+    "facts": {
+      "distribution": "Copied or taken",
+      "suppliers": [
+        {
+          "provider": "Mindlistic",
+          "service": "Client registration and appointment booking",
+          "source": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand"
+        }
+      ],
+      "scope_note": {
+        "label": "The three client groups fall within the estimate. The centre did not say which groups included readable passwords.",
+        "source": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand"
+      }
+    },
+    "scale": {
+      "band": "Large",
+      "basis": "Reported population",
+      "people": 8700,
+      "qualifier": "about",
+      "source": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand"
+    },
+    "groups": [
+      "Health",
+      "Account access",
+      "Contact & identity",
+      "Personal activity"
+    ],
+    "exposure": "Copied or taken",
+    "confidence": "Direct source",
+    "source": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+    "information_source": "https://scc.sg/e/statement-on-mindlistic-security-incident/",
+    "severity": "Very high",
+    "reason": "The reported fields include health context and password data, which could be linked to individuals. Copying or wider distribution increases the risk. Some fields may concern only a subset.",
+    "possible": "Disclosure of private health information"
+  }
+}
