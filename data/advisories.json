@@ -149,5 +149,17 @@
     "reviewed": "2027-01-01",
     "until": "2027-01-08",
     "preliminary": true
+  },
+  {
+    "audience": "PEM Confinement Nanny Agency clients",
+    "headline": "PEM warns clients that stolen details may include NRIC numbers and due dates",
+    "action": "Lianhe Zaobao reported that PEM emailed clients on 1 January after someone stole customer data from its database. Names, addresses, phone numbers and email addresses may also have been exposed. PEM said bank details were unaffected. If someone mentions your booking or due date and asks for payment, contact PEM through its official website before you respond.",
+    "incident": null,
+    "publisher": "Lianhe Zaobao",
+    "source": "https://www.zaobao.com.sg/news/singapore/story20270101-10235502",
+    "published": "2027-01-01",
+    "reviewed": "2027-01-02",
+    "until": "2027-01-09",
+    "preliminary": true
   }
 ]
