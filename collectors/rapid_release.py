@@ -17,6 +17,7 @@ import certifi
 import direct
 import rapid
 import rapid_editor
+import publication
 
 ROOT = rapid.ROOT
 PRIVATE = ROOT / ".local"
@@ -183,15 +184,10 @@ def prepare(folder, base, job, log):
         "-p",
         "*_test.py",
     )
-    for cmd in (
-        ["test"],
-        ["run", "check"],
-        ["run", "check:hosted"],
-        ["run", "check:mobile"],
-    ):
-        execute("npm", *cmd)
+    publication.content_checks(execute, folder / "dist", target["version"])
     execute("git", "add", "--", "data", "src")
     files = set(git("diff", "--cached", "--name-only", root=folder).splitlines())
+    publication.validate_files(files, target["version"], [target["id"]])
     check(
         files <= release_files(target) and "data/release.json" in files,
         "release file scope",
@@ -244,6 +240,7 @@ def promote(folder, job, target, log):
     for name in [
         "manifest.json",
         "incidents.json",
+        "recent-events.json",
         "api/v1/incidents/" + key + ".json",
     ]:
         check(live(name) == (folder / "dist" / name).read_bytes(), "live mismatch")

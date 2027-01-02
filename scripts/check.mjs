@@ -1203,8 +1203,18 @@ try {
     .locator(".brand img")
     .evaluateAll((imgs) => Promise.all(imgs.map((el) => el.decode())));
   for (const width of [320, 390, 760, 761, 1024, 1360]) {
+    const crossing = (p.viewportSize().width <= 640) !== (width <= 640);
     await p.setViewportSize({ width, height: 880 });
     await p.goto(file + "#data");
+    await p.waitForSelector(".data-scroll");
+    // Wait for the responsive footer to apply the new breakpoint. The
+    // disclosure can still be open from desktop when the viewport changes.
+    if (crossing) await p.waitForFunction(() => {
+      const groups = [...document.querySelectorAll("footer .foot-links details")];
+      const compact = matchMedia("(max-width: 640px)").matches;
+      return groups.length && groups.every(group =>
+        group.open === (!compact || group.contains(document.activeElement)));
+    });
     await followNavigation(p, 'footer .foot-links a[href="#organisations"]');
     await p.waitForSelector(".library-link");
     await p.selectOption("#library-mode", "repeat");
